@@ -1,0 +1,44 @@
+diff --git a/src/verification/tests/IP.Verification.Api.Tests/ReportCheckApiTests.cs b/src/verification/tests/IP.Verification.Api.Tests/ReportCheckApiTests.cs
+index 7bee10ea5..3c96e1ee4 100644
+--- a/src/verification/tests/IP.Verification.Api.Tests/ReportCheckApiTests.cs
++++ b/src/verification/tests/IP.Verification.Api.Tests/ReportCheckApiTests.cs
+@@ -34,2 +34,4 @@ public sealed class ReportCheckApiTests
+-        Assert.Equal(variant == "current" ? 9 : 8, data.EnumerateObject().Count());
+-        Assert.Equal(3, f.Source.Calls); Assert.Equal(1, f.Repo.Reads); Assert.Equal(Name, f.Repo.LastName);
++        // Assert the disclosure boundary directly, rather than freezing the number of JSON fields.
++        foreach (var sensitive in new[] { "actor", "actorIssuer", "actorSubject", "legacyUserKey", "schoolIds", "grants" })
++            Assert.False(data.TryGetProperty(sensitive, out _), $"Response must not expose {sensitive}.");
++        Assert.Equal(Name, f.Repo.LastName);
+@@ -48,2 +49,0 @@ public sealed class ReportCheckApiTests
+-    [InlineData("school-only")]
+-    [InlineData("respond-only")]
+@@ -51,2 +50,0 @@ public sealed class ReportCheckApiTests
+-    [InlineData("other-period")]
+-    [InlineData("inactive")]
+@@ -58,2 +56 @@ public sealed class ReportCheckApiTests
+-            "none" => [], "school-only" => [g with { ResourceName = School, Operation = VerificationOperation.ReadSchoolProgress }],
+-            "respond-only" => [g with { Operation = VerificationOperation.RespondReportCheck }],
++            "none" => [],
+@@ -61 +58 @@ public sealed class ReportCheckApiTests
+-            "other-period" => [g with { ResourceName = Name.Replace("p115", "p114") }], _ => [g with { Active = false }]
++            _ => throw new ArgumentException("Unknown HTTP scope scenario.", nameof(variant))
+@@ -65,6 +62,4 @@ public sealed class ReportCheckApiTests
+-    [Theory]
+-    [InlineData(BusinessRole.School)]
+-    [InlineData(BusinessRole.DataProvider)]
+-    [InlineData(BusinessRole.Workgroup)]
+-    [InlineData(BusinessRole.SystemAdministrator)]
+-    public async Task Explicit_role_read_does_not_add_write_actions(BusinessRole role)
++    // Complete role/scope matrices remain in ReportCheckReadTests. This verifies HTTP transport
++    // for a non-school reader; the normal success cases above already exercise school readers.
++    [Fact]
++    public async Task Explicit_non_school_read_does_not_add_write_actions()
+@@ -72 +67 @@ public sealed class ReportCheckApiTests
+-        await using var f = new Fixture(); f.Source.Grants = [f.Source.Grants[0] with { Role = role }];
++        await using var f = new Fixture(); f.Source.Grants = [f.Source.Grants[0] with { Role = BusinessRole.DataProvider }];
+@@ -96 +91 @@ public sealed class ReportCheckApiTests
+-        await f.Get(status:403, reason:"ACCESS_DENIED"); Assert.Equal(3, f.Source.Calls);
++        await f.Get(status:403, reason:"ACCESS_DENIED");
+@@ -133 +128 @@ public sealed class ReportCheckApiTests
+-        f.Repo.WaitForCancellation = false; await f.Get(); Assert.Equal(2, f.Repo.Reads);
++        f.Repo.WaitForCancellation = false; await f.Get();

@@ -2,7 +2,7 @@
   "schema_version": "verification.goal-state.v1",
   "state_revision": 46,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T12:45:38.680086+00:00",
+  "updated_at": "2026-11-18T12:51:01.542716+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -508,14 +508,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-10-0007",
+    "active_round_id": "WI-10-0008",
     "active_work_item_id": "WI-10",
     "next_work_item_id": "WI-10",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "IMPLEMENT_SUMMARY_DOWNLOAD_HTTP",
       "target": "WI-10",
-      "description": "接合DownloadVerificationSummary HTTP與DI，沿用no-store、明確etag及安全bytes回應；未設定正式文件供應者時失敗關閉。Q06版面／包範圍與X04樣本仍只阻擋依賴的真實輸出，不假造核定版面。"
+      "description": "接續WI-10 DownloadVerificationSummary HTTP與DI；後續處理問題測試前，依保存政策先留完整原始碼及問題定位，不覆寫本輪歷史快照。Q06/X04正式輸出門檻維持。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -525,6 +525,12 @@
       ],
       "test_case_counts": "REGRESSION_EVIDENCE_ONLY_NOT_FUNCTION_COUNT_OR_COMPLETION_PERCENTAGE",
       "source_round": "WI-10-0003"
+    },
+    "test_source_preservation_policy": {
+      "required": true,
+      "source": "User instruction in WI-10-0008",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources",
+      "rule": "修改或刪除已辨識的問題測試前，先保存完整原始碼與Git/SHA-256來源、案例／參數／斷言定位及修正對照；原始快照不可覆寫。標註與原碼分開，未標註案例不推定為錯誤。"
     }
   },
   "authorization": {
@@ -1357,7 +1363,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-10-0004.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-10-0005.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-10-0006.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-10-0007.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-10-0007.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-10-0008.json"
         ],
         "review_refs": []
       },
@@ -1380,7 +1387,8 @@
         "WI-10-0004",
         "WI-10-0005",
         "WI-10-0006",
-        "WI-10-0007"
+        "WI-10-0007",
+        "WI-10-0008"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -24296,7 +24304,7 @@
       "kind": "IMPLEMENTATION",
       "work_item_id": "WI-10",
       "started_at": "2026-11-18T12:37:58.891694+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-18T12:47:49.060113+00:00",
       "start_head": "4c0dfcd13ccc17bd4c7d688f4030dce572a5d567",
       "work_outcome": "COMPLETED",
       "summary": "完成Application核章總表下載協調：先驗全校目前版本，再驗文件範圍／checksum／外部版本，最後重讀驗權；異動或故障不釋出bytes。有效RED、兩組建置、一般與SQL／程序回歸通過。",
@@ -24575,8 +24583,8 @@
           "src/verification/src/IP.Verification.Application/VerificationSummaryDownloadService.cs",
           "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryDownloadTests.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "f73c942bb48d387fbf6696d48b8e4ec2969bb7f1",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/state.json",
@@ -24620,12 +24628,184 @@
           "sha256": "613a228622a12ae84e87419d10677d1fa194b11b8d7c4579f9d6693c6272c3c1"
         }
       ]
+    },
+    {
+      "round_id": "WI-10-0008",
+      "kind": "EVIDENCE",
+      "work_item_id": "WI-10",
+      "started_at": "2026-11-18T12:47:49.060113+00:00",
+      "finished_at": null,
+      "start_head": "f73c942bb48d387fbf6696d48b8e4ec2969bb7f1",
+      "work_outcome": "COMPLETED",
+      "summary": "保留三份修改前完整測試原始碼、13項問題定位及兩批修正patch；逐byte來源核對與暫存重建通過，原碼不加入現行測試編譯。保存規則納入state。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-08",
+          "WI-09"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-10-0004.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-10-0006.json"
+        ],
+        "allowed_actions": [
+          "從Git已核對版本保存原始bytes及問題標註，不修改現行測試"
+        ],
+        "blocked_actions": [
+          "不把同檔其他案例標成錯誤，不把問題清單當全套缺陷標準答案"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "f73c942bb48d387fbf6696d48b8e4ec2969bb7f1"
+        },
+        {
+          "id": "original-source-and-patch-reconstruction",
+          "status": "PASS",
+          "details": {
+            "status": "PASS",
+            "original_files": 3,
+            "issues": 13,
+            "methods": 9,
+            "patches": 2,
+            "source_commit": "2f7b9e012f521818b744ea7e19c3ca339f7b61e3",
+            "verification_scope": "archive integrity and reconstruction; not historical test execution"
+          }
+        },
+        {
+          "id": "archive-excluded-from-active-compilation",
+          "status": "PASS",
+          "details": {
+            "command": "dotnet msbuild src/verification/tests/IP.Verification.Api.Tests/IP.Verification.Api.Tests.csproj -getItem:Compile",
+            "exit_code": 0,
+            "archived_sources_in_compile": 0,
+            "active_compile_items": 40
+          }
+        },
+        {
+          "id": "general-build-and-regression",
+          "status": "PASS",
+          "details": {
+            "total": 1868,
+            "executed": 1868,
+            "passed": 1868,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "sql-regression",
+          "status": "REUSED_PASS_NOT_RERUN",
+          "evidence_ref": "external/as-is-candidates/verification/implementation-evidence/WI-10-0007.json"
+        },
+        {
+          "id": "documents-and-specifications",
+          "status": "PASS",
+          "links": 7
+        },
+        {
+          "id": "independent-review-and-business-acceptance",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-10-0008",
+        "expected_parent": "f73c942bb48d387fbf6696d48b8e4ec2969bb7f1",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-10-0008.json",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/manifest.json",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/verify.py",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/original/ReportCheckApiTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/original/ReportCheckReadTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/original/VerificationSummaryReadTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/fixes/WI-10-0004.patch",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/fixes/WI-10-0006.patch"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-10-0008.json",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/manifest.json",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/verify.py",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/original/ReportCheckApiTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/original/ReportCheckReadTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/original/VerificationSummaryReadTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/fixes/WI-10-0004.patch",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/fixes/WI-10-0006.patch"
+      ],
+      "previous_goal_turn_classification": "PROGRESS_AUTHORITATIVE_STATE_CHANGED",
+      "user_steering": "測試問題要保留原始碼，可以拆分檔案，我後續要分析錯誤案例的特徵",
+      "work_finished_at": "2026-11-18T12:51:01.542716+00:00",
+      "remaining_work": [
+        "Archive preserves three full files and thirteen labels across nine methods, not thirteen entirely incorrect or failing tests.",
+        "Original source bytes were checked against Git; historical tests were not rerun.",
+        "Classification remains limited to previously identified issues; unlabelled code is context, not an assumed positive or negative example.",
+        "Formal output, independent review and business acceptance remain pending."
+      ],
+      "next_action": "接續WI-10 DownloadVerificationSummary HTTP與DI；後續處理問題測試前，依保存政策先留完整原始碼及問題定位，不覆寫本輪歷史快照。Q06/X04正式輸出門檻維持。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-10-0008.json",
+          "sha256": "48f6fdb270d13451ea6050a4d9546d9a27632ce945085ff0674c0de7cd124f19"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/README.md",
+          "sha256": "e38326de807886944aebf687f350db11289c7dc1284eeca02dca09b6b669af37"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/manifest.json",
+          "sha256": "af7f6fa88e7b30fb0982c770c2c770161ae54e0dc27beabaa4b7612dbe63bc4b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/verify.py",
+          "sha256": "369bbc98ce65893b88d7252f8cc1f1c844353582269c402d20983c738d89344d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/original/ReportCheckApiTests.cs",
+          "sha256": "5f0d563a0286fc51f96def30f26622d7cf1ed13ec6097ee2234f202e6f123264"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/original/ReportCheckReadTests.cs",
+          "sha256": "79cda6e741935dac9d52b462b93b1b14059e06969bf612125448867f09d7a897"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/original/VerificationSummaryReadTests.cs",
+          "sha256": "78cfc49e53aaa9bed25223fd582a9753338ff0e7c889f8b7b1c1f954d5e7e915"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/fixes/WI-10-0004.patch",
+          "sha256": "48cf288330059f4fea4d7fc5cb4e527ab0eac4c8439066f8f11445d5e2466b2c"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/fixes/WI-10-0006.patch",
+          "sha256": "eef14c628ea4d7dc04f5afa063c30ea0f0aafcc9a89b1e1893a22a64bf45a8f3"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "4c0dfcd13ccc17bd4c7d688f4030dce572a5d567",
+    "sha": "f73c942bb48d387fbf6696d48b8e4ec2969bb7f1",
     "kind": "round",
-    "round_id": "WI-10-0006"
+    "round_id": "WI-10-0007"
   },
   "completion": {
     "goal_complete": false,

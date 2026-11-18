@@ -1,0 +1,22 @@
+diff --git a/src/verification/tests/IP.Verification.Api.Tests/ReportCheckReadTests.cs b/src/verification/tests/IP.Verification.Api.Tests/ReportCheckReadTests.cs
+index d4503b38f..be943c4cb 100644
+--- a/src/verification/tests/IP.Verification.Api.Tests/ReportCheckReadTests.cs
++++ b/src/verification/tests/IP.Verification.Api.Tests/ReportCheckReadTests.cs
+@@ -29 +29 @@ public sealed class ReportCheckReadTests
+-        Assert.Equal(2, f.Access.Calls); Assert.Equal(1, f.Repo.Calls); Assert.Equal(Name, f.Repo.LastName);
++        Assert.Equal(Name, f.Repo.LastName);
+@@ -70 +70 @@ public sealed class ReportCheckReadTests
+-        Assert.Equal(before, f.Repo.Snapshot); Assert.NotNull(f.Repo.Snapshot.CurrentResponse); Assert.Equal(2, f.Access.Calls);
++        Assert.Equal(before, f.Repo.Snapshot); Assert.NotNull(f.Repo.Snapshot.CurrentResponse);
+@@ -123 +123 @@ public sealed class ReportCheckReadTests
+-        Assert.Null(result.Resource); Assert.Equal(2, f.Access.Calls);
++        Assert.Null(result.Resource);
+diff --git a/src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs b/src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs
+index f264d2fc1..c251f5325 100644
+--- a/src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs
++++ b/src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs
+@@ -15,2 +15,2 @@ public sealed class VerificationSummaryReadTests
+-        var f=new Fixture();var result=await f.Get();Assert.Equal(VerificationSummaryOutcome.Success,result.Outcome);var view=result.Resource!;Assert.Equal(Name,view.Name);Assert.Equal(10,view.Entries.Count);Assert.Equal(17,view.SignatureRequirementRevision);Assert.Equal(Now,view.GeneratedTime);Assert.Equal("schoolVerifications",view.Name.Split('/')[2]);Assert.Equal("s01",view.School);Assert.Equal("p115",view.Period);
+-        Assert.Equal(f.Repo.Snapshot!.Checks!.Select(x=>x.Read.Check.Name).Order(StringComparer.Ordinal),view.Entries.Select(x=>x.ReportCheck));Assert.All(view.Entries,x=>{Assert.Equal("資料:007 ' \"",x.DataRevision);Assert.Equal(3,x.ResponseRevision);Assert.Equal(" 原始意見\r\n😀 ",x.Comment);});Assert.Equal(2,f.Access.Calls);Assert.Equal(School,f.Repo.LastName);
++        var f=new Fixture();var result=await f.Get();Assert.Equal(VerificationSummaryOutcome.Success,result.Outcome);var view=result.Resource!;Assert.Equal(Name,view.Name);Assert.Equal(10,view.Entries.Count);Assert.Equal(17,view.SignatureRequirementRevision);Assert.Equal(Now,view.GeneratedTime);Assert.Equal("s01",view.School);Assert.Equal("p115",view.Period);
++        Assert.Equal(f.Repo.Snapshot!.Checks!.Select(x=>x.Read.Check.Name).Order(StringComparer.Ordinal),view.Entries.Select(x=>x.ReportCheck));Assert.All(view.Entries,x=>{Assert.Equal("資料:007 ' \"",x.DataRevision);Assert.Equal(3,x.ResponseRevision);Assert.Equal(" 原始意見\r\n😀 ",x.Comment);});Assert.Equal(School,f.Repo.LastName);

@@ -1,0 +1,430 @@
+{
+  "schema_version": "verification.test-problem-corpus.v1",
+  "source_commit": "2f7b9e012f521818b744ea7e19c3ca339f7b61e3",
+  "path_base": "archive-directory",
+  "source_path_base": "repository-root",
+  "scope": "13 identified problems; not 13 whole failing tests or an exhaustive defect corpus",
+  "files": [
+    {
+      "path": "original/ReportCheckApiTests.cs",
+      "source_path": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckApiTests.cs",
+      "git_blob": "7bee10ea5384c6be79a88ea69065b36199d2b4fd",
+      "sha256": "5f0d563a0286fc51f96def30f26622d7cf1ed13ec6097ee2234f202e6f123264",
+      "fix_commit": "80c5176ae5fbcff1a60544445fb870e1d089c5f9",
+      "fixed_sha256": "0b8b823693c1b1e1f3c41acc8e352ea5b598d52beb216dd6666dc61711d99901"
+    },
+    {
+      "path": "original/ReportCheckReadTests.cs",
+      "source_path": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckReadTests.cs",
+      "git_blob": "d4503b38fe884658e1fc5b0a2297653192cca035",
+      "sha256": "79cda6e741935dac9d52b462b93b1b14059e06969bf612125448867f09d7a897",
+      "fix_commit": "4c0dfcd13ccc17bd4c7d688f4030dce572a5d567",
+      "fixed_sha256": "0abfe110738d298eea41ee33ff765ce372bae137ebb60584ff1c85c214a001a3"
+    },
+    {
+      "path": "original/VerificationSummaryReadTests.cs",
+      "source_path": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs",
+      "git_blob": "f264d2fc1c8b4b112d093d837b962a6ed4237a74",
+      "sha256": "78cfc49e53aaa9bed25223fd582a9753338ff0e7c889f8b7b1c1f954d5e7e915",
+      "fix_commit": "4c0dfcd13ccc17bd4c7d688f4030dce572a5d567",
+      "fixed_sha256": "eb89d535e4fd1a844c9bd55b6de82524de0d58cf3421e28845cff14e10894150"
+    }
+  ],
+  "issues": [
+    {
+      "id": "TP-01",
+      "list_number": 1,
+      "file": "original/ReportCheckApiTests.cs",
+      "class": "ReportCheckApiTests",
+      "method": "Read_grant_required_before_storage_and_query_validation",
+      "parameter": "school-only",
+      "method_span": {
+        "start_line": 46,
+        "declaration_line": 53,
+        "end_line": 64
+      },
+      "problem_kind": "cross_layer_duplicate",
+      "label_scope": "parameter_rows",
+      "problem_locations": [
+        {
+          "line": 48,
+          "column": 5,
+          "matched_text": "[InlineData(\"school-only\")]",
+          "source_line": "    [InlineData(\"school-only\")]"
+        }
+      ],
+      "retained_responsibility": "Application Exact_read_scope_is_required_before_existence_lookup retains corresponding rule.",
+      "fix_commit": "80c5176ae5fbcff1a60544445fb870e1d089c5f9",
+      "status": "FIXED_IN_EXECUTABLE_TESTS_ORIGINAL_PRESERVED"
+    },
+    {
+      "id": "TP-02",
+      "list_number": 2,
+      "file": "original/ReportCheckApiTests.cs",
+      "class": "ReportCheckApiTests",
+      "method": "Read_grant_required_before_storage_and_query_validation",
+      "parameter": "respond-only",
+      "method_span": {
+        "start_line": 46,
+        "declaration_line": 53,
+        "end_line": 64
+      },
+      "problem_kind": "cross_layer_duplicate",
+      "label_scope": "parameter_rows",
+      "problem_locations": [
+        {
+          "line": 49,
+          "column": 5,
+          "matched_text": "[InlineData(\"respond-only\")]",
+          "source_line": "    [InlineData(\"respond-only\")]"
+        }
+      ],
+      "retained_responsibility": "Application Exact_read_scope_is_required_before_existence_lookup retains corresponding rule.",
+      "fix_commit": "80c5176ae5fbcff1a60544445fb870e1d089c5f9",
+      "status": "FIXED_IN_EXECUTABLE_TESTS_ORIGINAL_PRESERVED"
+    },
+    {
+      "id": "TP-03",
+      "list_number": 3,
+      "file": "original/ReportCheckApiTests.cs",
+      "class": "ReportCheckApiTests",
+      "method": "Read_grant_required_before_storage_and_query_validation",
+      "parameter": "other-period",
+      "method_span": {
+        "start_line": 46,
+        "declaration_line": 53,
+        "end_line": 64
+      },
+      "problem_kind": "cross_layer_duplicate",
+      "label_scope": "parameter_rows",
+      "problem_locations": [
+        {
+          "line": 51,
+          "column": 5,
+          "matched_text": "[InlineData(\"other-period\")]",
+          "source_line": "    [InlineData(\"other-period\")]"
+        }
+      ],
+      "retained_responsibility": "Application Exact_read_scope_is_required_before_existence_lookup retains corresponding rule.",
+      "fix_commit": "80c5176ae5fbcff1a60544445fb870e1d089c5f9",
+      "status": "FIXED_IN_EXECUTABLE_TESTS_ORIGINAL_PRESERVED"
+    },
+    {
+      "id": "TP-04",
+      "list_number": 4,
+      "file": "original/ReportCheckApiTests.cs",
+      "class": "ReportCheckApiTests",
+      "method": "Read_grant_required_before_storage_and_query_validation",
+      "parameter": "inactive",
+      "method_span": {
+        "start_line": 46,
+        "declaration_line": 53,
+        "end_line": 64
+      },
+      "problem_kind": "cross_layer_duplicate",
+      "label_scope": "parameter_rows",
+      "problem_locations": [
+        {
+          "line": 52,
+          "column": 5,
+          "matched_text": "[InlineData(\"inactive\")]",
+          "source_line": "    [InlineData(\"inactive\")]"
+        }
+      ],
+      "retained_responsibility": "Application Exact_read_scope_is_required_before_existence_lookup retains corresponding rule.",
+      "fix_commit": "80c5176ae5fbcff1a60544445fb870e1d089c5f9",
+      "status": "FIXED_IN_EXECUTABLE_TESTS_ORIGINAL_PRESERVED"
+    },
+    {
+      "id": "TP-05",
+      "list_number": 5,
+      "file": "original/ReportCheckApiTests.cs",
+      "class": "ReportCheckApiTests",
+      "method": "Explicit_role_read_does_not_add_write_actions",
+      "parameter": null,
+      "method_span": {
+        "start_line": 65,
+        "declaration_line": 70,
+        "end_line": 74
+      },
+      "problem_kind": "cross_layer_duplicate",
+      "label_scope": "parameter_rows",
+      "problem_locations": [
+        {
+          "line": 66,
+          "column": 5,
+          "matched_text": "[InlineData(BusinessRole.",
+          "source_line": "    [InlineData(BusinessRole.School)]"
+        },
+        {
+          "line": 67,
+          "column": 5,
+          "matched_text": "[InlineData(BusinessRole.",
+          "source_line": "    [InlineData(BusinessRole.DataProvider)]"
+        },
+        {
+          "line": 68,
+          "column": 5,
+          "matched_text": "[InlineData(BusinessRole.",
+          "source_line": "    [InlineData(BusinessRole.Workgroup)]"
+        },
+        {
+          "line": 69,
+          "column": 5,
+          "matched_text": "[InlineData(BusinessRole.",
+          "source_line": "    [InlineData(BusinessRole.SystemAdministrator)]"
+        }
+      ],
+      "retained_responsibility": "Application keeps four roles; HTTP keeps school success and one non-school representative.",
+      "fix_commit": "80c5176ae5fbcff1a60544445fb870e1d089c5f9",
+      "status": "FIXED_IN_EXECUTABLE_TESTS_ORIGINAL_PRESERVED"
+    },
+    {
+      "id": "TP-06",
+      "list_number": 6,
+      "file": "original/ReportCheckApiTests.cs",
+      "class": "ReportCheckApiTests",
+      "method": "Get_returns_resource_itself_and_only_valid_history_reference",
+      "parameter": null,
+      "method_span": {
+        "start_line": 17,
+        "declaration_line": 21,
+        "end_line": 37
+      },
+      "problem_kind": "implementation_call_count",
+      "label_scope": "assertions_only",
+      "problem_locations": [
+        {
+          "line": 35,
+          "column": 9,
+          "matched_text": "Assert.Equal(3, f.Source.Calls);",
+          "source_line": "        Assert.Equal(3, f.Source.Calls); Assert.Equal(1, f.Repo.Reads); Assert.Equal(Name, f.Repo.LastName);"
+        },
+        {
+          "line": 35,
+          "column": 42,
+          "matched_text": "Assert.Equal(1, f.Repo.Reads);",
+          "source_line": "        Assert.Equal(3, f.Source.Calls); Assert.Equal(1, f.Repo.Reads); Assert.Equal(Name, f.Repo.LastName);"
+        }
+      ],
+      "retained_responsibility": "Keep response values, resource target and actual revocation tests.",
+      "fix_commit": "80c5176ae5fbcff1a60544445fb870e1d089c5f9",
+      "status": "FIXED_IN_EXECUTABLE_TESTS_ORIGINAL_PRESERVED"
+    },
+    {
+      "id": "TP-07",
+      "list_number": 7,
+      "file": "original/ReportCheckApiTests.cs",
+      "class": "ReportCheckApiTests",
+      "method": "Get_returns_resource_itself_and_only_valid_history_reference",
+      "parameter": null,
+      "method_span": {
+        "start_line": 17,
+        "declaration_line": 21,
+        "end_line": 37
+      },
+      "problem_kind": "fixed_json_field_count",
+      "label_scope": "assertions_only",
+      "problem_locations": [
+        {
+          "line": 34,
+          "column": 9,
+          "matched_text": "Assert.Equal(variant == \"current\" ? 9 : 8, data.EnumerateObject().Count());",
+          "source_line": "        Assert.Equal(variant == \"current\" ? 9 : 8, data.EnumerateObject().Count());"
+        }
+      ],
+      "retained_responsibility": "Keep required fields and explicit sensitive-field prohibitions.",
+      "fix_commit": "80c5176ae5fbcff1a60544445fb870e1d089c5f9",
+      "status": "FIXED_IN_EXECUTABLE_TESTS_ORIGINAL_PRESERVED"
+    },
+    {
+      "id": "TP-08",
+      "list_number": 8,
+      "file": "original/ReportCheckApiTests.cs",
+      "class": "ReportCheckApiTests",
+      "method": "Revocation_after_lookup_hides_success_and_absence",
+      "parameter": null,
+      "method_span": {
+        "start_line": 90,
+        "declaration_line": 93,
+        "end_line": 97
+      },
+      "problem_kind": "implementation_call_count",
+      "label_scope": "assertions_only",
+      "problem_locations": [
+        {
+          "line": 96,
+          "column": 58,
+          "matched_text": "Assert.Equal(3, f.Source.Calls);",
+          "source_line": "        await f.Get(status:403, reason:\"ACCESS_DENIED\"); Assert.Equal(3, f.Source.Calls);"
+        }
+      ],
+      "retained_responsibility": "Keep revoked request denied for both known presence and absence.",
+      "fix_commit": "80c5176ae5fbcff1a60544445fb870e1d089c5f9",
+      "status": "FIXED_IN_EXECUTABLE_TESTS_ORIGINAL_PRESERVED"
+    },
+    {
+      "id": "TP-09",
+      "list_number": 9,
+      "file": "original/ReportCheckApiTests.cs",
+      "class": "ReportCheckApiTests",
+      "method": "Client_cancellation_reaches_repository_and_same_client_can_read_again",
+      "parameter": null,
+      "method_span": {
+        "start_line": 124,
+        "declaration_line": 125,
+        "end_line": 134
+      },
+      "problem_kind": "implementation_call_count",
+      "label_scope": "assertions_only",
+      "problem_locations": [
+        {
+          "line": 133,
+          "column": 60,
+          "matched_text": "Assert.Equal(2, f.Repo.Reads);",
+          "source_line": "        f.Repo.WaitForCancellation = false; await f.Get(); Assert.Equal(2, f.Repo.Reads);"
+        }
+      ],
+      "retained_responsibility": "Keep cancellation entry/exit signals and successful subsequent read.",
+      "fix_commit": "80c5176ae5fbcff1a60544445fb870e1d089c5f9",
+      "status": "FIXED_IN_EXECUTABLE_TESTS_ORIGINAL_PRESERVED"
+    },
+    {
+      "id": "TP-10",
+      "list_number": 10,
+      "file": "original/ReportCheckReadTests.cs",
+      "class": "ReportCheckReadTests",
+      "method": "Current_response_requires_matching_data_and_immutable_history",
+      "parameter": null,
+      "method_span": {
+        "start_line": 16,
+        "declaration_line": 20,
+        "end_line": 31
+      },
+      "problem_kind": "implementation_call_count",
+      "label_scope": "assertions_only",
+      "problem_locations": [
+        {
+          "line": 29,
+          "column": 9,
+          "matched_text": "Assert.Equal(2, f.Access.Calls);",
+          "source_line": "        Assert.Equal(2, f.Access.Calls); Assert.Equal(1, f.Repo.Calls); Assert.Equal(Name, f.Repo.LastName);"
+        },
+        {
+          "line": 29,
+          "column": 42,
+          "matched_text": "Assert.Equal(1, f.Repo.Calls);",
+          "source_line": "        Assert.Equal(2, f.Access.Calls); Assert.Equal(1, f.Repo.Calls); Assert.Equal(Name, f.Repo.LastName);"
+        }
+      ],
+      "retained_responsibility": "Keep current/pending/recheck states, complete resource and unchanged snapshot.",
+      "fix_commit": "4c0dfcd13ccc17bd4c7d688f4030dce572a5d567",
+      "status": "FIXED_IN_EXECUTABLE_TESTS_ORIGINAL_PRESERVED"
+    },
+    {
+      "id": "TP-11",
+      "list_number": 11,
+      "file": "original/ReportCheckReadTests.cs",
+      "class": "ReportCheckReadTests",
+      "method": "Known_removed_check_is_absent_from_current_work_but_history_is_preserved",
+      "parameter": null,
+      "method_span": {
+        "start_line": 61,
+        "declaration_line": 64,
+        "end_line": 71
+      },
+      "problem_kind": "implementation_call_count",
+      "label_scope": "assertions_only",
+      "problem_locations": [
+        {
+          "line": 70,
+          "column": 97,
+          "matched_text": "Assert.Equal(2, f.Access.Calls);",
+          "source_line": "        Assert.Equal(before, f.Repo.Snapshot); Assert.NotNull(f.Repo.Snapshot.CurrentResponse); Assert.Equal(2, f.Access.Calls);"
+        }
+      ],
+      "retained_responsibility": "Keep absent current resource and unchanged retained history.",
+      "fix_commit": "4c0dfcd13ccc17bd4c7d688f4030dce572a5d567",
+      "status": "FIXED_IN_EXECUTABLE_TESTS_ORIGINAL_PRESERVED"
+    },
+    {
+      "id": "TP-12",
+      "list_number": 12,
+      "file": "original/ReportCheckReadTests.cs",
+      "class": "ReportCheckReadTests",
+      "method": "Revocation_or_outage_during_read_prevents_success_and_absence_disclosure",
+      "parameter": null,
+      "method_span": {
+        "start_line": 113,
+        "declaration_line": 118,
+        "end_line": 124
+      },
+      "problem_kind": "implementation_call_count",
+      "label_scope": "assertions_only",
+      "problem_locations": [
+        {
+          "line": 123,
+          "column": 39,
+          "matched_text": "Assert.Equal(2, f.Access.Calls);",
+          "source_line": "        Assert.Null(result.Resource); Assert.Equal(2, f.Access.Calls);"
+        }
+      ],
+      "retained_responsibility": "Keep Denied/AccessUnavailable outcomes and null payload.",
+      "fix_commit": "4c0dfcd13ccc17bd4c7d688f4030dce572a5d567",
+      "status": "FIXED_IN_EXECUTABLE_TESTS_ORIGINAL_PRESERVED"
+    },
+    {
+      "id": "TP-13",
+      "list_number": 13,
+      "file": "original/VerificationSummaryReadTests.cs",
+      "class": "VerificationSummaryReadTests",
+      "method": "Complete_school_summary_contains_all_current_versions_and_exact_comments_without_actor_disclosure",
+      "parameter": null,
+      "method_span": {
+        "start_line": 12,
+        "declaration_line": 13,
+        "end_line": 17
+      },
+      "problem_kind": "implementation_call_count_and_redundant_assertion",
+      "label_scope": "assertions_only",
+      "problem_locations": [
+        {
+          "line": 16,
+          "column": 292,
+          "matched_text": "Assert.Equal(2,f.Access.Calls);",
+          "source_line": "        Assert.Equal(f.Repo.Snapshot!.Checks!.Select(x=>x.Read.Check.Name).Order(StringComparer.Ordinal),view.Entries.Select(x=>x.ReportCheck));Assert.All(view.Entries,x=>{Assert.Equal(\"資料:007 ' \\\"\",x.DataRevision);Assert.Equal(3,x.ResponseRevision);Assert.Equal(\" 原始意見\\r\\n😀 \",x.Comment);});Assert.Equal(2,f.Access.Calls);Assert.Equal(School,f.Repo.LastName);"
+        },
+        {
+          "line": 15,
+          "column": 297,
+          "matched_text": "Assert.Equal(\"schoolVerifications\",view.Name.Split('/')[2]);",
+          "source_line": "        var f=new Fixture();var result=await f.Get();Assert.Equal(VerificationSummaryOutcome.Success,result.Outcome);var view=result.Resource!;Assert.Equal(Name,view.Name);Assert.Equal(10,view.Entries.Count);Assert.Equal(17,view.SignatureRequirementRevision);Assert.Equal(Now,view.GeneratedTime);Assert.Equal(\"schoolVerifications\",view.Name.Split('/')[2]);Assert.Equal(\"s01\",view.School);Assert.Equal(\"p115\",view.Period);"
+        }
+      ],
+      "retained_responsibility": "Keep full Name and all current entries, versions, exact comments and independent revocation cases.",
+      "fix_commit": "4c0dfcd13ccc17bd4c7d688f4030dce572a5d567",
+      "status": "FIXED_IN_EXECUTABLE_TESTS_ORIGINAL_PRESERVED"
+    }
+  ],
+  "fixes": [
+    {
+      "path": "fixes/WI-10-0004.patch",
+      "commit": "80c5176ae5fbcff1a60544445fb870e1d089c5f9",
+      "sha256": "48cf288330059f4fea4d7fc5cb4e527ab0eac4c8439066f8f11445d5e2466b2c",
+      "source_paths": [
+        "src/verification/tests/IP.Verification.Api.Tests/ReportCheckApiTests.cs"
+      ],
+      "format": "unified-zero-context"
+    },
+    {
+      "path": "fixes/WI-10-0006.patch",
+      "commit": "4c0dfcd13ccc17bd4c7d688f4030dce572a5d567",
+      "sha256": "eef14c628ea4d7dc04f5afa063c30ea0f0aafcc9a89b1e1893a22a64bf45a8f3",
+      "source_paths": [
+        "src/verification/tests/IP.Verification.Api.Tests/ReportCheckReadTests.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs"
+      ],
+      "format": "unified-zero-context"
+    }
+  ]
+}
