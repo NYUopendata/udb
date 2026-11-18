@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-15-0006",
+  "recorded_at": "2026-11-18T20:54:17.519553+00:00",
+  "evidence_level": "ISOLATED_AUTHORIZED_REMINDER_LIST_HTTP_AND_SQL_PAGINATION",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/reminder-intent-and-delivery.md",
+      "sha256": "eac609d71730ead70877ad84100950b2b5435f743388c36174fe6f14fa6b9715"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Controllers/RemindersController.cs",
+      "sha256": "8d9e189ccdd3f36fbbcb7cf07add29a23f34b2c9b67b84f1656008cc202642d5"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/ReminderRegistration.cs",
+      "sha256": "fbab086ed1bd32ac6524319cc631f3da625359e6ba105985d09d6f19cb299dbb"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Persistence/ReminderStatus.cs",
+      "sha256": "69655ef872466b1c744156736e321856c5a7ee6666a4bd58d5ad90bfc32c30bb"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Reminders/ReminderStatusReadService.cs",
+      "sha256": "f8c7a93278a3ce4af27eeb9ca2e5eeb8ee62d2034e3e182a2085d69ba7ad80d9"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Reminders/ReminderListService.cs",
+      "sha256": "74985a0059dadc1fcd112fa97a8635529595d8cb6b4a9a1b3f6a15f2550ec644"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReminderStatusRepository.cs",
+      "sha256": "5f294022be4cb445cf76e6527d1a4b96e43854b41c7965f3062b991a1136f6d1"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReminderListRepository.cs",
+      "sha256": "c4a18e390b51b0a03cc896c33f0cbe0d5f474c37b1f4b9a6d175442844d7736a"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ReminderStatusApiTests.cs",
+      "sha256": "b0f319a51e1756c122f588a0c6bb75de7c2e0e0c6f5af94c49b9664c4ddea63b"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ReminderListServiceTests.cs",
+      "sha256": "d52fa680cf0aed1988b0752d98c5af0d0c239134ac74b71f2040387f7ffd7e3b"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReminderListSqlTests.cs",
+      "sha256": "9e4777875ff4e66ce45dada7ff287383d0a9c4e696700f5672342deaf06e277a"
+    }
+  ],
+  "verification": {
+    "focused_application_and_http": {
+      "passed": 6,
+      "failed": 0
+    },
+    "focused_isolated_sql": {
+      "passed": 2,
+      "failed": 0
+    },
+    "api_build": {
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0
+    },
+    "sql_build": {
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0
+    },
+    "general_regression": {
+      "passed": 1932,
+      "failed": 0,
+      "skipped": 0
+    },
+    "isolated_sql_regression": {
+      "passed": 977,
+      "failed": 0,
+      "skipped": 0
+    },
+    "database_after_tests": {
+      "ReminderRequest": 0,
+      "ReminderAttempt": 0,
+      "CreateReminderAudit": 0,
+      "query": "fixed read-only SELECT through guarded container sqlcmd"
+    }
+  },
+  "delivered": [
+    "GET /v1/{parent=verificationPeriods/*/schoolVerifications/*}/reminders with exact-school management grant and reauthorization",
+    "Bounded SQL page and all attempts read in one serializable transaction; canonical identifier tie-breaker",
+    "Opaque expiring cursor bound to actor, school, order and first-page upper bound; newer requests excluded",
+    "Only empty filter and default createTime desc order supported; unsupported filters fail closed"
+  ],
+  "limits": [
+    "Cross-page attempt states can change; list is bounded by creation position, not an absolute multi-request status snapshot.",
+    "IdentityServer production capability mapping and actual HTTP deployment NOT_RUN.",
+    "Q07 recipient/CC/throttle/retry and X05 mail provider/sink outstanding; no real mail dispatched.",
+    "AC12 business acceptance and independent review NOT_RUN; WI-15 remains PARTIAL."
+  ],
+  "current_database_accessed": false,
+  "container_database_accessed": true,
+  "mail_dispatched": false,
+  "push_performed": false
+}

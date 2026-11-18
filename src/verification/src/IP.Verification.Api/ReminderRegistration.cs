@@ -1,11 +1,12 @@
 using IP.Verification.Application.Authorization;
+using IP.Verification.Application.Persistence;
 using IP.Verification.Application.Reminders;
 using IP.Verification.Infrastructure;
 using Microsoft.Extensions.Options;
 
 namespace IP.Verification.Api;
 
-public sealed record ReminderRuntime(ReminderStatusReadService? Reads);
+public sealed record ReminderRuntime(ReminderStatusReadService? Reads, ReminderListService? Lists = null);
 
 internal static class ReminderRegistration
 {
@@ -15,8 +16,14 @@ internal static class ReminderRegistration
         {
             var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
             if (options.Mode != "IsolatedSql") return new(null);
-            var repository = new SqlReminderStatusRepository(new(options.ConnectionString, options.ExpectedMachine));
-            return new(new(provider.GetRequiredService<ResourceAuthorizer>(), repository));
+            var database = new IsolatedSqlDatabase(options.ConnectionString, options.ExpectedMachine);
+            var authorizer = provider.GetRequiredService<ResourceAuthorizer>();
+            var lists = provider.GetRequiredService<IOptions<ConfigurationListOptions>>().Value;
+            ReminderListService? list = lists.Mode == "Enabled" ? new(authorizer,
+                new SqlReminderListRepository(database), new AesPageTokenCodec(Convert.FromBase64String(lists.TokenKeyBase64)),
+                new ConfigurationListPolicy(lists.DefaultPageSize, lists.MaximumPageSize,
+                    TimeSpan.FromSeconds(lists.TokenLifetimeSeconds)), provider.GetRequiredService<TimeProvider>()) : null;
+            return new(new(authorizer, new SqlReminderStatusRepository(database)), list);
         });
         return services;
     }

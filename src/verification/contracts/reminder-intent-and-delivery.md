@@ -25,6 +25,8 @@
 
 候選 `ReadReminder` 僅接受 `schoolVerifications/{school}/reminders/{id}` 正規名稱，先核對對該校的明確作業小組／系統管理者 grant，再以單一 SQL 一致快照讀取請求及全部嘗試，回傳前重新核對授權。學校與資料提供者不能讀；查詢不建立嘗試、不寄信。結果保留 `Skipped`、`Queued`、`Dispatching`、`Accepted`、`Failed`、`Unknown` 各自語意與原始嘗試紀錄，若資料互相矛盾或快照格式不正確則回報資料不可用。`GET /v1/{name=verificationPeriods/*/schoolVerifications/*/reminders/*}` 已接入相同授權與隔離持久層；收件與內容快照可能含個資，正式 IdentityServer grant 映射尚未接通，合成 HTTP 查詢不代表正式授權已驗收。
 
+`GET /v1/{parent=verificationPeriods/*/schoolVerifications/*}/reminders` 沿用相同管理者校級 grant，依建立時間及識別碼由新到舊分頁。每頁於同一資料庫交易讀取請求與嘗試；token綁定操作者、學校、排序及到期時間，後續頁仍重新驗權。最初頁的上界排除其後新建的催辦，但既有催辦的派送狀態可在跨頁期間改變；本清單不承諾跨請求的絕對狀態快照。目前只接受空filter與預設`createTime desc`排序，其他filter及排序回無效請求。
+
 ## 驗證邊界與未決事項
 
 已交付純進度分類、單次派送結果狀態模型、隔離 SQL 表結構及 `Skipped` 的候選持久化流程。合成測試驗證缺表、只缺核章、已完成、資料不一致、郵件接受／失敗／未知、資料庫約束、授權拒絕、重送不重複寫入及版本變更拒絕。沒有解析真實收件人、寄送郵件、觸及正式資料或完成 AC12。

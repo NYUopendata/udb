@@ -1,7 +1,9 @@
 using System.Text.Json;
+using System.Globalization;
 using IP.Verification.Api.Security;
 using IP.Verification.Api.Transport;
 using IP.Verification.Application.Authorization;
+using IP.Verification.Application.Persistence;
 using IP.Verification.Application.Reminders;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,6 +12,37 @@ namespace IP.Verification.Api.Controllers;
 [ApiController]
 public sealed class RemindersController(ReminderRuntime runtime) : ControllerBase
 {
+    [HttpGet("/v1/verificationPeriods/{period}/schoolVerifications/{school}/reminders")]
+    [VerificationAccess(VerificationOperation.ReadReminder)]
+    public async Task<IActionResult> List(string period, string school, CancellationToken cancellationToken)
+    {
+        if (Request.Query.Keys.Any(key => key is not ("pageSize" or "pageToken" or "filter" or "orderBy"))
+            || !Single("pageSize", out var sizeText) || !Single("pageToken", out var token)
+            || !Single("filter", out var filter) || !Single("orderBy", out var order))
+            return BadRequest(ApiErrors.InvalidRequest());
+        var size = 0;
+        if (sizeText is not null && !int.TryParse(sizeText, NumberStyles.AllowLeadingSign,
+            CultureInfo.InvariantCulture, out size)) return BadRequest(ApiErrors.InvalidRequest());
+        if (runtime.Lists is null) return StatusCode(503, ApiErrors.ReminderReadUnavailable());
+        var actor = HttpContext.Features.Get<VerificationActor>()
+            ?? throw new InvalidOperationException("Missing verified actor.");
+        var result = await runtime.Lists.ListAsync(actor, new ReminderListRequest(
+            $"verificationPeriods/{period}/schoolVerifications/{school}", size,
+            token ?? "", filter ?? "", order ?? ""), cancellationToken);
+        return result.Outcome switch
+        {
+            ReminderListOutcome.Success => Ok(new ReminderListResponse(
+                result.Reminders.Select(ReminderResource.From).ToArray(), result.NextPageToken)),
+            ReminderListOutcome.InvalidRequest => BadRequest(ApiErrors.InvalidRequest()),
+            ReminderListOutcome.Denied => StatusCode(403, ApiErrors.PermissionDenied()),
+            ReminderListOutcome.AccessUnavailable => StatusCode(503, ApiErrors.AccessUnavailable()),
+            ReminderListOutcome.NotFound => NotFound(ApiErrors.ResourceNotFound()),
+            ReminderListOutcome.DataUnavailable => StatusCode(503, ApiErrors.ReminderDataUnavailable()),
+            ReminderListOutcome.PersistenceUnavailable => StatusCode(503, ApiErrors.PersistenceUnavailable()),
+            _ => throw new InvalidOperationException("Unknown reminder list result.")
+        };
+    }
+
     [HttpGet("/v1/verificationPeriods/{period}/schoolVerifications/{school}/reminders/{reminder}")]
     [VerificationAccess(VerificationOperation.ReadReminder)]
     public async Task<IActionResult> Get(string period, string school, string reminder, CancellationToken cancellationToken)
@@ -32,7 +65,18 @@ public sealed class RemindersController(ReminderRuntime runtime) : ControllerBas
             _ => throw new InvalidOperationException("Unknown reminder read result.")
         };
     }
+
+    private bool Single(string key, out string? value)
+    {
+        value = null;
+        if (!Request.Query.TryGetValue(key, out var values)) return true;
+        if (values.Count != 1) return false;
+        value = values[0] ?? "";
+        return true;
+    }
 }
+
+public sealed record ReminderListResponse(IReadOnlyList<ReminderResource> Reminders, string NextPageToken);
 
 public sealed record ReminderAttemptResource(string AttemptId, int AttemptOrdinal, string State,
     string StartedTime, string? FinishedTime, string? AcceptedTime, string? ErrorCode, string? ProviderReceiptId);

@@ -31,7 +31,12 @@ public sealed class ReminderStatusReadService(ResourceAuthorizer authorizer, IRe
         access = await authorizer.AuthorizeAsync(actor, VerificationOperation.ReadReminder, school!, cancellationToken);
         if (access.Status != AccessStatus.Allowed) return AccessFailure(access.Status);
         if (fact is null) return new(ReminderStatusReadOutcome.NotFound);
-        if (fact.ReminderId != id || fact.SchoolName != school!.Name || fact.RequestId == Guid.Empty
+        return Project(school!.Name, id, fact);
+    }
+
+    internal static ReminderStatusReadResult Project(string schoolName, Guid id, ReminderStatusFact fact)
+    {
+        if (fact.ReminderId != id || fact.SchoolName != schoolName || fact.RequestId == Guid.Empty
             || string.IsNullOrWhiteSpace(fact.ProgressETag) || fact.RequirementRevision <= 0
             || fact.Attempts is null || fact.CreatedAt == default)
             return new(ReminderStatusReadOutcome.DataUnavailable);
@@ -63,7 +68,7 @@ public sealed class ReminderStatusReadService(ResourceAuthorizer authorizer, IRe
         }
         else return new(ReminderStatusReadOutcome.DataUnavailable);
 
-        return new(ReminderStatusReadOutcome.Success, new(name!, fact.RequestId, fact.ProgressETag,
+        return new(ReminderStatusReadOutcome.Success, new(schoolName + "/reminders/" + id.ToString("N"), fact.RequestId, fact.ProgressETag,
             fact.RequirementRevision, fact.Reason, fact.OutstandingCheckCount, status, fact.CreatedAt,
             fact.RecipientSnapshotJson, fact.ContentSnapshotJson, fact.Attempts));
     }

@@ -1,8 +1,10 @@
 using System.Text.Json;
+using System.Security.Cryptography;
 using IP.Verification.Api;
 using IP.Verification.Application.Authorization;
 using IP.Verification.Application.Persistence;
 using IP.Verification.Application.Reminders;
+using IP.Verification.Infrastructure;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -67,6 +69,26 @@ public sealed class ReminderStatusApiTests
         Assert.Equal(0, configured.Repository.Reads);
     }
 
+    [Fact]
+    public async Task List_route_returns_bounded_page_and_rejects_unsupported_filter()
+    {
+        await using var fixture = new Fixture(includeList: true);
+        using var first = await fixture.Client.GetAsync("/v1/" + School + "/reminders?pageSize=1");
+        Assert.Equal(200, (int)first.StatusCode);
+        using var page = JsonDocument.Parse(await first.Content.ReadAsStringAsync());
+        Assert.Single(page.RootElement.GetProperty("reminders").EnumerateArray());
+        var token = page.RootElement.GetProperty("nextPageToken").GetString();
+        Assert.False(string.IsNullOrWhiteSpace(token));
+        using var second = await fixture.Client.GetAsync("/v1/" + School + "/reminders?pageSize=1&pageToken=" + Uri.EscapeDataString(token));
+        Assert.Equal(200, (int)second.StatusCode);
+        using var last = JsonDocument.Parse(await second.Content.ReadAsStringAsync());
+        Assert.Single(last.RootElement.GetProperty("reminders").EnumerateArray());
+        Assert.Equal("", last.RootElement.GetProperty("nextPageToken").GetString());
+        using var invalid = await fixture.Client.GetAsync("/v1/" + School + "/reminders?filter=state%3DFAILED");
+        Assert.Equal(400, (int)invalid.StatusCode);
+        Assert.Equal(2, fixture.ListRepository.Reads);
+    }
+
     private sealed class Repository : IReminderStatusRepository
     {
         public int Reads { get; private set; }
@@ -79,18 +101,42 @@ public sealed class ReminderStatusApiTests
         }
     }
 
+    private sealed class ListRepository : IReminderListRepository
+    {
+        private readonly ReminderStatusFact[] rows = [Skipped(1, Now.AddMinutes(-1)), Skipped(2, Now.AddMinutes(-2))];
+        public int Reads { get; private set; }
+        public Task<ReminderListRead> ReadAsync(string parent, ReminderListWindow window, CancellationToken token)
+        {
+            Reads++;
+            var selected = rows.Where(x => window.Upper is null || Position(x).CompareTo(window.Upper) <= 0)
+                .Where(x => window.After is null || Position(x).CompareTo(window.After) < 0)
+                .OrderByDescending(Position).ToArray();
+            var upper = window.Upper ?? (selected.Length == 0 ? null : Position(selected[0]));
+            return Task.FromResult(new ReminderListRead(ReminderListReadStatus.Found,
+                new(parent, upper, selected.Take(window.Limit).ToArray(), selected.Length > window.Limit)));
+        }
+        private static ReminderPosition Position(ReminderStatusFact row) => new(row.CreatedAt, row.ReminderId);
+        private static ReminderStatusFact Skipped(int index, DateTimeOffset time) => new(
+            Guid.Parse($"00000000-0000-0000-0000-{index:000000000000}"), School, Guid.NewGuid(), "etag", 1,
+            "SKIPPED", 0, "SKIPPED", time, null, null, []);
+    }
+
+    private sealed class Clock : TimeProvider { public override DateTimeOffset GetUtcNow() => Now.AddHours(1); }
+
     private sealed class Fixture : IAsyncDisposable
     {
         private readonly IdentityTestFactory identity = new();
+        private readonly AesPageTokenCodec codec = new(RandomNumberGenerator.GetBytes(32));
         private readonly WebApplicationFactory<Program> factory;
         public FakeAccessSource Source { get; } = new()
         {
             Grants = [new(BusinessRole.Workgroup, VerificationOperation.ReadReminder, School, true)]
         };
         public Repository Repository { get; } = new();
+        public ListRepository ListRepository { get; } = new();
         public HttpClient Client { get; }
 
-        public Fixture(bool useRuntime = true)
+        public Fixture(bool useRuntime = true, bool includeList = false)
         {
             factory = identity.WithWebHostBuilder(builder => builder.ConfigureServices(services =>
             {
@@ -100,7 +146,10 @@ public sealed class ReminderStatusApiTests
                 {
                     services.RemoveAll<ReminderRuntime>();
                     services.AddScoped(provider => new ReminderRuntime(new(
-                        provider.GetRequiredService<ResourceAuthorizer>(), Repository)));
+                        provider.GetRequiredService<ResourceAuthorizer>(), Repository),
+                        includeList ? new ReminderListService(provider.GetRequiredService<ResourceAuthorizer>(),
+                            ListRepository, codec,
+                            new(1, 2, TimeSpan.FromMinutes(5)), new Clock()) : null));
                 }
             }));
             Client = factory.CreateClient();
