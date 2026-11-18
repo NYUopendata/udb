@@ -17,7 +17,7 @@ ReportCheck 保持第一階段校期表冊歸屬；新回報按 period＋first�
 
 ## Close 持久化契約
 
-`CloseAsync` 接受獨立傳入的可信 actor，以及 name、etag、非空 reason、可選 UUIDv4 requestId。name 必須精確為 `verificationPeriods/{period}/reportConfigs/{config}`。有 actor 不代表具有管理能力；上層仍必須逐次驗證權限，目前沒有對外註冊此 Repository 或 HTTP Close 路由。
+`CloseAsync` 接受獨立傳入的可信 actor，以及 name、etag、非空 reason、可選 UUIDv4 requestId。name 必須精確為 `verificationPeriods/{period}/reportConfigs/{config}`。有 actor 不代表具有管理能力；上層仍必須逐次驗證權限，WI-07-0003已提供[Close API](close-api.md)，以明確隔離配置註冊Repository並在Application逐操作驗權；正式權限來源仍未接合。
 
 Close 僅把指定設定標 CLOSED 並保存關閉時間、稽核及成功收據，三者同交易。它不查「所有學校已完成」作前置，也不改任何學校的完成數、回報、歷史、核章要求或其他設定。管理關閉與學校完成是不同事實。沒有從 Close 推導發布或重開操作。
 
@@ -51,4 +51,4 @@ v1升版測試使用原始嵌入腳本及前輪已驗證hash，建置已知舊�
 - PeriodCloseTests：16案先失敗（未實作Close及舊回報未檢查期程），後驗證真實SQL交易；保留完成／未完成、First／Second隔離、關閉後新回報拒絕、歷史成功重送、相同Close競爭、Close與回報競爭、etag／去重，以及AuditEvent／IdempotencyRecord故障全回滾重試。
 - 追加migration測試：v1→v2保留資料、升版故障回滾恢復、期程／階段FK／唯一性／Close狀態約束。這6案的個別RED沒有記錄，不能冒稱所有新增案例都先RED。
 
-合成設定由fixture建立，不代表已完成Create／Update用例或正式目錄、期程來源接合。測試中直接把不同actor傳給Repository只驗冪等隔離，不代表校方可Close，也不構成管理授權驗收。API、實際IdentityServer、完整AC、獨立複核及即時進度X09仍NOT_RUN；WI-07維持PARTIAL。
+合成設定由fixture建立，不代表已完成Create／Update用例或正式目錄、期程來源接合。測試中直接把不同actor傳給Repository只驗冪等隔離，不代表校方可Close，也不構成管理授權驗收。本輪原始API證據為NOT_RUN；後續WI-07-0003已補隔離Close HTTP入口驗證，實際IdentityServer、完整AC、獨立複核及即時進度X09仍NOT_RUN；WI-07維持PARTIAL。

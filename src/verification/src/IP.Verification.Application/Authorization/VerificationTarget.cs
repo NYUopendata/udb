@@ -2,7 +2,7 @@ using IP.Verification.Contracts;
 
 namespace IP.Verification.Application.Authorization;
 
-public enum VerificationTargetKind { SchoolVerification, ReportCheck, InternalCheck }
+public enum VerificationTargetKind { SchoolVerification, ReportCheck, InternalCheck, ReportConfig }
 
 public sealed record VerificationTarget
 {
@@ -22,6 +22,8 @@ public sealed record VerificationTarget
                 first.Check is null ? VerificationTargetKind.SchoolVerification : VerificationTargetKind.ReportCheck);
         else if (InternalCheckName.TryParse(name, out var second))
             target = new(second!.Name, second.Period, null, VerificationTargetKind.InternalCheck);
+        else if (ReportConfigName.TryParse(name, out var config))
+            target = new(config!.Name, config.Period, null, VerificationTargetKind.ReportConfig);
         return target is not null;
     }
 
@@ -32,6 +34,7 @@ public sealed record VerificationTarget
         VerificationOperation.ReadReportCheck or VerificationOperation.RespondReportCheck or VerificationOperation.WithdrawReportCheck
             => Kind == VerificationTargetKind.ReportCheck,
         VerificationOperation.RespondInternalCheck => Kind == VerificationTargetKind.InternalCheck,
+        VerificationOperation.CloseReportConfig => Kind == VerificationTargetKind.ReportConfig,
         _ => false
     };
 }

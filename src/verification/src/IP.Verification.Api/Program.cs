@@ -1,4 +1,5 @@
 using IP.Verification.Api.Transport;
+using IP.Verification.Api;
 using IP.Verification.Api.Security;
 using Microsoft.AspNetCore.Mvc;
 
@@ -6,6 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Default request-start logs include the raw query string, which may contain rejected credentials.
 builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.Warning);
 builder.Services.AddVerificationIdentity();
+builder.Services.AddVerificationPersistence();
 builder.Services.AddControllers().ConfigureApiBehaviorOptions(options =>
 {
     options.InvalidModelStateResponseFactory = _ => new BadRequestObjectResult(ApiErrors.InvalidRequest());

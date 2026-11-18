@@ -22,6 +22,21 @@ internal static class ApiErrors
     public static ApiErrorEnvelope NotFound() => Create(404, "NOT_FOUND", "ROUTE_NOT_FOUND",
         "The requested API route was not found.", "找不到指定的 API 路由。");
 
+    public static ApiErrorEnvelope ResourceNotFound() => Create(404, "NOT_FOUND", "RESOURCE_NOT_FOUND",
+        "The requested resource was not found.", "找不到指定資源。");
+
+    public static ApiErrorEnvelope VersionConflict() => Create(409, "ABORTED", "ETAG_MISMATCH",
+        "The resource has changed. Read its current version before retrying.", "資料版本已變更，請重新讀取後再操作。");
+
+    public static ApiErrorEnvelope ConfigClosed() => Create(400, "FAILED_PRECONDITION", "REPORT_CONFIG_CLOSED",
+        "The report configuration is already closed.", "此表冊作業已關閉。");
+
+    public static ApiErrorEnvelope RequestIdReused() => Create(400, "INVALID_ARGUMENT", "REQUEST_ID_REUSED",
+        "The request identifier was already used with different content.", "相同請求識別已用於不同內容。");
+
+    public static ApiErrorEnvelope PersistenceUnavailable() => Create(503, "UNAVAILABLE", "PERSISTENCE_UNAVAILABLE",
+        "Verification persistence is not available.", "檢核資料服務目前無法使用。");
+
     public static ApiErrorEnvelope InvalidRequest() => Create(400, "INVALID_ARGUMENT", "REQUEST_INVALID",
         "The request could not be parsed or validated.", "請求格式或欄位驗證失敗。",
         new BadRequestDetail([new FieldViolation("request", "Check the request format and required fields.")]));

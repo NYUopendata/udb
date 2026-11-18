@@ -1,0 +1,267 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Verification report configuration Close candidate",
+    "version": "0.1.0",
+    "description": "WI-07 implemented Close route; candidate isolated environment only. Does not claim Create, Get, List or production IdentityServer acceptance."
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/v1/verificationPeriods/{period}/reportConfigs/{config}:close": {
+      "post": {
+        "operationId": "CloseReportConfig",
+        "summary": "Close one report configuration without completing school work.",
+        "x-google-resource-name": "verificationPeriods/{period}/reportConfigs/{config}",
+        "parameters": [
+          {
+            "name": "period",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+            }
+          },
+          {
+            "name": "config",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CloseReportConfigRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Closed ReportConfig; an idempotent replay returns the original resource snapshot.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportConfig"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input, request ID reuse or already closed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid identity/session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No effective management capability for this exact resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Authorized target does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ETag mismatch; canonical ABORTED.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected persistence or service failure with safe tracking identifier.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Identity, permission source or persistence is not available.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Existing IdentityServer Udb token and active session; does not grant management capability by itself."
+      }
+    },
+    "schemas": {
+      "CloseReportConfigRequest": {
+        "type": "object",
+        "required": [
+          "etag",
+          "reason"
+        ],
+        "properties": {
+          "etag": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Required opaque quoted rowversion. Return the exact server value; do not generate a version."
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Nonblank management reason; original content is audited."
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "description": "Optional UUIDv4; retention is explicit deployment configuration, not a default 24-hour guarantee."
+          }
+        },
+        "description": "Route supplies name. Server actor and output-only state are not accepted as authority; unrelated input fields are ignored."
+      },
+      "ReportConfig": {
+        "type": "object",
+        "required": [
+          "name",
+          "report",
+          "section",
+          "state",
+          "etag",
+          "updateTime"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^verificationPeriods/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?/reportConfigs/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
+            "readOnly": true
+          },
+          "report": {
+            "type": "string",
+            "pattern": "^reports/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
+            "readOnly": true,
+            "description": "Candidate catalog reference using persisted new ReportId; legacy mapping and catalog service are pending."
+          },
+          "section": {
+            "type": "string",
+            "enum": [
+              "first",
+              "second"
+            ],
+            "readOnly": true
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "CLOSED"
+            ],
+            "readOnly": true
+          },
+          "etag": {
+            "type": "string",
+            "minLength": 1
+          },
+          "updateTime": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          }
+        },
+        "description": "Current Close resource subset. displayOrder and full catalog/settings methods are not supplied by this slice."
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer"
+              },
+              "status": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "@type": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "@type"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "code",
+              "status",
+              "message",
+              "details"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      }
+    }
+  }
+}

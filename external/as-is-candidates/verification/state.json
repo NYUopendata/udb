@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 38,
+  "state_revision": 39,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T00:15:26.552901+00:00",
+  "updated_at": "2026-11-18T00:26:46.999713+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -404,14 +404,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-07-0002",
+    "active_round_id": "WI-07-0003",
     "active_work_item_id": "WI-07",
     "next_work_item_id": "WI-07",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "IMPLEMENT_CONFIGURATION_USE_CASE_AND_API",
+      "kind": "IMPLEMENT_CATALOG_VALIDATED_CONFIGURATION_CREATE",
       "target": "WI-07",
-      "description": "續WI-07：補管理設定建立與Close的Application授權接合及API契約／入口，讓固定期程與First／Second表冊可由正式用例建立；先查既有主檔／目錄adapter，缺正式來源時保留明確依賴，不用fixture替代驗收。校級進度完整SQL快照與即時X09仍續辦。"
+      "description": "續WI-07：建立可信期別／表冊目錄查核邊界，實作固定階段與ReportConfig建立用例及明確建立權限；保留合法來源映射、既有設定唯一性與稽核／去重。並補Get/List設定取得etag的正常流程；未核定期程調整及重開仍不做。正式provider與獨立複核保留待驗收。"
     }
   },
   "authorization": {
@@ -1027,7 +1027,9 @@
           "src/verification/contracts/school-progress.md",
           "external/as-is-candidates/verification/review/decisions-progress-and-close.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0002.json",
-          "src/verification/contracts/period-and-close.md"
+          "src/verification/contracts/period-and-close.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0003.json",
+          "src/verification/contracts/close-api.md"
         ],
         "review_refs": []
       },
@@ -1044,7 +1046,8 @@
       },
       "round_ids": [
         "WI-07-0001",
-        "WI-07-0002"
+        "WI-07-0002",
+        "WI-07-0003"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -5807,7 +5810,7 @@
       "kind": "IMPLEMENTATION",
       "work_item_id": "WI-07",
       "started_at": "2026-11-18T00:06:09.814099+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-18T00:18:32.344291+00:00",
       "start_head": "45746643ad59ebc573c715bf2c5c421336200775",
       "work_outcome": "COMPLETED",
       "summary": "完成v2期程／表冊設定前進migration、Close設定／稽核／去重同交易及回報期間／Close鎖定防護；162項一般與59項隔離SQL測試通過，保留既有資料與未完成事實。",
@@ -6024,8 +6027,8 @@
           "src/verification/tests/IP.Verification.Sql.Tests/PeriodCloseTests.cs",
           "src/verification/tests/IP.Verification.Api.Tests/PeriodPolicyTests.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "960b0069a2f5a8fe3aa4eba71a6e28c7e0d98a59",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/state.json",
@@ -6117,12 +6120,358 @@
           "sha256": "eeebcfcb827ce379faa486cb1a13aae853039603052cf90ddcbf7411aa2b24f3"
         }
       ]
+    },
+    {
+      "round_id": "WI-07-0003",
+      "kind": "IMPLEMENTATION",
+      "work_item_id": "WI-07",
+      "started_at": "2026-11-18T00:18:32.344291+00:00",
+      "finished_at": null,
+      "start_head": "960b0069a2f5a8fe3aa4eba71a6e28c7e0d98a59",
+      "work_outcome": "COMPLETED",
+      "summary": "完成Close正式產品路由、Application重驗權、隔離SQL DI、錯誤與OpenAPI候選；26項有效RED後191項一般及69項隔離SQL含10項真實HTTP交易測試通過。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-05",
+          "WI-06"
+        ],
+        "evidence_refs": [
+          "src/verification/contracts/resource-authorization.md",
+          "src/verification/contracts/period-and-close.md"
+        ],
+        "allowed_actions": [
+          "Close管理能力與API契約、明確隔離DI及HTTP到SQL測試"
+        ],
+        "blocked_actions": [
+          "現行資料庫寫入或push",
+          "冒稱目錄／權限正式來源已接合",
+          "建立未核定期程調整或重開API"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "960b0069a2f5a8fe3aa4eba71a6e28c7e0d98a59"
+        },
+        {
+          "id": "document-and-schema-reconciliation",
+          "status": "PASS",
+          "details": {
+            "bound_specification_hashes": 8,
+            "unchanged_plan_and_dependencies": true,
+            "schema_hash_unchanged": true,
+            "local_markdown_links": 19,
+            "result": "PASS"
+          }
+        },
+        {
+          "id": "close-api-red",
+          "status": "EXPECTED_FAILURE",
+          "exit_code": 1,
+          "details": {
+            "total": 27,
+            "executed": 27,
+            "passed": 1,
+            "failed": 26,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "both-builds",
+          "status": "PASS",
+          "details": [
+            {
+              "command": "dotnet build src/verification/Verification.slnx --nologo",
+              "exit_code": 0,
+              "warnings": 0,
+              "errors": 0
+            },
+            {
+              "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+              "exit_code": 0,
+              "warnings": 0,
+              "errors": 0
+            }
+          ]
+        },
+        {
+          "id": "application-api-regression",
+          "status": "PASS",
+          "exit_code": 0,
+          "details": {
+            "total": 191,
+            "executed": 191,
+            "passed": 191,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "isolated-http-sql-and-regression",
+          "status": "PASS",
+          "exit_code": 0,
+          "details": {
+            "total": 69,
+            "executed": 69,
+            "passed": 69,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "openapi-global-python",
+          "status": "ENVIRONMENT_FAILED",
+          "exit_code": 1
+        },
+        {
+          "id": "openapi-isolated-venv",
+          "status": "PASS",
+          "exit_code": 0,
+          "details": {
+            "status": "PASS",
+            "scope": "OPENAPI_DOCUMENT_ONLY",
+            "documents": [
+              {
+                "document": "first-stage-read.openapi.json",
+                "operations": [
+                  "ListSchoolVerifications",
+                  "GetSchoolVerification",
+                  "ListReportChecks",
+                  "GetReportCheck"
+                ]
+              },
+              {
+                "document": "report-config-close.openapi.json",
+                "operations": [
+                  "CloseReportConfig"
+                ]
+              }
+            ],
+            "business_acceptance": "NOT_RUN"
+          }
+        },
+        {
+          "id": "database-cleanup",
+          "status": "PASS",
+          "details": {
+            "database": "VerificationMigration",
+            "table_counts": {
+              "SchemaMigration": 2,
+              "SchoolVerification": 0,
+              "ReportCheck": 0,
+              "CheckResponseHistory": 0,
+              "AuditEvent": 0,
+              "IdempotencyRecord": 0,
+              "VerificationStage": 0,
+              "ReportConfig": 0
+            },
+            "temporary_fault_trigger_count": 0,
+            "migrations": [
+              {
+                "version": 1,
+                "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+                "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+              },
+              {
+                "version": 2,
+                "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+                "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+              }
+            ]
+          }
+        },
+        {
+          "id": "formal-provider-business-acceptance-independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-07-0003",
+        "expected_parent": "960b0069a2f5a8fe3aa4eba71a6e28c7e0d98a59",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0003.json",
+          "src/verification/contracts/close-api.md",
+          "src/verification/contracts/report-config-close.openapi.json",
+          "src/verification/contracts/resource-authorization.md",
+          "src/verification/contracts/period-and-close.md",
+          "src/verification/tools/validate_contract.py",
+          "src/verification/src/IP.Verification.Application/Authorization/AccessModels.cs",
+          "src/verification/src/IP.Verification.Application/Authorization/VerificationTarget.cs",
+          "src/verification/src/IP.Verification.Application/Authorization/ResourceAuthorizer.cs",
+          "src/verification/src/IP.Verification.Application/ReportConfigurationService.cs",
+          "src/verification/src/IP.Verification.Api/Security/VerificationAccessAttribute.cs",
+          "src/verification/src/IP.Verification.Api/Transport/ApiErrors.cs",
+          "src/verification/src/IP.Verification.Api/Controllers/ReportConfigsController.cs",
+          "src/verification/src/IP.Verification.Api/PersistenceRegistration.cs",
+          "src/verification/src/IP.Verification.Api/Program.cs",
+          "src/verification/src/IP.Verification.Api/IP.Verification.Api.csproj",
+          "src/verification/tests/IP.Verification.Api.Tests/ReportConfigApiTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj",
+          "src/verification/README.md"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-07-0003.json",
+        "src/verification/contracts/close-api.md",
+        "src/verification/contracts/report-config-close.openapi.json",
+        "src/verification/contracts/resource-authorization.md",
+        "src/verification/contracts/period-and-close.md",
+        "src/verification/tools/validate_contract.py",
+        "src/verification/src/IP.Verification.Application/Authorization/AccessModels.cs",
+        "src/verification/src/IP.Verification.Application/Authorization/VerificationTarget.cs",
+        "src/verification/src/IP.Verification.Application/Authorization/ResourceAuthorizer.cs",
+        "src/verification/src/IP.Verification.Application/ReportConfigurationService.cs",
+        "src/verification/src/IP.Verification.Api/Security/VerificationAccessAttribute.cs",
+        "src/verification/src/IP.Verification.Api/Transport/ApiErrors.cs",
+        "src/verification/src/IP.Verification.Api/Controllers/ReportConfigsController.cs",
+        "src/verification/src/IP.Verification.Api/PersistenceRegistration.cs",
+        "src/verification/src/IP.Verification.Api/Program.cs",
+        "src/verification/src/IP.Verification.Api/IP.Verification.Api.csproj",
+        "src/verification/tests/IP.Verification.Api.Tests/ReportConfigApiTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj",
+        "src/verification/README.md"
+      ],
+      "remaining_work": [
+        "正式IdentityServer／session及權限adapter尚未接合；測試使用合成JWT及session／grant替身。",
+        "目錄與設定Create／Get／List用例尚未完成；Close輸出reports/{id}是候選目錄參照，不代表正式映射已驗收。",
+        "Application命令前重驗權可觀察已發生的撤權，但未保證外部來源查驗至SQL commit之間的分散式撤權原子性。",
+        "隔離IsolatedSql模式才允許持久化；API沒有正式DB連線模式或自動migration。",
+        "原始26項有效RED以外，追加2項啟動配置與10項HTTP-SQL案例未記個別RED。",
+        "完整AC31、WI-07、即時進度X09及獨立複核尚未滿足，不標ACCEPTED。"
+      ],
+      "next_action": "續WI-07：建立可信期別／表冊目錄查核邊界，實作固定階段與ReportConfig建立用例及明確建立權限；保留合法來源映射、既有設定唯一性與稽核／去重。並補Get/List設定取得etag的正常流程；未核定期程調整及重開仍不做。正式provider與獨立複核保留待驗收。",
+      "work_finished_at": "2026-11-18T00:26:46.999713+00:00",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-07-0003.json",
+          "sha256": "c73b83f0e7743d752e1d749315af1f3bc86e768ed41abd67f271c5def1eae395"
+        },
+        {
+          "path": "src/verification/contracts/close-api.md",
+          "sha256": "6982aed28fadece5761418aecd5d0eaf3f81bd8ff4b6374875e6030f3316cb2c"
+        },
+        {
+          "path": "src/verification/contracts/period-and-close.md",
+          "sha256": "e85b05df4b5f11d1b4e44b9e4900ac4f171e9734743fce92958656d883e965e8"
+        },
+        {
+          "path": "src/verification/contracts/report-config-close.openapi.json",
+          "sha256": "cd2325a7f5486ec4b496f697aa6347d8e1d385aac5f2678ff2e2c9130cb4e00e"
+        },
+        {
+          "path": "src/verification/contracts/resource-authorization.md",
+          "sha256": "f8039a425333a9d340718cf919c5fe02fa6f8a014e1976dff3da7fa7505339b0"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/Controllers/ReportConfigsController.cs",
+          "sha256": "552ee7411f3c1608143c84f5207d44e2f78aef24e2de860111981bd09f38ef14"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/IP.Verification.Api.csproj",
+          "sha256": "460040a52c00a7246d997311d64ea73856f5627893568b8efc0e0a14dbd2e0e7"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/PersistenceRegistration.cs",
+          "sha256": "a4da1d7eb2e29c114f25dfad59d138a51da84ae502d36e0179f7d0b51afc0724"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/Program.cs",
+          "sha256": "6945a1d3226ecdc5d0fa188a5678ff4a9cc9913199237810a08740ac03325fcb"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/Security/VerificationAccessAttribute.cs",
+          "sha256": "fbcaf1a9da344c068c6cb9af714c5b2221bdc3d648beac51a40567a38b25f9ab"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/Transport/ApiErrors.cs",
+          "sha256": "fedd7903f9cdc28e5b26084bc8de5bb22b55d2ab3037cc4a8e02c8f65742b4d8"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/Authorization/AccessModels.cs",
+          "sha256": "6d2dacedd6ac2f9e4c1d0981296b979baf535064679037fdab4f6a2d6db85c46"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/Authorization/ResourceAuthorizer.cs",
+          "sha256": "e5a5a4495c361b33539e594d66d4eab85ca96de6f5d06d85d7604e9a12415a4a"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/Authorization/VerificationTarget.cs",
+          "sha256": "e8d2cd7c06870f1b2f01a6d1716b392c3fd31e594eb7cf5d6d85aebf533ae689"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/ReportConfigurationService.cs",
+          "sha256": "70d707396d16bd3f71298f4ec3345a11fedab6f70c5f44c72f04370a00dc774d"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigApiTests.cs",
+          "sha256": "23689a95756b8d83e955a4eb8e644718bb28da0d65a4b8d6a124a215312a48eb"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj",
+          "sha256": "a0d116bdec3fcf2ff9af304892d3a3139c24b895057e282ca29a0de16b377e72"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.cs",
+          "sha256": "174d45c7619379fd67d28e23407bc2f1e249543850326359a7d76332bd503655"
+        },
+        {
+          "path": "src/verification/tools/validate_contract.py",
+          "sha256": "1efa49fd8fb41cd831f5c6ea3857edbbbd12c14f19d90f10bb3b513e47a7a889"
+        },
+        {
+          "path": "src/verification/README.md",
+          "sha256": "88159654e39bc1b55cec83362987841475da0f50ab0ca8a379e8dd7918b016c0"
+        }
+      ],
+      "scope_adjustment": "補更新src/verification/README.md的現有入口與測試指令，避免仍宣稱無寫入入口；不擴張WI。"
     }
   ],
   "last_verified_commit": {
-    "sha": "45746643ad59ebc573c715bf2c5c421336200775",
+    "sha": "960b0069a2f5a8fe3aa4eba71a6e28c7e0d98a59",
     "kind": "round",
-    "round_id": "WI-07-0001"
+    "round_id": "WI-07-0002"
   },
   "completion": {
     "goal_complete": false,

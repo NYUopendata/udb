@@ -1,0 +1,238 @@
+using System.IdentityModel.Tokens.Jwt;
+using System.Net;
+using System.Net.Http.Json;
+using System.Security.Claims;
+using System.Security.Cryptography;
+using System.Text.Json;
+using IP.Verification.Application.Authorization;
+using IP.Verification.Application.Persistence;
+using IP.Verification.Infrastructure;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.IdentityModel.Tokens;
+
+namespace IP.Verification.Sql.Tests;
+
+public sealed class ReportConfigHttpTests
+{
+    [Fact]
+    public async Task Real_close_http_preserves_school_results_and_serializes_first_and_second_resource_outputs()
+    {
+        await using var f = await Fixture.Create();
+        var check = await f.Responses.ReadAsync(f.Check); Assert.NotNull(check);
+        Assert.Equal(ResponseWriteStatus.Committed, (await f.Responses.PersistResponseAsync(f.Actor,
+            new(f.Check, check.ETag, check.DataRevision, "問題仍保留", Guid.NewGuid()))).Status);
+        var before = await f.BusinessRows();
+        var first = await f.Body(f.Name);
+        using var response = await f.Client.PostAsJsonAsync("/v1/" + f.Name + ":close", first);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var resource = await Json(response);
+        Assert.Equal(f.Name, resource.GetProperty("name").GetString());
+        Assert.Equal("reports/report1", resource.GetProperty("report").GetString());
+        Assert.Equal("first", resource.GetProperty("section").GetString());
+        Assert.Equal("CLOSED", resource.GetProperty("state").GetString());
+        Assert.Equal(before, await f.BusinessRows());
+        var pending = await f.Responses.ReadAsync(f.Check.Replace("s01", "s02"));
+        Assert.Equal(ResponseWriteStatus.ReportClosed, (await f.Responses.PersistResponseAsync(f.Actor,
+            new(pending!.Name, pending.ETag, pending.DataRevision, "", Guid.NewGuid()))).Status);
+        f.Source.Resource = f.Second;
+        using var second = await f.Client.PostAsJsonAsync("/v1/" + f.Second + ":close", await f.Body(f.Second));
+        Assert.Equal(HttpStatusCode.OK, second.StatusCode); Assert.Equal("second", (await Json(second)).GetProperty("section").GetString());
+        Assert.Equal(before, await f.BusinessRows());
+        Assert.Equal(2, await f.CloseAudits());
+        await f.AssertActorAndReason();
+        using var scope = f.Factory.Services.CreateScope();
+        Assert.IsType<SqlReportConfigRepository>(scope.ServiceProvider.GetRequiredService<IReportConfigRepository>());
+    }
+
+    [Theory]
+    [InlineData("school", 403)]
+    [InlineData("no-grant", 403)]
+    [InlineData("other-period", 403)]
+    [InlineData("revoked-before-command", 403)]
+    [InlineData("session-revoked", 401)]
+    [InlineData("no-token", 401)]
+    public async Task Authorization_failures_on_real_endpoint_leave_all_sql_rows_unchanged(string scenario, int expected)
+    {
+        await using var f = await Fixture.Create(); var before = await f.BusinessRows(); var original = await f.Configs.ReadAsync(f.Name);
+        if (scenario == "school") f.Source.Role = BusinessRole.School;
+        if (scenario == "no-grant") f.Source.Granted = false;
+        if (scenario == "other-period") f.Source.Resource = f.Name.Replace(f.Period, "another-period");
+        if (scenario == "revoked-before-command") f.Source.RevokeAfterFirstLookup = true;
+        if (scenario == "session-revoked") f.Factory.SessionActive = false;
+        if (scenario == "no-token") f.Client.DefaultRequestHeaders.Authorization = null;
+        using var response = await f.Client.PostAsJsonAsync("/v1/" + f.Name + ":close", await f.Body(f.Name));
+        Assert.Equal(expected, (int)response.StatusCode); Assert.True(response.Headers.CacheControl?.NoStore);
+        Assert.Equal(original, await f.Configs.ReadAsync(f.Name)); Assert.Equal(before, await f.BusinessRows());
+        Assert.Equal(0, await f.CloseAudits()); Assert.Equal(0, await f.CloseReceipts());
+    }
+
+    [Fact]
+    public async Task Duplicate_http_request_returns_same_resource_without_duplicate_audit_and_changed_payload_is_rejected()
+    {
+        await using var f = await Fixture.Create(); var body = await f.Body(f.Name);
+        var requests = await Task.WhenAll(f.Client.PostAsJsonAsync("/v1/" + f.Name + ":close", body), f.Client.PostAsJsonAsync("/v1/" + f.Name + ":close", body));
+        using var one = requests[0]; using var two = requests[1];
+        Assert.Equal(HttpStatusCode.OK, one.StatusCode); Assert.Equal(HttpStatusCode.OK, two.StatusCode);
+        Assert.Equal(await one.Content.ReadAsStringAsync(), await two.Content.ReadAsStringAsync());
+        Assert.Equal(1, await f.CloseAudits()); Assert.Equal(1, await f.CloseReceipts());
+        using var reuse = await f.Client.PostAsJsonAsync("/v1/" + f.Name + ":close", body with { reason = "different" });
+        Assert.Equal(HttpStatusCode.BadRequest, reuse.StatusCode); await AssertReason(reuse, "REQUEST_ID_REUSED");
+        using var stale = await f.Client.PostAsJsonAsync("/v1/" + f.Name + ":close", body with { requestId = Guid.NewGuid() });
+        Assert.Equal(HttpStatusCode.Conflict, stale.StatusCode); await AssertReason(stale, "ETAG_MISMATCH");
+        Assert.Equal(1, await f.CloseAudits());
+    }
+
+    [Fact]
+    public async Task Real_sql_failure_returns_safe_http_error_rolls_back_and_same_request_can_retry()
+    {
+        await using var f = await Fixture.Create(); var body = await f.Body(f.Name); var before = await f.Configs.ReadAsync(f.Name);
+        await f.Execute("CREATE TRIGGER verification.wi07_http_fault ON verification.IdempotencyRecord AFTER INSERT AS BEGIN THROW 51009,'secret-sentinel SQL fault',1; END");
+        try
+        {
+            using var failed = await f.Client.PostAsJsonAsync("/v1/" + f.Name + ":close", body);
+            Assert.Equal(HttpStatusCode.InternalServerError, failed.StatusCode);
+            var text = await failed.Content.ReadAsStringAsync(); Assert.DoesNotContain("secret-sentinel", text); Assert.DoesNotContain("SqlException", text);
+        }
+        finally { await f.Execute("DROP TRIGGER verification.wi07_http_fault"); }
+        Assert.Equal(before, await f.Configs.ReadAsync(f.Name)); Assert.Equal(0, await f.CloseAudits()); Assert.Equal(0, await f.CloseReceipts());
+        using var retried = await f.Client.PostAsJsonAsync("/v1/" + f.Name + ":close", body);
+        Assert.Equal(HttpStatusCode.OK, retried.StatusCode); Assert.Equal(1, await f.CloseAudits()); Assert.Equal(1, await f.CloseReceipts());
+    }
+
+    [Fact]
+    public async Task Authorized_missing_config_returns_resource_not_found()
+    {
+        await using var f = await Fixture.Create(); var body = await f.Body(f.Name); f.Source.Resource = f.Name.Replace("/c1", "/missing");
+        using var response = await f.Client.PostAsJsonAsync("/v1/" + f.Source.Resource + ":close", body);
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode); await AssertReason(response, "RESOURCE_NOT_FOUND");
+        Assert.Equal(0, await f.CloseAudits());
+    }
+
+    private static async Task<JsonElement> Json(HttpResponseMessage response)
+    { using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync()); return json.RootElement.Clone(); }
+    private static async Task AssertReason(HttpResponseMessage response, string reason)
+        => Assert.Contains((await Json(response)).GetProperty("error").GetProperty("details").EnumerateArray(), x =>
+            x.GetProperty("@type").GetString() == "type.googleapis.com/google.rpc.ErrorInfo" && x.GetProperty("reason").GetString() == reason);
+
+    private sealed record CloseBody(string etag, string reason, Guid requestId, string actor = "spoof", string state = "OPEN");
+    private sealed class Grants : IAccessGrantSource
+    {
+        public string Resource = "";
+        public BusinessRole Role = BusinessRole.SystemAdministrator;
+        public bool Granted = true;
+        public bool RevokeAfterFirstLookup;
+        private int calls;
+        public Task<AccessSnapshot?> ReadAsync(VerificationActor actor, CancellationToken cancellationToken)
+        {
+            var count = Interlocked.Increment(ref calls);
+            return Task.FromResult<AccessSnapshot?>(new(actor, true, ["s01"], Granted && (!RevokeAfterFirstLookup || count == 1)
+                ? [new(Role, VerificationOperation.CloseReportConfig, Resource, true)] : []));
+        }
+    }
+
+    private sealed class Host(Grants source) : WebApplicationFactory<Program>
+    {
+        private readonly RSA key = RSA.Create(2048);
+        public bool SessionActive = true;
+        public const string Subject = "11111111-1111-1111-1111-111111111111";
+        protected override void ConfigureWebHost(IWebHostBuilder builder)
+        {
+            builder.ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["Identity:Profile"] = "Udb", ["Identity:Issuer"] = "https://identity.example.invalid", ["Identity:Audience"] = "verification-http-sql",
+                ["Identity:PublicKeyPem"] = key.ExportSubjectPublicKeyInfoPem(), ["Identity:SessionEndpoint"] = "https://identity.example.invalid/auth/api/v1/auth/session",
+                ["VerificationPersistence:Mode"] = "IsolatedSql",
+                ["VerificationPersistence:ConnectionString"] = Environment.GetEnvironmentVariable("VERIFICATION_SQL_CONNECTION"),
+                ["VerificationPersistence:ExpectedMachine"] = Environment.GetEnvironmentVariable("VERIFICATION_SQL_MACHINE"),
+                ["VerificationPersistence:IdempotencyRetentionSeconds"] = "300"
+            }));
+            builder.ConfigureServices(services =>
+            {
+                services.RemoveAll<IAccessGrantSource>(); services.AddSingleton<IAccessGrantSource>(source);
+                services.AddHttpClient("IdentitySession").ConfigurePrimaryHttpMessageHandler(() => new Session(this));
+            });
+        }
+        public string Token() => new JwtSecurityTokenHandler().WriteToken(new JwtSecurityToken("https://identity.example.invalid", "verification-http-sql",
+            [new Claim("sub", Subject), new Claim("auth_ver", "22222222-2222-2222-2222-222222222222"), new Claim("user_key", "http-user")],
+            DateTime.UtcNow.AddMinutes(-1), DateTime.UtcNow.AddMinutes(5), new SigningCredentials(new RsaSecurityKey(key), SecurityAlgorithms.RsaSha256)));
+        protected override void Dispose(bool disposing) { base.Dispose(disposing); if (disposing) key.Dispose(); }
+        private sealed class Session(Host owner) : HttpMessageHandler
+        {
+            protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+                => Task.FromResult(new HttpResponseMessage(owner.SessionActive ? HttpStatusCode.NoContent : HttpStatusCode.Unauthorized));
+        }
+    }
+
+    private sealed class Fixture : IAsyncDisposable
+    {
+        private readonly IsolatedSqlDatabase db;
+        public string Period { get; } = "fixture-http-" + Guid.NewGuid().ToString("N");
+        public string Name => $"verificationPeriods/{Period}/reportConfigs/c1";
+        public string Second => $"verificationPeriods/{Period}/reportConfigs/c2";
+        public string Check => $"verificationPeriods/{Period}/schoolVerifications/s01/reportChecks/r1";
+        public VerificationActor Actor { get; } = new("https://identity.example.invalid", Guid.Parse(Host.Subject), "http-user");
+        public Grants Source { get; } = new();
+        public Host Factory { get; }
+        public HttpClient Client { get; }
+        public SqlReportConfigRepository Configs { get; }
+        public SqlReportRepository Responses { get; }
+        private Fixture(IsolatedSqlDatabase database)
+        {
+            db = database; Configs = new(db, TimeSpan.FromMinutes(5)); Responses = new(db, TimeSpan.FromMinutes(5));
+            Source.Resource = Name; Factory = new(Source); Client = Factory.CreateClient(); Client.DefaultRequestHeaders.Authorization = new("Bearer", Factory.Token());
+        }
+        public static async Task<Fixture> Create()
+        {
+            var db = new IsolatedSqlDatabase(Environment.GetEnvironmentVariable("VERIFICATION_SQL_CONNECTION") ?? "", Environment.GetEnvironmentVariable("VERIFICATION_SQL_MACHINE") ?? "");
+            await new SchemaMigrator(db).ApplyAsync(); var f = new Fixture(db);
+            await f.Execute("""
+                INSERT verification.VerificationStage(PeriodId,Stage,OpenTimeUtc,CloseTimeUtc)
+                  VALUES(@period,'first',DATEADD(day,-1,SYSUTCDATETIME()),DATEADD(day,1,SYSUTCDATETIME())),(@period,'second',DATEADD(day,-1,SYSUTCDATETIME()),DATEADD(day,1,SYSUTCDATETIME()));
+                INSERT verification.ReportConfig(PeriodId,ConfigId,ReportId,Stage) VALUES(@period,'c1','report1','first'),(@period,'c2','report1','second');
+                INSERT verification.SchoolVerification(PeriodId,SchoolId) VALUES(@period,'s01'),(@period,'s02');
+                INSERT verification.ReportCheck(PeriodId,SchoolId,CheckId,ReportId,DataRevision) VALUES(@period,'s01','r1','report1',N'd1'),(@period,'s02','r1','report1',N'd1');
+                """);
+            return f;
+        }
+        public async Task<CloseBody> Body(string name) => new((await Configs.ReadAsync(name))!.ETag, "提前Close原因", Guid.NewGuid());
+        public async Task Execute(string sql)
+        {
+            await using var c = await db.OpenAsync(); using var cmd = c.CreateCommand(); cmd.CommandText = sql;
+            if (sql.Contains("@period", StringComparison.Ordinal)) cmd.Parameters.AddWithValue("@period", Period);
+            await cmd.ExecuteNonQueryAsync();
+        }
+        private async Task<object?> Scalar(string sql)
+        {
+            await using var c = await db.OpenAsync(); using var cmd = c.CreateCommand(); cmd.CommandText = sql;
+            cmd.Parameters.AddWithValue("@period", Period); return await cmd.ExecuteScalarAsync();
+        }
+        public async Task<int> CloseAudits() => (int)(await Scalar("SELECT COUNT(*) FROM verification.AuditEvent WHERE Operation='CloseReportConfig' AND ResourceName LIKE 'verificationPeriods/'+@period+'/%'"))!;
+        public async Task<int> CloseReceipts() => (int)(await Scalar("SELECT COUNT(*) FROM verification.IdempotencyRecord WHERE Operation='CloseReportConfig' AND ResourceName LIKE 'verificationPeriods/'+@period+'/%'"))!;
+        public async Task<string> BusinessRows() => (string)(await Scalar("SELECT c.SchoolId,c.State,c.ResponseRevision,c.CurrentResponseRevision,c.Version,s.RequirementRevision,s.Version AS SchoolVersion FROM verification.ReportCheck c JOIN verification.SchoolVerification s ON s.PeriodId=c.PeriodId AND s.SchoolId=c.SchoolId WHERE c.PeriodId=@period ORDER BY c.SchoolId FOR JSON PATH,INCLUDE_NULL_VALUES"))!;
+        public async Task AssertActorAndReason()
+        {
+            Assert.Equal(2, (int)(await Scalar("SELECT COUNT(*) FROM verification.AuditEvent WHERE Operation='CloseReportConfig' AND ResourceName LIKE 'verificationPeriods/'+@period+'/%' AND ActorIssuer=N'https://identity.example.invalid' AND ActorSubject='11111111-1111-1111-1111-111111111111' AND LegacyUserKey=N'http-user' AND Reason=N'提前Close原因'"))!);
+        }
+        public async ValueTask DisposeAsync()
+        {
+            Client.Dispose(); await Factory.DisposeAsync();
+            await Execute("""
+                SET XACT_ABORT ON; BEGIN TRANSACTION;
+                UPDATE verification.ReportCheck SET State='PENDING',CurrentResponseRevision=NULL WHERE PeriodId=@period;
+                DELETE verification.CheckResponseHistory WHERE PeriodId=@period;
+                DELETE verification.ReportCheck WHERE PeriodId=@period;
+                DELETE verification.SchoolVerification WHERE PeriodId=@period;
+                DELETE verification.ReportConfig WHERE PeriodId=@period;
+                DELETE verification.VerificationStage WHERE PeriodId=@period;
+                DELETE verification.AuditEvent WHERE ResourceName LIKE 'verificationPeriods/'+@period+'/%';
+                DELETE verification.IdempotencyRecord WHERE ResourceName LIKE 'verificationPeriods/'+@period+'/%';
+                COMMIT;
+                """);
+        }
+    }
+}

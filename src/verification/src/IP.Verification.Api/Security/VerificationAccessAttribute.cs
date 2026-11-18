@@ -21,7 +21,9 @@ public sealed class VerificationAccessAttribute(VerificationOperation operation)
             return;
         }
         string Route(string key) => context.RouteData.Values.TryGetValue(key, out var value) ? value?.ToString() ?? "" : "";
-        var name = operation == VerificationOperation.RespondInternalCheck
+        var name = operation == VerificationOperation.CloseReportConfig
+            ? $"verificationPeriods/{Route("period")}/reportConfigs/{Route("config")}"
+            : operation == VerificationOperation.RespondInternalCheck
             ? $"verificationPeriods/{Route("period")}/stages/second/internalChecks/{Route("check")}"
             : $"verificationPeriods/{Route("period")}/schoolVerifications/{Route("school")}";
         if (operation is VerificationOperation.ReadReportCheck or VerificationOperation.RespondReportCheck or VerificationOperation.WithdrawReportCheck)

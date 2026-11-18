@@ -21,7 +21,12 @@ public sealed class ResourceAuthorizer(IAccessGrantSource source)
             // An operation and its scope must come from the SAME effective assignment.
             if (!grant.Active || !Enum.IsDefined(grant.Role) || grant.Operation != operation ||
                 !string.Equals(grant.ResourceName, target.Name, StringComparison.Ordinal)) continue;
-            if (operation == VerificationOperation.RespondInternalCheck)
+            if (operation == VerificationOperation.CloseReportConfig)
+            {
+                // Management is an explicit capability, not implied by a non-school role.
+                if (grant.Role == BusinessRole.School) continue;
+            }
+            else if (operation == VerificationOperation.RespondInternalCheck)
             {
                 if (grant.Role != BusinessRole.Workgroup) continue;
             }
