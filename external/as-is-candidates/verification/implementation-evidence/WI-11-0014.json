@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-11-0014",
+  "recorded_at": "2026-11-18T21:55:47.282707+00:00",
+  "evidence_level": "ISOLATED_DURABLE_SINGLE_ATTACHMENT_DELETE_CORE",
+  "user_statement": "刪除內容，只保留檔案摘要與刪除紀錄",
+  "source_hashes": [
+    {
+      "path": "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+      "sha256": "98ccc5a4aee5d6b19cc8bc90af2b6712546047dcaf8bc7f0de557c1bb8ca505f"
+    },
+    {
+      "path": "external/as-is-candidates/verification/review/03-api-contract.md",
+      "sha256": "ad5f0bb52e4519d3ed946d2e49318c7ed3d90ccae658927c521134f231b79c75"
+    },
+    {
+      "path": "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
+      "sha256": "06d42ed655a12c92790e5a4083a298b6fa6fc39ec7695f1c6b9b418f8cc24ba5"
+    },
+    {
+      "path": "external/as-is-candidates/verification/work-items/items.json",
+      "sha256": "2817474fa648f2bce370913829ada623047986a23267de9bc30e089b5d145f7f"
+    }
+  ],
+  "delivered": [
+    "Forward migration 016 persists one deletion intent per attachment, digest, actor, request, audit link and cleanup timestamp",
+    "School-only authorized repository invalidates current signed evidence in the same serializable transaction before external content deletion",
+    "Current-group single-file deletion turns completed green into awaiting-signature yellow; another file can be deleted and a complete replacement restores green",
+    "Physical cleanup failure leaves retryable pending record and yellow progress; replay finishes cleanup without reviving the old signature",
+    "Native progress verifier checks deletion evidence, submission manifest, attachment digest and audit instead of rereading deleted content",
+    "Archived full original source of 11 revised SQL test files outside the compilation tree before editing"
+  ],
+  "verification": {
+    "previous_commit_reconciliation": "PASS_980d1a1c041ed35dc1368352afa8955a194319f5",
+    "sql_solution_build": {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo -v:q",
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0
+    },
+    "focused_sql": {
+      "command": "dotnet test src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj --filter FullyQualifiedName~SignatureAttachmentDeletion",
+      "status": "PASS",
+      "passed": 3,
+      "failed": 0
+    },
+    "general_regression": {
+      "command": "dotnet test src/verification/Verification.slnx --no-restore --logger console;verbosity=quiet",
+      "status": "PASS",
+      "passed": 1935,
+      "failed": 0
+    },
+    "full_isolated_sql_regression": {
+      "command": "dotnet test src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj --no-restore --logger console;verbosity=quiet",
+      "status": "PASS",
+      "passed": 980,
+      "failed": 0,
+      "database": "isolated container VerificationMigration",
+      "collation": "Chinese_Taiwan_Stroke_CI_AS"
+    },
+    "test_source_archive": {
+      "status": "PASS",
+      "original_files": 11,
+      "head_commit": "980d1a1c041ed35dc1368352afa8955a194319f5"
+    },
+    "formal_identity_storage_and_business_acceptance": "NOT_RUN",
+    "independent_review": "NOT_RUN"
+  },
+  "diagnostic_history": [
+    "An initial full SQL run cascaded from schema drift after manually recreating the isolated database with a different collation; the historical v1 fingerprint required Chinese_Taiwan_Stroke_CI_AS.",
+    "With correct collation, the first full run found obsolete manual downgrade order and a 23-table assertion. The original test files are archived; updated cases and final full SQL run pass."
+  ],
+  "limits": [
+    "No authorized HTTP delete endpoint or independent pending-cleanup reconciler yet; WI-11 remains PARTIAL.",
+    "Inspection and deletion of untouched historical attachments and their retention policy remain unresolved.",
+    "No production storage/IdentityServer end-to-end acceptance or independent review; isolated tests do not imply ACCEPTED."
+  ],
+  "current_database_accessed": false,
+  "container_database_accessed": true,
+  "push_performed": false
+}

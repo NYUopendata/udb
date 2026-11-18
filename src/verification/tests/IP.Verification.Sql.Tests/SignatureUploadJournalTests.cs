@@ -111,7 +111,7 @@ public sealed partial class SignatureUploadJournalTests
         // Isolated later-version tables are empty. Reconstruct the recorded v9 baseline for forward-upgrade verification.
         try
         {
-            await f.Execute("DROP TABLE verification.ReminderAttempt; DROP TABLE verification.ReminderRequest; DROP TABLE verification.SourceChangePair; DROP TABLE verification.SourceChangeReceipt; DROP TABLE verification.UnlockGrant; DROP TABLE verification.SignatureSubmission; DROP TABLE verification.SignatureUploadAttempt; DELETE verification.SchemaMigration WHERE Version>=10");
+            await f.Execute("DROP TABLE verification.ReminderAttempt; DROP TABLE verification.ReminderRequest; DROP TABLE verification.SourceChangePair; DROP TABLE verification.SourceChangeReceipt; DROP TABLE verification.UnlockGrant; DROP TABLE verification.SignatureAttachmentDeletion; DROP TABLE verification.SignatureSubmission; DROP TABLE verification.SignatureUploadAttempt; DELETE verification.SchemaMigration WHERE Version>=10");
             await f.Execute("""
                 CREATE TRIGGER verification_wi11_ddl_fault ON DATABASE FOR CREATE_TABLE AS
                 BEGIN
@@ -129,7 +129,7 @@ public sealed partial class SignatureUploadJournalTests
             await f.Execute("DROP TRIGGER IF EXISTS verification_wi11_ddl_fault ON DATABASE");
             await new SchemaMigrator(f.Database).ApplyAsync();
         }
-        Assert.Equal(15, await f.Scalar("SELECT MAX(Version) FROM verification.SchemaMigration"));
+        Assert.Equal(16, await f.Scalar("SELECT MAX(Version) FROM verification.SchemaMigration"));
         Assert.Equal(before, await f.SchoolState());
         Assert.Equal(ledger, await f.Scalar("SELECT * FROM verification.SchemaMigration WHERE Version<=9 ORDER BY Version FOR JSON PATH"));
         Assert.Equal(0, await f.Count());

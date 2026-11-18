@@ -28,6 +28,8 @@ public sealed class SqlNativeSignatureEvidenceVerifier : ISignatureEvidenceVerif
         if (observation.SubmittedRequirementRevision is null && observation.SubmissionReference is null)
             return observation.SourceRevision.StartsWith("native-source-change-v1:", StringComparison.Ordinal)
                 ? await VerifySourceChangeAsync(observation, school, cancellationToken)
+                : observation.SourceRevision.StartsWith("native-signature-delete-v1:", StringComparison.Ordinal)
+                ? await VerifyDeletedAttachmentAsync(observation, school, cancellationToken)
                 : observation.SourceRevision.StartsWith("native-source-check-v1:", StringComparison.Ordinal)
                 ? await VerifySourceCheckAsync(observation, school, cancellationToken)
                 : observation.SourceRevision.StartsWith("native-unlock-check-v1:", StringComparison.Ordinal)
@@ -90,6 +92,91 @@ public sealed class SqlNativeSignatureEvidenceVerifier : ISignatureEvidenceVerif
     }
     private sealed record Header(SignatureEvidenceObservation Observation, Guid Attempt, int Format, long Requirement,
         string SummaryEtag, byte[] Hash, VerificationActor Actor, DateTimeOffset CreatedAt);
+
+    private async Task<bool> VerifyDeletedAttachmentAsync(SignatureEvidenceObservation observation,
+        VerificationTarget school, CancellationToken cancellationToken)
+    {
+        const string prefix = "native-signature-delete-v1:";
+        if (!Guid.TryParseExact(observation.SourceRevision[prefix.Length..], "N", out var deletionId)
+            || deletionId == Guid.Empty) return false;
+        using var budget = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        budget.CancelAfter(dependencyTimeout);
+        try
+        {
+            await using var c = await database.OpenAsync(budget.Token);
+            await using var t = (SqlTransaction)await c.BeginTransactionAsync(IsolationLevel.Serializable, budget.Token);
+            using var query = new SqlCommand("""
+                SELECT e.ObservedRequirementRevision,e.SubmittedRequirementRevision,e.SubmissionReference,
+                    e.VerifiedAtUtc,e.SourceRevision,d.SubmissionId,d.AttachmentId,d.PreviousEvidenceId,
+                    d.RequirementRevision,d.FileSizeBytes,d.FileSha256,d.ActorIssuer,d.ActorSubject,d.LegacyUserKey,
+                    d.RequestId,d.CreatedAtUtc,d.ContentDeletedAtUtc,s.AttemptId,s.ActorIssuer,s.ActorSubject,
+                    s.LegacyUserKey,s.RequirementRevision,a.Operation,a.ResourceName,a.ActorIssuer,a.ActorSubject,
+                    a.LegacyUserKey,a.RequestId,a.OccurredAtUtc,a.Reason,
+                    p.ObservedRequirementRevision,p.SubmittedRequirementRevision,p.SourceRevision
+                FROM verification.SchoolSignatureEvidence e
+                JOIN verification.SignatureAttachmentDeletion d ON d.PeriodId=e.PeriodId AND d.SchoolId=e.SchoolId
+                    AND d.PendingEvidenceId=e.EvidenceId AND d.DeletionId=@deletion
+                JOIN verification.SignatureSubmission s ON s.PeriodId=d.PeriodId AND s.SchoolId=d.SchoolId
+                    AND s.SubmissionId=d.SubmissionId
+                JOIN verification.AuditEvent a ON a.AuditId=d.DeletionId
+                JOIN verification.SchoolSignatureEvidence p ON p.PeriodId=d.PeriodId AND p.SchoolId=d.SchoolId
+                    AND p.EvidenceId=d.PreviousEvidenceId
+                WHERE e.PeriodId=@period AND e.SchoolId=@school AND e.EvidenceId=@evidence
+                """, c, t);
+            query.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+            query.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+            query.Parameters.Add("@evidence", SqlDbType.UniqueIdentifier).Value = observation.EvidenceId;
+            query.Parameters.Add("@deletion", SqlDbType.UniqueIdentifier).Value = deletionId;
+            await using var r = await query.ExecuteReaderAsync(budget.Token);
+            if (!await r.ReadAsync(budget.Token)) return false;
+            var submission = r.GetGuid(5); var attachment = r.GetGuid(6); var prior = r.GetGuid(7);
+            var size = r.GetInt32(9); var hash = r.GetString(10); var actor = new VerificationActor(r.GetString(11), r.GetGuid(12), r.GetString(13));
+            var original = new VerificationActor(r.GetString(18), r.GetGuid(19), r.GetString(20));
+            var created = Utc(r.GetDateTime(15));
+            var previousSource = r.GetString(32);
+            var previousValid = prior == submission
+                ? r.GetInt64(30) == observation.ObservedRequirementRevision && !r.IsDBNull(31)
+                    && previousSource.StartsWith("native-signature-v1:", StringComparison.Ordinal)
+                : r.GetInt64(30) == observation.ObservedRequirementRevision && r.IsDBNull(31)
+                    && previousSource.StartsWith("native-signature-delete-v1:", StringComparison.Ordinal);
+            if (r.GetInt64(0) != observation.ObservedRequirementRevision || !r.IsDBNull(1) || !r.IsDBNull(2)
+                || Utc(r.GetDateTime(3)) != observation.VerifiedAt || r.GetString(4) != observation.SourceRevision
+                || r.GetInt64(8) != observation.ObservedRequirementRevision || size <= 0 || hash.Length != 64
+                || actor.Subject == Guid.Empty || string.IsNullOrWhiteSpace(actor.Issuer)
+                || string.IsNullOrWhiteSpace(actor.LegacyUserKey) || created != observation.VerifiedAt
+                || !r.IsDBNull(16) && Utc(r.GetDateTime(16)) < created
+                || r.GetInt64(21) != observation.ObservedRequirementRevision
+                || r.GetString(22) != "DeleteSignatureAttachment" || r.GetString(23) != school.Name
+                || r.GetString(24) != actor.Issuer || r.GetGuid(25) != actor.Subject
+                || r.GetString(26) != actor.LegacyUserKey || r.GetGuid(27) != r.GetGuid(14)
+                || Utc(r.GetDateTime(28)) != created || !previousValid) return false;
+            var reason = r.GetString(29);
+            try
+            {
+                using var parsed = JsonDocument.Parse(reason);
+                var value = parsed.RootElement;
+                if (value.GetProperty("formatVersion").GetInt32() != 1
+                    || value.GetProperty("submissionId").GetGuid() != submission
+                    || value.GetProperty("attachmentId").GetGuid() != attachment
+                    || value.GetProperty("pendingEvidenceId").GetGuid() != observation.EvidenceId
+                    || value.GetProperty("fileSizeBytes").GetInt32() != size
+                    || value.GetProperty("fileSha256").GetString() != hash) return false;
+            }
+            catch (Exception e) when (e is JsonException or KeyNotFoundException or InvalidOperationException or FormatException)
+            { return false; }
+            var attempt = r.GetGuid(17);
+            await r.DisposeAsync();
+            var prepared = await SqlSignatureUploadJournal.LoadForVerificationAsync(c, t, original, school,
+                attempt, budget.Token);
+            return prepared is not null && prepared.Value.Attempt.Files.Count(x => x.Id == attachment
+                && x.File.SizeBytes == size && x.File.Sha256 == hash) == 1;
+        }
+        catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested) { return false; }
+        catch (SqlException) when (budget.IsCancellationRequested)
+        { cancellationToken.ThrowIfCancellationRequested(); return false; }
+        catch (SqlException e) when (e.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20))
+        { cancellationToken.ThrowIfCancellationRequested(); return false; }
+    }
 
     private async Task<bool> VerifySourceCheckAsync(SignatureEvidenceObservation observation,
         VerificationTarget school, CancellationToken cancellationToken)

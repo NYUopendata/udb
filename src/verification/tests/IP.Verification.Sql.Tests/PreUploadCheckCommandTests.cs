@@ -318,6 +318,7 @@ public sealed partial class PreUploadCheckCommandTests
         public async ValueTask DisposeAsync() => await Execute("""
             UPDATE verification.SchoolVerification SET CurrentApplicabilityRevision=NULL,CurrentSignatureEvidenceId=NULL WHERE PeriodId=@p;
             DELETE verification.UnlockGrant WHERE PeriodId=@p;
+            DELETE verification.SignatureAttachmentDeletion WHERE PeriodId=@p;
             DELETE verification.SignatureSubmission WHERE PeriodId=@p; DELETE verification.SignatureUploadAttempt WHERE PeriodId=@p;
             DELETE verification.SchoolSignatureEvidence WHERE PeriodId=@p;
             DELETE verification.SchoolApplicabilityMember WHERE PeriodId=@p; DELETE verification.SchoolApplicabilityRevision WHERE PeriodId=@p;

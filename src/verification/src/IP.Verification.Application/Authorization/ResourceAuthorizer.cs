@@ -67,7 +67,7 @@ public sealed class ResourceAuthorizer(IAccessGrantSource source)
         if (operation is VerificationOperation.ReadUnlockGrant or VerificationOperation.ListUnlockGrants
             && grant.Role == BusinessRole.DataProvider) return false;
         var schoolOnly = operation is VerificationOperation.BatchRespondReportChecks or VerificationOperation.RespondReportCheck or VerificationOperation.WithdrawReportCheck
-            or VerificationOperation.DownloadSignatureSummary or VerificationOperation.UploadSignature;
+            or VerificationOperation.DownloadSignatureSummary or VerificationOperation.UploadSignature or VerificationOperation.DeleteSignatureAttachment;
         if (schoolOnly && grant.Role != BusinessRole.School) return false;
         if (grant.Role == BusinessRole.School)
         {

@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 66,
+  "state_revision": 67,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T21:26:18.380089+00:00",
+  "updated_at": "2026-11-18T21:55:47.282707+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -965,14 +965,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-11-0013",
+    "active_round_id": "WI-11-0014",
     "active_work_item_id": "WI-11",
     "next_work_item_id": "WI-11",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "IMPLEMENT_DURABLE_SIGNATURE_ATTACHMENT_DELETION",
+      "kind": "IMPLEMENT_SIGNATURE_ATTACHMENT_DELETE_HTTP_AND_RECONCILIATION",
       "target": "WI-11",
-      "description": "建立刪檔先失效的持久交易與待清理工作，接入已驗證的實體清除能力、失敗重試和授權 HTTP；刪後進度應黃而非資料不可用。"
+      "description": "接入學校授權刪除 HTTP 入口；新增不依賴原請求的待清理對帳重試，驗證操作人權限、失敗回應、進度與刪檔紀錄。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2012,7 +2012,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0010.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0011.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0012.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-11-0013.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0013.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0014.json"
         ],
         "review_refs": []
       },
@@ -2040,7 +2041,8 @@
         "WI-11-0010",
         "WI-11-0011",
         "WI-11-0012",
-        "WI-11-0013"
+        "WI-11-0013",
+        "WI-11-0014"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -33682,8 +33684,8 @@
           "src/verification/src/IP.Verification.Infrastructure/LocalSignatureFileStore.cs",
           "src/verification/tests/IP.Verification.Api.Tests/LocalSignatureFileStoreTests.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "980d1a1c041ed35dc1368352afa8955a194319f5",
+        "reconciliation_status": "PASS"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/implementation-evidence/WI-11-0013.json",
@@ -33746,12 +33748,307 @@
           "sha256": "b437197f4ecc3254ae4c8220a33174a4d95ab4c0d2b02591270f296e4c40ccb4"
         }
       ]
+    },
+    {
+      "round_id": "WI-11-0014",
+      "kind": "IMPLEMENTATION",
+      "work_item_id": "WI-11",
+      "started_at": "2026-11-18T21:55:47.282707+00:00",
+      "finished_at": "2026-11-18T21:55:47.282707+00:00",
+      "start_head": "980d1a1c041ed35dc1368352afa8955a194319f5",
+      "work_outcome": "COMPLETED",
+      "summary": "單檔刪除先於 SQL 交易中持久失效並記待清理，再刪內容只留摘要與稽核；隔離 SQL 980 與一般 1935 回歸通過。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-10"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0013.json"
+        ],
+        "allowed_actions": [
+          "隔離 SQL forward migration",
+          "學校授權單檔刪除持久核心",
+          "測試修正與原碼封存"
+        ],
+        "blocked_actions": [
+          "正式資料庫寫入",
+          "對外宣告刪檔 API 已完成",
+          "WI-11 驗收通過宣稱"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "980d1a1c041ed35dc1368352afa8955a194319f5"
+        },
+        {
+          "id": "sql-build",
+          "status": "PASS",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "id": "focused-deletion",
+          "status": "PASS",
+          "passed": 3
+        },
+        {
+          "id": "general-regression",
+          "status": "PASS",
+          "passed": 1935
+        },
+        {
+          "id": "full-isolated-sql-regression",
+          "status": "PASS",
+          "passed": 980
+        },
+        {
+          "id": "test-source-archive",
+          "status": "PASS",
+          "original_files": 11
+        },
+        {
+          "id": "formal-identity-storage-and-business-acceptance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-11-0014",
+        "expected_parent": "980d1a1c041ed35dc1368352afa8955a194319f5",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0014.json",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/BatchJournalMigrationTests.cs.before-revision.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/ConfigUpdateMigrationTests.cs.before-revision.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/PreUploadCheckCommandTests.SignatureSubmission.cs.before-revision.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/PreUploadCheckCommandTests.cs.before-revision.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/ProgressMigrationTests.cs.before-revision.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/ReminderJournalMigrationTests.cs.before-revision.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/SchemaMigrationTests.cs.before-revision.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/SchoolRosterMigrationTests.cs.before-revision.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/SignatureUploadJournalTests.cs.before-revision.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/SourceChangeReceiptMigrationTests.cs.before-revision.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/SubmissionHistoryMigrationTests.cs.before-revision.cs",
+          "external/as-is-candidates/verification/state.json",
+          "src/verification/src/IP.Verification.Application/Authorization/AccessModels.cs",
+          "src/verification/src/IP.Verification.Application/Authorization/ResourceAuthorizer.cs",
+          "src/verification/src/IP.Verification.Application/Authorization/VerificationTarget.cs",
+          "src/verification/src/IP.Verification.Application/Persistence/SignatureAttachmentDeletion.cs",
+          "src/verification/src/IP.Verification.Infrastructure/Migrations/016-signature-attachment-deletion.sql",
+          "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlNativeSignatureEvidenceVerifier.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlSignatureAttachmentDeletionRepository.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/ConfigUpdateMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentDeletion.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/ReminderJournalMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SourceChangeReceiptMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SubmissionHistoryMigrationTests.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-11-0014.json",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/BatchJournalMigrationTests.cs.before-revision.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/ConfigUpdateMigrationTests.cs.before-revision.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/PreUploadCheckCommandTests.SignatureSubmission.cs.before-revision.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/PreUploadCheckCommandTests.cs.before-revision.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/ProgressMigrationTests.cs.before-revision.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/ReminderJournalMigrationTests.cs.before-revision.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/SchemaMigrationTests.cs.before-revision.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/SchoolRosterMigrationTests.cs.before-revision.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/SignatureUploadJournalTests.cs.before-revision.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/SourceChangeReceiptMigrationTests.cs.before-revision.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/SubmissionHistoryMigrationTests.cs.before-revision.cs",
+        "external/as-is-candidates/verification/state.json",
+        "src/verification/src/IP.Verification.Application/Authorization/AccessModels.cs",
+        "src/verification/src/IP.Verification.Application/Authorization/ResourceAuthorizer.cs",
+        "src/verification/src/IP.Verification.Application/Authorization/VerificationTarget.cs",
+        "src/verification/src/IP.Verification.Application/Persistence/SignatureAttachmentDeletion.cs",
+        "src/verification/src/IP.Verification.Infrastructure/Migrations/016-signature-attachment-deletion.sql",
+        "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlNativeSignatureEvidenceVerifier.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlSignatureAttachmentDeletionRepository.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/ConfigUpdateMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentDeletion.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/ReminderJournalMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SourceChangeReceiptMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SubmissionHistoryMigrationTests.cs"
+      ],
+      "previous_goal_turn_classification": "PROGRESS_USER_STEERING_IMPLEMENTATION",
+      "pending_clarifications": [
+        "未刪除歷史附件的保留期限與可讀角色／學校範圍"
+      ],
+      "work_finished_at": "2026-11-18T21:55:47.282707+00:00",
+      "remaining_work": [
+        "學校授權刪除 HTTP 入口與獨立待清理對帳工作尚未接入",
+        "檢核修改使核章失效及並行案例尚未實作",
+        "正式儲存與身分驗收、獨立複核 NOT_RUN"
+      ],
+      "next_action": "WI-11 接入刪檔 HTTP 與 pending cleanup 對帳；保留本輪已通過的先失效與刪內容能力。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-11-0014.json",
+          "sha256": "26889a5f5a00fde4a52bb3f3937f648a92e486f526d5842995acb64721c5ded0"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/BatchJournalMigrationTests.cs.before-revision.cs",
+          "sha256": "402ed5b3ae876e86897f985ca0f6fac0edb01699bab8197f15e4ee213978666d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/ConfigUpdateMigrationTests.cs.before-revision.cs",
+          "sha256": "81764f1f26476fd600e77497f3573ff2e458b47ca34479bbcbf12d0c4d763f39"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/PreUploadCheckCommandTests.SignatureSubmission.cs.before-revision.cs",
+          "sha256": "e678cc24cd95100820757fb02f2ef3c56584c40b11b3fcdff4d84460653e19bc"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/PreUploadCheckCommandTests.cs.before-revision.cs",
+          "sha256": "4d264fdf916df22fd02e0a99ec6f3cf0f30a3b18d0a5833ab1a53037898a748e"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/ProgressMigrationTests.cs.before-revision.cs",
+          "sha256": "236920045c8c69cc86750f9aa93bd125503f98ed1092028588b34822d9dd8fa1"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/README.md",
+          "sha256": "6b6427447d1fbf7b2f754faa35798f4be5194634b0c06f82bdf6e5b99438fe7b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/ReminderJournalMigrationTests.cs.before-revision.cs",
+          "sha256": "b63fe994e0e9ed506fd4a132f3776c808750c6262848d4dabb2dd4d95cd0a8ae"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/SchemaMigrationTests.cs.before-revision.cs",
+          "sha256": "f9550a05fdd3618c06dc12a303ad7fe83485f9a27310f36edf81aceb94652fec"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/SchoolRosterMigrationTests.cs.before-revision.cs",
+          "sha256": "bb952d73bbc7d7dab96024a41672f6beec5e9bdc640a4c45c7f363a9cbe92661"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/SignatureUploadJournalTests.cs.before-revision.cs",
+          "sha256": "ac19e93d70c16022f5a2b76c35cf59deca62a7309692494172460fbaff203990"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/SourceChangeReceiptMigrationTests.cs.before-revision.cs",
+          "sha256": "409131427fc43f192e684cb338cca14be73e44a8e70ff55033dbb88e80492c03"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0014/SubmissionHistoryMigrationTests.cs.before-revision.cs",
+          "sha256": "6e9a65ac864c1561e376e532819530b5aa464b5d6a3e852c205b362899bef3cb"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/Authorization/AccessModels.cs",
+          "sha256": "4ec356765dbc090d8f85a7926d39bc1a8d8133c53da8349b4ee089bfd7e239e2"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/Authorization/ResourceAuthorizer.cs",
+          "sha256": "5068a1b81ea7546ab8841f12b1e809bdae3e77e0c8d57c9d3ac2ef6f92b0ca84"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/Authorization/VerificationTarget.cs",
+          "sha256": "498a1cf58554e8e979403f3dcac57afa15e0b0e30574861d1ea707e7bcfa4c8d"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/Persistence/SignatureAttachmentDeletion.cs",
+          "sha256": "77a3de060560c33aa8ded9698cf5b02555373b9164c4714676c5a91db6e72388"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/Migrations/016-signature-attachment-deletion.sql",
+          "sha256": "3ed329ec46b020104cc9b1a6a5e20380120880e92987eb760fc6b12d39d979d4"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+          "sha256": "2c9675d06a01853e3cf861173dfcdc555401b4efcc4d242cb1f6bcc03f187546"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlNativeSignatureEvidenceVerifier.cs",
+          "sha256": "d3784cf890498e7fe56b8f381ffe0f8ede5cc4bc41f4b035c15b04558822bdad"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureAttachmentDeletionRepository.cs",
+          "sha256": "a79708534c4ef610f5174fc40f57b01e483d4910811a2a5883ec35320be1b6d6"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+          "sha256": "873c9f3b252623b3bbe778a5cd652a6d205052d1636eb4b111a6db1eee17e379"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/ConfigUpdateMigrationTests.cs",
+          "sha256": "d581629ecbac09da0358f6d439a93ff2cd25591f778a7d353ca358bbde44148d"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentDeletion.cs",
+          "sha256": "b15db9781912ab6cbde3d5597e2ec1f56d02bdb6e6d92acd4fdd2fe473ee8c7e"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+          "sha256": "632a9a2825a67692bfd54b4784c1bbc9a798b6e786a263a7f26d452651a3b51b"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+          "sha256": "0aec2e13f58546b9786eb12dc69e25bd66983323088c8c1c20935e7600a3f796"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs",
+          "sha256": "302baf5d3c968a95f63b75c286422493cce093584523ee547d218f46c63c77b4"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/ReminderJournalMigrationTests.cs",
+          "sha256": "caede90850138f732c1c1c0aa20bb8df182eeb3f7b4dc627f0d72b5e55a94131"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+          "sha256": "82910e4fb611615f5551ae72b9ebb3f985c35cbb740e4ad7c96215bda59ddd18"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs",
+          "sha256": "6f1edfbd6d988f72acdebea0db6f8a42a60bfc84716936f72980a491697b4131"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+          "sha256": "f5073d038af209339a355298adc2e47bb4c80166919d2307a11a5628a74dc803"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SourceChangeReceiptMigrationTests.cs",
+          "sha256": "1fe5996cd9003a09141643836210b5c67ba5402cc4341d037541787968334519"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SubmissionHistoryMigrationTests.cs",
+          "sha256": "7cd827841fdd1ccfa84848914962c746a3cb70017abb2014788d3a2faa75cc5a"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "8e13d62deff1253f1c3083dedba40dac0bc0d5cb",
+    "sha": "980d1a1c041ed35dc1368352afa8955a194319f5",
     "kind": "round",
-    "round_id": "WI-11-0012"
+    "round_id": "WI-11-0013"
   },
   "completion": {
     "goal_complete": false,
@@ -33856,10 +34153,11 @@
       "status": "BACKFILLED_SPEC_ONLY",
       "applied_round": "WI-11-0011",
       "evidence_ref": "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
-      "implementation_status": "PARTIAL_REUPLOAD_AND_STORAGE_DELETE_PRIMITIVE",
+      "implementation_status": "PARTIAL_REUPLOAD_STORAGE_DELETE_AND_DURABLE_DELETE_CORE",
       "implementation_rounds": [
         "WI-11-0012",
-        "WI-11-0013"
+        "WI-11-0013",
+        "WI-11-0014"
       ]
     }
   ]
