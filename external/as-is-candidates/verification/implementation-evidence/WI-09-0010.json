@@ -1,0 +1,844 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-09-0010",
+  "recorded_at": "2026-11-18T11:22:10.090129+00:00",
+  "evidence_level": "PRODUCT_HTTP_DI_HOST_LIFECYCLE_WITH_SYNTHETIC_IDENTITY_AND_GUARDED_REAL_SQL",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/batch-execution-host.md",
+      "sha256": "94eea395cf87651312fc21066951b5b488308bbed8471c9d09f59285ab9fde06"
+    },
+    {
+      "path": "src/verification/contracts/batch-operation-http.md",
+      "sha256": "ed8dda7a5e3d09f6e35bae07e41d94eaed2955a79e97684a7b56708d47739654"
+    },
+    {
+      "path": "src/verification/contracts/batch-operation.openapi.json",
+      "sha256": "1c569e8af6e80687c5d2b68fe80161f36e55a8972ae099aeeab976ffaefd6ae2"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Persistence/BatchWork.cs",
+      "sha256": "26853172215c88a7134a42cd40f9436bc5173155562ddfb80d992ca5df78cbbc"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Authorization/BatchActorResolver.cs",
+      "sha256": "ae7222e6b399240f4be1f466f76da4a48c6f053ae04f659cf614d69102c88534"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlBatchWorkSource.cs",
+      "sha256": "5d6fe773d78fbb4ea3919921f87fdb3843697e6751cd93e1ca18f7bd34499d72"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/BatchExecutionRegistration.cs",
+      "sha256": "71672cac5250f0bd38d4a0c14ec2b4e4c9cbfca7259b56542e1fe5d25e73a257"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/BatchExecutionHost.cs",
+      "sha256": "4a644c7a49f59f101b3ee4bcbbea4be2e3dc1e566c7321264ca08de2d0ea9ed3"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Controllers/BatchRespondController.cs",
+      "sha256": "f814b247640b6091bb9d407741831e21a15cb2179885d6c5bf638e1f81f2a475"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Transport/ApiErrors.cs",
+      "sha256": "141c3934b1e7915f0b5b25d48c552110238520ee7894e84868c007383c090314"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Program.cs",
+      "sha256": "27b5fd48fe19bb429326fa46d21bf0749468fbb0a30940c591d1bace91ecf99a"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/BatchAdmissionApiTests.cs",
+      "sha256": "2307537c07cdff77134a209e6d00db2cb112407812bb4ffb76d053dbe1a88cc8"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchHostSqlTests.cs",
+      "sha256": "b92dc564d738841c48195987028db30e21782fb28c05f872e33fa4255d3eb0cd"
+    }
+  ],
+  "document_checks": {
+    "status": "PASS",
+    "bound_specification_hashes": 8,
+    "local_markdown_links": 8,
+    "work_item_ids_dependencies_unchanged": true,
+    "openapi_document_checks": {
+      "status": "PASS",
+      "scope": "OPENAPI_DOCUMENT_ONLY",
+      "documents": [
+        {
+          "document": "batch-operation.openapi.json",
+          "operations": [
+            "GetOperation",
+            "DeleteOperation",
+            "ListOperations",
+            "CancelOperation",
+            "WaitOperation",
+            "BatchRespondReportChecks"
+          ]
+        },
+        {
+          "document": "check-response-history.openapi.json",
+          "operations": [
+            "GetCheckResponse",
+            "ListCheckResponses"
+          ]
+        },
+        {
+          "document": "first-stage-read.openapi.json",
+          "operations": [
+            "ListSchoolVerifications",
+            "GetSchoolVerification",
+            "ListReportChecks",
+            "GetReportCheck"
+          ]
+        },
+        {
+          "document": "initial-school-assignment.openapi.json",
+          "operations": [
+            "InitializeSchoolVerifications"
+          ]
+        },
+        {
+          "document": "report-check-commands.openapi.json",
+          "operations": [
+            "RespondReportCheck",
+            "WithdrawReportCheck"
+          ]
+        },
+        {
+          "document": "report-config-close.openapi.json",
+          "operations": [
+            "CloseReportConfig",
+            "GetReportConfig",
+            "UpdateReportConfig",
+            "CreateReportConfig",
+            "ListReportConfigs"
+          ]
+        },
+        {
+          "document": "stage.openapi.json",
+          "operations": [
+            "CreateVerificationStage",
+            "ListVerificationStages",
+            "GetVerificationStage"
+          ]
+        }
+      ],
+      "business_acceptance": "NOT_RUN"
+    },
+    "schema_v1_to_v9_hashes_unchanged": true,
+    "existing_admission_execution_and_read_cores_unchanged": true,
+    "remaining_harness_process_count": 0
+  },
+  "general_red": {
+    "command": "dotnet test src/verification/Verification.slnx --nologo --filter FullyQualifiedName~BatchAdmissionApiTests --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi09-0010-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 33,
+      "executed": 33,
+      "passed": 1,
+      "failed": 32,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "failed_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Current_parent_permission_precedes_body_and_storage(variant: \"read\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 403\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Structural_errors_reject_before_admission(variant: \"bad-name\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 400\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Current_parent_permission_precedes_body_and_storage(variant: \"inactive\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 403\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Disabled_execution_rejects_without_creating_orphaned_work",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 503\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Dependencies_return_safe_errors(fault: \"storage\", status: 503, reason: \"PERSISTENCE_UNAVAILABLE\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 503\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Current_parent_permission_precedes_body_and_storage(variant: \"other-parent\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 403\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Non_school_roles_cannot_submit_even_with_parent_grant(role: Workgroup)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 403\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Structural_errors_reject_before_admission(variant: \"empty\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 400\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Accepted_post_returns_pending_standard_operation_with_verified_actor_and_exact_selection",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 200\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Structural_errors_reject_before_admission(variant: \"duplicate\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 400\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Admission_failure_maps_without_fabricated_operation(result: DataUnavailable, status: 503, reason: \"BATCH_OPERATION_DATA_UNAVAILABLE\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 503\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Query_overrides_rejected(query: \"?requestId=spoof\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 400\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Query_overrides_rejected(query: \"?parent=other\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 400\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Enabled_worker_requires_explicit_valid_configuration_and_current_actor_adapter(invalid: \"interval\")",
+        "outcome": "Failed",
+        "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(Microsoft.Extensions.Options.OptionsValidationException)"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Non_school_roles_cannot_submit_even_with_parent_grant(role: DataProvider)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 403\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Body_actor_and_parent_do_not_override_verified_route_context",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 200\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Enabled_worker_requires_explicit_valid_configuration_and_current_actor_adapter(invalid: \"limit\")",
+        "outcome": "Failed",
+        "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(Microsoft.Extensions.Options.OptionsValidationException)"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Admission_failure_maps_without_fabricated_operation(result: RequestIdReused, status: 400, reason: \"REQUEST_ID_REUSED\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 400\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Confirmed_admission_survives_late_revocation_but_replay_requires_current_permission",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 200\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Admission_failure_maps_without_fabricated_operation(result: ParentNotFound, status: 404, reason: \"RESOURCE_NOT_FOUND\")",
+        "outcome": "Failed",
+        "error": "Assert.Contains() Failure: Filter not matched in collection\nCollection: [{\"reason\":\"ROUTE_NOT_FOUND\",\"domain\":\"verification.udb\",\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\"}, {\"locale\":\"zh-TW\",\"message\":\"找不到指定的 API 路由。\",\"@type\":\"type.googleapis.com/google.rpc.LocalizedMessage\"}]"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Enabled_worker_requires_explicit_valid_configuration_and_current_actor_adapter(invalid: \"resolver\")",
+        "outcome": "Failed",
+        "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(Microsoft.Extensions.Options.OptionsValidationException)"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Current_parent_permission_precedes_body_and_storage(variant: \"none\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 403\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Enabled_worker_requires_explicit_valid_configuration_and_current_actor_adapter(invalid: \"storage\")",
+        "outcome": "Failed",
+        "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(Microsoft.Extensions.Options.OptionsValidationException)"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Admission_failure_maps_without_fabricated_operation(result: InvalidRequest, status: 400, reason: \"REQUEST_INVALID\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 400\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Dependencies_return_safe_errors(fault: \"crash\", status: 500, reason: \"INTERNAL_ERROR\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 500\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Structural_errors_reject_before_admission(variant: \"cross-school\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 400\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Non_school_roles_cannot_submit_even_with_parent_grant(role: SystemAdministrator)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 403\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Dependencies_return_safe_errors(fault: \"access\", status: 503, reason: \"ACCESS_SOURCE_UNAVAILABLE\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 503\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Missing_item_business_fields_are_deferred_and_null_comment_is_normalized",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 200\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Current_parent_permission_precedes_body_and_storage(variant: \"ambiguous\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 403\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Query_overrides_rejected(query: \"?actor=spoof\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 400\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Structural_errors_reject_before_admission(variant: \"batch-id\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 400\nActual:   404"
+      }
+    ],
+    "reason": "Missing admission route and execution startup validation. 32 assertions fail, 1 existing anonymous-identity rejection already passes; build succeeds."
+  },
+  "sql_red": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi09-0010-sql-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 833,
+      "executed": 833,
+      "passed": 816,
+      "failed": 17,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "failed_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchHost_untrusted_or_unavailable_current_actor_defers_then_recovers(fault: \"unavailable\")",
+        "outcome": "Failed",
+        "error": "Batch host did not reach the expected durable state."
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchDiscovery_bounded_cursor_bypasses_corruption_without_writes_or_skipping_later_valid_work",
+        "outcome": "Failed",
+        "error": "IP.Verification.Application.VerificationPersistenceUnavailableException : Verification persistence is unavailable."
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchHost_untrusted_or_unavailable_current_actor_defers_then_recovers(fault: \"subject\")",
+        "outcome": "Failed",
+        "error": "Batch host did not reach the expected durable state."
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchHost_http_admission_executes_and_replay_preserves_original_operation",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: OK\nActual:   NotFound"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchHost_shutdown_after_commit_then_withdraw_and_new_host_rechecks_remaining(change: \"parent-grant\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: OK\nActual:   NotFound"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchHost_shutdown_after_commit_then_withdraw_and_new_host_rechecks_remaining(change: \"item-grant\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: OK\nActual:   NotFound"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchDiscovery_requires_bounded_positive_limit(limit: 0)",
+        "outcome": "Failed",
+        "error": "Assert.Throws() Failure: Exception type was not an exact match\nExpected: typeof(System.ArgumentException)\nActual:   typeof(IP.Verification.Application.VerificationPersistenceUnavailableException)\n---- IP.Verification.Application.VerificationPersistenceUnavailableException : Verification persistence is unavailable."
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchHost_shutdown_after_commit_then_withdraw_and_new_host_rechecks_remaining(change: \"remap\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: OK\nActual:   NotFound"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchHost_shutdown_after_commit_then_withdraw_and_new_host_rechecks_remaining(change: \"resume\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: OK\nActual:   NotFound"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchHost_fourth_storage_failure_returns_nine_successes_and_failed_only_repair",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: OK\nActual:   NotFound"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchHost_untrusted_or_unavailable_current_actor_defers_then_recovers(fault: \"inactive\")",
+        "outcome": "Failed",
+        "error": "Batch host did not reach the expected durable state."
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchHost_untrusted_or_unavailable_current_actor_defers_then_recovers(fault: \"empty-key\")",
+        "outcome": "Failed",
+        "error": "Batch host did not reach the expected durable state."
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchHost_shutdown_after_commit_then_withdraw_and_new_host_rechecks_remaining(change: \"deadline\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: OK\nActual:   NotFound"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchHost_untrusted_or_unavailable_current_actor_defers_then_recovers(fault: \"issuer\")",
+        "outcome": "Failed",
+        "error": "Batch host did not reach the expected durable state."
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchHost_unknown_running_is_retained_while_pending_sibling_completes",
+        "outcome": "Failed",
+        "error": "Batch host did not reach the expected durable state."
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchDiscovery_requires_bounded_positive_limit(limit: -1)",
+        "outcome": "Failed",
+        "error": "Assert.Throws() Failure: Exception type was not an exact match\nExpected: typeof(System.ArgumentException)\nActual:   typeof(IP.Verification.Application.VerificationPersistenceUnavailableException)\n---- IP.Verification.Application.VerificationPersistenceUnavailableException : Verification persistence is unavailable."
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchHost_two_hosts_execute_each_item_once",
+        "outcome": "Failed",
+        "error": "Batch host did not reach the expected durable state."
+      }
+    ],
+    "reason": "17 new SQL/HTTP host scenarios fail on missing route, worker or discovery scaffold. All 816 prior SQL cases pass."
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "general_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --no-build --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi09-0010-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 1776,
+      "executed": 1776,
+      "passed": 1776,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Structural_errors_reject_before_admission(variant: \"duplicate\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Current_parent_permission_precedes_body_and_storage(variant: \"inactive\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Admission_failure_maps_without_fabricated_operation(result: DataUnavailable, status: 503, reason: \"BATCH_OPERATION_DATA_UNAVAILABLE\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Non_school_roles_cannot_submit_even_with_parent_grant(role: Workgroup)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Dependencies_return_safe_errors(fault: \"storage\", status: 503, reason: \"PERSISTENCE_UNAVAILABLE\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Query_overrides_rejected(query: \"?actor=spoof\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Current_parent_permission_precedes_body_and_storage(variant: \"other-parent\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Enabled_worker_requires_explicit_valid_configuration_and_current_actor_adapter(invalid: \"resolver\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Enabled_worker_requires_explicit_valid_configuration_and_current_actor_adapter(invalid: \"limit\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Accepted_post_returns_pending_standard_operation_with_verified_actor_and_exact_selection",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Admission_failure_maps_without_fabricated_operation(result: ParentNotFound, status: 404, reason: \"RESOURCE_NOT_FOUND\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Non_school_roles_cannot_submit_even_with_parent_grant(role: DataProvider)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Enabled_worker_requires_explicit_valid_configuration_and_current_actor_adapter(invalid: \"storage\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Body_actor_and_parent_do_not_override_verified_route_context",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Structural_errors_reject_before_admission(variant: \"empty\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Admission_failure_maps_without_fabricated_operation(result: RequestIdReused, status: 400, reason: \"REQUEST_ID_REUSED\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Dependencies_return_safe_errors(fault: \"access\", status: 503, reason: \"ACCESS_SOURCE_UNAVAILABLE\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Current_parent_permission_precedes_body_and_storage(variant: \"read\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Query_overrides_rejected(query: \"?parent=other\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Missing_item_business_fields_are_deferred_and_null_comment_is_normalized",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Dependencies_return_safe_errors(fault: \"crash\", status: 500, reason: \"INTERNAL_ERROR\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Current_parent_permission_precedes_body_and_storage(variant: \"none\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Disabled_execution_rejects_without_creating_orphaned_work",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Anonymous_never_reaches_source_or_admission",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Structural_errors_reject_before_admission(variant: \"cross-school\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Structural_errors_reject_before_admission(variant: \"batch-id\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Structural_errors_reject_before_admission(variant: \"bad-name\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Current_parent_permission_precedes_body_and_storage(variant: \"ambiguous\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Confirmed_admission_survives_late_revocation_but_replay_requires_current_permission",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Non_school_roles_cannot_submit_even_with_parent_grant(role: SystemAdministrator)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Query_overrides_rejected(query: \"?requestId=spoof\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Enabled_worker_requires_explicit_valid_configuration_and_current_actor_adapter(invalid: \"interval\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchAdmissionApiTests.Admission_failure_maps_without_fabricated_operation(result: InvalidRequest, status: 400, reason: \"REQUEST_INVALID\")",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ]
+  },
+  "sql_green": {
+    "command": "VERIFICATION_PROCESS_EVIDENCE_DIR=/tmp/verification-wi09-0010-process-green DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi09-0010-sql-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 833,
+      "executed": 833,
+      "passed": 833,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchHost_http_admission_executes_and_replay_preserves_original_operation",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchHost_two_hosts_execute_each_item_once",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchHost_unknown_running_is_retained_while_pending_sibling_completes",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchHost_shutdown_after_commit_then_withdraw_and_new_host_rechecks_remaining(change: \"remap\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchHost_shutdown_after_commit_then_withdraw_and_new_host_rechecks_remaining(change: \"parent-grant\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchHost_untrusted_or_unavailable_current_actor_defers_then_recovers(fault: \"unavailable\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchHost_untrusted_or_unavailable_current_actor_defers_then_recovers(fault: \"subject\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchHost_shutdown_after_commit_then_withdraw_and_new_host_rechecks_remaining(change: \"resume\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchDiscovery_requires_bounded_positive_limit(limit: 0)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchDiscovery_requires_bounded_positive_limit(limit: -1)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchHost_untrusted_or_unavailable_current_actor_defers_then_recovers(fault: \"inactive\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchHost_fourth_storage_failure_returns_nine_successes_and_failed_only_repair",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchHost_shutdown_after_commit_then_withdraw_and_new_host_rechecks_remaining(change: \"deadline\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchHost_shutdown_after_commit_then_withdraw_and_new_host_rechecks_remaining(change: \"item-grant\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchHost_untrusted_or_unavailable_current_actor_defers_then_recovers(fault: \"issuer\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchHost_untrusted_or_unavailable_current_actor_defers_then_recovers(fault: \"empty-key\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchDiscovery_bounded_cursor_bypasses_corruption_without_writes_or_skipping_later_valid_work",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ],
+    "assertions": [
+      "Actual HTTP admission returns a durable Operation and host executes it; retained replay preserves original operation and side effects.",
+      "Actual fourth-item SQL50000 yields 9 successes, 1 failure, 0 pending; original indices retained, failed-only new batch repairs current item.",
+      "Stop host after real first commit, withdraw that check, recreate host: terminal result remains historical and is never redone; remaining item uses current grants, deadline and remapped key.",
+      "Inactive/unavailable/mismatched resolver defers without writes then resumes after restoration.",
+      "Two product hosts share the journal without duplicate effects; unknown Running is retained while a Pending sibling completes.",
+      "Bounded scan advances past corrupt journal without mutating it; positive scan limit enforced."
+    ]
+  },
+  "previous_process_recovery_regression": {
+    "status": "PASS_ISOLATED",
+    "process_records": 20,
+    "deliberate_kills": 8,
+    "cleanup_kills": 0,
+    "remaining_processes": 0,
+    "scope": "Unchanged WI-09-0007 true OS process cases rerun; distinct from new in-process WebApplicationFactory lifecycle tests."
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "AuditEvent": 0,
+      "BatchRespondItem": 0,
+      "BatchRespondOperation": 0,
+      "CheckResponseHistory": 0,
+      "IdempotencyRecord": 0,
+      "PeriodSchoolRoster": 0,
+      "PeriodSchoolRosterMember": 0,
+      "PeriodSchoolRosterRevision": 0,
+      "ReportCheck": 0,
+      "ReportConfig": 0,
+      "SchemaMigration": 9,
+      "SchoolApplicabilityMember": 0,
+      "SchoolApplicabilityRevision": 0,
+      "SchoolSignatureEvidence": 0,
+      "SchoolVerification": 0,
+      "VerificationStage": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      },
+      {
+        "version": 5,
+        "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+        "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+      },
+      {
+        "version": 6,
+        "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+        "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+      },
+      {
+        "version": 7,
+        "script_sha256": "E6E066BC86C013C9FF0205733B381CC34A9AF5FBA9D537B18056F09A5992CFCB",
+        "schema_sha256": "9337E5FA8B9DEDDB20EFA64FA484E8943D987A2E4ABBE04FB93D494571356390"
+      },
+      {
+        "version": 8,
+        "script_sha256": "F55EE80067ACBA43E48B709ECF6E7054101BC4D2CD74CDDDB6EAAD8EB1BD902A",
+        "schema_sha256": "2044DA4D64D7237035B0BD1CE0B6CA786DCAB504140E7AFDBD929E90B2149CB0"
+      },
+      {
+        "version": 9,
+        "script_sha256": "33F37E5A2C1C39C07C6869453B17D7801ED1BB19E000887DE3680E7A64A1D9F8",
+        "schema_sha256": "3C62243DF072CA6C5D54D0FD553D066D98EE5902A2DAFB9B0180182DFF8BB66A"
+      }
+    ]
+  },
+  "limitations": [
+    "本輪新增批次受理HTTP與持久帳本掃描host，需明示設定及可信IBatchActorResolver；沒有正式resolver預設實作或放行fallback。未啟用POST拒絕，不建立待辦。",
+    "一般33新案例有效RED32失敗1已通過；SQL17新案例均有效RED，既有816全通過。缺少路由／host與探索骨架為失敗原因，非編譯錯誤。",
+    "host生命週期測試使用同測試程序的WebApplicationFactory停止／重建；不宣稱HTTP host OS kill，也不是COMMIT ack網路封包丟失。前輪真實子程序恢復證據另有回歸。",
+    "重啟前先完整帳本與校期鎖對帳；終態不重做，持久Running保持未知。候選搜尋不代表授權，執行重新驗目前主體與資源權限。",
+    "目前身分無法確認／已停用或校期撤權會保留Pending；本輪無人工對帳／告警UI、容量SLO或保留清除排程。",
+    "測試為實際產品Program／DI／HTTP／Application與guarded SQL，但JWT、session、current actor resolver及grant為synthetic；正式IdentityServer與授權來源未驗。",
+    "核章後完整整合、實際業務驗收、獨立複核仍NOT_RUN。schema v9未變，現行DB未存取、未push。"
+  ],
+  "batch_admission_http_and_host_lifecycle": "PASS_ISOLATED",
+  "http_host_os_kill": "NOT_RUN",
+  "commit_ack_network_fault": "NOT_RUN",
+  "formal_identityserver_actor_resolver_and_access_source": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_accessed": false,
+  "push_performed": false
+}

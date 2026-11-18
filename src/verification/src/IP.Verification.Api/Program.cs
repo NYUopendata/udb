@@ -11,6 +11,7 @@ builder.Services.AddVerificationPersistence();
 builder.Services.AddConfigurationLists();
 builder.Services.AddSchoolProgress();
 builder.Services.AddBatchOperations();
+builder.Services.AddBatchExecution();
 builder.Services.AddInitialSchoolAssignments();
 builder.Services.AddControllers().ConfigureApiBehaviorOptions(options =>
 {

@@ -1,6 +1,6 @@
 # WI-09 標準 Operation 查詢
 
-本輪接合 [批次 Application](batch-respond-application.md) 與 SQL 完整帳本讀取，提供 GetOperation 與 ListOperations。批次受理 HTTP、host 執行／恢復後續接續；目前未提供受理入口，不把已建立帳本等同正在由 host 執行。
+本輪提供批次受理 HTTP、GetOperation 與 ListOperations，接合 [批次 Application](batch-respond-application.md) 與 SQL 完整帳本。[執行 host 契約](batch-execution-host.md) 說明明示啟用、目前原主體解析與持久恢復責任。
 
 ## 標準與序列化
 
@@ -51,8 +51,8 @@ GET `/v1/verificationPeriods/{period}/schoolVerifications/{school}/operations` �
 
 ## DI 與驗證邊界
 
-`VerificationBatch:Mode=Enabled` 與正整數 MaximumItems，加既有 VerificationPersistence:IsolatedSql、guarded connection／machine／正值 IdempotencyRetentionSeconds，接合 SqlBatchRespondRepository。未設定時拒絕為 PERSISTENCE_UNAVAILABLE。MaximumItems／保留期限沿用 repository admission policy 契約；Get 不套用新上限或變更既有保留時間。測試的 10／300 秒僅 fixture 設定，非正式業務值；本輪不開放 HTTP admission。
+`VerificationBatch:Mode=Enabled` 與正整數 MaximumItems，加既有 VerificationPersistence:IsolatedSql、guarded connection／machine／正值 IdempotencyRetentionSeconds，接合 SqlBatchRespondRepository。未設定時拒絕為 PERSISTENCE_UNAVAILABLE。MaximumItems／保留期限沿用 repository admission policy 契約；Get 不套用新上限或變更既有保留時間。測試的 10／300 秒僅 fixture 設定，非正式業務值。HTTP admission 另需有效 VerificationBatchExecution 設定及目前主體 resolver；未啟用回 BATCH_EXECUTION_UNAVAILABLE，不建立待辦。
 
 List 另需既有 VerificationLists 的明示預設／最大頁數、token lifetime 與 256-bit key；缺少分頁設定回 BATCH_OPERATION_LIST_UNAVAILABLE。容器 adapter 與正式部署邊界不變。
 
-[OpenAPI](batch-operation.openapi.json) 記錄本輪入口與標準形狀。一般 HTTP 測試使用現有 synthetic identity、grant／repository fixture；SQL 測試使用真實容器、實際 DI／Application／SQL、synthetic 身分與 grant。正式 IdentityServer／授權來源及 host 恢復尚未驗證；[真實子程序恢復](batch-process-recovery.md) 證據仍屬隔離範圍。資料庫 schema v9 未改。
+[OpenAPI](batch-operation.openapi.json) 記錄本輪入口與標準形狀。一般 HTTP 測試使用現有 synthetic identity、grant／repository fixture；SQL 測試使用真實容器、實際 DI／Application／SQL、synthetic 身分與 grant。正式 IdentityServer／授權來源尚未驗證；同測試程序內的 host 停止／重啟驗證見執行契約，不等同 HTTP host OS kill；[真實子程序恢復](batch-process-recovery.md) 證據仍屬隔離範圍。資料庫 schema v9 未改。
