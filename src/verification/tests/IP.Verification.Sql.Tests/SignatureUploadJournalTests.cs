@@ -7,7 +7,7 @@ using Microsoft.Data.SqlClient;
 
 namespace IP.Verification.Sql.Tests;
 
-public sealed class SignatureUploadJournalTests
+public sealed partial class SignatureUploadJournalTests
 {
     [Fact]
     public async Task Committed_manifest_survives_new_repository_and_binds_actual_files_without_completing_school()
@@ -157,6 +157,6 @@ public sealed class SignatureUploadJournalTests
         { await using var c = await Database.OpenAsync(); using var cmd = new SqlCommand(sql, c); if (sql.Contains("@period", StringComparison.Ordinal)) cmd.Parameters.AddWithValue("@period", Period); return await cmd.ExecuteScalarAsync(); }
         public async Task<int> Count() => (int)(await Scalar("SELECT COUNT(*) FROM verification.SignatureUploadAttempt WHERE PeriodId=@period"))!;
         public async Task<string> SchoolState() => (string)(await Scalar("SELECT * FROM verification.SchoolVerification WHERE PeriodId=@period ORDER BY SchoolId FOR JSON PATH,INCLUDE_NULL_VALUES"))!;
-        public async ValueTask DisposeAsync() => await Execute("DELETE verification.SignatureUploadAttempt WHERE PeriodId=@period; DELETE verification.SchoolVerification WHERE PeriodId=@period");
+        public async ValueTask DisposeAsync() => await Execute("DELETE verification.AuditEvent WHERE Operation='StoreSignatureFiles' AND RequestId IN(SELECT AttemptId FROM verification.SignatureUploadAttempt WHERE PeriodId=@period); DELETE verification.SignatureUploadAttempt WHERE PeriodId=@period; DELETE verification.SchoolVerification WHERE PeriodId=@period");
     }
 }

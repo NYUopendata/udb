@@ -10,7 +10,7 @@ using Microsoft.Data.SqlClient;
 
 namespace IP.Verification.Infrastructure;
 
-public sealed class SqlSignatureUploadJournal(IsolatedSqlDatabase database) : ISignatureUploadJournal
+public sealed partial class SqlSignatureUploadJournal(IsolatedSqlDatabase database) : ISignatureUploadJournal
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)
         { UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow };

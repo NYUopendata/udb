@@ -33,4 +33,4 @@ AttemptId是**內部**恢復識別，不是把公開API的可選requestId改成�
 
 [測試](../tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs)涵蓋SQL清單與真實隔離檔案的對應、同識別並行準備、異內容拒絕、跨主體／學校拒絕、清單損毀、INSERT故障回滾及v9前向升級失敗後恢復。這些是產品內部入口與隔離依賴實測，沒有正式IdentityServer、HTTP上傳或獨立業務驗收。
 
-尚缺整組失敗補償、實際提交／鎖定與撤回競爭、公開requestId映射、修復／孤兒清理日誌、歷史讀權／保留及X05正式儲存證據。WI-11維持PARTIAL，AC03／AC09／AC23及獨立複核未完成。
+WI-11-0004已接合[整組保存與儲存觀察](signature-group-storage.md)：部分保存失敗保留清單與證據，同AttemptId重試並記錄結果；尚缺最終提交／鎖定與撤回競爭、公開requestId映射、修復／孤兒清理處置、歷史讀權／保留及X05正式儲存證據。WI-11維持PARTIAL，AC03／AC09／AC23及獨立複核未完成。

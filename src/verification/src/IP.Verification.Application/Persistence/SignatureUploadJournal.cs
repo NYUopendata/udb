@@ -19,6 +19,8 @@ public interface ISignatureUploadJournal
     // Current authorization and eligibility are required upstream; this only reserves immutable identities.
     // Await the committed reservation before writing any file. Preparation does not lock or complete a school.
     Task<SignatureUploadPrepareResult> PrepareAsync(VerificationActor actor, SignatureUploadPlan plan, CancellationToken cancellationToken);
+    Task<SignatureStorageRecordStatus> RecordStorageAsync(VerificationActor actor, PreparedSignatureUpload attempt,
+        SignatureStorageObservation observation, CancellationToken cancellationToken);
     Task<PreparedSignatureUpload?> FindAsync(VerificationActor actor, string schoolName, Guid attemptId, CancellationToken cancellationToken);
 }
 

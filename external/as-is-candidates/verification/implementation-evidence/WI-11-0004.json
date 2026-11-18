@@ -1,0 +1,428 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-11-0004",
+  "recorded_at": "2026-11-18T14:04:54.504778+00:00",
+  "evidence_level": "PRODUCT_INTERNAL_GROUP_STORAGE_WITH_REAL_ISOLATED_SQL_AND_FILE_IO",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/signature-group-storage.md",
+      "sha256": "fae41eef5c453429d751446fb6741cd0bbfe2cc46ea73c1f7070a1feb20dd244"
+    },
+    {
+      "path": "src/verification/contracts/signature-upload-journal.md",
+      "sha256": "fcdef372b126c2ae42ab11ff96991770f6949a5d8ecf19adf5a2a42a09c1f635"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Persistence/SignatureUploadJournal.cs",
+      "sha256": "7af1d4e99dab552caa1128fa3be9d167875783445a329cda259e0274c22b642d"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Persistence/SignatureStorageObservations.cs",
+      "sha256": "461b88e85236854b84b3f79f71ad285584b6a775ae6095718bd47c1827823fde"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/SignatureGroupStorageService.cs",
+      "sha256": "a16fef018b6b8cc34ce859032c10f41ec5ecd51f8c6e2be058a7ee4c7af209a0"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureUploadJournal.cs",
+      "sha256": "b5966ad878250eab17e6976f5f10a08c8d8cd028f237c59c1447eceac04b7c1b"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureUploadJournal.StorageObservations.cs",
+      "sha256": "08eec9c49c35d08d8d866b36fe9f019afad49da161a0981bf550f85ca684a3aa"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/SignatureGroupStorageTests.cs",
+      "sha256": "6623cbfd4625800a9e0edcf03e96825e5231db25be3eae57a1b79d3d0f63c685"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+      "sha256": "4689c2910ab95de130ab02cc427780db9814174b423139cf93b10f2cbe648eb9"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.Storage.cs",
+      "sha256": "b83d3c2cd6064a041470c1d653ebec7b7b5900fefae65d5f2a9b058d98ea0c7b"
+    }
+  ],
+  "behavior_red": {
+    "general": {
+      "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/tests/IP.Verification.Api.Tests/IP.Verification.Api.Tests.csproj --filter FullyQualifiedName~SignatureGroupStorageTests --logger \"trx;LogFileName=api.trx\" --results-directory /tmp/verification-wi11-0004-red",
+      "baseline": "Storage service returns InvalidRequest without effects.",
+      "exit_code": 1,
+      "counters": {
+        "total": 11,
+        "executed": 11,
+        "passed": 1,
+        "failed": 10,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "cases": [
+        {
+          "name": "IP.Verification.Api.Tests.SignatureGroupStorageTests.Journal_returning_another_scope_is_not_used_for_file_writes",
+          "outcome": "Failed",
+          "error": "Assert.Equal() Failure: Values differ\nExpected: JournalInvalid\nActual:   InvalidRequest"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SignatureGroupStorageTests.Unexpected_storage_error_is_recorded_without_converting_it_to_a_success",
+          "outcome": "Failed",
+          "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.InvalidOperationException)"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SignatureGroupStorageTests.Revocation_during_storage_prevents_returning_verified_attempt",
+          "outcome": "Failed",
+          "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   InvalidRequest"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SignatureGroupStorageTests.Mismatched_save_receipt_cannot_certify_the_expected_file",
+          "outcome": "Failed",
+          "error": "Assert.Equal() Failure: Values differ\nExpected: IntegrityMismatch\nActual:   InvalidRequest"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SignatureGroupStorageTests.Successful_save_receipts_still_require_readable_matching_bytes(corrupt: True, expected: IntegrityMismatch)",
+          "outcome": "Failed",
+          "error": "Assert.Equal() Failure: Values differ\nExpected: IntegrityMismatch\nActual:   InvalidRequest"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SignatureGroupStorageTests.Content_is_frozen_before_journal_io_and_all_files_are_read_back_before_verified_result",
+          "outcome": "Failed",
+          "error": "Assert.Equal() Failure: Values differ\nExpected: FilesVerified\nActual:   InvalidRequest"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SignatureGroupStorageTests.Successful_save_receipts_still_require_readable_matching_bytes(corrupt: False, expected: FileUnavailable)",
+          "outcome": "Failed",
+          "error": "Assert.Equal() Failure: Values differ\nExpected: FileUnavailable\nActual:   InvalidRequest"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SignatureGroupStorageTests.Cancellation_is_recorded_with_a_separate_bounded_token_then_propagated",
+          "outcome": "Failed",
+          "error": "Assert.ThrowsAny() Failure: No exception was thrown\nExpected: typeof(System.OperationCanceledException)"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SignatureGroupStorageTests.Lost_observation_persistence_never_returns_verified_even_when_all_files_exist",
+          "outcome": "Failed",
+          "error": "Assert.Equal() Failure: Values differ\nExpected: JournalUnavailable\nActual:   InvalidRequest"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SignatureGroupStorageTests.Missing_upload_permission_cannot_reserve_or_store_files",
+          "outcome": "Failed",
+          "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   InvalidRequest"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SignatureGroupStorageTests.Combined_over_limit_is_rejected_before_journal_and_file_writes",
+          "outcome": "Passed",
+          "error": ""
+        }
+      ]
+    },
+    "sql": {
+      "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 python3 /tmp/verification-wi11-0004-filtered-sql.py --results-directory /tmp/verification-wi11-0004-sql-red",
+      "runner_source": "# Retain the repository's container/target/credential guards; only narrow the test selection.\nimport importlib.util,subprocess\nfrom pathlib import Path\np=Path('src/verification/tools/run_sql_tests.py').resolve()\nspec=importlib.util.spec_from_file_location('guarded_sql_runner',p);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)\nrun=subprocess.run\ndef filtered(args,**kwargs):\n if args[:2]==['dotnet','test']:args=args+['--filter','FullyQualifiedName~SignatureUploadJournalTests.Storage_']\n return run(args,**kwargs)\nm.subprocess.run=filtered\nraise SystemExit(m.main())\n",
+      "baseline": "Coordinator returns InvalidRequest; RecordStorage opens guarded SQL then returns NotFound.",
+      "exit_code": 1,
+      "counters": {
+        "total": 4,
+        "executed": 4,
+        "passed": 0,
+        "failed": 4,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "cases": [
+        {
+          "name": "IP.Verification.Sql.Tests.SignatureUploadJournalTests.Storage_cancel_after_file_save_keeps_evidence_and_records_cancelled_before_retry",
+          "outcome": "Failed",
+          "error": "Assert.ThrowsAny() Failure: No exception was thrown\nExpected: typeof(System.OperationCanceledException)"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SignatureUploadJournalTests.Storage_second_file_failure_is_recorded_and_retry_reuses_original_files_without_completing_school",
+          "outcome": "Failed",
+          "error": "Assert.Equal() Failure: Values differ\nExpected: FileUnavailable\nActual:   InvalidRequest"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SignatureUploadJournalTests.Storage_audit_insert_failure_cannot_return_verified_and_retry_preserves_saved_files",
+          "outcome": "Failed",
+          "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(Microsoft.Data.SqlClient.SqlException)"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SignatureUploadJournalTests.Storage_observation_replay_keeps_original_event_and_rejects_rebinding_its_run_id",
+          "outcome": "Failed",
+          "error": "Assert.Equal() Failure: Values differ\nExpected: Stored\nActual:   NotFound"
+        }
+      ]
+    }
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "general_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --no-build --nologo --logger \"trx;LogFileName=api.trx\" --results-directory /tmp/verification-wi11-0004-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 1914,
+      "executed": 1914,
+      "passed": 1914,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.SignatureGroupStorageTests.Combined_over_limit_is_rejected_before_journal_and_file_writes",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SignatureGroupStorageTests.Content_is_frozen_before_journal_io_and_all_files_are_read_back_before_verified_result",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SignatureGroupStorageTests.Lost_observation_persistence_never_returns_verified_even_when_all_files_exist",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SignatureGroupStorageTests.Successful_save_receipts_still_require_readable_matching_bytes(corrupt: True, expected: IntegrityMismatch)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SignatureGroupStorageTests.Cancellation_is_recorded_with_a_separate_bounded_token_then_propagated",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SignatureGroupStorageTests.Successful_save_receipts_still_require_readable_matching_bytes(corrupt: False, expected: FileUnavailable)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SignatureGroupStorageTests.Mismatched_save_receipt_cannot_certify_the_expected_file",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SignatureGroupStorageTests.Unexpected_storage_error_is_recorded_without_converting_it_to_a_success",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SignatureGroupStorageTests.Journal_returning_another_scope_is_not_used_for_file_writes",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SignatureGroupStorageTests.Revocation_during_storage_prevents_returning_verified_attempt",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SignatureGroupStorageTests.Missing_upload_permission_cannot_reserve_or_store_files",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ],
+    "previous_case_set_unchanged": true
+  },
+  "sql_green": {
+    "command": "VERIFICATION_HTTP_PROCESS_EVIDENCE_DIR=/tmp/verification-wi11-0004-http-process-green VERIFICATION_PROCESS_EVIDENCE_DIR=/tmp/verification-wi11-0004-process-green DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi11-0004-sql-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 889,
+      "executed": 889,
+      "passed": 889,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.SignatureUploadJournalTests.Storage_observation_replay_keeps_original_event_and_rejects_rebinding_its_run_id",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SignatureUploadJournalTests.Storage_second_file_failure_is_recorded_and_retry_reuses_original_files_without_completing_school",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SignatureUploadJournalTests.Storage_audit_insert_failure_cannot_return_verified_and_retry_preserves_saved_files",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SignatureUploadJournalTests.Storage_cancel_after_file_save_keeps_evidence_and_records_cancelled_before_retry",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ],
+    "previous_case_set_unchanged": true
+  },
+  "test_source_preservation": {
+    "existing_journal_test_changes": "Only partial class declaration and fixture cleanup extension; original seven cases unchanged. No test issue newly identified or original case removed.",
+    "prior_problem_archive": {
+      "status": "PASS",
+      "original_files": 3,
+      "issues": 13,
+      "methods": 9,
+      "patches": 2,
+      "source_commit": "2f7b9e012f521818b744ea7e19c3ca339f7b61e3",
+      "verification_scope": "archive integrity and reconstruction; not historical test execution"
+    }
+  },
+  "process_regression": {
+    "http_records": 25,
+    "http_deliberate_kills": 9,
+    "application_records": 20,
+    "application_deliberate_kills": 8,
+    "cleanup_kills": 0,
+    "remaining_processes": 0
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "AuditEvent": 0,
+      "BatchRespondItem": 0,
+      "BatchRespondOperation": 0,
+      "CheckResponseHistory": 0,
+      "IdempotencyRecord": 0,
+      "PeriodSchoolRoster": 0,
+      "PeriodSchoolRosterMember": 0,
+      "PeriodSchoolRosterRevision": 0,
+      "ReportCheck": 0,
+      "ReportConfig": 0,
+      "SchemaMigration": 10,
+      "SchoolApplicabilityMember": 0,
+      "SchoolApplicabilityRevision": 0,
+      "SchoolSignatureEvidence": 0,
+      "SchoolVerification": 0,
+      "SignatureUploadAttempt": 0,
+      "VerificationStage": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      },
+      {
+        "version": 5,
+        "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+        "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+      },
+      {
+        "version": 6,
+        "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+        "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+      },
+      {
+        "version": 7,
+        "script_sha256": "E6E066BC86C013C9FF0205733B381CC34A9AF5FBA9D537B18056F09A5992CFCB",
+        "schema_sha256": "9337E5FA8B9DEDDB20EFA64FA484E8943D987A2E4ABBE04FB93D494571356390"
+      },
+      {
+        "version": 8,
+        "script_sha256": "F55EE80067ACBA43E48B709ECF6E7054101BC4D2CD74CDDDB6EAAD8EB1BD902A",
+        "schema_sha256": "2044DA4D64D7237035B0BD1CE0B6CA786DCAB504140E7AFDBD929E90B2149CB0"
+      },
+      {
+        "version": 9,
+        "script_sha256": "33F37E5A2C1C39C07C6869453B17D7801ED1BB19E000887DE3680E7A64A1D9F8",
+        "schema_sha256": "3C62243DF072CA6C5D54D0FD553D066D98EE5902A2DAFB9B0180182DFF8BB66A"
+      },
+      {
+        "version": 10,
+        "script_sha256": "300F1AEA274C4E1A115049BDF27C9352BBC0B6E7479677D62E5B09DA9CF18F2F",
+        "schema_sha256": "E891828E230687E950EB4A4835E26C326B90BD5A2D0CE8EA5952067E5B22789C"
+      }
+    ]
+  },
+  "documents": {
+    "specification_hashes": 9,
+    "local_links": 11,
+    "specification_changed": false
+  },
+  "limitations": [
+    "Internal whole-group storage coordination and durable observations only; no public upload route, final submission metadata/lock transaction or public requestId mapping.",
+    "FilesVerified requires persisted observation and current upload authorization, but does not prove final eligibility/summary/deadline or make a school green.",
+    "True isolated SQL and local private filesystem; synthetic identities and bytes. No formal IdentityServer, production storage or business acceptance.",
+    "New provider/repository instances can recover partial saves; no process-kill, power-loss or remote storage outage test for this new coordinator. Existing batch process tests remain regression only.",
+    "Cancellation uses bounded independent observation write; database outage or rejected record may leave only the durable manifest for reconciliation. No automatic final-file deletion, expiration or retention assumption.",
+    "Q05 historical read scope/retention, X05 storage evidence, AC03/09/23, upload/withdraw competition and independent review remain incomplete; WI-11 PARTIAL."
+  ],
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_database_accessed": false,
+  "container_database_accessed": true,
+  "push_performed": false
+}

@@ -2,7 +2,7 @@
   "schema_version": "verification.goal-state.v1",
   "state_revision": 46,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T13:43:05.830115+00:00",
+  "updated_at": "2026-11-18T14:04:54.504778+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -538,14 +538,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-11-0003",
+    "active_round_id": "WI-11-0004",
     "active_work_item_id": "WI-11",
     "next_work_item_id": "WI-11",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "IMPLEMENT_SIGNATURE_GROUP_COORDINATION_AND_OUTCOME_JOURNAL",
+      "kind": "IMPLEMENT_SIGNATURE_FINALIZATION_TRANSACTION",
       "target": "WI-11",
-      "description": "接續WI-11整組保存協調與上傳attempt狀態：以已持久清單寫檔，逐檔讀回驗證，第二檔失敗不可提交有效核章；保存失敗／取消記錄可恢復狀態，不刪不確定已提交證據。再接最終校期快照驗證與metadata／鎖定交易，外部requestId映射及故障復原。"
+      "description": "接續WI-11最終提交：以已保存整組與最新全校總表／期程資格，在校期交易重新校驗要求版本及來源快照，原子提交核章metadata／立即鎖定；先對照既有提交歷史與撤回並行機制，補入隔離驗證，不開放正式入口。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -1433,7 +1433,8 @@
         "evidence_refs": [
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0001.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0002.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-11-0003.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0003.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0004.json"
         ],
         "review_refs": []
       },
@@ -1451,7 +1452,8 @@
       "round_ids": [
         "WI-11-0001",
         "WI-11-0002",
-        "WI-11-0003"
+        "WI-11-0003",
+        "WI-11-0004"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -25666,7 +25668,7 @@
       "kind": "IMPLEMENTATION",
       "work_item_id": "WI-11",
       "started_at": "2026-11-18T13:30:36.522922+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-18T13:49:09.889734+00:00",
       "start_head": "47006af2bf9d95caeaf128a44a70e5a1999be51e",
       "work_outcome": "COMPLETED",
       "summary": "完成SQL v10上傳嘗試清單與內部Prepare/Find：交易先保留固定檔案識別、完整manifest hash與作用域，重送與新實例可恢復；實際SQL／檔案、故障回滾與升級驗證通過。一般及SQL完整回歸通過，問題測試原碼另存；未完成整組提交／鎖定。",
@@ -25924,8 +25926,8 @@
           "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0003/SignatureUploadJournalTests.cs",
           "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0003/README.md"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "6d9dc9f2e6d501c6bdcfcaf7e9e6cc82acc3e7eb",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/state.json",
@@ -26033,12 +26035,350 @@
           "sha256": "ccc904898f4ac2254e55c335bff5ebcb1fc9e00f82251bbe122ecab79e8a6904"
         }
       ]
+    },
+    {
+      "round_id": "WI-11-0004",
+      "kind": "IMPLEMENTATION",
+      "work_item_id": "WI-11",
+      "started_at": "2026-11-18T13:49:09.889734+00:00",
+      "finished_at": null,
+      "start_head": "6d9dc9f2e6d501c6bdcfcaf7e9e6cc82acc3e7eb",
+      "work_outcome": "COMPLETED",
+      "summary": "完成整組保存、逐檔讀回與SQL儲存觀察：部分保存／取消／稽核失敗保留持久清單與實體證據，同AttemptId可重試原識別；權限撤銷及失敗不可回已驗證。一般與SQL回歸通過，校期未完成且未鎖定；最終提交另輪接合。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-10"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0002.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0003.json"
+        ],
+        "allowed_actions": [
+          "接合已存在日誌與不可變儲存，使用既有AuditEvent記錄儲存觀察，真實隔離SQL與檔案驗失敗重送"
+        ],
+        "blocked_actions": [
+          "尚無最終核章提交／鎖定交易，檔案已驗證不是業務完成；歷史讀權／保留及正式儲存驗收仍待補"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "6d9dc9f2e6d501c6bdcfcaf7e9e6cc82acc3e7eb"
+        },
+        {
+          "id": "group-storage-behavior-red",
+          "status": "EXPECTED_FAILURE",
+          "details": {
+            "total": 11,
+            "executed": 11,
+            "passed": 1,
+            "failed": 10,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "storage-observation-sql-red",
+          "status": "EXPECTED_FAILURE",
+          "details": {
+            "total": 4,
+            "executed": 4,
+            "passed": 0,
+            "failed": 4,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "both-builds",
+          "status": "PASS",
+          "details": [
+            {
+              "command": "dotnet build src/verification/Verification.slnx --nologo",
+              "exit_code": 0,
+              "warnings": 0,
+              "errors": 0
+            },
+            {
+              "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+              "exit_code": 0,
+              "warnings": 0,
+              "errors": 0
+            }
+          ]
+        },
+        {
+          "id": "general-regression",
+          "status": "PASS",
+          "details": {
+            "total": 1914,
+            "executed": 1914,
+            "passed": 1914,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "sql-storage-and-process-regression",
+          "status": "PASS",
+          "details": {
+            "total": 889,
+            "executed": 889,
+            "passed": 889,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "container-v10-unchanged-and-clean",
+          "status": "PASS",
+          "details": {
+            "database": "VerificationMigration",
+            "table_counts": {
+              "AuditEvent": 0,
+              "BatchRespondItem": 0,
+              "BatchRespondOperation": 0,
+              "CheckResponseHistory": 0,
+              "IdempotencyRecord": 0,
+              "PeriodSchoolRoster": 0,
+              "PeriodSchoolRosterMember": 0,
+              "PeriodSchoolRosterRevision": 0,
+              "ReportCheck": 0,
+              "ReportConfig": 0,
+              "SchemaMigration": 10,
+              "SchoolApplicabilityMember": 0,
+              "SchoolApplicabilityRevision": 0,
+              "SchoolSignatureEvidence": 0,
+              "SchoolVerification": 0,
+              "SignatureUploadAttempt": 0,
+              "VerificationStage": 0
+            },
+            "temporary_fault_trigger_count": 0,
+            "migrations": [
+              {
+                "version": 1,
+                "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+                "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+              },
+              {
+                "version": 2,
+                "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+                "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+              },
+              {
+                "version": 3,
+                "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+                "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+              },
+              {
+                "version": 4,
+                "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+                "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+              },
+              {
+                "version": 5,
+                "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+                "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+              },
+              {
+                "version": 6,
+                "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+                "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+              },
+              {
+                "version": 7,
+                "script_sha256": "E6E066BC86C013C9FF0205733B381CC34A9AF5FBA9D537B18056F09A5992CFCB",
+                "schema_sha256": "9337E5FA8B9DEDDB20EFA64FA484E8943D987A2E4ABBE04FB93D494571356390"
+              },
+              {
+                "version": 8,
+                "script_sha256": "F55EE80067ACBA43E48B709ECF6E7054101BC4D2CD74CDDDB6EAAD8EB1BD902A",
+                "schema_sha256": "2044DA4D64D7237035B0BD1CE0B6CA786DCAB504140E7AFDBD929E90B2149CB0"
+              },
+              {
+                "version": 9,
+                "script_sha256": "33F37E5A2C1C39C07C6869453B17D7801ED1BB19E000887DE3680E7A64A1D9F8",
+                "schema_sha256": "3C62243DF072CA6C5D54D0FD553D066D98EE5902A2DAFB9B0180182DFF8BB66A"
+              },
+              {
+                "version": 10,
+                "script_sha256": "300F1AEA274C4E1A115049BDF27C9352BBC0B6E7479677D62E5B09DA9CF18F2F",
+                "schema_sha256": "E891828E230687E950EB4A4835E26C326B90BD5A2D0CE8EA5952067E5B22789C"
+              }
+            ]
+          }
+        },
+        {
+          "id": "specification-links-and-preserved-test-sources",
+          "status": "PASS",
+          "details": {
+            "specification_hashes": 9,
+            "local_links": 11,
+            "specification_changed": false
+          }
+        },
+        {
+          "id": "final-lock-formal-storage-and-independent-acceptance",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-11-0004",
+        "expected_parent": "6d9dc9f2e6d501c6bdcfcaf7e9e6cc82acc3e7eb",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0004.json",
+          "src/verification/contracts/signature-group-storage.md",
+          "src/verification/contracts/signature-upload-journal.md",
+          "src/verification/src/IP.Verification.Application/Persistence/SignatureUploadJournal.cs",
+          "src/verification/src/IP.Verification.Application/Persistence/SignatureStorageObservations.cs",
+          "src/verification/src/IP.Verification.Application/SignatureGroupStorageService.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlSignatureUploadJournal.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlSignatureUploadJournal.StorageObservations.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/SignatureGroupStorageTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.Storage.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-11-0004.json",
+        "src/verification/contracts/signature-group-storage.md",
+        "src/verification/contracts/signature-upload-journal.md",
+        "src/verification/src/IP.Verification.Application/Persistence/SignatureUploadJournal.cs",
+        "src/verification/src/IP.Verification.Application/Persistence/SignatureStorageObservations.cs",
+        "src/verification/src/IP.Verification.Application/SignatureGroupStorageService.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlSignatureUploadJournal.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlSignatureUploadJournal.StorageObservations.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/SignatureGroupStorageTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.Storage.cs"
+      ],
+      "previous_goal_turn_classification": "PROGRESS_AUTHORITATIVE_STATE_CHANGED",
+      "pending_clarifications": [
+        {
+          "id": "Q05-UPLOAD-FORMAT-AND-LIMITS",
+          "status": "RESOLVED_BY_USER_AND_LEGACY",
+          "answer": "舊有程式有，去查看，跟舊有的一樣",
+          "source": "call_be4fa1eda77b4edfb5aa29a7f05a78b2 item 0",
+          "evidence_ref": "external/as-is-candidates/verification/review/decisions-signature-upload.md"
+        },
+        {
+          "id": "Q05-RETENTION-AND-READ-SCOPE",
+          "status": "ASKED_AWAITING_REPLY",
+          "question": "核章歷史檔保留期限，以及可下載角色與各角色學校範圍為何？",
+          "blocks": "歷史讀取與保留處置；不阻擋數量／容量驗證及隔離儲存協調。"
+        }
+      ],
+      "work_finished_at": "2026-11-18T14:04:54.504778+00:00",
+      "remaining_work": [
+        "Internal whole-group storage coordination and durable observations only; no public upload route, final submission metadata/lock transaction or public requestId mapping.",
+        "FilesVerified requires persisted observation and current upload authorization, but does not prove final eligibility/summary/deadline or make a school green.",
+        "True isolated SQL and local private filesystem; synthetic identities and bytes. No formal IdentityServer, production storage or business acceptance.",
+        "New provider/repository instances can recover partial saves; no process-kill, power-loss or remote storage outage test for this new coordinator. Existing batch process tests remain regression only.",
+        "Cancellation uses bounded independent observation write; database outage or rejected record may leave only the durable manifest for reconciliation. No automatic final-file deletion, expiration or retention assumption.",
+        "Q05 historical read scope/retention, X05 storage evidence, AC03/09/23, upload/withdraw competition and independent review remain incomplete; WI-11 PARTIAL."
+      ],
+      "next_action": "接續WI-11最終提交：以已保存整組與最新全校總表／期程資格，在校期交易重新校驗要求版本及來源快照，原子提交核章metadata／立即鎖定；先對照既有提交歷史與撤回並行機制，補入隔離驗證，不開放正式入口。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-11-0004.json",
+          "sha256": "2fdb9d10ade69c4c65891af79f2a709dc19c50d7d1edd8e41568d122d827f9b7"
+        },
+        {
+          "path": "src/verification/contracts/signature-group-storage.md",
+          "sha256": "fae41eef5c453429d751446fb6741cd0bbfe2cc46ea73c1f7070a1feb20dd244"
+        },
+        {
+          "path": "src/verification/contracts/signature-upload-journal.md",
+          "sha256": "fcdef372b126c2ae42ab11ff96991770f6949a5d8ecf19adf5a2a42a09c1f635"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/Persistence/SignatureUploadJournal.cs",
+          "sha256": "7af1d4e99dab552caa1128fa3be9d167875783445a329cda259e0274c22b642d"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/Persistence/SignatureStorageObservations.cs",
+          "sha256": "461b88e85236854b84b3f79f71ad285584b6a775ae6095718bd47c1827823fde"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/SignatureGroupStorageService.cs",
+          "sha256": "a16fef018b6b8cc34ce859032c10f41ec5ecd51f8c6e2be058a7ee4c7af209a0"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureUploadJournal.cs",
+          "sha256": "b5966ad878250eab17e6976f5f10a08c8d8cd028f237c59c1447eceac04b7c1b"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureUploadJournal.StorageObservations.cs",
+          "sha256": "08eec9c49c35d08d8d866b36fe9f019afad49da161a0981bf550f85ca684a3aa"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/SignatureGroupStorageTests.cs",
+          "sha256": "6623cbfd4625800a9e0edcf03e96825e5231db25be3eae57a1b79d3d0f63c685"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+          "sha256": "4689c2910ab95de130ab02cc427780db9814174b423139cf93b10f2cbe648eb9"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.Storage.cs",
+          "sha256": "b83d3c2cd6064a041470c1d653ebec7b7b5900fefae65d5f2a9b058d98ea0c7b"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "47006af2bf9d95caeaf128a44a70e5a1999be51e",
+    "sha": "6d9dc9f2e6d501c6bdcfcaf7e9e6cc82acc3e7eb",
     "kind": "round",
-    "round_id": "WI-11-0002"
+    "round_id": "WI-11-0003"
   },
   "completion": {
     "goal_complete": false,
@@ -26060,19 +26400,19 @@
     "migration_database": "VerificationMigration",
     "username": "verification_migration",
     "credentials_file": "/home/cys/.local/state/udb/verification-migration/credentials.json",
-    "observed_at": "2026-11-18T13:43:05.830115+00:00",
+    "observed_at": "2026-11-18T14:04:54.504778+00:00",
     "verification_ref": "external/as-is-candidates/verification/local-db/checks.json",
     "reference_schema_status": "MODEL_SNAPSHOT_29_TABLES_2_VIEWS",
     "migration_domain_schema_status": "CANDIDATE_V10_APPLIED_17_TABLES",
-    "data_origin": "SQL upload manifests and regression fixtures cleaned; sixteen business tables empty, ten migration records retained; all45 child processes exited.",
+    "data_origin": "SQL group storage observations and regression fixtures cleaned; sixteen business tables empty, ten migration records retained; all45 child processes exited.",
     "production_database_accessed": false,
     "catalog_reference_database": "VerificationLegacyCatalog",
     "catalog_reference_schema_status": "MODEL_COLUMNS_PK_PLUS_28_LIVE_UNIQUE_CONSTRAINTS",
     "catalog_verification_ref": "external/as-is-candidates/verification/local-db/catalog-checks.json",
-    "design_boundary": "v10 native upload preparation manifest only; no final submission or lock. Real isolated SQL and local files tested, formal storage/identity and independent acceptance pending.",
+    "design_boundary": "v10 unchanged. Whole-group file persistence/observations tested, no final school submission or lock; formal identity/storage and independent acceptance pending.",
     "migration_domain_schema_version": 10,
     "migration_domain_schema_sha256": "E891828E230687E950EB4A4835E26C326B90BD5A2D0CE8EA5952067E5B22789C",
-    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-11-0003.json"
+    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-11-0004.json"
   },
   "pending_specification_updates": [
     {
