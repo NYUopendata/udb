@@ -1,6 +1,6 @@
 # WI-10 核章總表完成門檻與版本快照
 
-已交付 Application 的 `GetAsync` 與 `ReadForDownloadAsync`、完整全校 snapshot 契約，以及隔離 SQL adapter。尚無 HTTP summary 路由、版面 renderer 或可下載檔案；不得把 Application／SQL 成功結果當作下載已交付。
+已交付 Application 的 `GetAsync` 與 `ReadForDownloadAsync`、完整全校 snapshot 契約，以及隔離 SQL adapter。已接合 HTTP Get 路由；版面 renderer 與可下載檔案尚待，不能把 JSON 內容讀取當作下載已交付。
 
 ## 業務與 legacy 對照
 
@@ -55,3 +55,31 @@ SQL 逾時、死結與連線不可用轉為 PersistenceUnavailable；不自動�
 [隔離 SQL 案例](../tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Summary.cs) 驗證全校 10／9、目前回報與備註、撤回／資料改變後舊版本失效、集合與來源缺漏、已移除與零適用、期程結束／表冊關閉的唯讀行為、並行交易提交／回滾、撤權、取消、逾時及連線池恢復。合成並行交易是讀取一致性故障／版本模擬，不是允許修改不可變歷史的產品入口。
 
 本輪證據見 [WI-10-0002](../../../external/as-is-candidates/verification/implementation-evidence/WI-10-0002.json)。SQL 使用合成資料與授權來源；HTTP、正式 IdentityServer、實際輸出、獨立樣本及獨立複核仍未驗收。後續接合 summary HTTP，再依 Q06／X04 接合輸出。
+
+## WI-10-0005：Get HTTP 與受控 SQL 接合
+
+`GET /v1/verificationPeriods/{period}/schoolVerifications/{school}/summary` 回傳 VerificationSummary 資源本體，沒有額外成功封裝。沿用既有 IdentityServer JWT／session、精確校期 DownloadSignatureSummary 能力及 School-only 規則；HTTP filter 先驗身分／範圍，Application 再於快照讀取前後驗權。單張表冊讀權或校級進度讀權不能替代核章總表能力。
+
+啟用沿用 `VerificationProgress:Mode=Enabled` 與明示 MaximumSnapshotAgeSeconds；單筆總表不依賴分頁設定。Persistence 由既有 IsolatedSql 模式接合 SqlVerificationSummaryReadRepository；未設定時失敗關閉，沒有新增現行資料庫連線或登入系統。
+
+Get 不接受 query 覆寫或 etag 條件，也不從 body 取得身分／學校／分母。輸出包含 name、school／period識別、signatureRequirementRevision、etag、generatedTime及entries。Int64要求／回報版本以十進位字串輸出；generatedTime沿用UTC RFC3339格式，精度保留至資料庫時間刻度。備註原文保留，回報作者不輸出。語意etag在內容不變時穩定；沒有提供下載URL或檔案成功宣告。
+
+| 條件 | HTTP／ErrorInfo.reason |
+| --- | --- |
+| 輸入無效／含query | 400 INVALID_ARGUMENT／REQUEST_INVALID |
+| 學校仍有目前未完成表冊 | 400 FAILED_PRECONDITION／CHECKS_INCOMPLETE |
+| 已知完整零適用集合 | 400 FAILED_PRECONDITION／SIGNATURE_NOT_APPLICABLE |
+| 未登入／缺精確能力 | 401 IDENTITY_REQUIRED／403 ACCESS_DENIED |
+| 已知校期不存在 | 404 NOT_FOUND／RESOURCE_NOT_FOUND |
+| 總表功能／資料庫未設定 | 503 VERIFICATION_SUMMARY_UNAVAILABLE／PERSISTENCE_UNAVAILABLE |
+| 全校快照證據不完整 | 503 UNAVAILABLE／VERIFICATION_SUMMARY_DATA_UNAVAILABLE |
+| 授權／身分來源不可用 | 沿用503 ACCESS_SOURCE_UNAVAILABLE／IDENTITY_UNAVAILABLE |
+| 非預期錯誤 | 500 INTERNAL_ERROR，沿用安全追蹤識別，不外露依賴細節 |
+
+成功與錯誤皆 no-store。Get 每次重新驗權及讀取，不以 If-None-Match 回304略過授權／版本檢查；etag僅為資源內容版本，未宣稱HTTP回應bytes的快取驗證器。
+
+[OpenAPI](verification-summary.openapi.json)只列本輪交付的 Get；DownloadVerificationSummary 仍未提供。文件驗證是結構檢查，不宣稱完整AIP認證。既有資料包不因本次總表Get而被加上全校完成門檻。
+
+[HTTP案例](../tests/IP.Verification.Api.Tests/VerificationSummaryApiTests.cs)僅補傳輸獨有的精確字串／時間、錯誤映射、無query、授權代表、未設定與取消；完整角色／不一致快照矩陣留在既有Application測試。[SQL接合案例](../tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SummaryHttp.cs)用產品Program／Controller／DI及真實容器SQL，驗全校10／9拒絕、全部完成後Get、撤回與新回報後重新驗證、SQL讀取中撤權不洩漏。Host使用合成JWT／session／授權來源，並非正式IdentityServer驗收。
+
+本輪證據見 [WI-10-0005](../../../external/as-is-candidates/verification/implementation-evidence/WI-10-0005.json)。正式輸出、資料包、Q06／X04樣本及獨立複核仍待；Get完成不代表WI-10結案。

@@ -1,0 +1,365 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Verification summary Get candidate",
+    "version": "0.1.0",
+    "description": "Get HTTP and guarded isolated SQL content snapshot. Existing IdentityServer integration boundary retained; actual rendering/download, external labels/order/template versions and formal acceptance remain pending. Document validation is not AIP certification."
+  },
+  "security": [
+    {
+      "IdentityServerBearer": []
+    }
+  ],
+  "paths": {
+    "/v1/verificationPeriods/{period}/schoolVerifications/{school}/summary": {
+      "get": {
+        "operationId": "GetVerificationSummary",
+        "summary": "Read the current complete school verification summary",
+        "x-implementation-status": "IMPLEMENTED_CANDIDATE",
+        "description": "No request body or query parameters. Requires current exact school summary capability before and after SQL read; full school completion, never personal visibility denominator. No-store for success and errors. If-None-Match does not bypass authorization or produce304. DownloadVerificationSummary is not implemented by this operation.",
+        "parameters": [
+          {
+            "name": "period",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
+              "maxLength": 63
+            }
+          },
+          {
+            "name": "school",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
+              "maxLength": 63
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current complete first-stage school summary as a JSON resource, not printable file bytes.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive read results and errors are not stored.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerificationSummary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_ARGUMENT / REQUEST_INVALID for noncanonical names or any query fields; FAILED_PRECONDITION / CHECKS_INCOMPLETE or SIGNATURE_NOT_APPLICABLE for incomplete or known-zero applicable school.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive read results and errors are not stored.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED / IDENTITY_REQUIRED; valid IdentityServer identity and session required.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive read results and errors are not stored.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              },
+              "WWW-Authenticate": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "Bearer"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "PERMISSION_DENIED / ACCESS_DENIED; School role with exact school-period DownloadSignatureSummary capability required. Personal check or progress grants cannot substitute.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive read results and errors are not stored.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND / RESOURCE_NOT_FOUND; known school-period absence after current authorization.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive read results and errors are not stored.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UNAVAILABLE: IDENTITY_UNAVAILABLE, ACCESS_SOURCE_UNAVAILABLE, VERIFICATION_SUMMARY_UNAVAILABLE, PERSISTENCE_UNAVAILABLE or VERIFICATION_SUMMARY_DATA_UNAVAILABLE. Incomplete evidence is not zero applicability.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive read results and errors are not stored.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL / INTERNAL_ERROR; safe request identifier, no dependency details.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive read results and errors are not stored.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "IdentityServerBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Existing IdentityServer. Exact issuer/audience/active-session configuration is a WI-05 integration dependency."
+      }
+    },
+    "schemas": {
+      "VerificationSummary": {
+        "type": "object",
+        "required": [
+          "name",
+          "school",
+          "period",
+          "signatureRequirementRevision",
+          "etag",
+          "generatedTime",
+          "entries"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Singleton verificationPeriods/{period}/schoolVerifications/{school}/summary.",
+            "readOnly": true,
+            "pattern": "^verificationPeriods/[a-z0-9-]+/schoolVerifications/[a-z0-9-]+/summary$"
+          },
+          "school": {
+            "type": "string",
+            "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
+            "maxLength": 63,
+            "readOnly": true,
+            "description": "School identifier in the resource name."
+          },
+          "period": {
+            "type": "string",
+            "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
+            "maxLength": 63,
+            "readOnly": true,
+            "description": "Period identifier in the resource name."
+          },
+          "signatureRequirementRevision": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "description": "Positive Int64 decimal string <=9223372036854775807, preserving JavaScript precision.",
+            "readOnly": true
+          },
+          "etag": {
+            "type": "string",
+            "description": "Opaque semantic content version. Does not authorize a later download and is not a file checksum.",
+            "readOnly": true,
+            "minLength": 1
+          },
+          "generatedTime": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true,
+            "description": "SQL snapshot observation time in UTC RFC3339 ending Z; not used to invalidate unchanged semantic content."
+          },
+          "entries": {
+            "type": "array",
+            "minItems": 1,
+            "readOnly": true,
+            "description": "All current applicable first-stage checks, canonical ordinal name order; not formal print order. No actor or download links.",
+            "items": {
+              "$ref": "#/components/schemas/VerificationSummaryEntry"
+            }
+          }
+        }
+      },
+      "VerificationSummaryEntry": {
+        "type": "object",
+        "required": [
+          "reportCheck",
+          "reportConfig",
+          "reportId",
+          "dataRevision",
+          "responseRevision",
+          "comment"
+        ],
+        "properties": {
+          "reportCheck": {
+            "type": "string",
+            "description": "Canonical current first-stage ReportCheck resource name.",
+            "readOnly": true
+          },
+          "reportConfig": {
+            "type": "string",
+            "description": "Canonical current ReportConfig resource name.",
+            "readOnly": true
+          },
+          "reportId": {
+            "type": "string",
+            "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
+            "maxLength": 63,
+            "readOnly": true
+          },
+          "dataRevision": {
+            "type": "string",
+            "description": "Opaque current report data version.",
+            "readOnly": true,
+            "minLength": 1
+          },
+          "responseRevision": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "description": "Positive Int64 decimal string <=9223372036854775807, preserving JavaScript precision.",
+            "readOnly": true
+          },
+          "comment": {
+            "type": "string",
+            "description": "Exact current immutable response comment, including whitespace and Unicode.",
+            "readOnly": true
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer"
+              },
+              "status": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "@type": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "@type"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "code",
+              "status",
+              "message",
+              "details"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      }
+    }
+  }
+}

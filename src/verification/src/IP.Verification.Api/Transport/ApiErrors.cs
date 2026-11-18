@@ -51,6 +51,15 @@ internal static class ApiErrors
     public static ApiErrorEnvelope ReportCheckDataUnavailable() => Create(503, "UNAVAILABLE", "REPORT_CHECK_DATA_UNAVAILABLE",
         "Current report check data cannot be verified. Retry later.", "暫時無法確認目前表冊檢核資料，請稍後再試。");
 
+    public static ApiErrorEnvelope VerificationSummaryUnavailable() => Create(503, "UNAVAILABLE", "VERIFICATION_SUMMARY_UNAVAILABLE",
+        "Verification summary reads are not available.", "核章總表查詢服務目前無法使用。");
+    public static ApiErrorEnvelope VerificationSummaryDataUnavailable() => Create(503, "UNAVAILABLE", "VERIFICATION_SUMMARY_DATA_UNAVAILABLE",
+        "The complete current school summary cannot be verified.", "暫時無法確認全校目前核章總表資料。");
+    public static ApiErrorEnvelope ChecksIncomplete() => Create(400, "FAILED_PRECONDITION", "CHECKS_INCOMPLETE",
+        "All applicable first-stage checks must be complete before reading the summary.", "須先完成全校第一階段所有適用表冊的檢核，才能取得核章總表。");
+    public static ApiErrorEnvelope SignatureNotApplicable() => Create(400, "FAILED_PRECONDITION", "SIGNATURE_NOT_APPLICABLE",
+        "The school has no applicable first-stage checks and does not require a signature summary.", "本校沒有適用的第一階段表冊，無需檢核或核章。");
+
     public static ApiErrorEnvelope CheckResponseHistoryUnavailable() => Create(503, "UNAVAILABLE", "CHECK_RESPONSE_HISTORY_UNAVAILABLE",
         "Check response history reads are not available.", "表冊回報歷史查詢服務目前無法使用。");
     public static ApiErrorEnvelope CheckResponseHistoryDataUnavailable() => Create(503, "UNAVAILABLE", "CHECK_RESPONSE_HISTORY_DATA_UNAVAILABLE",
