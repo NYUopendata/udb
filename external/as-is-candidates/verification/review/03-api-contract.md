@@ -28,9 +28,9 @@ status: proposed / pending-review；L4操作與L5 HTTP表達分列。依 M10 使
 3. 涉及修改的操作驗證當前狀態及etag；回報另驗dataRevision；核章另驗summaryEtag及signatureRequirementRevision。重送成功請求先按冪等紀錄辨識，不因原etag已過期而重做或誤判，但每次仍先驗權。
 4. 主資料、回報歷史、核章要求、稽核與持久通知意圖需一致提交；不可出現主資料已更新但回應稱未處理、無法追查的狀態。外部檔案及郵件另有補償與狀態查詢。
 5. 原始資料由外部資料單位處理。本API不接受學校直接PATCH來源數字，也不將問題備註設為「未完成」。
-6. 解鎖當下原核章立即失效，未修改也須重新核章；期限跟隨合法調整後的第一階段作業期程結束時間；不提供提前重新鎖定。成功再次上傳仍立即結束並鎖定。學校修改命令必須在執行時檢查期程，不能只靠到期清理排程；到期尚未完成者保留未完成原因，不清掉已完成表冊。
+6. 解鎖當下原核章立即失效，未修改也須重新核章；期限跟隨合法調整後的第一階段作業期程結束時間；不提供提前重新鎖定。截止前校方重傳不鎖定；修改或撤回檢核時目前核章立即失效。學校修改命令必須在執行時檢查期程，不能只靠到期清理排程；到期尚未完成者保留未完成原因，不清掉已完成表冊。
 7. 第一階段總表取得／下載及核章上傳都驗證有適用表冊且全校全部完成；零適用免核章，不以空集合建立核章義務。第二階段不建立學校核章要求；校方不能存取內部檢核入口。檢核完成與實際發布是不同邊界，本API不因完成或到期自動發布。
-8. 依BR15核章前允許撤回，保留歷史、撤回稽核與版本；已上傳後不能藉撤回自行解鎖。依BR16批次逐筆提交，單筆失敗不回滾其他成功項；此規則不擴大到核章多檔提交或來源異動事件。
+8. 依BR15截止前允許修改或撤回，保留歷史、撤回稽核與版本；若目前有核章，同一交易使其失效。依BR16批次逐筆提交，單筆失敗不回滾其他成功項；此規則不擴大到核章多檔提交或來源異動事件。
 
 ### 資源及欄位
 
@@ -48,8 +48,8 @@ status: proposed / pending-review；L4操作與L5 HTTP表達分列。依 M10 使
 | InternalCheck：I | `reportConfig, target, dataRevision, state, completedBy, completeTime, comment, etag`；均輸出；target的粒度待X08確認 | 系統依第二階段內部任務建置；Complete操作記錄內部人員自己的檢核，不要求核章；不開放校方 |
 | CheckResponse：C/responses/{response} | `comment, dataRevision, responseRevision, actor, createTime`；代表一次成功回報的不可變歷史 | Respond產生；Get/List唯讀。currentResponse只是目前有效歷史的參照 |
 | VerificationSummary：S/summary | singleton；`school, period, signatureRequirementRevision, entries, etag, generatedTime`；entries含第一階段表冊、資料／回報版本及問題備註 | 全校負責表冊全部完成才可取得及下載；etag對內容快照，generatedTime不應讓相同內容每次失效 |
-| SignatureSubmission：S/signatureSubmissions/{submission} | `signatureRequirementRevision`必填且immutable；`summaryEtag`必填input-only；`files`必填整組；`actor, createTime, state`輸出；state為CURRENT或SUPERSEDED | 成功Create就是完成核章上傳並鎖定；歷史唯讀；因解鎖或來源／回報改變，伺服器將舊核章標過期 |
-| UnlockGrant：S/unlockGrants/{grant} | `scope`為REPORT_CHECK或SCHOOL_PERIOD；前者必填`reportCheck`；`reason`必填；`expireTime`由第一階段期程結束時間推導並輸出；`state, actor, createTime, etag`輸出 | 管理者Create，立即使原核章失效；不能自行給期限，expireTime跟隨合法期程調整；再次上傳結束後失效；不提供提前重新鎖定／撤銷，見[Q03裁定](decisions-admin-unlock.md) |
+| SignatureSubmission：S/signatureSubmissions/{submission} | `signatureRequirementRevision`必填且immutable；`summaryEtag`必填input-only；`files`必填整組；`actor, createTime, state`輸出；state包含CURRENT、SUPERSEDED及缺檔失效狀態，確切wire值待契約檢查 | 成功Create以新完整組取代目前有效證據，截止前可再次Create；歷史提交不原地覆寫；刪除目前組內任一檔即不再完成 |
+| UnlockGrant：S/unlockGrants/{grant} | `scope`為REPORT_CHECK或SCHOOL_PERIOD；前者必填`reportCheck`；`reason`必填；`expireTime`由第一階段期程結束時間推導並輸出；`state, actor, createTime, etag`輸出 | 管理者Create，立即使原核章失效；不能自行給期限，expireTime跟隨合法期程調整；再次上傳不鎖定，grant不得放大原授權範圍；不提供提前重新鎖定／撤銷，見[Q03裁定](decisions-admin-unlock.md) |
 | SourceChange：P/sourceChanges/{change} | `sourceSystem, sourceBatchId, affectedChecks[]`必填；每筆含reportCheck、previousDataRevision、dataRevision；`appliedTime, state`輸出 | 可信供數主體Create；成功時異動配對已套用；Get/List限管理及可信來源 |
 | Reminder：S/reminders/{reminder} | `notificationType`可選，候選預設ALL_OUTSTANDING；`reason, outstandingChecks, recipientSnapshot, state, attempts, acceptedTime, lastError`輸出 | 管理者Create；建立時持久化通知意圖，state=QUEUED或SKIPPED；後續DISPATCHING/ACCEPTED/FAILED/UNKNOWN |
 | ReportPackage：P/reportPackages/{package} | `school`或管理者跨校範圍、`format, dataRevision, createTime, checksum, availability`；均輸出 | 外部產檔服務提供；Verification驗權及下載；X04未確認前不可聲稱期別包已可用 |
@@ -67,13 +67,14 @@ status: proposed / pending-review；L4操作與L5 HTTP表達分列。依 M10 使
 | UpdateVerificationStage | 資源含name、etag，updateMask限openTime/closeTime/scheduledPublicationTime → VerificationStage | 管理能力；不改主檔或階段參與者／核章要求；時間順序、進行中調整及發布來源待Q01/X08 |
 | Create／UpdateReportConfig | report、section、displayOrder；修改含etag/updateMask → ReportConfig | 管理能力；report必須來自已知目錄；已建立階段歸屬不可換；同一期不同階段分開識別，舊重複資料待X01 |
 | CloseReportConfig | name、etag、reason、requestId → ReportConfig | 管理能力；允許截止前關閉該表冊作業範圍並停止後續檢核操作，即使仍有學校未完成；保留未完成及已完成事實，不補核章、不發布、不刪歷史；重開與期程調整仍待Q01 |
-| RespondReportCheck | name、etag、dataRevision、comment、requestId → ReportCheck | 可操作＋目前版本；新增歷史、更新當前結果及進度；核章後需有效解鎖或精準再檢核；見BR01–BR08 |
-| WithdrawReportCheck | name=C、etag、requestId → ReportCheck | 作業期間、核章上傳前、校方有操作權且目前已完成；改PENDING、解除目前有效回報參照，保留原歷史與撤回稽核，遞增版本並使總表失效；不改來源dataRevision |
+| RespondReportCheck | name、etag、dataRevision、comment、requestId → ReportCheck | 可操作＋目前版本；新增歷史、更新當前結果及進度；截止前即使曾核章仍可修改，若目前有核章則同步使其失效；見BR01–BR08 |
+| WithdrawReportCheck | name=C、etag、requestId → ReportCheck | 作業期間、校方有操作權且目前已完成；改PENDING、解除目前有效回報參照，保留原歷史與撤回稽核，遞增版本並使總表及目前核章失效；不改來源dataRevision |
 | BatchRespondReportChecks | parent=S、requests[]（每筆name/etag/dataRevision/comment，可附requestId）、requestId → google.longrunning.Operation | 同校同期、1–100筆提案、name不重複；每筆驗權及前置條件並獨立提交；成功保留，失敗透過metadata逐筆回報；詳細語意見下節 |
 | GetVerificationSummary | name=S/summary → VerificationSummary | 第一階段有適用表冊且全校全部完成；未完成回FAILED_PRECONDITION；零適用免核章，不產生核章待辦，總表操作以SIGNATURE_NOT_APPLICABLE拒絕 |
 | DownloadVerificationSummary | name=S/summary、etag → 可列印核章總表bytes | 同Get門檻，下載時重新驗全校完成及版本；不能用已取得的過期連結繞過；格式待Q06。這是待核章總表，不是下載已上傳的證據檔 |
 | CompleteInternalCheck | name=I、etag、dataRevision、comment、requestId → InternalCheck | 內部檢核能力、第二階段可操作及當前版本；寫入內部結果與稽核；全部內部任務完成時結束準備公開，不產生學校核章要求 |
-| CreateSignatureSubmission | parent=S、signatureSubmission、requestId → SignatureSubmission | 有適用表冊且全部完成、當前summaryEtag／要求版本及檔案符合；整組持久保存後立即結束並鎖定；不得只成功一檔就標整組成功 |
+| CreateSignatureSubmission | parent=S、signatureSubmission、requestId → SignatureSubmission | 有適用表冊且全部完成、當前summaryEtag／要求版本及檔案符合；截止前可多次提交完整組，成功後新組成為目前有效核章；不得只成功一檔就標整組成功 |
+| DeleteSignatureAttachment | name=S/signatureSubmissions/{submission}/attachments/{attachment}、requestId → 更新後的核章狀態 | 校方具權限且截止前可刪目前組內單檔；缺任一必要檔即使整組失效，進度退回未完成；保留刪除稽核，歷史檔案清理依儲存政策 |
 | DownloadSignatureSubmission | name、attachmentId → 已授權檔案bytes | 權限及保留政策適用歷史檔；不存在回NOT_FOUND，metadata存在但實體不可讀回可追蹤失敗；不改鎖定 |
 | CreateUnlockGrant | parent=S、unlockGrant、requestId → UnlockGrant | 管理能力、原因、合法範圍、當前schoolVerificationEtag（請求參數）；期程未結束；當下原核章立即失效並產生新要求，保留表冊完成；期限跟隨合法調整後的期程結束時間 |
 | CreateSourceChange | parent=P、sourceChange、requestId → SourceChange | 可信來源；配對均屬P且版本鏈連續；sourceSystem+sourceBatchId唯一；同批不同內容拒絕；成功時精準重開與核章失效已提交 |
@@ -83,7 +84,7 @@ status: proposed / pending-review；L4操作與L5 HTTP表達分列。依 M10 使
 
 Q03已確認不提供RevokeUnlockGrant、刪除解鎖紀錄或管理者提前重新鎖定；再次上傳成功及期程截止仍依共同規則停止修改。期程調整的操作資格／重開政策仍由Q01另行界定。
 
-管理者代校填寫已由M14禁止；核章前撤回已由M16允許，透過Withdraw明確狀態轉移，不能用通用DELETE刪歷史。學校刪除已提交核章或直接撤回不得繞過M06鎖定。M17核定部分成功的批次完成，不包含批次撤回。
+管理者代校填寫已由M14禁止；截止前撤回透過Withdraw明確狀態轉移。單檔刪除透過專用核章附件操作，稽核與目前證據狀態同交易，不以通用DELETE刪歷史。M17核定部分成功的批次完成，不包含批次撤回。
 
 ## 即時進度與 UI 操作的契約補充（M18–M20）
 
@@ -95,7 +96,7 @@ Q03已確認不提供RevokeUnlockGrant、刪除解鎖紀錄或管理者提前重
 
 CreateReportConfig 明確對應本期表冊建立；First／Second 不能因畫面共用而混用學校結果。Second 的快速檢核對應 CompleteInternalCheck；內部多選完成需獨立的批次契約（K10），候選操作名 BatchCompleteInternalChecks，parent 為第二階段，輸入為明確內部任務及各自版本。是否沿用逐筆部分成功／Operation、上限與重試語意須於 WI-14 審查；目前不將 First 的 batch API 或 M17 自動擴張成已核定 Second 契約。
 
-管理者「作業完成」對應 CloseReportConfig，僅關閉作業設定。已確認允許提前關閉，未完成紀錄仍保留為未完成（見[Q01裁定](decisions-progress-and-close.md)）；UI 的多選完成檢核不能被綁到 Close。第一階段核章上傳成功即作業結束，不能增加校方 CompleteSchoolVerification 命令；Second 內部完成仍依 BR14 準備公開。
+管理者「作業完成」對應 CloseReportConfig，僅關閉作業設定。已確認允許提前關閉，未完成紀錄仍保留為未完成（見[Q01裁定](decisions-progress-and-close.md)）；UI 的多選完成檢核不能被綁到 Close。第一階段核章上傳成功即滿足目前完成條件，截止前仍可重傳、刪檔或修改檢核；不增加校方 CompleteSchoolVerification 命令。Second 內部完成仍依 BR14 準備公開。
 
 ## L5：HTTP 映射
 
@@ -122,6 +123,7 @@ CreateReportConfig 明確對應本期表冊建立；First／Second 不能因畫�
 | DownloadVerificationSummary | GET `/v1/{name=verificationPeriods/*/schoolVerifications/*/summary}:download` | query=etag；成功為可列印檔案bytes；先驗全校全部表冊完成 |
 | List/Get/CreateSignatureSubmission | GET/POST `/v1/{parent=verificationPeriods/*/schoolVerifications/*}/signatureSubmissions`；GET `/v1/{name=verificationPeriods/*/schoolVerifications/*/signatureSubmissions/*}` | POST body=SignatureSubmission；requestId為query |
 | DownloadSignatureSubmission | GET `/v1/{name=verificationPeriods/*/schoolVerifications/*/signatureSubmissions/*}:download` | query=attachmentId；成功body為二進位media，失敗為JSON error |
+| DeleteSignatureAttachment | DELETE `/v1/{name=verificationPeriods/*/schoolVerifications/*/signatureSubmissions/*/attachments/*}` | requestId為query；僅目前核章組及截止前；實際附件名稱與回應欄位待L5實作契約核對 |
 | List/Get/CreateUnlockGrant | GET/POST `/v1/{parent=verificationPeriods/*/schoolVerifications/*}/unlockGrants`；GET `/v1/{name=verificationPeriods/*/schoolVerifications/*/unlockGrants/*}` | POST body=UnlockGrant；query=requestId,schoolVerificationEtag |
 | List/Get/CreateSourceChange | GET/POST `/v1/{parent=verificationPeriods/*}/sourceChanges`；GET `/v1/{name=verificationPeriods/*/sourceChanges/*}` | POST body=SourceChange；requestId為query；限可信來源／管理者 |
 | List/Get/CreateReminder | GET/POST `/v1/{parent=verificationPeriods/*/schoolVerifications/*}/reminders`；GET `/v1/{name=verificationPeriods/*/schoolVerifications/*/reminders/*}` | POST body=Reminder可輸入欄位；requestId為query |
@@ -143,7 +145,7 @@ CreateReportConfig 明確對應本期表冊建立；First／Second 不能因畫�
 
 requestId為可選UUIDv4；建議client對所有Create與會變更狀態的custom method提供。去重鍵包含受驗證主體、操作、parent／name、requestId；同鍵同語意payload返回原成功結果，不重寫、重寄或新增核章輪次；同鍵不同payload回INVALID_ARGUMENT／REQUEST_ID_REUSED。保存24小時為K04候選，並須回應文件明示到期風險；Google並未指定24小時。
 
-即使未提供requestId，來源批次唯一性、當前回報版本及核章要求唯一性仍保護領域完整性；但不承諾一般非冪等命令可無限安全重送。來源去重的sourceSystem+sourceBatchId須獨立長期保存，不能隨24小時冪等快取消失。
+即使未提供requestId，來源批次唯一性、當前回報版本及有效核章指標仍保護領域完整性；同一核章要求版本可有多次不同的完整提交，不能以要求版本唯一約束阻擋合法重傳。一般非冪等命令不承諾無限安全重送。來源去重的sourceSystem+sourceBatchId須獨立長期保存，不能隨24小時冪等快取消失。
 
 etag不符回ABORTED（409），缺少必需etag回INVALID_ARGUMENT（400）。資料版本已變、作業鎖定、尚未完成等是FAILED_PRECONDITION，不混成一般500。撤回新請求作用於非COMPLETED項目回FAILED_PRECONDITION／CHECK_NOT_COMPLETED；相同requestId的成功重送仍依去重回原結果，不再次扣減完成數。
 

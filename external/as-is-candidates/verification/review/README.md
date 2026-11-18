@@ -1,5 +1,7 @@
 # Verification 遷移規格審查稿
 
+> 2026-11-19 核章流程已依[截止前重傳、單檔刪除及檢核修改裁定](decisions-signature-replacement.md)修訂；舊的「上傳即鎖定」文字與實作待分輪汰換，不能作為目前驗收判準。
+
 - status: candidate / pending-review；2026-11-17。
 - owner: 業務與系統負責人待指派；起草：Codex。
 - legacy revision: `aef7322e77c6f8e12fc44b9de7fb5a73e2b5f4c5`；來源行號與雜湊見 [來源錨點](sources.md)／[機讀清單](sources.json)。

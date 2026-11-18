@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-11-0011",
+  "recorded_at": "2026-11-18T21:05:31.168650+00:00",
+  "evidence_level": "CONFIRMED_USER_DECISION_AND_SPECIFICATION_RECONCILIATION",
+  "user_statements": [
+    "原本的設計是學校上傳完核章檔就鎖定，太嚴苛，實務上他們會上傳多次覆蓋，在截止日期內上傳多次都可以，上傳完又刪掉檔案，狀態會從完成變成未完成",
+    "可修改；現有核章立即失效，須重新上傳",
+    "可刪單檔；缺任一必要檔即未完成"
+  ],
+  "source_hashes": [
+    {
+      "path": "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+      "sha256": "4d0ff83c08c8e1d8fcfd5677ec68ff8b9f6269d2115e0d0c44da9f67ba0a6d1b"
+    },
+    {
+      "path": "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+      "sha256": "353eac3bccd1c74902c16da920cd0f5bb807fbc69cbb205fc5b3b0c3e20ee9cc"
+    },
+    {
+      "path": "external/as-is-candidates/verification/review/03-api-contract.md",
+      "sha256": "e41965d0c30e91852506aae76f65f7ddb5a7b4c716f17aa98d29bb291b6c6519"
+    },
+    {
+      "path": "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
+      "sha256": "2f9ef747182d52dab018d6a017f40957b0630480d85cd5c6553e36ff18a9d2bd"
+    },
+    {
+      "path": "external/as-is-candidates/verification/review/06-ui-and-progress.md",
+      "sha256": "eb451d53a60a0e26d8d75cb03cd704d04da5ee39063802627a528939863504a6"
+    },
+    {
+      "path": "external/as-is-candidates/verification/review/README.md",
+      "sha256": "07c345af5c9a03a38cc3cf6c8726addf76a79c696d8f530587b8e4e68ec3fb52"
+    },
+    {
+      "path": "external/as-is-candidates/verification/review/decisions-admin-unlock.md",
+      "sha256": "15b3feb2cd128afdd149e13cef2ab6d4f3c8917a69ec670e39ea0b325a84a883"
+    },
+    {
+      "path": "external/as-is-candidates/verification/review/decisions-signature-upload.md",
+      "sha256": "a5a65a6d5d2e426cf0125365b31afa44cfdbb082939543750366d82b3551160b"
+    },
+    {
+      "path": "external/as-is-candidates/verification/work-items/items.json",
+      "sha256": "954b9f581ce205fa3ef2ba1db075c471190f3292ba9abf219486746cce29196c"
+    },
+    {
+      "path": "external/as-is-candidates/verification/work-items/work-items.md",
+      "sha256": "74f655df699a9cca833c374d0e881f8bcb1dd2113f75ad9aefab303185565fde"
+    }
+  ],
+  "confirmed_behavior": [
+    "截止前同一要求可多次提交完整核章組；最新有效組決定完成",
+    "可刪目前核章組內單檔；缺任一必要檔即未完成",
+    "截止前可修改或撤回檢核；舊核章立即失效",
+    "不以曾上傳旗標鎖定，截止後仍停止寫入"
+  ],
+  "implementation_observed": [
+    "現行010及011 schema將曾提交與同要求唯一性用於鎖定，與新裁定不符",
+    "現行API無核章附件刪除入口；SqlSignatureSubmissionRepository拒絕無grant的重傳",
+    "現行progress依目前有效證據推導，需擴充刪檔證據驗證"
+  ],
+  "verification": {
+    "previous_commit": "f4bf59bd19443f2560b4f9a4633f9496ee87d7b4",
+    "previous_commit_reconciled": true,
+    "json_parse": "PASS",
+    "git_diff_check": "PASS",
+    "document_links": "NOT_RUN",
+    "build": "NOT_RUN_DOCUMENT_ONLY",
+    "tests": "NOT_RUN_DOCUMENT_ONLY",
+    "formal_identity_and_storage": "NOT_RUN",
+    "independent_review": "NOT_RUN"
+  },
+  "limits": [
+    "此輪僅規格回填，現行程式仍執行舊上傳鎖定邏輯",
+    "檔案實體保留／清理政策與正式儲存驗收待核定；不假設刪檔代表立即物理抹除",
+    "WI-11及關聯WI仍PARTIAL；未對正式資料庫寫入"
+  ],
+  "current_database_accessed": false,
+  "container_database_accessed": false,
+  "push_performed": false
+}
