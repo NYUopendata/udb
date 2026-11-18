@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-14-0001",
+  "recorded_at": "2026-11-18T19:30:40.121165+00:00",
+  "evidence_level": "PURE_SECOND_STAGE_PROGRESS_PROJECTION_WITH_SYNTHETIC_COMPLETE_FACTS",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/second-stage-progress.md",
+      "sha256": "5b21e887adacfcac395b62bf17c080a80d4f2bc401314ef376a066deb4c0c2da"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Progress/SecondStageProgress.cs",
+      "sha256": "6ac407e9d398d35f9348aab8315ee027b28d88e2a087e643f0334b47bc215754"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/SecondStageProgressTests.cs",
+      "sha256": "04c4d983e27d56e550910bee8a4c5c953000793d55f2e5bc1d2e2466a4d12fd3"
+    }
+  ],
+  "legacy_source_hashes": [
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatFormController.cs",
+      "sha256": "12ac5866897b51bdc593645778c3954f56fcbcbd92db30ea03f9391387ac9eb1"
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs",
+      "sha256": "5bb2156481139f50f989e948758486590a4ec983608685d4b2b7a06aca25d084"
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatAuditResultController.cs",
+      "sha256": "c7ead4a8c24de540f75ee7e0a3b7f1d67af346d06082e4069f2c1c4b050e8761"
+    }
+  ],
+  "red": {
+    "kind": "expected_missing_implementation_compile",
+    "log_sha256": "e99b8cc4d391a2e94d4eccafc5b5cbfebcd33f21a6e5c8bf7c473da1ff1a6c96",
+    "expected_missing_type": "SecondStageProgressFacts"
+  },
+  "focused_green": {
+    "counters": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "notExecuted": 0
+    },
+    "exit_code": 0,
+    "cases": [
+      {
+        "name": "IP.Verification.Api.Tests.SecondStageProgressTests.Completed_task_requires_real_actor_and_time_and_empty_set_is_not_publication_permission",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SecondStageProgressTests.Last_internal_task_completes_readiness_without_signature_or_publication",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SecondStageProgressTests.Incomplete_or_cross_stage_snapshot_cannot_become_ready",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "verification_commands": [
+    {
+      "label": "build",
+      "command": [
+        "dotnet",
+        "build",
+        "src/verification/Verification.slnx",
+        "--nologo"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "sql-build",
+      "command": [
+        "dotnet",
+        "build",
+        "src/verification/Verification.Sql.slnx",
+        "--nologo"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "general",
+      "command": [
+        "dotnet",
+        "test",
+        "src/verification/Verification.slnx",
+        "--no-build",
+        "--nologo",
+        "--logger",
+        "trx;LogFileName=api.trx",
+        "--results-directory",
+        "/tmp/verification-wi14-0001-general-green"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "builds": {
+    "warnings": 0,
+    "errors": 0,
+    "both_solutions": "PASS"
+  },
+  "general_regression": {
+    "counters": {
+      "total": 1919,
+      "passed": 1919,
+      "failed": 0,
+      "notExecuted": 0
+    },
+    "exit_code": 0,
+    "new_substantive_scenarios": 3
+  },
+  "sql_regression": {
+    "status": "NOT_RUN",
+    "reason": "No SQL persistence or schema changed; SQL solution build passed."
+  },
+  "limits": [
+    "X08 尚無第二階段任務粒度、指派來源、期程、版本與發布交接的權威證據；本輪純投影不能建立任務或當作實際 API 寫入驗收。",
+    "K10 內部多選逐筆結果與重試語意尚未核定；本輪不實作內部批次。",
+    "沒有真正 Second 任務資料庫快照、校方拒絕與作業小組寫入的正式入口驗證；業務驗收與獨立複核 NOT_RUN。",
+    "本輪無 SQL 寫入改動；SQL 全套回歸 NOT_RUN，僅 SQL 方案建置 PASS。正式資料庫未寫入，未 push。"
+  ],
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_database_accessed": false,
+  "container_database_accessed": false,
+  "push_performed": false
+}

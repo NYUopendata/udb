@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 52,
+  "state_revision": 53,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T19:24:17.180442+00:00",
+  "updated_at": "2026-11-18T19:30:40.121165+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -697,14 +697,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-13-0009",
-    "active_work_item_id": "WI-13",
+    "active_round_id": "WI-14-0001",
+    "active_work_item_id": "WI-14",
     "next_work_item_id": "WI-14",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "PREPARE_SECOND_STAGE_INTERNAL_TASK_API",
+      "kind": "INVESTIGATE_SECOND_STAGE_TASK_SOURCE",
       "target": "WI-14",
-      "description": "WI-14 依已確認的第二階段作業小組角色，先完成不依賴 X08/K10 的內部任務與進度 API 契約及隔離實作；正式來源與批次處置仍按門檻保留。"
+      "description": "WI-14 查明 X08 的第二階段實際任務來源與粒度；在此以前只接續不依賴該映射的讀取／授權契約，不建立具體任務表或內部批次。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -1089,6 +1089,56 @@
       ],
       "evidence_refs": [
         "external/as-is-candidates/verification/implementation-evidence/WI-13-0001.json"
+      ]
+    },
+    {
+      "id": "WI14-TASK-01",
+      "status": "OPEN",
+      "affects": [
+        "WI-14"
+      ],
+      "source_refs": [
+        "X08"
+      ],
+      "category": "EXTERNAL_EVIDENCE",
+      "can_investigate_autonomously": true,
+      "description": "第二階段任務粒度、組內指派、可操作期程、資料版本與公開交接尚無指定權威證據。",
+      "required_resolution": "內部檢核及發布維護者提供範圍內任務與指派契約、去識別化實例、期程和版本交接；核對後才建實際任務與公開準備入口。",
+      "owner_roles": [
+        "作業小組",
+        "內部檢核維護",
+        "發布維護"
+      ],
+      "observed_rounds": [
+        "WI-14-0001"
+      ],
+      "evidence_refs": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-14-0001.json"
+      ]
+    },
+    {
+      "id": "WI14-BATCH-01",
+      "status": "OPEN",
+      "affects": [
+        "WI-14"
+      ],
+      "source_refs": [
+        "K10"
+      ],
+      "category": "CONTRACT_DECISION",
+      "can_investigate_autonomously": false,
+      "description": "第二階段多選完成的逐筆結果、Operation及重試語意仍是待審技術提案。",
+      "required_resolution": "審查並核定 Second 專用批次契約，含部分失敗及重試語意，才實作及驗收內部批次。",
+      "owner_roles": [
+        "業務",
+        "API",
+        "QA"
+      ],
+      "observed_rounds": [
+        "WI-14-0001"
+      ],
+      "evidence_refs": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-14-0001.json"
       ]
     }
   ],
@@ -1746,21 +1796,27 @@
     },
     {
       "id": "WI-14",
-      "execution_status": "NOT_STARTED",
+      "execution_status": "IN_PROGRESS",
       "acceptance": {
-        "status": "NOT_RUN",
-        "evidence_refs": [],
+        "status": "PARTIAL",
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-14-0001.json"
+        ],
         "review_refs": []
       },
       "entry_gates": {
-        "status": "NOT_ASSESSED",
+        "status": "AVAILABLE_SUBDELIVERABLE_ONLY",
         "source_refs": [
           "X08",
           "K10"
         ],
-        "evidence_refs": []
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-14-0001.json"
+        ]
       },
-      "round_ids": [],
+      "round_ids": [
+        "WI-14-0001"
+      ],
       "completion_round_id": null,
       "last_error": null
     },
@@ -31427,8 +31483,8 @@
           "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeReceiptReadRepository.cs",
           "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeReceipt.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "91892e76e84234c111fae7cdbe00d9d834c58b09",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/state.json",
@@ -31471,12 +31527,139 @@
           "sha256": "979d8d7210b3042e7f327171ee7bee5d05c8c175a603f37bdcef7fb7117f6ccc"
         }
       ]
+    },
+    {
+      "round_id": "WI-14-0001",
+      "kind": "IMPLEMENTATION",
+      "work_item_id": "WI-14",
+      "started_at": "2026-11-18T19:27:04.344248+00:00",
+      "finished_at": "2026-11-18T19:30:40.121165+00:00",
+      "start_head": "91892e76e84234c111fae7cdbe00d9d834c58b09",
+      "work_outcome": "COMPLETED",
+      "summary": "交付 Second 獨立純進度投影：完整任務集合全部完成才準備公開，保持免核章、第一階段隔離、實際操作者與資料不完整拒絕；不觸發發布。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-07",
+          "WI-08",
+          "WI-13"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0033.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-08-0009.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-13-0009.json"
+        ],
+        "allowed_actions": [
+          "依已確認作業小組、Second獨立、免核章、全部內部任務完成即準備公開，建立純投影與契約；以合成完整快照測試"
+        ],
+        "blocked_actions": [
+          "X08任務粒度／指派／期程與資料版本未證實前不建正式任務或對外宣稱內部API驗收",
+          "K10未核定前不實作內部多選批次及重試語意",
+          "不把準備公開當實際發布"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "91892e76e84234c111fae7cdbe00d9d834c58b09"
+        },
+        {
+          "id": "second-progress-expected-red",
+          "status": "EXPECTED_FAILURE",
+          "details": "第二階段進度型別不存在時編譯失敗。"
+        },
+        {
+          "id": "second-progress-focused-green",
+          "status": "PASS",
+          "details": {
+            "total": 3,
+            "passed": 3,
+            "failed": 0,
+            "notExecuted": 0
+          }
+        },
+        {
+          "id": "both-builds-general-regression",
+          "status": "PASS",
+          "details": {
+            "total": 1919,
+            "passed": 1919,
+            "failed": 0,
+            "notExecuted": 0
+          }
+        },
+        {
+          "id": "sql-regression",
+          "status": "NOT_RUN",
+          "details": "無 SQL 變更，僅方案建置。"
+        },
+        {
+          "id": "formal-second-task-and-business-acceptance",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI14-TASK-01",
+        "WI14-BATCH-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-14-0001",
+        "expected_parent": "91892e76e84234c111fae7cdbe00d9d834c58b09",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-14-0001.json",
+          "src/verification/contracts/second-stage-progress.md",
+          "src/verification/src/IP.Verification.Application/Progress/SecondStageProgress.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/SecondStageProgressTests.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-14-0001.json",
+        "src/verification/contracts/second-stage-progress.md",
+        "src/verification/src/IP.Verification.Application/Progress/SecondStageProgress.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/SecondStageProgressTests.cs"
+      ],
+      "previous_goal_turn_classification": "PROGRESS_AUTHORITATIVE_STATE_CHANGED",
+      "pending_clarifications": [
+        "X08：第二階段任務粒度、組內指派、期程與公開交接證據",
+        "K10：第二階段多選批次的逐筆結果與重試語意"
+      ],
+      "work_finished_at": "2026-11-18T19:30:40.121165+00:00",
+      "remaining_work": [
+        "X08 尚無第二階段任務粒度、指派來源、期程、版本與發布交接的權威證據；本輪純投影不能建立任務或當作實際 API 寫入驗收。",
+        "K10 內部多選逐筆結果與重試語意尚未核定；本輪不實作內部批次。",
+        "沒有真正 Second 任務資料庫快照、校方拒絕與作業小組寫入的正式入口驗證；業務驗收與獨立複核 NOT_RUN。",
+        "本輪無 SQL 寫入改動；SQL 全套回歸 NOT_RUN，僅 SQL 方案建置 PASS。正式資料庫未寫入，未 push。"
+      ],
+      "next_action": "WI-14 查明 X08 的第二階段實際任務來源與粒度；在此以前只接續不依賴該映射的讀取／授權契約，不建立具體任務表或內部批次。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-14-0001.json",
+          "sha256": "34b46c1279d616cf838e87fe81613fb92c258349f28b34bd3b9b557cc9bef4fc"
+        },
+        {
+          "path": "src/verification/contracts/second-stage-progress.md",
+          "sha256": "5b21e887adacfcac395b62bf17c080a80d4f2bc401314ef376a066deb4c0c2da"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/Progress/SecondStageProgress.cs",
+          "sha256": "6ac407e9d398d35f9348aab8315ee027b28d88e2a087e643f0334b47bc215754"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/SecondStageProgressTests.cs",
+          "sha256": "04c4d983e27d56e550910bee8a4c5c953000793d55f2e5bc1d2e2466a4d12fd3"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "fc05d5beddda3a935ab6857b33871364ec440d10",
+    "sha": "91892e76e84234c111fae7cdbe00d9d834c58b09",
     "kind": "round",
-    "round_id": "WI-13-0008"
+    "round_id": "WI-13-0009"
   },
   "completion": {
     "goal_complete": false,
