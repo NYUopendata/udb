@@ -1,6 +1,6 @@
 # 全校進度清單用例
 
-WI-07-0017 提供 ListSchoolVerifications 的 Application 用例及來源契約；尚未接合名單持久化、SQL List Reader、HTTP／DI。單校 [Get](school-progress-http.md) 已提供；本輪把其進度投影抽成同一內部函式供 Get／List 共用，沒有複製計數或核章規則。
+WI-07-0017 提供 ListSchoolVerifications 的 Application 用例及來源契約；後續 [schema v6](period-school-roster.md) 已提供候選名單持久化；SQL List Reader、HTTP／DI 尚未接合。單校 [Get](school-progress-http.md) 已提供；本輪把其進度投影抽成同一內部函式供 Get／List 共用，沒有複製計數或核章規則。
 
 ## 完整學校集合與完整表冊集合
 
@@ -60,4 +60,4 @@ WI-07-0017 提供 ListSchoolVerifications 的 Application 用例及來源契約�
 
 50 項初始案例先因缺 List 實作失敗；發現同期期程版本亦須一致後，另加混合期程版本案例，先失敗再修正。追加一般進度更新後可續讀新值的案例沒有個別 RED。測試涵蓋排序／重設頁大小、所有進度／零適用、與 Get 相同投影、集合及逐校權限、來源缺漏、cursor 跨操作者／範圍／查詢／名單、撤權及取消。
 
-詳見 [WI-07-0017](../../../external/as-is-candidates/verification/implementation-evidence/WI-07-0017.json)。本輪清單來源、授權及時鐘為合成，沒有新的 SQL 清單或 HTTP 清單驗證。既有 SQL／HTTP 回歸不能替代這些未實作入口。下一步先完成有證據的期別學校名單與統計代碼持久化，再實作同一交易的 List Reader、HTTP 與部署配置；正式主檔、來源、核章、新鮮度及獨立複核仍是驗收門檻。
+詳見 [WI-07-0017](../../../external/as-is-candidates/verification/implementation-evidence/WI-07-0017.json)。本輪清單來源、授權及時鐘為合成，沒有新的 SQL 清單或 HTTP 清單驗證。既有 SQL／HTTP 回歸不能替代這些未實作入口。後續名單候選結構與 legacy 來源查核見 [schema v6](period-school-roster.md)；下一步實作同一交易的 List Reader、HTTP 與部署配置；正式主檔、來源、核章、新鮮度及獨立複核仍是驗收門檻。

@@ -1,0 +1,420 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-07-0018",
+  "recorded_at": "2026-11-18T03:16:31.296555+00:00",
+  "evidence_level": "ACTUAL_ISOLATED_SQL_SCHEMA_MIGRATION_WITH_SYNTHETIC_ROSTER_AND_EXISTING_LEGACY_SOURCE_CHECK",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/README.md",
+      "sha256": "2459225c5f3f50b1abf7b5bd752627ad31a840dd8d3c27f29e8f6b401efa5e1a"
+    },
+    {
+      "path": "src/verification/contracts/period-school-roster.md",
+      "sha256": "e647f1a6f2b23c84598fe6dd141f62d5dbe5346511ab7746c28cb62dc2b2d33a"
+    },
+    {
+      "path": "src/verification/contracts/persistence.md",
+      "sha256": "2b8b61f0cec1426e7d41186603bd15fbeabd04a1a6c5abfa7d30617598cee03a"
+    },
+    {
+      "path": "src/verification/contracts/school-progress-list.md",
+      "sha256": "4e9fa05edef4e9c70c730fb51c7932175d7fd70e6a9ad8c3ed0fcc4f95eaaf34"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/Migrations/006-period-school-roster.sql",
+      "sha256": "7cdac94c77ea38fb46f6205267358fd8af5ee4b79db9c8f129eb52efc41f2fd4"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+      "sha256": "0b66a2253f1a8048cc0683fefe9b34552c19bd8d006779926fa968dfe5e628ee"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+      "sha256": "fea8aafe97b93119260b05d04d393d10a5b295e22c38351881897ec02e679f60"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs",
+      "sha256": "fa776cf8323cbfeef1e4f3ff85895551c76f562dd63e14f6512eb5c66aef0453"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs",
+      "sha256": "9bb85c4fc5871f09ca130946f211912e43db91f1a6f3b126dbc8c44bee4a8967"
+    }
+  ],
+  "legacy_source_checks": [
+    {
+      "path": "IP_Web.DataAccess.IP/SBRD_UNIVERSITY_MTL.cs",
+      "finding": "UNIVERSITY_KEY、STAT_UNIVERSITY_ID與名稱不同欄位，不等同新SchoolId。",
+      "sha256": "7b6335cbcfd0e64d649031136f9f9291ba182eaebb7f8b7738159795aa92160c"
+    },
+    {
+      "path": "external/as-is-candidates/verification/local-db/reference-schema.sql",
+      "finding": "既有擷取DDL：學校統計代碼varchar(12)，主鍵RPT_SEQ；進度View透過Current學校、群組、帳號與Processing/First表冊建立集合，另排除air，不能直接當新完整期別名冊。",
+      "sha256": "102a41e945b909de255e9816891f66c562735eb36299afcd06938d7cc55d50d9"
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/QaOpenDataCurrentStatusService.cs",
+      "finding": "GetAll按STAT_UNIVERSITY_ID排序，GetSingle依代碼查第一筆；完成查詢另依UNIVERSITY_KEY。",
+      "sha256": "54ff8049e84aff766d75db0b4885542d48f18100b65f616a4cfc5f97b21199c8"
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs",
+      "finding": "依Current學校及統計代碼第一筆取得校名；回報仍依個人UserKey，不能證明全校名單。",
+      "sha256": "5bb2156481139f50f989e948758486590a4ec983608685d4b2b7a06aca25d084"
+    },
+    {
+      "path": "external/as-is-candidates/verification/review/01-legacy-contracts.md",
+      "finding": "既有P01/T03/T07分析與本輪局部核對一致；未擴大舊系統分析範圍。",
+      "sha256": "96dee3829a2c2adb77f8fdce8e7467b5d7b435979df17a9e27755ac2ab611dbe"
+    }
+  ],
+  "document_checks": {
+    "bound_specification_hashes": 8,
+    "plan_dependencies_unchanged": true,
+    "local_markdown_links": 46,
+    "schema_v1_to_v5_hashes_unchanged": true,
+    "schema_v6_script_hash_matches_applied_record": true,
+    "result": "PASS"
+  },
+  "red": {
+    "command": "python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0018-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 241,
+      "executed": 241,
+      "passed": 219,
+      "failed": 22,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: \"blank-source\", expected: 547)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Roster_without_any_school_facts_still_prevents_empty_rollback(establishedEmpty: False)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: \"duplicate-member\", expected: 2627)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Roster_without_any_school_facts_still_prevents_empty_rollback(establishedEmpty: True)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.V5_upgrade_keeps_existing_progress_and_does_not_infer_roster_and_faults_roll_back(fault: \"table\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: \"cross-period-pointer\", expected: 547)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: \"negative-count\", expected: 547)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: \"duplicate-revision\", expected: 2627)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Roster_includes_unstarted_and_zero_applicable_schools_and_preserves_codes_and_old_members",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: \"delete-current-revision\", expected: 547)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: \"cross-period-school\", expected: 547)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: \"invalid-period\", expected: 547)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: \"missing-root\", expected: 547)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: \"missing-school\", expected: 547)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: \"delete-root\", expected: 547)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.V5_upgrade_keeps_existing_progress_and_does_not_infer_roster_and_faults_roll_back(fault: \"pointer\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: \"missing-revision\", expected: 547)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: \"blank-code\", expected: 547)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.V5_upgrade_keeps_existing_progress_and_does_not_infer_roster_and_faults_roll_back(fault: \"none\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: \"delete-member-school\", expected: 547)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Missing_unknown_and_established_empty_rosters_are_distinct_without_fabricated_sources",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: \"zero-revision\", expected: 547)",
+        "outcome": "Failed"
+      }
+    ],
+    "reason": "22項新案例先要求schema v6，現況v5失敗；既有219項PASS，非每個約束個別RED。"
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "api_regression": {
+    "command": "dotnet test src/verification/Verification.slnx --no-build --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi07-0018-api",
+    "exit_code": 0,
+    "counters": {
+      "total": 602,
+      "executed": 602,
+      "passed": 602,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": []
+  },
+  "sql_green": {
+    "command": "python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0018-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 241,
+      "executed": 241,
+      "passed": 241,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: \"duplicate-revision\", expected: 2627)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: \"invalid-period\", expected: 547)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: \"blank-source\", expected: 547)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: \"blank-code\", expected: 547)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Missing_unknown_and_established_empty_rosters_are_distinct_without_fabricated_sources",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.V5_upgrade_keeps_existing_progress_and_does_not_infer_roster_and_faults_roll_back(fault: \"none\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: \"duplicate-member\", expected: 2627)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.V5_upgrade_keeps_existing_progress_and_does_not_infer_roster_and_faults_roll_back(fault: \"pointer\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: \"missing-root\", expected: 547)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: \"negative-count\", expected: 547)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Roster_includes_unstarted_and_zero_applicable_schools_and_preserves_codes_and_old_members",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: \"cross-period-pointer\", expected: 547)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: \"delete-member-school\", expected: 547)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Roster_without_any_school_facts_still_prevents_empty_rollback(establishedEmpty: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: \"cross-period-school\", expected: 547)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: \"missing-school\", expected: 547)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: \"delete-current-revision\", expected: 547)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Roster_without_any_school_facts_still_prevents_empty_rollback(establishedEmpty: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: \"delete-root\", expected: 547)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.V5_upgrade_keeps_existing_progress_and_does_not_infer_roster_and_faults_roll_back(fault: \"table\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: \"zero-revision\", expected: 547)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: \"missing-revision\", expected: 547)",
+        "outcome": "Passed"
+      }
+    ],
+    "assertions": [
+      "V5 upgrade preserves existing school/check/history/current applicability/signature facts, rowversions and v1-v5 migration records. No inferred roster is backfilled.",
+      "CREATE_TABLE and ALTER_TABLE faults leave no v6 tables or version record and preserve prior facts; retry and reapply succeed.",
+      "Missing/current-null/explicit-zero roster are distinct; source/time have no fabricated defaults.",
+      "Roster includes schools with no response history and explicit zero applicability; leading-zero codes and duplicate statistical codes are preserved.",
+      "New revision switches current members/codes while preserving older members, school facts and applicability evidence.",
+      "15 relational constraint cases reject invalid period/count/revision/source/code, duplicate or dangling records, cross-period references and deletion of referenced data.",
+      "A roster root or established empty roster without any schools still prevents empty rollback. After fixture cleanup, empty rollback/recreate succeeds. Existing SQL migration/concurrency/drift/HTTP regression passes."
+    ]
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "AuditEvent": 0,
+      "CheckResponseHistory": 0,
+      "IdempotencyRecord": 0,
+      "PeriodSchoolRoster": 0,
+      "PeriodSchoolRosterMember": 0,
+      "PeriodSchoolRosterRevision": 0,
+      "ReportCheck": 0,
+      "ReportConfig": 0,
+      "SchemaMigration": 6,
+      "SchoolApplicabilityMember": 0,
+      "SchoolApplicabilityRevision": 0,
+      "SchoolSignatureEvidence": 0,
+      "SchoolVerification": 0,
+      "VerificationStage": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      },
+      {
+        "version": 5,
+        "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+        "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+      },
+      {
+        "version": 6,
+        "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+        "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+      }
+    ]
+  },
+  "limitations": [
+    "僅專用VerificationMigration容器schema v6與合成資料驗證；未建立正式名單來源／管理Writer，SQL List Reader及HTTP尚未接合。",
+    "既有legacy來源可證統計代碼欄位與舊查詢方式，不能自行裁定新期別名單、來源權威、學校鍵映射或沿用air排除條件。未查詢／寫入現行DB。",
+    "全名單ExpectedSchoolCount與成員數一致、來源可信、時間合理及授權交集後筆數仍需Reader／Application核對；FK不能證明上述跨列／外部事實。",
+    "schema保存歷史，但本地db_owner仍可改資料；只追加Writer／正式最小權限未完成，不宣稱不可竄改。",
+    "名單切換不是適用集合／核章失效／解鎖命令；後續必須遵守已確認管理者確認及原子交易規則。",
+    "22項新案例初始因缺v6版本取得RED，不宣稱每個CHECK/FK個別RED。測試草稿曾有CS4007編譯錯誤，已修正後才記錄有效RED，未以編譯失敗當業務驗證。",
+    "一般602與SQL241為本輪實際回歸；只有22項為新schema測試，沒有新的HTTP清單、正式資料或即時負載驗證。",
+    "正式IdentityServer、主檔／授權／核章來源、新鮮度驗收與獨立複核NOT_RUN；WI-07保持PARTIAL。"
+  ],
+  "new_list_sql_verification": "NOT_RUN",
+  "new_list_http_verification": "NOT_RUN",
+  "formal_roster_and_school_master": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_writes": false,
+  "push_performed": false
+}

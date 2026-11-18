@@ -2,7 +2,7 @@
   "schema_version": "verification.goal-state.v1",
   "state_revision": 46,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T03:05:33.813817+00:00",
+  "updated_at": "2026-11-18T03:16:31.296555+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -508,14 +508,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-07-0017",
+    "active_round_id": "WI-07-0018",
     "active_work_item_id": "WI-07",
     "next_work_item_id": "WI-07",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "IMPLEMENT_PERIOD_SCHOOL_ROSTER_PERSISTENCE",
+      "kind": "IMPLEMENT_SCHOOL_PROGRESS_SQL_LIST",
       "target": "WI-07",
-      "description": "續WI-07：依既有legacy分析與schema來源對照查核期別學校名單及統計代碼來源，建立隔離候選名單持久化與完整性證據；不由回報歷史或SchoolVerification列數猜完整名單，不將SchoolId猜成統計代碼。再接合單一一致交易的List Reader及HTTP；保留正式來源、主檔映射及X09驗收門檻。"
+      "description": "續WI-07：以schema v6名單實作單一一致交易的全校進度SQL List Reader；先驗證完整未授權過濾名單的來源／版本／成員總數，再取可信逐校讀權交集，重用校級完整進度讀取規則並共用觀測時間／First期程版本。驗證未知及漏員拒絕、零回報與零適用校不漏列、跨期隔離、並行不混版、核章驗證與取消／逾時；之後接HTTP。正式名單Writer、來源權威、映射及X09保留驗收門檻。"
     }
   },
   "authorization": {
@@ -1160,7 +1160,9 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0016.json",
           "src/verification/contracts/school-progress-failures.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0017.json",
-          "src/verification/contracts/school-progress-list.md"
+          "src/verification/contracts/school-progress-list.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0018.json",
+          "src/verification/contracts/period-school-roster.md"
         ],
         "review_refs": []
       },
@@ -1193,7 +1195,8 @@
         "WI-07-0014",
         "WI-07-0015",
         "WI-07-0016",
-        "WI-07-0017"
+        "WI-07-0017",
+        "WI-07-0018"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -10453,7 +10456,7 @@
       "kind": "IMPLEMENTATION",
       "work_item_id": "WI-07",
       "started_at": "2026-11-18T02:56:17.891053+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-18T03:10:02.479337+00:00",
       "start_head": "3b5d70dfa11be9625d7ffb51b4d39b45f48d44ea",
       "work_outcome": "COMPLETED",
       "summary": "新增全校清單Application與完整授權名單契約、集合／逐校授權、與Get共用投影、統計代碼排序及AES分頁。52項新用例、一般602與既有SQL219項PASS；名單持久化、SQL List與HTTP尚待接合。",
@@ -10675,8 +10678,8 @@
           "src/verification/src/IP.Verification.Application/Persistence/SchoolProgressLists.cs",
           "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListTests.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "5f9a5492e2bcdd68e68ea4fe90c1d3d9486a909b",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/state.json",
@@ -10747,6 +10750,322 @@
           "sha256": "dcd876bcb0bb6c3828e02a0b819a8c2e1ef61d635f070a817aff26a47e6d4a8b"
         }
       ]
+    },
+    {
+      "round_id": "WI-07-0018",
+      "kind": "IMPLEMENTATION",
+      "work_item_id": "WI-07",
+      "started_at": "2026-11-18T03:10:02.479337+00:00",
+      "finished_at": null,
+      "start_head": "5f9a5492e2bcdd68e68ea4fe90c1d3d9486a909b",
+      "work_outcome": "COMPLETED",
+      "summary": "核對既有legacy統計代碼與名單來源；schema v6新增期別完整名單根／版本／成員，保留未知、明確零校與歷史。隔離帶資料升版及故障回滾／重試通過；新增22項SQL，一般602與SQL241項PASS，SQL List／HTTP及正式來源待接合。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-05",
+          "WI-06"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0017.json",
+          "src/verification/contracts/school-progress-read.md",
+          "src/verification/contracts/school-progress-sql.md"
+        ],
+        "allowed_actions": [
+          "專用容器schema v6升版及合成資料驗證",
+          "查核已存在legacy來源證據；不推定正式期別名單或將學校鍵當統計代碼"
+        ],
+        "blocked_actions": [
+          "將測試快照年齡視為正式X09裁定",
+          "假造正式學校主檔、核章檔案或身分接合",
+          "正式DB寫入或push"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "5f9a5492e2bcdd68e68ea4fe90c1d3d9486a909b"
+        },
+        {
+          "id": "legacy-source-checks",
+          "status": "PASS",
+          "details": [
+            {
+              "path": "IP_Web.DataAccess.IP/SBRD_UNIVERSITY_MTL.cs",
+              "finding": "UNIVERSITY_KEY、STAT_UNIVERSITY_ID與名稱不同欄位，不等同新SchoolId。",
+              "sha256": "7b6335cbcfd0e64d649031136f9f9291ba182eaebb7f8b7738159795aa92160c"
+            },
+            {
+              "path": "external/as-is-candidates/verification/local-db/reference-schema.sql",
+              "finding": "既有擷取DDL：學校統計代碼varchar(12)，主鍵RPT_SEQ；進度View透過Current學校、群組、帳號與Processing/First表冊建立集合，另排除air，不能直接當新完整期別名冊。",
+              "sha256": "102a41e945b909de255e9816891f66c562735eb36299afcd06938d7cc55d50d9"
+            },
+            {
+              "path": "IP_Web.Service.ReportVerification/QaOpenDataCurrentStatusService.cs",
+              "finding": "GetAll按STAT_UNIVERSITY_ID排序，GetSingle依代碼查第一筆；完成查詢另依UNIVERSITY_KEY。",
+              "sha256": "54ff8049e84aff766d75db0b4885542d48f18100b65f616a4cfc5f97b21199c8"
+            },
+            {
+              "path": "IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs",
+              "finding": "依Current學校及統計代碼第一筆取得校名；回報仍依個人UserKey，不能證明全校名單。",
+              "sha256": "5bb2156481139f50f989e948758486590a4ec983608685d4b2b7a06aca25d084"
+            },
+            {
+              "path": "external/as-is-candidates/verification/review/01-legacy-contracts.md",
+              "finding": "既有P01/T03/T07分析與本輪局部核對一致；未擴大舊系統分析範圍。",
+              "sha256": "96dee3829a2c2adb77f8fdce8e7467b5d7b435979df17a9e27755ac2ab611dbe"
+            }
+          ]
+        },
+        {
+          "id": "document-checks",
+          "status": "PASS",
+          "details": {
+            "bound_specification_hashes": 8,
+            "plan_dependencies_unchanged": true,
+            "local_markdown_links": 46,
+            "schema_v1_to_v5_hashes_unchanged": true,
+            "schema_v6_script_hash_matches_applied_record": true,
+            "result": "PASS"
+          }
+        },
+        {
+          "id": "roster-schema-red",
+          "status": "EXPECTED_FAILURE",
+          "exit_code": 1,
+          "details": {
+            "total": 241,
+            "executed": 241,
+            "passed": 219,
+            "failed": 22,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "both-builds",
+          "status": "PASS",
+          "details": [
+            {
+              "command": "dotnet build src/verification/Verification.slnx --nologo",
+              "exit_code": 0,
+              "warnings": 0,
+              "errors": 0
+            },
+            {
+              "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+              "exit_code": 0,
+              "warnings": 0,
+              "errors": 0
+            }
+          ]
+        },
+        {
+          "id": "application-api-regression",
+          "status": "PASS",
+          "exit_code": 0,
+          "details": {
+            "total": 602,
+            "executed": 602,
+            "passed": 602,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "v6-sql-migration-and-regression",
+          "status": "PASS",
+          "exit_code": 0,
+          "details": {
+            "total": 241,
+            "executed": 241,
+            "passed": 241,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "database-cleanup-v6",
+          "status": "PASS",
+          "details": {
+            "database": "VerificationMigration",
+            "table_counts": {
+              "AuditEvent": 0,
+              "CheckResponseHistory": 0,
+              "IdempotencyRecord": 0,
+              "PeriodSchoolRoster": 0,
+              "PeriodSchoolRosterMember": 0,
+              "PeriodSchoolRosterRevision": 0,
+              "ReportCheck": 0,
+              "ReportConfig": 0,
+              "SchemaMigration": 6,
+              "SchoolApplicabilityMember": 0,
+              "SchoolApplicabilityRevision": 0,
+              "SchoolSignatureEvidence": 0,
+              "SchoolVerification": 0,
+              "VerificationStage": 0
+            },
+            "temporary_fault_trigger_count": 0,
+            "migrations": [
+              {
+                "version": 1,
+                "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+                "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+              },
+              {
+                "version": 2,
+                "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+                "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+              },
+              {
+                "version": 3,
+                "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+                "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+              },
+              {
+                "version": 4,
+                "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+                "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+              },
+              {
+                "version": 5,
+                "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+                "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+              },
+              {
+                "version": 6,
+                "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+                "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "new-list-sql-http-formal-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-07-0018",
+        "expected_parent": "5f9a5492e2bcdd68e68ea4fe90c1d3d9486a909b",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0018.json",
+          "src/verification/README.md",
+          "src/verification/contracts/period-school-roster.md",
+          "src/verification/contracts/persistence.md",
+          "src/verification/contracts/school-progress-list.md",
+          "src/verification/src/IP.Verification.Infrastructure/Migrations/006-period-school-roster.sql",
+          "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-07-0018.json",
+        "src/verification/README.md",
+        "src/verification/contracts/period-school-roster.md",
+        "src/verification/contracts/persistence.md",
+        "src/verification/contracts/school-progress-list.md",
+        "src/verification/src/IP.Verification.Infrastructure/Migrations/006-period-school-roster.sql",
+        "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "僅專用VerificationMigration容器schema v6與合成資料驗證；未建立正式名單來源／管理Writer，SQL List Reader及HTTP尚未接合。",
+        "既有legacy來源可證統計代碼欄位與舊查詢方式，不能自行裁定新期別名單、來源權威、學校鍵映射或沿用air排除條件。未查詢／寫入現行DB。",
+        "全名單ExpectedSchoolCount與成員數一致、來源可信、時間合理及授權交集後筆數仍需Reader／Application核對；FK不能證明上述跨列／外部事實。",
+        "schema保存歷史，但本地db_owner仍可改資料；只追加Writer／正式最小權限未完成，不宣稱不可竄改。",
+        "名單切換不是適用集合／核章失效／解鎖命令；後續必須遵守已確認管理者確認及原子交易規則。",
+        "22項新案例初始因缺v6版本取得RED，不宣稱每個CHECK/FK個別RED。測試草稿曾有CS4007編譯錯誤，已修正後才記錄有效RED，未以編譯失敗當業務驗證。",
+        "一般602與SQL241為本輪實際回歸；只有22項為新schema測試，沒有新的HTTP清單、正式資料或即時負載驗證。",
+        "正式IdentityServer、主檔／授權／核章來源、新鮮度驗收與獨立複核NOT_RUN；WI-07保持PARTIAL。"
+      ],
+      "next_action": "續WI-07：以schema v6名單實作單一一致交易的全校進度SQL List Reader；先驗證完整未授權過濾名單的來源／版本／成員總數，再取可信逐校讀權交集，重用校級完整進度讀取規則並共用觀測時間／First期程版本。驗證未知及漏員拒絕、零回報與零適用校不漏列、跨期隔離、並行不混版、核章驗證與取消／逾時；之後接HTTP。正式名單Writer、來源權威、映射及X09保留驗收門檻。",
+      "work_finished_at": "2026-11-18T03:16:31.296555+00:00",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-07-0018.json",
+          "sha256": "52c310587a8f96fb696dae97fc28175004e6b69e2954908ae65c04052d889112"
+        },
+        {
+          "path": "src/verification/README.md",
+          "sha256": "2459225c5f3f50b1abf7b5bd752627ad31a840dd8d3c27f29e8f6b401efa5e1a"
+        },
+        {
+          "path": "src/verification/contracts/period-school-roster.md",
+          "sha256": "e647f1a6f2b23c84598fe6dd141f62d5dbe5346511ab7746c28cb62dc2b2d33a"
+        },
+        {
+          "path": "src/verification/contracts/persistence.md",
+          "sha256": "2b8b61f0cec1426e7d41186603bd15fbeabd04a1a6c5abfa7d30617598cee03a"
+        },
+        {
+          "path": "src/verification/contracts/school-progress-list.md",
+          "sha256": "4e9fa05edef4e9c70c730fb51c7932175d7fd70e6a9ad8c3ed0fcc4f95eaaf34"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/Migrations/006-period-school-roster.sql",
+          "sha256": "7cdac94c77ea38fb46f6205267358fd8af5ee4b79db9c8f129eb52efc41f2fd4"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+          "sha256": "0b66a2253f1a8048cc0683fefe9b34552c19bd8d006779926fa968dfe5e628ee"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs",
+          "sha256": "fa776cf8323cbfeef1e4f3ff85895551c76f562dd63e14f6512eb5c66aef0453"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+          "sha256": "fea8aafe97b93119260b05d04d393d10a5b295e22c38351881897ec02e679f60"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs",
+          "sha256": "9bb85c4fc5871f09ca130946f211912e43db91f1a6f3b126dbc8c44bee4a8967"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
@@ -10774,19 +11093,19 @@
     "migration_database": "VerificationMigration",
     "username": "verification_migration",
     "credentials_file": "/home/cys/.local/state/udb/verification-migration/credentials.json",
-    "observed_at": "2026-11-18T03:05:33.813817+00:00",
+    "observed_at": "2026-11-18T03:16:31.296555+00:00",
     "verification_ref": "external/as-is-candidates/verification/local-db/checks.json",
     "reference_schema_status": "MODEL_SNAPSHOT_29_TABLES_2_VIEWS",
-    "migration_domain_schema_status": "CANDIDATE_V5_APPLIED_11_TABLES",
-    "data_origin": "Existing SQL regression fixtures cleaned; ten business tables empty, five migration records retained. New list tests use synthetic in-process roster only.",
+    "migration_domain_schema_status": "CANDIDATE_V6_APPLIED_14_TABLES",
+    "data_origin": "Synthetic tests cleaned; thirteen business tables empty, six migration records retained. No current/legacy DB data copied.",
     "production_database_accessed": false,
     "catalog_reference_database": "VerificationLegacyCatalog",
     "catalog_reference_schema_status": "MODEL_COLUMNS_PK_PLUS_28_LIVE_UNIQUE_CONSTRAINTS",
     "catalog_verification_ref": "external/as-is-candidates/verification/local-db/catalog-checks.json",
-    "design_boundary": "Schema v5 unchanged; period school roster and statistical-code persistence not yet implemented. Application list contract exists, SQL/HTTP and formal source acceptance pending.",
-    "migration_domain_schema_version": 5,
-    "migration_domain_schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01",
-    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-07-0017.json"
+    "design_boundary": "VerificationMigration schema v6 includes independent complete period school roster revisions/members/statistical codes. Source authority, formal mapping/writer, SQL list/HTTP and acceptance remain pending.",
+    "migration_domain_schema_version": 6,
+    "migration_domain_schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4",
+    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-07-0018.json"
   },
   "pending_specification_updates": [
     {
