@@ -1,0 +1,12 @@
+{
+  "round_id": "WI-12-0008",
+  "category": "new_test_compile_failure",
+  "original_source": "UnlockBoundaries.initial.cs.txt",
+  "sha256": "f54e1bb77fd20dc2b09cc491673eb26930956be93006a3c837f6594eb71060ae",
+  "origin_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockBoundaries.cs",
+  "observed_command": "dotnet build src/verification/Verification.Sql.slnx --nologo -p:UseSharedCompilation=false",
+  "observed_errors": ["CS0103 ProgressSignatureState", "CS0103 SchoolProgress"],
+  "cause": "New test file omitted IP.Verification.Application.Progress namespace import.",
+  "resolution": "Added required namespace import to the working test source; preserved the exact initial source for later failure-pattern analysis.",
+  "product_failure": false
+}

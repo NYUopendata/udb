@@ -2,7 +2,7 @@
   "schema_version": "verification.goal-state.v1",
   "state_revision": 46,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T17:25:09.063887+00:00",
+  "updated_at": "2026-11-18T17:35:51.179172+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -697,14 +697,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-12-0007",
+    "active_round_id": "WI-12-0008",
     "active_work_item_id": "WI-12",
     "next_work_item_id": "WI-12",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "VERIFY_UNLOCK_REMAINING_AC",
       "target": "WI-12",
-      "description": "WI-12 核對 AC04/05/16/18 剩餘隔離情境，優先補管理者不能代校回報與精確截止並行；再依實際依賴接續下一可執行 WI，不把正式接合與獨立驗收假稱通過。"
+      "description": "WI-12 核對 AC04/05 其餘情境與正式身分映射缺口；依實際依賴接續下一個可執行 WI，正式接合及獨立驗收仍須真實證據。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -1641,7 +1641,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-12-0004.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-12-0005.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-12-0006.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-12-0007.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-12-0007.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-12-0008.json"
         ],
         "review_refs": []
       },
@@ -1662,7 +1663,8 @@
         "WI-12-0004",
         "WI-12-0005",
         "WI-12-0006",
-        "WI-12-0007"
+        "WI-12-0007",
+        "WI-12-0008"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -29828,8 +29830,8 @@
           "src/verification/src/IP.Verification.Api/Transport/ApiErrors.cs",
           "src/verification/src/IP.Verification.Infrastructure/SqlUnlockGrantCreationRepository.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "501348b08acd8dbd7754998a0fdeee2115376d8d",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/state.json",
@@ -29910,12 +29912,139 @@
           "sha256": "c003cf4a03e8c00f9ec3df0c33e5eadbf21e73206611bdbd79b88ec7d5d85f69"
         }
       ]
+    },
+    {
+      "round_id": "WI-12-0008",
+      "kind": "IMPLEMENTATION",
+      "work_item_id": "WI-12",
+      "started_at": "2026-11-18T17:28:26.438342+00:00",
+      "finished_at": "2026-11-18T17:35:51.179172+00:00",
+      "start_head": "501348b08acd8dbd7754998a0fdeee2115376d8d",
+      "work_outcome": "COMPLETED",
+      "summary": "隔離 SQL 驗證解鎖後回報跨截止完整回滾；作業小組與系統管理者即使有單筆或批次授權仍不能代校寫入。保留新測試初稿編譯錯誤的完整原始碼。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-11"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-12-0008.json"
+        ],
+        "allowed_actions": [
+          "在隔離SQL容器驗證解鎖截止與角色邊界，不觸碰正式資料"
+        ],
+        "blocked_actions": [
+          "正式身分／資料接合、業務驗收與獨立複核"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "501348b08acd8dbd7754998a0fdeee2115376d8d"
+        },
+        {
+          "id": "unlock-boundaries-focused-green",
+          "status": "PASS",
+          "details": {
+            "total": 3,
+            "passed": 3,
+            "failed": 0,
+            "notExecuted": 0
+          }
+        },
+        {
+          "id": "both-builds-general-sql-regression",
+          "status": "PASS",
+          "details": {
+            "general": {
+              "total": 1914,
+              "passed": 1914,
+              "failed": 0,
+              "notExecuted": 0
+            },
+            "sql": {
+              "total": 957,
+              "passed": 957,
+              "failed": 0,
+              "notExecuted": 0
+            }
+          }
+        },
+        {
+          "id": "container-clean",
+          "status": "PASS",
+          "details": {
+            "business_nonzero": 0,
+            "ledger": 12,
+            "triggers": 0
+          }
+        },
+        {
+          "id": "formal-acceptance-independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-12-0008",
+        "expected_parent": "501348b08acd8dbd7754998a0fdeee2115376d8d",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-12-0008.json",
+          "src/verification/contracts/admin-unlock-boundary-acceptance.md",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockBoundaries.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0008/UnlockBoundaries.initial.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0008/manifest.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-12-0008.json",
+        "src/verification/contracts/admin-unlock-boundary-acceptance.md",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockBoundaries.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0008/UnlockBoundaries.initial.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0008/manifest.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS_AUTHORITATIVE_STATE_CHANGED",
+      "pending_clarifications": [],
+      "work_finished_at": "2026-11-18T17:35:51.179172+00:00",
+      "remaining_work": [
+        "AC16 截止瞬間與 AC18 管理者不能代校寫入已於隔離 SQL 驗證；正式 IdentityServer 權限映射、正式資料接合、業務驗收及獨立複核仍 NOT_RUN。",
+        "Q01 期程調整資格及已截止期程能否重開未裁定；不新增修改或提前重新鎖定入口。",
+        "WI-12 維持 PARTIAL；正式資料庫唯讀且未 push。"
+      ],
+      "next_action": "WI-12 核對 AC04/05 其餘情境與正式身分映射缺口；依實際依賴接續下一個可執行 WI，正式接合及獨立驗收仍須真實證據。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-12-0008.json",
+          "sha256": "2d3354d1796e9ec77974090bc1236219c1248ce94cd994f3e8f5a14c9c17f6b0"
+        },
+        {
+          "path": "src/verification/contracts/admin-unlock-boundary-acceptance.md",
+          "sha256": "2c97a41347b4d381e664aef6670488a7f1e8fc33f017973481dbc4413201ef46"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockBoundaries.cs",
+          "sha256": "08e74ca46431ca87812ea80be5d5989ac108816e7348d669b9c6cd7077dc02e0"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0008/UnlockBoundaries.initial.cs.txt",
+          "sha256": "f54e1bb77fd20dc2b09cc491673eb26930956be93006a3c837f6594eb71060ae"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0008/manifest.json",
+          "sha256": "99571a76a85a30d88978063d3a90eda5ecfbdd4d87dd427451055cc6ae365c19"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "72e4cd588e6e984be7fbad89eb3b7a62d6a5ca2a",
+    "sha": "501348b08acd8dbd7754998a0fdeee2115376d8d",
     "kind": "round",
-    "round_id": "WI-12-0006"
+    "round_id": "WI-12-0007"
   },
   "completion": {
     "goal_complete": false,
@@ -29937,19 +30066,19 @@
     "migration_database": "VerificationMigration",
     "username": "verification_migration",
     "credentials_file": "/home/cys/.local/state/udb/verification-migration/credentials.json",
-    "observed_at": "2026-11-18T17:25:09.063887+00:00",
+    "observed_at": "2026-11-18T17:35:51.179172+00:00",
     "verification_ref": "external/as-is-candidates/verification/local-db/checks.json",
     "reference_schema_status": "MODEL_SNAPSHOT_29_TABLES_2_VIEWS",
     "migration_domain_schema_status": "CANDIDATE_V11_APPLIED_18_TABLES",
-    "data_origin": "v12 isolated SQL; 18 business tables empty, 12 migration ledger entries and zero temporary triggers after unlock read regressions.",
+    "data_origin": "v12 isolated SQL; 18 business tables empty, 12 migration ledger entries and zero temporary triggers after unlock boundary regressions.",
     "production_database_accessed": false,
     "catalog_reference_database": "VerificationLegacyCatalog",
     "catalog_reference_schema_status": "MODEL_COLUMNS_PK_PLUS_28_LIVE_UNIQUE_CONSTRAINTS",
     "catalog_verification_ref": "external/as-is-candidates/verification/local-db/catalog-checks.json",
-    "design_boundary": "Isolated unlock Get/List and current-state projection; formal identity/data integration and independent acceptance not delivered.",
+    "design_boundary": "Isolated unlock deadline and manager non-impersonation boundaries; formal identity/data integration and independent acceptance not delivered.",
     "migration_domain_schema_version": 11,
     "migration_domain_schema_sha256": "B9EF0E592C9243F248FD23A606F42CA32CD960F5CF38CD9D513FB2234B7F8F87",
-    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-12-0007.json"
+    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-12-0008.json"
   },
   "pending_specification_updates": [
     {
