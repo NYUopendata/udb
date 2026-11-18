@@ -23,7 +23,7 @@
 
 候選 `CreateReminder` 應用服務現僅處理 `Skipped`：先檢查指定學校期別的明確管理 grant，讀取完整且新鮮的第一階段進度；若無待辦，再於同一 SQL 交易重讀並比對整份進度版本，寫入請求及稽核。相同操作者、學校及 `requestId` 重送取得原結果，不重複寫入。沒有管理 grant 的學校角色即使提出同名操作也被拒絕。作業小組／系統管理者的 grant 是隔離候選對應，正式角色授權仍須由 IdentityServer 權限來源核對。尚有缺表或欠核章時回報政策待定，不建立 `Queued`，也不建立派送嘗試。
 
-候選 `ReadReminder` 僅接受 `schoolVerifications/{school}/reminders/{id}` 正規名稱，先核對對該校的明確作業小組／系統管理者 grant，再以單一 SQL 一致快照讀取請求及全部嘗試，回傳前重新核對授權。學校與資料提供者不能讀；查詢不建立嘗試、不寄信。結果保留 `Skipped`、`Queued`、`Dispatching`、`Accepted`、`Failed`、`Unknown` 各自語意與原始嘗試紀錄，若資料互相矛盾則回報資料不可用。收件與內容快照可能含個資，正式 HTTP 入口及 IdentityServer grant 映射尚未接通；隔離合成查詢不代表正式授權已驗收。
+候選 `ReadReminder` 僅接受 `schoolVerifications/{school}/reminders/{id}` 正規名稱，先核對對該校的明確作業小組／系統管理者 grant，再以單一 SQL 一致快照讀取請求及全部嘗試，回傳前重新核對授權。學校與資料提供者不能讀；查詢不建立嘗試、不寄信。結果保留 `Skipped`、`Queued`、`Dispatching`、`Accepted`、`Failed`、`Unknown` 各自語意與原始嘗試紀錄，若資料互相矛盾或快照格式不正確則回報資料不可用。`GET /v1/{name=verificationPeriods/*/schoolVerifications/*/reminders/*}` 已接入相同授權與隔離持久層；收件與內容快照可能含個資，正式 IdentityServer grant 映射尚未接通，合成 HTTP 查詢不代表正式授權已驗收。
 
 ## 驗證邊界與未決事項
 
@@ -31,4 +31,4 @@
 
 - Q07：校級／表冊窗口、CC、節流、重試及期程外催辦政策尚未核定。
 - X05：郵件供應者契約、隔離 sink、故障與恢復行為尚未取得；未驗證實際 SMTP 接受或斷線。
-- 之後需接上正式授權的 HTTP 查詢入口及已核定收件政策下的待辦請求與派送器；使用隔離 sink 驗證，再交由業務與 QA 驗收。
+- 之後需核對正式授權映射，接入已核定收件政策下的待辦請求與派送器；使用隔離 sink 驗證，再交由業務與 QA 驗收。

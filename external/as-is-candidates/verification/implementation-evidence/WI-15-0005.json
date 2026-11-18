@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-15-0005",
+  "recorded_at": "2026-11-18T20:41:19.328028+00:00",
+  "evidence_level": "SYNTHETIC_HTTP_REMINDER_STATUS_READ",
+  "source_hashes": [
+    {
+      "path": "src/verification/src/IP.Verification.Api/Program.cs",
+      "sha256": "1c725494cc3284529856013301c67aa4f5078aaf1c995f4c0d6c8ce491d54637"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/ReminderRegistration.cs",
+      "sha256": "ec2c6644d047baa96e154b916c7662fc685b1c09089fa24219ccad17dfe89351"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Controllers/RemindersController.cs",
+      "sha256": "e68ee6a1443865c0db3dfba7215682be7c31ba05a6eeed92d1bfa77f87812694"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Transport/ApiErrors.cs",
+      "sha256": "a58d247455b5fbd37b50433761ebf73df2fc83479d3d0a38d1b194df0b9a8324"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Reminders/ReminderStatusReadService.cs",
+      "sha256": "ecb0149affc9521cfe570d4de03c95a3b1c40070bd22593959e7a57f935f4ba4"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ReminderStatusApiTests.cs",
+      "sha256": "69052c7962b45ff389fea8202e080adaaf8199d42fe765a02a72d30b3ef77620"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ReminderStatusReadServiceTests.cs",
+      "sha256": "0955002dc6ad2a82ba441468b3a27b1b73861627ae239531cfebcab27acf7006"
+    },
+    {
+      "path": "src/verification/contracts/reminder-intent-and-delivery.md",
+      "sha256": "3784d48843fed5734c63536ba9d0dc1875e31e317c30ef32bde56634616382bd"
+    }
+  ],
+  "verification": {
+    "focused_http_and_application": {
+      "passed": 5,
+      "failed": 0,
+      "command": "dotnet test IP.Verification.Api.Tests.csproj --filter ReminderStatusApiTests|ReminderStatusReadServiceTests"
+    },
+    "api_build": {
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0
+    },
+    "sql_build": {
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0
+    },
+    "general_regression": {
+      "passed": 1929,
+      "failed": 0,
+      "skipped": 0
+    },
+    "isolated_sql_focused": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "full_isolated_sql_regression": {
+      "status": "NOT_RUN_THIS_ROUND",
+      "previous_round_passed": 976,
+      "reason": "This round changes the HTTP and application read projection; isolated SQL repository and schema are unchanged."
+    }
+  },
+  "delivered": [
+    "GET /v1/{name=verificationPeriods/*/schoolVerifications/*/reminders/*} through the existing identity and resource access filter",
+    "Explicit read runtime only with guarded isolated SQL; unconfigured mode returns UNAVAILABLE",
+    "Response distinguishes UNKNOWN from FAILED and exposes the request/attempt snapshots to exact-school workgroup or administrator grants",
+    "Invalid recipient/content JSON fails closed before HTTP serialization"
+  ],
+  "limits": [
+    "IdentityServer production capability mapping remains unverified; HTTP tests use signed synthetic identity and fake grants.",
+    "Q07 recipient/CC/throttle/retry and X05 provider/sink outstanding; no queued production intent or mail dispatched.",
+    "AC12 business acceptance and independent review NOT_RUN; WI-15 remains PARTIAL."
+  ],
+  "current_database_accessed": false,
+  "container_database_accessed": true,
+  "mail_dispatched": false,
+  "push_performed": false
+}

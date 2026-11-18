@@ -13,6 +13,7 @@ builder.Services.AddSchoolProgress();
 builder.Services.AddSummaryDownloads();
 builder.Services.AddSignatureUploads();
 builder.Services.AddUnlockGrants();
+builder.Services.AddReminders();
 builder.Services.AddBatchOperations();
 builder.Services.AddBatchExecution();
 builder.Services.AddInitialSchoolAssignments();

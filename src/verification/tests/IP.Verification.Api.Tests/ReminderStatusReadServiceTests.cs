@@ -34,6 +34,11 @@ public sealed class ReminderStatusReadServiceTests
         Assert.Equal("UNKNOWN", result.Resource!.Status);
         Assert.Equal("TIMEOUT", Assert.Single(result.Resource.Attempts).ErrorCode);
         Assert.Equal(1, store.Reads);
+
+        var corrupt = new ReminderStatusReadService(new(new Grants(BusinessRole.Workgroup)),
+            new Store(fact with { RecipientSnapshotJson = "[]" }));
+        Assert.Equal(ReminderStatusReadOutcome.DataUnavailable,
+            (await corrupt.GetAsync(Actor, School + "/reminders/" + id.ToString("N"))).Outcome);
     }
 
     private sealed class Grants(BusinessRole role) : IAccessGrantSource

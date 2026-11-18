@@ -1,5 +1,6 @@
 using IP.Verification.Application.Authorization;
 using IP.Verification.Application.Persistence;
+using System.Text.Json;
 
 namespace IP.Verification.Application.Reminders;
 
@@ -42,7 +43,7 @@ public sealed class ReminderStatusReadService(ResourceAuthorizer authorizer, IRe
             status = "SKIPPED";
         else if (fact.IntentState == "QUEUED" && fact.Reason is "OUTSTANDING_CHECKS" or "AWAITING_SIGNATURE"
             && (fact.Reason == "OUTSTANDING_CHECKS" ? fact.OutstandingCheckCount > 0 : fact.OutstandingCheckCount == 0)
-            && fact.RecipientSnapshotJson is not null && fact.ContentSnapshotJson is not null)
+            && ValidSnapshot(fact.RecipientSnapshotJson) && ValidSnapshot(fact.ContentSnapshotJson))
         {
             status = "QUEUED";
             for (var i = 0; i < fact.Attempts.Count; i++)
@@ -69,6 +70,17 @@ public sealed class ReminderStatusReadService(ResourceAuthorizer authorizer, IRe
 
     private static ReminderStatusReadResult AccessFailure(AccessStatus status)
         => new(status == AccessStatus.Unavailable ? ReminderStatusReadOutcome.AccessUnavailable : ReminderStatusReadOutcome.Denied);
+
+    private static bool ValidSnapshot(string? json)
+    {
+        if (json is null) return false;
+        try
+        {
+            using var document = JsonDocument.Parse(json);
+            return document.RootElement.ValueKind == JsonValueKind.Object;
+        }
+        catch (JsonException) { return false; }
+    }
 
     private static bool TryName(string? name, out VerificationTarget? school, out Guid id)
     {
