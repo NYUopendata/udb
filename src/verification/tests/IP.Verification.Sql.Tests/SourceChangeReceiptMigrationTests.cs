@@ -14,7 +14,7 @@ public sealed class SourceChangeReceiptMigrationTests
     {
         var db = Database(); await new SchemaMigrator(db).ApplyAsync();
         await using var c = await db.OpenAsync();
-        Assert.Equal(13, await Scalar(c, "SELECT MAX(Version) FROM verification.SchemaMigration"));
+        Assert.Equal(14, await Scalar(c, "SELECT MAX(Version) FROM verification.SchemaMigration"));
         await using var t = (SqlTransaction)await c.BeginTransactionAsync();
         var period = "source-" + Guid.NewGuid().ToString("N");
         var receipt = Guid.NewGuid();
@@ -45,7 +45,7 @@ public sealed class SourceChangeReceiptMigrationTests
             using (var cmd = new SqlCommand("INSERT verification.SourceChangeReceipt(ReceiptId,SourceSystem,SourceBatchId,PayloadHash,SourceEvidenceHash,ExpectedPairCount,AppliedAtUtc) VALUES(@receipt,N'source-a',N'batch-rollback',0x01,0x02,1,SYSUTCDATETIME())", c))
             { cmd.Parameters.AddWithValue("@receipt", receipt); await cmd.ExecuteNonQueryAsync(); }
             await Assert.ThrowsAsync<InvalidOperationException>(() => migrator.RevertEmptyAsync());
-            Assert.Equal(13, await Scalar(c, "SELECT MAX(Version) FROM verification.SchemaMigration"));
+            Assert.Equal(14, await Scalar(c, "SELECT MAX(Version) FROM verification.SchemaMigration"));
             Assert.Equal(1, await Scalar(c, "SELECT COUNT(*) FROM verification.SourceChangeReceipt WHERE ReceiptId=@receipt", null, null, receipt));
         }
         finally
@@ -55,7 +55,7 @@ public sealed class SourceChangeReceiptMigrationTests
         }
         await migrator.RevertEmptyAsync();
         await migrator.ApplyAsync();
-        Assert.Equal(13, await Scalar(c, "SELECT MAX(Version) FROM verification.SchemaMigration"));
+        Assert.Equal(14, await Scalar(c, "SELECT MAX(Version) FROM verification.SchemaMigration"));
     }
 
     private static async Task<int> Scalar(SqlConnection c, string sql, SqlTransaction? t = null,

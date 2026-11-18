@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-15-0002",
+  "recorded_at": "2026-11-18T20:08:11.527375+00:00",
+  "evidence_level": "ISOLATED_SQL_V14_REMINDER_REQUEST_AND_ATTEMPT_SCHEMA",
+  "source_hashes": [
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/Migrations/014-reminder-journal.sql",
+      "sha256": "d8165ce2302f9b0b509bdbc3b41c8e62e4a2a5aaa08ee7ff003fec42cd87db44"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+      "sha256": "9d79baffa7f7927d00df4f7d12074390d09969e8edc989d680def9c26cd0714d"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReminderJournalMigrationTests.cs",
+      "sha256": "15201b14a1e15aa1bb2c23889a6309dd479ee4d8bcbdb2288eaacac0947ec44d"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SubmissionHistoryMigrationTests.cs",
+      "sha256": "b856c27b5cfa072922de01bfe503d5e76c360a55539f708dfcc5cd0d8b977a96"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+      "sha256": "e0c1db338ed84569fb65444f1df5d7822b5ef202b769ee0650df957d4879691c"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+      "sha256": "f9898fbb9f34b7c4ee828401eedbe0e4a5b66ceb624153b8833edf3c1f4cac05"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SourceChangeReceiptMigrationTests.cs",
+      "sha256": "c02826a9425e531d5e5bef6c0777c446a85e25f5a7255449850195d6475f0240"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs",
+      "sha256": "2da9116fd0508e184ddfbb8914b39c5dd725c77be423cd4974d2efe7080c62a4"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs",
+      "sha256": "afc3c4679227e5124ff3249f93088497b13220cfba7cb6cb15ec0eaa003b4d2b"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+      "sha256": "f9550a05fdd3618c06dc12a303ad7fe83485f9a27310f36edf81aceb94652fec"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+      "sha256": "827f56c56a4981390ea92c5b006793c12cac087b80cd26e3290bbae770f1582f"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ConfigUpdateMigrationTests.cs",
+      "sha256": "51ddda69f77c5ce68832cc49dd1b3e3905ae771e406867286dad4fb5268060fc"
+    },
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/SubmissionHistoryMigrationTests.cs",
+      "sha256": "ab9e5ecfc4cba089b2497dc888cffa16a70cf80b34376467e8430b5ffa2b90d9"
+    },
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/SignatureUploadJournalTests.cs",
+      "sha256": "3b9bf9a2ff271bea62b0af872e9c554f42c2c049e634b11c083bce9804bccd32"
+    },
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/PreUploadCheckCommandTests.SignatureSubmission.cs",
+      "sha256": "b8840fdbe496a0e1922c4dd206d12bbf2d3896c1c40975aceb438565443c33fb"
+    },
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/SourceChangeReceiptMigrationTests.cs",
+      "sha256": "8e3e60676a6b86a105b57eca1c0dc94cc2041a58a7ab08d32d80ab10dae63f61"
+    },
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/ProgressMigrationTests.cs",
+      "sha256": "659ac96315ecf0a88fd87dd1d1cce50250ce4b6f5ad5688e8d0c138993ab21aa"
+    },
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/SchoolRosterMigrationTests.cs",
+      "sha256": "de57b115fe12bee3bf75a297abab548954f140bc0f1d077021ea8655125a9005"
+    },
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/SchemaMigrationTests.cs",
+      "sha256": "2407d5356e2d866c625d4b0a68ccaf7b85e84c609331b75d5d897a1f8e3ece9d"
+    },
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/BatchJournalMigrationTests.cs",
+      "sha256": "694018656a9503cd78003a0a586adf281043142f6aa08d339b88d86acfd29b95"
+    },
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/ConfigUpdateMigrationTests.cs",
+      "sha256": "016ec3c54202c11114d4921c3c88379eaef84e3a0217f0a2efbf3442adcd0e4b"
+    },
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/manifest.json",
+      "sha256": "6a2b1be830684c7013d68d0aefcdb35f136b897aa3bbb97765800d4e49db1cdd"
+    },
+    {
+      "path": "src/verification/contracts/reminder-intent-and-delivery.md",
+      "sha256": "639789067ec73cda3a05dd4ee5d7fbeb95a59b1b2baf4bc8a4ec8e7879f8b679"
+    }
+  ],
+  "red": {
+    "kind": "expected_schema_version_failure",
+    "log_sha256": "ec4e790a3efe03a3cc25158f6f2dbed4f0bf6e253b2ee83be5b1a6b8e1789bcb",
+    "expected_version": 14,
+    "actual_version": 13
+  },
+  "focused_green": {
+    "new_schema_cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "log_sha256": "646d3b776285d595263594d0c207e12c661d95f04c223d2fe2cff1a97cee8b39"
+  },
+  "test_source_preservation": {
+    "manifest": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/manifest.json",
+    "manifest_sha256": "6a2b1be830684c7013d68d0aefcdb35f136b897aa3bbb97765800d4e49db1cdd",
+    "complete_original_files": 9,
+    "observed_problem_case": {
+      "case": "BatchJournalMigrationTests.Populated_journal_prevents_empty_rollback_and_empty_round_trip_recreates_all_constraints",
+      "first_full_sql_run": "972/973",
+      "failure": "Expected 21 verification tables after empty rollback and forward reapply; actual 23 after adding ReminderRequest and ReminderAttempt.",
+      "root_cause": "Hard-coded latest table count did not follow the versioned schema extension.",
+      "fix": "Update only the current table count assertion to 23; keep old v8 fixture and empty rollback checks."
+    }
+  },
+  "initial_full_sql_regression": {
+    "status": "FAIL_FIXED_AND_RERUN",
+    "total": 973,
+    "passed": 972,
+    "failed": 1,
+    "log_sha256": "3e6b46c04114a847163fe7bc0cb969b555b03fb3b2238714bf27de91149e5752",
+    "root_cause": "BatchJournalMigrationTests asserted 21 total verification tables after v14 added two tables; expected current count is 23."
+  },
+  "fixed_case": {
+    "status": "PASS",
+    "total": 1,
+    "passed": 1,
+    "log_sha256": "d2c678ded00fc38f57b79d6baba0ec7d6cc01a043a4107d2142bb305596c8465"
+  },
+  "verification_commands": [
+    {
+      "label": "api-build",
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "log_sha256": "b5d3c256cd1751b6e2c948a7eb8b742e04718725cb36fcd75a1e5fe024e8bb97"
+    },
+    {
+      "label": "sql-build",
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "log_sha256": "53300142382e960ac60406c4c4eb6c1a1869666601b30cc845d15db2a565d9b8"
+    },
+    {
+      "label": "general-regression",
+      "command": "dotnet test src/verification/Verification.slnx --no-build --nologo",
+      "exit_code": 0,
+      "log_sha256": "9b6441dc392747dc5b2ff85f8a210955109c56ad581e08c61883a5e61725aaf2"
+    },
+    {
+      "label": "isolated-sql-rerun",
+      "command": "dotnet test src/verification/Verification.Sql.slnx --no-build --nologo with guarded container credentials",
+      "exit_code": 0,
+      "log_sha256": "0f67eb9235191859091a21e5543ccd3525a70daf42c58df859734db35c55ec20"
+    }
+  ],
+  "builds": {
+    "api_solution": "PASS",
+    "sql_solution": "PASS",
+    "warnings": 0,
+    "errors": 0
+  },
+  "general_regression": {
+    "total": 1922,
+    "passed": 1922,
+    "failed": 0,
+    "skipped": 0
+  },
+  "sql_regression": {
+    "total": 973,
+    "passed": 973,
+    "failed": 0,
+    "skipped": 0,
+    "database": "VerificationMigration",
+    "target": "127.0.0.1,14339",
+    "container": "udb-verification-migration-sql"
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "machine": "a454ddf5b58e",
+    "schema_version": 14,
+    "schema_hash": "8DD4B4430F975B3BBA514316AF58D53F4E6BC48662EE896BD57EDC9FAE4DC81B",
+    "reminder_request_rows": 0,
+    "reminder_attempt_rows": 0,
+    "query": "fixed SELECT through container sqlcmd; no formal database touched"
+  },
+  "limits": [
+    "只有隔離 SQL schema 和合成約束／回退測試；沒有實際 Reminder 寫入／查詢服務。",
+    "Q07收件人、副本、節流、重試未核定；X05郵件供應者與隔離sink未驗證。",
+    "收件與內容快照欄位為候選儲存形狀，實際身分授權、個資存取及保留政策仍須在實際服務接合驗證。",
+    "完整SQL回歸通過不等於AC12正式驗收；獨立複核NOT_RUN，未寄郵件、未push。"
+  ],
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_database_accessed": false,
+  "container_database_accessed": true,
+  "mail_dispatched": false,
+  "push_performed": false
+}

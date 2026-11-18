@@ -7,8 +7,8 @@ namespace IP.Verification.Infrastructure;
 
 public sealed class SchemaMigrator(IsolatedSqlDatabase database)
 {
-    private static readonly string[] Scripts = [ReadScript("001-first-stage.sql"), ReadScript("002-period-and-config.sql"), ReadScript("003-config-creation-metadata.sql"), ReadScript("004-stage-creation-metadata.sql"), ReadScript("005-school-progress-evidence.sql"), ReadScript("006-period-school-roster.sql"), ReadScript("007-config-update-metadata.sql"), ReadScript("008-school-submission-history.sql"), ReadScript("009-batch-respond-journal.sql"), ReadScript("010-signature-upload-attempt.sql"), ReadScript("011-signature-submission.sql"), ReadScript("012-unlock-grant.sql"), ReadScript("013-source-change-receipt.sql")];
-    private static readonly string[] BusinessTables = ["SourceChangePair", "SourceChangeReceipt", "UnlockGrant", "SignatureSubmission", "SignatureUploadAttempt", "BatchRespondItem", "BatchRespondOperation", "SchoolVerification", "ReportCheck", "CheckResponseHistory", "AuditEvent", "IdempotencyRecord", "ReportConfig", "VerificationStage", "SchoolApplicabilityRevision", "SchoolApplicabilityMember", "SchoolSignatureEvidence", "PeriodSchoolRoster", "PeriodSchoolRosterRevision", "PeriodSchoolRosterMember"];
+    private static readonly string[] Scripts = [ReadScript("001-first-stage.sql"), ReadScript("002-period-and-config.sql"), ReadScript("003-config-creation-metadata.sql"), ReadScript("004-stage-creation-metadata.sql"), ReadScript("005-school-progress-evidence.sql"), ReadScript("006-period-school-roster.sql"), ReadScript("007-config-update-metadata.sql"), ReadScript("008-school-submission-history.sql"), ReadScript("009-batch-respond-journal.sql"), ReadScript("010-signature-upload-attempt.sql"), ReadScript("011-signature-submission.sql"), ReadScript("012-unlock-grant.sql"), ReadScript("013-source-change-receipt.sql"), ReadScript("014-reminder-journal.sql")];
+    private static readonly string[] BusinessTables = ["ReminderAttempt", "ReminderRequest", "SourceChangePair", "SourceChangeReceipt", "UnlockGrant", "SignatureSubmission", "SignatureUploadAttempt", "BatchRespondItem", "BatchRespondOperation", "SchoolVerification", "ReportCheck", "CheckResponseHistory", "AuditEvent", "IdempotencyRecord", "ReportConfig", "VerificationStage", "SchoolApplicabilityRevision", "SchoolApplicabilityMember", "SchoolSignatureEvidence", "PeriodSchoolRoster", "PeriodSchoolRosterRevision", "PeriodSchoolRosterMember"];
 
     public async Task ApplyAsync(CancellationToken cancellationToken = default)
     {
@@ -47,6 +47,8 @@ public sealed class SchemaMigrator(IsolatedSqlDatabase database)
                 $"SELECT CASE WHEN EXISTS(SELECT 1 FROM verification.[{table}] WITH(TABLOCKX,HOLDLOCK)) THEN 1 ELSE 0 END", cancellationToken)) != 0)
                 throw new InvalidOperationException("Rollback refused: verification business data exists. Preserve data and use a forward migration.");
         await ExecuteAsync(connection, transaction, """
+            DROP TABLE verification.ReminderAttempt;
+            DROP TABLE verification.ReminderRequest;
             DROP TABLE verification.SourceChangePair;
             DROP TABLE verification.SourceChangeReceipt;
             DROP TABLE verification.UnlockGrant;

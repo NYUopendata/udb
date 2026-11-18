@@ -1,0 +1,95 @@
+{
+  "schema_version": "test-source-preservation.v1",
+  "round_id": "WI-15-0002",
+  "source_commit": "f9121a28a31bed45bde7fa17060d9534e3f8d820",
+  "recorded_at": "2026-11-18T19:54:21.379617+00:00",
+  "classification": "MIXED_SCHEMA_VERSION_MAINTENANCE_AND_ONE_OBSERVED_OUTDATED_ASSERTION",
+  "note": "九份完整原碼保留供分析硬寫最新版與舊升級fixture；只有 BatchJournalMigrationTests 的21張表斷言在本輪實際失敗，其餘八份為預防性升版維護，未推定為錯誤。",
+  "files": [
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/SubmissionHistoryMigrationTests.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/SubmissionHistoryMigrationTests.cs",
+      "sha256": "ab9e5ecfc4cba089b2497dc888cffa16a70cf80b34376467e8430b5ffa2b90d9",
+      "review_lines": [
+        58
+      ]
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/SignatureUploadJournalTests.cs",
+      "sha256": "3b9bf9a2ff271bea62b0af872e9c554f42c2c049e634b11c083bce9804bccd32",
+      "review_lines": [
+        114,
+        132
+      ]
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/PreUploadCheckCommandTests.SignatureSubmission.cs",
+      "sha256": "b8840fdbe496a0e1922c4dd206d12bbf2d3896c1c40975aceb438565443c33fb",
+      "review_lines": [
+        157,
+        168
+      ]
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/SourceChangeReceiptMigrationTests.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/SourceChangeReceiptMigrationTests.cs",
+      "sha256": "8e3e60676a6b86a105b57eca1c0dc94cc2041a58a7ab08d32d80ab10dae63f61",
+      "review_lines": [
+        17,
+        48,
+        58
+      ]
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/ProgressMigrationTests.cs",
+      "sha256": "659ac96315ecf0a88fd87dd1d1cce50250ce4b6f5ad5688e8d0c138993ab21aa",
+      "review_lines": [
+        11
+      ]
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/SchoolRosterMigrationTests.cs",
+      "sha256": "de57b115fe12bee3bf75a297abab548954f140bc0f1d077021ea8655125a9005",
+      "review_lines": [
+        11
+      ]
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/SchemaMigrationTests.cs",
+      "sha256": "2407d5356e2d866c625d4b0a68ccaf7b85e84c609331b75d5d897a1f8e3ece9d",
+      "review_lines": [
+        295,
+        302
+      ]
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/BatchJournalMigrationTests.cs",
+      "sha256": "694018656a9503cd78003a0a586adf281043142f6aa08d339b88d86acfd29b95",
+      "review_lines": [
+        11,
+        196
+      ],
+      "observed_failure": {
+        "case": "BatchJournalMigrationTests.Populated_journal_prevents_empty_rollback_and_empty_round_trip_recreates_all_constraints",
+        "first_full_sql_run": "972/973",
+        "failure": "Expected 21 verification tables after empty rollback and forward reapply; actual 23 after adding ReminderRequest and ReminderAttempt.",
+        "root_cause": "Hard-coded latest table count did not follow the versioned schema extension.",
+        "fix": "Update only the current table count assertion to 23; keep old v8 fixture and empty rollback checks."
+      }
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/ConfigUpdateMigrationTests.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/ConfigUpdateMigrationTests.cs",
+      "sha256": "016ec3c54202c11114d4921c3c88379eaef84e3a0217f0a2efbf3442adcd0e4b",
+      "review_lines": [
+        72
+      ]
+    }
+  ]
+}

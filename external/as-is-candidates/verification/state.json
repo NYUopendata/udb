@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 56,
+  "state_revision": 58,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T19:50:16.441393+00:00",
+  "updated_at": "2026-11-18T20:08:11.527375+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -697,14 +697,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-15-0001",
+    "active_round_id": "WI-15-0002",
     "active_work_item_id": "WI-15",
     "next_work_item_id": "WI-15",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "PREPARE_ISOLATED_REMINDER_JOURNAL",
+      "kind": "IMPLEMENT_ISOLATED_REMINDER_JOURNAL_PORT",
       "target": "WI-15",
-      "description": "在隔離SQL容器準備持久Reminder／Attempt日誌與版本綁定，不解析真實收件人、不寄信；Q07/X05補齊後再接正式派送及驗收。"
+      "description": "在隔離SQL容器實作授權後的Reminder讀取／持久化服務與requestId重送對帳；先處理Skipped及無收件副作用的路徑，Q07/X05完成後才允許Queued與寄信。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -1161,10 +1161,12 @@
         "郵件維運"
       ],
       "observed_rounds": [
-        "WI-15-0001"
+        "WI-15-0001",
+        "WI-15-0002"
       ],
       "evidence_refs": [
-        "external/as-is-candidates/verification/implementation-evidence/WI-15-0001.json"
+        "external/as-is-candidates/verification/implementation-evidence/WI-15-0001.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-15-0002.json"
       ]
     },
     {
@@ -1186,10 +1188,12 @@
         "QA"
       ],
       "observed_rounds": [
-        "WI-15-0001"
+        "WI-15-0001",
+        "WI-15-0002"
       ],
       "evidence_refs": [
-        "external/as-is-candidates/verification/implementation-evidence/WI-15-0001.json"
+        "external/as-is-candidates/verification/implementation-evidence/WI-15-0001.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-15-0002.json"
       ]
     }
   ],
@@ -1880,7 +1884,8 @@
       "acceptance": {
         "status": "PARTIAL",
         "evidence_refs": [
-          "external/as-is-candidates/verification/implementation-evidence/WI-15-0001.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0001.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0002.json"
         ],
         "review_refs": []
       },
@@ -1891,11 +1896,13 @@
           "X05"
         ],
         "evidence_refs": [
-          "external/as-is-candidates/verification/implementation-evidence/WI-15-0001.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0001.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0002.json"
         ]
       },
       "round_ids": [
-        "WI-15-0001"
+        "WI-15-0001",
+        "WI-15-0002"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -31919,8 +31926,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-15-0001.json",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "f9121a28a31bed45bde7fa17060d9534e3f8d820",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "src/verification/src/IP.Verification.Application/Reminders/ReminderPlanning.cs",
@@ -31964,12 +31971,268 @@
           "sha256": "8f6bf0abd76c494405565cf6cba071c618547cf739734149649381b50b4b3a92"
         }
       ]
+    },
+    {
+      "round_id": "WI-15-0002",
+      "kind": "IMPLEMENTATION",
+      "work_item_id": "WI-15",
+      "started_at": "2026-11-18T19:54:09.786717+00:00",
+      "finished_at": "2026-11-18T20:08:11.527375+00:00",
+      "start_head": "f9121a28a31bed45bde7fa17060d9534e3f8d820",
+      "work_outcome": "COMPLETED",
+      "summary": "第14版隔離SQL保存催辦意圖及逐次派送嘗試欄位；封存9份舊測試原碼，修復1筆實際失敗斷言，完整SQL 973/973通過。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-07",
+          "WI-11",
+          "WI-14"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0001.json",
+          "src/verification/contracts/reminder-intent-and-delivery.md"
+        ],
+        "allowed_actions": [
+          "在守護隔離SQL容器追加版本化schema並執行合成資料驗證",
+          "保存受影響舊測試完整原始碼，再更新schema版本斷言與舊升級fixture"
+        ],
+        "blocked_actions": [
+          "Q07未核定前不解析或儲存真實收件人",
+          "X05未查證前不連任何郵件服務",
+          "不寫正式資料或改legacy"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "f9121a28a31bed45bde7fa17060d9534e3f8d820"
+        },
+        {
+          "id": "new-reminder-schema-focused",
+          "status": "PASS",
+          "details": {
+            "passed": 2,
+            "total": 2
+          }
+        },
+        {
+          "id": "both-builds-general-regression",
+          "status": "PASS",
+          "details": {
+            "general_passed": 1922,
+            "general_total": 1922,
+            "warnings": 0,
+            "errors": 0
+          }
+        },
+        {
+          "id": "initial-sql-regression",
+          "status": "FAIL_FIXED_AND_RERUN",
+          "details": {
+            "failed": 1,
+            "total": 973,
+            "source_preserved": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/manifest.json"
+          }
+        },
+        {
+          "id": "full-isolated-sql-rerun",
+          "status": "PASS",
+          "details": {
+            "passed": 973,
+            "total": 973,
+            "schema_version": 14
+          }
+        },
+        {
+          "id": "formal-mail-and-ac12",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI15-POLICY-01",
+        "WI15-MAIL-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-15-0002",
+        "expected_parent": "f9121a28a31bed45bde7fa17060d9534e3f8d820",
+        "allowed_paths": [
+          "src/verification/src/IP.Verification.Infrastructure/Migrations/014-reminder-journal.sql",
+          "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/ReminderJournalMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SubmissionHistoryMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SourceChangeReceiptMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/ConfigUpdateMigrationTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/SubmissionHistoryMigrationTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/SignatureUploadJournalTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/PreUploadCheckCommandTests.SignatureSubmission.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/SourceChangeReceiptMigrationTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/ProgressMigrationTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/SchoolRosterMigrationTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/SchemaMigrationTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/BatchJournalMigrationTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/ConfigUpdateMigrationTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/manifest.json",
+          "src/verification/contracts/reminder-intent-and-delivery.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0002.json",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "src/verification/src/IP.Verification.Infrastructure/Migrations/014-reminder-journal.sql",
+        "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/ReminderJournalMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SubmissionHistoryMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SourceChangeReceiptMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/ConfigUpdateMigrationTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/SubmissionHistoryMigrationTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/SignatureUploadJournalTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/PreUploadCheckCommandTests.SignatureSubmission.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/SourceChangeReceiptMigrationTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/ProgressMigrationTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/SchoolRosterMigrationTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/SchemaMigrationTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/BatchJournalMigrationTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/ConfigUpdateMigrationTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/manifest.json",
+        "src/verification/contracts/reminder-intent-and-delivery.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-15-0002.json",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS_AUTHORITATIVE_STATE_CHANGED",
+      "pending_clarifications": [
+        "Q07：收件人、副本、節流與重試政策",
+        "X05：隔離郵件sink及供應者契約"
+      ],
+      "work_finished_at": "2026-11-18T20:08:11.527375+00:00",
+      "remaining_work": [
+        "資料表已建立但沒有授權寫入／查詢服務，真實收件與內容快照尚未產生。",
+        "Q07與X05仍阻擋實際派送、重試、隔離sink與AC12驗收。",
+        "沒有正式資料寫入或郵件寄送；業務驗收與獨立複核NOT_RUN，WI-15維持PARTIAL。"
+      ],
+      "next_action": "在隔離SQL容器實作授權後的Reminder讀取／持久化服務與requestId重送對帳；先處理Skipped及無收件副作用的路徑，Q07/X05完成後才允許Queued與寄信。",
+      "artifact_hashes": [
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/Migrations/014-reminder-journal.sql",
+          "sha256": "d8165ce2302f9b0b509bdbc3b41c8e62e4a2a5aaa08ee7ff003fec42cd87db44"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+          "sha256": "9d79baffa7f7927d00df4f7d12074390d09969e8edc989d680def9c26cd0714d"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/ReminderJournalMigrationTests.cs",
+          "sha256": "15201b14a1e15aa1bb2c23889a6309dd479ee4d8bcbdb2288eaacac0947ec44d"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SubmissionHistoryMigrationTests.cs",
+          "sha256": "b856c27b5cfa072922de01bfe503d5e76c360a55539f708dfcc5cd0d8b977a96"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+          "sha256": "e0c1db338ed84569fb65444f1df5d7822b5ef202b769ee0650df957d4879691c"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+          "sha256": "f9898fbb9f34b7c4ee828401eedbe0e4a5b66ceb624153b8833edf3c1f4cac05"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SourceChangeReceiptMigrationTests.cs",
+          "sha256": "c02826a9425e531d5e5bef6c0777c446a85e25f5a7255449850195d6475f0240"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs",
+          "sha256": "2da9116fd0508e184ddfbb8914b39c5dd725c77be423cd4974d2efe7080c62a4"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs",
+          "sha256": "afc3c4679227e5124ff3249f93088497b13220cfba7cb6cb15ec0eaa003b4d2b"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+          "sha256": "f9550a05fdd3618c06dc12a303ad7fe83485f9a27310f36edf81aceb94652fec"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+          "sha256": "827f56c56a4981390ea92c5b006793c12cac087b80cd26e3290bbae770f1582f"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/ConfigUpdateMigrationTests.cs",
+          "sha256": "51ddda69f77c5ce68832cc49dd1b3e3905ae771e406867286dad4fb5268060fc"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/SubmissionHistoryMigrationTests.cs",
+          "sha256": "ab9e5ecfc4cba089b2497dc888cffa16a70cf80b34376467e8430b5ffa2b90d9"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/SignatureUploadJournalTests.cs",
+          "sha256": "3b9bf9a2ff271bea62b0af872e9c554f42c2c049e634b11c083bce9804bccd32"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/PreUploadCheckCommandTests.SignatureSubmission.cs",
+          "sha256": "b8840fdbe496a0e1922c4dd206d12bbf2d3896c1c40975aceb438565443c33fb"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/SourceChangeReceiptMigrationTests.cs",
+          "sha256": "8e3e60676a6b86a105b57eca1c0dc94cc2041a58a7ab08d32d80ab10dae63f61"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/ProgressMigrationTests.cs",
+          "sha256": "659ac96315ecf0a88fd87dd1d1cce50250ce4b6f5ad5688e8d0c138993ab21aa"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/SchoolRosterMigrationTests.cs",
+          "sha256": "de57b115fe12bee3bf75a297abab548954f140bc0f1d077021ea8655125a9005"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/SchemaMigrationTests.cs",
+          "sha256": "2407d5356e2d866c625d4b0a68ccaf7b85e84c609331b75d5d897a1f8e3ece9d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/BatchJournalMigrationTests.cs",
+          "sha256": "694018656a9503cd78003a0a586adf281043142f6aa08d339b88d86acfd29b95"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/ConfigUpdateMigrationTests.cs",
+          "sha256": "016ec3c54202c11114d4921c3c88379eaef84e3a0217f0a2efbf3442adcd0e4b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-15-0002/manifest.json",
+          "sha256": "6a2b1be830684c7013d68d0aefcdb35f136b897aa3bbb97765800d4e49db1cdd"
+        },
+        {
+          "path": "src/verification/contracts/reminder-intent-and-delivery.md",
+          "sha256": "639789067ec73cda3a05dd4ee5d7fbeb95a59b1b2baf4bc8a4ec8e7879f8b679"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-15-0002.json",
+          "sha256": "c1ca678cd8a60be3f57e02b7e827ce35df1c733fc54360e5d180b06c252e98a6"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "609cd05fd328c3ef9c3ff4da2447566a1c04c3f0",
+    "sha": "f9121a28a31bed45bde7fa17060d9534e3f8d820",
     "kind": "round",
-    "round_id": "WI-14-0002"
+    "round_id": "WI-15-0001"
   },
   "completion": {
     "goal_complete": false,
@@ -31991,19 +32254,19 @@
     "migration_database": "VerificationMigration",
     "username": "verification_migration",
     "credentials_file": "/home/cys/.local/state/udb/verification-migration/credentials.json",
-    "observed_at": "2026-11-18T17:35:51.179172+00:00",
+    "observed_at": "2026-11-18T20:08:11.527375+00:00",
     "verification_ref": "external/as-is-candidates/verification/local-db/checks.json",
     "reference_schema_status": "MODEL_SNAPSHOT_29_TABLES_2_VIEWS",
-    "migration_domain_schema_status": "CANDIDATE_V11_APPLIED_18_TABLES",
-    "data_origin": "v12 isolated SQL; 18 business tables empty, 12 migration ledger entries and zero temporary triggers after unlock boundary regressions.",
+    "migration_domain_schema_status": "CANDIDATE_V14_APPLIED_22_BUSINESS_TABLES",
+    "data_origin": "v14 isolated SQL; ReminderRequest and ReminderAttempt each zero rows after tests; other business-table emptiness not newly profiled.",
     "production_database_accessed": false,
     "catalog_reference_database": "VerificationLegacyCatalog",
     "catalog_reference_schema_status": "MODEL_COLUMNS_PK_PLUS_28_LIVE_UNIQUE_CONSTRAINTS",
     "catalog_verification_ref": "external/as-is-candidates/verification/local-db/catalog-checks.json",
     "design_boundary": "Isolated unlock deadline and manager non-impersonation boundaries; formal identity/data integration and independent acceptance not delivered.",
-    "migration_domain_schema_version": 11,
-    "migration_domain_schema_sha256": "B9EF0E592C9243F248FD23A606F42CA32CD960F5CF38CD9D513FB2234B7F8F87",
-    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-12-0008.json"
+    "migration_domain_schema_version": 14,
+    "migration_domain_schema_sha256": "8DD4B4430F975B3BBA514316AF58D53F4E6BC48662EE896BD57EDC9FAE4DC81B",
+    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-15-0002.json"
   },
   "pending_specification_updates": [
     {
