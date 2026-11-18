@@ -10,7 +10,8 @@ public sealed record PreUploadCheckCommand(PreUploadCheckOperation Operation, st
     string? DataRevision = null, string? Comment = null);
 // Must be established from complete durable submission history inside the mutation transaction.
 // A null current signature, obsolete evidence or missing file cannot prove HasEverSubmitted=false.
-public sealed record SchoolSubmissionHistory(string SchoolName, long RequirementRevision, bool HasEverSubmitted);
+public sealed record SchoolSubmissionHistory(string SchoolName, long RequirementRevision, bool HasEverSubmitted,
+    bool HasEffectiveUnlock = false);
 public enum PreUploadCheckOutcome
 {
     Ready, InvalidRequest, NotFound, DataUnavailable, VersionConflict, DataRevisionConflict,
@@ -53,9 +54,9 @@ public static class PreUploadReportCheckPolicy
         if (snapshot.SnapshotTime < snapshot.FirstStage!.OpenTime) return new(PreUploadCheckOutcome.PeriodNotOpen);
         if (snapshot.SnapshotTime >= snapshot.FirstStage.CloseTime) return new(PreUploadCheckOutcome.PeriodClosed);
         if (snapshot.Config!.State == "CLOSED") return new(PreUploadCheckOutcome.ReportClosed);
-        // The caller must not interpret obsolete/missing current evidence as first-time eligibility.
-        // Effective scoped grants and source-change allowances belong to the post-upload workflow.
-        if (submissions.HasEverSubmitted) return new(PreUploadCheckOutcome.PostUploadPolicyRequired);
+        // A lifetime submission remains true. Only a current scoped grant can reopen this check.
+        if (submissions.HasEverSubmitted && !submissions.HasEffectiveUnlock)
+            return new(PreUploadCheckOutcome.PostUploadPolicyRequired);
         if (command.Operation == PreUploadCheckOperation.Withdraw && projected.Resource!.State != CheckProgressState.Completed)
             return new(PreUploadCheckOutcome.CheckNotCompleted);
         if (check.RequirementRevision == long.MaxValue

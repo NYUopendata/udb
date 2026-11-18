@@ -2,7 +2,7 @@
   "schema_version": "verification.goal-state.v1",
   "state_revision": 46,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T16:39:00.613963+00:00",
+  "updated_at": "2026-11-18T16:55:53.136745+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -697,14 +697,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-12-0004",
+    "active_round_id": "WI-12-0005",
     "active_work_item_id": "WI-12",
     "next_work_item_id": "WI-12",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "IMPLEMENT_POST_UPLOAD_SCHOOL_WRITES_AND_RESEAL",
+      "kind": "IMPLEMENT_RESEAL_CONSUMPTION",
       "target": "WI-12",
-      "description": "WI-12接續已核章學校在有效單表／整校grant下的單筆與批次修改，保持管理者不能代填；再接重新上傳核章同交易消耗grant、Get/List當前狀態與期限跟隨驗證。"
+      "description": "WI-12 接續重新上傳核章的同交易 grant 消耗與自動鎖定，驗證舊上傳重送不能重新啟用；再交付 Get/List 當前狀態及期程變更。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -1638,7 +1638,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-12-0001.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-12-0002.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-12-0003.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-12-0004.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-12-0004.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-12-0005.json"
         ],
         "review_refs": []
       },
@@ -1656,7 +1657,8 @@
         "WI-12-0001",
         "WI-12-0002",
         "WI-12-0003",
-        "WI-12-0004"
+        "WI-12-0004",
+        "WI-12-0005"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -29245,7 +29247,7 @@
       "kind": "IMPLEMENTATION",
       "work_item_id": "WI-12",
       "started_at": "2026-11-18T16:22:14.272721+00:00",
-      "finished_at": "2026-11-18T16:39:00.613963+00:00",
+      "finished_at": "2026-11-18T16:42:24.290307+00:00",
       "start_head": "e54ff2b06e9f4839c02e6e047978d2c18c858d38",
       "work_outcome": "COMPLETED",
       "summary": "建立管理者CreateUnlockGrant API、精準工作小組／系統管理者授權、完整校期ETag條件與可選requestId重送；隔離SQL同交易保存grant、新核章要求、失效觀測、稽核及回執。測試由綠轉黃、單表／整校、並行、失敗回滾與期程截止。",
@@ -29335,8 +29337,8 @@
           "src/verification/src/IP.Verification.Api/Transport/ApiErrors.cs",
           "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockGrantCreate.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "eac2e56e43b855fbbf23e2676f0ec4accca622c4",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/state.json",
@@ -29422,12 +29424,155 @@
           "sha256": "e504c334a7d6dda9df3e894a1f9f359e0353b1ea2e8e2cc2e9f056764d99114b"
         }
       ]
+    },
+    {
+      "round_id": "WI-12-0005",
+      "kind": "IMPLEMENTATION",
+      "work_item_id": "WI-12",
+      "started_at": "2026-11-18T16:42:24.290307+00:00",
+      "finished_at": "2026-11-18T16:55:53.136745+00:00",
+      "start_head": "eac2e56e43b855fbbf23e2676f0ec4accca622c4",
+      "work_outcome": "COMPLETED",
+      "summary": "已核章校期在未消耗 grant 範圍內可執行學校單筆與批次回報；每次成功寫入增加核章要求並留下可信待核章觀測。批次逐項局部成功、期程截止及偽造稽核拒絕在隔離 SQL 驗證。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-11"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-12-0001.json"
+        ],
+        "allowed_actions": [
+          "在隔離SQL容器實作並驗證解鎖後校方單筆／批次回報，不觸碰正式資料"
+        ],
+        "blocked_actions": [
+          "正式身分／儲存與獨立驗收；不改現行資料庫或正式發布"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "eac2e56e43b855fbbf23e2676f0ec4accca622c4"
+        },
+        {
+          "id": "forged-unlock-evidence-red",
+          "status": "EXPECTED_FAILURE",
+          "details": {
+            "total": 1,
+            "passed": 0,
+            "failed": 1,
+            "notExecuted": 0
+          }
+        },
+        {
+          "id": "post-unlock-focused-green",
+          "status": "PASS",
+          "details": {
+            "total": 4,
+            "passed": 4,
+            "failed": 0,
+            "notExecuted": 0
+          }
+        },
+        {
+          "id": "both-builds-general-sql-regression",
+          "status": "PASS",
+          "details": {
+            "general": {
+              "total": 1914,
+              "passed": 1914,
+              "failed": 0,
+              "notExecuted": 0
+            },
+            "sql": {
+              "total": 946,
+              "passed": 946,
+              "failed": 0,
+              "notExecuted": 0
+            }
+          }
+        },
+        {
+          "id": "container-clean",
+          "status": "PASS",
+          "details": {
+            "business_nonzero": 0,
+            "ledger": 12,
+            "triggers": 0
+          }
+        },
+        {
+          "id": "reseal-grant-consumption-independent-acceptance",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-12-0005",
+        "expected_parent": "eac2e56e43b855fbbf23e2676f0ec4accca622c4",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-12-0005.json",
+          "src/verification/contracts/admin-unlock-school-writes.md",
+          "src/verification/src/IP.Verification.Application/PreUploadReportCheckPolicy.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlPreUploadCheckRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlNativeSignatureEvidenceVerifier.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.PostUnlock.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-12-0005.json",
+        "src/verification/contracts/admin-unlock-school-writes.md",
+        "src/verification/src/IP.Verification.Application/PreUploadReportCheckPolicy.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlPreUploadCheckRepository.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlNativeSignatureEvidenceVerifier.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.PostUnlock.cs"
+      ],
+      "previous_goal_turn_classification": "PROGRESS_AUTHORITATIVE_STATE_CHANGED",
+      "pending_clarifications": [],
+      "work_finished_at": "2026-11-18T16:55:53.136745+00:00",
+      "remaining_work": [
+        "本輪交付已核章學校在有效單表／整校 grant 下的單筆與批次檢核寫入；重新上傳核章後消耗 grant 及自動重新鎖定尚未實作。",
+        "Get/List 當前 grant 狀態、所有 WI-12 驗收情境、正式 IdentityServer／儲存接合、業務驗收與獨立複核均 NOT_RUN。",
+        "正式資料庫維持唯讀，本輪只寫隔離 SQL 容器；本輪未 push。"
+      ],
+      "next_action": "WI-12 接續重新上傳核章的同交易 grant 消耗與自動鎖定，驗證舊上傳重送不能重新啟用；再交付 Get/List 當前狀態及期程變更。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-12-0005.json",
+          "sha256": "3515ff683d56da52c18edcfe11b14fb6843dbbed3ef24e6e5bf23db87bdb7e60"
+        },
+        {
+          "path": "src/verification/contracts/admin-unlock-school-writes.md",
+          "sha256": "3b3f95ae1930cf683e1bbdd43093e84f631df62a2ba2e21cfd505dfee4bd570a"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/PreUploadReportCheckPolicy.cs",
+          "sha256": "0170718bfc8c7613f3912d5d92eadd9aaf6c2753d231f3a16f0c17157046ec1d"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlPreUploadCheckRepository.cs",
+          "sha256": "6c8d2dc2d256a21c11b1e37235b6fb19e984b540ed42eb20d71f80304aa6785f"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlNativeSignatureEvidenceVerifier.cs",
+          "sha256": "368d736063f073413ed18fadcf6b5c863c290015159f2150bebbfbead48bd2fb"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.PostUnlock.cs",
+          "sha256": "24d7d560f9bc0671e7367f4e96da78e3837f0a08be98e0246b9204fa574ecc77"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "e54ff2b06e9f4839c02e6e047978d2c18c858d38",
+    "sha": "eac2e56e43b855fbbf23e2676f0ec4accca622c4",
     "kind": "round",
-    "round_id": "WI-12-0003"
+    "round_id": "WI-12-0004"
   },
   "completion": {
     "goal_complete": false,
@@ -29449,19 +29594,19 @@
     "migration_database": "VerificationMigration",
     "username": "verification_migration",
     "credentials_file": "/home/cys/.local/state/udb/verification-migration/credentials.json",
-    "observed_at": "2026-11-18T16:39:00.613963+00:00",
+    "observed_at": "2026-11-18T16:55:53.136745+00:00",
     "verification_ref": "external/as-is-candidates/verification/local-db/checks.json",
     "reference_schema_status": "MODEL_SNAPSHOT_29_TABLES_2_VIEWS",
     "migration_domain_schema_status": "CANDIDATE_V11_APPLIED_18_TABLES",
-    "data_origin": "v12 isolated SQL; 18 business tables empty, 12 migration ledger entries and zero temporary triggers after CreateUnlockGrant regression.",
+    "data_origin": "v12 isolated SQL; 18 business tables empty, 12 migration ledger entries and zero temporary triggers after post-unlock regressions.",
     "production_database_accessed": false,
     "catalog_reference_database": "VerificationLegacyCatalog",
     "catalog_reference_schema_status": "MODEL_COLUMNS_PK_PLUS_28_LIVE_UNIQUE_CONSTRAINTS",
     "catalog_verification_ref": "external/as-is-candidates/verification/local-db/catalog-checks.json",
-    "design_boundary": "CreateUnlockGrant isolated API and transaction only; no school post-upload writes or re-upload consumption.",
+    "design_boundary": "School post-upload writes under active grant only; re-upload consumption and formal integrations not delivered.",
     "migration_domain_schema_version": 11,
     "migration_domain_schema_sha256": "B9EF0E592C9243F248FD23A606F42CA32CD960F5CF38CD9D513FB2234B7F8F87",
-    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-12-0004.json"
+    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-12-0005.json"
   },
   "pending_specification_updates": [
     {

@@ -1,12 +1,13 @@
 using System.Data;
 using System.Security.Cryptography;
+using System.Text.Json;
 using IP.Verification.Application.Authorization;
 using IP.Verification.Application.Persistence;
 using Microsoft.Data.SqlClient;
 
 namespace IP.Verification.Infrastructure;
 
-// Verifies only an exact native submission observation. It grants no file download or mutation permission.
+// Verifies exact native signature or pending-unlock observations. It grants no mutation permission.
 public sealed class SqlNativeSignatureEvidenceVerifier : ISignatureEvidenceVerifier
 {
     private readonly IsolatedSqlDatabase database;
@@ -25,7 +26,9 @@ public sealed class SqlNativeSignatureEvidenceVerifier : ISignatureEvidenceVerif
             || !VerificationTarget.TryParse(observation.SchoolName, out var school) || school!.Kind != VerificationTargetKind.SchoolVerification)
             return false;
         if (observation.SubmittedRequirementRevision is null && observation.SubmissionReference is null)
-            return await VerifyUnlockAsync(observation, school, cancellationToken);
+            return observation.SourceRevision.StartsWith("native-unlock-check-v1:", StringComparison.Ordinal)
+                ? await VerifyUnlockedCheckAsync(observation, school, cancellationToken)
+                : await VerifyUnlockAsync(observation, school, cancellationToken);
         if (observation.SubmittedRequirementRevision != observation.ObservedRequirementRevision) return false;
         using var budget = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken); budget.CancelAfter(dependencyTimeout);
         var ct = budget.Token;
@@ -122,6 +125,74 @@ public sealed class SqlNativeSignatureEvidenceVerifier : ISignatureEvidenceVerif
         { cancellationToken.ThrowIfCancellationRequested(); return false; }
         catch (SqlException e) when (e.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20))
         { cancellationToken.ThrowIfCancellationRequested(); return false; }
+    }
+    private async Task<bool> VerifyUnlockedCheckAsync(SignatureEvidenceObservation observation, VerificationTarget school,
+        CancellationToken cancellationToken)
+    {
+        using var budget = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        budget.CancelAfter(dependencyTimeout);
+        try
+        {
+            await using var c = await database.OpenAsync(budget.Token);
+            await using var t = (SqlTransaction)await c.BeginTransactionAsync(IsolationLevel.Serializable, budget.Token);
+            return await VerifyUnlockedCheckWithinTransactionAsync(c, t, observation, school, budget.Token);
+        }
+        catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested) { return false; }
+        catch (SqlException) when (budget.IsCancellationRequested)
+        { cancellationToken.ThrowIfCancellationRequested(); return false; }
+        catch (SqlException e) when (e.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20))
+        { cancellationToken.ThrowIfCancellationRequested(); return false; }
+    }
+
+    // Used by both progress confirmation and the locked school write. A forged pending row
+    // must never become a new permission merely because its grant ID has the right shape.
+    internal static async Task<bool> VerifyUnlockedCheckWithinTransactionAsync(SqlConnection c, SqlTransaction t,
+        SignatureEvidenceObservation observation, VerificationTarget school, CancellationToken ct)
+    {
+        const string prefix = "native-unlock-check-v1:";
+        if (!observation.SourceRevision.StartsWith(prefix, StringComparison.Ordinal)) return false;
+        var parts = observation.SourceRevision[prefix.Length..].Split(':');
+        if (parts.Length != 2 || !Guid.TryParseExact(parts[0], "N", out var grant) || grant == Guid.Empty
+            || !Guid.TryParseExact(parts[1], "N", out var audit) || audit == Guid.Empty
+            || observation.ObservedRequirementRevision <= 2) return false;
+        using var query = new SqlCommand("""
+                SELECT e.ObservedRequirementRevision,e.SubmittedRequirementRevision,e.SubmissionReference,
+                       e.VerifiedAtUtc,e.SourceRevision,g.CreatedRequirementRevision,g.CreatedAtUtc,
+                       g.ConsumedSubmissionId,g.Scope,g.CheckId,a.Operation,a.ResourceName,a.Reason,
+                       a.OccurredAtUtc,a.AfterVersion,x.Version,x.CheckId
+                FROM verification.SchoolSignatureEvidence e
+                JOIN verification.UnlockGrant g ON g.PeriodId=e.PeriodId AND g.SchoolId=e.SchoolId AND g.GrantId=@grant
+                JOIN verification.AuditEvent a ON a.AuditId=@audit
+                JOIN verification.ReportCheck x ON x.PeriodId=e.PeriodId AND x.SchoolId=e.SchoolId
+                    AND a.ResourceName=CONCAT('verificationPeriods/',e.PeriodId,'/schoolVerifications/',e.SchoolId,'/reportChecks/',x.CheckId)
+                WHERE e.PeriodId=@period AND e.SchoolId=@school AND e.EvidenceId=@evidence AND g.Stage='first'
+                """, c, t);
+        query.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+        query.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+        query.Parameters.Add("@evidence", SqlDbType.UniqueIdentifier).Value = observation.EvidenceId;
+        query.Parameters.Add("@grant", SqlDbType.UniqueIdentifier).Value = grant;
+        query.Parameters.Add("@audit", SqlDbType.UniqueIdentifier).Value = audit;
+        await using var r = await query.ExecuteReaderAsync(ct);
+        if (!await r.ReadAsync(ct)) return false;
+        var requirement = r.GetInt64(0); var verified = Utc(r.GetDateTime(3)); var created = r.GetInt64(5);
+        var check = r.GetString(16); var checkName = school.Name + "/reportChecks/" + check;
+        if (requirement != observation.ObservedRequirementRevision || !r.IsDBNull(1) || !r.IsDBNull(2)
+            || verified != observation.VerifiedAt || r.GetString(4) != observation.SourceRevision
+            || created <= 0 || created >= requirement - 1 || Utc(r.GetDateTime(6)) > verified
+            || !r.IsDBNull(7) || r.GetString(8) is not ("SCHOOL_PERIOD" or "REPORT_CHECK")
+            || r.GetString(8) == "REPORT_CHECK" && (r.IsDBNull(9) || r.GetString(9) != check)
+            || r.GetString(10) is not ("RespondReportCheck" or "WithdrawReportCheck")
+            || r.GetString(11) != checkName || r.IsDBNull(12) || Utc(r.GetDateTime(13)) != verified
+            || !CryptographicOperations.FixedTimeEquals((byte[])r[14], (byte[])r[15])) return false;
+        try
+        {
+            using var reason = JsonDocument.Parse(r.GetString(12));
+            return reason.RootElement.TryGetProperty("beforeRequirementRevision", out var before)
+                && reason.RootElement.TryGetProperty("afterRequirementRevision", out var after)
+                && before.GetInt64() == requirement - 1 && after.GetInt64() == requirement;
+        }
+        catch (Exception error) when (error is JsonException or InvalidOperationException or FormatException)
+        { return false; }
     }
     private static DateTimeOffset Utc(DateTime time) => new(DateTime.SpecifyKind(time, DateTimeKind.Utc));
 }

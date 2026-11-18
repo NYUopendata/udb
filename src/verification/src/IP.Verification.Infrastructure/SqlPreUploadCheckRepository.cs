@@ -79,14 +79,33 @@ public sealed class SqlPreUploadCheckRepository : IPreUploadCheckRepository
             using var history = Command(c, t, resource, "SELECT COUNT(*) FROM verification.SchoolSignatureEvidence WHERE PeriodId=@period AND SchoolId=@school AND SubmittedRequirementRevision IS NOT NULL");
             if ((int)(await history.ExecuteScalarAsync(ct))! != 0) return new(PreUploadCheckWriteStatus.DataUnavailable);
         }
+        var grant = root.HasSubmitted is true && root.CurrentEvidence is { } currentEvidence
+            ? await ActiveGrant(c, t, resource, root.Requirement, currentEvidence, ct) : null;
         var now = await Now(c, t, ct);
         var snapshot = new ReportCheckReadSnapshot(check, stage, config, applicability, response, now);
         var submission = root.HasSubmitted is { } submitted
-            ? new SchoolSubmissionHistory($"verificationPeriods/{resource.Period}/schoolVerifications/{resource.School}", root.Requirement, submitted) : null;
+            ? new SchoolSubmissionHistory($"verificationPeriods/{resource.Period}/schoolVerifications/{resource.School}",
+                root.Requirement, submitted, grant is not null) : null;
         var decision = PreUploadReportCheckPolicy.Evaluate(command, snapshot, submission);
         if (decision.Outcome != PreUploadCheckOutcome.Ready) return new(Map(decision.Outcome));
         var change = decision.Transition!;
         var before = ParseETag(command.ETag);
+        var auditId = Guid.NewGuid();
+        Guid? newEvidence = grant is null ? null : Guid.NewGuid();
+        if (newEvidence is { } evidenceId)
+        {
+            using var pending = Command(c, t, resource, """
+                INSERT verification.SchoolSignatureEvidence(PeriodId,SchoolId,EvidenceId,ObservedRequirementRevision,
+                    SubmittedRequirementRevision,SubmissionReference,VerifiedAtUtc,SourceRevision)
+                VALUES(@period,@school,@evidence,@requirement,NULL,NULL,@now,@source)
+                """);
+            Put(pending, "@evidence", SqlDbType.UniqueIdentifier, evidenceId);
+            Put(pending, "@requirement", SqlDbType.BigInt, change.RequirementRevision);
+            Put(pending, "@now", SqlDbType.DateTime2, now.UtcDateTime);
+            Put(pending, "@source", SqlDbType.NVarChar,
+                "native-unlock-check-v1:" + grant!.Value.ToString("N") + ":" + auditId.ToString("N"), -1);
+            await pending.ExecuteNonQueryAsync(ct);
+        }
         if (command.Operation == PreUploadCheckOperation.Respond)
         {
             using var history = Command(c, t, resource, """
@@ -102,8 +121,12 @@ public sealed class SqlPreUploadCheckRepository : IPreUploadCheckRepository
             UPDATE verification.ReportCheck SET ResponseRevision=@revision,CurrentResponseRevision=@current,State=@state
             WHERE PeriodId=@period AND SchoolId=@school AND CheckId=@check AND Version=@before;
             IF @@ROWCOUNT<>1 THROW 51032,'Check changed during command',1;
-            UPDATE verification.SchoolVerification SET RequirementRevision=@requirement
-            WHERE PeriodId=@period AND SchoolId=@school AND RequirementRevision=@oldRequirement AND HasSubmittedSignature=0;
+            UPDATE verification.SchoolVerification
+            SET RequirementRevision=@requirement,
+                CurrentSignatureEvidenceId=COALESCE(@newEvidence,CurrentSignatureEvidenceId)
+            WHERE PeriodId=@period AND SchoolId=@school AND RequirementRevision=@oldRequirement
+              AND ((HasSubmittedSignature=0 AND @grant IS NULL) OR
+                   (HasSubmittedSignature=1 AND @grant IS NOT NULL));
             IF @@ROWCOUNT<>1 THROW 51033,'School changed during command',1;
             SELECT Version FROM verification.ReportCheck WHERE PeriodId=@period AND SchoolId=@school AND CheckId=@check;
             """))
@@ -111,6 +134,8 @@ public sealed class SqlPreUploadCheckRepository : IPreUploadCheckRepository
             Put(update, "@revision", SqlDbType.BigInt, change.ResponseRevision); Put(update, "@current", SqlDbType.BigInt, (object?)change.CurrentResponseRevision ?? DBNull.Value);
             Put(update, "@state", SqlDbType.VarChar, change.State, 16); Put(update, "@before", SqlDbType.Binary, before, 8);
             Put(update, "@requirement", SqlDbType.BigInt, change.RequirementRevision); Put(update, "@oldRequirement", SqlDbType.BigInt, root.Requirement);
+            Put(update, "@grant", SqlDbType.UniqueIdentifier, (object?)grant ?? DBNull.Value);
+            Put(update, "@newEvidence", SqlDbType.UniqueIdentifier, (object?)newEvidence ?? DBNull.Value);
             after = (byte[])(await update.ExecuteScalarAsync(ct))!;
         }
         using (var audit = new SqlCommand("""
@@ -118,7 +143,7 @@ public sealed class SqlPreUploadCheckRepository : IPreUploadCheckRepository
             VALUES(@id,@issuer,@subject,@user,@operation,@name,@before,@after,@reason,@request,@now)
             """, c, t))
         {
-            Identity(audit, actor); Put(audit, "@id", SqlDbType.UniqueIdentifier, Guid.NewGuid()); Put(audit, "@operation", SqlDbType.VarChar, operation, 64);
+            Identity(audit, actor); Put(audit, "@id", SqlDbType.UniqueIdentifier, auditId); Put(audit, "@operation", SqlDbType.VarChar, operation, 64);
             Put(audit, "@name", SqlDbType.VarChar, resource.Name, 256); Put(audit, "@before", SqlDbType.Binary, before, 8); Put(audit, "@after", SqlDbType.Binary, after, 8);
             Put(audit, "@reason", SqlDbType.NVarChar, JsonSerializer.Serialize(new { beforeResponseRevision = check.CurrentResponseRevision,
                 afterResponseRevision = change.CurrentResponseRevision, beforeRequirementRevision = root.Requirement, afterRequirementRevision = change.RequirementRevision }, Json), -1);
@@ -147,12 +172,59 @@ public sealed class SqlPreUploadCheckRepository : IPreUploadCheckRepository
         return new(PreUploadCheckWriteStatus.Committed, receipt);
     }
 
-    private sealed record SchoolRoot(long Requirement, long? Applicability, bool? HasSubmitted);
+    private sealed record SchoolRoot(long Requirement, long? Applicability, bool? HasSubmitted, Guid? CurrentEvidence);
     private static async Task<SchoolRoot?> Root(SqlConnection c, SqlTransaction t, VerificationResourceName resource, CancellationToken ct)
     {
-        using var cmd = Command(c, t, resource, "SELECT RequirementRevision,CurrentApplicabilityRevision,HasSubmittedSignature FROM verification.SchoolVerification WITH(XLOCK,HOLDLOCK) WHERE PeriodId=@period AND SchoolId=@school");
+        using var cmd = Command(c, t, resource, "SELECT RequirementRevision,CurrentApplicabilityRevision,HasSubmittedSignature,CurrentSignatureEvidenceId FROM verification.SchoolVerification WITH(XLOCK,HOLDLOCK) WHERE PeriodId=@period AND SchoolId=@school");
         await using var r = await cmd.ExecuteReaderAsync(ct);
-        return await r.ReadAsync(ct) ? new(r.GetInt64(0), r.IsDBNull(1) ? null : r.GetInt64(1), r.IsDBNull(2) ? null : r.GetBoolean(2)) : null;
+        return await r.ReadAsync(ct) ? new(r.GetInt64(0), r.IsDBNull(1) ? null : r.GetInt64(1),
+            r.IsDBNull(2) ? null : r.GetBoolean(2), r.IsDBNull(3) ? null : r.GetGuid(3)) : null;
+    }
+    private static async Task<Guid?> ActiveGrant(SqlConnection c, SqlTransaction t, VerificationResourceName resource,
+        long requirement, Guid currentEvidence, CancellationToken ct)
+    {
+        using var query = Command(c, t, resource, """
+            SELECT g.GrantId,g.CreatedRequirementRevision,g.CreatedAtUtc,e.ObservedRequirementRevision,
+                   e.SubmittedRequirementRevision,e.SubmissionReference,e.VerifiedAtUtc,e.SourceRevision
+            FROM verification.UnlockGrant g
+            JOIN verification.SchoolSignatureEvidence e ON e.PeriodId=g.PeriodId AND e.SchoolId=g.SchoolId
+                AND e.EvidenceId=@evidence
+            WHERE g.PeriodId=@period AND g.SchoolId=@school AND g.ConsumedSubmissionId IS NULL
+              AND g.Stage='first' AND (g.Scope='SCHOOL_PERIOD' OR (g.Scope='REPORT_CHECK' AND g.CheckId=@check))
+            """);
+        Put(query, "@evidence", SqlDbType.UniqueIdentifier, currentEvidence);
+        Guid? matched = null;
+        SignatureEvidenceObservation? laterObservation = null;
+        var schoolName = $"verificationPeriods/{resource.Period}/schoolVerifications/{resource.School}";
+        await using (var rows = await query.ExecuteReaderAsync(ct))
+        {
+            while (await rows.ReadAsync(ct))
+            {
+                var grant = rows.GetGuid(0); var created = rows.GetInt64(1); var start = SqlReportCheckReadRepository.Utc(rows.GetDateTime(2));
+                var observed = rows.GetInt64(3); var verified = SqlReportCheckReadRepository.Utc(rows.GetDateTime(6));
+                var source = rows.GetString(7);
+                if (created <= 0 || created >= requirement || created == long.MaxValue) continue;
+                var first = source == "native-unlock-v1:" + grant.ToString("N")
+                    && observed == created + 1 && verified == start;
+                var checkPrefix = "native-unlock-check-v1:" + grant.ToString("N") + ":";
+                var later = source.StartsWith(checkPrefix, StringComparison.Ordinal) && observed > created + 1
+                    && verified >= start && Guid.TryParseExact(source[checkPrefix.Length..], "N", out var audit)
+                    && audit != Guid.Empty;
+                if (observed != requirement || !rows.IsDBNull(4)
+                    || !rows.IsDBNull(5) || !(first || later)) continue;
+                if (matched is not null) return null; // Ambiguous active authorization fails closed.
+                matched = grant;
+                if (later)
+                    laterObservation = new(schoolName, currentEvidence, observed, null, null, verified, source);
+            }
+        }
+        if (laterObservation is not null)
+        {
+            if (!VerificationTarget.TryParse(schoolName, out var school)
+                || !await SqlNativeSignatureEvidenceVerifier.VerifyUnlockedCheckWithinTransactionAsync(
+                    c, t, laterObservation, school!, ct)) return null;
+        }
+        return matched;
     }
     private sealed record StoredReceipt(byte[] Payload, string Content, DateTimeOffset ExpiresAt);
     private static async Task<PreUploadCheckWriteResult?> ReadReceipt(SqlConnection c, SqlTransaction t, VerificationActor actor,
