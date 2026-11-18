@@ -28,7 +28,7 @@ public sealed class ReportCheckReadService(ResourceAuthorizer authorizer, IRepor
         cancellationToken.ThrowIfCancellationRequested();
         denied = await CheckAccess(actor, target, cancellationToken);
         if (denied is not null) return denied;
-        return snapshot is null ? new(ReportCheckReadOutcome.NotFound) : Project(target, snapshot);
+        return snapshot is null ? new(ReportCheckReadOutcome.NotFound) : Project(target, snapshot, policy, clock);
     }
 
     private async Task<ReportCheckReadResult?> CheckAccess(VerificationActor actor, VerificationTarget target, CancellationToken token)
@@ -39,7 +39,9 @@ public sealed class ReportCheckReadService(ResourceAuthorizer authorizer, IRepor
             ? ReportCheckReadOutcome.AccessUnavailable : ReportCheckReadOutcome.Denied);
     }
 
-    private ReportCheckReadResult Project(VerificationTarget target, ReportCheckReadSnapshot snapshot)
+    // Shared projection; callers must establish current authorization and complete membership first.
+    internal static ReportCheckReadResult Project(VerificationTarget target, ReportCheckReadSnapshot snapshot,
+        SchoolProgressReadPolicy policy, TimeProvider clock)
     {
         var check = snapshot.Check; var stage = snapshot.FirstStage; var app = snapshot.Applicability;
         var school = $"verificationPeriods/{target.Period}/schoolVerifications/{target.School}";

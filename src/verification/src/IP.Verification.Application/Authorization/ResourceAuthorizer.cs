@@ -22,18 +22,18 @@ public sealed class ResourceAuthorizer(IAccessGrantSource source)
         VerificationTarget parent, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        if (!ValidActor(actor) || operation is not (VerificationOperation.ListVerificationStages or VerificationOperation.ListReportConfigs or VerificationOperation.ListSchoolVerifications)
+        if (!ValidActor(actor) || operation is not (VerificationOperation.ListVerificationStages or VerificationOperation.ListReportConfigs or VerificationOperation.ListSchoolVerifications or VerificationOperation.ListReportChecks)
             || !parent.Supports(operation)) return new(AccessStatus.Denied, null, []);
         AccessSnapshot? snapshot;
         try { snapshot = await source.ReadAsync(actor, cancellationToken); }
         catch (AccessSourceUnavailableException) { return new(AccessStatus.Unavailable, null, []); }
         if (!MatchesActor(snapshot, actor) || !snapshot!.Grants.Any(g => Allows(snapshot, g, operation, parent)))
             return new(AccessStatus.Denied, null, []);
-        var read = operation switch { VerificationOperation.ListVerificationStages => VerificationOperation.ReadVerificationStage, VerificationOperation.ListSchoolVerifications => VerificationOperation.ReadSchoolProgress, _ => VerificationOperation.ReadReportConfig };
+        var read = operation switch { VerificationOperation.ListReportChecks => VerificationOperation.ReadReportCheck, VerificationOperation.ListVerificationStages => VerificationOperation.ReadVerificationStage, VerificationOperation.ListSchoolVerifications => VerificationOperation.ReadSchoolProgress, _ => VerificationOperation.ReadReportConfig };
         var names = new SortedSet<string>(StringComparer.Ordinal);
         foreach (var grant in snapshot.Grants)
             if (grant.Operation == read && VerificationTarget.TryParse(grant.ResourceName, out var target)
-                && target!.Period == parent.Period && target.Supports(read) && Allows(snapshot, grant, read, target))
+                && target!.Period == parent.Period && (operation != VerificationOperation.ListReportChecks || target.School == parent.School) && target.Supports(read) && Allows(snapshot, grant, read, target))
                 names.Add(target.Name);
         return new(AccessStatus.Allowed, actor, names.ToArray());
     }
