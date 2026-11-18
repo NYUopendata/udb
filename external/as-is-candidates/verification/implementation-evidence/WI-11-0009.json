@@ -1,0 +1,507 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-11-0009",
+  "recorded_at": "2026-11-18T15:24:10.030611+00:00",
+  "evidence_level": "PRODUCT_HTTP_CREATE_REAL_ISOLATED_SQL_FILES_PROGRESS_LOCK_AND_REPLAY",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/signature-upload-http.md",
+      "sha256": "a770bc5c0940cf6c37e28b4e1ba7c5e0f6d71a03ce2346a657d9bd8742813dfe"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Controllers/SignatureSubmissionsController.cs",
+      "sha256": "5159182200e548cf8a2c58e0c81e7854d6ca2880e02d3266d3586df74abcd54a"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Transport/SignatureUploadJson.cs",
+      "sha256": "9c4df1ab50ad70c482e4b00e50ca4e2e046367f0ae7fa2f8ab6a48a39bbfcec0"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/SignatureUploadRegistration.cs",
+      "sha256": "19c604bc1633fbe8488285e87e79ab04af54be207ccb2b5efc357df11ec2b759"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Program.cs",
+      "sha256": "eb1c70a19bb2804e523e897e7e3a5a0c8581f5df80ac489707ba9c3cab38d21f"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/SignatureEvidenceRegistration.cs",
+      "sha256": "e8360661f33248885ef18879204c793f414ef690137e3dd7e036e9c509491676"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Transport/ApiErrors.cs",
+      "sha256": "51510cf218ffb541d10edee7ffac9a0c63fa9934217438f7fc30789c8c9402b3"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadHttp.cs",
+      "sha256": "2437a58f7c23e5d25dc48a606ba18d819977305578d1166648657a7598de9585"
+    },
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0009/PreUploadCheckCommandTests.SignatureUploadHttp.cs",
+      "sha256": "14fa6e566677dd6f8869c7c817cdfc50ad329031800e7f110a8576fd7bda619b"
+    },
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0009/README.md",
+      "sha256": "a47582cba8818043f9285db827a4da8a2059ae8efd3724bad8a967bd0433a026"
+    },
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0009/PreUploadCheckCommandTests.SignatureUploadHttp.before-duplicate-fix.cs",
+      "sha256": "faf5aac216145cd02cda864313e549f7477d2c31c05fbb0750fba48c978714a8"
+    }
+  ],
+  "behavior_red": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 python3 /tmp/verification-wi11-0009-filtered-sql.py --results-directory /tmp/verification-wi11-0009-red",
+    "runner_source": "# Retain the repository's container/target/credential guards; only narrow the test selection.\nimport importlib.util,subprocess\nfrom pathlib import Path\np=Path('src/verification/tools/run_sql_tests.py').resolve()\nspec=importlib.util.spec_from_file_location('guarded_sql_runner',p);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)\nrun=subprocess.run\ndef filtered(args,**kwargs):\n if args[:2]==['dotnet','test']:args=args+['--filter','FullyQualifiedName~PreUploadCheckCommandTests.UploadHttp_']\n return run(args,**kwargs)\nm.subprocess.run=filtered\nraise SystemExit(m.main())\n",
+    "baseline": "Public signature POST route absent; all eight HTTP scenarios fail on status assertions. Subsequent incorrect test expectations are separately archived.",
+    "exit_code": 1,
+    "counters": {
+      "total": 8,
+      "executed": 8,
+      "passed": 0,
+      "failed": 8,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_dependency_deadline_is_unavailable_without_completion_and_same_request_recovers",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 503\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_authorization_precedes_body_parsing_and_ingress_bounds_apply_without_content_length",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 403\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_final_sql_failure_is_sanitized_and_retry_recovers_after_confirmed_rollback",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 500\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_unconfigured_storage_and_stale_summary_do_not_fabricate_success",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 503\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_malformed_or_oversized_decoded_groups_are_rejected_before_any_reservation",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 400\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_second_file_failure_stays_yellow_and_same_request_retry_commits_original_group",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 503\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_create_ignores_output_fields_returns_actual_actor_and_metadata_locks_and_replays_original_resource",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 200\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_optional_request_id_accepts_exact_legacy_group_limit_five_files_and_int64_requirement",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 200\nActual:   404"
+      }
+    ]
+  },
+  "focused_green": {
+    "exit_code": 0,
+    "source_snapshot": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0009/PreUploadCheckCommandTests.SignatureUploadHttp.before-duplicate-fix.cs",
+    "scope": "After revision/directory corrections; before duplicate-case isolation. Final source validated in sql_green.",
+    "counters": {
+      "total": 8,
+      "executed": 8,
+      "passed": 8,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_final_sql_failure_is_sanitized_and_retry_recovers_after_confirmed_rollback",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_dependency_deadline_is_unavailable_without_completion_and_same_request_recovers",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_second_file_failure_stays_yellow_and_same_request_retry_commits_original_group",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_unconfigured_storage_and_stale_summary_do_not_fabricate_success",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_create_ignores_output_fields_returns_actual_actor_and_metadata_locks_and_replays_original_resource",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_malformed_or_oversized_decoded_groups_are_rejected_before_any_reservation",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_optional_request_id_accepts_exact_legacy_group_limit_five_files_and_int64_requirement",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_authorization_precedes_body_parsing_and_ingress_bounds_apply_without_content_length",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ]
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "general_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --no-build --nologo --logger \"trx;LogFileName=api.trx\" --results-directory /tmp/verification-wi11-0009-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 1914,
+      "executed": 1914,
+      "passed": 1914,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "case_set_unchanged": true
+  },
+  "sql_green": {
+    "command": "VERIFICATION_HTTP_PROCESS_EVIDENCE_DIR=/tmp/verification-wi11-0009-http-process-green VERIFICATION_PROCESS_EVIDENCE_DIR=/tmp/verification-wi11-0009-process-green DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi11-0009-sql-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 931,
+      "executed": 931,
+      "passed": 931,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_dependency_deadline_is_unavailable_without_completion_and_same_request_recovers",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_malformed_or_oversized_decoded_groups_are_rejected_before_any_reservation",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_unconfigured_storage_and_stale_summary_do_not_fabricate_success",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_optional_request_id_accepts_exact_legacy_group_limit_five_files_and_int64_requirement",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_final_sql_failure_is_sanitized_and_retry_recovers_after_confirmed_rollback",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_second_file_failure_stays_yellow_and_same_request_retry_commits_original_group",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_create_ignores_output_fields_returns_actual_actor_and_metadata_locks_and_replays_original_resource",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_authorization_precedes_body_parsing_and_ingress_bounds_apply_without_content_length",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ],
+    "previous_case_set_unchanged": true,
+    "existing_fixture_changes": "No existing test sources changed; eight new HTTP scenarios reuse existing private fixtures and product host."
+  },
+  "process_regression": {
+    "http_records": 25,
+    "http_deliberate_kills": 9,
+    "application_records": 20,
+    "application_deliberate_kills": 8,
+    "cleanup_kills": 0,
+    "remaining_processes": 0,
+    "scope": "Existing batch regression, not new signature kill evidence."
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "AuditEvent": 0,
+      "BatchRespondItem": 0,
+      "BatchRespondOperation": 0,
+      "CheckResponseHistory": 0,
+      "IdempotencyRecord": 0,
+      "PeriodSchoolRoster": 0,
+      "PeriodSchoolRosterMember": 0,
+      "PeriodSchoolRosterRevision": 0,
+      "ReportCheck": 0,
+      "ReportConfig": 0,
+      "SchemaMigration": 11,
+      "SchoolApplicabilityMember": 0,
+      "SchoolApplicabilityRevision": 0,
+      "SchoolSignatureEvidence": 0,
+      "SchoolVerification": 0,
+      "SignatureSubmission": 0,
+      "SignatureUploadAttempt": 0,
+      "VerificationStage": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      },
+      {
+        "version": 5,
+        "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+        "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+      },
+      {
+        "version": 6,
+        "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+        "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+      },
+      {
+        "version": 7,
+        "script_sha256": "E6E066BC86C013C9FF0205733B381CC34A9AF5FBA9D537B18056F09A5992CFCB",
+        "schema_sha256": "9337E5FA8B9DEDDB20EFA64FA484E8943D987A2E4ABBE04FB93D494571356390"
+      },
+      {
+        "version": 8,
+        "script_sha256": "F55EE80067ACBA43E48B709ECF6E7054101BC4D2CD74CDDDB6EAAD8EB1BD902A",
+        "schema_sha256": "2044DA4D64D7237035B0BD1CE0B6CA786DCAB504140E7AFDBD929E90B2149CB0"
+      },
+      {
+        "version": 9,
+        "script_sha256": "33F37E5A2C1C39C07C6869453B17D7801ED1BB19E000887DE3680E7A64A1D9F8",
+        "schema_sha256": "3C62243DF072CA6C5D54D0FD553D066D98EE5902A2DAFB9B0180182DFF8BB66A"
+      },
+      {
+        "version": 10,
+        "script_sha256": "300F1AEA274C4E1A115049BDF27C9352BBC0B6E7479677D62E5B09DA9CF18F2F",
+        "schema_sha256": "E891828E230687E950EB4A4835E26C326B90BD5A2D0CE8EA5952067E5B22789C"
+      },
+      {
+        "version": 11,
+        "script_sha256": "2E40E1F786B5EF25169A2DD8F5CCD54A92A76E02BD6E7DA8C00FE6935767D86A",
+        "schema_sha256": "B9EF0E592C9243F248FD23A606F42CA32CD960F5CF38CD9D513FB2234B7F8F87"
+      }
+    ]
+  },
+  "test_problem_archive": {
+    "status": "PASS",
+    "original_files": 3,
+    "issues": 13,
+    "methods": 9,
+    "patches": 2,
+    "source_commit": "2f7b9e012f521818b744ea7e19c3ca339f7b61e3",
+    "verification_scope": "archive integrity and reconstruction; not historical test execution"
+  },
+  "test_development_diagnostics": {
+    "initial_focused": {
+      "counters": {
+        "total": 8,
+        "executed": 8,
+        "passed": 5,
+        "failed": 3,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "cases": [
+        {
+          "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_authorization_precedes_body_parsing_and_ingress_bounds_apply_without_content_length",
+          "outcome": "Passed",
+          "error": ""
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_create_ignores_output_fields_returns_actual_actor_and_metadata_locks_and_replays_original_resource",
+          "outcome": "Failed",
+          "error": "Assert.Equal() Failure: Strings differ\n           ↓ (pos 0)\nExpected: \"1\"\nActual:   \"3\"\n           ↑ (pos 0)"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_malformed_or_oversized_decoded_groups_are_rejected_before_any_reservation",
+          "outcome": "Failed",
+          "error": "Assert.False() Failure\nExpected: False\nActual:   True"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_dependency_deadline_is_unavailable_without_completion_and_same_request_recovers",
+          "outcome": "Passed",
+          "error": ""
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_optional_request_id_accepts_exact_legacy_group_limit_five_files_and_int64_requirement",
+          "outcome": "Passed",
+          "error": ""
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_second_file_failure_stays_yellow_and_same_request_retry_commits_original_group",
+          "outcome": "Passed",
+          "error": ""
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_unconfigured_storage_and_stale_summary_do_not_fabricate_success",
+          "outcome": "Failed",
+          "error": "Assert.False() Failure\nExpected: False\nActual:   True"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_final_sql_failure_is_sanitized_and_retry_recovers_after_confirmed_rollback",
+          "outcome": "Passed",
+          "error": ""
+        }
+      ]
+    },
+    "original_source": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0009/PreUploadCheckCommandTests.SignatureUploadHttp.cs",
+    "original_sha256": "14fa6e566677dd6f8869c7c817cdfc50ad329031800e7f110a8576fd7bda619b",
+    "intermediate_source": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0009/PreUploadCheckCommandTests.SignatureUploadHttp.before-duplicate-fix.cs",
+    "intermediate_sha256": "faf5aac216145cd02cda864313e549f7477d2c31c05fbb0750fba48c978714a8",
+    "diagnosis": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0009/README.md",
+    "issues": [
+      "Hardcoded requirement1 ignored two fixture responses incrementing revision to3.",
+      "Two cases incorrectly required root directory absence instead of no stored file.",
+      "Duplicate-field JSON also omitted required fields and could pass for the wrong reason."
+    ],
+    "mutation_check": {
+      "runner_source": "# Retain the repository's container/target/credential guards; only narrow the test selection.\nimport importlib.util,subprocess\nfrom pathlib import Path\np=Path('src/verification/tools/run_sql_tests.py').resolve()\nspec=importlib.util.spec_from_file_location('guarded_sql_runner',p);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)\nrun=subprocess.run\ndef filtered(args,**kwargs):\n if args[:2]==['dotnet','test']:args=args+['--filter','FullyQualifiedName~PreUploadCheckCommandTests.UploadHttp_malformed_or_oversized']\n return run(args,**kwargs)\nm.subprocess.run=filtered\nraise SystemExit(m.main())\n",
+      "mutant": "Removed only the duplicate-input-name condition from Fields; all other parser checks retained.",
+      "exit_code": 1,
+      "counters": {
+        "total": 1,
+        "executed": 1,
+        "passed": 0,
+        "failed": 1,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "cases": [
+        {
+          "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_malformed_or_oversized_decoded_groups_are_rejected_before_any_reservation",
+          "outcome": "Failed",
+          "error": "Assert.Equal() Failure: Values differ\nExpected: 400\nActual:   200"
+        }
+      ],
+      "production_restored": true
+    }
+  },
+  "documents": {
+    "specification_hashes": 9,
+    "local_links": 6,
+    "specification_changed": false
+  },
+  "limitations": [
+    "Product POST CreateSignatureSubmission with real isolated SQL/private files and existing identity filter is delivered. Default Unconfigured mode refuses writes. No formal deployment.",
+    "HTTP is in-process TestServer with locally signed JWT and stub session/authorization source; no formal IdentityServer, real TCP/Kestrel, process interruption or storage throughput acceptance.",
+    "Transport budget6MiB is separate from confirmed decoded4,194,394bytes/5files. Exact legacy capacity and int64 max are exercised; this is not a production load test or proof of every transport edge.",
+    "Original output-only inputs are ignored; input-only content/summaryEtag and internal storage paths/attempt IDs are not returned. Replayed successful resource is historical and does not replace current progress verification.",
+    "No history read/retention policy, WI12 unlock behavior, production publication or cleanup is introduced. Formal AC03/09/23 and independent review remain incomplete; WI11 PARTIAL."
+  ],
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_database_accessed": false,
+  "container_database_accessed": true,
+  "push_performed": false
+}

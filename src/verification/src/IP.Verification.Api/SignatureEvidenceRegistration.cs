@@ -41,14 +41,27 @@ internal static class SignatureEvidenceRegistration
             .Validate<IWebHostEnvironment>((o, environment) => o.IsValid(environment), "Invalid signature storage configuration.")
             .Validate<IOptions<VerificationPersistenceOptions>>((o, persistence) => o.Mode == "Unconfigured" || persistence.Value.Mode == "IsolatedSql",
                 "Native signature storage requires isolated persistence.").ValidateOnStart();
+        services.TryAddScoped<ISignatureFileStore>(provider =>
+        {
+            var options = provider.GetRequiredService<IOptions<SignatureEvidenceOptions>>().Value;
+            return options.Mode == "Unconfigured" ? new UnconfiguredSignatureFileStore() : new LocalSignatureFileStore(options.RootPath);
+        });
         services.TryAddScoped<ISignatureEvidenceVerifier>(provider =>
         {
             var options = provider.GetRequiredService<IOptions<SignatureEvidenceOptions>>().Value;
             if (options.Mode == "Unconfigured") return new UnconfiguredSignatureEvidenceVerifier();
             var sql = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
             return new SqlNativeSignatureEvidenceVerifier(new(sql.ConnectionString, sql.ExpectedMachine),
-                new LocalSignatureFileStore(options.RootPath), TimeSpan.FromSeconds(options.DependencyTimeoutSeconds));
+                provider.GetRequiredService<ISignatureFileStore>(), TimeSpan.FromSeconds(options.DependencyTimeoutSeconds));
         });
         return services;
     }
+}
+
+internal sealed class UnconfiguredSignatureFileStore : ISignatureFileStore
+{
+    public Task<StoredSignatureFile> SaveAsync(Guid id, ReadOnlyMemory<byte> bytes, CancellationToken ct)
+        => throw new IOException("Signature storage is not configured.");
+    public Task<byte[]?> ReadAsync(StoredSignatureFile expected, CancellationToken ct)
+        => throw new IOException("Signature storage is not configured.");
 }

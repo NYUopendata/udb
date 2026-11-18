@@ -62,6 +62,27 @@ internal static class ApiErrors
 
     public static ApiErrorEnvelope SummaryDownloadUnavailable() => Create(503, "UNAVAILABLE", "SUMMARY_DOWNLOAD_UNAVAILABLE",
         "Summary downloads are not configured.", "核章總表下載服務尚未設定。");
+
+    public static ApiErrorEnvelope SignatureUploadUnavailable() => Create(503, "UNAVAILABLE", "SIGNATURE_UPLOAD_UNAVAILABLE",
+        "Signature upload is not available. Reconcile using the same request identifier.", "核章上傳目前無法完成，請使用相同請求識別重試確認結果。");
+    public static ApiErrorEnvelope SignatureRequestTooLarge() => Create(413, "RESOURCE_EXHAUSTED", "SIGNATURE_REQUEST_TOO_LARGE",
+        "The signature HTTP request exceeds the transport limit.", "核章上傳請求超過傳輸容量限制。");
+    public static ApiErrorEnvelope SignatureMediaTypeUnsupported() => Create(415, "INVALID_ARGUMENT", "SIGNATURE_MEDIA_TYPE_UNSUPPORTED",
+        "Use uncompressed UTF-8 JSON for signature uploads.", "核章上傳請使用未壓縮的 UTF-8 JSON。");
+    public static ApiErrorEnvelope SignatureSummaryOutdated() => Create(400, "FAILED_PRECONDITION", "SUMMARY_OUTDATED",
+        "The signature requirement or summary has changed. Obtain the current summary.", "核章要求或總表已變更，請重新取得目前核章總表。");
+    public static ApiErrorEnvelope SignatureChecksIncomplete() => Create(400, "FAILED_PRECONDITION", "CHECKS_INCOMPLETE",
+        "Complete all applicable first-stage checks before uploading the signature group.", "須先完成全校第一階段所有適用表冊的檢核，才能上傳核章檔。");
+    public static ApiErrorEnvelope SignatureLocked() => Create(400, "FAILED_PRECONDITION", "SIGNATURE_LOCKED",
+        "Signature submission has already ended this school operation.", "本校已完成核章上傳並結束作業。");
+    public static ApiErrorEnvelope SignatureFilesUnavailable() => Create(503, "UNAVAILABLE", "SIGNATURE_FILES_UNAVAILABLE",
+        "The complete signature file group could not be saved or read.", "核章檔案整組尚未完成保存或讀回確認。");
+    public static ApiErrorEnvelope SignatureFilesInvalid() => Create(500, "DATA_LOSS", "SIGNATURE_FILES_INVALID",
+        "The stored signature file group could not be verified.", "核章檔案內容無法通過完整性校驗。");
+    public static ApiErrorEnvelope SignatureFileCleanupRequired() => Create(503, "UNAVAILABLE", "SIGNATURE_FILE_CLEANUP_REQUIRED",
+        "Signature storage requires reconciliation before completion.", "核章儲存需要先完成對帳處理。");
+    public static ApiErrorEnvelope SignatureDataUnavailable() => Create(503, "UNAVAILABLE", "SIGNATURE_DATA_UNAVAILABLE",
+        "The signature submission facts could not be verified.", "暫時無法確認核章提交資料。");
     public static ApiErrorEnvelope SummaryDocumentUnavailable() => Create(503, "UNAVAILABLE", "SUMMARY_DOCUMENT_UNAVAILABLE",
         "The summary document provider is not available.", "核章總表文件來源目前無法使用。");
     public static ApiErrorEnvelope SummaryDocumentInvalid() => Create(503, "UNAVAILABLE", "SUMMARY_DOCUMENT_INVALID",
