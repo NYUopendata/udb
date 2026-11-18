@@ -37,6 +37,21 @@ internal static class ApiErrors
     public static ApiErrorEnvelope PersistenceUnavailable() => Create(503, "UNAVAILABLE", "PERSISTENCE_UNAVAILABLE",
         "Verification persistence is not available.", "檢核資料服務目前無法使用。");
 
+    public static ApiErrorEnvelope ConfigExists() => Create(409, "ALREADY_EXISTS", "REPORT_CONFIG_EXISTS",
+        "The report configuration already exists.", "此期別的表冊設定已存在。");
+    public static ApiErrorEnvelope CatalogNotFound() => Create(404, "NOT_FOUND", "CATALOG_REFERENCE_NOT_FOUND",
+        "The referenced period or report was not found in the catalog.", "目錄中找不到指定期別或表冊。");
+    public static ApiErrorEnvelope CatalogUnavailable() => Create(503, "UNAVAILABLE", "CATALOG_UNAVAILABLE",
+        "The verification catalog is not available.", "暫時無法查核期別與表冊目錄。");
+    public static ApiErrorEnvelope CatalogIneligible() => Create(400, "FAILED_PRECONDITION", "CATALOG_NOT_ELIGIBLE",
+        "The period or report is not eligible for this stage.", "指定期別或表冊目前不適用此階段。");
+    public static ApiErrorEnvelope StageMissing() => Create(400, "FAILED_PRECONDITION", "STAGE_NOT_CONFIGURED",
+        "The stage policy must be configured first.", "此階段尚未設定作業期程。");
+    public static ApiErrorEnvelope PeriodClosed() => Create(400, "FAILED_PRECONDITION", "PERIOD_CLOSED",
+        "The operation period has ended.", "作業期程已結束。");
+    public static ApiErrorEnvelope UnboundChecks() => Create(400, "FAILED_PRECONDITION", "UNBOUND_CHECKS",
+        "Existing checks require configuration reconciliation before creation.", "既有檢核與設定尚未完成對帳，無法直接建立。");
+
     public static ApiErrorEnvelope InvalidRequest() => Create(400, "INVALID_ARGUMENT", "REQUEST_INVALID",
         "The request could not be parsed or validated.", "請求格式或欄位驗證失敗。",
         new BadRequestDetail([new FieldViolation("request", "Check the request format and required fields.")]));

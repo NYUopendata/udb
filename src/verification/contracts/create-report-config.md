@@ -1,6 +1,6 @@
 # WI-07 可信目錄與設定建立交易
 
-本輪完成 Application 建立用例及實際隔離 SQL Repository。這是設定建立的持久化子成果，尚未接上 HTTP Create、正式目錄、初始期程建立或學校適用集合交易；不把沒有學校任務當成已完成。現有 Get／Close 已能呈現新建立列的已知排序與建立時間。
+本輪完成 Application 建立用例及實際隔離 SQL Repository。這是設定建立的持久化子成果，WI-07-0006另接上[HTTP Create](create-report-config-api.md)；正式目錄、初始期程建立與學校適用集合交易仍待完成；不把沒有學校任務當成已完成。現有 Get／Close 已能呈現新建立列的已知排序與建立時間。
 
 ## 來源與授權
 
@@ -34,4 +34,6 @@ Application案例涵蓋兩階段、拒絕先於來源、錯綁／缺版本／來
 
 第一次RED因unused primary-constructor參數造成編譯失敗，不算有效RED；修正可編譯stub後22案實際NotImplemented失敗，再實作。第一次SQL跑81失敗／7通過，原因為同批新增欄位後編譯constraint找不到欄位；拆成固定DDL的延後編譯後重跑，不能將該次部分通過算驗收。最終結果與來源hash見本輪evidence。
 
-正式Identity／授權與目錄接合、HTTP Create、初始期程配置、List／全校進度、完整適用集合及核章／解鎖交易、獨立複核仍未完成，WI-07維持PARTIAL。沒有現行資料庫寫入、正式發布或push。
+正式Identity／授權與目錄接合、初始期程配置、List／全校進度、完整適用集合及核章／解鎖交易、獨立複核仍未完成，WI-07維持PARTIAL。沒有現行資料庫寫入、正式發布或push。
+
+WI-07-0006依AIP-133補強重複存在性保護：Repository回傳實際衝突設定供Application內部驗讀權，沒有該資源讀權回PERMISSION_DENIED；只有可讀時才回ALREADY_EXISTS。此變更不將建立權推導為讀取權，詳見HTTP契約。

@@ -5,6 +5,7 @@ using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text.Json;
 using IP.Verification.Application.Authorization;
+using IP.Verification.Application.Catalog;
 using IP.Verification.Application.Persistence;
 using IP.Verification.Infrastructure;
 using Microsoft.AspNetCore.Hosting;
@@ -19,6 +20,110 @@ namespace IP.Verification.Sql.Tests;
 
 public sealed class ReportConfigHttpTests
 {
+    [Theory]
+    [InlineData("first")]
+    [InlineData("second")]
+    public async Task Create_get_close_http_uses_real_di_repository_and_preserves_school_facts(string stage)
+    {
+        await using var f = await Fixture.Create(); f.AllowCreate(); var before = await f.BusinessRows();
+        var path = f.CreatePath(Guid.NewGuid());
+        using var created = await f.Client.PostAsJsonAsync(path, CreateBody(stage));
+        Assert.Equal(HttpStatusCode.OK, created.StatusCode); var resource = await Json(created);
+        Assert.Equal(f.Source.Resource, resource.GetProperty("name").GetString()); Assert.Equal("OPEN", resource.GetProperty("state").GetString());
+        Assert.Equal(stage, resource.GetProperty("section").GetString()); Assert.Equal(8, resource.GetProperty("displayOrder").GetInt32());
+        using var get = await f.Client.GetAsync("/v1/" + f.Source.Resource);
+        Assert.Equal(HttpStatusCode.OK, get.StatusCode); Assert.Equal(await created.Content.ReadAsStringAsync(), await get.Content.ReadAsStringAsync());
+        using var close = await f.Client.PostAsJsonAsync("/v1/" + f.Source.Resource + ":close", new CloseBody(resource.GetProperty("etag").GetString()!, "close created", Guid.NewGuid()));
+        Assert.Equal(HttpStatusCode.OK, close.StatusCode); var closed = await Json(close);
+        Assert.Equal(resource.GetProperty("createTime").GetString(), closed.GetProperty("createTime").GetString());
+        Assert.Equal("CLOSED", closed.GetProperty("state").GetString());
+        Assert.Equal(before, await f.BusinessRows()); Assert.Equal(1, await f.CreateAudits()); Assert.Equal(1, await f.CreateReceipts());
+        await f.AssertCreateActor();
+        using var scope = f.Factory.Services.CreateScope(); Assert.IsType<SqlReportConfigCreationRepository>(scope.ServiceProvider.GetRequiredService<IReportConfigCreationRepository>());
+    }
+
+    [Theory]
+    [InlineData(false, 403)]
+    [InlineData(true, 409)]
+    public async Task Create_duplicate_report_checks_read_permission_of_actual_existing_config_not_requested_id(bool readExisting, int expected)
+    {
+        await using var f = await Fixture.Create(); f.AllowCreate(); var before = await f.BusinessRows();
+        if (readExisting) f.Source.Resource = f.Name;
+        using var response = await f.Client.PostAsJsonAsync(f.CreatePath(Guid.NewGuid()), new { report = "reports/report1", section = "first", displayOrder = 8 });
+        Assert.Equal(expected, (int)response.StatusCode); await AssertReason(response, readExisting ? "REPORT_CONFIG_EXISTS" : "ACCESS_DENIED");
+        Assert.Equal(before, await f.BusinessRows()); Assert.Null(await f.Configs.ReadAsync($"verificationPeriods/{f.Period}/reportConfigs/c3"));
+        Assert.Equal(0, await f.CreateAudits()); Assert.Equal(0, await f.CreateReceipts());
+    }
+
+    [Fact]
+    public async Task Create_concurrent_replay_ignores_unavailable_catalog_after_success_and_rejects_changed_target()
+    {
+        await using var f = await Fixture.Create(); f.AllowCreate(); var id = Guid.NewGuid(); var path = f.CreatePath(id);
+        var responses = await Task.WhenAll(f.Client.PostAsJsonAsync(path, CreateBody()), f.Client.PostAsJsonAsync(path, CreateBody()));
+        using var one = responses[0]; using var two = responses[1];
+        Assert.Equal(HttpStatusCode.OK, one.StatusCode); Assert.Equal(HttpStatusCode.OK, two.StatusCode);
+        var original = await one.Content.ReadAsStringAsync(); Assert.Equal(original, await two.Content.ReadAsStringAsync());
+        f.Factory.Catalog.Variant = "unavailable";
+        using var replay = await f.Client.PostAsJsonAsync(path, CreateBody()); Assert.Equal(HttpStatusCode.OK, replay.StatusCode);
+        Assert.Equal(original, await replay.Content.ReadAsStringAsync());
+        using var changed = await f.Client.PostAsJsonAsync(path.Replace("reportConfigId=c3", "reportConfigId=c4"), CreateBody());
+        Assert.Equal(HttpStatusCode.BadRequest, changed.StatusCode); await AssertReason(changed, "REQUEST_ID_REUSED");
+        Assert.Equal(1, await f.CreateAudits()); Assert.Equal(1, await f.CreateReceipts());
+    }
+
+    [Theory]
+    [InlineData("school")]
+    [InlineData("revoked")]
+    [InlineData("no-grant")]
+    [InlineData("other-period")]
+    public async Task Create_denied_real_http_request_does_not_write_or_lookup_catalog(string scenario)
+    {
+        await using var f = await Fixture.Create(); f.AllowCreate(); var before = await f.BusinessRows();
+        if (scenario == "school") f.Source.Role = BusinessRole.School;
+        if (scenario == "revoked") f.Source.RevokeAfterFirstLookup = true;
+        if (scenario == "no-grant") f.Source.CreateParent = null;
+        if (scenario == "other-period") f.Source.CreateParent = "verificationPeriods/other";
+        using var response = await f.Client.PostAsJsonAsync(f.CreatePath(Guid.NewGuid()), CreateBody());
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode); Assert.Equal(0, f.Factory.Catalog.Calls);
+        Assert.Null(await f.Configs.ReadAsync(f.Source.Resource)); Assert.Equal(before, await f.BusinessRows());
+        Assert.Equal(0, await f.CreateAudits()); Assert.Equal(0, await f.CreateReceipts());
+    }
+
+    [Theory]
+    [InlineData("catalog", 503, "CATALOG_UNAVAILABLE")]
+    [InlineData("stage", 400, "STAGE_NOT_CONFIGURED")]
+    [InlineData("expired", 400, "PERIOD_CLOSED")]
+    public async Task Create_dependency_and_policy_failures_preserve_sql(string scenario, int expected, string reason)
+    {
+        await using var f = await Fixture.Create(); f.AllowCreate(); var before = await f.BusinessRows();
+        if (scenario == "catalog") f.Factory.Catalog.Variant = "unavailable";
+        if (scenario == "stage") await f.Execute("DELETE verification.ReportConfig WHERE PeriodId=@period AND Stage='second'; DELETE verification.VerificationStage WHERE PeriodId=@period AND Stage='second'");
+        if (scenario == "expired") await f.Execute("UPDATE verification.VerificationStage SET OpenTimeUtc=DATEADD(day,-2,SYSUTCDATETIME()),CloseTimeUtc=DATEADD(day,-1,SYSUTCDATETIME()) WHERE PeriodId=@period");
+        using var response = await f.Client.PostAsJsonAsync(f.CreatePath(Guid.NewGuid()), CreateBody("second"));
+        Assert.Equal(expected, (int)response.StatusCode); await AssertReason(response, reason);
+        Assert.Null(await f.Configs.ReadAsync(f.Source.Resource)); Assert.Equal(before, await f.BusinessRows());
+        Assert.Equal(0, await f.CreateAudits()); Assert.Equal(0, await f.CreateReceipts());
+    }
+
+    [Fact]
+    public async Task Create_real_http_sql_failure_rolls_back_and_same_id_retries_once()
+    {
+        await using var f = await Fixture.Create(); f.AllowCreate(); var path = f.CreatePath(Guid.NewGuid());
+        await f.Execute("CREATE TRIGGER verification.wi07_create_http_fault ON verification.IdempotencyRecord AFTER INSERT AS BEGIN THROW 51013,'secret-sentinel create fault',1; END");
+        try
+        {
+            using var failed = await f.Client.PostAsJsonAsync(path, CreateBody()); Assert.Equal(HttpStatusCode.InternalServerError, failed.StatusCode);
+            Assert.DoesNotContain("secret-sentinel", await failed.Content.ReadAsStringAsync());
+        }
+        finally { await f.Execute("DROP TRIGGER verification.wi07_create_http_fault"); }
+        Assert.Null(await f.Configs.ReadAsync(f.Source.Resource)); Assert.Equal(0, await f.CreateAudits()); Assert.Equal(0, await f.CreateReceipts());
+        using var retry = await f.Client.PostAsJsonAsync(path, CreateBody()); Assert.Equal(HttpStatusCode.OK, retry.StatusCode);
+        Assert.Equal(1, await f.CreateAudits()); Assert.Equal(1, await f.CreateReceipts());
+    }
+
+    private static object CreateBody(string section = "first") => new
+    { report = "reports/report2", section, displayOrder = 8, name = "verificationPeriods/other/reportConfigs/spoof", actor = "spoof", state = "CLOSED" };
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
@@ -171,15 +276,30 @@ public sealed class ReportConfigHttpTests
         public BusinessRole Role = BusinessRole.SystemAdministrator;
         public bool Granted = true;
         public bool AllowRead;
+        public string? CreateParent;
         public bool RevokeAfterFirstLookup;
         private int calls;
         public Task<AccessSnapshot?> ReadAsync(VerificationActor actor, CancellationToken cancellationToken)
         {
             var count = Interlocked.Increment(ref calls);
-            return Task.FromResult<AccessSnapshot?>(new(actor, true, ["s01"], Granted && (!RevokeAfterFirstLookup || count == 1)
-                ? AllowRead
-                    ? [new(Role, VerificationOperation.CloseReportConfig, Resource, true), new(Role, VerificationOperation.ReadReportConfig, Resource, true)]
-                    : [new(Role, VerificationOperation.CloseReportConfig, Resource, true)] : []));
+            var grants = new List<ResourceGrant>();
+            if (Granted && (!RevokeAfterFirstLookup || count == 1))
+            {
+                grants.Add(new(Role, VerificationOperation.CloseReportConfig, Resource, true));
+                if (AllowRead) grants.Add(new(Role, VerificationOperation.ReadReportConfig, Resource, true));
+                if (CreateParent is not null) grants.Add(new(Role, VerificationOperation.CreateReportConfig, CreateParent, true));
+            }
+            return Task.FromResult<AccessSnapshot?>(new(actor, true, ["s01"], grants));
+        }
+    }
+
+    private sealed class Catalog : IConfigurationCatalog
+    {
+        public int Calls; public string Variant = "ok";
+        public Task<ConfigurationCatalogEntry?> FindAsync(string period, string report, CancellationToken cancellationToken)
+        {
+            Interlocked.Increment(ref Calls); if (Variant == "unavailable") throw new CatalogUnavailableException();
+            return Task.FromResult<ConfigurationCatalogEntry?>(new(period, report, "catalog-http-v1", true, true, ["first", "second"]));
         }
     }
 
@@ -187,6 +307,7 @@ public sealed class ReportConfigHttpTests
     {
         private readonly RSA key = RSA.Create(2048);
         public bool SessionActive = true;
+        public Catalog Catalog { get; } = new();
         public const string Subject = "11111111-1111-1111-1111-111111111111";
         protected override void ConfigureWebHost(IWebHostBuilder builder)
         {
@@ -202,6 +323,7 @@ public sealed class ReportConfigHttpTests
             builder.ConfigureServices(services =>
             {
                 services.RemoveAll<IAccessGrantSource>(); services.AddSingleton<IAccessGrantSource>(source);
+                services.RemoveAll<IConfigurationCatalog>(); services.AddSingleton<IConfigurationCatalog>(Catalog);
                 services.AddHttpClient("IdentitySession").ConfigurePrimaryHttpMessageHandler(() => new Session(this));
             });
         }
@@ -247,6 +369,12 @@ public sealed class ReportConfigHttpTests
                 """);
             return f;
         }
+        public void AllowCreate()
+        { Source.CreateParent = $"verificationPeriods/{Period}"; Source.Resource = $"verificationPeriods/{Period}/reportConfigs/c3"; Source.AllowRead = true; }
+        public string CreatePath(Guid id) => $"/v1/verificationPeriods/{Period}/reportConfigs?reportConfigId=c3&requestId={id:D}";
+        public async Task<int> CreateAudits() => (int)(await Scalar("SELECT COUNT(*) FROM verification.AuditEvent WHERE Operation='CreateReportConfig' AND ResourceName LIKE 'verificationPeriods/'+@period+'/%'"))!;
+        public async Task<int> CreateReceipts() => (int)(await Scalar("SELECT COUNT(*) FROM verification.IdempotencyRecord WHERE Operation='CreateReportConfig' AND ResourceName='verificationPeriods/'+@period"))!;
+        public async Task AssertCreateActor() => Assert.Equal(1, (int)(await Scalar("SELECT COUNT(*) FROM verification.AuditEvent WHERE Operation='CreateReportConfig' AND ResourceName LIKE 'verificationPeriods/'+@period+'/%' AND ActorIssuer=N'https://identity.example.invalid' AND ActorSubject='11111111-1111-1111-1111-111111111111' AND LegacyUserKey=N'http-user' AND Reason=N'Catalog revision: catalog-http-v1'"))!);
         public async Task<CloseBody> Body(string name) => new((await Configs.ReadAsync(name))!.ETag, "提前Close原因", Guid.NewGuid());
         public async Task Execute(string sql)
         {
@@ -278,7 +406,7 @@ public sealed class ReportConfigHttpTests
                 DELETE verification.ReportConfig WHERE PeriodId=@period;
                 DELETE verification.VerificationStage WHERE PeriodId=@period;
                 DELETE verification.AuditEvent WHERE ResourceName LIKE 'verificationPeriods/'+@period+'/%';
-                DELETE verification.IdempotencyRecord WHERE ResourceName LIKE 'verificationPeriods/'+@period+'/%';
+                DELETE verification.IdempotencyRecord WHERE ResourceName='verificationPeriods/'+@period OR ResourceName LIKE 'verificationPeriods/'+@period+'/%';
                 COMMIT;
                 """);
         }

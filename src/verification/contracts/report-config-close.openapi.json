@@ -1,9 +1,9 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "Verification report configuration Get and Close candidate",
-    "version": "0.3.0",
-    "description": "WI-07 implemented Get and Close routes; isolated environment only. Create, List, production IdentityServer and catalog acceptance remain pending."
+    "title": "Verification report configuration Create, Get and Close candidate",
+    "version": "0.4.0",
+    "description": "Implemented isolated Create, Get and Close routes. Formal IdentityServer/catalog, stage initialization, applicability changes and List remain pending."
   },
   "security": [
     {
@@ -238,6 +238,151 @@
           }
         }
       }
+    },
+    "/v1/verificationPeriods/{period}/reportConfigs": {
+      "post": {
+        "operationId": "CreateReportConfig",
+        "summary": "Create a catalog-validated configuration; does not complete school work or adjust school applicability.",
+        "x-google-resource-name": "verificationPeriods/{period}/reportConfigs/{config}",
+        "parameters": [
+          {
+            "name": "period",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+            }
+          },
+          {
+            "name": "reportConfigId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+            },
+            "description": "Optional client ID. Omitted generates a server ID; empty or repeated query keys are invalid. Resource body name is ignored."
+          },
+          {
+            "name": "requestId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+              "description": "Optional UUIDv4; retention is explicit deployment configuration, not a default 24-hour guarantee."
+            },
+            "description": "Optional canonical UUIDv4 (36 characters); empty, whitespace or repeated values are invalid. Body requestId is ignored."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportConfigCreateInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Created OPEN configuration with saved metadata; a replay returns the original successful resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ReportConfig"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "createTime",
+                        "updateTime",
+                        "displayOrder"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input/request ID reuse, ineligible catalog, missing stage policy, expired period or unbound checks.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid identity/session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No exact parent create grant, or conflicting existing resource is not readable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Referenced catalog period/report is not found after authorization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ALREADY_EXISTS only after the actual conflicting configuration passes read authorization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected persistence or service failure with safe tracking identifier.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Identity, permission, catalog or persistence unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-google-parent": "verificationPeriods/{period}"
+      }
     }
   },
   "components": {
@@ -336,7 +481,7 @@
             "description": "Saved display order when known; omitted for older rows, never invented during migration."
           }
         },
-        "description": "Current Get and Close subset, with creation metadata only when saved. Create HTTP and formal catalog mapping are pending."
+        "description": "Configuration resource with saved metadata when available. Old migrated rows with unknown metadata omit those fields; Create returns actual new metadata."
       },
       "Error": {
         "type": "object",
@@ -381,6 +526,35 @@
         "required": [
           "error"
         ]
+      },
+      "ReportConfigCreateInput": {
+        "type": "object",
+        "required": [
+          "report",
+          "section",
+          "displayOrder"
+        ],
+        "properties": {
+          "report": {
+            "type": "string",
+            "pattern": "^reports/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
+            "description": "Canonical trusted report reference; eligibility is checked server-side."
+          },
+          "section": {
+            "type": "string",
+            "enum": [
+              "first",
+              "second"
+            ]
+          },
+          "displayOrder": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": -2147483648,
+            "maximum": 2147483647
+          }
+        },
+        "description": "The resource itself is the body. Name, state, etag, actor, catalog snapshot, creation time and body requestId are not accepted as authority."
       }
     }
   }

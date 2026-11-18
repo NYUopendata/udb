@@ -1,0 +1,574 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-07-0006",
+  "recorded_at": "2026-11-18T01:04:56.824320+00:00",
+  "evidence_level": "IMPLEMENTED_CREATE_HTTP_APPLICATION_SQL_WITH_SYNTHETIC_IDENTITY_AND_CATALOG",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/create-report-config-api.md",
+      "sha256": "207393ee2ccfb0de42c14a7edf656bb30577ccb54754cc61f8d3b0c766cd4574"
+    },
+    {
+      "path": "src/verification/contracts/create-report-config.md",
+      "sha256": "19ecc89d011898cdcb0290b452db9ca6790912f75315af9f7cc5f021729c58ea"
+    },
+    {
+      "path": "src/verification/contracts/report-config-close.openapi.json",
+      "sha256": "82470a8a942ae6ffbd829b9a46f19c0d96543025d256e4b246642180aa4b4a8f"
+    },
+    {
+      "path": "src/verification/contracts/resource-authorization.md",
+      "sha256": "5580f3300d054cd17afd2aa263dcbb1f5a290a46cfa8d72f4c5412b19774ce30"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Controllers/ReportConfigsController.cs",
+      "sha256": "b9451b9823d17152425a0831b48f4d0beb6bea016d0be36e51b1e092e40092d5"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/PersistenceRegistration.cs",
+      "sha256": "a71f07ad0c2bca07a2421b991dead42b0cb51c5132b610e0b9042b41e76a8ba3"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Security/VerificationAccessAttribute.cs",
+      "sha256": "bb234f8280afe7609dd9cb107ee2c2a46969301ea8ecda468716c0728894859e"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Transport/ApiErrors.cs",
+      "sha256": "1aac42e0b51e12326ae183cbf1ba7ddf59778fd2ff4c147f8f7db1d0332c9871"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/ReportConfigCreationService.cs",
+      "sha256": "06b385004ef0419d3f830d74b99d79cb0f7540d5ce0ef663215e20a6d8454b0d"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportConfigCreationRepository.cs",
+      "sha256": "1bb700fb371a2a0acd318be98e005e3dda54445f0c32a019e9d218861a232b04"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/CreateReportConfigApiTests.cs",
+      "sha256": "ea7f3d4a76a4573caa31e2925ba4d602eb971400f0958e6d6070ce492844817c"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.cs",
+      "sha256": "dbcc642624882ea5ad9ee3912cae2deae81839ab9bcff27a116a41d84bde649f"
+    },
+    {
+      "path": "src/verification/README.md",
+      "sha256": "991d23c97c58ca863de3539c3a8051ab9e13a4b14df8aa6e5ea2a7f872fcdb79"
+    }
+  ],
+  "document_checks": {
+    "bound_specification_hashes": 8,
+    "plan_and_dependencies_unchanged": true,
+    "local_markdown_links": 22,
+    "schema_version_and_hashes_unchanged": true,
+    "result": "PASS"
+  },
+  "red": {
+    "command": "dotnet test src/verification/Verification.slnx --nologo --filter FullyQualifiedName~CreateReportConfigApiTests",
+    "exit_code": 1,
+    "results": {
+      "counters": {
+        "total": 34,
+        "executed": 34,
+        "passed": 1,
+        "failed": 33,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "cases": [
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Invalid_resource_body_never_writes(body: \"{}\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Create_uses_route_parent_query_identity_and_server_actor_then_returns_resource(stage: \"second\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Catalog_errors_are_safe_and_have_no_write(variant: \"missing\", code: 404, reason: \"CATALOG_REFERENCE_NOT_FOUND\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Unexpected_repository_failure_is_safe",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Duplicate_config_is_disclosed_only_with_read_permission(readable: False, code: 403, reason: \"ACCESS_DENIED\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Repository_outcomes_are_standard_errors(status: UnboundChecks, code: 400, canonical: \"FAILED_PRECONDITION\", reason: \"UNBOUND_CHECKS\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Catalog_errors_are_safe_and_have_no_write(variant: \"unavailable\", code: 503, reason: \"CATALOG_UNAVAILABLE\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Query_id_format_and_ambiguity_are_rejected(query: \"requestId=11111111-1111-4111-8111-111111111111&req\"···)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Denied_request_does_not_validate_body_or_probe_dependencies(variant: \"no-grant\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Query_id_format_and_ambiguity_are_rejected(query: \"reportConfigId=C1\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Query_id_format_and_ambiguity_are_rejected(query: \"reportConfigId=c1&reportConfigId=c2\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Create_uses_route_parent_query_identity_and_server_actor_then_returns_resource(stage: \"first\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Invalid_resource_body_never_writes(body: \"{\\\"report\\\":\\\"reports/r1\\\",\\\"section\\\":\\\"third\\\",\\\"···)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Denied_request_does_not_validate_body_or_probe_dependencies(variant: \"other-period\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Query_id_format_and_ambiguity_are_rejected(query: \"requestId=11111111111141118111111111111111\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Catalog_errors_are_safe_and_have_no_write(variant: \"inactive\", code: 400, reason: \"CATALOG_NOT_ELIGIBLE\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.No_token_never_reads_source_or_repository",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Duplicate_config_is_disclosed_only_with_read_permission(readable: True, code: 409, reason: \"REPORT_CONFIG_EXISTS\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Denied_request_does_not_validate_body_or_probe_dependencies(variant: \"school\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Repository_outcomes_are_standard_errors(status: PeriodClosed, code: 400, canonical: \"FAILED_PRECONDITION\", reason: \"PERIOD_CLOSED\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Repository_outcomes_are_standard_errors(status: RequestIdReused, code: 400, canonical: \"INVALID_ARGUMENT\", reason: \"REQUEST_ID_REUSED\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Query_id_format_and_ambiguity_are_rejected(query: \"requestId=00000000-0000-0000-0000-000000000000\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Omitted_id_is_generated_and_request_id_in_resource_body_is_not_authority",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Query_id_format_and_ambiguity_are_rejected(query: \"requestId=\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Invalid_resource_body_never_writes(body: \"{bad-json\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Query_id_format_and_ambiguity_are_rejected(query: \"reportConfigId=\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Default_catalog_refuses_create_when_other_dependencies_are_supplied",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Denied_request_does_not_validate_body_or_probe_dependencies(variant: \"close-only\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Invalid_resource_body_never_writes(body: \"{\\\"report\\\":\\\"reports/r1\\\",\\\"section\\\":\\\"first\\\",\\\"···)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Invalid_resource_body_never_writes(body: \"{\\\"report\\\":\\\"reports/r1\\\",\\\"section\\\":\\\"first\\\"}\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Denied_request_does_not_validate_body_or_probe_dependencies(variant: \"inactive\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Repository_outcomes_are_standard_errors(status: StageMissing, code: 400, canonical: \"FAILED_PRECONDITION\", reason: \"STAGE_NOT_CONFIGURED\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Invalid_resource_body_never_writes(body: \"{\\\"report\\\":\\\"reports/../r1\\\",\\\"section\\\":\\\"first\\\"···)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Default_persistence_refuses_create",
+          "outcome": "Failed"
+        }
+      ]
+    },
+    "reason": "33件缺Create產品路由失敗；無token401既有行為一件通過。"
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "api_green": {
+    "command": "dotnet test src/verification/Verification.slnx --no-build --nologo",
+    "exit_code": 0,
+    "counters": {
+      "total": 272,
+      "executed": 272,
+      "passed": 272,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Repository_outcomes_are_standard_errors(status: StageMissing, code: 400, canonical: \"FAILED_PRECONDITION\", reason: \"STAGE_NOT_CONFIGURED\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Query_id_format_and_ambiguity_are_rejected(query: \"requestId=00000000-0000-0000-0000-000000000000\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Invalid_resource_body_never_writes(body: \"{\\\"report\\\":\\\"reports/r1\\\",\\\"section\\\":\\\"third\\\",\\\"···)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Denied_request_does_not_validate_body_or_probe_dependencies(variant: \"school\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Repository_outcomes_are_standard_errors(status: RequestIdReused, code: 400, canonical: \"INVALID_ARGUMENT\", reason: \"REQUEST_ID_REUSED\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Denied_request_does_not_validate_body_or_probe_dependencies(variant: \"close-only\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Create_uses_route_parent_query_identity_and_server_actor_then_returns_resource(stage: \"first\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Invalid_resource_body_never_writes(body: \"{}\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Query_id_format_and_ambiguity_are_rejected(query: \"reportConfigId=c1&reportConfigId=c2\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Invalid_resource_body_never_writes(body: \"{\\\"report\\\":\\\"reports/../r1\\\",\\\"section\\\":\\\"first\\\"···)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Query_id_format_and_ambiguity_are_rejected(query: \"reportConfigId=C1\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Duplicate_config_is_disclosed_only_with_read_permission(readable: True, code: 409, reason: \"REPORT_CONFIG_EXISTS\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Invalid_resource_body_never_writes(body: \"{\\\"report\\\":\\\"reports/r1\\\",\\\"section\\\":\\\"first\\\",\\\"···)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Query_id_format_and_ambiguity_are_rejected(query: \"requestId=\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Query_id_format_and_ambiguity_are_rejected(query: \"requestId=11111111-1111-4111-8111-111111111111&req\"···)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Catalog_errors_are_safe_and_have_no_write(variant: \"unavailable\", code: 503, reason: \"CATALOG_UNAVAILABLE\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Create_uses_route_parent_query_identity_and_server_actor_then_returns_resource(stage: \"second\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Omitted_id_is_generated_and_request_id_in_resource_body_is_not_authority",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Default_catalog_refuses_create_when_other_dependencies_are_supplied",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Duplicate_config_is_disclosed_only_with_read_permission(readable: False, code: 403, reason: \"ACCESS_DENIED\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Unexpected_repository_failure_is_safe",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Invalid_resource_body_never_writes(body: \"{bad-json\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Repository_outcomes_are_standard_errors(status: UnboundChecks, code: 400, canonical: \"FAILED_PRECONDITION\", reason: \"UNBOUND_CHECKS\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Query_id_format_and_ambiguity_are_rejected(query: \"requestId=11111111111141118111111111111111\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Query_id_format_and_ambiguity_are_rejected(query: \"requestId=%2011111111-1111-4111-8111-111111111111\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Denied_request_does_not_validate_body_or_probe_dependencies(variant: \"other-period\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Catalog_errors_are_safe_and_have_no_write(variant: \"inactive\", code: 400, reason: \"CATALOG_NOT_ELIGIBLE\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Query_id_format_and_ambiguity_are_rejected(query: \"reportConfigId=\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Denied_request_does_not_validate_body_or_probe_dependencies(variant: \"inactive\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Denied_request_does_not_validate_body_or_probe_dependencies(variant: \"no-grant\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Default_persistence_refuses_create",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Catalog_errors_are_safe_and_have_no_write(variant: \"missing\", code: 404, reason: \"CATALOG_REFERENCE_NOT_FOUND\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.No_token_never_reads_source_or_repository",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Repository_outcomes_are_standard_errors(status: PeriodClosed, code: 400, canonical: \"FAILED_PRECONDITION\", reason: \"PERIOD_CLOSED\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.CreateReportConfigApiTests.Invalid_resource_body_never_writes(body: \"{\\\"report\\\":\\\"reports/r1\\\",\\\"section\\\":\\\"first\\\"}\")",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "sql_green": {
+    "command": "python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0006-sql",
+    "exit_code": 0,
+    "counters": {
+      "total": 103,
+      "executed": 103,
+      "passed": 103,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigHttpTests.Create_dependency_and_policy_failures_preserve_sql(scenario: \"expired\", expected: 400, reason: \"PERIOD_CLOSED\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigHttpTests.Create_denied_real_http_request_does_not_write_or_lookup_catalog(scenario: \"revoked\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigHttpTests.Create_real_http_sql_failure_rolls_back_and_same_id_retries_once",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigHttpTests.Create_denied_real_http_request_does_not_write_or_lookup_catalog(scenario: \"other-period\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigHttpTests.Create_denied_real_http_request_does_not_write_or_lookup_catalog(scenario: \"no-grant\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigHttpTests.Create_duplicate_report_checks_read_permission_of_actual_existing_config_not_requested_id(readExisting: False, expected: 403)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigHttpTests.Create_dependency_and_policy_failures_preserve_sql(scenario: \"catalog\", expected: 503, reason: \"CATALOG_UNAVAILABLE\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigHttpTests.Create_get_close_http_uses_real_di_repository_and_preserves_school_facts(stage: \"second\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigHttpTests.Create_concurrent_replay_ignores_unavailable_catalog_after_success_and_rejects_changed_target",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigHttpTests.Create_denied_real_http_request_does_not_write_or_lookup_catalog(scenario: \"school\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigHttpTests.Create_duplicate_report_checks_read_permission_of_actual_existing_config_not_requested_id(readExisting: True, expected: 409)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigHttpTests.Create_get_close_http_uses_real_di_repository_and_preserves_school_facts(stage: \"first\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigHttpTests.Create_dependency_and_policy_failures_preserve_sql(scenario: \"stage\", expected: 400, reason: \"STAGE_NOT_CONFIGURED\")",
+        "outcome": "Passed"
+      }
+    ],
+    "path": "HTTP product route -> JWT/session -> MVC parent filter -> Application reauthorization/catalog -> DI-configured SqlReportConfigCreationRepository -> isolated SQL transaction",
+    "assertions": [
+      "First/Second Create -> Get -> Close returns persisted metadata, updates state and preserves school rows.",
+      "Audit contains verified actor and catalog revision, not spoofed body actor/name/state.",
+      "Same-stage report conflict at a different existing configId checks READ of actual existing name; request-name read alone gets403, actual read gets409.",
+      "Concurrent same request creates one row/audit/receipt; successful replay works during catalog outage and changed target same ID is400.",
+      "School, cross-period, no grant and revoked grant leave SQL unchanged and do not query catalog.",
+      "Catalog outage, missing stage and expired policy do not create.",
+      "Real SQL receipt fault returns safe500 and rolls back config/audit; original request retries exactly once."
+    ]
+  },
+  "openapi": {
+    "command": "/tmp/verification-contract-venv/bin/python src/verification/tools/validate_contract.py",
+    "exit_code": 0,
+    "result": {
+      "status": "PASS",
+      "scope": "OPENAPI_DOCUMENT_ONLY",
+      "documents": [
+        {
+          "document": "first-stage-read.openapi.json",
+          "operations": [
+            "ListSchoolVerifications",
+            "GetSchoolVerification",
+            "ListReportChecks",
+            "GetReportCheck"
+          ]
+        },
+        {
+          "document": "report-config-close.openapi.json",
+          "operations": [
+            "CloseReportConfig",
+            "GetReportConfig",
+            "CreateReportConfig"
+          ]
+        }
+      ],
+      "business_acceptance": "NOT_RUN"
+    },
+    "sources": [
+      "https://google.aip.dev/133",
+      "https://google.aip.dev/155"
+    ],
+    "checked_at": "2026-11-18"
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "SchemaMigration": 3,
+      "SchoolVerification": 0,
+      "ReportCheck": 0,
+      "CheckResponseHistory": 0,
+      "AuditEvent": 0,
+      "IdempotencyRecord": 0,
+      "VerificationStage": 0,
+      "ReportConfig": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      }
+    ]
+  },
+  "limitations": [
+    "正式Identity／session／權限與目錄尚未接合；HTTP測試使用合成JWT與session／grant／catalog替身。",
+    "初始階段期程仍由fixture提供，需完成可信期別來源、初始設定及讀取入口。",
+    "建立設定只保存設定，尚未完成學校適用集合、核章失效與管理者確認一併解鎖交易；沒有代校完成。",
+    "設定List／授權清單／全校進度與X09正式驗收仍待實作。",
+    "33案有效RED之外，追加1件query空白與13件HTTP-SQL案例沒有個別RED。",
+    "外部來源查驗與SQL commit之間沒有分散式原子性保證；正式來源新鮮度與撤權一致性仍待驗證。",
+    "完整WI-07、正式接合、業務驗收及獨立複核未完成，維持PARTIAL。"
+  ],
+  "formal_identity_acceptance": "NOT_RUN",
+  "formal_catalog_acceptance": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_writes": false,
+  "push_performed": false
+}

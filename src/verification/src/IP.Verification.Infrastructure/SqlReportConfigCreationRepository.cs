@@ -56,10 +56,16 @@ public sealed class SqlReportConfigCreationRepository : IReportConfigCreationRep
             if (await stage.ExecuteScalarAsync(cancellationToken) is not DateTime value) return new(ConfigCreateStatus.StageMissing);
             close = value;
         }
-        using (var existing = new SqlCommand("SELECT COUNT(*) FROM verification.ReportConfig WITH(UPDLOCK,HOLDLOCK) WHERE PeriodId=@period AND (ConfigId=@config OR (Stage=@stage AND ReportId=@report))", c, t))
+        using (var existing = new SqlCommand("SELECT TOP(1) ConfigId,ReportId,Stage,State,Version,ClosedAtUtc,DisplayOrder,CreatedAtUtc FROM verification.ReportConfig WITH(UPDLOCK,HOLDLOCK) WHERE PeriodId=@period AND (ConfigId=@config OR (Stage=@stage AND ReportId=@report)) ORDER BY CASE WHEN ConfigId=@config THEN 0 ELSE 1 END", c, t))
         {
             Bind(existing, name!, request);
-            if ((int)(await existing.ExecuteScalarAsync(cancellationToken))! != 0) return new(ConfigCreateStatus.AlreadyExists);
+            await using var reader = await existing.ExecuteReaderAsync(cancellationToken);
+            if (await reader.ReadAsync(cancellationToken))
+                return new(ConfigCreateStatus.AlreadyExists, new(request.Parent + "/reportConfigs/" + reader.GetString(0),
+                    reader.GetString(1), reader.GetString(2), reader.GetString(3), "\"" + Convert.ToBase64String((byte[])reader[4]) + "\"",
+                    reader.IsDBNull(5) ? null : new DateTimeOffset(DateTime.SpecifyKind(reader.GetDateTime(5), DateTimeKind.Utc)),
+                    reader.IsDBNull(6) ? null : reader.GetInt32(6),
+                    reader.IsDBNull(7) ? null : new DateTimeOffset(DateTime.SpecifyKind(reader.GetDateTime(7), DateTimeKind.Utc))));
         }
         if (request.Section == "first")
         {

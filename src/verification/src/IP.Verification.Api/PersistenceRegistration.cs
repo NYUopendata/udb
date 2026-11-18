@@ -1,5 +1,6 @@
 using IP.Verification.Application;
 using IP.Verification.Application.Authorization;
+using IP.Verification.Application.Catalog;
 using IP.Verification.Application.Persistence;
 using IP.Verification.Infrastructure;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -36,6 +37,15 @@ internal static class PersistenceRegistration
                 : new SqlReportConfigRepository(new(options.ConnectionString, options.ExpectedMachine),
                     TimeSpan.FromSeconds(options.IdempotencyRetentionSeconds));
         });
+        services.TryAddScoped<IReportConfigCreationRepository>(provider =>
+        {
+            var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
+            return options.Mode == "Unconfigured" ? new UnconfiguredReportConfigCreationRepository()
+                : new SqlReportConfigCreationRepository(new(options.ConnectionString, options.ExpectedMachine),
+                    TimeSpan.FromSeconds(options.IdempotencyRetentionSeconds));
+        });
+        services.TryAddScoped<IConfigurationCatalog, UnconfiguredConfigurationCatalog>();
+        services.AddScoped<ReportConfigCreationService>();
         services.AddScoped<ReportConfigurationService>();
         return services;
     }
@@ -46,5 +56,13 @@ internal sealed class UnconfiguredReportConfigRepository : IReportConfigReposito
     public Task<ReportConfigSnapshot?> ReadAsync(string name, CancellationToken cancellationToken = default)
         => throw new VerificationPersistenceUnavailableException();
     public Task<ConfigCloseResult> CloseAsync(VerificationActor actor, CloseReportConfig request, CancellationToken cancellationToken = default)
+        => throw new VerificationPersistenceUnavailableException();
+}
+
+internal sealed class UnconfiguredReportConfigCreationRepository : IReportConfigCreationRepository
+{
+    public Task<ConfigCreateResult?> FindReplayAsync(VerificationActor actor, ReportConfigCreationWrite request, CancellationToken cancellationToken)
+        => throw new VerificationPersistenceUnavailableException();
+    public Task<ConfigCreateResult> CreateAsync(VerificationActor actor, ReportConfigCreationWrite request, string catalogRevision, CancellationToken cancellationToken)
         => throw new VerificationPersistenceUnavailableException();
 }

@@ -42,7 +42,17 @@ public sealed class ReportConfigCreationService(ResourceAuthorizer authorizer, I
                 return new(ConfigCreationOutcome.CatalogUnavailable);
             if (!entry.PeriodActive || !entry.ReportSelectable || !entry.AllowedStages.Contains(request.Section, StringComparer.Ordinal))
                 return new(ConfigCreationOutcome.CatalogIneligible);
-            return Map(await repository.CreateAsync(access.Actor!, write, entry.Revision, cancellationToken));
+            var result = await repository.CreateAsync(access.Actor!, write, entry.Revision, cancellationToken);
+            if (result.Status == ConfigCreateStatus.AlreadyExists)
+            {
+                if (result.Resource is null || !VerificationTarget.TryParse(result.Resource.Name, out var existing)
+                    || existing!.Period != target.Period || !existing.Supports(VerificationOperation.ReadReportConfig))
+                    throw new InvalidOperationException("Missing or invalid conflicting configuration.");
+                var readable = await authorizer.AuthorizeAsync(actor, VerificationOperation.ReadReportConfig, existing, cancellationToken);
+                if (readable.Status != AccessStatus.Allowed)
+                    return new(readable.Status == AccessStatus.Unavailable ? ConfigCreationOutcome.AccessUnavailable : ConfigCreationOutcome.Denied);
+            }
+            return Map(result);
         }
         catch (VerificationPersistenceUnavailableException) { return new(ConfigCreationOutcome.PersistenceUnavailable); }
     }
