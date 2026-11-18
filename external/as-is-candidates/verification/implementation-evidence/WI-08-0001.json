@@ -1,0 +1,506 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-08-0001",
+  "recorded_at": "2026-11-18T06:27:44.945378+00:00",
+  "evidence_level": "PURE_PRE_UPLOAD_TRANSITION_POLICY_WITH_SYNTHETIC_LOCKED_FACTS_AND_EXISTING_SQL_REGRESSION",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/pre-upload-check-policy.md",
+      "sha256": "aeb677c69eaa239ee1941d0998fef51f2ed0c576c0c8508f98aaa72328ba392f"
+    },
+    {
+      "path": "src/verification/README.md",
+      "sha256": "c9bda8237e72b23a6142cc2b253d058eea5c3bcae4a1dfce5e9e15cc92751f8c"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/ReportCheckReadService.cs",
+      "sha256": "d05d5aeace5a8519430cae04f02d035e0af0425f660e1da0514cefc01a41839a"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/PreUploadReportCheckPolicy.cs",
+      "sha256": "f49515d00c8585fc77350d960af76bd0b5a428fab200640b3a7b66f5e79619f6"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/PreUploadReportCheckPolicyTests.cs",
+      "sha256": "79e588155244f55858b16183331d69ccb31e779cd474c36150d2406e061197f3"
+    }
+  ],
+  "document_checks": {
+    "result": "PASS",
+    "bound_specification_hashes": 8,
+    "local_markdown_links": 33,
+    "work_items_and_dependencies_unchanged": true,
+    "schema_v1_to_v7_unchanged": true,
+    "openapi_document_validation": "PASS_DOCUMENT_ONLY_UNCHANGED_CONTRACTS"
+  },
+  "red": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi08-0001-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 1188,
+      "executed": 1188,
+      "passed": 1129,
+      "failed": 59,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "reason": "All59 new transition assertions fail with the unimplemented policy; existing1129 pass."
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "general_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --no-build --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi08-0001-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 1188,
+      "executed": 1188,
+      "passed": 1188,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Malformed_internal_command_cannot_create_transition(variant: \"empty-data\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Inconsistent_read_dependencies_cannot_be_used_to_write(variant: \"second-stage\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Window_is_open_inclusive_and_close_exclusive_at_database_time(operation: Respond, ticks: 11, expected: PeriodClosed)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Withdraw_preserves_sequence_and_history_but_invalidates_current_response_and_summary",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Respond_requires_exact_data_revision(revision: \"版:007 ' \\\" \")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Response_counter_exhaustion_blocks_new_response_but_does_not_block_withdraw",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Inconsistent_read_dependencies_cannot_be_used_to_write(variant: \"wrong-history\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Inconsistent_read_dependencies_cannot_be_used_to_write(variant: \"partial-denominator\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Window_is_open_inclusive_and_close_exclusive_at_database_time(operation: Respond, ticks: 10, expected: PeriodClosed)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Inconsistent_read_dependencies_cannot_be_used_to_write(variant: \"cross-school\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Requirement_counter_exhaustion_never_wraps(op: Withdraw)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Etag_is_exact_and_required_for_both_commands(operation: Respond)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.New_response_to_changed_data_uses_current_version_without_reusing_old_completion",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Inconsistent_read_dependencies_cannot_be_used_to_write(variant: \"missing-config\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Window_is_open_inclusive_and_close_exclusive_at_database_time(operation: Withdraw, ticks: 9, expected: Ready)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Respond_requires_exact_data_revision(revision: \"版:007 ' x\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Malformed_internal_command_cannot_create_transition(variant: \"null-comment\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Window_is_open_inclusive_and_close_exclusive_at_database_time(operation: Withdraw, ticks: 10, expected: PeriodClosed)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Inconsistent_read_dependencies_cannot_be_used_to_write(variant: \"missing-stage\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Window_is_open_inclusive_and_close_exclusive_at_database_time(operation: Respond, ticks: 0, expected: Ready)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Inconsistent_read_dependencies_cannot_be_used_to_write(variant: \"invalid-response-pointer\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Any_historical_submission_requires_separate_unlock_policy_even_if_current_signature_is_obsolete(op: Respond)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Inconsistent_read_dependencies_cannot_be_used_to_write(variant: \"missing-applicability\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Noncompleted_or_stale_completion_cannot_be_withdrawn(stale: False)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Respond_requires_exact_data_revision(revision: \"old\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Requirement_counter_exhaustion_never_wraps(op: Respond)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Window_is_open_inclusive_and_close_exclusive_at_database_time(operation: Respond, ticks: -1, expected: PeriodNotOpen)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Respond_after_withdraw_never_reuses_a_historical_response_number",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Window_is_open_inclusive_and_close_exclusive_at_database_time(operation: Respond, ticks: 9, expected: Ready)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Missing_or_mismatched_submission_history_never_means_unlocked(variant: \"missing\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Window_is_open_inclusive_and_close_exclusive_at_database_time(operation: Withdraw, ticks: 0, expected: Ready)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.New_response_after_completed_check_appends_history_instead_of_overwriting_it",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Window_is_open_inclusive_and_close_exclusive_at_database_time(operation: Withdraw, ticks: 11, expected: PeriodClosed)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Early_close_stops_both_mutations_without_reversing_completion(operation: Withdraw)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Malformed_internal_command_cannot_create_transition(variant: \"operation\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Window_is_open_inclusive_and_close_exclusive_at_database_time(operation: Withdraw, ticks: -1, expected: PeriodNotOpen)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Etag_is_exact_and_required_for_both_commands(operation: Withdraw)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Early_close_stops_both_mutations_without_reversing_completion(operation: Respond)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Malformed_internal_command_cannot_create_transition(variant: \"other-route\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Malformed_internal_command_cannot_create_transition(variant: \"withdraw-comment\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Inconsistent_read_dependencies_cannot_be_used_to_write(variant: \"cross-period\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Respond_completes_only_target_and_preserves_exact_comment_and_data(comment: \"\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Missing_or_mismatched_submission_history_never_means_unlocked(variant: \"old-revision\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Malformed_internal_command_cannot_create_transition(variant: \"null-command\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Malformed_internal_command_cannot_create_transition(variant: \"withdraw-data\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Noncompleted_or_stale_completion_cannot_be_withdrawn(stale: True)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Inconsistent_read_dependencies_cannot_be_used_to_write(variant: \"future-history\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Missing_or_mismatched_submission_history_never_means_unlocked(variant: \"other-school\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Any_historical_submission_requires_separate_unlock_policy_even_if_current_signature_is_obsolete(op: Withdraw)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Known_absence_or_removed_assignment_is_not_current_work",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Respond_completes_only_target_and_preserves_exact_comment_and_data(comment: \"  保留空白\\r\\n與換行\\ud83e\\uddea  \")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Inconsistent_read_dependencies_cannot_be_used_to_write(variant: \"invalid-state\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Inconsistent_read_dependencies_cannot_be_used_to_write(variant: \"second-config\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Inconsistent_read_dependencies_cannot_be_used_to_write(variant: \"missing-history\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Inconsistent_read_dependencies_cannot_be_used_to_write(variant: \"wrong-report\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Missing_or_mismatched_submission_history_never_means_unlocked(variant: \"future-revision\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Missing_or_mismatched_submission_history_never_means_unlocked(variant: \"other-period\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Malformed_internal_command_cannot_create_transition(variant: \"school-name\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PreUploadReportCheckPolicyTests.Respond_completes_only_target_and_preserves_exact_comment_and_data(comment: \"資料有誤，已請資料單位修正\")",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ],
+    "assertions": [
+      "Exact source revision/comment retained; comments indicating problems and empty quick-check comments both complete the target.",
+      "Each new response appends a monotonic response revision; withdrawal clears current pointer but preserves history/sequence, and both advance school requirement revision.",
+      "Open inclusive, close exclusive, including time offsets and early ReportConfig Close; no change to prior completion facts.",
+      "ETag and source mismatch, incomplete or cross-scope dependencies and missing/old/future submission evidence do not produce transitions.",
+      "Any historical successful submission requires post-upload scoped policy even if current evidence is obsolete; no automatic unlock.",
+      "Removed/nonexistent checks are absent from current work; pending/stale checks cannot withdraw; counter exhaustion never wraps."
+    ]
+  },
+  "sql_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi08-0001-sql-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 484,
+      "executed": 484,
+      "passed": 484,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "scope": "Existing484 regression only; no new Respond/Withdraw SQL or HTTP coverage."
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "AuditEvent": 0,
+      "CheckResponseHistory": 0,
+      "IdempotencyRecord": 0,
+      "PeriodSchoolRoster": 0,
+      "PeriodSchoolRosterMember": 0,
+      "PeriodSchoolRosterRevision": 0,
+      "ReportCheck": 0,
+      "ReportConfig": 0,
+      "SchemaMigration": 7,
+      "SchoolApplicabilityMember": 0,
+      "SchoolApplicabilityRevision": 0,
+      "SchoolSignatureEvidence": 0,
+      "SchoolVerification": 0,
+      "VerificationStage": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      },
+      {
+        "version": 5,
+        "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+        "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+      },
+      {
+        "version": 6,
+        "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+        "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+      },
+      {
+        "version": 7,
+        "script_sha256": "E6E066BC86C013C9FF0205733B381CC34A9AF5FBA9D537B18056F09A5992CFCB",
+        "schema_sha256": "9337E5FA8B9DEDDB20EFA64FA484E8943D987A2E4ABBE04FB93D494571356390"
+      }
+    ]
+  },
+  "dependency_assessment": {
+    "WI-07": "PARTIAL consumed complete read/configuration subdeliverables; applicability mutation still requires coordinated submission/unlock persistence.",
+    "WI-10_WI-11_WI-12": "No effective summary/submission/unlock transaction exists in schema v7; do not simulate unlock by switching applicability pointer.",
+    "current_round_does_not_require": [
+      "re-added historical completion reuse decision",
+      "general post-upload unlock semantics",
+      "period update/reopen",
+      "formal document rendering sample"
+    ]
+  },
+  "limitations": [
+    "本輪是核章前純狀態轉移規則；Ready不等於授權、持久化或HTTP成功。正式Respond／Withdraw尚未提供。",
+    "完整性檢查共用既有Get／List投影；59項新增案例有效RED後全過，一般1188／SQL既有484回歸全過；沒有新增SQL業務能力。",
+    "已核章後規則以PostUploadPolicyRequired分流並不產生轉移；不把舊證據失效／null pointer視為解鎖，也不裁定一般解鎖未修改時的核章效力。",
+    "尚缺完整核章提交歷史的持久依據、授權命令、真實SQL原子Respond／Withdraw、稽核／receipt、HTTP及故障與並行驗證。",
+    "WI-07集合增減需WI-10／11／12的總表／核章／解鎖交易成果；重新加入歷史復用仍待已提出的業務裁定；期程修改／重開仍未完成。",
+    "正式IdentityServer／授權／外部來源、獨立複核與業務驗收NOT_RUN；WI-08維持PARTIAL，WI-07不結案；現行DB未存取、未push。"
+  ],
+  "new_command_http_validation": "NOT_RUN",
+  "new_command_sql_validation": "NOT_RUN",
+  "formal_identityserver_and_sources": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_accessed": false,
+  "push_performed": false
+}

@@ -42,6 +42,12 @@ public sealed class ReportCheckReadService(ResourceAuthorizer authorizer, IRepor
     // Shared projection; callers must establish current authorization and complete membership first.
     internal static ReportCheckReadResult Project(VerificationTarget target, ReportCheckReadSnapshot snapshot,
         SchoolProgressReadPolicy policy, TimeProvider clock)
+        => Project(target, snapshot, policy.MaximumSnapshotAge, clock.GetUtcNow());
+
+    // Commands may reuse consistency checks with their locked snapshot's database timestamp.
+    // This projection establishes neither authorization nor permission to mutate.
+    internal static ReportCheckReadResult Project(VerificationTarget target, ReportCheckReadSnapshot snapshot,
+        TimeSpan maximumSnapshotAge, DateTimeOffset observedNow)
     {
         var check = snapshot.Check; var stage = snapshot.FirstStage; var app = snapshot.Applicability;
         var school = $"verificationPeriods/{target.Period}/schoolVerifications/{target.School}";
@@ -56,9 +62,9 @@ public sealed class ReportCheckReadService(ResourceAuthorizer authorizer, IRepor
             || app.EstablishedAt > snapshot.SnapshotTime)
             return Unavailable();
 
-        var age = clock.GetUtcNow() - snapshot.SnapshotTime;
+        var age = observedNow - snapshot.SnapshotTime;
         if (age < TimeSpan.Zero) return Unavailable(SchoolSnapshotProblem.SnapshotFromFuture);
-        if (age > policy.MaximumSnapshotAge) return Unavailable(SchoolSnapshotProblem.SnapshotTooOld);
+        if (age > maximumSnapshotAge) return Unavailable(SchoolSnapshotProblem.SnapshotTooOld);
         // Current work only. Historical records are retained and need a separate history use case.
         if (!app.ContainsCheck) return new(ReportCheckReadOutcome.NotFound);
 
