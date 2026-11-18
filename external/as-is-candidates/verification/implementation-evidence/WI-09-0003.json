@@ -1,0 +1,723 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-09-0003",
+  "recorded_at": "2026-11-18T09:01:48.990095+00:00",
+  "evidence_level": "INTERNAL_SQL_BATCH_ADMISSION_AND_VALIDATED_JOURNAL_READ_WITH_SYNTHETIC_ACTORS_AND_FIXTURES",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/batch-respond-admission-sql.md",
+      "sha256": "982017fddbcd9c221f937cdc02527ce4851ff4427909606aaced492d42888866"
+    },
+    {
+      "path": "src/verification/contracts/batch-respond-journal-sql.md",
+      "sha256": "1a9191f484359acb3aa9ab64d6d2ec680319b7f7b51f85c01c605ae75cacf1f7"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Persistence/BatchRespondPersistence.cs",
+      "sha256": "2de82c035e931671048dbe9fde3d9ef5336b5d7a9dc4633c15f3c024ceb92564"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlBatchRespondRepository.cs",
+      "sha256": "b31ce395df60bb07275c55ee39b2c45f50482378bf7b1d91e957daa6ef449141"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchRespondRepositoryTests.cs",
+      "sha256": "4036c0af731c1012613abc7403bb1617bb0ef6d6335f69f8973493f8ae375ab4"
+    }
+  ],
+  "document_checks": {
+    "status": "PASS",
+    "bound_specification_hashes": 8,
+    "local_markdown_links": 6,
+    "work_item_ids_dependencies_unchanged": true,
+    "existing_openapi_documents": {
+      "status": "PASS",
+      "scope": "OPENAPI_DOCUMENT_ONLY",
+      "documents": [
+        {
+          "document": "check-response-history.openapi.json",
+          "operations": [
+            "GetCheckResponse",
+            "ListCheckResponses"
+          ]
+        },
+        {
+          "document": "first-stage-read.openapi.json",
+          "operations": [
+            "ListSchoolVerifications",
+            "GetSchoolVerification",
+            "ListReportChecks",
+            "GetReportCheck"
+          ]
+        },
+        {
+          "document": "initial-school-assignment.openapi.json",
+          "operations": [
+            "InitializeSchoolVerifications"
+          ]
+        },
+        {
+          "document": "report-check-commands.openapi.json",
+          "operations": [
+            "RespondReportCheck",
+            "WithdrawReportCheck"
+          ]
+        },
+        {
+          "document": "report-config-close.openapi.json",
+          "operations": [
+            "CloseReportConfig",
+            "GetReportConfig",
+            "UpdateReportConfig",
+            "CreateReportConfig",
+            "ListReportConfigs"
+          ]
+        },
+        {
+          "document": "stage.openapi.json",
+          "operations": [
+            "CreateVerificationStage",
+            "ListVerificationStages",
+            "GetVerificationStage"
+          ]
+        }
+      ],
+      "business_acceptance": "NOT_RUN"
+    },
+    "schema_v1_to_v9_hashes_unchanged": true
+  },
+  "sql_red": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi09-0003-sql-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 736,
+      "executed": 736,
+      "passed": 691,
+      "failed": 45,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "failed_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_invalid_structure_is_rejected_before_guarded_connection(fault: \"null-item\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: InvalidRequest\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_corrupt_journal_is_unavailable_for_read_and_replay_and_never_overwritten(fault: \"premature-complete\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_same_id_changed_semantics_is_rejected_without_touching_original(change: \"etag\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_original_success_receipt_survives_real_withdrawal_and_replay_does_not_complete_it_again",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_cancelled_sql_wait_releases_connection_and_no_partial_rows_survive(read: False)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_corrupt_journal_is_unavailable_for_read_and_replay_and_never_overwritten(fault: \"count\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_invalid_structure_is_rejected_before_guarded_connection(fault: \"batch-id\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: InvalidRequest\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_corrupt_journal_is_unavailable_for_read_and_replay_and_never_overwritten(fault: \"invalid-receipt\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_corrupt_journal_is_unavailable_for_read_and_replay_and_never_overwritten(fault: \"index-gap\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_identity_and_parent_scope_are_exact_and_old_legacy_key_remains_historical(scope: \"subject\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_corrupt_journal_is_unavailable_for_read_and_replay_and_never_overwritten(fault: \"duplicate-field\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_identity_and_parent_scope_are_exact_and_old_legacy_key_remains_historical(scope: \"no-id\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_policy_and_guard_and_pre_cancel_are_not_bypassed",
+        "outcome": "Failed",
+        "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.ArgumentException)"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_retained_operation_replays_after_guarantee_expiry_and_lower_new_limit_without_renewal",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_same_id_changed_semantics_is_rejected_without_touching_original(change: \"order\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_late_write_fault_or_missing_item_rolls_back_whole_admission_then_same_request_recovers(fault: \"second-item\")",
+        "outcome": "Failed",
+        "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(Microsoft.Data.SqlClient.SqlException)"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_corrupt_journal_is_unavailable_for_read_and_replay_and_never_overwritten(fault: \"payload-hash\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_invalid_structure_is_rejected_before_guarded_connection(fault: \"withdraw\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: InvalidRequest\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_identity_and_parent_scope_are_exact_and_old_legacy_key_remains_historical(scope: \"school\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_late_write_fault_or_missing_item_rolls_back_whole_admission_then_same_request_recovers(fault: \"missing-item\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_running_unknown_and_failed_items_and_operation_error_remain_distinct",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_invalid_structure_is_rejected_before_guarded_connection(fault: \"duplicate\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: InvalidRequest\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_same_id_changed_semantics_is_rejected_without_touching_original(change: \"selection\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_corrupt_journal_is_unavailable_for_read_and_replay_and_never_overwritten(fault: \"request-key\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_concurrent_same_request_has_one_operation_and_no_duplicate_items",
+        "outcome": "Failed",
+        "error": "Assert.Single() Failure: The collection did not contain any matching items\nExpected:   (predicate expression)\nCollection: [BatchAdmissionResult { Status = DataUnavailable, Operation =  }, BatchAdmissionResult { Status = DataUnavailable, Operation =  }, BatchAdmissionResult { Status = DataUnavailable, Operation =  }, BatchAdmissionResult { Status = DataUnavailable, Operation =  }, BatchAdmissionResult { Status = DataUnavailable, Operation =  }, ···]"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_same_id_changed_semantics_is_rejected_without_touching_original(change: \"comment\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_same_id_changed_semantics_is_rejected_without_touching_original(change: \"data\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_real_timeouts_are_not_reported_as_rollback_and_pool_can_recover(read: True)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_atomically_preserves_selected_order_and_invalid_item_fields_without_executing_checks",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_invalid_structure_is_rejected_before_guarded_connection(fault: \"empty\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: InvalidRequest\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_missing_parent_and_operation_are_known_absence_without_journal_side_effects",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: ParentNotFound\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_cancelled_sql_wait_releases_connection_and_no_partial_rows_survive(read: True)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_real_timeouts_are_not_reported_as_rollback_and_pool_can_recover(read: False)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_same_id_changed_semantics_is_rejected_without_touching_original(change: \"item-id\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_invalid_structure_is_rejected_before_guarded_connection(fault: \"parent\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: InvalidRequest\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_invalid_structure_is_rejected_before_guarded_connection(fault: \"cross-school\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: InvalidRequest\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_late_write_fault_or_missing_item_rolls_back_whole_admission_then_same_request_recovers(fault: \"header\")",
+        "outcome": "Failed",
+        "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(Microsoft.Data.SqlClient.SqlException)"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_invalid_structure_is_rejected_before_guarded_connection(fault: \"unicode\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: InvalidRequest\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_corrupt_journal_is_unavailable_for_read_and_replay_and_never_overwritten(fault: \"json\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_identity_and_parent_scope_are_exact_and_old_legacy_key_remains_historical(scope: \"issuer\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_corrupt_journal_is_unavailable_for_read_and_replay_and_never_overwritten(fault: \"missing-item\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_corrupt_journal_is_unavailable_for_read_and_replay_and_never_overwritten(fault: \"bad-error\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_corrupt_journal_is_unavailable_for_read_and_replay_and_never_overwritten(fault: \"unknown-field\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_corrupt_journal_is_unavailable_for_read_and_replay_and_never_overwritten(fault: \"check-mismatch\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_identity_and_parent_scope_are_exact_and_old_legacy_key_remains_historical(scope: \"legacy-key\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   DataUnavailable"
+      }
+    ],
+    "reason": "Fail-closed repository scaffold returns DataUnavailable;45 new behavior assertions fail, all691 existing SQL tests pass. Build succeeded before RED."
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "general_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --no-build --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi09-0003-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 1559,
+      "executed": 1559,
+      "passed": 1559,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "scope": "Existing1559 regression; no new HTTP or authorization entrypoints."
+  },
+  "sql_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi09-0003-sql-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 736,
+      "executed": 736,
+      "passed": 736,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_corrupt_journal_is_unavailable_for_read_and_replay_and_never_overwritten(fault: \"payload-hash\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_real_timeouts_are_not_reported_as_rollback_and_pool_can_recover(read: True)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_running_unknown_and_failed_items_and_operation_error_remain_distinct",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_cancelled_sql_wait_releases_connection_and_no_partial_rows_survive(read: False)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_missing_parent_and_operation_are_known_absence_without_journal_side_effects",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_corrupt_journal_is_unavailable_for_read_and_replay_and_never_overwritten(fault: \"missing-item\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_invalid_structure_is_rejected_before_guarded_connection(fault: \"duplicate\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_real_timeouts_are_not_reported_as_rollback_and_pool_can_recover(read: False)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_invalid_structure_is_rejected_before_guarded_connection(fault: \"unicode\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_corrupt_journal_is_unavailable_for_read_and_replay_and_never_overwritten(fault: \"count\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_cancelled_sql_wait_releases_connection_and_no_partial_rows_survive(read: True)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_identity_and_parent_scope_are_exact_and_old_legacy_key_remains_historical(scope: \"school\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_corrupt_journal_is_unavailable_for_read_and_replay_and_never_overwritten(fault: \"invalid-receipt\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_policy_and_guard_and_pre_cancel_are_not_bypassed",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_concurrent_same_request_has_one_operation_and_no_duplicate_items",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_corrupt_journal_is_unavailable_for_read_and_replay_and_never_overwritten(fault: \"index-gap\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_corrupt_journal_is_unavailable_for_read_and_replay_and_never_overwritten(fault: \"json\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_same_id_changed_semantics_is_rejected_without_touching_original(change: \"order\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_corrupt_journal_is_unavailable_for_read_and_replay_and_never_overwritten(fault: \"request-key\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_original_success_receipt_survives_real_withdrawal_and_replay_does_not_complete_it_again",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_identity_and_parent_scope_are_exact_and_old_legacy_key_remains_historical(scope: \"issuer\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_corrupt_journal_is_unavailable_for_read_and_replay_and_never_overwritten(fault: \"check-mismatch\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_late_write_fault_or_missing_item_rolls_back_whole_admission_then_same_request_recovers(fault: \"second-item\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_invalid_structure_is_rejected_before_guarded_connection(fault: \"batch-id\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_same_id_changed_semantics_is_rejected_without_touching_original(change: \"item-id\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_same_id_changed_semantics_is_rejected_without_touching_original(change: \"comment\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_corrupt_journal_is_unavailable_for_read_and_replay_and_never_overwritten(fault: \"premature-complete\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_invalid_structure_is_rejected_before_guarded_connection(fault: \"cross-school\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_same_id_changed_semantics_is_rejected_without_touching_original(change: \"etag\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_invalid_structure_is_rejected_before_guarded_connection(fault: \"parent\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_corrupt_journal_is_unavailable_for_read_and_replay_and_never_overwritten(fault: \"unknown-field\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_same_id_changed_semantics_is_rejected_without_touching_original(change: \"data\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_corrupt_journal_is_unavailable_for_read_and_replay_and_never_overwritten(fault: \"bad-error\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_identity_and_parent_scope_are_exact_and_old_legacy_key_remains_historical(scope: \"no-id\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_identity_and_parent_scope_are_exact_and_old_legacy_key_remains_historical(scope: \"subject\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_retained_operation_replays_after_guarantee_expiry_and_lower_new_limit_without_renewal",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_identity_and_parent_scope_are_exact_and_old_legacy_key_remains_historical(scope: \"legacy-key\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_late_write_fault_or_missing_item_rolls_back_whole_admission_then_same_request_recovers(fault: \"header\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_corrupt_journal_is_unavailable_for_read_and_replay_and_never_overwritten(fault: \"duplicate-field\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_same_id_changed_semantics_is_rejected_without_touching_original(change: \"selection\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_invalid_structure_is_rejected_before_guarded_connection(fault: \"withdraw\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_invalid_structure_is_rejected_before_guarded_connection(fault: \"null-item\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_late_write_fault_or_missing_item_rolls_back_whole_admission_then_same_request_recovers(fault: \"missing-item\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_invalid_structure_is_rejected_before_guarded_connection(fault: \"empty\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchAdmission_atomically_preserves_selected_order_and_invalid_item_fields_without_executing_checks",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ],
+    "assertions": [
+      "Atomic original-order admission retains invalid per-item fields and long Unicode comment for later individual validation; no domain/current-check/audit/receipt changes.",
+      "Twelve concurrent same requests create one operation and one complete item set; changed order/version/data/comment/item-id/selection rejected without overwriting.",
+      "Exact issuer/subject/parent/request-id scoping; legacy key remap retains original actor; no-id requests create distinct operations.",
+      "Existing operation replays after guarantee expires and after lowering new maximum without renewing or deleting records.",
+      "Late header/second-item SQL faults and missing-item trigger roll back full admission; same request succeeds after fault removal.",
+      "True single Respond receipt is synthetically copied into journal, then true Withdraw; read/replay keeps historical success and current withdrawal, proving no replay writes but not batch atomic execution.",
+      "Missing/duplicate/unknown JSON fields, payload/key corruption, missing/gapped/mismatched items, invalid receipt and premature operation completion reject read/replay without changes.",
+      "Running unknown, terminal per-item failure and operation-level safe failure remain distinct; absent parent/operation have no journal side effects.",
+      "Real SQL lock-wait cancellation and repeated single-pool timeouts release resources and recover; guard mismatch/pre-cancel/malformed structures are not swallowed."
+    ]
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "AuditEvent": 0,
+      "BatchRespondItem": 0,
+      "BatchRespondOperation": 0,
+      "CheckResponseHistory": 0,
+      "IdempotencyRecord": 0,
+      "PeriodSchoolRoster": 0,
+      "PeriodSchoolRosterMember": 0,
+      "PeriodSchoolRosterRevision": 0,
+      "ReportCheck": 0,
+      "ReportConfig": 0,
+      "SchemaMigration": 9,
+      "SchoolApplicabilityMember": 0,
+      "SchoolApplicabilityRevision": 0,
+      "SchoolSignatureEvidence": 0,
+      "SchoolVerification": 0,
+      "VerificationStage": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      },
+      {
+        "version": 5,
+        "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+        "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+      },
+      {
+        "version": 6,
+        "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+        "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+      },
+      {
+        "version": 7,
+        "script_sha256": "E6E066BC86C013C9FF0205733B381CC34A9AF5FBA9D537B18056F09A5992CFCB",
+        "schema_sha256": "9337E5FA8B9DEDDB20EFA64FA484E8943D987A2E4ABBE04FB93D494571356390"
+      },
+      {
+        "version": 8,
+        "script_sha256": "F55EE80067ACBA43E48B709ECF6E7054101BC4D2CD74CDDDB6EAAD8EB1BD902A",
+        "schema_sha256": "2044DA4D64D7237035B0BD1CE0B6CA786DCAB504140E7AFDBD929E90B2149CB0"
+      },
+      {
+        "version": 9,
+        "script_sha256": "33F37E5A2C1C39C07C6869453B17D7801ED1BB19E000887DE3680E7A64A1D9F8",
+        "schema_sha256": "3C62243DF072CA6C5D54D0FD553D066D98EE5902A2DAFB9B0180182DFF8BB66A"
+      }
+    ]
+  },
+  "limitations": [
+    "本輪為內部受理與完整帳本SQL repository，尚未接Application目前授權或HTTP／DI；儲存actor完整性不等於角色／範圍授權。",
+    "45項新SQL測試先有效RED；真實單筆回報／撤回搭配測試程式保存原receipt，證明重送不覆寫現況，但不冒稱批次逐筆同交易已實作。",
+    "受理保存全部PENDING項不代表執行、核章或全校完成；個別無權／截止／鎖定等前置仍須逐筆執行時重驗。",
+    "canonical內部JSON、hash、完整index與receipt驗證不等於公開API；作業錯誤只保存安全enum，標準Operation／Status映射尚未接合。",
+    "當前授權服務、批次逐筆寫入／稽核／結果同交易、排他attempt及真正程序中斷恢復、HTTP、正式來源及獨立驗收仍未完成。",
+    "retained Operation在requestId保證到期後仍重送原結果，不自動釋放key／刪除歷史／建立排程；最大筆數及最短保證需明確設定。",
+    "schema v9未變；只有隔離容器合成資料讀寫，現行DB未存取，未push。"
+  ],
+  "batch_admission_and_read_validation": "PASS_ISOLATED_SQL",
+  "batch_application_authorization_and_http": "NOT_RUN",
+  "batch_atomic_execution_and_crash_recovery": "NOT_RUN",
+  "formal_identityserver_and_sources": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_accessed": false,
+  "push_performed": false
+}

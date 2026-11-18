@@ -1,6 +1,6 @@
 # 批次回報帳本 SQL schema v9
 
-WI-09-0002，依 [逐筆恢復判定](batch-respond-recovery.md)新增隔離候選 schema。Migration 009 只建立兩張表及索引，不回填舊作業、不修改學校完成、核章歷史、表冊資料或既有 migration 紀錄。現行 DB 未存取。本輪沒有批次受理／執行 repository 或 HTTP，因此不能將資料庫約束通過視為 AC08／24／25 驗收。
+WI-09-0002，依 [逐筆恢復判定](batch-respond-recovery.md)新增隔離候選 schema。Migration 009 只建立兩張表及索引，不回填舊作業、不修改學校完成、核章歷史、表冊資料或既有 migration 紀錄。現行 DB 未存取。本輪沒有批次受理／執行 repository 或 HTTP，因此不能將資料庫約束通過視為 AC08／24／25 驗收。後續 WI-09-0003 已接合[內部受理與完整帳本讀取](batch-respond-admission-sql.md)，逐筆執行器與 HTTP 仍待完成。
 
 ## 資料責任
 
