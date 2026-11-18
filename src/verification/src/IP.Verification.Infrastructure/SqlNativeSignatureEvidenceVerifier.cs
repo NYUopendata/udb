@@ -22,9 +22,11 @@ public sealed class SqlNativeSignatureEvidenceVerifier : ISignatureEvidenceVerif
     {
         cancellationToken.ThrowIfCancellationRequested();
         if (observation is null || observation.EvidenceId == Guid.Empty || observation.ObservedRequirementRevision <= 0
-            || observation.SubmittedRequirementRevision != observation.ObservedRequirementRevision
             || !VerificationTarget.TryParse(observation.SchoolName, out var school) || school!.Kind != VerificationTargetKind.SchoolVerification)
             return false;
+        if (observation.SubmittedRequirementRevision is null && observation.SubmissionReference is null)
+            return await VerifyUnlockAsync(observation, school, cancellationToken);
+        if (observation.SubmittedRequirementRevision != observation.ObservedRequirementRevision) return false;
         using var budget = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken); budget.CancelAfter(dependencyTimeout);
         var ct = budget.Token;
         try
@@ -81,5 +83,45 @@ public sealed class SqlNativeSignatureEvidenceVerifier : ISignatureEvidenceVerif
     }
     private sealed record Header(SignatureEvidenceObservation Observation, Guid Attempt, int Format, long Requirement,
         string SummaryEtag, byte[] Hash, VerificationActor Actor, DateTimeOffset CreatedAt);
+    private async Task<bool> VerifyUnlockAsync(SignatureEvidenceObservation observation, VerificationTarget school, CancellationToken cancellationToken)
+    {
+        const string prefix = "native-unlock-v1:";
+        if (!observation.SourceRevision.StartsWith(prefix, StringComparison.Ordinal)
+            || !Guid.TryParseExact(observation.SourceRevision[prefix.Length..], "N", out var grantId)
+            || grantId == Guid.Empty || observation.ObservedRequirementRevision <= 1) return false;
+        using var budget = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        budget.CancelAfter(dependencyTimeout);
+        try
+        {
+            await using var c = await database.OpenAsync(budget.Token);
+            await using var t = (SqlTransaction)await c.BeginTransactionAsync(IsolationLevel.Serializable, budget.Token);
+            using var query = new SqlCommand("""
+                SELECT e.ObservedRequirementRevision,e.SubmittedRequirementRevision,e.SubmissionReference,
+                       e.VerifiedAtUtc,e.SourceRevision,g.CreatedRequirementRevision,g.CreatedAtUtc,
+                       g.ConsumedSubmissionId,g.ConsumedAtUtc
+                FROM verification.SchoolSignatureEvidence e
+                JOIN verification.UnlockGrant g ON g.PeriodId=e.PeriodId AND g.SchoolId=e.SchoolId AND g.GrantId=@grant
+                WHERE e.PeriodId=@period AND e.SchoolId=@school AND e.EvidenceId=@evidence AND g.Stage='first'
+                """, c, t);
+            query.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+            query.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+            query.Parameters.Add("@evidence", SqlDbType.UniqueIdentifier).Value = observation.EvidenceId;
+            query.Parameters.Add("@grant", SqlDbType.UniqueIdentifier).Value = grantId;
+            await using var r = await query.ExecuteReaderAsync(budget.Token);
+            if (!await r.ReadAsync(budget.Token)) return false;
+            return r.GetInt64(0) == observation.ObservedRequirementRevision
+                && r.IsDBNull(1) && r.IsDBNull(2)
+                && Utc(r.GetDateTime(3)) == observation.VerifiedAt
+                && r.GetString(4) == observation.SourceRevision
+                && r.GetInt64(5) == observation.ObservedRequirementRevision - 1
+                && Utc(r.GetDateTime(6)) == observation.VerifiedAt
+                && r.IsDBNull(7) && r.IsDBNull(8);
+        }
+        catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested) { return false; }
+        catch (SqlException) when (budget.IsCancellationRequested)
+        { cancellationToken.ThrowIfCancellationRequested(); return false; }
+        catch (SqlException e) when (e.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20))
+        { cancellationToken.ThrowIfCancellationRequested(); return false; }
+    }
     private static DateTimeOffset Utc(DateTime time) => new(DateTime.SpecifyKind(time, DateTimeKind.Utc));
 }
