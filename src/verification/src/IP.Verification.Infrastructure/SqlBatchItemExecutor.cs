@@ -8,7 +8,7 @@ using Microsoft.Data.SqlClient;
 
 namespace IP.Verification.Infrastructure;
 
-public sealed class SqlBatchItemExecutor : IBatchItemExecutor
+public sealed class SqlBatchItemExecutor : IBatchItemExecutor, IBatchItemRunner
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
     private readonly IsolatedSqlDatabase database;
@@ -16,8 +16,13 @@ public sealed class SqlBatchItemExecutor : IBatchItemExecutor
     public SqlBatchItemExecutor(IsolatedSqlDatabase database, TimeSpan itemRequestIdRetention)
     { this.database = database; commands = new(database, itemRequestIdRetention); }
 
-    public async Task<BatchItemExecutionResult> ExecuteAsync(VerificationActor actor, BatchItemExecutionRequest request,
-        CancellationToken cancellationToken = default)
+    public Task<BatchItemExecutionResult> RunAsync(VerificationActor actor, BatchItemExecutionRequest request,
+        CancellationToken cancellationToken = default) => ExecuteChecked(actor, request, true, cancellationToken);
+    public Task<BatchItemExecutionResult> ExecuteAsync(VerificationActor actor, BatchItemExecutionRequest request,
+        CancellationToken cancellationToken = default) => ExecuteChecked(actor, request, false, cancellationToken);
+
+    private async Task<BatchItemExecutionResult> ExecuteChecked(VerificationActor actor, BatchItemExecutionRequest request,
+        bool reconcileStorageFault, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
         if (actor is null || actor.Subject == Guid.Empty || string.IsNullOrWhiteSpace(actor.Issuer) || string.IsNullOrWhiteSpace(actor.LegacyUserKey))
@@ -25,14 +30,66 @@ public sealed class SqlBatchItemExecutor : IBatchItemExecutor
         if (request is null || !VerificationOperationName.TryParse(request.Name, out var operation) || request.Index < 0 || request.ExpectedRevision <= 0
             || (request.Rejection is not null && request.Rejection is not (BatchItemFailure.Denied or BatchItemFailure.AccessUnavailable)))
             return new(BatchItemExecutionStatus.InvalidRequest);
-        try { return await ExecuteTransaction(actor, request, operation!, cancellationToken); }
+        try { return await ExecuteObserved(actor, request, operation!, reconcileStorageFault, cancellationToken); }
         catch (SqlException) when (cancellationToken.IsCancellationRequested) { throw new OperationCanceledException(cancellationToken); }
         catch (SqlException e) when (e.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20))
         { throw new VerificationPersistenceUnavailableException(); }
     }
 
+    private sealed class ExecutionObservation
+    {
+        public BatchOperationSnapshot? Before;
+        public bool CommandStarted;
+    }
+    private async Task<BatchItemExecutionResult> ExecuteObserved(VerificationActor actor, BatchItemExecutionRequest request,
+        VerificationOperationName operation, bool reconcileStorageFault, CancellationToken ct)
+    {
+        var observation = reconcileStorageFault ? new ExecutionObservation() : null;
+        try { return await ExecuteTransaction(actor, request, operation, observation, ct); }
+        catch (SqlException e) when (!ct.IsCancellationRequested && observation?.CommandStarted == true
+            && observation.Before is not null && RecognizedStorageFault(e))
+        {
+            // ExecuteTransaction's connection/transaction scopes have exited. A NEW school X lock
+            // must still fence all surviving writers before the complete journal proves the outcome.
+            // Recovery failures escape this catch; do not recursively retry recovery or the command.
+            return await ReconcileStorageFault(actor, request, operation, observation.Before, ct);
+        }
+    }
+    private static bool RecognizedStorageFault(SqlException error) => error.Errors.Cast<SqlError>().Any(x =>
+        x.Number is -2 or 1205 or 1222 or 1101 or 1105 or 9002 or 40501 or 50000 || x.Class >= 20);
+
+    private async Task<BatchItemExecutionResult> ReconcileStorageFault(VerificationActor actor, BatchItemExecutionRequest request,
+        VerificationOperationName operation, BatchOperationSnapshot before, CancellationToken ct)
+    {
+        ct.ThrowIfCancellationRequested();
+        await using var c = await database.OpenAsync(ct);
+        await using var t = (SqlTransaction)await c.BeginTransactionAsync(IsolationLevel.Serializable, ct);
+        using (var setup = new SqlCommand("SET XACT_ABORT ON", c, t)) await setup.ExecuteNonQueryAsync(ct);
+        var exists = await SqlBatchRespondRepository.School(c, t, operation.Parent, true, ct);
+        var read = await SqlBatchRespondRepository.ReadLocked(c, t, operation, exists, ct);
+        if (read.Status != BatchJournalReadStatus.Found) return new(BatchItemExecutionStatus.JournalCorrupt);
+        var saved = read.Operation!; var journal = saved.Journal; var original = before.Journal;
+        if (journal.Actor != original.Actor || journal.Actor.Issuer != actor.Issuer || journal.Actor.Subject != actor.Subject
+            || journal.Request.Parent != original.Request.Parent || journal.Request.RequestId != original.Request.RequestId
+            || !journal.Request.Requests.SequenceEqual(original.Request.Requests) || journal.Items.Count != original.Items.Count)
+            return new(BatchItemExecutionStatus.JournalCorrupt);
+        var item = journal.Items[request.Index];
+        if (item.State is BatchItemState.Succeeded or BatchItemState.Failed) return new(BatchItemExecutionStatus.AlreadyTerminal, saved);
+        if (saved.State != BatchOperationState.Running) return new(BatchItemExecutionStatus.OperationStopped);
+        if (item.State != BatchItemState.Pending) return new(BatchItemExecutionStatus.OutcomeUnknown);
+        if (journal.Revision != request.ExpectedRevision) return new(BatchItemExecutionStatus.VersionConflict);
+        // Same complete validated durable snapshot + exclusive school lock + observed atomic attempt:
+        // no effects could commit without the terminal item/revision, and no old writer can remain.
+        // This is NOT proof from a missing/expired single-item receipt or an exception message.
+        if (JsonSerializer.Serialize(saved, Json) != JsonSerializer.Serialize(before, Json))
+            return new(BatchItemExecutionStatus.JournalCorrupt);
+        var after = await Publish(c, t, operation, saved, request.Index, null, null, BatchItemFailure.StorageRolledBack, ct);
+        await t.CommitAsync(ct);
+        return new(BatchItemExecutionStatus.Applied, after);
+    }
+
     private async Task<BatchItemExecutionResult> ExecuteTransaction(VerificationActor actor, BatchItemExecutionRequest request,
-        VerificationOperationName operation, CancellationToken ct)
+        VerificationOperationName operation, ExecutionObservation? observation, CancellationToken ct)
     {
         VerificationResourceName.TryParse(operation.Parent, out var parent);
         await using var c = await database.OpenAsync(ct);
@@ -64,6 +121,7 @@ public sealed class SqlBatchItemExecutor : IBatchItemExecutor
         PersistedCheckMutation? receipt = null; var newMutation = false; Guid? attempt = null;
         if (failure is null)
         {
+            if (observation is not null) { observation.Before = saved; observation.CommandStarted = true; }
             attempt = Guid.NewGuid();
             using (var claim = Item(c, t, operation, request.Index, """
                 UPDATE verification.BatchRespondItem SET State='RUNNING',AttemptId=@attempt

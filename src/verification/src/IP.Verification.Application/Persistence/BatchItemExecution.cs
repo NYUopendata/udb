@@ -16,3 +16,11 @@ public interface IBatchItemExecutor
     Task<BatchItemExecutionResult> ExecuteAsync(VerificationActor actor, BatchItemExecutionRequest request,
         CancellationToken cancellationToken = default);
 }
+
+// Runs one authorized original item, with fenced reconciliation of recognized storage faults.
+// Unknown outcomes never become an inferred rollback or an automatic command retry.
+public interface IBatchItemRunner
+{
+    Task<BatchItemExecutionResult> RunAsync(VerificationActor actor, BatchItemExecutionRequest request,
+        CancellationToken cancellationToken = default);
+}

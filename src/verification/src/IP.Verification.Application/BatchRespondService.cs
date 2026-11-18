@@ -41,7 +41,7 @@ public sealed class BatchRespondService(ResourceAuthorizer authorizer, IBatchRes
         if (saved.Status is BatchAdmissionStatus.Created or BatchAdmissionStatus.Replayed)
         {
             var snapshot = saved.Operation; var original = snapshot?.Journal?.Actor;
-            var view = Project(snapshot, normalized.Parent, null);
+            var view = Project(snapshot, normalized.Parent, null, clock);
             var created = saved.Status == BatchAdmissionStatus.Created;
             if (view is null || original is null || original.Subject != actor.Subject || original.Issuer != actor.Issuer
                 || !SameRequest(snapshot!.Journal.Request, normalized)
@@ -83,7 +83,7 @@ public sealed class BatchRespondService(ResourceAuthorizer authorizer, IBatchRes
         if (denied is not null) return denied;
         if (saved.Status == BatchJournalReadStatus.Found)
         {
-            var view = Project(saved.Operation, operation.Parent, name);
+            var view = Project(saved.Operation, operation.Parent, name, clock);
             return view is null ? new(BatchServiceOutcome.DataUnavailable) : new(BatchServiceOutcome.Success, view);
         }
         return saved.Status switch
@@ -104,7 +104,7 @@ public sealed class BatchRespondService(ResourceAuthorizer authorizer, IBatchRes
             ? BatchServiceOutcome.AccessUnavailable : BatchServiceOutcome.Denied);
     }
 
-    private BatchOperationView? Project(BatchOperationSnapshot? snapshot, string parent, string? exactName)
+    internal static BatchOperationView? Project(BatchOperationSnapshot? snapshot, string parent, string? exactName, TimeProvider clock)
     {
         var journal = snapshot?.Journal;
         if (journal is null || !VerificationOperationName.TryParse(journal.Name, out var name) || name!.Parent != parent
