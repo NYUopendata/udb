@@ -126,6 +126,13 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<SirdEmplotmentCounselorViewModel>), typeof(ReadOnlyAppReportService<SirdEmplotmentCounselorViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdEmplotmentCounselorViewModel>), typeof(SirdEmplotmentCounselorService));
 
+            container.RegisterType<IReadOnlyReportModel<SirdProfessionalCounselorViewModel>, ReadOnlyReportModel<SirdProfessionalCounselorViewModel>>(TypeLifetime.Transient);
+            container.RegisterType<ISirdProfessionalCounselor, SirdProfessionalCounselor>();
+            container.RegisterType<ISirdProfessionalCounselorService, SirdProfessionalCounselorService>();
+            container.RegisterType<SirdProfessionalCounselorDefinitionCollection>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdProfessionalCounselorViewModel>), typeof(ReadOnlyAppReportService<SirdProfessionalCounselorViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdProfessionalCounselorViewModel>), typeof(SirdProfessionalCounselorService));
+
             container.RegisterType<IReadOnlyReportModel<MoePrivateUniversityInsideRegularTeacherPayAndRateViewModel>, ReadOnlyReportModel<MoePrivateUniversityInsideRegularTeacherPayAndRateViewModel>>(TypeLifetime.Transient);
             container.RegisterType<IMoePrivateUniversityInsideRegularTeacherPayAndRate, MoePrivateUniversityInsideRegularTeacherPayAndRate>();
             container.RegisterType<IMoePrivateUniversityInsideRegularTeacherPayAndRateService, MoePrivateUniversityInsideRegularTeacherPayAndRateService>();

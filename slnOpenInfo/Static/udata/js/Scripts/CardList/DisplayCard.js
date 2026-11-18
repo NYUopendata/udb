@@ -14,6 +14,7 @@ $(function () {
     DisplayStatRegularTeacherCard();
     DisplayStatPartTimeTeacherCard();
     DisplaySirdEmplotmentCounselorCard();
+    DisplaySirdProfessionalCounselorCard();
     DisplaySirdRegularTeacherClassHourCard();
     DisplaySirdUniversityRegularTeacherClassHourCard();
     DisplaySirdIndustryCooperativeResearchProjectCard();
@@ -195,6 +196,19 @@ function DisplaySirdEmplotmentCounselorCard() {
         success: function (htmlVal) {//執行成功的話
             //置換<div >裡的文字
             $('#SirdEmplotmentCounselorCard').html(htmlVal);
+        }
+    });
+}
+function DisplaySirdProfessionalCounselorCard() {
+    $.ajax({
+        url: '@Url.Action("TourCard", "SirdProfessionalCounselor", new { Card = "Parameter", Parameter = Model.Parameter })',
+        type: "POST",
+        cache: true,
+        traditional: true,
+        async: true,
+        success: function (htmlVal) {//執行成功的話
+            //置換<div >裡的文字
+            $('#SirdProfessionalCounselorCard').html(htmlVal);
         }
     });
 }
