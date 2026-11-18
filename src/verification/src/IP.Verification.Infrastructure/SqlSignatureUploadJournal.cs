@@ -84,6 +84,17 @@ public sealed partial class SqlSignatureUploadJournal(IsolatedSqlDatabase databa
         return stored is not null && Matches(stored, actor, school) ? (Decode(stored, attemptId), stored.Hash) : null;
     }
 
+    // A verifier confirms a captured immutable manifest, not the current school root. No update locks are needed.
+    internal static async Task<(PreparedSignatureUpload Attempt, byte[] Hash)?> LoadForVerificationAsync(SqlConnection c,
+        SqlTransaction t, VerificationActor actor, VerificationTarget school, Guid attemptId, CancellationToken ct)
+    {
+        var stored = await Load(c, t, attemptId, false, ct);
+        if (stored is null || !Matches(stored, actor, school)) return null;
+        // Catch only the pure integrity decoder. SQL/target/programming failures outside it remain observable.
+        try { return (Decode(stored, attemptId), stored.Hash); }
+        catch (InvalidOperationException) { return null; }
+    }
+
     private sealed record Stored(string Period, string School, int Format, VerificationActor Actor, long Requirement,
         int Count, int Bytes, byte[] Hash, string Json, DateTimeOffset CreatedAt);
 

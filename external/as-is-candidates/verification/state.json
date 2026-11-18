@@ -2,7 +2,7 @@
   "schema_version": "verification.goal-state.v1",
   "state_revision": 46,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T14:21:08.543587+00:00",
+  "updated_at": "2026-11-18T14:36:10.947324+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -538,14 +538,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-11-0005",
+    "active_round_id": "WI-11-0006",
     "active_work_item_id": "WI-11",
     "next_work_item_id": "WI-11",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "CONNECT_NATIVE_SIGNATURE_EVIDENCE_AND_UPLOAD_APPLICATION",
+      "kind": "IMPLEMENT_SIGNATURE_REQUEST_BINDING_AND_UPLOAD_APPLICATION",
       "target": "WI-11",
-      "description": "接續WI-11原生核章證據校驗器與進度接合：以提交收據、immutable manifest及實際檔案校驗支持綠色進度；再接完整上傳應用流程、可選requestId映射、HTTP／DI與回應遺失對帳。解鎖後再核章由WI-12接合，正式身分／儲存與獨立驗收仍留門檻。"
+      "description": "接續WI-11完整上傳應用與公開requestId到AttemptId的持久映射：已授權完整請求綁定相同manifest，失敗／重送／回應遺失可對帳，再接HTTP／DI及端到端上傳成功即結束。解鎖後重新核章由WI-12接合；正式身分、儲存、歷史讀權保留與獨立驗收仍待。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -1435,7 +1435,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0002.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0003.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0004.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-11-0005.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0005.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0006.json"
         ],
         "review_refs": []
       },
@@ -1455,7 +1456,8 @@
         "WI-11-0002",
         "WI-11-0003",
         "WI-11-0004",
-        "WI-11-0005"
+        "WI-11-0005",
+        "WI-11-0006"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -26381,7 +26383,7 @@
       "kind": "IMPLEMENTATION",
       "work_item_id": "WI-11",
       "started_at": "2026-11-18T14:07:48.699560+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-18T14:25:13.160598+00:00",
       "start_head": "3bc30b684824532eb126211ada2ab326779738c8",
       "work_outcome": "COMPLETED",
       "summary": "完成SQL v11原生核章最終交易：重算全校總表、驗期程與整組檔案，一次寫入不可變收據、證據、校期鎖定與稽核；同attempt重送取回原結果，撤回競爭兩種順序、稽核故障／截止／失權回滾驗證通過。一般案例數不增加，新增11項SQL情境；問題測試原碼封存。尚未接HTTP及綠色進度校驗器。",
@@ -26651,8 +26653,8 @@
           "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0005/PreUploadCheckCommandTests.SignatureSubmission.cs",
           "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0005/README.md"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "d03a125d67bbf1ae3727f68b8ada3e77e2900f20",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/state.json",
@@ -26786,12 +26788,345 @@
           "sha256": "d453f58b0ce742c71cba501c27ab02fb24e259150d61edcb58a94d896d8f6672"
         }
       ]
+    },
+    {
+      "round_id": "WI-11-0006",
+      "kind": "IMPLEMENTATION",
+      "work_item_id": "WI-11",
+      "started_at": "2026-11-18T14:25:13.160598+00:00",
+      "finished_at": null,
+      "start_head": "d03a125d67bbf1ae3727f68b8ada3e77e2900f20",
+      "work_outcome": "COMPLETED",
+      "summary": "完成原生核章證據校驗與產品Get/List進度接合：精確綁定immutable觀察／收據／manifest，整組檔案有效才回完成；缺檔回資料異常且保持鎖定，恢復後可重新確認。隔離儲存設定拒絕web root與符號連結別名；一般案例數不增加，新增9項SQL／HTTP情境，全回歸通過。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-08",
+          "WI-10"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0005.json"
+        ],
+        "allowed_actions": [
+          "原生證據唯讀校驗、明確隔離儲存設定與既有Get/List進度產品HTTP接合"
+        ],
+        "blocked_actions": [
+          "正式IdentityServer／儲存及歷史讀權保留驗收；本輪不提供歷史檔下載、不建立公開上傳入口或requestId映射"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "d03a125d67bbf1ae3727f68b8ada3e77e2900f20"
+        },
+        {
+          "id": "native-evidence-http-behavior-red",
+          "status": "EXPECTED_FAILURE",
+          "details": {
+            "total": 8,
+            "executed": 8,
+            "passed": 0,
+            "failed": 8,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "web-root-link-boundary-red",
+          "status": "EXPECTED_FAILURE",
+          "details": {
+            "total": 4,
+            "executed": 4,
+            "passed": 3,
+            "failed": 1,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "both-builds",
+          "status": "PASS",
+          "details": [
+            {
+              "command": "dotnet build src/verification/Verification.slnx --nologo",
+              "exit_code": 0,
+              "warnings": 0,
+              "errors": 0
+            },
+            {
+              "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+              "exit_code": 0,
+              "warnings": 0,
+              "errors": 0
+            }
+          ]
+        },
+        {
+          "id": "general-regression",
+          "status": "PASS",
+          "details": {
+            "total": 1914,
+            "executed": 1914,
+            "passed": 1914,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "sql-native-evidence-http-and-process-regression",
+          "status": "PASS",
+          "details": {
+            "total": 909,
+            "executed": 909,
+            "passed": 909,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "container-v11-unchanged-and-clean",
+          "status": "PASS",
+          "details": {
+            "database": "VerificationMigration",
+            "table_counts": {
+              "AuditEvent": 0,
+              "BatchRespondItem": 0,
+              "BatchRespondOperation": 0,
+              "CheckResponseHistory": 0,
+              "IdempotencyRecord": 0,
+              "PeriodSchoolRoster": 0,
+              "PeriodSchoolRosterMember": 0,
+              "PeriodSchoolRosterRevision": 0,
+              "ReportCheck": 0,
+              "ReportConfig": 0,
+              "SchemaMigration": 11,
+              "SchoolApplicabilityMember": 0,
+              "SchoolApplicabilityRevision": 0,
+              "SchoolSignatureEvidence": 0,
+              "SchoolVerification": 0,
+              "SignatureSubmission": 0,
+              "SignatureUploadAttempt": 0,
+              "VerificationStage": 0
+            },
+            "temporary_fault_trigger_count": 0,
+            "migrations": [
+              {
+                "version": 1,
+                "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+                "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+              },
+              {
+                "version": 2,
+                "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+                "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+              },
+              {
+                "version": 3,
+                "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+                "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+              },
+              {
+                "version": 4,
+                "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+                "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+              },
+              {
+                "version": 5,
+                "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+                "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+              },
+              {
+                "version": 6,
+                "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+                "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+              },
+              {
+                "version": 7,
+                "script_sha256": "E6E066BC86C013C9FF0205733B381CC34A9AF5FBA9D537B18056F09A5992CFCB",
+                "schema_sha256": "9337E5FA8B9DEDDB20EFA64FA484E8943D987A2E4ABBE04FB93D494571356390"
+              },
+              {
+                "version": 8,
+                "script_sha256": "F55EE80067ACBA43E48B709ECF6E7054101BC4D2CD74CDDDB6EAAD8EB1BD902A",
+                "schema_sha256": "2044DA4D64D7237035B0BD1CE0B6CA786DCAB504140E7AFDBD929E90B2149CB0"
+              },
+              {
+                "version": 9,
+                "script_sha256": "33F37E5A2C1C39C07C6869453B17D7801ED1BB19E000887DE3680E7A64A1D9F8",
+                "schema_sha256": "3C62243DF072CA6C5D54D0FD553D066D98EE5902A2DAFB9B0180182DFF8BB66A"
+              },
+              {
+                "version": 10,
+                "script_sha256": "300F1AEA274C4E1A115049BDF27C9352BBC0B6E7479677D62E5B09DA9CF18F2F",
+                "schema_sha256": "E891828E230687E950EB4A4835E26C326B90BD5A2D0CE8EA5952067E5B22789C"
+              },
+              {
+                "version": 11,
+                "script_sha256": "2E40E1F786B5EF25169A2DD8F5CCD54A92A76E02BD6E7DA8C00FE6935767D86A",
+                "schema_sha256": "B9EF0E592C9243F248FD23A606F42CA32CD960F5CF38CD9D513FB2234B7F8F87"
+              }
+            ]
+          }
+        },
+        {
+          "id": "specification-links-and-preserved-test-sources",
+          "status": "PASS",
+          "details": {
+            "specification_hashes": 9,
+            "local_links": 4,
+            "specification_changed": false
+          }
+        },
+        {
+          "id": "upload-http-post-upload-policy-formal-storage-and-independent-acceptance",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-11-0006",
+        "expected_parent": "d03a125d67bbf1ae3727f68b8ada3e77e2900f20",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0006.json",
+          "src/verification/contracts/native-signature-evidence.md",
+          "src/verification/src/IP.Verification.Infrastructure/SqlNativeSignatureEvidenceVerifier.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlSignatureUploadJournal.cs",
+          "src/verification/src/IP.Verification.Api/SignatureEvidenceRegistration.cs",
+          "src/verification/src/IP.Verification.Api/PersistenceRegistration.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.NativeSignatureEvidence.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.HistoryHttp.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-11-0006.json",
+        "src/verification/contracts/native-signature-evidence.md",
+        "src/verification/src/IP.Verification.Infrastructure/SqlNativeSignatureEvidenceVerifier.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlSignatureUploadJournal.cs",
+        "src/verification/src/IP.Verification.Api/SignatureEvidenceRegistration.cs",
+        "src/verification/src/IP.Verification.Api/PersistenceRegistration.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.NativeSignatureEvidence.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.HistoryHttp.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs"
+      ],
+      "previous_goal_turn_classification": "PROGRESS_AUTHORITATIVE_STATE_CHANGED",
+      "pending_clarifications": [
+        {
+          "id": "Q05-UPLOAD-FORMAT-AND-LIMITS",
+          "status": "RESOLVED_BY_USER_AND_LEGACY",
+          "answer": "舊有程式有，去查看，跟舊有的一樣",
+          "source": "call_be4fa1eda77b4edfb5aa29a7f05a78b2 item 0",
+          "evidence_ref": "external/as-is-candidates/verification/review/decisions-signature-upload.md"
+        },
+        {
+          "id": "Q05-RETENTION-AND-READ-SCOPE",
+          "status": "ASKED_AWAITING_REPLY",
+          "question": "核章歷史檔保留期限，以及可下載角色與各角色學校範圍為何？",
+          "blocks": "歷史讀取與保留處置；不阻擋數量／容量驗證及隔離儲存協調。"
+        }
+      ],
+      "work_finished_at": "2026-11-18T14:36:10.947324+00:00",
+      "remaining_work": [
+        "Existing product Get/ListSchoolVerification now confirm native first-submission evidence through real isolated SQL/private files. No new upload HTTP route, public requestId mapping or UI is delivered.",
+        "Only exact v11 native original observations with observed/submitted requirement equality are supported; legacy evidence and post-unlock/source-change observations require their own contracts.",
+        "Verification reads immutable receipt/evidence/manifest and never substitutes current school state; existing snapshot freshness limits still apply. No cross-system atomic guarantee against file changes after read.",
+        "Real guarded SQL and private local files; JWT/session/permissions and file contents are synthetic. No formal IdentityServer or production storage acceptance.",
+        "Startup rejects relative paths, web-root overlap and path aliases. OS-owned private-root permissions and deployment routes remain operator/formal acceptance responsibilities.",
+        "No request/response lost-response or process-kill acceptance for new signature flow. Existing 45 process records cover prior batch regression only.",
+        "Historical read scope/retention, full AC03/09/23, post-upload workflow, UI and independent review remain incomplete; WI-11 PARTIAL."
+      ],
+      "next_action": "接續WI-11完整上傳應用與公開requestId到AttemptId的持久映射：已授權完整請求綁定相同manifest，失敗／重送／回應遺失可對帳，再接HTTP／DI及端到端上傳成功即結束。解鎖後重新核章由WI-12接合；正式身分、儲存、歷史讀權保留與獨立驗收仍待。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-11-0006.json",
+          "sha256": "af58350f4a5400375285dab07d6c78f3a8dec88ddb53bfb1c72b4ded1be1a308"
+        },
+        {
+          "path": "src/verification/contracts/native-signature-evidence.md",
+          "sha256": "951a887bbad9f387ef651b5aa1491b944ace54f1a62476c24579711c00cffd31"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlNativeSignatureEvidenceVerifier.cs",
+          "sha256": "0191931e72c969cb300c844e108008c7bfa16da95909174c449ce221cdc6ad1a"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureUploadJournal.cs",
+          "sha256": "3e377c6435e14dd836a6aa665cee295c3a85103d37a220f9f0a82aec07cbd33b"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/SignatureEvidenceRegistration.cs",
+          "sha256": "3ba83a84d5862ef1ad64f4134593b0dddcaff014893180c19901e74633762db3"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/PersistenceRegistration.cs",
+          "sha256": "e8937ff926515b520653b207b36f60301d304db4f6156f448a3ade7a356e8eb6"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.NativeSignatureEvidence.cs",
+          "sha256": "0feeec03db837fa0ab246bd56bd2da57187d9d09e42631bad316908e2e7c4a65"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.HistoryHttp.cs",
+          "sha256": "7108314563bfcc502e383e8feb9dfea8a399b64db20a06257fbb1293581519cb"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+          "sha256": "e4ab426e0911b5dacdf84493414605e705540677591702e0af00d33ee2b0f872"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "3bc30b684824532eb126211ada2ab326779738c8",
+    "sha": "d03a125d67bbf1ae3727f68b8ada3e77e2900f20",
     "kind": "round",
-    "round_id": "WI-11-0004"
+    "round_id": "WI-11-0005"
   },
   "completion": {
     "goal_complete": false,
@@ -26813,19 +27148,19 @@
     "migration_database": "VerificationMigration",
     "username": "verification_migration",
     "credentials_file": "/home/cys/.local/state/udb/verification-migration/credentials.json",
-    "observed_at": "2026-11-18T14:21:08.543587+00:00",
+    "observed_at": "2026-11-18T14:36:10.947324+00:00",
     "verification_ref": "external/as-is-candidates/verification/local-db/checks.json",
     "reference_schema_status": "MODEL_SNAPSHOT_29_TABLES_2_VIEWS",
     "migration_domain_schema_status": "CANDIDATE_V11_APPLIED_18_TABLES",
-    "data_origin": "Native signature submissions and regression fixtures cleaned; seventeen business tables empty, eleven migration records retained; all45 child processes exited.",
+    "data_origin": "Native signature evidence and HTTP progress fixtures cleaned; seventeen business tables empty, eleven migration records retained; all45 child processes exited.",
     "production_database_accessed": false,
     "catalog_reference_database": "VerificationLegacyCatalog",
     "catalog_reference_schema_status": "MODEL_COLUMNS_PK_PLUS_28_LIVE_UNIQUE_CONSTRAINTS",
     "catalog_verification_ref": "external/as-is-candidates/verification/local-db/catalog-checks.json",
-    "design_boundary": "v11 native first submission/lock transaction tested against withdrawal and faults; no HTTP/green-progress integration, post-upload policy or formal acceptance yet.",
+    "design_boundary": "v11 unchanged. Product HTTP Get/List progress uses opt-in native evidence/file verifier; no public upload or formal identity/storage acceptance yet.",
     "migration_domain_schema_version": 11,
     "migration_domain_schema_sha256": "B9EF0E592C9243F248FD23A606F42CA32CD960F5CF38CD9D513FB2234B7F8F87",
-    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-11-0005.json"
+    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-11-0006.json"
   },
   "pending_specification_updates": [
     {

@@ -112,7 +112,7 @@ public sealed partial class PreUploadCheckCommandTests
         using var json=JsonDocument.Parse(text);if(reason is not null){var error=json.RootElement.GetProperty("error");Assert.Equal(status,error.GetProperty("code").GetInt32());Assert.Contains(error.GetProperty("details").EnumerateArray(),x=>x.GetProperty("@type").GetString()=="type.googleapis.com/google.rpc.ErrorInfo"&&x.GetProperty("reason").GetString()==reason);}
         return json.RootElement.Clone();
     }
-    private sealed class HistoryHttpHost(Fixture f,CommandAccess access,bool shortTimeout=false):WebApplicationFactory<Program>
+    private sealed class HistoryHttpHost(Fixture f,CommandAccess access,bool shortTimeout=false,Action<IWebHostBuilder>? configure=null):WebApplicationFactory<Program>
     {
         private readonly RSA key=RSA.Create(2048);
         protected override void ConfigureWebHost(IWebHostBuilder builder)
@@ -125,6 +125,7 @@ public sealed partial class PreUploadCheckCommandTests
                 ["VerificationPersistence:Mode"]="IsolatedSql",["VerificationPersistence:ConnectionString"]=connection.ConnectionString,["VerificationPersistence:ExpectedMachine"]=Environment.GetEnvironmentVariable("VERIFICATION_SQL_MACHINE"),["VerificationPersistence:IdempotencyRetentionSeconds"]="300",
                 ["VerificationProgress:Mode"]="Enabled",["VerificationProgress:MaximumSnapshotAgeSeconds"]="60",["VerificationLists:Mode"]="Enabled",["VerificationLists:DefaultPageSize"]="2",["VerificationLists:MaximumPageSize"]="10",["VerificationLists:TokenLifetimeSeconds"]="300",["VerificationLists:TokenKeyBase64"]=Convert.ToBase64String(RandomNumberGenerator.GetBytes(32))
             }));builder.ConfigureServices(s=>{s.RemoveAll<IAccessGrantSource>();s.AddSingleton<IAccessGrantSource>(access);s.AddHttpClient("IdentitySession").ConfigurePrimaryHttpMessageHandler(()=>new HistorySession());});
+            configure?.Invoke(builder);
         }
         public HttpClient Client(Guid? subject=null,string? user=null)
         {

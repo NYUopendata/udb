@@ -174,6 +174,7 @@ public sealed partial class PreUploadCheckCommandTests
     {
         public Fixture F = null!; public SignatureUploadAccess Access = null!;
         private readonly string root = Path.Combine(Path.GetTempPath(), "verification-submission-" + Guid.NewGuid().ToString("N"));
+        public string Root => root;
         public LocalSignatureFileStore Disk => new(root);
         public SignatureGroupStorageResult Stored = null!;
         public SignatureSubmissionCommit Request => new(SummaryParent(F), Stored.AttemptId);

@@ -63,7 +63,7 @@ internal static class PersistenceRegistration
             return options.Mode == "Unconfigured" ? new UnconfiguredConfigurationListRepository()
                 : new SqlConfigurationListRepository(new(options.ConnectionString, options.ExpectedMachine));
         });
-        services.TryAddScoped<ISignatureEvidenceVerifier, UnconfiguredSignatureEvidenceVerifier>();
+        services.AddSignatureEvidence();
         services.TryAddScoped<ISchoolProgressReadRepository>(provider =>
         {
             var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
