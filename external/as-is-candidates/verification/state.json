@@ -2,7 +2,7 @@
   "schema_version": "verification.goal-state.v1",
   "state_revision": 46,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T13:06:50.420992+00:00",
+  "updated_at": "2026-11-18T13:15:57.728215+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -41,11 +41,15 @@
       },
       {
         "path": "external/as-is-candidates/verification/review/05-review-decisions.md",
-        "sha256": "80d0f5090ab6a07825d6c9a6198abc4f9821d0cde7e943e9eb896144c5249c8e"
+        "sha256": "8715bcff670cb178f8651db001baaf48e0236c5bcc625157d52b73904095b41d"
       },
       {
         "path": "external/as-is-candidates/verification/review/06-ui-and-progress.md",
         "sha256": "1fe1ab24e9b24f5eea9115970e25f928d5a1c687cc0f78382d3719ebb3b93512"
+      },
+      {
+        "path": "external/as-is-candidates/verification/review/decisions-signature-upload.md",
+        "sha256": "8c48d68dea52d06de53677729aedbe13cd52bbf31d88d2b2cd2fb8c2decdadeb"
       }
     ],
     "change_history": [
@@ -428,6 +432,32 @@
           "WI-19",
           "WI-20"
         ]
+      },
+      {
+        "round_id": "WI-11-0001",
+        "recorded_at": "2026-11-18T13:15:57.728215+00:00",
+        "path": "external/as-is-candidates/verification/review/05-review-decisions.md",
+        "previous_sha256": "80d0f5090ab6a07825d6c9a6198abc4f9821d0cde7e943e9eb896144c5249c8e",
+        "sha256": "8715bcff670cb178f8651db001baaf48e0236c5bcc625157d52b73904095b41d",
+        "user_statement": "舊有程式有，去查看，跟舊有的一樣",
+        "reason": "依已查證legacy確認Q05格式／每檔及整組容量／檔數，取代4194304候選值；保留歷史保留／讀權與傳輸接合缺口。不是自動重置hash。",
+        "impact": "WI-11檔案限制；23項WI與依賴、BR、AC及驗收門檻不變。",
+        "affected_items": [
+          "WI-11",
+          "WI-18",
+          "WI-19"
+        ]
+      },
+      {
+        "round_id": "WI-11-0001",
+        "recorded_at": "2026-11-18T13:15:57.728215+00:00",
+        "path": "external/as-is-candidates/verification/review/decisions-signature-upload.md",
+        "previous_sha256": null,
+        "sha256": "8c48d68dea52d06de53677729aedbe13cd52bbf31d88d2b2cd2fb8c2decdadeb",
+        "reason": "新增本次使用者Q05回覆與精確legacy來源的綁定，防止後輪重問或使用舊4MiB提案。",
+        "affected_items": [
+          "WI-11"
+        ]
       }
     ]
   },
@@ -508,14 +538,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-10-0009",
-    "active_work_item_id": "WI-10",
+    "active_round_id": "WI-11-0001",
+    "active_work_item_id": "WI-11",
     "next_work_item_id": "WI-11",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "IMPLEMENT_SIGNATURE_STORAGE_BOUNDARY",
       "target": "WI-11",
-      "description": "開始WI-11整組核章證據保存的契約與隔離實作，消費WI-10已驗全校快照／版本門檻。先核對Q05格式、每檔／整組大小、數量、保留與讀權及X05真實儲存缺口；可先做可配置政策與暫存／提交／補償邊界，不預設未裁定限制、不宣稱正式儲存驗收。WI-10其餘Q06/X04輸出與資料包保持PARTIAL。"
+      "description": "接續WI-11整組不可變檔案保存、讀回校驗與故障補償；消費已確認5檔／4194394 bytes及WI-10全校快照門檻。先完成隔離儲存及重送對帳，不新增格式白名單；Q05歷史保留／讀權與X05正式儲存驗收仍保留待辦。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -1397,21 +1427,28 @@
     },
     {
       "id": "WI-11",
-      "execution_status": "NOT_STARTED",
+      "execution_status": "IN_PROGRESS",
       "acceptance": {
-        "status": "NOT_RUN",
-        "evidence_refs": [],
+        "status": "PARTIAL",
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0001.json"
+        ],
         "review_refs": []
       },
       "entry_gates": {
-        "status": "NOT_ASSESSED",
+        "status": "PARTIAL",
         "source_refs": [
           "Q05",
           "X05"
         ],
-        "evidence_refs": []
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/decisions-signature-upload.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0001.json"
+        ]
       },
-      "round_ids": [],
+      "round_ids": [
+        "WI-11-0001"
+      ],
       "completion_round_id": null,
       "last_error": null
     },
@@ -24808,7 +24845,7 @@
       "kind": "IMPLEMENTATION",
       "work_item_id": "WI-10",
       "started_at": "2026-11-18T12:54:26.688874+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-18T13:12:44.968770+00:00",
       "start_head": "f363c144a60d5f494ab32a19f0ba08f5b0543cd4",
       "work_outcome": "COMPLETED",
       "summary": "完成核章總表download HTTP／DI／OpenAPI：單一etag、附件bytes、no-store與安全錯誤；未設定供應者失敗關閉。HTTP與真實隔離SQL驗撤回／過期版本及完整內容；兩組建置與完整回歸通過。",
@@ -25124,8 +25161,8 @@
           "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SummaryDownloadHttp.cs",
           "src/verification/contracts/verification-summary.md"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "2080eb42994f712b36fc3f162c1bc3a1aeda780c",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/state.json",
@@ -25209,12 +25246,212 @@
           "sha256": "c322cdb2bcfdfc2e3febc339b699aa9ffa50ac51b4c55cacbe7e3a3cd61a6ca9"
         }
       ]
+    },
+    {
+      "round_id": "WI-11-0001",
+      "kind": "IMPLEMENTATION",
+      "work_item_id": "WI-11",
+      "started_at": "2026-11-18T13:12:44.968770+00:00",
+      "finished_at": null,
+      "start_head": "2080eb42994f712b36fc3f162c1bc3a1aeda780c",
+      "work_outcome": "COMPLETED",
+      "summary": "依使用者指示回填legacy核章限制：最多5檔，每檔與整組4194394 bytes，無格式白名單；實作內容長度驗證並拒絕空證據，修正整組漏算。有效RED與一般回歸通過；未接上HTTP／儲存／鎖定。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-10"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-10-0009.json"
+        ],
+        "allowed_actions": [
+          "沿用已確認全校完成／快照門檻背景，先實作無外部依賴的上傳大小與數量規則"
+        ],
+        "blocked_actions": [
+          "Q05保留與歷史讀權尚未核定；X05正式儲存及WI-10實際核章輸出未驗收，保留相應接合／驗收缺口"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "2080eb42994f712b36fc3f162c1bc3a1aeda780c"
+        },
+        {
+          "id": "legacy-source-and-policy-backfill",
+          "status": "PASS",
+          "details": {
+            "maximum_files": 5,
+            "maximum_file_bytes": 4194394,
+            "maximum_group_bytes": 4194394,
+            "extension_or_mime_allowlist": null,
+            "inclusive_limits": true,
+            "reject_empty_group_or_file": true,
+            "empty_input_rule_origin": "Evidence integrity correction; legacy endpoint did not implement this guard."
+          }
+        },
+        {
+          "id": "size-policy-red",
+          "status": "EXPECTED_FAILURE",
+          "details": {
+            "total": 6,
+            "executed": 6,
+            "passed": 1,
+            "failed": 5,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "general-build",
+          "status": "PASS",
+          "details": {
+            "command": "dotnet build src/verification/Verification.slnx --nologo",
+            "exit_code": 0,
+            "warnings": 0,
+            "errors": 0
+          }
+        },
+        {
+          "id": "general-regression",
+          "status": "PASS",
+          "details": {
+            "total": 1894,
+            "executed": 1894,
+            "passed": 1894,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "specification-links-and-preserved-test-sources",
+          "status": "PASS",
+          "details": {
+            "bound_specification_hashes": 9,
+            "local_links": 18,
+            "plan_ids_and_dependencies_unchanged": true
+          }
+        },
+        {
+          "id": "sql-regression",
+          "status": "NOT_RUN",
+          "details": {
+            "status": "NOT_RUN_THIS_ROUND",
+            "reused_ref": "external/as-is-candidates/verification/implementation-evidence/WI-10-0009.json",
+            "previous_passed": 878,
+            "reason": "Only a new pure size policy and general tests; SQL repository/schema/commands/API unchanged. Not a claim that SQL exercised the new validator."
+          }
+        },
+        {
+          "id": "upload-storage-lock-and-independent-acceptance",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-11-0001",
+        "expected_parent": "2080eb42994f712b36fc3f162c1bc3a1aeda780c",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0001.json",
+          "external/as-is-candidates/verification/review/decisions-signature-upload.md",
+          "external/as-is-candidates/verification/review/05-review-decisions.md",
+          "external/as-is-candidates/verification/interfaces/content-storage-notification.md",
+          "src/verification/src/IP.Verification.Application/SignatureUploadLimits.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/SignatureUploadLimitsTests.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-11-0001.json",
+        "external/as-is-candidates/verification/review/decisions-signature-upload.md",
+        "external/as-is-candidates/verification/review/05-review-decisions.md",
+        "external/as-is-candidates/verification/interfaces/content-storage-notification.md",
+        "src/verification/src/IP.Verification.Application/SignatureUploadLimits.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/SignatureUploadLimitsTests.cs"
+      ],
+      "previous_goal_turn_classification": "PROGRESS_AUTHORITATIVE_STATE_CHANGED",
+      "pending_clarifications": [
+        {
+          "id": "Q05-UPLOAD-FORMAT-AND-LIMITS",
+          "status": "RESOLVED_BY_USER_AND_LEGACY",
+          "answer": "舊有程式有，去查看，跟舊有的一樣",
+          "source": "call_be4fa1eda77b4edfb5aa29a7f05a78b2 item 0",
+          "evidence_ref": "external/as-is-candidates/verification/review/decisions-signature-upload.md"
+        },
+        {
+          "id": "Q05-RETENTION-AND-READ-SCOPE",
+          "status": "ASKED_AWAITING_REPLY",
+          "question": "核章歷史檔保留期限，以及可下載角色與各角色學校範圍為何？",
+          "blocks": "歷史讀取與保留處置；不阻擋數量／容量驗證及隔離儲存協調。"
+        }
+      ],
+      "work_finished_at": "2026-11-18T13:15:57.728215+00:00",
+      "remaining_work": [
+        "Only internal whole-group byte/count policy is implemented; no upload HTTP route, storage or database mutation is delivered.",
+        "No extension/MIME whitelist is added; opaque attachment handling is a downstream requirement, not content scanning evidence.",
+        "Input buffering/decoding must be bounded before this validator; validated buffers must be preserved through storage.",
+        "Q05 historical retention/read scope remains awaiting reply; K03 transport and X05 real storage are pending.",
+        "Atomic metadata/lock, persistence compensation, retry reconciliation and upload-withdrawal races remain unimplemented in WI-11.",
+        "Legacy IIS effective request limits and formal output samples were not executed or verified.",
+        "Business acceptance and independent review NOT_RUN; WI-11 PARTIAL, no WI newly accepted."
+      ],
+      "next_action": "接續WI-11整組不可變檔案保存、讀回校驗與故障補償；消費已確認5檔／4194394 bytes及WI-10全校快照門檻。先完成隔離儲存及重送對帳，不新增格式白名單；Q05歷史保留／讀權與X05正式儲存驗收仍保留待辦。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-11-0001.json",
+          "sha256": "4872370a0267e7ba92664b496d53fae2ab4b70780cfa4c19d52a47aee07881c3"
+        },
+        {
+          "path": "external/as-is-candidates/verification/review/decisions-signature-upload.md",
+          "sha256": "8c48d68dea52d06de53677729aedbe13cd52bbf31d88d2b2cd2fb8c2decdadeb"
+        },
+        {
+          "path": "external/as-is-candidates/verification/review/05-review-decisions.md",
+          "sha256": "8715bcff670cb178f8651db001baaf48e0236c5bcc625157d52b73904095b41d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/interfaces/content-storage-notification.md",
+          "sha256": "c9f98df4c3f76da506ba8b5241a7ac809056afb8e63cef129f74b53d090f7ed8"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/SignatureUploadLimits.cs",
+          "sha256": "a9dbfd4cebf6030287834b66dd679eedf43f580a521f3b0663b914ac86a5028f"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/SignatureUploadLimitsTests.cs",
+          "sha256": "8906534656891367e9031495081b1f16bc0221a948405edcd949c6a8a6415de5"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "f363c144a60d5f494ab32a19f0ba08f5b0543cd4",
+    "sha": "2080eb42994f712b36fc3f162c1bc3a1aeda780c",
     "kind": "round",
-    "round_id": "WI-10-0008"
+    "round_id": "WI-10-0009"
   },
   "completion": {
     "goal_complete": false,
@@ -25283,6 +25520,15 @@
       "status": "BACKFILLED",
       "applied_round": "WI-07-0004",
       "evidence_ref": "external/as-is-candidates/verification/review/decisions-applicability-changes.md"
+    },
+    {
+      "id": "Q05-UPLOAD-FORMAT-AND-LIMITS",
+      "source": "User answer to call_be4fa1eda77b4edfb5aa29a7f05a78b2 item 0",
+      "confirmed_text": "舊有程式有，去查看，跟舊有的一樣",
+      "scope": "核章每組最多5檔；每檔與整組4194394 bytes；無副檔名／MIME白名單；修正總量漏算。保留／讀權未答。",
+      "status": "BACKFILLED",
+      "applied_round": "WI-11-0001",
+      "evidence_ref": "external/as-is-candidates/verification/review/decisions-signature-upload.md"
     }
   ]
 }

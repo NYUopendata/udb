@@ -1,0 +1,269 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-11-0001",
+  "recorded_at": "2026-11-18T13:15:57.728215+00:00",
+  "evidence_level": "LEGACY_SOURCE_REVIEW_AND_IN_PROCESS_SIZE_POLICY",
+  "user_decision": {
+    "quote": "舊有程式有，去查看，跟舊有的一樣",
+    "source": "call_be4fa1eda77b4edfb5aa29a7f05a78b2 item 0",
+    "decision_ref": "external/as-is-candidates/verification/review/decisions-signature-upload.md"
+  },
+  "policy": {
+    "maximum_files": 5,
+    "maximum_file_bytes": 4194394,
+    "maximum_group_bytes": 4194394,
+    "extension_or_mime_allowlist": null,
+    "inclusive_limits": true,
+    "reject_empty_group_or_file": true,
+    "empty_input_rule_origin": "Evidence integrity correction; legacy endpoint did not implement this guard."
+  },
+  "legacy_sources": [
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpendataStatAuditSignatureController.cs",
+      "commit": "2080eb42994f712b36fc3f162c1bc3a1aeda780c",
+      "sha256": "027f4cce7e04db688cc08d7535fc50b0bf0d992b8fc8374a1dacd3df3f008a0b",
+      "anchors": [
+        {
+          "start": 32,
+          "end": 32,
+          "text": "        private readonly int FILE_MAX_LENGTH = 4194394;"
+        },
+        {
+          "start": 63,
+          "end": 92,
+          "text": "        public ActionResult FileUpload()\n        {\n            try\n            {\n                string FileName = string.Empty;\n                string PrimaryKey = Request.Form[\"PrimaryKey\"];\n                HttpFileCollectionBase files = Request.Files;\n                for (int i = 0; i < files.Count; i++)\n                {\n                    HttpPostedFileBase CurrentFile = files[i];\n                    string CurrentFilePath;\n                    // Checking for Internet Explorer\n                    if (Request.Browser.Browser.ToUpper() == \"IE\" || Request.Browser.Browser.ToUpper() == \"INTERNETEXPLORER\")\n                    {\n                        string[] testfiles = CurrentFile.FileName.Split(new char[] { '\\\\' });\n                        FileName = testfiles[testfiles.Length - 1];\n                    }\n                    else\n                    {\n                        FileName = CurrentFile.FileName;\n                    }\n                    var fileSize = CurrentFile.ContentLength;\n                    if (_sysFileService.GetAll(x => x.FILE_NAME.Equals(FileName) && x.DATA_KEY == PrimaryKey).ToList().Count() > 0)\n                        return Json(new { Success = false, message = \"檔案列表中已有相同的檔名\" }, JsonRequestBehavior.AllowGet);\n                    if (_sysFileService.GetAll(x => x.DATA_KEY.Equals(PrimaryKey)).ToList().Count().Equals(5))\n                        return Json(new { Success = false, message = \"上傳檔案僅限5個，請刪除檔案後再上傳\" }, JsonRequestBehavior.AllowGet);\n                    if (fileSize > FILE_MAX_LENGTH)\n                        return Json(new { Success = false, message = \"上傳檔案容量限制4MB以內\" }, JsonRequestBehavior.AllowGet);\n                    if (FILE_MAX_LENGTH - _sysFileService.GetAll(x => x.DATA_KEY.Equals(PrimaryKey)).ToList().Sum(x => x.FILE_SIZE) < 0)\n                        return Json(new { Success = false, message = \"上傳檔案容量限制4MB以內\" }, JsonRequestBehavior.AllowGet);"
+        },
+        {
+          "start": 110,
+          "end": 124,
+          "text": "                    {\n                        //新增資料夾\n                        Directory.CreateDirectory(uploadFilePath);\n                        CurrentFilePath = Path.Combine(uploadFilePath, FileName);\n                        CurrentFile.SaveAs(CurrentFilePath);\n                    }\n                    AddNewFile(_sysFileService, _qaOpendataStatAuditSignatureService, objQaOpendataStatAuditSignature, FileName, CurrentFilePath, fileSize);\n                }\n                return Json(new { Success = true, message = $\"{FileName}已上傳成功\" }, JsonRequestBehavior.AllowGet);\n            }\n            catch (Exception ex)\n            {\n                return Json(new { Success = false, message = $\"{ex.InnerException}；{ex.Message}\", JsonRequestBehavior.AllowGet });\n            }\n        }"
+        }
+      ]
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Views/Verification/QaOpendataStatAuditSignature/QaOpenDataStatAuditSignatureEdit.cshtml",
+      "commit": "2080eb42994f712b36fc3f162c1bc3a1aeda780c",
+      "sha256": "19d9c38158f68bdea215c6b4ec78f3a802c3ef341eefdc80791476fc97e9b3e3",
+      "anchors": [
+        {
+          "start": 69,
+          "end": 69,
+          "text": "                                                        @Html.TextBoxFor(m => m.Entity.Files, new { type = \"file\", id = \"Files\", @class = \"form-control\" })"
+        },
+        {
+          "start": 86,
+          "end": 87,
+          "text": "                                        <p class=\"alert bg-danger text-danger text-wrap\">1：上傳檔案數量僅限5個，且上傳檔案總容量限制4MB以內。</p>\n                                        <p class=\"alert bg-danger text-danger text-wrap\">2：請務必確認上傳之檔案為完成核章手續之學校檢核表。</p>"
+        },
+        {
+          "start": 170,
+          "end": 187,
+          "text": "\n        $('#UploadBtn').click(function () {\n\n            var fileUpload = $(\"#Files\").get(0);\n\n            var files = fileUpload.files;\n            if (files.length == 0) {\n                return;\n            }\n            // Create FormData object\n            var fileData = new FormData();\n            // Looping over all files and add it to FormData object\n            for (var i = 0; i < files.length; i++) {\n                fileData.append(files[i].name, files[i]);\n            }\n            fileData.append(\"PrimaryKey\",  '@Model.Entity.AUDIT_SIGNATURE_KEY');\n            $.ajax({\n                url: '@Url.Action(\"FileUpload\", Model.ControllerName)',"
+        }
+      ]
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/ViewModel/QaOpendataStatAuditSignatureViewModel.cs",
+      "commit": "2080eb42994f712b36fc3f162c1bc3a1aeda780c",
+      "sha256": "f2484a2924d144cd4a7268ca1f0d19d24e73860b79f997bb51eb8f9855cb66dc",
+      "anchors": [
+        {
+          "start": 64,
+          "end": 66,
+          "text": "        [Display(Name = \"簽名檔案\")]\n        [Required]\n        public HttpPostedFileBase FILE { get; set; }"
+        },
+        {
+          "start": 84,
+          "end": 84,
+          "text": "        public List<HttpPostedFileBase> Files { get; set; }"
+        }
+      ]
+    }
+  ],
+  "web_config_observation": {
+    "path": "slnOpenInfo/Web.config",
+    "sha256": "428ecc673bfcdb66ecb3e57f12df87da3719fa627f4b598a847d1f07647e51a6",
+    "searched_terms": [
+      "maxRequestLength",
+      "maxAllowedContentLength",
+      "fileExtensions",
+      "allowUnlisted",
+      "requestFiltering"
+    ],
+    "matches": 0,
+    "scope": "Repository configuration only; inherited IIS/deployment settings not verified."
+  },
+  "build": {
+    "command": "dotnet build src/verification/Verification.slnx --nologo",
+    "exit_code": 0,
+    "warnings": 0,
+    "errors": 0
+  },
+  "red": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --nologo --filter FullyQualifiedName~SignatureUploadLimitsTests --logger \"trx;LogFileName=api.trx\" --results-directory /tmp/verification-wi11-0001-red",
+    "exit_code": 1,
+    "implementation": "Validate => SignatureUploadLimitFailure.None",
+    "counters": {
+      "total": 6,
+      "executed": 6,
+      "passed": 1,
+      "failed": 5,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "cases": [
+      {
+        "name": "IP.Verification.Api.Tests.SignatureUploadLimitsTests.Individually_allowed_files_cannot_exceed_combined_limit",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: GroupTooLarge\nActual:   None"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SignatureUploadLimitsTests.Sixth_file_is_rejected_even_when_total_bytes_are_small",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: TooManyFiles\nActual:   None"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SignatureUploadLimitsTests.Empty_file_cannot_be_hidden_in_an_otherwise_nonempty_group",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: EmptyFile\nActual:   None"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SignatureUploadLimitsTests.Exact_legacy_limit_is_allowed_for_one_file_or_five_files_in_total",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SignatureUploadLimitsTests.Missing_or_empty_group_is_not_signature_evidence",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: MissingFiles\nActual:   None"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SignatureUploadLimitsTests.Single_file_one_byte_over_legacy_limit_is_rejected",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: FileTooLarge\nActual:   None"
+      }
+    ],
+    "interpretation": "Five intended assertion failures; exact-limit acceptance already passes. No compilation/environment failures."
+  },
+  "green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --no-build --nologo --logger \"trx;LogFileName=api.trx\" --results-directory /tmp/verification-wi11-0001-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 1894,
+      "executed": 1894,
+      "passed": 1894,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.SignatureUploadLimitsTests.Individually_allowed_files_cannot_exceed_combined_limit",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SignatureUploadLimitsTests.Exact_legacy_limit_is_allowed_for_one_file_or_five_files_in_total",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SignatureUploadLimitsTests.Missing_or_empty_group_is_not_signature_evidence",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SignatureUploadLimitsTests.Empty_file_cannot_be_hidden_in_an_otherwise_nonempty_group",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SignatureUploadLimitsTests.Single_file_one_byte_over_legacy_limit_is_rejected",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SignatureUploadLimitsTests.Sixth_file_is_rejected_even_when_total_bytes_are_small",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ],
+    "previous_test_case_set_unchanged": true
+  },
+  "sql_regression": {
+    "status": "NOT_RUN_THIS_ROUND",
+    "reused_ref": "external/as-is-candidates/verification/implementation-evidence/WI-10-0009.json",
+    "previous_passed": 878,
+    "reason": "Only a new pure size policy and general tests; SQL repository/schema/commands/API unchanged. Not a claim that SQL exercised the new validator."
+  },
+  "documents": {
+    "bound_specification_hashes": 9,
+    "local_links": 18,
+    "plan_ids_and_dependencies_unchanged": true
+  },
+  "test_problem_archive": {
+    "status": "PASS",
+    "original_files": 3,
+    "issues": 13,
+    "methods": 9,
+    "patches": 2,
+    "source_commit": "2f7b9e012f521818b744ea7e19c3ca339f7b61e3",
+    "verification_scope": "archive integrity and reconstruction; not historical test execution"
+  },
+  "source_hashes": [
+    {
+      "path": "external/as-is-candidates/verification/review/decisions-signature-upload.md",
+      "sha256": "8c48d68dea52d06de53677729aedbe13cd52bbf31d88d2b2cd2fb8c2decdadeb"
+    },
+    {
+      "path": "external/as-is-candidates/verification/review/05-review-decisions.md",
+      "sha256": "8715bcff670cb178f8651db001baaf48e0236c5bcc625157d52b73904095b41d"
+    },
+    {
+      "path": "external/as-is-candidates/verification/interfaces/content-storage-notification.md",
+      "sha256": "c9f98df4c3f76da506ba8b5241a7ac809056afb8e63cef129f74b53d090f7ed8"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/SignatureUploadLimits.cs",
+      "sha256": "a9dbfd4cebf6030287834b66dd679eedf43f580a521f3b0663b914ac86a5028f"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/SignatureUploadLimitsTests.cs",
+      "sha256": "8906534656891367e9031495081b1f16bc0221a948405edcd949c6a8a6415de5"
+    }
+  ],
+  "limitations": [
+    "Only internal whole-group byte/count policy is implemented; no upload HTTP route, storage or database mutation is delivered.",
+    "No extension/MIME whitelist is added; opaque attachment handling is a downstream requirement, not content scanning evidence.",
+    "Input buffering/decoding must be bounded before this validator; validated buffers must be preserved through storage.",
+    "Q05 historical retention/read scope remains awaiting reply; K03 transport and X05 real storage are pending.",
+    "Atomic metadata/lock, persistence compensation, retry reconciliation and upload-withdrawal races remain unimplemented in WI-11.",
+    "Legacy IIS effective request limits and formal output samples were not executed or verified.",
+    "Business acceptance and independent review NOT_RUN; WI-11 PARTIAL, no WI newly accepted."
+  ],
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_database_accessed": false,
+  "container_database_accessed": false,
+  "push_performed": false
+}
