@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 54,
+  "state_revision": 56,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T19:36:34.302840+00:00",
+  "updated_at": "2026-11-18T19:50:16.441393+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -697,14 +697,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-14-0002",
-    "active_work_item_id": "WI-14",
+    "active_round_id": "WI-15-0001",
+    "active_work_item_id": "WI-15",
     "next_work_item_id": "WI-15",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "PREPARE_REMINDER_INTENT_AND_DELIVERY_STATES",
+      "kind": "PREPARE_ISOLATED_REMINDER_JOURNAL",
       "target": "WI-15",
-      "description": "WI-15 先交付不依賴Q07收件人與重試裁定的催辦意圖／派送狀態契約，沿用已實作的第一階段未完成進度與核章狀態；不寄真實郵件。"
+      "description": "在隔離SQL容器準備持久Reminder／Attempt日誌與版本綁定，不解析真實收件人、不寄信；Q07/X05補齊後再接正式派送及驗收。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -1141,6 +1141,55 @@
       ],
       "evidence_refs": [
         "external/as-is-candidates/verification/implementation-evidence/WI-14-0001.json"
+      ]
+    },
+    {
+      "id": "WI15-POLICY-01",
+      "status": "OPEN",
+      "affects": [
+        "WI-15"
+      ],
+      "source_refs": [
+        "Q07"
+      ],
+      "category": "BUSINESS_DECISION",
+      "can_investigate_autonomously": false,
+      "description": "催辦收件人／副本、節流與失敗／未知結果重試政策未核定。",
+      "required_resolution": "業務及郵件維運核定第一階段收件窗口、CC、可催時機、頻率與重試／人工核對流程，才建立可寄送意圖。",
+      "owner_roles": [
+        "業務",
+        "郵件維運"
+      ],
+      "observed_rounds": [
+        "WI-15-0001"
+      ],
+      "evidence_refs": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-15-0001.json"
+      ]
+    },
+    {
+      "id": "WI15-MAIL-01",
+      "status": "OPEN",
+      "affects": [
+        "WI-15"
+      ],
+      "source_refs": [
+        "X05"
+      ],
+      "category": "EXTERNAL_EVIDENCE",
+      "can_investigate_autonomously": true,
+      "description": "郵件供應者契約與隔離sink尚無可驗證接合，無法驗證實際接受／斷線。",
+      "required_resolution": "郵件維運提供供應者契約與隔離sink，完成明確失敗及接受後斷線驗證；隔離時不得接正式寄信端。",
+      "owner_roles": [
+        "郵件維運",
+        "API",
+        "QA"
+      ],
+      "observed_rounds": [
+        "WI-15-0001"
+      ],
+      "evidence_refs": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-15-0001.json"
       ]
     }
   ],
@@ -1827,21 +1876,27 @@
     },
     {
       "id": "WI-15",
-      "execution_status": "NOT_STARTED",
+      "execution_status": "IN_PROGRESS",
       "acceptance": {
-        "status": "NOT_RUN",
-        "evidence_refs": [],
+        "status": "PARTIAL",
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0001.json"
+        ],
         "review_refs": []
       },
       "entry_gates": {
-        "status": "NOT_ASSESSED",
+        "status": "PARTIAL",
         "source_refs": [
           "Q07",
           "X05"
         ],
-        "evidence_refs": []
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0001.json"
+        ]
       },
-      "round_ids": [],
+      "round_ids": [
+        "WI-15-0001"
+      ],
       "completion_round_id": null,
       "last_error": null
     },
@@ -31737,8 +31792,8 @@
           "external/as-is-candidates/verification/read-only/second-stage-profile.json",
           "external/as-is-candidates/verification/read-only/second-stage-profile.md"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "609cd05fd328c3ef9c3ff4da2447566a1c04c3f0",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/state.json",
@@ -31777,12 +31832,144 @@
           "sha256": "627c56c73fdfd7fc37dd92a6d8d22eecb17c631cb99f0dea8b521ce9c8783686"
         }
       ]
+    },
+    {
+      "round_id": "WI-15-0001",
+      "kind": "IMPLEMENTATION",
+      "work_item_id": "WI-15",
+      "started_at": "2026-11-18T19:41:41.423271+00:00",
+      "finished_at": "2026-11-18T19:50:16.441393+00:00",
+      "start_head": "609cd05fd328c3ef9c3ff4da2447566a1c04c3f0",
+      "work_outcome": "COMPLETED",
+      "summary": "完成第一階段待催原因與單次派送結果純模型；3個聚焦情境及兩方案回歸通過，未接收件或寄送。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-07",
+          "WI-11",
+          "WI-14"
+        ],
+        "evidence_refs": [
+          "src/verification/contracts/school-progress.md",
+          "src/verification/contracts/second-stage-progress.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-14-0002.json"
+        ],
+        "allowed_actions": [
+          "依可信第一階段進度分類缺表／缺核章／略過",
+          "純模型記錄派送嘗試、接受、失敗、未知；不聯絡外部郵件服務"
+        ],
+        "blocked_actions": [
+          "未核定Q07前不解析收件人、副本、節流與重試",
+          "未查證X05隔離sink前不發送郵件",
+          "不將Second內部進度套用First核章催辦"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "609cd05fd328c3ef9c3ff4da2447566a1c04c3f0"
+        },
+        {
+          "id": "focused-reminder-model",
+          "status": "PASS",
+          "details": {
+            "passed": 3,
+            "total": 3
+          }
+        },
+        {
+          "id": "both-builds-general-and-sql-regression",
+          "status": "PASS",
+          "details": {
+            "general_passed": 1922,
+            "general_total": 1922,
+            "sql_passed": 971,
+            "sql_total": 971,
+            "warnings": 0,
+            "errors": 0
+          }
+        },
+        {
+          "id": "initial-sql-run-unset-environment",
+          "status": "ENVIRONMENT_FAILURE_RECOVERED",
+          "details": "guarded target rejected; configured isolated container and reran 971/971"
+        },
+        {
+          "id": "real-mail-and-business-acceptance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI15-POLICY-01",
+        "WI15-MAIL-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-15-0001",
+        "expected_parent": "609cd05fd328c3ef9c3ff4da2447566a1c04c3f0",
+        "allowed_paths": [
+          "src/verification/src/IP.Verification.Application/Reminders/ReminderPlanning.cs",
+          "src/verification/src/IP.Verification.Application/Reminders/ReminderDelivery.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/ReminderPlanningTests.cs",
+          "src/verification/contracts/reminder-intent-and-delivery.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0001.json",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "src/verification/src/IP.Verification.Application/Reminders/ReminderPlanning.cs",
+        "src/verification/src/IP.Verification.Application/Reminders/ReminderDelivery.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/ReminderPlanningTests.cs",
+        "src/verification/contracts/reminder-intent-and-delivery.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-15-0001.json",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS_AUTHORITATIVE_STATE_CHANGED",
+      "pending_clarifications": [
+        "Q07：收件人、副本、節流與重試政策",
+        "X05：郵件服務契約與隔離sink"
+      ],
+      "work_finished_at": "2026-11-18T19:50:16.441393+00:00",
+      "remaining_work": [
+        "Q07收件人／副本／節流／重試未核定，不能產生可寄送收件快照。",
+        "X05隔離sink與供應者契約未查證，未做實際SMTP接受／失聯驗證。",
+        "未建立持久Reminder／Attempt及實際API入口；AC12、業務驗收與獨立複核NOT_RUN，WI-15維持PARTIAL。"
+      ],
+      "next_action": "在隔離SQL容器準備持久Reminder／Attempt日誌與版本綁定，不解析真實收件人、不寄信；Q07/X05補齊後再接正式派送及驗收。",
+      "artifact_hashes": [
+        {
+          "path": "src/verification/src/IP.Verification.Application/Reminders/ReminderPlanning.cs",
+          "sha256": "f9de2d67d8356cbfcfd0e9c757f944d30b613153b8da43fd9fefac6d1d07810c"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/Reminders/ReminderDelivery.cs",
+          "sha256": "e88417126ed1bed2c3bc65c5dfab1019ba4e1cc5afb621a1d5baebacf8657428"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/ReminderPlanningTests.cs",
+          "sha256": "1cf59d65a7885a21cda0ef89f51e331a4df19c1bcc1512f9191b201701634839"
+        },
+        {
+          "path": "src/verification/contracts/reminder-intent-and-delivery.md",
+          "sha256": "b6057afda67a3a4666891e0c5b36e9c0bb3ab62e594a4d6cb82c54166e8d63e2"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-15-0001.json",
+          "sha256": "8f6bf0abd76c494405565cf6cba071c618547cf739734149649381b50b4b3a92"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "c6551f24edc4c4f7844b6fd4e783653054425a7d",
+    "sha": "609cd05fd328c3ef9c3ff4da2447566a1c04c3f0",
     "kind": "round",
-    "round_id": "WI-14-0001"
+    "round_id": "WI-14-0002"
   },
   "completion": {
     "goal_complete": false,

@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-15-0001",
+  "recorded_at": "2026-11-18T19:50:16.441393+00:00",
+  "evidence_level": "PURE_FIRST_STAGE_REMINDER_CLASSIFICATION_AND_SINGLE_DELIVERY_ATTEMPT_STATE",
+  "source_hashes": [
+    {
+      "path": "src/verification/src/IP.Verification.Application/Reminders/ReminderPlanning.cs",
+      "sha256": "f9de2d67d8356cbfcfd0e9c757f944d30b613153b8da43fd9fefac6d1d07810c"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Reminders/ReminderDelivery.cs",
+      "sha256": "e88417126ed1bed2c3bc65c5dfab1019ba4e1cc5afb621a1d5baebacf8657428"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ReminderPlanningTests.cs",
+      "sha256": "1cf59d65a7885a21cda0ef89f51e331a4df19c1bcc1512f9191b201701634839"
+    },
+    {
+      "path": "src/verification/contracts/reminder-intent-and-delivery.md",
+      "sha256": "b6057afda67a3a4666891e0c5b36e9c0bb3ab62e594a4d6cb82c54166e8d63e2"
+    }
+  ],
+  "red": {
+    "kind": "expected_missing_implementation_compile",
+    "log_sha256": "35cb634b2576babe6771cfb02951654b9d88ff25c729ab21094a01f53f48e6bf",
+    "expected_missing_namespace": "IP.Verification.Application.Reminders"
+  },
+  "focused_green": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "log_sha256": "7e0176d9599526d3c2a847de9fbecad3ca2bb56366daeb3396e853903c63148d",
+    "scenarios": [
+      "缺表／只缺核章／已完成與無需檢核分流",
+      "資料不完整／Second資源拒絕第一階段催辦",
+      "排隊／接受／明確失敗／結果不明分開且不得自行重試"
+    ]
+  },
+  "verification_commands": [
+    {
+      "label": "api-build",
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "log_sha256": "17ef73bba0cf16b8d529ccb79ea1d3cd4c360e1d4b5b2d79dff1430d131b0be2"
+    },
+    {
+      "label": "sql-build",
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "log_sha256": "efdb6352e3e5dd0faab30d43c4501a8a22b25552e11315faa7c224fa96579bb7"
+    },
+    {
+      "label": "general-regression",
+      "command": "dotnet test src/verification/Verification.slnx --no-build --nologo",
+      "exit_code": 0,
+      "log_sha256": "4dfa86031dda87563ddf275ed64a4734c4e682ac8e5b371656a048bf0158b98f"
+    },
+    {
+      "label": "sql-regression-first-attempt",
+      "command": "dotnet test src/verification/Verification.Sql.slnx --no-build --nologo",
+      "exit_code": 1,
+      "environment_failure": "VERIFICATION_SQL_CONNECTION and VERIFICATION_SQL_MACHINE were unset; guarded database rejected target before SQL use.",
+      "log_sha256": "1cd4dd900db19836c3427a8b445e5634c6b7c07a494278c56f099118cab160a5"
+    },
+    {
+      "label": "sql-regression-isolated-rerun",
+      "command": "dotnet test src/verification/Verification.Sql.slnx --no-build --nologo with isolated container credentials and machine identity",
+      "exit_code": 0,
+      "log_sha256": "e924d0a1da50bfdd004875f87b56514937eb1978526565253115bff775923f16"
+    }
+  ],
+  "builds": {
+    "api_solution": "PASS",
+    "sql_solution": "PASS",
+    "warnings": 0,
+    "errors": 0
+  },
+  "general_regression": {
+    "total": 1922,
+    "passed": 1922,
+    "failed": 0,
+    "skipped": 0
+  },
+  "sql_regression": {
+    "total": 971,
+    "passed": 971,
+    "failed": 0,
+    "skipped": 0,
+    "database": "VerificationMigration",
+    "target": "127.0.0.1,14339",
+    "container": "udb-verification-migration-sql"
+  },
+  "limits": [
+    "本輪純分類不授權建催辦請求或寄送；授權與版本必須在正式建立時重查。",
+    "沒有收件／內容快照、持久化意圖與嘗試紀錄、正式郵件服務契約或隔離sink；Q07和X05仍阻擋實際派送與AC12。",
+    "Failed需由確定未接受的證據標記；已送後失聯只能Unknown，後續重試政策未核定。",
+    "測試為合成進度與狀態模型，不是正式入口或業務驗收；獨立複核NOT_RUN，未push。"
+  ],
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_database_accessed": false,
+  "container_database_accessed": true,
+  "mail_dispatched": false,
+  "push_performed": false
+}
