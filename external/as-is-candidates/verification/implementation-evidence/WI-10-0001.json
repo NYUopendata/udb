@@ -1,0 +1,838 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-10-0001",
+  "recorded_at": "2026-11-18T11:47:39.669620+00:00",
+  "evidence_level": "APPLICATION_WITH_SYNTHETIC_COMPLETE_SCHOOL_SNAPSHOTS_AND_EXISTING_SQL_HTTP_REGRESSION",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/verification-summary.md",
+      "sha256": "5e70f043b692a7fa3c9ac6b3070c82b40ddb7ccee4b250c6331bdd1302b524e1"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Persistence/VerificationSummaryReads.cs",
+      "sha256": "f912620baf9303e39fbb31a8208406117888974bbabcd2a298993caa8fac699b"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/VerificationSummaryReadService.cs",
+      "sha256": "45788f6d72ea25d2a73aa63d953d37c3677552fea566cc365f7482654bb6cf3e"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs",
+      "sha256": "78cfc49e53aaa9bed25223fd582a9753338ff0e7c889f8b7b1c1f954d5e7e915"
+    }
+  ],
+  "legacy_sources": [
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatFormController.cs",
+      "sha256": "12ac5866897b51bdc593645778c3954f56fcbcbd92db30ea03f9391387ac9eb1",
+      "scope": "Preview/print content and defects observed; no formal output equivalence claim."
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Views/Verification/QaOpenDataStatForm/_QaOpenDataStatFormPreview.cshtml",
+      "sha256": "6799c5b1740b7a38e7fd79673f600b441122f662ef830e3741f219f356b0ef99",
+      "scope": "Preview/print content and defects observed; no formal output equivalence claim."
+    }
+  ],
+  "document_checks": {
+    "status": "PASS",
+    "bound_specification_hashes": 8,
+    "local_markdown_links": 6,
+    "work_item_ids_dependencies_unchanged": true,
+    "existing_openapi_document_checks": {
+      "status": "PASS",
+      "scope": "OPENAPI_DOCUMENT_ONLY",
+      "documents": [
+        {
+          "document": "batch-operation.openapi.json",
+          "operations": [
+            "GetOperation",
+            "DeleteOperation",
+            "ListOperations",
+            "CancelOperation",
+            "WaitOperation",
+            "BatchRespondReportChecks"
+          ]
+        },
+        {
+          "document": "check-response-history.openapi.json",
+          "operations": [
+            "GetCheckResponse",
+            "ListCheckResponses"
+          ]
+        },
+        {
+          "document": "first-stage-read.openapi.json",
+          "operations": [
+            "ListSchoolVerifications",
+            "GetSchoolVerification",
+            "ListReportChecks",
+            "GetReportCheck"
+          ]
+        },
+        {
+          "document": "initial-school-assignment.openapi.json",
+          "operations": [
+            "InitializeSchoolVerifications"
+          ]
+        },
+        {
+          "document": "report-check-commands.openapi.json",
+          "operations": [
+            "RespondReportCheck",
+            "WithdrawReportCheck"
+          ]
+        },
+        {
+          "document": "report-config-close.openapi.json",
+          "operations": [
+            "CloseReportConfig",
+            "GetReportConfig",
+            "UpdateReportConfig",
+            "CreateReportConfig",
+            "ListReportConfigs"
+          ]
+        },
+        {
+          "document": "stage.openapi.json",
+          "operations": [
+            "CreateVerificationStage",
+            "ListVerificationStages",
+            "GetVerificationStage"
+          ]
+        }
+      ],
+      "business_acceptance": "NOT_RUN"
+    },
+    "schema_v1_to_v9_hashes_unchanged": true,
+    "existing_http_sql_and_contract_sources_unchanged": true,
+    "remaining_harness_process_count": 0
+  },
+  "general_red": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --nologo --filter FullyQualifiedName~VerificationSummaryReadTests --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi10-0001-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 63,
+      "executed": 63,
+      "passed": 21,
+      "failed": 42,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "failed_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Exact_summary_capability_precedes_read_and_does_not_infer_personal_scope(change: \"progress-only\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Revocation_during_read_hides_snapshot_and_absence(absent: False, unavailable: True)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: AccessUnavailable\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Withdrawn_or_changed_data_is_incomplete_even_with_old_history(change: \"data-change\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Exact_summary_capability_precedes_read_and_does_not_infer_personal_scope(change: \"ambiguous\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Exact_freshness_boundary_accepted_but_slow_read_can_expire_it",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Changed_semantic_snapshot_rejects_old_version_and_issues_new_version(change: \"response\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Missing_dependency_and_known_absence_are_distinct(fault: \"access\", outcome: AccessUnavailable)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: AccessUnavailable\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Changed_semantic_snapshot_rejects_old_version_and_issues_new_version(change: \"source\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Same_content_keeps_etag_across_observation_time_input_order_and_other_reader",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Exact_summary_capability_precedes_read_and_does_not_infer_personal_scope(change: \"other-school\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Missing_dependency_and_known_absence_are_distinct(fault: \"storage\", outcome: PersistenceUnavailable)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: PersistenceUnavailable\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Complete_school_summary_contains_all_current_versions_and_exact_comments_without_actor_disclosure",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Download_validation_requires_nonblank_etag(etag: \"\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: InvalidRequest\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Missing_dependency_and_known_absence_are_distinct(fault: \"absent\", outcome: NotFound)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: NotFound\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Cancellation_does_not_become_success_or_dependency_failure(point: \"after\")",
+        "outcome": "Failed",
+        "error": "Assert.ThrowsAny() Failure: No exception was thrown\nExpected: typeof(System.OperationCanceledException)"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Download_validation_requires_nonblank_etag(etag: null)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: InvalidRequest\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Revocation_during_read_hides_snapshot_and_absence(absent: True, unavailable: False)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Exact_summary_capability_precedes_read_and_does_not_infer_personal_scope(change: \"none\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Changed_semantic_snapshot_rejects_old_version_and_issues_new_version(change: \"data\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Changed_semantic_snapshot_rejects_old_version_and_issues_new_version(change: \"comment\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Changed_semantic_snapshot_rejects_old_version_and_issues_new_version(change: \"membership\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Cancellation_does_not_become_success_or_dependency_failure(point: \"before\")",
+        "outcome": "Failed",
+        "error": "Assert.ThrowsAny() Failure: No exception was thrown\nExpected: typeof(System.OperationCanceledException)"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Only_canonical_school_summary_name_is_accepted(name: \"verificationPeriods/p115/stages/second/summary\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: InvalidRequest\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Cancellation_does_not_become_success_or_dependency_failure(point: \"fault\")",
+        "outcome": "Failed",
+        "error": "Assert.ThrowsAny() Failure: No exception was thrown\nExpected: typeof(System.OperationCanceledException)"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Revocation_during_read_hides_snapshot_and_absence(absent: True, unavailable: True)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: AccessUnavailable\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Exact_summary_capability_precedes_read_and_does_not_infer_personal_scope(change: \"inactive\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Only_canonical_school_summary_name_is_accepted(name: \"verificationPeriods/p115/schoolVerifications/s01\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: InvalidRequest\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Unexpected_repository_fault_propagates",
+        "outcome": "Failed",
+        "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.InvalidOperationException)"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Withdrawn_or_changed_data_is_incomplete_even_with_old_history(change: \"withdraw\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Changed_semantic_snapshot_rejects_old_version_and_issues_new_version(change: \"period-policy\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Download_validation_requires_nonblank_etag(etag: \" \")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: InvalidRequest\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Changed_semantic_snapshot_rejects_old_version_and_issues_new_version(change: \"requirement\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Exact_summary_capability_precedes_read_and_does_not_infer_personal_scope(change: \"individual-read\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Existing_school_only_summary_rule_is_not_broadened(role: SystemAdministrator)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Exact_summary_capability_precedes_read_and_does_not_infer_personal_scope(change: \"other-period\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Existing_school_only_summary_rule_is_not_broadened(role: Workgroup)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Revocation_during_read_hides_snapshot_and_absence(absent: False, unavailable: False)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Only_canonical_school_summary_name_is_accepted(name: \"\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: InvalidRequest\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Nine_of_ten_complete_cannot_use_three_visible_completed_checks_as_school_denominator",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: ChecksIncomplete\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Known_zero_applicable_reports_requires_no_signature",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: SignatureNotApplicable\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Existing_school_only_summary_rule_is_not_broadened(role: DataProvider)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Only_canonical_school_summary_name_is_accepted(name: \"verificationPeriods/p115/schoolVerifications/s01/s\"···)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: InvalidRequest\nActual:   DataUnavailable"
+      }
+    ],
+    "reason": "Summary service scaffold returns DataUnavailable:42 behavioral assertions fail,21 fail-closed invalid snapshot cases already pass. Build succeeds; success preconditions explicitly asserted before accessing summary versions."
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "general_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --no-build --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi10-0001-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 1839,
+      "executed": 1839,
+      "passed": 1839,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Download_validation_requires_nonblank_etag(etag: null)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Cancellation_does_not_become_success_or_dependency_failure(point: \"before\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Inconsistent_or_incomplete_evidence_is_not_a_downloadable_or_empty_summary(fault: \"unknown-count\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Stale_or_future_snapshot_rejected_after_read(ticks: -101)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Missing_dependency_and_known_absence_are_distinct(fault: \"absent\", outcome: NotFound)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Only_canonical_school_summary_name_is_accepted(name: \"\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Existing_school_only_summary_rule_is_not_broadened(role: SystemAdministrator)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Inconsistent_or_incomplete_evidence_is_not_a_downloadable_or_empty_summary(fault: \"time\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Inconsistent_or_incomplete_evidence_is_not_a_downloadable_or_empty_summary(fault: \"requirement\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Unexpected_repository_fault_propagates",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Changed_semantic_snapshot_rejects_old_version_and_issues_new_version(change: \"source\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Existing_school_only_summary_rule_is_not_broadened(role: DataProvider)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Missing_dependency_and_known_absence_are_distinct(fault: \"storage\", outcome: PersistenceUnavailable)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Inconsistent_or_incomplete_evidence_is_not_a_downloadable_or_empty_summary(fault: \"membership\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Revocation_during_read_hides_snapshot_and_absence(absent: False, unavailable: True)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Changed_semantic_snapshot_rejects_old_version_and_issues_new_version(change: \"comment\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Exact_summary_capability_precedes_read_and_does_not_infer_personal_scope(change: \"other-school\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Missing_dependency_and_known_absence_are_distinct(fault: \"access\", outcome: AccessUnavailable)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Inconsistent_or_incomplete_evidence_is_not_a_downloadable_or_empty_summary(fault: \"null-comment\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Inconsistent_or_incomplete_evidence_is_not_a_downloadable_or_empty_summary(fault: \"history-data\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Withdrawn_or_changed_data_is_incomplete_even_with_old_history(change: \"withdraw\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Changed_semantic_snapshot_rejects_old_version_and_issues_new_version(change: \"data\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Stale_or_future_snapshot_rejected_after_read(ticks: 1)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Inconsistent_or_incomplete_evidence_is_not_a_downloadable_or_empty_summary(fault: \"wrong-history\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Exact_summary_capability_precedes_read_and_does_not_infer_personal_scope(change: \"inactive\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Revocation_during_read_hides_snapshot_and_absence(absent: True, unavailable: False)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Exact_summary_capability_precedes_read_and_does_not_infer_personal_scope(change: \"progress-only\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Same_content_keeps_etag_across_observation_time_input_order_and_other_reader",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Revocation_during_read_hides_snapshot_and_absence(absent: True, unavailable: True)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Inconsistent_or_incomplete_evidence_is_not_a_downloadable_or_empty_summary(fault: \"history-time\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Exact_summary_capability_precedes_read_and_does_not_infer_personal_scope(change: \"individual-read\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Nine_of_ten_complete_cannot_use_three_visible_completed_checks_as_school_denominator",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Only_canonical_school_summary_name_is_accepted(name: \"verificationPeriods/p115/schoolVerifications/s01/s\"···)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Changed_semantic_snapshot_rejects_old_version_and_issues_new_version(change: \"membership\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Inconsistent_or_incomplete_evidence_is_not_a_downloadable_or_empty_summary(fault: \"cross-school\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Inconsistent_or_incomplete_evidence_is_not_a_downloadable_or_empty_summary(fault: \"missing-history\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Inconsistent_or_incomplete_evidence_is_not_a_downloadable_or_empty_summary(fault: \"removed\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Exact_summary_capability_precedes_read_and_does_not_infer_personal_scope(change: \"none\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Withdrawn_or_changed_data_is_incomplete_even_with_old_history(change: \"data-change\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Inconsistent_or_incomplete_evidence_is_not_a_downloadable_or_empty_summary(fault: \"bad-unicode\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Inconsistent_or_incomplete_evidence_is_not_a_downloadable_or_empty_summary(fault: \"partial\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Changed_semantic_snapshot_rejects_old_version_and_issues_new_version(change: \"response\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Changed_semantic_snapshot_rejects_old_version_and_issues_new_version(change: \"period-policy\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Inconsistent_or_incomplete_evidence_is_not_a_downloadable_or_empty_summary(fault: \"duplicate-report\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Changed_semantic_snapshot_rejects_old_version_and_issues_new_version(change: \"requirement\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Download_validation_requires_nonblank_etag(etag: \" \")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Exact_freshness_boundary_accepted_but_slow_read_can_expire_it",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Inconsistent_or_incomplete_evidence_is_not_a_downloadable_or_empty_summary(fault: \"source\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Existing_school_only_summary_rule_is_not_broadened(role: Workgroup)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Complete_school_summary_contains_all_current_versions_and_exact_comments_without_actor_disclosure",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Inconsistent_or_incomplete_evidence_is_not_a_downloadable_or_empty_summary(fault: \"duplicate\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Cancellation_does_not_become_success_or_dependency_failure(point: \"after\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Known_zero_applicable_reports_requires_no_signature",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Inconsistent_or_incomplete_evidence_is_not_a_downloadable_or_empty_summary(fault: \"missing-rows\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Cancellation_does_not_become_success_or_dependency_failure(point: \"fault\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Exact_summary_capability_precedes_read_and_does_not_infer_personal_scope(change: \"other-period\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Inconsistent_or_incomplete_evidence_is_not_a_downloadable_or_empty_summary(fault: \"root-school\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Only_canonical_school_summary_name_is_accepted(name: \"verificationPeriods/p115/stages/second/summary\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Revocation_during_read_hides_snapshot_and_absence(absent: False, unavailable: False)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Only_canonical_school_summary_name_is_accepted(name: \"verificationPeriods/p115/schoolVerifications/s01\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Exact_summary_capability_precedes_read_and_does_not_infer_personal_scope(change: \"ambiguous\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Download_validation_requires_nonblank_etag(etag: \"\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryReadTests.Inconsistent_or_incomplete_evidence_is_not_a_downloadable_or_empty_summary(fault: \"second\")",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ],
+    "assertions": [
+      "Full school10/9 gate rejects despite3 personal completed read grants; known empty assignment is not signature applicable.",
+      "Complete summary preserves current data/response versions and exact comments without exposing actor; rows sorted canonically.",
+      "Withdrawn or recheck-required rows reject old download snapshot; complete changed requirement/membership/source/response/comment/data/stage policy issues new ETag.",
+      "Observation time, reader and physical check etag changes do not invalidate unchanged semantic content.",
+      "Scope/role/current authorization before and after snapshot read protects both content and absence.",
+      "Partial/corrupt/cross-scope/mixed-time or version evidence is unavailable; explicit freshness, cancellation and dependency boundaries preserved."
+    ]
+  },
+  "sql_green": {
+    "command": "VERIFICATION_HTTP_PROCESS_EVIDENCE_DIR=/tmp/verification-wi10-0001-http-process-green VERIFICATION_PROCESS_EVIDENCE_DIR=/tmp/verification-wi10-0001-process-green DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi10-0001-sql-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 846,
+      "executed": 846,
+      "passed": 846,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "scope": "Existing846 SQL/HTTP/process regression only; new summary SQL adapter not implemented."
+  },
+  "process_regression": {
+    "http_process_records": 25,
+    "http_deliberate_kills": 9,
+    "prior_process_records": 20,
+    "prior_deliberate_kills": 8,
+    "cleanup_kills": 0,
+    "remaining_processes": 0,
+    "status": "PASS_ISOLATED"
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "AuditEvent": 0,
+      "BatchRespondItem": 0,
+      "BatchRespondOperation": 0,
+      "CheckResponseHistory": 0,
+      "IdempotencyRecord": 0,
+      "PeriodSchoolRoster": 0,
+      "PeriodSchoolRosterMember": 0,
+      "PeriodSchoolRosterRevision": 0,
+      "ReportCheck": 0,
+      "ReportConfig": 0,
+      "SchemaMigration": 9,
+      "SchoolApplicabilityMember": 0,
+      "SchoolApplicabilityRevision": 0,
+      "SchoolSignatureEvidence": 0,
+      "SchoolVerification": 0,
+      "VerificationStage": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      },
+      {
+        "version": 5,
+        "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+        "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+      },
+      {
+        "version": 6,
+        "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+        "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+      },
+      {
+        "version": 7,
+        "script_sha256": "E6E066BC86C013C9FF0205733B381CC34A9AF5FBA9D537B18056F09A5992CFCB",
+        "schema_sha256": "9337E5FA8B9DEDDB20EFA64FA484E8943D987A2E4ABBE04FB93D494571356390"
+      },
+      {
+        "version": 8,
+        "script_sha256": "F55EE80067ACBA43E48B709ECF6E7054101BC4D2CD74CDDDB6EAAD8EB1BD902A",
+        "schema_sha256": "2044DA4D64D7237035B0BD1CE0B6CA786DCAB504140E7AFDBD929E90B2149CB0"
+      },
+      {
+        "version": 9,
+        "script_sha256": "33F37E5A2C1C39C07C6869453B17D7801ED1BB19E000887DE3680E7A64A1D9F8",
+        "schema_sha256": "3C62243DF072CA6C5D54D0FD553D066D98EE5902A2DAFB9B0180182DFF8BB66A"
+      }
+    ]
+  },
+  "acceptance_scenario_mapping": [
+    {
+      "scenario": "WI-10-A01",
+      "status": "PARTIAL",
+      "scope": "Application gate10/9 with3 visible complete verified; actual summary download not implemented."
+    },
+    {
+      "scenario": "WI-10-A02",
+      "status": "PARTIAL",
+      "scope": "Application current snapshot rejects withdrawn/stale versions; actual file lifecycle and download pending."
+    }
+  ],
+  "limitations": [
+    "本輪完成核章總表Application、完整全校snapshot repository契約、目前完成門檻及語意ETag；尚無新summary SQL adapter、HTTP路由、renderer或檔案。",
+    "63新一般案例取得有效RED42失敗、21失敗關閉預期已通過；先補明確成功前置斷言再取得最終RED，不以NullReference當正式RED。",
+    "門檻使用完整全校集合，不使用個人篩選分母；零適用免核章，撤回／目前資料與回報不符為未完成，損毀／少列／混合版本為DataUnavailable。",
+    "目前ETag是語意快照版本，不是核定輸出檔checksum；canonical name排序不是正式列印排序。外部版面、名稱／來源／排序版本仍須在renderer接合時綁定。",
+    "ReadForDownloadAsync重新驗目前授權／全校完成及ETag，但只是Application內容驗證；未宣稱產檔後再驗與釋出bytes的完整競爭處理。",
+    "Q06正式版面、必要欄位／簽章位置及學校／管理者資料包保留範圍、X04正式樣本與一致版本供應仍待，不自行發明格式或表冊計算。",
+    "測試為合成snapshot／授權來源；846項SQL及既有HTTP回歸不表示新summary已接SQL／HTTP。正式IdentityServer、業務驗收與獨立複核仍NOT_RUN。",
+    "schema v9與既有API／SQL未變，45個恢復測試子程序均已清理；現行資料庫未存取，未push。"
+  ],
+  "summary_application_gate_and_semantic_snapshot": "PASS_SYNTHETIC",
+  "summary_sql_and_http": "NOT_RUN",
+  "actual_output_and_sample_comparison": "NOT_RUN",
+  "formal_identityserver_and_access_source": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_accessed": false,
+  "push_performed": false
+}

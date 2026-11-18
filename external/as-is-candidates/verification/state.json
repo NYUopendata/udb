@@ -2,7 +2,7 @@
   "schema_version": "verification.goal-state.v1",
   "state_revision": 46,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T11:34:18.653259+00:00",
+  "updated_at": "2026-11-18T11:47:39.669620+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -508,14 +508,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-09-0011",
-    "active_work_item_id": "WI-09",
+    "active_round_id": "WI-10-0001",
+    "active_work_item_id": "WI-10",
     "next_work_item_id": "WI-10",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "PREPARE_SIGNATURE_DOWNLOAD_GATE_AND_SNAPSHOT",
+      "kind": "IMPLEMENT_SUMMARY_CONSISTENT_SQL_SNAPSHOT",
       "target": "WI-10",
-      "description": "依實際依賴政策接續WI-10：先對照既有legacy輸出與規格，交付不依賴正式樣本的全校核章下載門檻及版本快照契約／隔離實作；Q06版面／範圍、X04獨立正式樣本與一致版本來源仍為其對應下載驗收門檻。WI-09保留PARTIAL，正式來源、核章後整合與獨立驗收未結案。"
+      "description": "接續WI-10核章總表Sql snapshot adapter：同一交易取得校期要求／完整適用集合／First期程／全部目前表冊與不可變回報內容，接合已驗Application門檻；以真實隔離SQL驗證完整性、10/9、撤回與版本競爭。HTTP與renderer後續接合；Q06/X04正式輸出門檻保留。"
     }
   },
   "authorization": {
@@ -1338,21 +1338,29 @@
     },
     {
       "id": "WI-10",
-      "execution_status": "NOT_STARTED",
+      "execution_status": "IN_PROGRESS",
       "acceptance": {
-        "status": "NOT_RUN",
-        "evidence_refs": [],
+        "status": "PARTIAL",
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-10-0001.json"
+        ],
         "review_refs": []
       },
       "entry_gates": {
-        "status": "NOT_ASSESSED",
+        "status": "PARTIAL",
         "source_refs": [
           "Q06",
           "X04"
         ],
-        "evidence_refs": []
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-08-0009.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-09-0011.json",
+          "src/verification/contracts/report-check-read.md"
+        ]
       },
-      "round_ids": [],
+      "round_ids": [
+        "WI-10-0001"
+      ],
       "completion_round_id": null,
       "last_error": null
     },
@@ -22320,7 +22328,7 @@
       "kind": "IMPLEMENTATION_VERIFICATION",
       "work_item_id": "WI-09",
       "started_at": "2026-11-18T11:24:22.516948+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-18T11:39:28.678849+00:00",
       "start_head": "e2b522112f37ca2b6fb4cba3315c5b5c858b5f43",
       "work_outcome": "COMPLETED",
       "summary": "完成產品Program＋Kestrel HTTP host跨程序kill／恢復：25子程序、9刻意kill、0清理kill全部退出；受理未知HTTP回應、未提交回滾、成功後撤回保留與目前權限／期限／主體重映射、雙HTTP程序一次提交。新增13 SQL案例，一般1776／SQL846通過，產品與schema未改。WI-09保持PARTIAL，接續WI-10不受影響子項。",
@@ -22654,8 +22662,8 @@
           "src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj",
           "src/verification/tests/IP.Verification.Sql.Tests/BatchHttpProcessRecoveryTests.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "e7edcad6939144fe4b0cc9f01c3577cc043cb818",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/state.json",
@@ -22710,12 +22718,349 @@
           "sha256": "9fe956d74f4b739256237b6db5975883eac131808319b511615ab97153fdb2cb"
         }
       ]
+    },
+    {
+      "round_id": "WI-10-0001",
+      "kind": "IMPLEMENTATION",
+      "work_item_id": "WI-10",
+      "started_at": "2026-11-18T11:39:28.678849+00:00",
+      "finished_at": null,
+      "start_head": "e7edcad6939144fe4b0cc9f01c3577cc043cb818",
+      "work_outcome": "COMPLETED",
+      "summary": "完成核章總表Application與完整全校snapshot契約：10/9拒絕、零適用免核章、目前回報／備註、穩定語意ETag與下載前重新驗權／版本。63新一般案例，一般1839／SQL846回歸通過；新summary SQL／HTTP／檔案未交付，WI-10保持PARTIAL。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-08",
+          "WI-09"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-08-0009.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-09-0011.json",
+          "src/verification/contracts/report-check-read.md"
+        ],
+        "allowed_actions": [
+          "消費單筆目前回報一致性與批次保留成功結果，實作全校快照讀取契約與核章完成門檻",
+          "沿既有DownloadSignatureSummary精確校期能力；測試使用合成完整快照，不依個人篩選縮減分母"
+        ],
+        "blocked_actions": [
+          "Q06版面、輸出保留範圍與X04獨立正式樣本／版本供應仍待；不得假造實際輸出驗收",
+          "禁止正式DB寫入、push；不自行重寫表冊計算或授權跨校下載",
+          "核章後流程、正式身分／授權來源與獨立驗收未結案"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "e7edcad6939144fe4b0cc9f01c3577cc043cb818"
+        },
+        {
+          "id": "documents-specification-legacy-sources",
+          "status": "PASS",
+          "details": {
+            "status": "PASS",
+            "bound_specification_hashes": 8,
+            "local_markdown_links": 6,
+            "work_item_ids_dependencies_unchanged": true,
+            "existing_openapi_document_checks": {
+              "status": "PASS",
+              "scope": "OPENAPI_DOCUMENT_ONLY",
+              "documents": [
+                {
+                  "document": "batch-operation.openapi.json",
+                  "operations": [
+                    "GetOperation",
+                    "DeleteOperation",
+                    "ListOperations",
+                    "CancelOperation",
+                    "WaitOperation",
+                    "BatchRespondReportChecks"
+                  ]
+                },
+                {
+                  "document": "check-response-history.openapi.json",
+                  "operations": [
+                    "GetCheckResponse",
+                    "ListCheckResponses"
+                  ]
+                },
+                {
+                  "document": "first-stage-read.openapi.json",
+                  "operations": [
+                    "ListSchoolVerifications",
+                    "GetSchoolVerification",
+                    "ListReportChecks",
+                    "GetReportCheck"
+                  ]
+                },
+                {
+                  "document": "initial-school-assignment.openapi.json",
+                  "operations": [
+                    "InitializeSchoolVerifications"
+                  ]
+                },
+                {
+                  "document": "report-check-commands.openapi.json",
+                  "operations": [
+                    "RespondReportCheck",
+                    "WithdrawReportCheck"
+                  ]
+                },
+                {
+                  "document": "report-config-close.openapi.json",
+                  "operations": [
+                    "CloseReportConfig",
+                    "GetReportConfig",
+                    "UpdateReportConfig",
+                    "CreateReportConfig",
+                    "ListReportConfigs"
+                  ]
+                },
+                {
+                  "document": "stage.openapi.json",
+                  "operations": [
+                    "CreateVerificationStage",
+                    "ListVerificationStages",
+                    "GetVerificationStage"
+                  ]
+                }
+              ],
+              "business_acceptance": "NOT_RUN"
+            },
+            "schema_v1_to_v9_hashes_unchanged": true,
+            "existing_http_sql_and_contract_sources_unchanged": true,
+            "remaining_harness_process_count": 0
+          }
+        },
+        {
+          "id": "summary-application-red",
+          "status": "EXPECTED_FAILURE",
+          "exit_code": 1,
+          "details": {
+            "total": 63,
+            "executed": 63,
+            "passed": 21,
+            "failed": 42,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "both-builds",
+          "status": "PASS",
+          "details": [
+            {
+              "command": "dotnet build src/verification/Verification.slnx --nologo",
+              "exit_code": 0,
+              "warnings": 0,
+              "errors": 0
+            },
+            {
+              "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+              "exit_code": 0,
+              "warnings": 0,
+              "errors": 0
+            }
+          ]
+        },
+        {
+          "id": "summary-application-and-general-regression",
+          "status": "PASS",
+          "details": {
+            "total": 1839,
+            "executed": 1839,
+            "passed": 1839,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "existing-sql-http-process-regression",
+          "status": "PASS",
+          "details": {
+            "total": 846,
+            "executed": 846,
+            "passed": 846,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "container-cleanup-and-v9-unchanged",
+          "status": "PASS",
+          "details": {
+            "database": "VerificationMigration",
+            "table_counts": {
+              "AuditEvent": 0,
+              "BatchRespondItem": 0,
+              "BatchRespondOperation": 0,
+              "CheckResponseHistory": 0,
+              "IdempotencyRecord": 0,
+              "PeriodSchoolRoster": 0,
+              "PeriodSchoolRosterMember": 0,
+              "PeriodSchoolRosterRevision": 0,
+              "ReportCheck": 0,
+              "ReportConfig": 0,
+              "SchemaMigration": 9,
+              "SchoolApplicabilityMember": 0,
+              "SchoolApplicabilityRevision": 0,
+              "SchoolSignatureEvidence": 0,
+              "SchoolVerification": 0,
+              "VerificationStage": 0
+            },
+            "temporary_fault_trigger_count": 0,
+            "migrations": [
+              {
+                "version": 1,
+                "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+                "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+              },
+              {
+                "version": 2,
+                "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+                "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+              },
+              {
+                "version": 3,
+                "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+                "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+              },
+              {
+                "version": 4,
+                "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+                "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+              },
+              {
+                "version": 5,
+                "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+                "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+              },
+              {
+                "version": 6,
+                "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+                "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+              },
+              {
+                "version": 7,
+                "script_sha256": "E6E066BC86C013C9FF0205733B381CC34A9AF5FBA9D537B18056F09A5992CFCB",
+                "schema_sha256": "9337E5FA8B9DEDDB20EFA64FA484E8943D987A2E4ABBE04FB93D494571356390"
+              },
+              {
+                "version": 8,
+                "script_sha256": "F55EE80067ACBA43E48B709ECF6E7054101BC4D2CD74CDDDB6EAAD8EB1BD902A",
+                "schema_sha256": "2044DA4D64D7237035B0BD1CE0B6CA786DCAB504140E7AFDBD929E90B2149CB0"
+              },
+              {
+                "version": 9,
+                "script_sha256": "33F37E5A2C1C39C07C6869453B17D7801ED1BB19E000887DE3680E7A64A1D9F8",
+                "schema_sha256": "3C62243DF072CA6C5D54D0FD553D066D98EE5902A2DAFB9B0180182DFF8BB66A"
+              }
+            ]
+          }
+        },
+        {
+          "id": "summary-sql-http-output-formal-independent-acceptance",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-10-0001",
+        "expected_parent": "e7edcad6939144fe4b0cc9f01c3577cc043cb818",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-10-0001.json",
+          "src/verification/contracts/verification-summary.md",
+          "src/verification/src/IP.Verification.Application/Persistence/VerificationSummaryReads.cs",
+          "src/verification/src/IP.Verification.Application/VerificationSummaryReadService.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-10-0001.json",
+        "src/verification/contracts/verification-summary.md",
+        "src/verification/src/IP.Verification.Application/Persistence/VerificationSummaryReads.cs",
+        "src/verification/src/IP.Verification.Application/VerificationSummaryReadService.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs"
+      ],
+      "previous_goal_turn_classification": "NO_PROGRESS_STATUS_REPORT_ONLY",
+      "recovery_action": "前一對話依要求回報進度，未產生新變更；本輪核對已提交WI-09-0011後接續既定WI-10。",
+      "work_finished_at": "2026-11-18T11:47:39.669620+00:00",
+      "remaining_work": [
+        "本輪完成核章總表Application、完整全校snapshot repository契約、目前完成門檻及語意ETag；尚無新summary SQL adapter、HTTP路由、renderer或檔案。",
+        "63新一般案例取得有效RED42失敗、21失敗關閉預期已通過；先補明確成功前置斷言再取得最終RED，不以NullReference當正式RED。",
+        "門檻使用完整全校集合，不使用個人篩選分母；零適用免核章，撤回／目前資料與回報不符為未完成，損毀／少列／混合版本為DataUnavailable。",
+        "目前ETag是語意快照版本，不是核定輸出檔checksum；canonical name排序不是正式列印排序。外部版面、名稱／來源／排序版本仍須在renderer接合時綁定。",
+        "ReadForDownloadAsync重新驗目前授權／全校完成及ETag，但只是Application內容驗證；未宣稱產檔後再驗與釋出bytes的完整競爭處理。",
+        "Q06正式版面、必要欄位／簽章位置及學校／管理者資料包保留範圍、X04正式樣本與一致版本供應仍待，不自行發明格式或表冊計算。",
+        "測試為合成snapshot／授權來源；846項SQL及既有HTTP回歸不表示新summary已接SQL／HTTP。正式IdentityServer、業務驗收與獨立複核仍NOT_RUN。",
+        "schema v9與既有API／SQL未變，45個恢復測試子程序均已清理；現行資料庫未存取，未push。"
+      ],
+      "next_action": "接續WI-10核章總表Sql snapshot adapter：同一交易取得校期要求／完整適用集合／First期程／全部目前表冊與不可變回報內容，接合已驗Application門檻；以真實隔離SQL驗證完整性、10/9、撤回與版本競爭。HTTP與renderer後續接合；Q06/X04正式輸出門檻保留。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-10-0001.json",
+          "sha256": "79ef8a431b488ebf6c693206163695da9f70133aa86921e5e30fb1ae5e54d1df"
+        },
+        {
+          "path": "src/verification/contracts/verification-summary.md",
+          "sha256": "5e70f043b692a7fa3c9ac6b3070c82b40ddb7ccee4b250c6331bdd1302b524e1"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/Persistence/VerificationSummaryReads.cs",
+          "sha256": "f912620baf9303e39fbb31a8208406117888974bbabcd2a298993caa8fac699b"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/VerificationSummaryReadService.cs",
+          "sha256": "45788f6d72ea25d2a73aa63d953d37c3677552fea566cc365f7482654bb6cf3e"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs",
+          "sha256": "78cfc49e53aaa9bed25223fd582a9753338ff0e7c889f8b7b1c1f954d5e7e915"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "e2b522112f37ca2b6fb4cba3315c5b5c858b5f43",
+    "sha": "e7edcad6939144fe4b0cc9f01c3577cc043cb818",
     "kind": "round",
-    "round_id": "WI-09-0010"
+    "round_id": "WI-09-0011"
   },
   "completion": {
     "goal_complete": false,
@@ -22737,19 +23082,19 @@
     "migration_database": "VerificationMigration",
     "username": "verification_migration",
     "credentials_file": "/home/cys/.local/state/udb/verification-migration/credentials.json",
-    "observed_at": "2026-11-18T11:34:18.653259+00:00",
+    "observed_at": "2026-11-18T11:47:39.669620+00:00",
     "verification_ref": "external/as-is-candidates/verification/local-db/checks.json",
     "reference_schema_status": "MODEL_SNAPSHOT_29_TABLES_2_VIEWS",
     "migration_domain_schema_status": "CANDIDATE_V9_APPLIED_16_TABLES",
-    "data_origin": "Synthetic HTTP-process and prior SQL fixtures cleaned; fifteen business tables empty, nine migration records retained. All25 HTTP and20 previous Application children exited. No current/legacy data copied.",
+    "data_origin": "Existing synthetic SQL/HTTP/process fixtures cleaned; fifteen business tables empty, nine migration records retained. All45 child processes exited. Summary application uses synthetic snapshots only.",
     "production_database_accessed": false,
     "catalog_reference_database": "VerificationLegacyCatalog",
     "catalog_reference_schema_status": "MODEL_COLUMNS_PK_PLUS_28_LIVE_UNIQUE_CONSTRAINTS",
     "catalog_verification_ref": "external/as-is-candidates/verification/local-db/catalog-checks.json",
-    "design_boundary": "Schema v9 and product sources unchanged. Actual Kestrel product HTTP host OS kill/restart verified with synthetic identity/current actor/access. Formal sources, packet-level COMMIT loss, post-upload integration and independent acceptance pending.",
+    "design_boundary": "Schema v9 unchanged. Summary application gate/content version verified; summary SQL/HTTP/rendered output, formal sources and independent acceptance pending.",
     "migration_domain_schema_version": 9,
     "migration_domain_schema_sha256": "3C62243DF072CA6C5D54D0FD553D066D98EE5902A2DAFB9B0180182DFF8BB66A",
-    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-09-0011.json"
+    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-10-0001.json"
   },
   "pending_specification_updates": [
     {
