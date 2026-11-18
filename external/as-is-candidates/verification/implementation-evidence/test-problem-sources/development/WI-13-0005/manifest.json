@@ -1,0 +1,47 @@
+{
+  "round_id": "WI-13-0005",
+  "reason": "新增 V13 migration 後，既有測試硬編目前 schema 版本 12 或表數 19；保留調整前完整測試原碼。這些斷言為版本耦合維護，未標記其業務判準錯誤。",
+  "source_commit": "6f7a271ebbf51bc290c7e64089856a0fda249e29",
+  "files": [
+    {
+      "source": "src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs",
+      "snapshot": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0005/SchoolRosterMigrationTests.cs",
+      "sha256": "6ef2028e28b74e1822dd0bfefd319387c5c7d0c06ecf0d0c9bcb18ded196bc86"
+    },
+    {
+      "source": "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs",
+      "snapshot": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0005/ProgressMigrationTests.cs",
+      "sha256": "88cc5671132421f83c3b011cd156dece897c49a36992e83df85dc203ab116854"
+    },
+    {
+      "source": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+      "snapshot": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0005/PreUploadCheckCommandTests.SignatureSubmission.cs",
+      "sha256": "d7b96bb8b231e0555d09739fc69a0adda43fcf4680bdc9dd87de2975462a91f0"
+    },
+    {
+      "source": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+      "snapshot": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0005/SignatureUploadJournalTests.cs",
+      "sha256": "5665f32f090f9e73c09c3c7b06648413605ccb0f08842d3cef541499d4511b08"
+    },
+    {
+      "source": "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+      "snapshot": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0005/BatchJournalMigrationTests.cs",
+      "sha256": "ea39a002eec6313145ef3de55a6127eed81cdac0b63b1e92ad5489ecdd1407da"
+    },
+    {
+      "source": "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+      "snapshot": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0005/SchemaMigrationTests.cs",
+      "sha256": "f7d9fdffa9b13df75eb754ab18aced2b1cbf53d0feebe7ade85fb5a56537bffe"
+    },
+    {
+      "source": "src/verification/tests/IP.Verification.Sql.Tests/SubmissionHistoryMigrationTests.cs",
+      "snapshot": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0005/SubmissionHistoryMigrationTests.cs",
+      "sha256": "8b89a0367112f070fb14a74a925b5f295498a36b800c183b05f25d9d3931854c"
+    },
+    {
+      "source": "src/verification/tests/IP.Verification.Sql.Tests/ConfigUpdateMigrationTests.cs",
+      "snapshot": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0005/ConfigUpdateMigrationTests.cs",
+      "sha256": "7afc818ccd652a3ff652a2553704af8c5805782de6f589767d8cb8512a490f3c"
+    }
+  ]
+}

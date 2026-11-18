@@ -154,7 +154,7 @@ public sealed partial class PreUploadCheckCommandTests
         var prior = await s.F.Scalar("SELECT CONCAT(ScriptHash,SchemaHash) FROM verification.SchemaMigration WHERE Version=10");
         try
         {
-            await s.F.Execute("DROP TABLE verification.UnlockGrant; DROP TABLE verification.SignatureSubmission; DELETE verification.SchemaMigration WHERE Version>=11");
+            await s.F.Execute("DROP TABLE verification.SourceChangePair; DROP TABLE verification.SourceChangeReceipt; DROP TABLE verification.UnlockGrant; DROP TABLE verification.SignatureSubmission; DELETE verification.SchemaMigration WHERE Version>=11");
             await s.F.Execute("""
                 CREATE TRIGGER verification_wi11_submission_ddl_fault ON DATABASE FOR CREATE_TABLE AS
                 BEGIN IF EVENTDATA().value('(/EVENT_INSTANCE/SchemaName)[1]','nvarchar(128)')='verification'
@@ -165,7 +165,7 @@ public sealed partial class PreUploadCheckCommandTests
             Assert.Equal(10, await s.F.Scalar("SELECT MAX(Version) FROM verification.SchemaMigration")); Assert.Equal(before, await s.F.Facts());
         }
         finally { await s.F.Execute("DROP TRIGGER IF EXISTS verification_wi11_submission_ddl_fault ON DATABASE"); await new SchemaMigrator(s.F.Db).ApplyAsync(); }
-        Assert.Equal(12, await s.F.Scalar("SELECT MAX(Version) FROM verification.SchemaMigration"));
+        Assert.Equal(13, await s.F.Scalar("SELECT MAX(Version) FROM verification.SchemaMigration"));
         Assert.Equal(prior, await s.F.Scalar("SELECT CONCAT(ScriptHash,SchemaHash) FROM verification.SchemaMigration WHERE Version=10"));
         Assert.Equal(before, await s.F.Facts()); Assert.Equal(1, await s.F.Count("SignatureUploadAttempt")); Assert.Equal(0, await s.F.Count("SignatureSubmission"));
     }

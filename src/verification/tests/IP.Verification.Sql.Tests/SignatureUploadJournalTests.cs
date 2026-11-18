@@ -108,10 +108,10 @@ public sealed partial class SignatureUploadJournalTests
     {
         await using var f = await Fixture.Create(); var before = await f.SchoolState();
         var ledger = (string)(await f.Scalar("SELECT * FROM verification.SchemaMigration WHERE Version<=9 ORDER BY Version FOR JSON PATH"))!;
-        // Isolated, empty v11/v10 tables only. Reconstruct the exact recorded v9 baseline for forward-upgrade verification.
+        // Isolated later-version tables are empty. Reconstruct the recorded v9 baseline for forward-upgrade verification.
         try
         {
-            await f.Execute("DROP TABLE verification.UnlockGrant; DROP TABLE verification.SignatureSubmission; DROP TABLE verification.SignatureUploadAttempt; DELETE verification.SchemaMigration WHERE Version>=10");
+            await f.Execute("DROP TABLE verification.SourceChangePair; DROP TABLE verification.SourceChangeReceipt; DROP TABLE verification.UnlockGrant; DROP TABLE verification.SignatureSubmission; DROP TABLE verification.SignatureUploadAttempt; DELETE verification.SchemaMigration WHERE Version>=10");
             await f.Execute("""
                 CREATE TRIGGER verification_wi11_ddl_fault ON DATABASE FOR CREATE_TABLE AS
                 BEGIN
@@ -129,7 +129,7 @@ public sealed partial class SignatureUploadJournalTests
             await f.Execute("DROP TRIGGER IF EXISTS verification_wi11_ddl_fault ON DATABASE");
             await new SchemaMigrator(f.Database).ApplyAsync();
         }
-        Assert.Equal(12, await f.Scalar("SELECT MAX(Version) FROM verification.SchemaMigration"));
+        Assert.Equal(13, await f.Scalar("SELECT MAX(Version) FROM verification.SchemaMigration"));
         Assert.Equal(before, await f.SchoolState());
         Assert.Equal(ledger, await f.Scalar("SELECT * FROM verification.SchemaMigration WHERE Version<=9 ORDER BY Version FOR JSON PATH"));
         Assert.Equal(0, await f.Count());

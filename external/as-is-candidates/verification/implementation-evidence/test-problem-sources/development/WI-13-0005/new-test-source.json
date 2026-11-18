@@ -1,0 +1,6 @@
+{
+  "source_path": "src/verification/tests/IP.Verification.Sql.Tests/SourceChangeReceiptMigrationTests.cs",
+  "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0005/SourceChangeReceiptMigrationTests.before-collation-case.cs.txt",
+  "sha256": "7ae9daf00c77fbbe6f51c9e52dc2eab7f76b3410a32e8f8f9aba6cd06ed65d36",
+  "reason": "初版新測試只驗不同文字版本，未覆蓋大小寫差異；補充 BIN2 定序案例前保存完整原碼。此為覆蓋缺口，不推定其他案例有誤。"
+}
