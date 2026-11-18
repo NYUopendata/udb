@@ -17,7 +17,7 @@ namespace IP.Verification.HttpProcessHarness;
 
 // Test-only process. Product Program/controllers/worker run unchanged, with fixture
 // identity/access dependencies. Secrets never appear in argv, events or artifacts.
-internal static class HarnessProgram
+internal static partial class HarnessProgram
 {
     public static async Task<int> Main()
     {
@@ -53,7 +53,7 @@ internal static class HarnessProgram
             || input.Actor.LegacyUserKey is not ("actual-school-user" or "remapped-school-user")
             || input.GrantedChecks is null || input.GrantedChecks.Any(x => x is not ("c1" or "c2"))
             || input.PauseAfterIndex is < 0 or > 1 || input.ActorStatus is not ("Current" or "Inactive" or "Unavailable")
-            || string.IsNullOrWhiteSpace(input.PublicKeyPem) || input.PublicKeyPem.Length > 4096) return false;
+            || !ValidSignature(input) || string.IsNullOrWhiteSpace(input.PublicKeyPem) || input.PublicKeyPem.Length > 4096) return false;
         try { using var key = RSA.Create(); key.ImportFromPem(input.PublicKeyPem); return key.KeySize >= 2048; }
         catch (ArgumentException) { return false; }
         catch (CryptographicException) { return false; }
@@ -78,6 +78,7 @@ internal static class HarnessProgram
                 ["VerificationBatch:Mode"] = "Enabled", ["VerificationBatch:MaximumItems"] = "10",
                 ["VerificationBatchExecution:Mode"] = "Enabled", ["VerificationBatchExecution:MaximumOperationsPerScan"] = "1", ["VerificationBatchExecution:PollIntervalMilliseconds"] = "20"
             }));
+            ConfigureSignatures(builder, input);
             builder.ConfigureServices(services =>
             {
                 services.RemoveAll<IAccessGrantSource>(); services.AddSingleton<IAccessGrantSource>(new FixtureAccess(input));
@@ -109,6 +110,11 @@ internal static class HarnessProgram
                 new(BusinessRole.School, VerificationOperation.ReadBatchOperation, input.Parent, true),
                 new(BusinessRole.School, VerificationOperation.BatchRespondReportChecks, input.Parent, input.ParentActive)
             };
+            if (input.SignatureRoot is not null)
+            {
+                grants.Add(new(BusinessRole.School, VerificationOperation.UploadSignature, input.Parent, input.ParentActive));
+                grants.Add(new(BusinessRole.School, VerificationOperation.ReadSchoolProgress, input.Parent, input.ParentActive));
+            }
             foreach (var check in input.GrantedChecks)
                 grants.Add(new(BusinessRole.School, VerificationOperation.RespondReportCheck, input.Parent + "/reportChecks/" + check, true));
             return Task.FromResult<AccessSnapshot?>(new(actor, true, ["s1"], grants));
@@ -163,5 +169,5 @@ internal static class HarnessProgram
     }
 }
 internal sealed record HttpHarnessRequest(string Parent, VerificationActor Actor, string PublicKeyPem, bool ParentActive,
-    string[] GrantedChecks, int? PauseAfterIndex, bool PauseAfterAdmission, string ActorStatus);
+    string[] GrantedChecks, int? PauseAfterIndex, bool PauseAfterAdmission, string ActorStatus, string? SignatureRoot = null, string? SignaturePause = null);
 internal sealed record HarnessEvent(string Kind, string Value);

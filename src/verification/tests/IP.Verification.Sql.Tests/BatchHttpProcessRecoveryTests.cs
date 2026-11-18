@@ -14,7 +14,7 @@ namespace IP.Verification.Sql.Tests;
 
 public sealed partial class PreUploadCheckCommandTests
 {
-    private sealed record HttpProcessInput(string Parent,VerificationActor Actor,string PublicKeyPem,bool ParentActive,string[] GrantedChecks,int? PauseAfterIndex,bool PauseAfterAdmission,string ActorStatus);
+    private sealed record HttpProcessInput(string Parent,VerificationActor Actor,string PublicKeyPem,bool ParentActive,string[] GrantedChecks,int? PauseAfterIndex,bool PauseAfterAdmission,string ActorStatus,string? SignatureRoot=null,string? SignaturePause=null);
     private static HttpProcessInput HttpInput(BatchFixture f,RSA key,int? pause=null)
         =>new(f.Parent,f.F.Actor with{Issuer="https://identity.example.invalid"},key.ExportSubjectPublicKeyInfoPem(),true,["c1","c2"],pause,false,"Current");
 
@@ -123,6 +123,7 @@ public sealed partial class PreUploadCheckCommandTests
         private readonly Process process;private readonly Task pump;private readonly Task<string> error;private readonly string label;private readonly DateTimeOffset started=DateTimeOffset.UtcNow;
         private readonly TaskCompletionSource<string> first=new(TaskCreationOptions.RunContinuationsAsynchronously);
         public TaskCompletionSource<string> Admitted=new(TaskCreationOptions.RunContinuationsAsynchronously),Committed=new(TaskCreationOptions.RunContinuationsAsynchronously),Resolved=new(TaskCreationOptions.RunContinuationsAsynchronously),GrantsRead=new(TaskCreationOptions.RunContinuationsAsynchronously);
+        public TaskCompletionSource<string> SignatureFileSaved=new(TaskCreationOptions.RunContinuationsAsynchronously),SignatureCommitted=new(TaskCreationOptions.RunContinuationsAsynchronously);
         private bool killed,cleanupKill,disposed;public bool ObservedUncommitted;public string? Address;public int Pid=>process.Id;
         private HttpCrashChild(Process process,string label)
         {
@@ -133,6 +134,8 @@ public sealed partial class PreUploadCheckCommandTests
                     var item=JsonSerializer.Deserialize<HttpHarnessEvent>(line)??throw new InvalidOperationException("Invalid harness event.");
                     if(item.Kind=="ready"){Address=item.Value;first.TrySetResult("ready");}
                     else if(item.Kind is "rejected" or "not-implemented" or "failed")first.TrySetResult(item.Kind);
+                    else if(item.Kind=="signature-file-saved")SignatureFileSaved.TrySetResult(item.Value);
+                    else if(item.Kind=="signature-committed")SignatureCommitted.TrySetResult(item.Value);
                     else if(item.Kind=="admitted")Admitted.TrySetResult(item.Value);
                     else if(item.Kind=="committed")Committed.TrySetResult(item.Value);
                     else if(item.Kind=="resolved")Resolved.TrySetResult(item.Value);
@@ -165,7 +168,7 @@ public sealed partial class PreUploadCheckCommandTests
             if(disposed)return;disposed=true;if(!process.HasExited){process.Kill(entireProcessTree:true);cleanupKill=true;}await process.WaitForExitAsync().WaitAsync(TimeSpan.FromSeconds(20));await error;await pump;
             var directory=Environment.GetEnvironmentVariable("VERIFICATION_HTTP_PROCESS_EVIDENCE_DIR");if(!string.IsNullOrWhiteSpace(directory))
             {
-                Directory.CreateDirectory(directory);var evidence=new{label,pid=process.Id,startedAt=started,finishedAt=DateTimeOffset.UtcNow,ready=Address is not null,loopbackAddress=Address,admissionObserved=Admitted.Task.IsCompletedSuccessfully,itemCommitObserved=Committed.Task.IsCompletedSuccessfully,observedUncommitted=ObservedUncommitted,deliberatelyKilled=killed,cleanupKill,exitCode=process.ExitCode};await File.WriteAllTextAsync(Path.Combine(directory,$"http-process-{process.Id}-{Guid.NewGuid():N}.json"),JsonSerializer.Serialize(evidence));
+                Directory.CreateDirectory(directory);var evidence=new{label,pid=process.Id,startedAt=started,finishedAt=DateTimeOffset.UtcNow,ready=Address is not null,loopbackAddress=Address,admissionObserved=Admitted.Task.IsCompletedSuccessfully,itemCommitObserved=Committed.Task.IsCompletedSuccessfully,observedUncommitted=ObservedUncommitted,signatureFileSaved=SignatureFileSaved.Task.IsCompletedSuccessfully,signatureCommitted=SignatureCommitted.Task.IsCompletedSuccessfully,deliberatelyKilled=killed,cleanupKill,exitCode=process.ExitCode};await File.WriteAllTextAsync(Path.Combine(directory,$"http-process-{process.Id}-{Guid.NewGuid():N}.json"),JsonSerializer.Serialize(evidence));
             }
             process.Dispose();
         }

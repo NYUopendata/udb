@@ -1,0 +1,1297 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-11-0010",
+  "recorded_at": "2026-11-18T15:37:47.028098+00:00",
+  "evidence_level": "PRODUCT_KESTREL_HTTP_ISOLATED_SQL_PRIVATE_FILES_PROCESS_KILL_AND_RESTART",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/signature-upload-process-verification.md",
+      "sha256": "c0614e69223c9e637f1011422eb2a58ed566fca6f7cfbce9b2783628d089e381"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.HttpProcessHarness/Program.cs",
+      "sha256": "61414d9bd5ecff140ff296a01babc77a0897d9a7db67f78b2052aeb369a4af34"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.HttpProcessHarness/SignatureUploadHarness.cs",
+      "sha256": "7a3508bf952d05e34e7e2b1b29781f1ea86267b5f3bd03d774f28cbb6beab0bc"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchHttpProcessRecoveryTests.cs",
+      "sha256": "6814186603d87dc3675f14539edc2a7e9eb14fe1bba83c0ead50eb8d1aa80e90"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadProcess.cs",
+      "sha256": "752df435b40f9a63727232ba52bf60eefe3b26fd192b4fbed12c48a5b7a8639c"
+    },
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0010/PreUploadCheckCommandTests.SignatureUploadProcess.before-continue-fix.cs",
+      "sha256": "0fdbd44e8ff095aea965003101eaafea84db7359699f1c865ab8a635f93dcd76"
+    },
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0010/PreUploadCheckCommandTests.SignatureUploadProcess.before-count-fix.cs",
+      "sha256": "4fd163d6040411d234f602c7db7bc936c4a5cd2c84fab35671c2c8f935b63647"
+    },
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0010/README.md",
+      "sha256": "8985c7f7d60addee6b9020ce2fc77501177dd851fb14c133c581ec885888c46a"
+    },
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0010/SignatureUploadHarness.before-options-fix.cs",
+      "sha256": "ded1bf09f8609da8e7229da28a1ace92c0cf5baeb8f693d776b7f223bd5b19ab"
+    }
+  ],
+  "behavior_red": {
+    "status": "NOT_APPLICABLE_VERIFICATION_ONLY",
+    "reason": "No new product behavior; three new integration scenarios verify existing delivered code. Development configuration/compile/transport failures are recorded separately, not presented as business RED."
+  },
+  "focused_green": {
+    "command": "VERIFICATION_HTTP_PROCESS_EVIDENCE_DIR=/tmp/verification-wi11-0010-http-process-focused-corrected DOTNET_USE_POLLING_FILE_WATCHER=1 python3 /tmp/verification-wi11-0010-filtered-sql.py --results-directory /tmp/verification-wi11-0010-focused-corrected",
+    "runner_source": "# Retain the repository's container/target/credential guards; only narrow the test selection.\nimport importlib.util,subprocess\nfrom pathlib import Path\np=Path('src/verification/tools/run_sql_tests.py').resolve()\nspec=importlib.util.spec_from_file_location('guarded_sql_runner',p);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)\nrun=subprocess.run\ndef filtered(args,**kwargs):\n if args[:2]==['dotnet','test']:args=args+['--filter','FullyQualifiedName~PreUploadCheckCommandTests.UploadProcess_']\n return run(args,**kwargs)\nm.subprocess.run=filtered\nraise SystemExit(m.main())\n",
+    "exit_code": 0,
+    "counters": {
+      "total": 3,
+      "executed": 3,
+      "passed": 3,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadProcess_kill_after_sql_commit_before_response_replays_original_submission_without_new_effects",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadProcess_kestrel_rejects_known_and_chunked_oversize_bodies_but_accepts_legacy_group_boundary",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadProcess_kill_after_first_blob_restarts_with_original_manifest_and_completes_exactly_once",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ]
+  },
+  "verification_commands": [
+    {
+      "label": "build",
+      "command": [
+        "dotnet",
+        "build",
+        "src/verification/Verification.slnx",
+        "--nologo"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "sql-build",
+      "command": [
+        "dotnet",
+        "build",
+        "src/verification/Verification.Sql.slnx",
+        "--nologo"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "general",
+      "command": [
+        "dotnet",
+        "test",
+        "src/verification/Verification.slnx",
+        "--no-build",
+        "--nologo",
+        "--logger",
+        "trx;LogFileName=api.trx",
+        "--results-directory",
+        "/tmp/verification-wi11-0010-green"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "sql",
+      "command": [
+        "python3",
+        "src/verification/tools/run_sql_tests.py",
+        "--results-directory",
+        "/tmp/verification-wi11-0010-sql-green"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "builds": [
+    {
+      "solution": "Verification.slnx",
+      "warnings": 0,
+      "errors": 0,
+      "exit_code": 0
+    },
+    {
+      "solution": "Verification.Sql.slnx",
+      "warnings": 0,
+      "errors": 0,
+      "exit_code": 0
+    }
+  ],
+  "general_green": {
+    "exit_code": 0,
+    "counters": {
+      "total": 1914,
+      "executed": 1914,
+      "passed": 1914,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "case_set_unchanged": true
+  },
+  "sql_green": {
+    "exit_code": 0,
+    "counters": {
+      "total": 934,
+      "executed": 934,
+      "passed": 934,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadProcess_kill_after_sql_commit_before_response_replays_original_submission_without_new_effects",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadProcess_kestrel_rejects_known_and_chunked_oversize_bodies_but_accepts_legacy_group_boundary",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadProcess_kill_after_first_blob_restarts_with_original_manifest_and_completes_exactly_once",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ],
+    "previous_case_set_unchanged": true
+  },
+  "signature_process_evidence": [
+    {
+      "label": "signature-first-file-kill",
+      "pid": 1461662,
+      "startedAt": "2026-11-18T15:34:57.7003239+00:00",
+      "finishedAt": "2026-11-18T15:34:58.6828847+00:00",
+      "ready": true,
+      "loopbackAddress": "http://127.0.0.1:38637",
+      "admissionObserved": false,
+      "itemCommitObserved": false,
+      "observedUncommitted": false,
+      "signatureFileSaved": true,
+      "signatureCommitted": false,
+      "deliberatelyKilled": true,
+      "cleanupKill": false,
+      "exitCode": 137
+    },
+    {
+      "label": "signature-committed-restart",
+      "pid": 1465668,
+      "startedAt": "2026-11-18T15:35:42.1322943+00:00",
+      "finishedAt": "2026-11-18T15:35:42.9505874+00:00",
+      "ready": true,
+      "loopbackAddress": "http://127.0.0.1:37671",
+      "admissionObserved": false,
+      "itemCommitObserved": false,
+      "observedUncommitted": false,
+      "signatureFileSaved": false,
+      "signatureCommitted": false,
+      "deliberatelyKilled": false,
+      "cleanupKill": false,
+      "exitCode": 0
+    },
+    {
+      "label": "signature-committed-kill",
+      "pid": 1465612,
+      "startedAt": "2026-11-18T15:35:41.1920807+00:00",
+      "finishedAt": "2026-11-18T15:35:42.1316825+00:00",
+      "ready": true,
+      "loopbackAddress": "http://127.0.0.1:40163",
+      "admissionObserved": false,
+      "itemCommitObserved": false,
+      "observedUncommitted": false,
+      "signatureFileSaved": false,
+      "signatureCommitted": true,
+      "deliberatelyKilled": true,
+      "cleanupKill": false,
+      "exitCode": 137
+    },
+    {
+      "label": "signature-first-file-restart",
+      "pid": 1461716,
+      "startedAt": "2026-11-18T15:34:58.6835857+00:00",
+      "finishedAt": "2026-11-18T15:34:59.5875154+00:00",
+      "ready": true,
+      "loopbackAddress": "http://127.0.0.1:41271",
+      "admissionObserved": false,
+      "itemCommitObserved": false,
+      "observedUncommitted": false,
+      "signatureFileSaved": false,
+      "signatureCommitted": false,
+      "deliberatelyKilled": false,
+      "cleanupKill": false,
+      "exitCode": 0
+    },
+    {
+      "label": "signature-transport",
+      "pid": 1461444,
+      "startedAt": "2026-11-18T15:34:54.8503802+00:00",
+      "finishedAt": "2026-11-18T15:34:55.8829756+00:00",
+      "ready": true,
+      "loopbackAddress": "http://127.0.0.1:38115",
+      "admissionObserved": false,
+      "itemCommitObserved": false,
+      "observedUncommitted": false,
+      "signatureFileSaved": false,
+      "signatureCommitted": false,
+      "deliberatelyKilled": false,
+      "cleanupKill": false,
+      "exitCode": 0
+    }
+  ],
+  "process_regression": {
+    "http_records": 30,
+    "http_deliberate_kills": 11,
+    "application_records": 20,
+    "application_deliberate_kills": 8,
+    "cleanup_kills": 0,
+    "remaining_processes": 0,
+    "existing_batch_http_case_labels_unchanged": true,
+    "all_http_records": [
+      {
+        "label": "competing-a",
+        "pid": 1465406,
+        "startedAt": "2026-11-18T15:35:38.736686+00:00",
+        "finishedAt": "2026-11-18T15:35:40.0569315+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:37391",
+        "admissionObserved": false,
+        "itemCommitObserved": false,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0
+      },
+      {
+        "label": "final-restart",
+        "pid": 1466543,
+        "startedAt": "2026-11-18T15:35:54.939886+00:00",
+        "finishedAt": "2026-11-18T15:35:55.8252647+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:41557",
+        "admissionObserved": false,
+        "itemCommitObserved": false,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0
+      },
+      {
+        "label": "admission-kill",
+        "pid": 1465937,
+        "startedAt": "2026-11-18T15:35:45.2914656+00:00",
+        "finishedAt": "2026-11-18T15:35:46.1354747+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:39225",
+        "admissionObserved": true,
+        "itemCommitObserved": false,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": true,
+        "cleanupKill": false,
+        "exitCode": 137
+      },
+      {
+        "label": "uncommitted-restart",
+        "pid": 1466270,
+        "startedAt": "2026-11-18T15:35:49.919341+00:00",
+        "finishedAt": "2026-11-18T15:35:50.7424692+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:34479",
+        "admissionObserved": false,
+        "itemCommitObserved": false,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0
+      },
+      {
+        "label": "partial-remap-kill",
+        "pid": 1452239,
+        "startedAt": "2026-11-18T15:34:17.7209329+00:00",
+        "finishedAt": "2026-11-18T15:34:18.6855004+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:36231",
+        "admissionObserved": false,
+        "itemCommitObserved": true,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": true,
+        "cleanupKill": false,
+        "exitCode": 137
+      },
+      {
+        "label": "identity-Inactive",
+        "pid": 1463991,
+        "startedAt": "2026-11-18T15:35:18.5950808+00:00",
+        "finishedAt": "2026-11-18T15:35:19.4526589+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:35125",
+        "admissionObserved": false,
+        "itemCommitObserved": false,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0
+      },
+      {
+        "label": "signature-first-file-kill",
+        "pid": 1461662,
+        "startedAt": "2026-11-18T15:34:57.7003239+00:00",
+        "finishedAt": "2026-11-18T15:34:58.6828847+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:38637",
+        "admissionObserved": false,
+        "itemCommitObserved": false,
+        "observedUncommitted": false,
+        "signatureFileSaved": true,
+        "signatureCommitted": false,
+        "deliberatelyKilled": true,
+        "cleanupKill": false,
+        "exitCode": 137
+      },
+      {
+        "label": "uncommitted-kill",
+        "pid": 1466168,
+        "startedAt": "2026-11-18T15:35:48.9368999+00:00",
+        "finishedAt": "2026-11-18T15:35:49.9085902+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:36081",
+        "admissionObserved": false,
+        "itemCommitObserved": false,
+        "observedUncommitted": true,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": true,
+        "cleanupKill": false,
+        "exitCode": 137
+      },
+      {
+        "label": "guard-gate",
+        "pid": 1451087,
+        "startedAt": "2026-11-18T15:34:12.4840627+00:00",
+        "finishedAt": "2026-11-18T15:34:12.5675618+00:00",
+        "ready": false,
+        "loopbackAddress": null,
+        "admissionObserved": false,
+        "itemCommitObserved": false,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 3
+      },
+      {
+        "label": "identity-restart-Inactive",
+        "pid": 1464093,
+        "startedAt": "2026-11-18T15:35:19.4534673+00:00",
+        "finishedAt": "2026-11-18T15:35:20.2496899+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:44553",
+        "admissionObserved": false,
+        "itemCommitObserved": false,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0
+      },
+      {
+        "label": "signature-committed-restart",
+        "pid": 1465668,
+        "startedAt": "2026-11-18T15:35:42.1322943+00:00",
+        "finishedAt": "2026-11-18T15:35:42.9505874+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:37671",
+        "admissionObserved": false,
+        "itemCommitObserved": false,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0
+      },
+      {
+        "label": "partial-deadline-kill",
+        "pid": 1452519,
+        "startedAt": "2026-11-18T15:34:22.0157817+00:00",
+        "finishedAt": "2026-11-18T15:34:22.9341883+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:44747",
+        "admissionObserved": false,
+        "itemCommitObserved": true,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": true,
+        "cleanupKill": false,
+        "exitCode": 137
+      },
+      {
+        "label": "competing-b",
+        "pid": 1465447,
+        "startedAt": "2026-11-18T15:35:39.2515725+00:00",
+        "finishedAt": "2026-11-18T15:35:40.0570917+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:36257",
+        "admissionObserved": false,
+        "itemCommitObserved": false,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0
+      },
+      {
+        "label": "partial-restart-deadline",
+        "pid": 1452793,
+        "startedAt": "2026-11-18T15:34:22.9488143+00:00",
+        "finishedAt": "2026-11-18T15:34:23.7563441+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:34553",
+        "admissionObserved": false,
+        "itemCommitObserved": false,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0
+      },
+      {
+        "label": "competing-kill",
+        "pid": 1465328,
+        "startedAt": "2026-11-18T15:35:37.7729951+00:00",
+        "finishedAt": "2026-11-18T15:35:38.7295959+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:46865",
+        "admissionObserved": false,
+        "itemCommitObserved": true,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": true,
+        "cleanupKill": false,
+        "exitCode": 137
+      },
+      {
+        "label": "final-kill",
+        "pid": 1466460,
+        "startedAt": "2026-11-18T15:35:53.9673566+00:00",
+        "finishedAt": "2026-11-18T15:35:54.9273256+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:46333",
+        "admissionObserved": false,
+        "itemCommitObserved": true,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": true,
+        "cleanupKill": false,
+        "exitCode": 137
+      },
+      {
+        "label": "partial-parent-grant-kill",
+        "pid": 1451734,
+        "startedAt": "2026-11-18T15:34:13.2846981+00:00",
+        "finishedAt": "2026-11-18T15:34:14.4493557+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:42039",
+        "admissionObserved": false,
+        "itemCommitObserved": true,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": true,
+        "cleanupKill": false,
+        "exitCode": 137
+      },
+      {
+        "label": "partial-item-grant-kill",
+        "pid": 1452124,
+        "startedAt": "2026-11-18T15:34:15.7605893+00:00",
+        "finishedAt": "2026-11-18T15:34:16.7620887+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:32931",
+        "admissionObserved": false,
+        "itemCommitObserved": true,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": true,
+        "cleanupKill": false,
+        "exitCode": 137
+      },
+      {
+        "label": "partial-restart-resume",
+        "pid": 1452454,
+        "startedAt": "2026-11-18T15:34:20.9377981+00:00",
+        "finishedAt": "2026-11-18T15:34:21.7037954+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:46205",
+        "admissionObserved": false,
+        "itemCommitObserved": false,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0
+      },
+      {
+        "label": "signature-committed-kill",
+        "pid": 1465612,
+        "startedAt": "2026-11-18T15:35:41.1920807+00:00",
+        "finishedAt": "2026-11-18T15:35:42.1316825+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:40163",
+        "admissionObserved": false,
+        "itemCommitObserved": false,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": true,
+        "deliberatelyKilled": true,
+        "cleanupKill": false,
+        "exitCode": 137
+      },
+      {
+        "label": "identity-Unavailable",
+        "pid": 1464142,
+        "startedAt": "2026-11-18T15:35:20.3441062+00:00",
+        "finishedAt": "2026-11-18T15:35:21.1838398+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:43935",
+        "admissionObserved": false,
+        "itemCommitObserved": false,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0
+      },
+      {
+        "label": "guard-scope",
+        "pid": 1451394,
+        "startedAt": "2026-11-18T15:34:13.0157724+00:00",
+        "finishedAt": "2026-11-18T15:34:13.096674+00:00",
+        "ready": false,
+        "loopbackAddress": null,
+        "admissionObserved": false,
+        "itemCommitObserved": false,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 3
+      },
+      {
+        "label": "partial-resume-kill",
+        "pid": 1452404,
+        "startedAt": "2026-11-18T15:34:19.9888138+00:00",
+        "finishedAt": "2026-11-18T15:34:20.9257053+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:34213",
+        "admissionObserved": false,
+        "itemCommitObserved": true,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": true,
+        "cleanupKill": false,
+        "exitCode": 137
+      },
+      {
+        "label": "signature-first-file-restart",
+        "pid": 1461716,
+        "startedAt": "2026-11-18T15:34:58.6835857+00:00",
+        "finishedAt": "2026-11-18T15:34:59.5875154+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:41271",
+        "admissionObserved": false,
+        "itemCommitObserved": false,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0
+      },
+      {
+        "label": "partial-restart-remap",
+        "pid": 1452293,
+        "startedAt": "2026-11-18T15:34:18.698175+00:00",
+        "finishedAt": "2026-11-18T15:34:19.4714838+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:34825",
+        "admissionObserved": false,
+        "itemCommitObserved": false,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0
+      },
+      {
+        "label": "partial-restart-parent-grant",
+        "pid": 1452045,
+        "startedAt": "2026-11-18T15:34:14.4573394+00:00",
+        "finishedAt": "2026-11-18T15:34:15.3133096+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:36275",
+        "admissionObserved": false,
+        "itemCommitObserved": false,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0
+      },
+      {
+        "label": "identity-restart-Unavailable",
+        "pid": 1464183,
+        "startedAt": "2026-11-18T15:35:21.1846536+00:00",
+        "finishedAt": "2026-11-18T15:35:21.9290851+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:35515",
+        "admissionObserved": false,
+        "itemCommitObserved": false,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0
+      },
+      {
+        "label": "signature-transport",
+        "pid": 1461444,
+        "startedAt": "2026-11-18T15:34:54.8503802+00:00",
+        "finishedAt": "2026-11-18T15:34:55.8829756+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:38115",
+        "admissionObserved": false,
+        "itemCommitObserved": false,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0
+      },
+      {
+        "label": "partial-restart-item-grant",
+        "pid": 1452174,
+        "startedAt": "2026-11-18T15:34:16.7739872+00:00",
+        "finishedAt": "2026-11-18T15:34:17.5410736+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:42467",
+        "admissionObserved": false,
+        "itemCommitObserved": false,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0
+      },
+      {
+        "label": "admission-restart",
+        "pid": 1465984,
+        "startedAt": "2026-11-18T15:35:46.1361056+00:00",
+        "finishedAt": "2026-11-18T15:35:46.9576195+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:33155",
+        "admissionObserved": false,
+        "itemCommitObserved": false,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0
+      }
+    ],
+    "all_application_records": [
+      {
+        "label": "concurrent-restart-a",
+        "pid": 1464738,
+        "startedAt": "2026-11-18T15:35:30.6277583+00:00",
+        "finishedAt": "2026-11-18T15:35:31.3825506+00:00",
+        "ready": true,
+        "committedIndex": null,
+        "observedUncommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0,
+        "outcome": "Finished"
+      },
+      {
+        "label": "final-restart",
+        "pid": 1466093,
+        "startedAt": "2026-11-18T15:35:47.6710019+00:00",
+        "finishedAt": "2026-11-18T15:35:48.1127617+00:00",
+        "ready": true,
+        "committedIndex": null,
+        "observedUncommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0,
+        "outcome": "Finished"
+      },
+      {
+        "label": "guard-gate",
+        "pid": 1462912,
+        "startedAt": "2026-11-18T15:35:07.6002212+00:00",
+        "finishedAt": "2026-11-18T15:35:07.6790671+00:00",
+        "ready": false,
+        "committedIndex": null,
+        "observedUncommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 3,
+        "outcome": null
+      },
+      {
+        "label": "partial-item-grant-kill",
+        "pid": 1460558,
+        "startedAt": "2026-11-18T15:34:43.8052326+00:00",
+        "finishedAt": "2026-11-18T15:34:44.4222017+00:00",
+        "ready": true,
+        "committedIndex": 0,
+        "observedUncommitted": false,
+        "deliberatelyKilled": true,
+        "cleanupKill": false,
+        "exitCode": 137,
+        "outcome": null
+      },
+      {
+        "label": "partial-restart-parent-grant",
+        "pid": 1460358,
+        "startedAt": "2026-11-18T15:34:41.1480906+00:00",
+        "finishedAt": "2026-11-18T15:34:41.4999282+00:00",
+        "ready": true,
+        "committedIndex": null,
+        "observedUncommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0,
+        "outcome": "Denied"
+      },
+      {
+        "label": "partial-resume-kill",
+        "pid": 1460473,
+        "startedAt": "2026-11-18T15:34:42.6708639+00:00",
+        "finishedAt": "2026-11-18T15:34:43.2848471+00:00",
+        "ready": true,
+        "committedIndex": 0,
+        "observedUncommitted": false,
+        "deliberatelyKilled": true,
+        "cleanupKill": false,
+        "exitCode": 137,
+        "outcome": null
+      },
+      {
+        "label": "concurrent-kill",
+        "pid": 1464695,
+        "startedAt": "2026-11-18T15:35:29.9949833+00:00",
+        "finishedAt": "2026-11-18T15:35:30.6159145+00:00",
+        "ready": true,
+        "committedIndex": 0,
+        "observedUncommitted": false,
+        "deliberatelyKilled": true,
+        "cleanupKill": false,
+        "exitCode": 137,
+        "outcome": null
+      },
+      {
+        "label": "partial-restart-item-grant",
+        "pid": 1460627,
+        "startedAt": "2026-11-18T15:34:44.4346217+00:00",
+        "finishedAt": "2026-11-18T15:34:44.9143348+00:00",
+        "ready": true,
+        "committedIndex": null,
+        "observedUncommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0,
+        "outcome": "Finished"
+      },
+      {
+        "label": "final-commit-kill",
+        "pid": 1466032,
+        "startedAt": "2026-11-18T15:35:47.0203319+00:00",
+        "finishedAt": "2026-11-18T15:35:47.6564673+00:00",
+        "ready": true,
+        "committedIndex": 0,
+        "observedUncommitted": false,
+        "deliberatelyKilled": true,
+        "cleanupKill": false,
+        "exitCode": 137,
+        "outcome": null
+      },
+      {
+        "label": "uncommitted-kill",
+        "pid": 1465812,
+        "startedAt": "2026-11-18T15:35:43.932708+00:00",
+        "finishedAt": "2026-11-18T15:35:44.5308546+00:00",
+        "ready": true,
+        "committedIndex": null,
+        "observedUncommitted": true,
+        "deliberatelyKilled": true,
+        "cleanupKill": false,
+        "exitCode": 137,
+        "outcome": null
+      },
+      {
+        "label": "partial-parent-grant-kill",
+        "pid": 1460317,
+        "startedAt": "2026-11-18T15:34:40.5006049+00:00",
+        "finishedAt": "2026-11-18T15:34:41.1308369+00:00",
+        "ready": true,
+        "committedIndex": 0,
+        "observedUncommitted": false,
+        "deliberatelyKilled": true,
+        "cleanupKill": false,
+        "exitCode": 137,
+        "outcome": null
+      },
+      {
+        "label": "partial-deadline-kill",
+        "pid": 1460395,
+        "startedAt": "2026-11-18T15:34:41.5394826+00:00",
+        "finishedAt": "2026-11-18T15:34:42.1558971+00:00",
+        "ready": true,
+        "committedIndex": 0,
+        "observedUncommitted": false,
+        "deliberatelyKilled": true,
+        "cleanupKill": false,
+        "exitCode": 137,
+        "outcome": null
+      },
+      {
+        "label": "corrupt-kill",
+        "pid": 1463357,
+        "startedAt": "2026-11-18T15:35:09.6068931+00:00",
+        "finishedAt": "2026-11-18T15:35:10.2274511+00:00",
+        "ready": true,
+        "committedIndex": 0,
+        "observedUncommitted": false,
+        "deliberatelyKilled": true,
+        "cleanupKill": false,
+        "exitCode": 137,
+        "outcome": null
+      },
+      {
+        "label": "unknown-running",
+        "pid": 1464844,
+        "startedAt": "2026-11-18T15:35:31.6023162+00:00",
+        "finishedAt": "2026-11-18T15:35:32.0709478+00:00",
+        "ready": true,
+        "committedIndex": null,
+        "observedUncommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0,
+        "outcome": "Pending"
+      },
+      {
+        "label": "corrupt-restart",
+        "pid": 1463388,
+        "startedAt": "2026-11-18T15:35:10.2442209+00:00",
+        "finishedAt": "2026-11-18T15:35:10.6604557+00:00",
+        "ready": true,
+        "committedIndex": null,
+        "observedUncommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0,
+        "outcome": "DataUnavailable"
+      },
+      {
+        "label": "partial-restart-resume",
+        "pid": 1460510,
+        "startedAt": "2026-11-18T15:34:43.2966417+00:00",
+        "finishedAt": "2026-11-18T15:34:43.7657328+00:00",
+        "ready": true,
+        "committedIndex": null,
+        "observedUncommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0,
+        "outcome": "Finished"
+      },
+      {
+        "label": "guard-scope",
+        "pid": 1463018,
+        "startedAt": "2026-11-18T15:35:07.7208683+00:00",
+        "finishedAt": "2026-11-18T15:35:07.7951286+00:00",
+        "ready": false,
+        "committedIndex": null,
+        "observedUncommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 3,
+        "outcome": null
+      },
+      {
+        "label": "uncommitted-restart",
+        "pid": 1465865,
+        "startedAt": "2026-11-18T15:35:44.5419632+00:00",
+        "finishedAt": "2026-11-18T15:35:45.0189966+00:00",
+        "ready": true,
+        "committedIndex": null,
+        "observedUncommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0,
+        "outcome": "Finished"
+      },
+      {
+        "label": "concurrent-restart-b",
+        "pid": 1464754,
+        "startedAt": "2026-11-18T15:35:30.9673033+00:00",
+        "finishedAt": "2026-11-18T15:35:31.3824013+00:00",
+        "ready": true,
+        "committedIndex": null,
+        "observedUncommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0,
+        "outcome": "Finished"
+      },
+      {
+        "label": "partial-restart-deadline",
+        "pid": 1460432,
+        "startedAt": "2026-11-18T15:34:42.1687378+00:00",
+        "finishedAt": "2026-11-18T15:34:42.6300995+00:00",
+        "ready": true,
+        "committedIndex": null,
+        "observedUncommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0,
+        "outcome": "Finished"
+      }
+    ]
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "AuditEvent": 0,
+      "BatchRespondItem": 0,
+      "BatchRespondOperation": 0,
+      "CheckResponseHistory": 0,
+      "IdempotencyRecord": 0,
+      "PeriodSchoolRoster": 0,
+      "PeriodSchoolRosterMember": 0,
+      "PeriodSchoolRosterRevision": 0,
+      "ReportCheck": 0,
+      "ReportConfig": 0,
+      "SchemaMigration": 11,
+      "SchoolApplicabilityMember": 0,
+      "SchoolApplicabilityRevision": 0,
+      "SchoolSignatureEvidence": 0,
+      "SchoolVerification": 0,
+      "SignatureSubmission": 0,
+      "SignatureUploadAttempt": 0,
+      "VerificationStage": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      },
+      {
+        "version": 5,
+        "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+        "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+      },
+      {
+        "version": 6,
+        "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+        "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+      },
+      {
+        "version": 7,
+        "script_sha256": "E6E066BC86C013C9FF0205733B381CC34A9AF5FBA9D537B18056F09A5992CFCB",
+        "schema_sha256": "9337E5FA8B9DEDDB20EFA64FA484E8943D987A2E4ABBE04FB93D494571356390"
+      },
+      {
+        "version": 8,
+        "script_sha256": "F55EE80067ACBA43E48B709ECF6E7054101BC4D2CD74CDDDB6EAAD8EB1BD902A",
+        "schema_sha256": "2044DA4D64D7237035B0BD1CE0B6CA786DCAB504140E7AFDBD929E90B2149CB0"
+      },
+      {
+        "version": 9,
+        "script_sha256": "33F37E5A2C1C39C07C6869453B17D7801ED1BB19E000887DE3680E7A64A1D9F8",
+        "schema_sha256": "3C62243DF072CA6C5D54D0FD553D066D98EE5902A2DAFB9B0180182DFF8BB66A"
+      },
+      {
+        "version": 10,
+        "script_sha256": "300F1AEA274C4E1A115049BDF27C9352BBC0B6E7479677D62E5B09DA9CF18F2F",
+        "schema_sha256": "E891828E230687E950EB4A4835E26C326B90BD5A2D0CE8EA5952067E5B22789C"
+      },
+      {
+        "version": 11,
+        "script_sha256": "2E40E1F786B5EF25169A2DD8F5CCD54A92A76E02BD6E7DA8C00FE6935767D86A",
+        "schema_sha256": "B9EF0E592C9243F248FD23A606F42CA32CD960F5CF38CD9D513FB2234B7F8F87"
+      }
+    ]
+  },
+  "test_problem_archive": {
+    "status": "PASS",
+    "original_files": 3,
+    "issues": 13,
+    "methods": 9,
+    "patches": 2,
+    "source_commit": "2f7b9e012f521818b744ea7e19c3ca339f7b61e3",
+    "verification_scope": "archive integrity and reconstruction; not historical test execution"
+  },
+  "test_development_diagnostics": {
+    "snapshots": [
+      {
+        "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0010/PreUploadCheckCommandTests.SignatureUploadProcess.before-continue-fix.cs",
+        "sha256": "0fdbd44e8ff095aea965003101eaafea84db7359699f1c865ab8a635f93dcd76"
+      },
+      {
+        "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0010/PreUploadCheckCommandTests.SignatureUploadProcess.before-count-fix.cs",
+        "sha256": "4fd163d6040411d234f602c7db7bc936c4a5cd2c84fab35671c2c8f935b63647"
+      },
+      {
+        "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0010/SignatureUploadHarness.before-options-fix.cs",
+        "sha256": "ded1bf09f8609da8e7229da28a1ace92c0cf5baeb8f693d776b7f223bd5b19ab"
+      }
+    ],
+    "diagnosis": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0010/README.md",
+    "static_options_issue": "Disabled and MaxSnapshotAgeSeconds were not valid existing option names; fixed before execution.",
+    "initial_build": {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 1,
+      "diagnostic": "CS1061: IReadOnlyList<ReservedSignatureFile> has no Length; use Count.",
+      "warnings": 0,
+      "errors": 1
+    },
+    "initial_focused": {
+      "exit_code": 1,
+      "counters": {
+        "total": 3,
+        "executed": 3,
+        "passed": 2,
+        "failed": 1,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "cases": [
+        {
+          "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadProcess_kestrel_rejects_known_and_chunked_oversize_bodies_but_accepts_legacy_group_boundary",
+          "outcome": "Failed",
+          "error": "System.Net.Http.HttpRequestException : Error while copying content to a stream.\n---- System.IO.IOException : Unable to write data to the transport connection: Broken pipe.\n-------- System.Net.Sockets.SocketException : Broken pipe"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadProcess_kill_after_sql_commit_before_response_replays_original_submission_without_new_effects",
+          "outcome": "Passed",
+          "error": ""
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadProcess_kill_after_first_blob_restarts_with_original_manifest_and_completes_exactly_once",
+          "outcome": "Passed",
+          "error": ""
+        }
+      ]
+    },
+    "initial_process_evidence": [
+      {
+        "label": "signature-first-file-kill",
+        "pid": 1434499,
+        "startedAt": "2026-11-18T15:31:54.9357212+00:00",
+        "finishedAt": "2026-11-18T15:31:55.9861532+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:38511",
+        "admissionObserved": false,
+        "itemCommitObserved": false,
+        "observedUncommitted": false,
+        "signatureFileSaved": true,
+        "signatureCommitted": false,
+        "deliberatelyKilled": true,
+        "cleanupKill": false,
+        "exitCode": 137
+      },
+      {
+        "label": "signature-first-file-restart",
+        "pid": 1434535,
+        "startedAt": "2026-11-18T15:31:55.9870783+00:00",
+        "finishedAt": "2026-11-18T15:31:56.8734539+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:45771",
+        "admissionObserved": false,
+        "itemCommitObserved": false,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0
+      },
+      {
+        "label": "signature-transport",
+        "pid": 1434422,
+        "startedAt": "2026-11-18T15:31:53.8009907+00:00",
+        "finishedAt": "2026-11-18T15:31:54.6547073+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:46745",
+        "admissionObserved": false,
+        "itemCommitObserved": false,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": true,
+        "exitCode": 137
+      },
+      {
+        "label": "signature-committed-restart",
+        "pid": 1434678,
+        "startedAt": "2026-11-18T15:31:57.9223332+00:00",
+        "finishedAt": "2026-11-18T15:31:58.6826403+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:45465",
+        "admissionObserved": false,
+        "itemCommitObserved": false,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0
+      },
+      {
+        "label": "signature-committed-kill",
+        "pid": 1434610,
+        "startedAt": "2026-11-18T15:31:57.0565483+00:00",
+        "finishedAt": "2026-11-18T15:31:57.9215704+00:00",
+        "ready": true,
+        "loopbackAddress": "http://127.0.0.1:45103",
+        "admissionObserved": false,
+        "itemCommitObserved": false,
+        "observedUncommitted": false,
+        "signatureFileSaved": false,
+        "signatureCommitted": true,
+        "deliberatelyKilled": true,
+        "cleanupKill": false,
+        "exitCode": 137
+      }
+    ],
+    "scope": "Original full source preserved before each correction. No ignored tests or relaxed product limits."
+  },
+  "documents": {
+    "specification_hashes": 9,
+    "specification_changed": false,
+    "local_links": 3
+  },
+  "limitations": [
+    "Real loopback Kestrel TCP/HTTP1.1 and isolated SQL/private files verified through product Program/controllers/application. JWT/session/grants remain synthetic, not formal IdentityServer acceptance.",
+    "Two intentional OS process kills: first blob saved and final SQL commit before response; same requestId recovers original manifest or receipt with exactly one effective submission. No claim of power-loss, SQL crash, mid-file-write or every interruption point.",
+    "Known oversized Content-Length uses Expect:100-continue; uncoordinated HttpClient sending produced Broken pipe in initial test, preserved as a limitation. Chunked unknown length still tests real413 without the handshake.",
+    "No product or schema changes. No history retention/read authority, WI12 unlock policy, production storage/load or publishing is introduced. Formal AC03/09/23 and independent review remain incomplete; WI11 PARTIAL."
+  ],
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_database_accessed": false,
+  "container_database_accessed": true,
+  "push_performed": false
+}
