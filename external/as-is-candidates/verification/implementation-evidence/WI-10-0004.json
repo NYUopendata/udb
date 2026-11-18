@@ -1,0 +1,436 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-10-0004",
+  "recorded_at": "2026-11-18T12:16:07.878618+00:00",
+  "evidence_level": "TARGETED_TEST_REFINEMENT_WITH_MUTATION_DETECTION_AND_GENERAL_REGRESSION",
+  "baseline_commit": "6d02224a9bdf14a069aa28244d636c6a886a1185",
+  "source_hashes": [
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckApiTests.cs",
+      "sha256": "0b8b823693c1b1e1f3c41acc8e352ea5b598d52beb216dd6666dc61711d99901"
+    },
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/test-refinement-report-check.md",
+      "sha256": "64fdb580ead49c68a5742efcb74c428bdba28252316987f1fc3de872add28784"
+    }
+  ],
+  "refinement": {
+    "audit_ref": "external/as-is-candidates/verification/implementation-evidence/test-audit-general.md",
+    "mapping_ref": "external/as-is-candidates/verification/implementation-evidence/test-refinement-report-check.md",
+    "scope": "T01-T04 only ReportCheck HTTP",
+    "previous_http_cases": 32,
+    "current_http_cases": 25,
+    "removed_case_names": [
+      "IP.Verification.Api.Tests.ReportCheckApiTests.Explicit_role_read_does_not_add_write_actions(role: DataProvider)",
+      "IP.Verification.Api.Tests.ReportCheckApiTests.Explicit_role_read_does_not_add_write_actions(role: School)",
+      "IP.Verification.Api.Tests.ReportCheckApiTests.Explicit_role_read_does_not_add_write_actions(role: SystemAdministrator)",
+      "IP.Verification.Api.Tests.ReportCheckApiTests.Explicit_role_read_does_not_add_write_actions(role: Workgroup)",
+      "IP.Verification.Api.Tests.ReportCheckApiTests.Read_grant_required_before_storage_and_query_validation(variant: \"inactive\")",
+      "IP.Verification.Api.Tests.ReportCheckApiTests.Read_grant_required_before_storage_and_query_validation(variant: \"other-period\")",
+      "IP.Verification.Api.Tests.ReportCheckApiTests.Read_grant_required_before_storage_and_query_validation(variant: \"respond-only\")",
+      "IP.Verification.Api.Tests.ReportCheckApiTests.Read_grant_required_before_storage_and_query_validation(variant: \"school-only\")"
+    ],
+    "added_case_names": [
+      "IP.Verification.Api.Tests.ReportCheckApiTests.Explicit_non_school_read_does_not_add_write_actions"
+    ],
+    "all_other_case_names_unchanged": true,
+    "application_role_and_scope_matrices_unchanged": true,
+    "zero_unauthorized_repository_read_assertions_retained": 5,
+    "skipped_tests": 0,
+    "final_product_source_changes": 0
+  },
+  "target_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --nologo --filter \"FullyQualifiedName~ReportCheckApiTests|FullyQualifiedName~ReportCheckReadTests|FullyQualifiedName~ResourceAuthorizationTests\" --logger \"trx;LogFileName=api.trx\" --results-directory /tmp/verification-wi10-0004-target-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 165,
+      "executed": 165,
+      "passed": 165,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    }
+  },
+  "mutations": [
+    {
+      "id": "scope",
+      "source": "src/verification/src/IP.Verification.Application/Authorization/ResourceAuthorizer.cs",
+      "original_sha256": "d84bc0761063176e38c218b4f59e0870dffa8eaf2ac3e26ffbd6012f8b9b99d9",
+      "mutation_sha256": "0387e9904d5800589fbb1796b450f208be5e4dd4d82d27b94ca51e00ec547427",
+      "replacement": {
+        "from": "|| !string.Equals(grant.ResourceName, target.Name, StringComparison.Ordinal)",
+        "to": "|| false"
+      },
+      "command": [
+        "dotnet",
+        "test",
+        "src/verification/Verification.slnx",
+        "--nologo",
+        "--no-restore",
+        "--filter",
+        "FullyQualifiedName~ReportCheckApiTests.Read_grant_required_before_storage_and_query_validation",
+        "--logger",
+        "trx;LogFileName=api.trx",
+        "--results-directory",
+        "/tmp/verification-wi10-0004-mutation-scope"
+      ],
+      "exit_code": 1,
+      "counters": {
+        "total": 2,
+        "executed": 2,
+        "passed": 1,
+        "failed": 1,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "failed_cases": [
+        {
+          "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Read_grant_required_before_storage_and_query_validation(variant: \"other-school\")",
+          "message": "Assert.Equal() Failure: Values differ\nExpected: 403\nActual:   400"
+        }
+      ],
+      "restored": true
+    },
+    {
+      "id": "operation",
+      "source": "src/verification/src/IP.Verification.Api/Controllers/ReportChecksController.cs",
+      "original_sha256": "4306959f4951085fba63500305c71bb4bf08746a9857b6a5ec9dbea15d888575",
+      "mutation_sha256": "f974a6bb5683496e6d20df71acccf886b2771bb1e527b7af47c4bdcc6e03988e",
+      "replacement": {
+        "from": "[VerificationAccess(VerificationOperation.ReadReportCheck)]",
+        "to": "[VerificationAccess(VerificationOperation.RespondReportCheck)]"
+      },
+      "command": [
+        "dotnet",
+        "test",
+        "src/verification/Verification.slnx",
+        "--nologo",
+        "--no-restore",
+        "--filter",
+        "FullyQualifiedName~ReportCheckApiTests.Get_returns_resource_itself_and_only_valid_history_reference",
+        "--logger",
+        "trx;LogFileName=api.trx",
+        "--results-directory",
+        "/tmp/verification-wi10-0004-mutation-operation"
+      ],
+      "exit_code": 1,
+      "counters": {
+        "total": 3,
+        "executed": 3,
+        "passed": 0,
+        "failed": 3,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "failed_cases": [
+        {
+          "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Get_returns_resource_itself_and_only_valid_history_reference(variant: \"current\", state: \"COMPLETED\")",
+          "message": "Assert.Equal() Failure: Values differ\nExpected: 200\nActual:   403"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Get_returns_resource_itself_and_only_valid_history_reference(variant: \"stale\", state: \"RECHECK_REQUIRED\")",
+          "message": "Assert.Equal() Failure: Values differ\nExpected: 200\nActual:   403"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Get_returns_resource_itself_and_only_valid_history_reference(variant: \"withdrawn\", state: \"PENDING\")",
+          "message": "Assert.Equal() Failure: Values differ\nExpected: 200\nActual:   403"
+        }
+      ],
+      "restored": true
+    },
+    {
+      "id": "revocation",
+      "source": "src/verification/src/IP.Verification.Application/ReportCheckReadService.cs",
+      "original_sha256": "d05d5aeace5a8519430cae04f02d035e0af0425f660e1da0514cefc01a41839a",
+      "mutation_sha256": "c6ecfa8587b9cff06f16a7c6a83d63b4ce5a61017b562f704b9a9bc6f5b13978",
+      "replacement": {
+        "from": "\n        denied = await CheckAccess(actor, target, cancellationToken);",
+        "to": "\n        denied = null;"
+      },
+      "command": [
+        "dotnet",
+        "test",
+        "src/verification/Verification.slnx",
+        "--nologo",
+        "--no-restore",
+        "--filter",
+        "FullyQualifiedName~ReportCheckApiTests.Revocation_after_lookup_hides_success_and_absence",
+        "--logger",
+        "trx;LogFileName=api.trx",
+        "--results-directory",
+        "/tmp/verification-wi10-0004-mutation-revocation"
+      ],
+      "exit_code": 1,
+      "counters": {
+        "total": 2,
+        "executed": 2,
+        "passed": 0,
+        "failed": 2,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "failed_cases": [
+        {
+          "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Revocation_after_lookup_hides_success_and_absence(absent: True)",
+          "message": "Assert.Equal() Failure: Values differ\nExpected: 403\nActual:   404"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Revocation_after_lookup_hides_success_and_absence(absent: False)",
+          "message": "Assert.Equal() Failure: Values differ\nExpected: 403\nActual:   200"
+        }
+      ],
+      "restored": true
+    },
+    {
+      "id": "actions",
+      "source": "src/verification/src/IP.Verification.Api/Controllers/ReportChecksController.cs",
+      "original_sha256": "4306959f4951085fba63500305c71bb4bf08746a9857b6a5ec9dbea15d888575",
+      "mutation_sha256": "e69950936fd267ed8a17eb35a40797bccf48cb1e72c2124918fc2c2628000945",
+      "replacement": {
+        "from": "value.ETag, [\"GetReportCheck\"], value.CurrentResponse",
+        "to": "value.ETag, [\"RespondReportCheck\"], value.CurrentResponse"
+      },
+      "command": [
+        "dotnet",
+        "test",
+        "src/verification/Verification.slnx",
+        "--nologo",
+        "--no-restore",
+        "--filter",
+        "FullyQualifiedName~ReportCheckApiTests.Explicit_non_school_read_does_not_add_write_actions",
+        "--logger",
+        "trx;LogFileName=api.trx",
+        "--results-directory",
+        "/tmp/verification-wi10-0004-mutation-actions"
+      ],
+      "exit_code": 1,
+      "counters": {
+        "total": 1,
+        "executed": 1,
+        "passed": 0,
+        "failed": 1,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "failed_cases": [
+        {
+          "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Explicit_non_school_read_does_not_add_write_actions",
+          "message": "Assert.Equal() Failure: Strings differ\n           ↓ (pos 0)\nExpected: \"GetReportCheck\"\nActual:   \"RespondReportCheck\"\n           ↑ (pos 0)"
+        }
+      ],
+      "restored": true
+    },
+    {
+      "id": "disclosure",
+      "source": "src/verification/src/IP.Verification.Api/Controllers/ReportChecksController.cs",
+      "original_sha256": "4306959f4951085fba63500305c71bb4bf08746a9857b6a5ec9dbea15d888575",
+      "mutation_sha256": "3e1f5d90b7421197ebdb8a0b3b037e717679e9332fbf9ecc3e4c7ffdd5a3c381",
+      "replacement": {
+        "from": "    public static ReportCheckResource From(",
+        "to": "    public string LegacyUserKey => \"leaked\";\n    public static ReportCheckResource From("
+      },
+      "command": [
+        "dotnet",
+        "test",
+        "src/verification/Verification.slnx",
+        "--nologo",
+        "--no-restore",
+        "--filter",
+        "FullyQualifiedName~ReportCheckApiTests.Get_returns_resource_itself_and_only_valid_history_reference",
+        "--logger",
+        "trx;LogFileName=api.trx",
+        "--results-directory",
+        "/tmp/verification-wi10-0004-mutation-disclosure"
+      ],
+      "exit_code": 1,
+      "counters": {
+        "total": 3,
+        "executed": 3,
+        "passed": 0,
+        "failed": 3,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "failed_cases": [
+        {
+          "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Get_returns_resource_itself_and_only_valid_history_reference(variant: \"current\", state: \"COMPLETED\")",
+          "message": "Response must not expose legacyUserKey."
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Get_returns_resource_itself_and_only_valid_history_reference(variant: \"stale\", state: \"RECHECK_REQUIRED\")",
+          "message": "Response must not expose legacyUserKey."
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Get_returns_resource_itself_and_only_valid_history_reference(variant: \"withdrawn\", state: \"PENDING\")",
+          "message": "Response must not expose legacyUserKey."
+        }
+      ],
+      "restored": true
+    }
+  ],
+  "mutation_runner": "import json,hashlib,os,subprocess,xml.etree.ElementTree as ET\nfrom pathlib import Path\nbase=Path('src/verification/src');api=base/'IP.Verification.Api/Controllers/ReportChecksController.cs';auth=base/'IP.Verification.Application/Authorization/ResourceAuthorizer.cs';service=base/'IP.Verification.Application/ReportCheckReadService.cs'\ndef h(b):return hashlib.sha256(b).hexdigest()\noriginals={p:p.read_bytes() for p in [api,auth,service]}\nfor p,data in originals.items():\n assert subprocess.check_output(['git','show','HEAD:'+str(p)])==data\n backup=Path('/tmp/verification-wi10-0004-'+p.name+'.original');backup.write_bytes(data)\nsp=Path('external/as-is-candidates/verification/state.json');state=json.loads(sp.read_text());r=state['rounds'][-1];assert r['round_id']=='WI-10-0004'\nr['temporary_mutation_scope']=[{'path':str(p),'original_sha256':h(data),'backup':'/tmp/verification-wi10-0004-'+p.name+'.original','required_final_state':'RESTORED_NOT_COMMITTED'} for p,data in originals.items()]\ntmp=sp.with_suffix('.tmp');tmp.write_text(json.dumps(state,ensure_ascii=False,indent=2)+'\\n');tmp.replace(sp)\nvariants=[\n ('scope',auth,'|| !string.Equals(grant.ResourceName, target.Name, StringComparison.Ordinal)','|| false','Read_grant_required_before_storage_and_query_validation'),\n ('operation',api,'[VerificationAccess(VerificationOperation.ReadReportCheck)]','[VerificationAccess(VerificationOperation.RespondReportCheck)]','Get_returns_resource_itself_and_only_valid_history_reference'),\n ('revocation',service,'\\n        denied = await CheckAccess(actor, target, cancellationToken);','\\n        denied = null;','Revocation_after_lookup_hides_success_and_absence'),\n ('actions',api,'value.ETag, [\"GetReportCheck\"], value.CurrentResponse','value.ETag, [\"RespondReportCheck\"], value.CurrentResponse','Explicit_non_school_read_does_not_add_write_actions'),\n ('disclosure',api,'    public static ReportCheckResource From(', '    public string LegacyUserKey => \"leaked\";\\n    public static ReportCheckResource From(', 'Get_returns_resource_itself_and_only_valid_history_reference')]\nns={'t':'http://microsoft.com/schemas/VisualStudio/TeamTest/2010'};records=[]\nfor id,p,before,after,method in variants:\n original=originals[p];text=original.decode();assert text.count(before)==1,(id,text.count(before));mutated=text.replace(before,after).encode();directory='/tmp/verification-wi10-0004-mutation-'+id\n args=['dotnet','test','src/verification/Verification.slnx','--nologo','--no-restore','--filter','FullyQualifiedName~ReportCheckApiTests.'+method,'--logger','trx;LogFileName=api.trx','--results-directory',directory]\n try:\n  p.write_bytes(mutated)\n  with open(directory+'.log','w') as log:result=subprocess.run(args,env=dict(os.environ,DOTNET_USE_POLLING_FILE_WATCHER='1'),stdout=log,stderr=subprocess.STDOUT,timeout=90)\n  root=ET.parse(directory+'/api.trx').getroot();counts={k:int(v) for k,v in root.find('t:ResultSummary/t:Counters',ns).attrib.items()};fails=[]\n  for row in root.findall('t:Results/t:UnitTestResult',ns):\n   if row.attrib['outcome']=='Failed':fails.append({'name':row.attrib['testName'],'message':row.findtext('t:Output/t:ErrorInfo/t:Message',default='',namespaces=ns)})\n  assert result.returncode==1 and counts['failed']>0 and counts['notExecuted']==0,(id,result.returncode,counts)\n  assert all(method in x['name'] and ('Assert.' in x['message'] or 'Response must not expose' in x['message']) for x in fails),(id,fails)\n  records.append({'id':id,'source':str(p),'original_sha256':h(original),'mutation_sha256':h(mutated),'replacement':{'from':before,'to':after},'command':args,'exit_code':result.returncode,'counters':counts,'failed_cases':fails,'restored':True})\n finally:\n  p.write_bytes(original)\n  assert h(p.read_bytes())==h(original)\n print(id,'DETECTED',counts['failed'],flush=True)\nassert all(p.read_bytes()==data for p,data in originals.items())\nPath('/tmp/verification-wi10-0004-mutations.json').write_text(json.dumps(records,ensure_ascii=False,indent=2)+'\\n')\nprint('All product sources restored; rebuild before any ordinary test.',flush=True)\n",
+  "mutation_scope_restored": [
+    {
+      "path": "src/verification/src/IP.Verification.Api/Controllers/ReportChecksController.cs",
+      "original_sha256": "4306959f4951085fba63500305c71bb4bf08746a9857b6a5ec9dbea15d888575",
+      "backup": "/tmp/verification-wi10-0004-ReportChecksController.cs.original",
+      "required_final_state": "RESTORED_NOT_COMMITTED",
+      "final_state": "RESTORED_VERIFIED"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Authorization/ResourceAuthorizer.cs",
+      "original_sha256": "d84bc0761063176e38c218b4f59e0870dffa8eaf2ac3e26ffbd6012f8b9b99d9",
+      "backup": "/tmp/verification-wi10-0004-ResourceAuthorizer.cs.original",
+      "required_final_state": "RESTORED_NOT_COMMITTED",
+      "final_state": "RESTORED_VERIFIED"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/ReportCheckReadService.cs",
+      "original_sha256": "d05d5aeace5a8519430cae04f02d035e0af0425f660e1da0514cefc01a41839a",
+      "backup": "/tmp/verification-wi10-0004-ReportCheckReadService.cs.original",
+      "required_final_state": "RESTORED_NOT_COMMITTED",
+      "final_state": "RESTORED_VERIFIED"
+    }
+  ],
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "general_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --no-build --nologo --logger \"trx;LogFileName=api.trx\" --results-directory /tmp/verification-wi10-0004-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 1832,
+      "executed": 1832,
+      "passed": 1832,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "source_state": "ALL_TEMPORARY_PRODUCT_MUTATIONS_RESTORED"
+  },
+  "sql_regression": {
+    "status": "REUSED_PASS_NOT_RERUN",
+    "evidence_ref": "external/as-is-candidates/verification/implementation-evidence/WI-10-0002.json",
+    "sha256": "a205f2144efc50af146f8c028d7fca8215ad0d48cf14ef649eb520c1360c72b8",
+    "previous_counters": {
+      "total": 873,
+      "executed": 873,
+      "passed": 873,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "reason": "Product, SQL tests and process harness sources byte-equivalent to WI-10-0002; general ReportCheckApiTests is not compiled into SQL test project. Both restored solutions rebuilt."
+  },
+  "document_checks": {
+    "status": "PASS",
+    "local_links": 7,
+    "specification_hashes": 8,
+    "work_item_dependencies_unchanged": true,
+    "baseline_inventory_unchanged": true,
+    "setup_commit": "4536f65b94e2e83d87ff5c28be9d1a92dc76b985"
+  },
+  "limitations": [
+    "本輪完成T01–T04在ReportCheck HTTP的第一批精簡；其他入口及全部517方法沒有宣稱已完成語意審查。",
+    "五種針對性錯誤被存續案例辨識，不等於完整變異覆蓋率或可證明任何未來修改都不降低測試能力。",
+    "只有HTTP重複矩陣與實作耦合斷言改變；Application矩陣、零越權讀寫與SQL／程序測試均保留。",
+    "產品暫時錯誤注入已逐檔還原並核對原始bytes；最終兩組建置及完整一般回歸為還原後執行。",
+    "SQL來源與測試未變，沿用WI-10-0002受控回歸而非本輪重跑；本輪沒有資料庫存取。",
+    "summary HTTP與實際輸出尚待，正式來源、業務驗收與獨立複核仍NOT_RUN；WI-10保持PARTIAL。"
+  ],
+  "independent_review": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "current_legacy_database_accessed": false,
+  "push_performed": false
+}
