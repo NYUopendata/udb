@@ -22,6 +22,104 @@ public sealed class SqlSignatureSubmissionHistoryRepository : ISignatureSubmissi
         this.database = database; this.files = files; this.fileReadTimeout = fileReadTimeout;
     }
 
+    public async Task<SignatureSubmissionHistoryListResult> ListAsync(string schoolName, int pageSize,
+        SignatureSubmissionHistoryCursor? cursor = null, CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        if (!VerificationTarget.TryParse(schoolName, out var school)
+            || school!.Kind != VerificationTargetKind.SchoolVerification)
+            throw new ArgumentException("A school verification name is required.", nameof(schoolName));
+        if (pageSize is < 1 or > 200) throw new ArgumentOutOfRangeException(nameof(pageSize));
+        byte[]? upper = null, after = null;
+        if (cursor is not null)
+        {
+            if (cursor.SchoolName != schoolName || cursor.AfterSubmissionId == Guid.Empty)
+                throw new ArgumentException("The checkpoint does not belong to this school.", nameof(cursor));
+            upper = Version(cursor.UpperSchoolVersion, nameof(cursor));
+            after = Version(cursor.AfterSchoolVersion, nameof(cursor));
+            if (CompareVersion(after, upper) > 0)
+                throw new ArgumentException("The checkpoint is outside its upper bound.", nameof(cursor));
+        }
+        var page = new List<(Guid Id, byte[] Version)>();
+        try
+        {
+            await using var c = await database.OpenAsync(cancellationToken);
+            await using var t = (SqlTransaction)await c.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken);
+            using (var root = Command(c, t, school!,
+                "SELECT HasSubmittedSignature FROM verification.SchoolVerification WITH(HOLDLOCK) WHERE PeriodId=@period AND SchoolId=@school"))
+            {
+                var value = await root.ExecuteScalarAsync(cancellationToken);
+                if (value is null) return new(SignatureSubmissionHistoryStatus.NotFound);
+                if (value is DBNull) return new(SignatureSubmissionHistoryStatus.DataUnavailable);
+            }
+            if (upper is null)
+            {
+                using var newest = Command(c, t, school!,
+                    "SELECT MAX(SchoolVersion) FROM verification.SignatureSubmission WITH(HOLDLOCK) WHERE PeriodId=@period AND SchoolId=@school");
+                var value = await newest.ExecuteScalarAsync(cancellationToken);
+                if (value is null or DBNull)
+                {
+                    await t.CommitAsync(cancellationToken);
+                    return new(SignatureSubmissionHistoryStatus.Found, Array.Empty<SignatureSubmissionHistory>());
+                }
+                upper = (byte[])value;
+            }
+            using (var query = Command(c, t, school!, """
+                SELECT TOP (@take) SubmissionId,SchoolVersion
+                FROM verification.SignatureSubmission WITH(HOLDLOCK)
+                WHERE PeriodId=@period AND SchoolId=@school AND SchoolVersion<=@upper
+                    AND (@after IS NULL OR SchoolVersion>@after
+                        OR (SchoolVersion=@after AND SubmissionId>@afterId))
+                ORDER BY SchoolVersion,SubmissionId
+                """))
+            {
+                Put(query, "@take", SqlDbType.Int, pageSize + 1);
+                Put(query, "@upper", SqlDbType.Binary, upper, 8);
+                Put(query, "@after", SqlDbType.Binary, (object?)after ?? DBNull.Value, 8);
+                Put(query, "@afterId", SqlDbType.UniqueIdentifier, cursor?.AfterSubmissionId ?? Guid.Empty);
+                await using var reader = await query.ExecuteReaderAsync(cancellationToken);
+                while (await reader.ReadAsync(cancellationToken))
+                    page.Add((reader.GetGuid(0), (byte[])reader[1]));
+            }
+            await t.CommitAsync(cancellationToken);
+        }
+        catch (SqlException) when (cancellationToken.IsCancellationRequested)
+        { throw new OperationCanceledException(cancellationToken); }
+        catch (SqlException e) when (e.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20))
+        { throw new VerificationPersistenceUnavailableException(); }
+
+        var hasMore = page.Count > pageSize;
+        if (hasMore) page.RemoveAt(page.Count - 1);
+        var submissions = new List<SignatureSubmissionHistory>(page.Count);
+        foreach (var row in page)
+        {
+            var detail = await ReadAsync(schoolName, row.Id, cancellationToken);
+            if (detail.Status != SignatureSubmissionHistoryStatus.Found || detail.Submission is null)
+                return new(SignatureSubmissionHistoryStatus.DataUnavailable);
+            submissions.Add(detail.Submission);
+        }
+        var next = hasMore ? new SignatureSubmissionHistoryCursor(schoolName,
+            Convert.ToHexString(upper!), Convert.ToHexString(page[^1].Version), page[^1].Id) : null;
+        return new(SignatureSubmissionHistoryStatus.Found, submissions.AsReadOnly(), next);
+    }
+
+    private static byte[] Version(string hex, string parameter)
+    {
+        if (hex.Length != 16) throw new ArgumentException("An eight-byte version is required.", parameter);
+        try { return Convert.FromHexString(hex); }
+        catch (FormatException) { throw new ArgumentException("An eight-byte version is required.", parameter); }
+    }
+
+    private static int CompareVersion(byte[] left, byte[] right)
+    {
+        for (var i = 0; i < 8; i++)
+        {
+            var difference = left[i].CompareTo(right[i]);
+            if (difference != 0) return difference;
+        }
+        return 0;
+    }
+
     public async Task<SignatureSubmissionHistoryResult> ReadAsync(string schoolName, Guid submissionId,
         CancellationToken cancellationToken = default)
     {

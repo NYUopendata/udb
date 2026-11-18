@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-11-0019",
+  "recorded_at": "2026-11-18T23:11:05.430653+00:00",
+  "evidence_level": "ISOLATED_INTERNAL_SIGNATURE_HISTORY_KEYSET_LIST",
+  "source_hashes": [
+    {
+      "path": "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+      "sha256": "98ccc5a4aee5d6b19cc8bc90af2b6712546047dcaf8bc7f0de557c1bb8ca505f"
+    },
+    {
+      "path": "external/as-is-candidates/verification/work-items/items.json",
+      "sha256": "2817474fa648f2bce370913829ada623047986a23267de9bc30e089b5d145f7f"
+    }
+  ],
+  "delivered": [
+    "內部歷史提交清單以學校與不可變 SchoolVersion 固定上界，按版本與提交識別穩定分頁；分頁後新上傳不混入先前清單",
+    "逐筆沿用歷史提交與不可變上傳清單交叉驗證，遇到損壞資料整頁回 DataUnavailable，不交付部分結果",
+    "已刪單檔在清單保留摘要及刪除旗標；內部查詢未接入公開 API 或 DI"
+  ],
+  "verification": {
+    "previous_commit_reconciliation": "PASS_2f1775d65613524dc5957334543a8b5297048b21",
+    "effective_red": {
+      "status": "PASS",
+      "command": "dotnet test src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj --no-restore --filter FullyQualifiedName~Internal_history_list",
+      "expected": "repository method NotImplementedException",
+      "actual": "2 failed, 0 passed, exit 1 before implementation; then 2 passed, 0 failed after implementation"
+    },
+    "sql_solution_build": {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo -v:q",
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0
+    },
+    "focused_sql_regression": {
+      "command": "dotnet test src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj --no-restore --filter FullyQualifiedName~Internal_history_list",
+      "status": "PASS",
+      "passed": 2,
+      "failed": 0
+    },
+    "general_regression": {
+      "command": "dotnet test src/verification/Verification.slnx --no-restore --logger console;verbosity=quiet",
+      "status": "PASS",
+      "passed": 1935,
+      "failed": 0
+    },
+    "full_isolated_sql_regression": {
+      "command": "dotnet test src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj --no-restore --logger console;verbosity=quiet",
+      "status": "PASS",
+      "passed": 992,
+      "failed": 0,
+      "database": "isolated container VerificationMigration"
+    },
+    "formal_identity_storage_and_business_acceptance": "NOT_RUN",
+    "independent_review": "NOT_RUN"
+  },
+  "limits": [
+    "分頁固定提交成員；IsCurrent 與刪除狀態按逐筆讀取時點反映，非跨頁一致快照。",
+    "目前未提供對外 List/Get/Download API；歷史附件可讀角色與保留期限仍待裁定。",
+    "正式身分、儲存與業務驗收及獨立複核 NOT_RUN；WI-11 保持 PARTIAL。"
+  ],
+  "current_database_accessed": false,
+  "container_database_accessed": true,
+  "push_performed": false
+}

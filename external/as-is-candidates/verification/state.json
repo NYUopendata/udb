@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 71,
+  "state_revision": 72,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T23:00:29.479914+00:00",
+  "updated_at": "2026-11-18T23:11:05.430653+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -978,14 +978,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-11-0018",
+    "active_round_id": "WI-11-0019",
     "active_work_item_id": "WI-11",
     "next_work_item_id": "WI-11",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "IMPLEMENT_INTERNAL_SIGNATURE_HISTORY_LIST",
-      "target": "WI-11",
-      "description": "在未取得對外讀權／保留裁定前，補內部歷史提交清單的穩定排序與分頁／刪檔摘要投影，繼續以隔離 SQL 驗證；公開 API 須待業務裁定。"
+      "kind": "PLAN_AUTHORIZED_SIGNATURE_HISTORY_API_OR_WI12",
+      "target": "WI-11/WI-12",
+      "description": "待歷史讀取角色與保留期限裁定後，設計對外歷史 List/Get/Download 的授權與保留策略；同時盤點 WI-12 可獨立實作的後續解鎖成果。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2030,7 +2030,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0015.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0016.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0017.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-11-0018.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0018.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0019.json"
         ],
         "review_refs": []
       },
@@ -2063,7 +2064,8 @@
         "WI-11-0015",
         "WI-11-0016",
         "WI-11-0017",
-        "WI-11-0018"
+        "WI-11-0018",
+        "WI-11-0019"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -34691,8 +34693,8 @@
           "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionHistoryRepository.cs",
           "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureHistory.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "2f1775d65613524dc5957334543a8b5297048b21",
+        "reconciliation_status": "PASS"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/implementation-evidence/WI-11-0018.json",
@@ -34736,12 +34738,134 @@
           "sha256": "8eb9fb129980896286a11912e298649676c6c3e9fe5c13b9f2f25684df996bec"
         }
       ]
+    },
+    {
+      "round_id": "WI-11-0019",
+      "kind": "IMPLEMENTATION",
+      "work_item_id": "WI-11",
+      "started_at": "2026-11-18T23:11:05.430653+00:00",
+      "finished_at": "2026-11-18T23:11:05.430653+00:00",
+      "start_head": "2f1775d65613524dc5957334543a8b5297048b21",
+      "work_outcome": "COMPLETED",
+      "summary": "交付內部歷史核章穩定分頁與刪檔摘要清單；有效 RED，隔離 SQL 992、一般 1935 通過。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-10"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0018.json"
+        ],
+        "allowed_actions": [
+          "內部歷史提交固定上界查詢",
+          "隔離 SQL 清單與刪檔摘要驗證"
+        ],
+        "blocked_actions": [
+          "對外歷史讀取授權與保留清理",
+          "正式資料庫寫入",
+          "正式身分／儲存驗收與 WI-11 結案"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "2f1775d65613524dc5957334543a8b5297048b21"
+        },
+        {
+          "id": "effective-red",
+          "status": "PASS",
+          "failed_before_implementation": 2,
+          "passed_after_implementation": 2
+        },
+        {
+          "id": "sql-build",
+          "status": "PASS",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "id": "focused-history-list-sql",
+          "status": "PASS",
+          "passed": 2
+        },
+        {
+          "id": "general-regression",
+          "status": "PASS",
+          "passed": 1935
+        },
+        {
+          "id": "full-isolated-sql-regression",
+          "status": "PASS",
+          "passed": 992
+        },
+        {
+          "id": "formal-identity-storage-and-business-acceptance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-11-0019",
+        "expected_parent": "2f1775d65613524dc5957334543a8b5297048b21",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0019.json",
+          "external/as-is-candidates/verification/state.json",
+          "src/verification/src/IP.Verification.Application/Persistence/SignatureSubmissionHistory.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionHistoryRepository.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureHistoryList.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-11-0019.json",
+        "external/as-is-candidates/verification/state.json",
+        "src/verification/src/IP.Verification.Application/Persistence/SignatureSubmissionHistory.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionHistoryRepository.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureHistoryList.cs"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "pending_clarifications": [
+        "未刪除歷史附件的保留期限",
+        "歷史核章附件可下載角色與各角色學校範圍"
+      ],
+      "work_finished_at": "2026-11-18T23:11:05.430653+00:00",
+      "remaining_work": [
+        "歷史提交對外 List/Get/Download 授權尚未交付",
+        "未刪內容保留期限與可讀角色／學校範圍待裁定",
+        "正式身分與儲存邊界驗收、獨立複核 NOT_RUN"
+      ],
+      "next_action": "待歷史讀取角色與保留期限裁定後，設計對外歷史 List/Get/Download 的授權與保留策略；同時盤點 WI-12 可獨立實作的後續解鎖成果。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-11-0019.json",
+          "sha256": "20ea9a7aef5101bd0871474ff90245a39cd47cf8171b1618c2ee454622d482bf"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/Persistence/SignatureSubmissionHistory.cs",
+          "sha256": "72b847a16d2fd49131cdc429042504d3fa7e96ae585d45ec75892a6d6821ecc5"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionHistoryRepository.cs",
+          "sha256": "4d91a961fda4ce02ee3ca4d6423998ddfe65cb3aa151eeda0126ca453592fe80"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureHistoryList.cs",
+          "sha256": "b004fc72eababd046cc8a8c96cacfd2b95bb38ed946c67920961876af7088df8"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "ea1892350b2e788ebe84590d0d3a49ba0af52fda",
+    "sha": "2f1775d65613524dc5957334543a8b5297048b21",
     "kind": "round",
-    "round_id": "WI-11-0017"
+    "round_id": "WI-11-0018"
   },
   "completion": {
     "goal_complete": false,

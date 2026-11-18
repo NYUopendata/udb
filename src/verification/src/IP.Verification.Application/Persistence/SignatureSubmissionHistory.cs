@@ -6,11 +6,20 @@ namespace IP.Verification.Application.Persistence;
 // before exposing either metadata or content through an API.
 public interface ISignatureSubmissionHistoryRepository
 {
+    Task<SignatureSubmissionHistoryListResult> ListAsync(string schoolName, int pageSize,
+        SignatureSubmissionHistoryCursor? cursor = null, CancellationToken cancellationToken = default);
     Task<SignatureSubmissionHistoryResult> ReadAsync(string schoolName, Guid submissionId,
         CancellationToken cancellationToken = default);
     Task<SignatureAttachmentContentResult> ReadAttachmentAsync(string schoolName, Guid submissionId,
         Guid attachmentId, CancellationToken cancellationToken = default);
 }
+
+// An internal keyset checkpoint, bound to one school. The public API must wrap it in an opaque token.
+public sealed record SignatureSubmissionHistoryCursor(string SchoolName, string UpperSchoolVersion,
+    string AfterSchoolVersion, Guid AfterSubmissionId);
+public sealed record SignatureSubmissionHistoryListResult(SignatureSubmissionHistoryStatus Status,
+    IReadOnlyList<SignatureSubmissionHistory>? Submissions = null,
+    SignatureSubmissionHistoryCursor? NextCursor = null);
 
 public enum SignatureSubmissionHistoryStatus { Found, NotFound, DataUnavailable }
 public sealed record SignatureHistoryAttachment(Guid Id, string DisplayName, string ContentType,
