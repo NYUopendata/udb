@@ -50,7 +50,7 @@ public sealed class SqlReportCheckReadRepository(IsolatedSqlDatabase database) :
     }
 
     private sealed record SchoolRoot(long Requirement, long? Applicability);
-    private static async Task<StageSnapshot?> Stage(SqlConnection c, SqlTransaction t, string period, CancellationToken token)
+    internal static async Task<StageSnapshot?> Stage(SqlConnection c, SqlTransaction t, string period, CancellationToken token)
     {
         using var cmd = new SqlCommand("SELECT OpenTimeUtc,CloseTimeUtc,Version,CreatedAtUtc FROM verification.VerificationStage WHERE PeriodId=@period AND Stage='first'", c, t);
         cmd.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = period;
@@ -58,7 +58,7 @@ public sealed class SqlReportCheckReadRepository(IsolatedSqlDatabase database) :
         return await r.ReadAsync(token) ? new("verificationPeriods/" + period + "/stages/first", Utc(r.GetDateTime(0)), Utc(r.GetDateTime(1)),
             ETag((byte[])r[2]), r.IsDBNull(3) ? null : Utc(r.GetDateTime(3))) : null;
     }
-    private static async Task<Dictionary<string, ReportConfigSnapshot>> Configs(SqlConnection c, SqlTransaction t, string period, CancellationToken token)
+    internal static async Task<Dictionary<string, ReportConfigSnapshot>> Configs(SqlConnection c, SqlTransaction t, string period, CancellationToken token)
     {
         using var cmd = new SqlCommand("SELECT ConfigId,ReportId,State,Version,ClosedAtUtc,DisplayOrder,CreatedAtUtc FROM verification.ReportConfig WHERE PeriodId=@period AND Stage='first'", c, t);
         cmd.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = period;
@@ -130,6 +130,6 @@ public sealed class SqlReportCheckReadRepository(IsolatedSqlDatabase database) :
         cmd.Parameters.Add("@check", SqlDbType.VarChar, 63).Value = resource.Check!;
         return cmd;
     }
-    private static string ETag(byte[] version) => "\"" + Convert.ToBase64String(version) + "\"";
-    private static DateTimeOffset Utc(DateTime value) => new(DateTime.SpecifyKind(value, DateTimeKind.Utc));
+    internal static string ETag(byte[] version) => "\"" + Convert.ToBase64String(version) + "\"";
+    internal static DateTimeOffset Utc(DateTime value) => new(DateTime.SpecifyKind(value, DateTimeKind.Utc));
 }

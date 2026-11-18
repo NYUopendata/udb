@@ -48,3 +48,7 @@ orderBy 預設 `groupOrder,reportOrder,name`，也接受 `name`、`name desc`；
 [本輪證據](../../../external/as-is-candidates/verification/implementation-evidence/WI-07-0027.json) 保存 69 項有效 RED 與後續結果：同校交集、完整集合、狀態投影、排序／篩選、分頁調整、游標竄改／到期／權限與來源變動、已知空集合／未知差異、取消及錯誤分類。
 
 本輪 SQL 測試只屬既有功能回歸；尚無 List 的真實 SQL 一致性或 HTTP 驗收。正式排序與集合來源、IdentityServer、獨立複核及業務驗收未完成，WI-07 維持 PARTIAL。
+
+## SQL 接合進度（WI-07-0028）
+
+已新增[隔離 SQL adapter 與排序來源契約](report-check-list-sql.md)：群組順序由具版本目錄提供，表冊順序取本期設定 DisplayOrder；完整目前集合及檢核列以單次 Serializable 讀取，釋放 SQL 連線後才查外部目錄。0027 的 Application 證據不變，新增真實 SQL 證據另記於0028；產品 HTTP／DI、正式來源及獨立複核仍待完成。
