@@ -36,7 +36,7 @@ public sealed record VerificationTarget
     {
         VerificationOperation.ListReportChecks or VerificationOperation.ReadSchoolProgress or VerificationOperation.DownloadSignatureSummary or VerificationOperation.UploadSignature
             => Kind == VerificationTargetKind.SchoolVerification,
-        VerificationOperation.ReadReportCheck or VerificationOperation.RespondReportCheck or VerificationOperation.WithdrawReportCheck
+        VerificationOperation.ReadReportCheck or VerificationOperation.ReadCheckResponseHistory or VerificationOperation.RespondReportCheck or VerificationOperation.WithdrawReportCheck
             => Kind == VerificationTargetKind.ReportCheck,
         VerificationOperation.RespondInternalCheck => Kind == VerificationTargetKind.InternalCheck,
         VerificationOperation.CreateReportConfig or VerificationOperation.CreateVerificationStage

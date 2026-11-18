@@ -7,7 +7,7 @@ public enum VerificationOperation
     ReadSchoolProgress, ReadReportCheck, RespondReportCheck, WithdrawReportCheck,
     DownloadSignatureSummary, UploadSignature, RespondInternalCheck, CloseReportConfig, ReadReportConfig, CreateReportConfig,
     CreateVerificationStage, ReadVerificationStage, ListVerificationStages, ListReportConfigs, ListSchoolVerifications,
-    InitializeSchoolAssignments, ListReportChecks, UpdateReportConfig
+    InitializeSchoolAssignments, ListReportChecks, UpdateReportConfig, ReadCheckResponseHistory
 }
 public enum AccessStatus { Allowed, Denied, Unavailable }
 
