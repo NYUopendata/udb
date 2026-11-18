@@ -18,23 +18,11 @@ public sealed class SqlSourceChangeCurrentRepository(IsolatedSqlDatabase databas
         {
             await using var connection = await database.OpenAsync(cancellationToken);
             await using var transaction = (SqlTransaction)await connection.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken);
-            // Match the existing first-stage -> config -> roster -> school -> check read order.
-            if (await SqlReportCheckReadRepository.Stage(connection, transaction, period.Period, cancellationToken) is null)
-                return null;
-            var configs = await SqlReportCheckReadRepository.Configs(connection, transaction, period.Period, cancellationToken);
-            var roster = await ReadRoster(connection, transaction, period.Period, cancellationToken);
-            if (roster is null) return null;
-            var now = await DatabaseTime(connection, transaction, cancellationToken);
-            if (roster.EstablishedAt > now || string.IsNullOrWhiteSpace(roster.SourceRevision)) return null;
-
-            var schools = await ReadSchools(connection, transaction, period, roster.Revision, now, cancellationToken);
-            if (schools is null || schools.Count != roster.ExpectedSchoolCount) return null;
-            var checks = await ReadChecks(connection, transaction, period, roster.Revision, schools, configs, cancellationToken);
-            if (checks is null) return null;
+            var result = await ReadWithinTransactionAsync(connection, transaction, period, cancellationToken);
+            if (result is null) return null;
             cancellationToken.ThrowIfCancellationRequested();
             await transaction.CommitAsync(cancellationToken);
-            return new(parent, roster.Revision, roster.ExpectedSchoolCount, roster.SourceRevision, now,
-                checks.AsReadOnly());
+            return result;
         }
         catch (SqlException) when (cancellationToken.IsCancellationRequested)
         {
@@ -44,6 +32,28 @@ public sealed class SqlSourceChangeCurrentRepository(IsolatedSqlDatabase databas
         {
             throw new VerificationPersistenceUnavailableException();
         }
+    }
+
+    // Reused by the source-change write gate; a caller must validate and mutate before
+    // committing this same serializable transaction, never trust a detached snapshot.
+    internal static async Task<SourceChangeCurrentSnapshot?> ReadWithinTransactionAsync(SqlConnection connection,
+        SqlTransaction transaction, VerificationResourceName period, CancellationToken cancellationToken)
+    {
+        // Match the existing first-stage -> config -> roster -> school -> check read order.
+        if (await SqlReportCheckReadRepository.Stage(connection, transaction, period.Period, cancellationToken) is null)
+            return null;
+        var configs = await SqlReportCheckReadRepository.Configs(connection, transaction, period.Period, cancellationToken);
+        var roster = await ReadRoster(connection, transaction, period.Period, cancellationToken);
+        if (roster is null) return null;
+        var now = await DatabaseTime(connection, transaction, cancellationToken);
+        if (roster.EstablishedAt > now || string.IsNullOrWhiteSpace(roster.SourceRevision)) return null;
+
+        var schools = await ReadSchools(connection, transaction, period, roster.Revision, now, cancellationToken);
+        if (schools is null || schools.Count != roster.ExpectedSchoolCount) return null;
+        var checks = await ReadChecks(connection, transaction, period, roster.Revision, schools, configs, cancellationToken);
+        if (checks is null) return null;
+        return new(period.Name, roster.Revision, roster.ExpectedSchoolCount, roster.SourceRevision, now,
+            checks.AsReadOnly());
     }
 
     private sealed record Roster(long Revision, int ExpectedSchoolCount, DateTimeOffset EstablishedAt, string SourceRevision);

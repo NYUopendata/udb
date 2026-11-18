@@ -1,0 +1,13 @@
+{
+  "round_id": "WI-13-0004",
+  "observed_at_utc": "2026-11-18T18:12:18.680301+00:00",
+  "source_path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.SourceChangePreflight.cs",
+  "source_status": "new uncommitted test; no Git blob yet",
+  "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0004/InitialSchoolAssignmentSqlTests.SourceChangePreflight.before-audit-fix.cs.txt",
+  "source_sha256": "6b22a7692c6f36472b68d3b978421a8b2002dfa8f1b33fc8327b5ecacde3ee67",
+  "failure_log_sha256": "4d1bdbf2fc7b0321d1c4500845b305c6739601f7c1b9ef1ffdfa00bfb19fca0d",
+  "case": "Transaction_preflight_rejects_stale_or_incomplete_pairs_as_one_batch",
+  "failure_location": "line 51, f.Count(\"AuditEvent\")",
+  "failure_cause": "Fixture.Count assumes PeriodId; AuditEvent has no PeriodId. Test assertion fault, not product behavior.",
+  "correction": "Use Fixture.Audits() for period-scoped audit count; do not alter source change behavior."
+}

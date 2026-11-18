@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 46,
+  "state_revision": 47,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T18:06:00.058335+00:00",
+  "updated_at": "2026-11-18T18:17:27.273474+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -697,14 +697,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-13-0003",
+    "active_round_id": "WI-13-0004",
     "active_work_item_id": "WI-13",
     "next_work_item_id": "WI-13",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "IMPLEMENT_ISOLATED_SOURCE_CHANGE_TRANSACTION",
       "target": "WI-13",
-      "description": "WI-13 在隔離 SQL 設計並驗證來源可信時才可呼叫的原子套用路徑，含精準配對、舊版回報保留、核章要求更新、重送與失敗回滾；Q02/X03 未定前不開公開或正式入口。"
+      "description": "WI-13 在隔離 SQL 同交易配對門檻後加入可信來源批次與原子套用，保存舊回報與核章歷史，精準更新重驗和核章要求；驗證重送、亂序、失敗回滾與 150 校結果。Q02/X03 未定前不開正式或公開入口。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -1079,7 +1079,8 @@
       "observed_rounds": [
         "WI-13-0001",
         "WI-13-0002",
-        "WI-13-0003"
+        "WI-13-0003",
+        "WI-13-0004"
       ],
       "evidence_refs": [
         "external/as-is-candidates/verification/implementation-evidence/WI-13-0001.json"
@@ -1704,7 +1705,8 @@
         "evidence_refs": [
           "external/as-is-candidates/verification/implementation-evidence/WI-13-0001.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-13-0002.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-13-0003.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-13-0003.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-13-0004.json"
         ],
         "review_refs": []
       },
@@ -1721,7 +1723,8 @@
       "round_ids": [
         "WI-13-0001",
         "WI-13-0002",
-        "WI-13-0003"
+        "WI-13-0003",
+        "WI-13-0004"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -30413,8 +30416,8 @@
           "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeCurrentRepository.cs",
           "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.SourceChangeCurrent.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "5a02ef7fe0acfc4ca8b4f7245ceff2e5b3be18f0",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/state.json",
@@ -30457,12 +30460,166 @@
           "sha256": "5fd4b5afb1227d99739a7180504a490325838a8d24e9ce227a8ebb79e531db44"
         }
       ]
+    },
+    {
+      "round_id": "WI-13-0004",
+      "kind": "IMPLEMENTATION",
+      "work_item_id": "WI-13",
+      "started_at": "2026-11-18T18:10:20.364381+00:00",
+      "finished_at": "2026-11-18T18:17:27.273474+00:00",
+      "start_head": "5a02ef7fe0acfc4ca8b4f7245ceff2e5b3be18f0",
+      "work_outcome": "COMPLETED",
+      "summary": "交付隔離 SQL 同交易完整名單及精準異動配對預檢；150校只選兩個明列配對，過時版本整批拒絕；無資料異動寫入。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-11",
+          "WI-12"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-13-0003.json"
+        ],
+        "allowed_actions": [
+          "隔離SQL內同交易查核完整適用清單與明列異動配對，不觸發資料或核章異動"
+        ],
+        "blocked_actions": [
+          "Q02/X03未定前不接正式來源、不開公開入口、不寫正式資料或聲稱來源實際異動"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "5a02ef7fe0acfc4ca8b4f7245ceff2e5b3be18f0"
+        },
+        {
+          "id": "preflight-expected-red",
+          "status": "EXPECTED_FAILURE",
+          "details": "新增測試保留，實作不存在時缺少型別。"
+        },
+        {
+          "id": "test-assertion-fault",
+          "status": "FIXED_WITH_ORIGINAL_SOURCE_PRESERVED",
+          "details": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0004/InitialSchoolAssignmentSqlTests.SourceChangePreflight.before-audit-fix.cs.txt"
+        },
+        {
+          "id": "preflight-focused-green",
+          "status": "PASS",
+          "details": {
+            "total": 2,
+            "passed": 2,
+            "failed": 0,
+            "notExecuted": 0
+          }
+        },
+        {
+          "id": "both-builds-general-sql-regression",
+          "status": "PASS",
+          "details": {
+            "general": {
+              "total": 1916,
+              "passed": 1916,
+              "failed": 0,
+              "notExecuted": 0
+            },
+            "sql": {
+              "total": 961,
+              "passed": 961,
+              "failed": 0,
+              "notExecuted": 0
+            }
+          }
+        },
+        {
+          "id": "container-clean",
+          "status": "PASS",
+          "details": {
+            "business_nonzero": 0,
+            "ledger": 12,
+            "triggers": 0
+          }
+        },
+        {
+          "id": "formal-source-and-business-acceptance",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI13-SOURCE-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-13-0004",
+        "expected_parent": "5a02ef7fe0acfc4ca8b4f7245ceff2e5b3be18f0",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-13-0004.json",
+          "src/verification/contracts/source-change-transaction-preflight.md",
+          "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeCurrentRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeApplyPreflightRepository.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.SourceChangePreflight.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0004/InitialSchoolAssignmentSqlTests.SourceChangePreflight.before-audit-fix.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0004/issue.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-13-0004.json",
+        "src/verification/contracts/source-change-transaction-preflight.md",
+        "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeCurrentRepository.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeApplyPreflightRepository.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.SourceChangePreflight.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0004/InitialSchoolAssignmentSqlTests.SourceChangePreflight.before-audit-fix.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0004/issue.json"
+      ],
+      "previous_goal_turn_classification": "NO_PROGRESS_CLARIFICATION_ONLY",
+      "pending_clarifications": [
+        "Q02/X03: 來源系統或資料單位、異動配對與前後版本鏈、資料可見時點及衍生表冊責任"
+      ],
+      "work_finished_at": "2026-11-18T18:17:27.273474+00:00",
+      "remaining_work": [
+        "本輪只有隔離 SQL 同交易精準配對預檢，沒有供數事件紀錄、資料異動寫入、重驗或核章失效；外部唯讀預檢結果離開交易後不可用於寫入。",
+        "Q02/X03 尚缺指定供數權威、真實異動配對、版本鏈、衍生表冊責任及資料可見時點；沒有來源鑑別或公開入口。",
+        "WI-13 原子套用、重送/亂序/回滾、業務驗收與獨立複核 NOT_RUN；正式資料庫唯讀且未 push。"
+      ],
+      "next_action": "WI-13 在隔離 SQL 同交易配對門檻後加入可信來源批次與原子套用，保存舊回報與核章歷史，精準更新重驗和核章要求；驗證重送、亂序、失敗回滾與 150 校結果。Q02/X03 未定前不開正式或公開入口。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-13-0004.json",
+          "sha256": "616fa91904ffd171f81960d7fd0892f7da43e10099b1d37f2e1c90ff839031bc"
+        },
+        {
+          "path": "src/verification/contracts/source-change-transaction-preflight.md",
+          "sha256": "11448c6876d8cf8a10356a39dbc9be39158fc86b0ba62646b6b1a064a65c0e78"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeCurrentRepository.cs",
+          "sha256": "efcc46699179bdbcf5c7fd6aa6f3c99798b1f998a9b58e73a3a10b6f36285ffe"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeApplyPreflightRepository.cs",
+          "sha256": "af509c28d2dee39b88d751e8c4deabbd584e7136072256411d18cef62fa07bf9"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.SourceChangePreflight.cs",
+          "sha256": "ab5cb8ce9abcf9778ddd42c475dc2492b2419303e60a7f54c141090b99d52175"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0004/InitialSchoolAssignmentSqlTests.SourceChangePreflight.before-audit-fix.cs.txt",
+          "sha256": "6b22a7692c6f36472b68d3b978421a8b2002dfa8f1b33fc8327b5ecacde3ee67"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0004/issue.json",
+          "sha256": "ad7d32e17eeac8594f019c073de268b7cdb759b0782d7c947e2351c8c41e156a"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "09f519f264523f631687e11ba221ad6171fd591e",
+    "sha": "5a02ef7fe0acfc4ca8b4f7245ceff2e5b3be18f0",
     "kind": "round",
-    "round_id": "WI-13-0002"
+    "round_id": "WI-13-0003"
   },
   "completion": {
     "goal_complete": false,
