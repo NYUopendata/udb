@@ -31,29 +31,49 @@ public sealed class SqlSignatureSubmissionRepository : ISignatureSubmissionRepos
         var target = SignatureUploadPlanValidation.ValidateScope(actor, request.SchoolName, request.AttemptId);
         var denied = await Access(actor, target, cancellationToken);
         if (denied is not null) return new(denied.Value);
-        try { return await Commit(actor, request, target, cancellationToken); }
+        try { return await Execute(actor, request.AttemptId, null, true, target, cancellationToken); }
         catch (SqlException) when (cancellationToken.IsCancellationRequested) { throw new OperationCanceledException(cancellationToken); }
         catch (SqlException e) when (e.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20))
         { throw new VerificationPersistenceUnavailableException(); }
     }
 
-    private async Task<SignatureSubmissionCommitResult> Commit(VerificationActor actor, SignatureSubmissionCommit request,
-        VerificationTarget target, CancellationToken ct)
+    public async Task<SignatureSubmissionCommitResult> InspectAsync(VerificationActor actor, SignatureSubmissionInspection request,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request); cancellationToken.ThrowIfCancellationRequested();
+        var target = SignatureUploadPlanValidation.ValidateScope(actor, request.SchoolName, request.AttemptId ?? Guid.NewGuid());
+        if (request.RequirementRevision <= 0 || string.IsNullOrWhiteSpace(request.SummaryEtag)) throw new ArgumentException("Invalid signature inspection.");
+        var denied = await Access(actor, target, cancellationToken);
+        if (denied is not null) return new(denied.Value);
+        try { return await Execute(actor, request.AttemptId, request, false, target, cancellationToken); }
+        catch (SqlException) when (cancellationToken.IsCancellationRequested) { throw new OperationCanceledException(cancellationToken); }
+        catch (SqlException e) when (e.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20))
+        { throw new VerificationPersistenceUnavailableException(); }
+    }
+
+    private async Task<SignatureSubmissionCommitResult> Execute(VerificationActor actor, Guid? attemptId,
+        SignatureSubmissionInspection? inspection, bool commit, VerificationTarget target, CancellationToken ct)
     {
         VerificationResourceName.TryParse(target.Name, out var school);
         await using var c = await database.OpenAsync(ct);
         await using var t = (SqlTransaction)await c.BeginTransactionAsync(IsolationLevel.Serializable, ct);
         using (var setup = new SqlCommand("SET XACT_ABORT ON", c, t)) await setup.ExecuteNonQueryAsync(ct);
-        var snapshot = await SqlVerificationSummaryReadRepository.ReadWithinTransactionAsync(c, t, school!, true, ct);
+        var snapshot = await SqlVerificationSummaryReadRepository.ReadWithinTransactionAsync(c, t, school!, commit, ct);
         if (snapshot is null) return new(SignatureSubmissionCommitStatus.NotFound);
-        var prepared = await SqlSignatureUploadJournal.LoadForSubmissionAsync(c, t, actor, target, request.AttemptId, ct);
-        if (prepared is null) return new(SignatureSubmissionCommitStatus.NotFound);
-        var (attempt, hash) = prepared.Value;
-        var replay = await Receipt(c, t, attempt, hash, ct);
-        if (replay is not null)
+        PreparedSignatureUpload? candidate = null; byte[]? candidateHash = null;
+        if (attemptId is Guid idToInspect)
         {
-            var deniedReplay = await Access(actor, target, ct);
-            return deniedReplay is null ? new(SignatureSubmissionCommitStatus.Replayed, replay) : new(deniedReplay.Value);
+            var prepared = await SqlSignatureUploadJournal.LoadForSubmissionAsync(c, t, actor, target, idToInspect, ct);
+            if (prepared is null) return new(SignatureSubmissionCommitStatus.NotFound);
+            (candidate, candidateHash) = prepared.Value;
+            if (inspection is not null && (inspection.RequirementRevision != candidate.RequirementRevision || inspection.SummaryEtag != candidate.SummaryEtag))
+                return new(SignatureSubmissionCommitStatus.SummaryOutdated);
+            var replay = await Receipt(c, t, candidate, candidateHash, ct);
+            if (replay is not null)
+            {
+                var deniedReplay = await Access(actor, target, ct);
+                return deniedReplay is null ? new(SignatureSubmissionCommitStatus.Replayed, replay) : new(deniedReplay.Value);
+            }
         }
         bool? submitted; byte[] before;
         using (var root = Command(c, t, target, "SELECT HasSubmittedSignature,Version FROM verification.SchoolVerification WHERE PeriodId=@period AND SchoolId=@school"))
@@ -76,8 +96,18 @@ public sealed class SqlSignatureSubmissionRepository : ISignatureSubmissionRepos
         });
         var window = Window(snapshot.FirstStage!, snapshot.SnapshotTime);
         if (window is not null) return new(window.Value);
-        if (summary.Resource!.SignatureRequirementRevision != attempt.RequirementRevision || summary.Resource.ETag != attempt.SummaryEtag)
+        if (summary.Resource!.SignatureRequirementRevision != (candidate?.RequirementRevision ?? inspection!.RequirementRevision)
+            || summary.Resource.ETag != (candidate?.SummaryEtag ?? inspection!.SummaryEtag))
             return new(SignatureSubmissionCommitStatus.SummaryOutdated);
+        if (!commit)
+        {
+            var deniedInspection = await Access(actor, target, ct);
+            if (deniedInspection is not null) return new(deniedInspection.Value);
+            window = Window(snapshot.FirstStage!, await Now(c, t, ct));
+            return new(window ?? SignatureSubmissionCommitStatus.ReadyToStore);
+        }
+        var attempt = candidate ?? throw new InvalidOperationException("Final submission requires a prepared attempt.");
+        var hash = candidateHash!;
         var fileFailure = await VerifyFiles(attempt, ct);
         if (fileFailure is not null) return new(fileFailure.Value);
         var id = Guid.NewGuid(); var name = target.Name + "/signatureSubmissions/" + id.ToString("N");

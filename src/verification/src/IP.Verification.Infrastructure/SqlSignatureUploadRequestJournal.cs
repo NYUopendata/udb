@@ -26,6 +26,13 @@ public sealed class SqlSignatureUploadRequestJournal : ISignatureUploadRequestJo
 
     public async Task<SignatureUploadPrepareResult> PrepareRequestAsync(VerificationActor actor, SignatureUploadRequestPlan request,
         CancellationToken cancellationToken = default)
+        => await Execute(actor, request, true, cancellationToken) ?? throw new InvalidOperationException("Missing preparation result.");
+
+    public Task<SignatureUploadPrepareResult?> FindRequestAsync(VerificationActor actor, SignatureUploadRequestPlan request,
+        CancellationToken cancellationToken = default) => Execute(actor, request, false, cancellationToken);
+
+    private async Task<SignatureUploadPrepareResult?> Execute(VerificationActor actor, SignatureUploadRequestPlan request,
+        bool create, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request); cancellationToken.ThrowIfCancellationRequested();
         if (request.RequestId is Guid id)
@@ -37,7 +44,7 @@ public sealed class SqlSignatureUploadRequestJournal : ISignatureUploadRequestJo
             new(Guid.NewGuid(), request.SchoolName, request.RequirementRevision, request.SummaryEtag, request.Files));
         var school = SignatureUploadPlanValidation.ValidateScope(actor, plan.SchoolName, plan.AttemptId);
         if (request.RequestId is null)
-            return await new SqlSignatureUploadJournal(database).PrepareAsync(actor, plan, cancellationToken);
+            return create ? await new SqlSignatureUploadJournal(database).PrepareAsync(actor, plan, cancellationToken) : null;
         var key = SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(new[] {
             actor.Issuer, actor.Subject.ToString("D"), Operation, plan.SchoolName, request.RequestId.Value.ToString("D") }));
         var payload = Payload(plan);
@@ -49,7 +56,8 @@ public sealed class SqlSignatureUploadRequestJournal : ISignatureUploadRequestJo
             using (var root = new SqlCommand("SET XACT_ABORT ON; SELECT 1 FROM verification.SchoolVerification WITH(HOLDLOCK) WHERE PeriodId=@period AND SchoolId=@school", c, t))
             {
                 Put(root, "@period", SqlDbType.VarChar, school.Period, 63); Put(root, "@school", SqlDbType.VarChar, school.School!, 63);
-                if (await root.ExecuteScalarAsync(cancellationToken) is null) return new(SignatureUploadPrepareStatus.SchoolNotFound);
+                if (await root.ExecuteScalarAsync(cancellationToken) is null)
+                    return create ? new(SignatureUploadPrepareStatus.SchoolNotFound) : null;
             }
             Binding? binding = null;
             using (var lookup = new SqlCommand("""
@@ -77,6 +85,7 @@ public sealed class SqlSignatureUploadRequestJournal : ISignatureUploadRequestJo
                     a.RequirementRevision, a.SummaryEtag, a.Files.Select(x => x.File).ToArray())))) throw Corrupt();
                 return new(SignatureUploadPrepareStatus.Existing, a);
             }
+            if (!create) return null;
             var prepared = await SqlSignatureUploadJournal.PrepareWithinTransactionAsync(c, t, actor, plan, school, cancellationToken);
             if (prepared.Status != SignatureUploadPrepareStatus.Created || prepared.Attempt is null)
                 throw new InvalidOperationException("Unable to reserve a new server-owned signature attempt.");
