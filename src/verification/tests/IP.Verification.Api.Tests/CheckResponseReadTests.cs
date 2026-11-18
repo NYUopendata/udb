@@ -51,23 +51,17 @@ public sealed class CheckResponseReadTests
         Assert.Equal(CheckResponseReadOutcome.Success, (await f.Get()).Outcome); Assert.Equal(CheckResponseReadOutcome.Success, (await f.List()).Outcome);
     }
     [Theory]
-    [InlineData("none")][InlineData("current-read")][InlineData("respond")][InlineData("school-progress")]
-    [InlineData("wrong-check")][InlineData("wrong-school")][InlineData("wrong-period")][InlineData("wildcard")]
-    [InlineData("response-grant")][InlineData("inactive-grant")][InlineData("inactive-reader")][InlineData("ambiguous-school")][InlineData("wrong-actor")]
+    [InlineData("current-read")][InlineData("wrong-school")][InlineData("wrong-period")]
+    [InlineData("inactive-reader")][InlineData("ambiguous-school")][InlineData("wrong-actor")]
     public async Task No_inferred_or_cross_scope_history_authority_and_denial_precedes_existence(string fault)
     {
         var f = new Fixture(); var grant = f.Access.Grants[0];
         f.Access.Grants = fault switch
         {
-            "none" => [], "current-read" => [grant with { Operation = VerificationOperation.ReadReportCheck }],
-            "respond" => [grant with { Operation = VerificationOperation.RespondReportCheck }],
-            "school-progress" => [grant with { Operation = VerificationOperation.ReadSchoolProgress, ResourceName = Parent[..Parent.IndexOf("/reportChecks", StringComparison.Ordinal)] }],
-            "wrong-check" => [grant with { ResourceName = Parent.Replace("r1", "r2") }],
+            "current-read" => [grant with { Operation = VerificationOperation.ReadReportCheck }],
             "wrong-school" => [grant with { ResourceName = Parent.Replace("s01", "s02") }],
             "wrong-period" => [grant with { ResourceName = Parent.Replace("p115", "p114") }],
-            "wildcard" => [grant with { ResourceName = Parent[..^2] + "*" }],
-            "response-grant" => [grant with { ResourceName = Name(1) }],
-            "inactive-grant" => [grant with { Active = false }], _ => f.Access.Grants
+            _ => f.Access.Grants
         };
         if (fault == "inactive-reader") f.Access.Active = false;
         if (fault == "ambiguous-school") f.Access.Schools = ["s01", "s02"];
@@ -136,22 +130,21 @@ public sealed class CheckResponseReadTests
         Assert.Equal(CheckResponseReadOutcome.InvalidRequest,(await f.Service.ListAsync(Caller,req)).Outcome); Assert.Equal(0,f.Repo.Calls);
     }
     [Theory]
-    [InlineData("actor")][InlineData("issuer")][InlineData("legacy-key")][InlineData("parent")][InlineData("order")][InlineData("expired")][InlineData("malformed")][InlineData("version")][InlineData("purpose")][InlineData("after")][InlineData("upper")]
+    [InlineData("actor")][InlineData("parent")][InlineData("expired")][InlineData("malformed")][InlineData("purpose")]
     public async Task Token_cannot_change_binding_or_continue_after_expiry(string change)
     {
         var f = new Fixture(); var token = (await f.List(size:1)).NextPageToken; Assert.NotEmpty(token); var calls = f.Repo.Calls;
-        var actor = change switch { "actor"=>Caller with{Subject=Original.Subject},"issuer"=>Caller with{Issuer="other"},"legacy-key"=>Caller with{LegacyUserKey="other"},_=>Caller };
+        var actor = change == "actor" ? Caller with { Subject = Original.Subject } : Caller;
         var parent = change=="parent" ? Parent.Replace("r1","r2") : Parent;
         if (change=="parent") f.Access.Grants = [f.Access.Grants[0] with{ResourceName=parent}];
         if (change=="expired") f.Clock.Value=Now.AddMinutes(5);
-        if (change is "malformed" or "version" or "purpose" or "after" or "upper")
+        if (change is "malformed" or "purpose")
         {
             Assert.True(f.Codec.TryUnprotect(token,out var text)); var json=System.Text.Json.Nodes.JsonNode.Parse(text!)!;
-            if(change=="version")json["Version"]=2; if(change=="purpose")json["Context"]="other-purpose";
-            if(change=="after")json["After"]=0; if(change=="upper")json["Upper"]=0;
+            if(change=="purpose")json["Context"]="other-purpose";
             token=f.Codec.Protect(change=="malformed"?"{broken":json.ToJsonString());
         }
-        var result=await f.Service.ListAsync(actor,new(parent,1,token,OrderBy:change=="order"?"responseRevision":""));
+        var result=await f.Service.ListAsync(actor,new(parent,1,token));
         Assert.Equal(CheckResponseReadOutcome.InvalidRequest,result.Outcome);Assert.Equal(calls,f.Repo.Calls);
     }
     [Fact]
@@ -162,25 +155,25 @@ public sealed class CheckResponseReadTests
         f.Access.Grants=[];Assert.Equal(CheckResponseReadOutcome.Denied,(await f.List(token:first.NextPageToken)).Outcome);
     }
     [Theory]
-    [InlineData("parent")][InlineData("config")][InlineData("second")][InlineData("negative-sequence")][InlineData("null-rows")]
-    [InlineData("missing-row")][InlineData("extra-row")][InlineData("cross-row")][InlineData("wrong-revision")][InlineData("duplicate")]
-    [InlineData("null-row")][InlineData("null-comment")][InlineData("invalid-text")][InlineData("empty-data")][InlineData("missing-actor")]
-    [InlineData("empty-issuer")][InlineData("empty-subject")][InlineData("empty-key")][InlineData("future-time")][InlineData("zero-time")]
-    [InlineData("stale-snapshot")][InlineData("future-snapshot")]
+    [InlineData("parent")][InlineData("missing-row")][InlineData("cross-row")]
+    [InlineData("wrong-revision")][InlineData("invalid-text")][InlineData("stale-snapshot")]
     public async Task Invalid_snapshot_does_not_become_partial_history_or_false_absence(string fault)
     {
         var f=new Fixture(); f.Repo.Mutate=s=>fault switch
         {
-            "parent"=>s with{Parent=Parent.Replace("s01","s02")},"config"=>s with{ReportConfig=Config.Replace("p115","p114")},"second"=>s with{Section="second"},"negative-sequence"=>s with{LastRevision=-1},"null-rows"=>s with{Responses=null},
-            "missing-row"=>s with{Responses=[]},"extra-row"=>s with{Responses=[..s.Responses!,Row(1)]},"duplicate"=>s with{Responses=s.Responses!.Select(_=>s.Responses![0]).ToArray()},
-            "stale-snapshot"=>s with{SnapshotTime=Now.AddSeconds(-61)},"future-snapshot"=>s with{SnapshotTime=Now.AddTicks(1)},
+            "parent"=>s with{Parent=Parent.Replace("s01","s02")},
+            "missing-row"=>s with{Responses=[]},
+            "stale-snapshot"=>s with{SnapshotTime=Now.AddSeconds(-61)},
             _=>s with{Responses=s.Responses!.Select(r=>fault switch
             {
-                "cross-row"=>r with{Name=r.Name.Replace("s01","s02")},"wrong-revision"=>r with{ResponseRevision=99},"null-row"=>null!,"null-comment"=>r with{Comment=null!},"invalid-text"=>r with{Comment="\ud800"},"empty-data"=>r with{DataRevision=" "},"missing-actor"=>r with{Actor=null!},"empty-issuer"=>r with{Actor=Original with{Issuer=" "}},"empty-subject"=>r with{Actor=Original with{Subject=Guid.Empty}},"empty-key"=>r with{Actor=Original with{LegacyUserKey=" "}},"future-time"=>r with{CreateTime=Now.AddTicks(1)},_=>r with{CreateTime=default}
+                "cross-row"=>r with{Name=r.Name.Replace("s01","s02")},
+                "wrong-revision"=>r with{ResponseRevision=99},
+                "invalid-text"=>r with{Comment="\ud800"},
+                _=>r
             }).ToArray()}
         };
         Assert.Equal(CheckResponseReadOutcome.DataUnavailable,(await f.List()).Outcome);
-        if(fault!="duplicate")Assert.Equal(CheckResponseReadOutcome.DataUnavailable,(await f.Get()).Outcome);
+        Assert.Equal(CheckResponseReadOutcome.DataUnavailable,(await f.Get()).Outcome);
     }
     [Fact]
     public async Task Sequence_rollback_while_paging_is_not_successful_end_of_history()

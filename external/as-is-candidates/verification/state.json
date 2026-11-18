@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 75,
+  "state_revision": 76,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T23:33:07.670445+00:00",
+  "updated_at": "2026-11-18T23:43:22.403671+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -978,14 +978,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-08-0010",
+    "active_round_id": "WI-08-0011",
     "active_work_item_id": "WI-08",
     "next_work_item_id": "WI-07",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "CONTINUE_SCENARIO_FIRST_TEST_REVIEW_AND_WI13",
-      "target": "WI-07/WI-13",
-      "description": "按情境優先政策審查下一組大型測試矩陣，先對應 BR／AC 與獨立失敗模式、保存原碼，再精簡非關鍵欄位排列；同時接續 WI-13 可信供數異動的產品成果。"
+      "kind": "RESUME_WI15_AND_SCENARIO_TEST_REVIEW",
+      "target": "WI-15/WI-08",
+      "description": "恢復隔離的 WI-15 催辦 HTTP 切片並完成可驗證提交；後續依風險審查 ReportCheckCommandTests 等大型矩陣。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -1892,7 +1892,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-08-0007.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-08-0008.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-08-0009.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-08-0010.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-08-0010.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-08-0011.json"
         ],
         "review_refs": []
       },
@@ -1919,7 +1920,8 @@
         "WI-08-0007",
         "WI-08-0008",
         "WI-08-0009",
-        "WI-08-0010"
+        "WI-08-0010",
+        "WI-08-0011"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -35204,8 +35206,8 @@
           "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-08-0010/ReportCheckReadTests.before-scenarios.cs.txt",
           "src/verification/tests/IP.Verification.Api.Tests/ReportCheckReadTests.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "e59f3f987ad5a7bb8f5b689f11bae4c96ad64e51",
+        "reconciliation_status": "MATCHED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/implementation-evidence/WI-08-0010.json",
@@ -35241,12 +35243,140 @@
           "sha256": "a0148896002e8fe4ea940e001ac6e87fd5ab3830f3eb26e90b71ac9486948da7"
         }
       ]
+    },
+    {
+      "round_id": "WI-08-0011",
+      "kind": "TEST_QUALITY",
+      "work_item_id": "WI-08",
+      "started_at": "2026-11-18T23:43:22.403671+00:00",
+      "finished_at": "2026-11-18T23:43:22.403671+00:00",
+      "start_head": "e59f3f987ad5a7bb8f5b689f11bae4c96ad64e51",
+      "work_outcome": "COMPLETED",
+      "summary": "回報歷史讀取 46 列參數矩陣收斂為 17 項關鍵情境，保存原碼與 29 列取捨；一般回歸 1862 通過。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-07"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-08-0010.json",
+          "external/as-is-candidates/verification/review/02-requirements-and-flow.md"
+        ],
+        "allowed_actions": [
+          "WI-08 回報歷史讀取測試情境化",
+          "一般測試完整回歸"
+        ],
+        "blocked_actions": [
+          "宣稱移除列仍逐項有測試覆蓋",
+          "正式驗收與獨立複核",
+          "正式資料庫寫入"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "e59f3f987ad5a7bb8f5b689f11bae4c96ad64e51"
+        },
+        {
+          "id": "original-source-preservation",
+          "status": "PASS",
+          "sha256": "42d4d544acaa8bcb4176d5dac48099ba620866bf279f99f71eb76dbe4ad1d5a5"
+        },
+        {
+          "id": "effective-red",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "general-build",
+          "status": "PASS",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "id": "isolated-sql-build",
+          "status": "PASS",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "id": "focused-check-response-read",
+          "status": "PASS",
+          "passed": 77
+        },
+        {
+          "id": "full-general",
+          "status": "PASS",
+          "passed": 1862
+        },
+        {
+          "id": "full-isolated-sql",
+          "status": "NOT_RUN",
+          "reason": "SQL product and test sources unchanged"
+        },
+        {
+          "id": "formal-business-acceptance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-08-0011",
+        "expected_parent": "e59f3f987ad5a7bb8f5b689f11bae4c96ad64e51",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-08-0011.json",
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-08-0011/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-08-0011/CheckResponseReadTests.before-scenarios.cs.txt",
+          "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-08-0011.json",
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-08-0011/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-08-0011/CheckResponseReadTests.before-scenarios.cs.txt",
+        "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "簡直是無窮舉，而不是以業務情境，關鍵案例測試",
+      "work_finished_at": "2026-11-18T23:43:22.403671+00:00",
+      "remaining_work": [
+        "其餘大型測試矩陣仍需依業務情境審查，不能只以計數下降為目標",
+        "WI-08 正式驗收與獨立複核 NOT_RUN",
+        "WI-15 未提交催辦 HTTP 切片需恢復後接續"
+      ],
+      "next_action": "恢復隔離的 WI-15 催辦 HTTP 切片並完成可驗證提交；後續依風險審查 ReportCheckCommandTests 等大型矩陣。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-08-0011.json",
+          "sha256": "314594f23e33756d1c56947d637517f50cca1cd5eb205c3f1fa5eb281d2600b1"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-08-0011/README.md",
+          "sha256": "9c1ed2ae6f99b689d4441c4ddf2d709467a08b9b455eaae47347075abe288fdd"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-08-0011/CheckResponseReadTests.before-scenarios.cs.txt",
+          "sha256": "42d4d544acaa8bcb4176d5dac48099ba620866bf279f99f71eb76dbe4ad1d5a5"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs",
+          "sha256": "680e01e435099803bab65ac053169b3fc381c8cce8b437b184868fd708372343"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "d5ddc34909fac9db43c87d299e86a7579b29f92c",
+    "sha": "e59f3f987ad5a7bb8f5b689f11bae4c96ad64e51",
     "kind": "round",
-    "round_id": "WI-07-0034"
+    "round_id": "WI-08-0010"
   },
   "completion": {
     "goal_complete": false,

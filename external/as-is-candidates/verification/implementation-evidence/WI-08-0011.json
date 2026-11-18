@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-08-0011",
+  "recorded_at": "2026-11-18T23:43:22.403671+00:00",
+  "evidence_level": "SCENARIO_FIRST_CHECK_RESPONSE_HISTORY_TEST_REFINEMENT",
+  "source_hashes": [
+    {
+      "path": "external/as-is-candidates/verification/work-items/items.json",
+      "sha256": "2817474fa648f2bce370913829ada623047986a23267de9bc30e089b5d145f7f"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs",
+      "original_commit": "e59f3f987ad5a7bb8f5b689f11bae4c96ad64e51",
+      "sha256": "42d4d544acaa8bcb4176d5dac48099ba620866bf279f99f71eb76dbe4ad1d5a5"
+    }
+  ],
+  "delivered": [
+    "將回報歷史讀取的授權、分頁憑證、資料快照三組參數矩陣由 46 列收斂至 17 個關鍵情境，保留拒絕跨校／跨期讀取、撤銷授權、憑證綁定與過期、歷史完整性及快照新鮮度",
+    "保全修改前 246 行完整原始碼，逐列記錄保留 17 列與移除 29 列；僅改測試，產品檢核程式未變",
+    "測試案例數僅作回歸診斷，不當作功能完成數或驗收比例"
+  ],
+  "verification": {
+    "previous_commit_reconciliation": "PASS_e59f3f987ad5a7bb8f5b689f11bae4c96ad64e51",
+    "source_archive_byte_identity": "PASS_42d4d544acaa8bcb4176d5dac48099ba620866bf279f99f71eb76dbe4ad1d5a5",
+    "effective_red": "NOT_RUN_test_refinement_without_product_change",
+    "general_solution_build": {
+      "command": "dotnet build src/verification/Verification.slnx --nologo -v:q",
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0
+    },
+    "isolated_sql_solution_build": {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo -v:q",
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0
+    },
+    "focused_general_regression": {
+      "command": "dotnet test src/verification/tests/IP.Verification.Api.Tests/IP.Verification.Api.Tests.csproj --no-restore --filter FullyQualifiedName~CheckResponseReadTests",
+      "status": "PASS",
+      "passed": 77,
+      "failed": 0,
+      "baseline_expanded": 106
+    },
+    "full_general_regression": {
+      "command": "dotnet test src/verification/Verification.slnx --no-restore --logger 'console;verbosity=quiet'",
+      "status": "PASS",
+      "passed": 1862,
+      "failed": 0,
+      "baseline_expanded": 1891
+    },
+    "full_isolated_sql_regression": "NOT_RUN_SQL_PRODUCT_AND_TEST_SOURCES_UNCHANGED_PRIOR_PASS_HISTORICAL_ONLY",
+    "formal_business_acceptance": "NOT_RUN",
+    "independent_review": "NOT_RUN"
+  },
+  "limits": [
+    "移除的 29 個細項不再由本檔逐一執行；不能以綠燈宣稱所有細項仍具等價測試覆蓋。",
+    "只處理一個檔案的三組矩陣，其餘大型矩陣需逐案檢查。",
+    "正式驗收、獨立複核及隔離 SQL 全套本輪未執行。"
+  ],
+  "current_database_accessed": false,
+  "container_database_accessed": false,
+  "push_performed": false
+}
