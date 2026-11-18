@@ -1,0 +1,881 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-09-0004",
+  "recorded_at": "2026-11-18T09:18:19.058347+00:00",
+  "evidence_level": "APPLICATION_CURRENT_AUTHORIZATION_AND_SAFE_BATCH_PROJECTION_WITH_ISOLATED_SQL_INTEGRATION",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/batch-respond-application.md",
+      "sha256": "1acb72e567bfbc7d196c07fe0d3b9d87d62ae3715935513b1df2d78bfaff83a4"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Authorization/AccessModels.cs",
+      "sha256": "68400309a8f0af8539a2e6d76ac2eed47b0862df3ec4ebf9d957812a487be57c"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Authorization/ResourceAuthorizer.cs",
+      "sha256": "d84bc0761063176e38c218b4f59e0870dffa8eaf2ac3e26ffbd6012f8b9b99d9"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Authorization/VerificationTarget.cs",
+      "sha256": "bbbd7e1267f41ccc004dc2a7ac3f7010b652e69069e5071ae4011b937da3c498"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/BatchRespondInput.cs",
+      "sha256": "2dff1294c0a40eae59edd08ad86f7bfbce8c416da5037225b7f88222d923a89c"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/BatchRespondService.cs",
+      "sha256": "a0180ab6cb390a96313c8b05a061f4f5a2bddd7dc28938163b9da8ddcdee8747"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlBatchRespondRepository.cs",
+      "sha256": "c4f8dac14310be4d32d7e2f491022d8c2717d2fd6561088571ba21534eb66c50"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondServiceTests.cs",
+      "sha256": "594a746022e20013b284583e69551458bcf037a03380197609ed8f15885f50d7"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchRespondApplicationTests.cs",
+      "sha256": "8cbaef20785c63827200640f07d8808c172387a720bd495ba97d47a972b1e228"
+    }
+  ],
+  "document_checks": {
+    "status": "PASS",
+    "bound_specification_hashes": 8,
+    "local_markdown_links": 3,
+    "work_item_ids_dependencies_unchanged": true,
+    "existing_openapi_documents": {
+      "status": "PASS",
+      "scope": "OPENAPI_DOCUMENT_ONLY",
+      "documents": [
+        {
+          "document": "check-response-history.openapi.json",
+          "operations": [
+            "GetCheckResponse",
+            "ListCheckResponses"
+          ]
+        },
+        {
+          "document": "first-stage-read.openapi.json",
+          "operations": [
+            "ListSchoolVerifications",
+            "GetSchoolVerification",
+            "ListReportChecks",
+            "GetReportCheck"
+          ]
+        },
+        {
+          "document": "initial-school-assignment.openapi.json",
+          "operations": [
+            "InitializeSchoolVerifications"
+          ]
+        },
+        {
+          "document": "report-check-commands.openapi.json",
+          "operations": [
+            "RespondReportCheck",
+            "WithdrawReportCheck"
+          ]
+        },
+        {
+          "document": "report-config-close.openapi.json",
+          "operations": [
+            "CloseReportConfig",
+            "GetReportConfig",
+            "UpdateReportConfig",
+            "CreateReportConfig",
+            "ListReportConfigs"
+          ]
+        },
+        {
+          "document": "stage.openapi.json",
+          "operations": [
+            "CreateVerificationStage",
+            "ListVerificationStages",
+            "GetVerificationStage"
+          ]
+        }
+      ],
+      "business_acceptance": "NOT_RUN"
+    },
+    "schema_v1_to_v9_hashes_unchanged": true
+  },
+  "general_red": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --no-build --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi09-0004-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 1616,
+      "executed": 1616,
+      "passed": 1568,
+      "failed": 48,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "failed_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Malformed_structure_stops_after_current_authorization(variant: \"duplicate\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: InvalidRequest\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Revocation_after_noncreated_admission_hides_result(status: Replayed)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Same_subject_replay_keeps_original_legacy_mapping_and_safe_projection",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Explicit_parent_read_allows_current_reader_not_only_original_author(role: Workgroup)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Terminal_counts_keep_original_index_and_safe_success_resource(operationFailure: False)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Known_dependency_outage_is_safe_and_unexpected_exception_propagates(read: False)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: AccessUnavailable\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Read_rechecks_permission_even_for_absence(status: DataUnavailable)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Revocation_after_noncreated_admission_hides_result(status: InvalidRequest)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_created_receipt_throws_without_claiming_rollback(variant: \"name\")",
+        "outcome": "Failed",
+        "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.InvalidOperationException)"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Known_admission_failures_are_distinct(status: ParentNotFound, expected: NotFound)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: NotFound\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Read_rechecks_permission_even_for_absence(status: NotFound)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Read_rechecks_permission_even_for_absence(status: Found)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Known_admission_failures_are_distinct(status: InvalidRequest, expected: InvalidRequest)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: InvalidRequest\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Precancel_stops_all_access(read: False)",
+        "outcome": "Failed",
+        "error": "Assert.ThrowsAny() Failure: No exception was thrown\nExpected: typeof(System.OperationCanceledException)"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Malformed_structure_stops_after_current_authorization(variant: \"withdraw\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: InvalidRequest\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Known_dependency_outage_is_safe_and_unexpected_exception_propagates(read: True)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: AccessUnavailable\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Only_school_admits_even_with_explicit_grant(role: SystemAdministrator, expected: Denied)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Explicit_parent_read_allows_current_reader_not_only_original_author(role: SystemAdministrator)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Malformed_structure_stops_after_current_authorization(variant: \"cross-school\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: InvalidRequest\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Explicit_parent_read_allows_current_reader_not_only_original_author(role: DataProvider)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Known_created_commit_survives_late_cancel_and_revoke",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Terminal_counts_keep_original_index_and_safe_success_resource(operationFailure: True)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_authorization_denies_before_body_and_repository(variant: \"inactive-grant\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Replay_and_read_honor_late_cancellation(read: False)",
+        "outcome": "Failed",
+        "error": "Assert.ThrowsAny() Failure: No exception was thrown\nExpected: typeof(System.OperationCanceledException)"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_authorization_denies_before_body_and_repository(variant: \"ambiguous\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_created_receipt_throws_without_claiming_rollback(variant: \"actor\")",
+        "outcome": "Failed",
+        "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.InvalidOperationException)"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Replay_and_read_honor_late_cancellation(read: True)",
+        "outcome": "Failed",
+        "error": "Assert.ThrowsAny() Failure: No exception was thrown\nExpected: typeof(System.OperationCanceledException)"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_authorization_denies_before_body_and_repository(variant: \"item-grant\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Precancel_stops_all_access(read: True)",
+        "outcome": "Failed",
+        "error": "Assert.ThrowsAny() Failure: No exception was thrown\nExpected: typeof(System.OperationCanceledException)"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_authorization_denies_before_body_and_repository(variant: \"wrong-parent\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Only_school_admits_even_with_explicit_grant(role: DataProvider, expected: Denied)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Malformed_structure_stops_after_current_authorization(variant: \"empty\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: InvalidRequest\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_created_receipt_throws_without_claiming_rollback(variant: \"payload\")",
+        "outcome": "Failed",
+        "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.InvalidOperationException)"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_authorization_denies_before_body_and_repository(variant: \"actor\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Revocation_after_noncreated_admission_hides_result(status: DataUnavailable)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Only_school_admits_even_with_explicit_grant(role: Workgroup, expected: Denied)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Malformed_structure_stops_after_current_authorization(variant: \"unicode\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: InvalidRequest\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_authorization_denies_before_body_and_repository(variant: \"unknown-role\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Revocation_after_noncreated_admission_hides_result(status: RequestIdReused)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Known_admission_failures_are_distinct(status: RequestIdReused, expected: RequestIdReused)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: RequestIdReused\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Malformed_structure_stops_after_current_authorization(variant: \"id\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: InvalidRequest\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Individual_bad_fields_defer_to_execution_and_null_comment_normalizes",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Only_school_admits_even_with_explicit_grant(role: School, expected: Success)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Explicit_parent_read_allows_current_reader_not_only_original_author(role: School)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Revocation_after_noncreated_admission_hides_result(status: ParentNotFound)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_authorization_denies_before_body_and_repository(variant: \"other-school\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_authorization_denies_before_body_and_repository(variant: \"mixed-grants\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_authorization_denies_before_body_and_repository(variant: \"disabled\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Denied\nActual:   DataUnavailable"
+      }
+    ],
+    "reason": "Fail-closed service scaffold returns DataUnavailable:48 new behavioral assertions fail;9 unavailable-result tests already pass;1559 existing cases pass."
+  },
+  "sql_red": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi09-0004-sql-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 740,
+      "executed": 740,
+      "passed": 736,
+      "failed": 4,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "failed_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchApplication_real_sql_read_wait_rechecks_revocation_even_for_absence(absent: True)",
+        "outcome": "Failed",
+        "error": "Assert.False() Failure\nExpected: False\nActual:   True"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchApplication_known_real_commit_survives_late_cancellation_and_revocation",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   DataUnavailable"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchApplication_real_sql_read_wait_rechecks_revocation_even_for_absence(absent: False)",
+        "outcome": "Failed",
+        "error": "Assert.False() Failure\nExpected: False\nActual:   True"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchApplication_real_admission_replay_and_shared_read_do_not_execute_items",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   DataUnavailable"
+      }
+    ],
+    "reason": "Same fail-closed Application scaffold produces4 behavioral failures;736 previous SQL cases pass. Earlier CS8602 nullable compile error corrected before valid RED; not counted as RED."
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "general_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --no-build --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi09-0004-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 1616,
+      "executed": 1616,
+      "passed": 1616,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_authorization_denies_before_body_and_repository(variant: \"actor\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_authorization_denies_before_body_and_repository(variant: \"unknown-role\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Malformed_structure_stops_after_current_authorization(variant: \"id\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Revocation_after_noncreated_admission_hides_result(status: Replayed)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_read_snapshot_fails_closed(variant: \"wrong-name\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Explicit_parent_read_allows_current_reader_not_only_original_author(role: SystemAdministrator)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_created_receipt_throws_without_claiming_rollback(variant: \"actor\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Precancel_stops_all_access(read: True)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_authorization_denies_before_body_and_repository(variant: \"other-school\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Explicit_parent_read_allows_current_reader_not_only_original_author(role: Workgroup)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_read_snapshot_fails_closed(variant: \"expiry\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_authorization_denies_before_body_and_repository(variant: \"wrong-parent\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Read_rechecks_permission_even_for_absence(status: NotFound)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Replay_and_read_honor_late_cancellation(read: False)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_authorization_denies_before_body_and_repository(variant: \"item-grant\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_authorization_denies_before_body_and_repository(variant: \"ambiguous\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Malformed_structure_stops_after_current_authorization(variant: \"unicode\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Revocation_after_noncreated_admission_hides_result(status: ParentNotFound)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_created_receipt_throws_without_claiming_rollback(variant: \"name\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Known_dependency_outage_is_safe_and_unexpected_exception_propagates(read: True)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_authorization_denies_before_body_and_repository(variant: \"mixed-grants\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Only_school_admits_even_with_explicit_grant(role: SystemAdministrator, expected: Denied)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_authorization_denies_before_body_and_repository(variant: \"disabled\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_read_snapshot_fails_closed(variant: \"null-comment\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_read_snapshot_fails_closed(variant: \"premature-complete\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Known_admission_failures_are_distinct(status: InvalidRequest, expected: InvalidRequest)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Known_dependency_outage_is_safe_and_unexpected_exception_propagates(read: False)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Same_subject_replay_keeps_original_legacy_mapping_and_safe_projection",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Malformed_structure_stops_after_current_authorization(variant: \"empty\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_read_snapshot_fails_closed(variant: \"future\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_created_receipt_throws_without_claiming_rollback(variant: \"payload\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Read_rechecks_permission_even_for_absence(status: DataUnavailable)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Terminal_counts_keep_original_index_and_safe_success_resource(operationFailure: False)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Malformed_structure_stops_after_current_authorization(variant: \"duplicate\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Terminal_counts_keep_original_index_and_safe_success_resource(operationFailure: True)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Malformed_structure_stops_after_current_authorization(variant: \"cross-school\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Revocation_after_noncreated_admission_hides_result(status: RequestIdReused)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_read_snapshot_fails_closed(variant: \"bad-error\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Explicit_parent_read_allows_current_reader_not_only_original_author(role: School)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Known_admission_failures_are_distinct(status: DataUnavailable, expected: DataUnavailable)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Read_rechecks_permission_even_for_absence(status: Found)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Known_admission_failures_are_distinct(status: ParentNotFound, expected: NotFound)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Malformed_structure_stops_after_current_authorization(variant: \"withdraw\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_read_snapshot_fails_closed(variant: \"retention\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Precancel_stops_all_access(read: False)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Known_created_commit_survives_late_cancel_and_revoke",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Individual_bad_fields_defer_to_execution_and_null_comment_normalizes",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Revocation_after_noncreated_admission_hides_result(status: InvalidRequest)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Explicit_parent_read_allows_current_reader_not_only_original_author(role: DataProvider)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Only_school_admits_even_with_explicit_grant(role: DataProvider, expected: Denied)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Only_school_admits_even_with_explicit_grant(role: Workgroup, expected: Denied)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_authorization_denies_before_body_and_repository(variant: \"inactive-grant\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Invalid_read_snapshot_fails_closed(variant: \"unknown-state\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Known_admission_failures_are_distinct(status: RequestIdReused, expected: RequestIdReused)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Only_school_admits_even_with_explicit_grant(role: School, expected: Success)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Revocation_after_noncreated_admission_hides_result(status: DataUnavailable)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondServiceTests.Replay_and_read_honor_late_cancellation(read: True)",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ],
+    "assertions": [
+      "School-only exact parent admission and explicit read across four business roles; actual current actor and scope required, no mixed assignment privilege.",
+      "Authorization precedes non-scope body validation; shared structural normalization preserves individual invalid fields for later execution.",
+      "Replay and read recheck current permission, including absence/errors; cancellation checked before/after read. Known created commit survives late cancellation/revocation.",
+      "Replay retains original subject identity and legacy author; safe projection omits raw request/comments/actor and preserves historical index/counts.",
+      "Corrupt snapshot/replay returns unavailable; invalid created receipt throws without claiming rollback; dependency outages distinct from unexpected exceptions.",
+      "Synthetic9success1failure and operation-level failure with unresolved Running preserve confirmed results; not actual batch execution acceptance."
+    ]
+  },
+  "sql_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi09-0004-sql-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 740,
+      "executed": 740,
+      "passed": 740,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchApplication_real_admission_replay_and_shared_read_do_not_execute_items",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchApplication_known_real_commit_survives_late_cancellation_and_revocation",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchApplication_real_sql_read_wait_rechecks_revocation_even_for_absence(absent: False)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchApplication_real_sql_read_wait_rechecks_revocation_even_for_absence(absent: True)",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ],
+    "assertions": [
+      "True SQL admission/replay/shared read with real Application authorization leaves current checks/audits/receipts unchanged; revoked new calls return no data and create no extra journal.",
+      "Current permission revoked during actual SQL lock wait denies both existing operation and absence after read.",
+      "Actual committed admission persists and returns success despite cancellation/revocation injected after repository commit."
+    ]
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "AuditEvent": 0,
+      "BatchRespondItem": 0,
+      "BatchRespondOperation": 0,
+      "CheckResponseHistory": 0,
+      "IdempotencyRecord": 0,
+      "PeriodSchoolRoster": 0,
+      "PeriodSchoolRosterMember": 0,
+      "PeriodSchoolRosterRevision": 0,
+      "ReportCheck": 0,
+      "ReportConfig": 0,
+      "SchemaMigration": 9,
+      "SchoolApplicabilityMember": 0,
+      "SchoolApplicabilityRevision": 0,
+      "SchoolSignatureEvidence": 0,
+      "SchoolVerification": 0,
+      "VerificationStage": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      },
+      {
+        "version": 5,
+        "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+        "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+      },
+      {
+        "version": 6,
+        "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+        "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+      },
+      {
+        "version": 7,
+        "script_sha256": "E6E066BC86C013C9FF0205733B381CC34A9AF5FBA9D537B18056F09A5992CFCB",
+        "schema_sha256": "9337E5FA8B9DEDDB20EFA64FA484E8943D987A2E4ABBE04FB93D494571356390"
+      },
+      {
+        "version": 8,
+        "script_sha256": "F55EE80067ACBA43E48B709ECF6E7054101BC4D2CD74CDDDB6EAAD8EB1BD902A",
+        "schema_sha256": "2044DA4D64D7237035B0BD1CE0B6CA786DCAB504140E7AFDBD929E90B2149CB0"
+      },
+      {
+        "version": 9,
+        "script_sha256": "33F37E5A2C1C39C07C6869453B17D7801ED1BB19E000887DE3680E7A64A1D9F8",
+        "schema_sha256": "3C62243DF072CA6C5D54D0FD553D066D98EE5902A2DAFB9B0180182DFF8BB66A"
+      }
+    ]
+  },
+  "limitations": [
+    "Application受理／GetOperation邊界已測，尚未註冊正式DI或開放批次HTTP；公開標準Operation／Status映射仍未完成。",
+    "一般測試使用真實ResourceAuthorizer與權限／repository替身；SQL使用合成權限及實際帳本repository，不能替代正式IdentityServer／權限來源。",
+    "本輪57項一般案例有效RED48項、拒絕骨架已PASS9項；4項新SQL案例有效RED。首次SQL編譯nullable警告已修正，不計為有效RED。",
+    "9＋1及作業錯誤投影使用合成帳本，並非批次執行驗收；實際逐筆回報／稽核／結果同交易、排他attempt及程序中斷恢復尚未完成。",
+    "純讀取及重送後重驗目前權限；已知新受理提交保留成功，不把晚到取消或撤權說成回滾。",
+    "每筆執行時仍需目前表冊權限、期程與版本前置；parent受理權限不替代逐筆授權。",
+    "schema v9未變；只有隔離容器合成資料讀寫，現行DB未存取，未push；核章後流程、獨立複核與業務驗收仍NOT_RUN。"
+  ],
+  "application_authorization_and_projection": "PASS_ISOLATED",
+  "batch_atomic_execution_and_crash_recovery": "NOT_RUN",
+  "batch_http_and_formal_identityserver": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_accessed": false,
+  "push_performed": false
+}

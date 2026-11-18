@@ -30,7 +30,7 @@ public sealed class SqlBatchRespondRepository(IsolatedSqlDatabase database, Batc
     {
         cancellationToken.ThrowIfCancellationRequested();
         if (!ValidActor(actor)) throw new ArgumentException("A verified actor is required.");
-        var normalized = Normalize(request);
+        var normalized = BatchRespondInput.Normalize(request);
         if (normalized is null) return new(BatchAdmissionStatus.InvalidRequest);
         try { return await AdmitTransaction(actor, normalized, cancellationToken); }
         catch (SqlException) when (cancellationToken.IsCancellationRequested) { throw new OperationCanceledException(cancellationToken); }
@@ -151,7 +151,7 @@ public sealed class SqlBatchRespondRepository(IsolatedSqlDatabase database, Batc
         if (header is null) return new(BatchJournalReadStatus.NotFound);
         if (!schoolExists || header.Format != 1 || header.Revision <= 0 || header.Total <= 0 || !ValidActor(header.Actor)) return Corrupt();
         var request = Decode<BatchRespondRequest>(header.Json);
-        var normalized = request is null ? null : Normalize(request);
+        var normalized = request is null ? null : BatchRespondInput.Normalize(request);
         if (normalized is null || normalized.Parent != operation.Parent || normalized.RequestId != header.RequestId
             || normalized.Requests.Count != header.Total || JsonSerializer.Serialize(normalized, Json) != header.Json
             || !CryptographicOperations.FixedTimeEquals(SHA256.HashData(Encoding.UTF8.GetBytes(header.Json)), header.Payload)) return Corrupt();
@@ -205,21 +205,6 @@ public sealed class SqlBatchRespondRepository(IsolatedSqlDatabase database, Batc
         return new(BatchJournalReadStatus.Found, new(journal, stateValue, header.Created, header.Completed, header.Expires, header.RetainUntil, error));
     }
 
-    private static BatchRespondRequest? Normalize(BatchRespondRequest? request)
-    {
-        if (request is null || !VerificationResourceName.TryParse(request.Parent, out var parent) || parent!.School is null || parent.Check is not null
-            || !ReportConfigCreationWrite.ValidRequestId(request.RequestId) || request.Requests is null || request.Requests.Count == 0) return null;
-        var names = new HashSet<string>(StringComparer.Ordinal); var items = new List<PreUploadCheckWrite>();
-        foreach (var write in request.Requests)
-        {
-            var command = write?.Command;
-            if (command is null || command.Operation != PreUploadCheckOperation.Respond || !VerificationResourceName.TryParse(command.Name, out var check)
-                || check!.Check is null || check.Period != parent.Period || check.School != parent.School || !names.Add(command.Name)
-                || !ValidText(command.ETag) || !ValidText(command.DataRevision) || !ValidText(command.Comment)) return null;
-            items.Add(write! with { Command = command with { Comment = command.Comment ?? "" } });
-        }
-        return request with { Requests = items.AsReadOnly() };
-    }
     private static T? Decode<T>(string json) where T : class
     {
         try
