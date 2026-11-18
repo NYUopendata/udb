@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 37,
+  "state_revision": 38,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T00:02:54.815308+00:00",
+  "updated_at": "2026-11-18T00:15:26.552901+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -404,14 +404,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-07-0001",
+    "active_round_id": "WI-07-0002",
     "active_work_item_id": "WI-07",
     "next_work_item_id": "WI-07",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "IMPLEMENT_PERIOD_AND_CLOSE",
+      "kind": "IMPLEMENT_CONFIGURATION_USE_CASE_AND_API",
       "target": "WI-07",
-      "description": "續WI-07：依已確認政策實作固定期程／表冊設定及提前Close的應用規則與隔離持久化，保存未完成事實並驗證截止／Close後不得回報；不實作未核定的進行中期程調整、適用集合增減或重開。全校快照SQL讀取／API接合與X09量測另續。"
+      "description": "續WI-07：補管理設定建立與Close的Application授權接合及API契約／入口，讓固定期程與First／Second表冊可由正式用例建立；先查既有主檔／目錄adapter，缺正式來源時保留明確依賴，不用fixture替代驗收。校級進度完整SQL快照與即時X09仍續辦。"
     }
   },
   "authorization": {
@@ -1025,7 +1025,9 @@
         "evidence_refs": [
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0001.json",
           "src/verification/contracts/school-progress.md",
-          "external/as-is-candidates/verification/review/decisions-progress-and-close.md"
+          "external/as-is-candidates/verification/review/decisions-progress-and-close.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0002.json",
+          "src/verification/contracts/period-and-close.md"
         ],
         "review_refs": []
       },
@@ -1041,7 +1043,8 @@
         "scope": "僅消費已確認零適用與三色規則；提前Close回填，期程變更／集合增減／X09驗收仍待決。"
       },
       "round_ids": [
-        "WI-07-0001"
+        "WI-07-0001",
+        "WI-07-0002"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -5552,7 +5555,7 @@
       "kind": "IMPLEMENTATION",
       "work_item_id": "WI-07",
       "started_at": "2026-11-17T23:57:19.505900+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-18T00:06:09.814099+00:00",
       "start_head": "c160071b11a0b1776b1fb8b32295390d06d02ba4",
       "work_outcome": "COMPLETED",
       "summary": "回填零適用免檢核免核章與提前Close保留未完成；完成第一階段校級進度純投影，25案有效RED後147項一般測試及37項隔離SQL回歸通過。",
@@ -5731,8 +5734,8 @@
           "src/verification/src/IP.Verification.Application/Progress/SchoolProgress.cs",
           "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressTests.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "45746643ad59ebc573c715bf2c5c421336200775",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/state.json",
@@ -5798,12 +5801,328 @@
           "sha256": "6f5f78bd9e6ac06a77c373e400118073b8c042e35bfeb236d47553e36c1e2264"
         }
       ]
+    },
+    {
+      "round_id": "WI-07-0002",
+      "kind": "IMPLEMENTATION",
+      "work_item_id": "WI-07",
+      "started_at": "2026-11-18T00:06:09.814099+00:00",
+      "finished_at": null,
+      "start_head": "45746643ad59ebc573c715bf2c5c421336200775",
+      "work_outcome": "COMPLETED",
+      "summary": "完成v2期程／表冊設定前進migration、Close設定／稽核／去重同交易及回報期間／Close鎖定防護；162項一般與59項隔離SQL測試通過，保留既有資料與未完成事實。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/decisions-progress-and-close.md",
+          "src/verification/contracts/response-persistence.md"
+        ],
+        "allowed_actions": [
+          "隔離資料庫前進migration、固定期程與提前Close、有效RED及交易驗證"
+        ],
+        "blocked_actions": [
+          "正式資料庫寫入、push",
+          "期程調整／重開／適用集合增減",
+          "偽造設定建立HTTP、授權或即時驗收"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "45746643ad59ebc573c715bf2c5c421336200775"
+        },
+        {
+          "id": "document-and-original-migration-checks",
+          "status": "PASS",
+          "details": {
+            "bound_specification_hashes": 8,
+            "unchanged_plan_and_dependencies": true,
+            "original_migration_bytes_unchanged": true,
+            "local_markdown_links": 8,
+            "result": "PASS"
+          }
+        },
+        {
+          "id": "policy-red",
+          "status": "EXPECTED_FAILURE",
+          "exit_code": 1,
+          "details": {
+            "total": 15,
+            "executed": 15,
+            "passed": 6,
+            "failed": 9,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "sql-test-compile-fix",
+          "status": "FAILED_THEN_FIXED",
+          "details": {
+            "status": "FAILED_THEN_FIXED",
+            "exit_code": 1,
+            "reason": "xUnit1031指出已等待任務仍使用Result；改以await取得結果。編譯失敗未計為RED。"
+          }
+        },
+        {
+          "id": "real-sql-red",
+          "status": "EXPECTED_FAILURE",
+          "exit_code": 1,
+          "details": {
+            "total": 53,
+            "executed": 53,
+            "passed": 37,
+            "failed": 16,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "both-builds",
+          "status": "PASS",
+          "details": [
+            {
+              "command": "dotnet build src/verification/Verification.slnx --nologo",
+              "exit_code": 0,
+              "warnings": 0,
+              "errors": 0
+            },
+            {
+              "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+              "exit_code": 0,
+              "warnings": 0,
+              "errors": 0
+            }
+          ]
+        },
+        {
+          "id": "policy-and-api-regression",
+          "status": "PASS",
+          "exit_code": 0,
+          "details": {
+            "total": 162,
+            "executed": 162,
+            "passed": 162,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "real-sql-migration-close-response",
+          "status": "PASS",
+          "exit_code": 0,
+          "details": {
+            "total": 59,
+            "executed": 59,
+            "passed": 59,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "database-cleanup",
+          "status": "PASS",
+          "details": {
+            "database": "VerificationMigration",
+            "container_id": "a454ddf5b58e8b73133146fa106e7dc3b3219f28fd330b9dd7f6de0eb72096d1",
+            "machine": "a454ddf5b58e",
+            "table_counts": {
+              "SchemaMigration": 2,
+              "SchoolVerification": 0,
+              "ReportCheck": 0,
+              "CheckResponseHistory": 0,
+              "AuditEvent": 0,
+              "IdempotencyRecord": 0,
+              "VerificationStage": 0,
+              "ReportConfig": 0
+            },
+            "temporary_fault_trigger_count": 0,
+            "migrations": [
+              {
+                "version": 1,
+                "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+                "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+              },
+              {
+                "version": 2,
+                "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+                "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+              }
+            ]
+          }
+        },
+        {
+          "id": "formal-api-ui-and-independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-07-0002",
+        "expected_parent": "45746643ad59ebc573c715bf2c5c421336200775",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0002.json",
+          "src/verification/contracts/period-and-close.md",
+          "src/verification/contracts/persistence.md",
+          "src/verification/contracts/response-persistence.md",
+          "src/verification/src/IP.Verification.Application/Persistence/ReportPersistence.cs",
+          "src/verification/src/IP.Verification.Application/Persistence/ReportConfiguration.cs",
+          "src/verification/src/IP.Verification.Contracts/ReportConfigName.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlReportConfigRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/Migrations/002-period-and-config.sql",
+          "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlReportRepository.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/ReportRepositoryTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PeriodCloseTests.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/PeriodPolicyTests.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-07-0002.json",
+        "src/verification/contracts/period-and-close.md",
+        "src/verification/contracts/persistence.md",
+        "src/verification/contracts/response-persistence.md",
+        "src/verification/src/IP.Verification.Application/Persistence/ReportPersistence.cs",
+        "src/verification/src/IP.Verification.Application/Persistence/ReportConfiguration.cs",
+        "src/verification/src/IP.Verification.Contracts/ReportConfigName.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlReportConfigRepository.cs",
+        "src/verification/src/IP.Verification.Infrastructure/Migrations/002-period-and-config.sql",
+        "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlReportRepository.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/ReportRepositoryTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PeriodCloseTests.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/PeriodPolicyTests.cs"
+      ],
+      "remaining_work": [
+        "設定建立／更新用例與目錄、期程來源尚未接合；fixture設定不代表Create API已完成。",
+        "Close目前為Repository交易；管理能力、實際IdentityServer與HTTP路由尚未接合，不能把低階actor參數當已驗權。",
+        "回報增加固定期間與Close防護；核章鎖定／解鎖、精準再檢核及其並行仍待相應WI。",
+        "Second僅有獨立作業設定；內部檢核命令與任務映射仍待WI-14。",
+        "期程調整、適用集合增減及重開不在本輪，沒有從提前Close裁定推導新授權。",
+        "正式API／UI、即時X09與獨立複核NOT_RUN，WI-07仍PARTIAL。"
+      ],
+      "next_action": "續WI-07：補管理設定建立與Close的Application授權接合及API契約／入口，讓固定期程與First／Second表冊可由正式用例建立；先查既有主檔／目錄adapter，缺正式來源時保留明確依賴，不用fixture替代驗收。校級進度完整SQL快照與即時X09仍續辦。",
+      "work_finished_at": "2026-11-18T00:15:26.552901+00:00",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-07-0002.json",
+          "sha256": "b5b4c2b7ad3bbbcfc5a5071dbc7bb84c3c2ddb3210dce75676debc5d43a44dcb"
+        },
+        {
+          "path": "src/verification/contracts/period-and-close.md",
+          "sha256": "e7771a676c34ad73da5af3807167ad14843f134b46e9975f7492f4a13f9c6ada"
+        },
+        {
+          "path": "src/verification/contracts/persistence.md",
+          "sha256": "6a1731467035691ebb01b54afc2b3c1f965fa7848ad3814ef975030604e206c5"
+        },
+        {
+          "path": "src/verification/contracts/response-persistence.md",
+          "sha256": "045e5607f5be894ea20ed0b16b5931c3bfa80c6f553137aa0610509ce2a87355"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/Persistence/ReportConfiguration.cs",
+          "sha256": "1452ca58c4061398b22eae4f9198eaf517cf35c9d0c2c76571ae7ebf67992066"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/Persistence/ReportPersistence.cs",
+          "sha256": "8a4bcfeccfe360225fc379d363f414630584300417d4c381cbe827e8ba2ed5ca"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Contracts/ReportConfigName.cs",
+          "sha256": "3347c7ec2690b2bb86811a126ebea9cb6b2188f459e4c03755dd72a61ef1a4fa"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/Migrations/002-period-and-config.sql",
+          "sha256": "5de25b23934e9d3068005c9352738c0e3836927c865ed2b2f428e665b928d4e1"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+          "sha256": "471f6d76b9f08fa526a5dd614150d73549ecfb4c4d3dc3db43ddff1d18a43a06"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportConfigRepository.cs",
+          "sha256": "ebe9c2c70e309363ee22287f24fe14f5136d6cccdae43c349db61f70fa045fc4"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportRepository.cs",
+          "sha256": "ea8f1cb5b9d2b3e97ad0239b80fe5bac0aa4a08393da7c0b1d61694a6d590c50"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/PeriodPolicyTests.cs",
+          "sha256": "b3384921bb897395f909a4853de55850918db8260953523045d5169833f87a39"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PeriodCloseTests.cs",
+          "sha256": "674f8d1b86906d68e25d7df79c6ca0173361a84a12756b9cc5ba6259fd07f2ea"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportRepositoryTests.cs",
+          "sha256": "d50e84fd76d636181ceed0ae64eaf19bddb9b5d272487dbb387deecc1fb2d8a5"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+          "sha256": "eeebcfcb827ce379faa486cb1a13aae853039603052cf90ddcbf7411aa2b24f3"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "c160071b11a0b1776b1fb8b32295390d06d02ba4",
+    "sha": "45746643ad59ebc573c715bf2c5c421336200775",
     "kind": "round",
-    "round_id": "WI-06-0002"
+    "round_id": "WI-07-0001"
   },
   "completion": {
     "goal_complete": false,
@@ -5825,16 +6144,19 @@
     "migration_database": "VerificationMigration",
     "username": "verification_migration",
     "credentials_file": "/home/cys/.local/state/udb/verification-migration/credentials.json",
-    "observed_at": "2026-11-17T21:34:48.848770+00:00",
+    "observed_at": "2026-11-18T00:15:26.552901+00:00",
     "verification_ref": "external/as-is-candidates/verification/local-db/checks.json",
     "reference_schema_status": "MODEL_SNAPSHOT_29_TABLES_2_VIEWS",
-    "migration_domain_schema_status": "NOT_CREATED_PENDING_CONTRACT",
-    "data_origin": "No current DB data; only synthetic probe created and removed",
+    "migration_domain_schema_status": "CANDIDATE_V2_APPLIED_8_TABLES",
+    "data_origin": "Synthetic tests cleaned; seven domain tables empty and two migration records retained. No current/legacy DB data copied.",
     "production_database_accessed": false,
     "catalog_reference_database": "VerificationLegacyCatalog",
     "catalog_reference_schema_status": "MODEL_COLUMNS_PK_PLUS_28_LIVE_UNIQUE_CONSTRAINTS",
     "catalog_verification_ref": "external/as-is-candidates/verification/local-db/catalog-checks.json",
-    "design_boundary": "Legacy references are characterization only; VerificationMigration domain schema remains uncreated and will follow confirmed invariants, not old schema."
+    "design_boundary": "Legacy references remain characterization only; VerificationMigration now has confirmed-rule candidate foundation and explicit stage/report configuration v2. Formal deployment and acceptance remain pending.",
+    "migration_domain_schema_version": 2,
+    "migration_domain_schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88",
+    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-07-0002.json"
   },
   "pending_specification_updates": [
     {

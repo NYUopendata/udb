@@ -1,0 +1,811 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-07-0002",
+  "recorded_at": "2026-11-18T00:15:26.552901+00:00",
+  "evidence_level": "DOTNET_POLICY_AND_REAL_ISOLATED_SQL_TRANSACTION",
+  "sdk": "10.0.402",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/period-and-close.md",
+      "sha256": "e7771a676c34ad73da5af3807167ad14843f134b46e9975f7492f4a13f9c6ada"
+    },
+    {
+      "path": "src/verification/contracts/persistence.md",
+      "sha256": "6a1731467035691ebb01b54afc2b3c1f965fa7848ad3814ef975030604e206c5"
+    },
+    {
+      "path": "src/verification/contracts/response-persistence.md",
+      "sha256": "045e5607f5be894ea20ed0b16b5931c3bfa80c6f553137aa0610509ce2a87355"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Persistence/ReportPersistence.cs",
+      "sha256": "8a4bcfeccfe360225fc379d363f414630584300417d4c381cbe827e8ba2ed5ca"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Persistence/ReportConfiguration.cs",
+      "sha256": "1452ca58c4061398b22eae4f9198eaf517cf35c9d0c2c76571ae7ebf67992066"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Contracts/ReportConfigName.cs",
+      "sha256": "3347c7ec2690b2bb86811a126ebea9cb6b2188f459e4c03755dd72a61ef1a4fa"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportConfigRepository.cs",
+      "sha256": "ebe9c2c70e309363ee22287f24fe14f5136d6cccdae43c349db61f70fa045fc4"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/Migrations/002-period-and-config.sql",
+      "sha256": "5de25b23934e9d3068005c9352738c0e3836927c865ed2b2f428e665b928d4e1"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+      "sha256": "471f6d76b9f08fa526a5dd614150d73549ecfb4c4d3dc3db43ddff1d18a43a06"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportRepository.cs",
+      "sha256": "ea8f1cb5b9d2b3e97ad0239b80fe5bac0aa4a08393da7c0b1d61694a6d590c50"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportRepositoryTests.cs",
+      "sha256": "d50e84fd76d636181ceed0ae64eaf19bddb9b5d272487dbb387deecc1fb2d8a5"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+      "sha256": "eeebcfcb827ce379faa486cb1a13aae853039603052cf90ddcbf7411aa2b24f3"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PeriodCloseTests.cs",
+      "sha256": "674f8d1b86906d68e25d7df79c6ca0173361a84a12756b9cc5ba6259fd07f2ea"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/PeriodPolicyTests.cs",
+      "sha256": "b3384921bb897395f909a4853de55850918db8260953523045d5169833f87a39"
+    }
+  ],
+  "document_checks": {
+    "bound_specification_hashes": 8,
+    "unchanged_plan_and_dependencies": true,
+    "original_migration_bytes_unchanged": true,
+    "local_markdown_links": 8,
+    "result": "PASS"
+  },
+  "policy_red": {
+    "command": "dotnet test src/verification/Verification.slnx --nologo --filter FullyQualifiedName~PeriodPolicyTests",
+    "exit_code": 1,
+    "results": {
+      "counters": {
+        "total": 15,
+        "executed": 15,
+        "passed": 6,
+        "failed": 9,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "cases": [
+        {
+          "name": "IP.Verification.Api.Tests.PeriodPolicyTests.Open_is_inclusive_and_close_is_exclusive(ticks: 864000000001, expected: PeriodClosed)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.PeriodPolicyTests.Closed_report_blocks_writes_before_period_deadline",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.PeriodPolicyTests.Config_names_are_exact(name: \"verificationPeriods/p115/schoolVerifications/s01\", valid: False)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.PeriodPolicyTests.Config_names_are_exact(name: \"verificationPeriods/p115/stages/second/internalChe\"···, valid: False)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.PeriodPolicyTests.Open_is_inclusive_and_close_is_exclusive(ticks: 864000000000, expected: PeriodClosed)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.PeriodPolicyTests.Open_is_inclusive_and_close_is_exclusive(ticks: 863999999999, expected: Allowed)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.PeriodPolicyTests.Offset_changes_do_not_change_the_instant",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.PeriodPolicyTests.Config_names_are_exact(name: null, valid: False)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.PeriodPolicyTests.Open_is_inclusive_and_close_is_exclusive(ticks: 0, expected: Allowed)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.PeriodPolicyTests.Config_names_are_exact(name: \"verificationPeriods/p115/reportConfigs/r1\", valid: True)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.PeriodPolicyTests.Missing_or_invalid_configuration_never_opens_the_period",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.PeriodPolicyTests.Open_is_inclusive_and_close_is_exclusive(ticks: 1, expected: Allowed)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.PeriodPolicyTests.Config_names_are_exact(name: \"verificationPeriods/P115/reportConfigs/r1\", valid: False)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.PeriodPolicyTests.Open_is_inclusive_and_close_is_exclusive(ticks: -1, expected: NotOpen)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.PeriodPolicyTests.Config_names_are_exact(name: \"verificationPeriods/p115/reportConfigs/r1/\", valid: False)",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    "reason": "9件期程行為因尚未實作失敗，6件精確名稱解析通過。"
+  },
+  "initial_sql_test_compilation": {
+    "status": "FAILED_THEN_FIXED",
+    "exit_code": 1,
+    "reason": "xUnit1031指出已等待任務仍使用Result；改以await取得結果。編譯失敗未計為RED。"
+  },
+  "sql_red": {
+    "command": "python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0002-sql-red",
+    "exit_code": 1,
+    "results": {
+      "counters": {
+        "total": 53,
+        "executed": 53,
+        "passed": 37,
+        "failed": 16,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "cases": [
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Apply_is_repeatable_and_empty_schema_can_round_trip",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(scenario: \"missing-response\", expectedNumber: 547)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Malformed_persistence_request_does_not_write(invalid: \"request-id\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Invalid_close_request_has_no_writes(invalid: \"name\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(scenario: \"duplicate-report\", expectedNumber: 2627)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Malformed_persistence_request_does_not_write(invalid: \"name\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Retry_returns_original_receipt_even_after_a_later_success",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: \"Server=127.0.0.1,14339;Database=master;User ID=ver\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Changed_data_revision_is_not_hidden_by_a_current_etag",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Malformed_persistence_request_does_not_write(invalid: \"etag-null\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Invalid_close_request_has_no_writes(invalid: \"request\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: \"Server=127.0.0.1,14339;Database=VerificationLegacy\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(scenario: \"missing-school\", expectedNumber: 547)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: \"Server=127.0.0.1,14339;Database=VerificationLegacy\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Invalid_close_request_has_no_writes(invalid: \"etag\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Ddl_failure_rolls_back_created_objects_and_can_retry",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Without_request_id_stale_retries_do_not_create_a_second_response",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Two_responses_preserve_history_and_atomically_advance_check_school_and_audit",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Non_open_or_missing_policy_rejects_response_without_any_business_write(scenario: \"no-stage\", expected: ConfigurationMissing)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Concurrent_close_and_response_serialize_without_post_close_success",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Request_id_reuse_with_changed_payload_is_rejected_before_stale_etag",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Late_write_failure_rolls_back_every_write_and_retry_commits_once(afterSuccess: False, table: \"IdempotencyRecord\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Other_subject_or_issuer_cannot_reuse_success_receipt(otherIssuer: False)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Nonempty_schema_is_not_removed_by_rollback",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Closing_second_does_not_close_first_or_create_school_completion",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Late_write_failure_rolls_back_every_write_and_retry_commits_once(afterSuccess: True, table: \"AuditEvent\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Close_failure_rolls_back_config_audit_receipt_and_allows_same_request_retry(table: \"IdempotencyRecord\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Same_request_id_for_another_target_is_independent",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Late_write_failure_rolls_back_every_write_and_retry_commits_once(afterSuccess: True, table: \"IdempotencyRecord\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Non_open_or_missing_policy_rejects_response_without_any_business_write(scenario: \"future\", expected: PeriodNotOpen)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: \"Server=example.invalid;Database=VerificationMigrat\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Close_failure_rolls_back_config_audit_receipt_and_allows_same_request_retry(table: \"AuditEvent\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: \"Server=127.0.0.1,14339;Database=VerificationMigrat\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Drift_is_rejected_and_restoration_is_verifiable",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(scenario: \"invalid-json\", expectedNumber: 547)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Expired_receipt_does_not_bypass_current_version_checks",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Late_write_failure_rolls_back_every_write_and_retry_commits_once(afterSuccess: False, table: \"AuditEvent\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Concurrent_apply_has_one_migration_record",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Close_preserves_completed_and_pending_school_records_and_only_blocks_its_first_stage_report",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: \"Server=127.0.0.1,14339;Database=VerificationMigrat\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Concurrent_identical_requests_commit_once",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Same_old_etag_concurrent_writers_have_only_one_success",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Wrong_container_identity_refuses_open_before_migration",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Invalid_close_request_has_no_writes(invalid: \"reason\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Concurrent_identical_close_commits_once",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Concurrent_reads_observe_one_check_and_school_version_snapshot",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Close_replay_reuse_other_actor_and_stale_versions_are_distinct",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Non_open_or_missing_policy_rejects_response_without_any_business_write(scenario: \"past\", expected: PeriodClosed)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Malformed_persistence_request_does_not_write(invalid: \"etag\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Non_open_or_missing_policy_rejects_response_without_any_business_write(scenario: \"no-config\", expected: ConfigurationMissing)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Other_subject_or_issuer_cannot_reuse_success_receipt(otherIssuer: True)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Closed_report_does_not_erase_a_previous_response_receipt",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(scenario: \"invalid-state\", expectedNumber: 547)",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    "reason": "16件新增案例因Close未實作或舊回報未檢查期程而失敗，37件既有案例通過。"
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "api_green": {
+    "command": "dotnet test src/verification/Verification.slnx --no-build --nologo",
+    "exit_code": 0,
+    "counters": {
+      "total": 162,
+      "executed": 162,
+      "passed": 162,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.PeriodPolicyTests.Open_is_inclusive_and_close_is_exclusive(ticks: 864000000001, expected: PeriodClosed)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PeriodPolicyTests.Open_is_inclusive_and_close_is_exclusive(ticks: 864000000000, expected: PeriodClosed)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PeriodPolicyTests.Closed_report_blocks_writes_before_period_deadline",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PeriodPolicyTests.Missing_or_invalid_configuration_never_opens_the_period",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PeriodPolicyTests.Config_names_are_exact(name: \"verificationPeriods/P115/reportConfigs/r1\", valid: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PeriodPolicyTests.Config_names_are_exact(name: null, valid: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PeriodPolicyTests.Open_is_inclusive_and_close_is_exclusive(ticks: 1, expected: Allowed)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PeriodPolicyTests.Config_names_are_exact(name: \"verificationPeriods/p115/reportConfigs/r1/\", valid: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PeriodPolicyTests.Open_is_inclusive_and_close_is_exclusive(ticks: 0, expected: Allowed)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PeriodPolicyTests.Offset_changes_do_not_change_the_instant",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PeriodPolicyTests.Config_names_are_exact(name: \"verificationPeriods/p115/stages/second/internalChe\"···, valid: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PeriodPolicyTests.Config_names_are_exact(name: \"verificationPeriods/p115/schoolVerifications/s01\", valid: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PeriodPolicyTests.Open_is_inclusive_and_close_is_exclusive(ticks: 863999999999, expected: Allowed)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PeriodPolicyTests.Config_names_are_exact(name: \"verificationPeriods/p115/reportConfigs/r1\", valid: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.PeriodPolicyTests.Open_is_inclusive_and_close_is_exclusive(ticks: -1, expected: NotOpen)",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "sql_green": {
+    "command": "python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0002-sql-final",
+    "exit_code": 0,
+    "results": {
+      "counters": {
+        "total": 59,
+        "executed": 59,
+        "passed": 59,
+        "failed": 0,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "cases": [
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.V2_constraints_preserve_stage_identity_window_and_closed_state(scenario: \"window\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Retry_returns_original_receipt_even_after_a_later_success",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Concurrent_reads_observe_one_check_and_school_version_snapshot",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Request_id_reuse_with_changed_payload_is_rejected_before_stale_etag",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(scenario: \"missing-response\", expectedNumber: 547)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Same_old_etag_concurrent_writers_have_only_one_success",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.V2_constraints_preserve_stage_identity_window_and_closed_state(scenario: \"closed\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Nonempty_schema_is_not_removed_by_rollback",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Concurrent_identical_close_commits_once",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: \"Server=example.invalid;Database=VerificationMigrat\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Close_replay_reuse_other_actor_and_stale_versions_are_distinct",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Late_write_failure_rolls_back_every_write_and_retry_commits_once(afterSuccess: True, table: \"IdempotencyRecord\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Concurrent_identical_requests_commit_once",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.V1_forward_upgrade_preserves_existing_rows_and_v1_record_even_after_v2_ddl_failure(injectFailure: False)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Same_request_id_for_another_target_is_independent",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Malformed_persistence_request_does_not_write(invalid: \"name\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Close_failure_rolls_back_config_audit_receipt_and_allows_same_request_retry(table: \"IdempotencyRecord\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: \"Server=127.0.0.1,14339;Database=VerificationMigrat\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(scenario: \"missing-school\", expectedNumber: 547)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Closing_second_does_not_close_first_or_create_school_completion",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Concurrent_close_and_response_serialize_without_post_close_success",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Invalid_close_request_has_no_writes(invalid: \"request\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Malformed_persistence_request_does_not_write(invalid: \"etag\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Non_open_or_missing_policy_rejects_response_without_any_business_write(scenario: \"no-stage\", expected: ConfigurationMissing)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Late_write_failure_rolls_back_every_write_and_retry_commits_once(afterSuccess: True, table: \"AuditEvent\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Drift_is_rejected_and_restoration_is_verifiable",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Non_open_or_missing_policy_rejects_response_without_any_business_write(scenario: \"no-config\", expected: ConfigurationMissing)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.V1_forward_upgrade_preserves_existing_rows_and_v1_record_even_after_v2_ddl_failure(injectFailure: True)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(scenario: \"invalid-json\", expectedNumber: 547)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Expired_receipt_does_not_bypass_current_version_checks",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Apply_is_repeatable_and_empty_schema_can_round_trip",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Ddl_failure_rolls_back_created_objects_and_can_retry",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Non_open_or_missing_policy_rejects_response_without_any_business_write(scenario: \"past\", expected: PeriodClosed)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Close_failure_rolls_back_config_audit_receipt_and_allows_same_request_retry(table: \"AuditEvent\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: \"Server=127.0.0.1,14339;Database=VerificationMigrat\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Malformed_persistence_request_does_not_write(invalid: \"etag-null\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Without_request_id_stale_retries_do_not_create_a_second_response",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Changed_data_revision_is_not_hidden_by_a_current_etag",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Other_subject_or_issuer_cannot_reuse_success_receipt(otherIssuer: False)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Malformed_persistence_request_does_not_write(invalid: \"request-id\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Non_open_or_missing_policy_rejects_response_without_any_business_write(scenario: \"future\", expected: PeriodNotOpen)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: \"Server=127.0.0.1,14339;Database=VerificationLegacy\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.V2_constraints_preserve_stage_identity_window_and_closed_state(scenario: \"duplicate\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Invalid_close_request_has_no_writes(invalid: \"etag\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Other_subject_or_issuer_cannot_reuse_success_receipt(otherIssuer: True)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(scenario: \"duplicate-report\", expectedNumber: 2627)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(scenario: \"invalid-state\", expectedNumber: 547)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Late_write_failure_rolls_back_every_write_and_retry_commits_once(afterSuccess: False, table: \"IdempotencyRecord\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Two_responses_preserve_history_and_atomically_advance_check_school_and_audit",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.ReportRepositoryTests.Late_write_failure_rolls_back_every_write_and_retry_commits_once(afterSuccess: False, table: \"AuditEvent\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Closed_report_does_not_erase_a_previous_response_receipt",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: \"Server=127.0.0.1,14339;Database=master;User ID=ver\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Invalid_close_request_has_no_writes(invalid: \"name\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.V2_constraints_preserve_stage_identity_window_and_closed_state(scenario: \"stage\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Close_preserves_completed_and_pending_school_records_and_only_blocks_its_first_stage_report",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: \"Server=127.0.0.1,14339;Database=VerificationLegacy\"···)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.PeriodCloseTests.Invalid_close_request_has_no_writes(invalid: \"reason\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Wrong_container_identity_refuses_open_before_migration",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Sql.Tests.SchemaMigrationTests.Concurrent_apply_has_one_migration_record",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    "coverage_notes": [
+      "新增16件PeriodClose真實交易案例。",
+      "追加2件v1升版／故障及4件v2約束案例，這6件未記個別RED。",
+      "Close／回報8輪競爭驗證允許序列化兩種結果；未宣稱正式負載或截止前commit SLA。",
+      "測試只在受防護VerificationMigration建立合成設定與資料，期間與階段建立仍為fixture。",
+      "v1升版保留原資料／rowversion／版本1紀錄；沒有自動生成期程，缺政策的新回報拒絕。"
+    ]
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "container_id": "a454ddf5b58e8b73133146fa106e7dc3b3219f28fd330b9dd7f6de0eb72096d1",
+    "machine": "a454ddf5b58e",
+    "table_counts": {
+      "SchemaMigration": 2,
+      "SchoolVerification": 0,
+      "ReportCheck": 0,
+      "CheckResponseHistory": 0,
+      "AuditEvent": 0,
+      "IdempotencyRecord": 0,
+      "VerificationStage": 0,
+      "ReportConfig": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      }
+    ]
+  },
+  "limitations": [
+    "設定建立／更新用例與目錄、期程來源尚未接合；fixture設定不代表Create API已完成。",
+    "Close目前為Repository交易；管理能力、實際IdentityServer與HTTP路由尚未接合，不能把低階actor參數當已驗權。",
+    "回報增加固定期間與Close防護；核章鎖定／解鎖、精準再檢核及其並行仍待相應WI。",
+    "Second僅有獨立作業設定；內部檢核命令與任務映射仍待WI-14。",
+    "期程調整、適用集合增減及重開不在本輪，沒有從提前Close裁定推導新授權。",
+    "正式API／UI、即時X09與獨立複核NOT_RUN，WI-07仍PARTIAL。"
+  ],
+  "formal_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_writes": false,
+  "push_performed": false
+}

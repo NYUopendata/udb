@@ -215,6 +215,10 @@ public sealed class ReportRepositoryTests
             await new SchemaMigrator(db).ApplyAsync();
             var fixture = new Fixture(db);
             await fixture.Execute("""
+                INSERT verification.VerificationStage(PeriodId,Stage,OpenTimeUtc,CloseTimeUtc)
+                    VALUES(@period,'first',DATEADD(day,-1,SYSUTCDATETIME()),DATEADD(day,1,SYSUTCDATETIME()));
+                INSERT verification.ReportConfig(PeriodId,ConfigId,ReportId,Stage)
+                    VALUES(@period,'c1','report1','first'),(@period,'c2','report2','first');
                 INSERT verification.SchoolVerification(PeriodId,SchoolId) VALUES(@period,'s01'),(@period,'s02');
                 INSERT verification.ReportCheck(PeriodId,SchoolId,CheckId,ReportId,DataRevision)
                     VALUES(@period,'s01','r1','report1',N'd1'),(@period,'s01','r2','report2',N'd1'),(@period,'s02','r1','report1',N'd1');
@@ -294,6 +298,8 @@ public sealed class ReportRepositoryTests
                 DELETE verification.CheckResponseHistory WHERE PeriodId=@period;
                 DELETE verification.ReportCheck WHERE PeriodId=@period;
                 DELETE verification.SchoolVerification WHERE PeriodId=@period;
+                DELETE verification.ReportConfig WHERE PeriodId=@period;
+                DELETE verification.VerificationStage WHERE PeriodId=@period;
                 DELETE verification.AuditEvent WHERE ResourceName LIKE @prefix;
                 DELETE verification.IdempotencyRecord WHERE ResourceName LIKE @prefix;
                 """;

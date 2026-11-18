@@ -7,9 +7,8 @@ namespace IP.Verification.Infrastructure;
 
 public sealed class SchemaMigrator(IsolatedSqlDatabase database)
 {
-    private static readonly string Script = ReadScript();
-    private static readonly string ScriptHash = Hash(Script);
-    private static readonly string[] BusinessTables = ["SchoolVerification", "ReportCheck", "CheckResponseHistory", "AuditEvent", "IdempotencyRecord"];
+    private static readonly string[] Scripts = [ReadScript("001-first-stage.sql"), ReadScript("002-period-and-config.sql")];
+    private static readonly string[] BusinessTables = ["SchoolVerification", "ReportCheck", "CheckResponseHistory", "AuditEvent", "IdempotencyRecord", "ReportConfig", "VerificationStage"];
 
     public async Task ApplyAsync(CancellationToken cancellationToken = default)
     {
@@ -17,19 +16,21 @@ public sealed class SchemaMigrator(IsolatedSqlDatabase database)
         await using var transaction = (SqlTransaction)await connection.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken);
         await LockAsync(connection, transaction, cancellationToken);
         var schemaExists = await ScalarAsync(connection, transaction, "SELECT COUNT(*) FROM sys.schemas WHERE name='verification'", cancellationToken);
+        var currentVersion = 0;
         if (Convert.ToInt32(schemaExists) != 0)
+            currentVersion = await VerifyAsync(connection, transaction, cancellationToken);
+        else
+            await ExecuteAsync(connection, transaction, "EXEC('CREATE SCHEMA verification')", cancellationToken);
+        for (var index = currentVersion; index < Scripts.Length; index++)
         {
-            await VerifyAsync(connection, transaction, cancellationToken);
-            await transaction.CommitAsync(cancellationToken);
-            return;
+            await ExecuteAsync(connection, transaction, Scripts[index], cancellationToken);
+            var schemaHash = await FingerprintAsync(connection, transaction, cancellationToken);
+            using var insert = new SqlCommand("INSERT verification.SchemaMigration(Version,ScriptHash,SchemaHash) VALUES(@version,@script,@schema)", connection, transaction);
+            insert.Parameters.Add("@version", SqlDbType.Int).Value = index + 1;
+            insert.Parameters.Add("@script", SqlDbType.Char, 64).Value = Hash(Scripts[index]);
+            insert.Parameters.Add("@schema", SqlDbType.Char, 64).Value = schemaHash;
+            await insert.ExecuteNonQueryAsync(cancellationToken);
         }
-        await ExecuteAsync(connection, transaction, "EXEC('CREATE SCHEMA verification')", cancellationToken);
-        await ExecuteAsync(connection, transaction, Script, cancellationToken);
-        var schemaHash = await FingerprintAsync(connection, transaction, cancellationToken);
-        using var insert = new SqlCommand("INSERT verification.SchemaMigration(Version,ScriptHash,SchemaHash) VALUES(1,@script,@schema)", connection, transaction);
-        insert.Parameters.Add("@script", SqlDbType.Char, 64).Value = ScriptHash;
-        insert.Parameters.Add("@schema", SqlDbType.Char, 64).Value = schemaHash;
-        await insert.ExecuteNonQueryAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
     }
 
@@ -38,13 +39,16 @@ public sealed class SchemaMigrator(IsolatedSqlDatabase database)
         await using var connection = await database.OpenAsync(cancellationToken);
         await using var transaction = (SqlTransaction)await connection.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken);
         await LockAsync(connection, transaction, cancellationToken);
-        await VerifyAsync(connection, transaction, cancellationToken);
+        var currentVersion = await VerifyAsync(connection, transaction, cancellationToken);
+        if (currentVersion != Scripts.Length) throw new InvalidOperationException("Apply pending forward migrations before an empty rollback.");
         // All identifiers come from this fixed manifest. Exclusive locks protect the empty checks until DROP.
         foreach (var table in BusinessTables)
             if (Convert.ToInt32(await ScalarAsync(connection, transaction,
                 $"SELECT CASE WHEN EXISTS(SELECT 1 FROM verification.[{table}] WITH(TABLOCKX,HOLDLOCK)) THEN 1 ELSE 0 END", cancellationToken)) != 0)
                 throw new InvalidOperationException("Rollback refused: verification business data exists. Preserve data and use a forward migration.");
         await ExecuteAsync(connection, transaction, """
+            DROP TABLE verification.ReportConfig;
+            DROP TABLE verification.VerificationStage;
             ALTER TABLE verification.ReportCheck DROP CONSTRAINT FK_Check_CurrentResponse;
             DROP TABLE verification.CheckResponseHistory;
             DROP TABLE verification.ReportCheck;
@@ -57,21 +61,26 @@ public sealed class SchemaMigrator(IsolatedSqlDatabase database)
         await transaction.CommitAsync(cancellationToken);
     }
 
-    private static async Task VerifyAsync(SqlConnection connection, SqlTransaction transaction, CancellationToken cancellation)
+    private static async Task<int> VerifyAsync(SqlConnection connection, SqlTransaction transaction, CancellationToken cancellation)
     {
         if (Convert.ToInt32(await ScalarAsync(connection, transaction, "SELECT COUNT(*) FROM sys.tables WHERE schema_id=SCHEMA_ID('verification') AND name='SchemaMigration'", cancellation)) != 1)
             throw new InvalidOperationException("Verification schema has no trusted migration record; automatic adoption is prohibited.");
-        using var command = new SqlCommand("SELECT Version,ScriptHash,SchemaHash FROM verification.SchemaMigration", connection, transaction);
-        string recordedHash;
+        using var command = new SqlCommand("SELECT Version,ScriptHash,SchemaHash FROM verification.SchemaMigration ORDER BY Version", connection, transaction);
+        var version = 0;
+        string? recordedHash = null;
         await using (var reader = await command.ExecuteReaderAsync(cancellation))
         {
-            if (!await reader.ReadAsync(cancellation) || reader.GetInt32(0) != 1 || reader.GetString(1) != ScriptHash)
-                throw new InvalidOperationException("Verification migration version or script hash mismatch.");
-            recordedHash = reader.GetString(2);
-            if (await reader.ReadAsync(cancellation)) throw new InvalidOperationException("Unknown verification migration version.");
+            while (await reader.ReadAsync(cancellation))
+            {
+                if (version >= Scripts.Length || reader.GetInt32(0) != version + 1 || reader.GetString(1) != Hash(Scripts[version]))
+                    throw new InvalidOperationException("Verification migration version or script hash mismatch.");
+                recordedHash = reader.GetString(2);
+                version++;
+            }
         }
-        if (recordedHash != await FingerprintAsync(connection, transaction, cancellation))
+        if (version == 0 || recordedHash != await FingerprintAsync(connection, transaction, cancellation))
             throw new InvalidOperationException("Verification schema drift detected; automatic repair is prohibited.");
+        return version;
     }
 
     private static async Task LockAsync(SqlConnection connection, SqlTransaction transaction, CancellationToken cancellation)
@@ -122,9 +131,9 @@ public sealed class SchemaMigrator(IsolatedSqlDatabase database)
         await command.ExecuteNonQueryAsync(cancellation);
     }
 
-    private static string ReadScript()
+    private static string ReadScript(string name)
     {
-        using var stream = typeof(SchemaMigrator).Assembly.GetManifestResourceStream("IP.Verification.Infrastructure.Migrations.001-first-stage.sql")
+        using var stream = typeof(SchemaMigrator).Assembly.GetManifestResourceStream("IP.Verification.Infrastructure.Migrations." + name)
             ?? throw new InvalidOperationException("Embedded migration is missing.");
         using var reader = new StreamReader(stream);
         return reader.ReadToEnd();

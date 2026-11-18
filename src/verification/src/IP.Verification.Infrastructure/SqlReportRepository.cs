@@ -53,8 +53,20 @@ public sealed class SqlReportRepository : IReportRepository
         var key = Digest([actor.Issuer, actor.Subject.ToString("D"), Operation, resource.Name, traceId.ToString("D")]);
         var payload = Digest([request.ETag, request.DataRevision, request.Comment]);
         await using var connection = await database.OpenAsync(cancellationToken);
+        // Read immutable binding without holding a check lock, then revalidate under the school lock.
+        string? boundReport;
+        using (var binding = new SqlCommand("SELECT ReportId FROM verification.ReportCheck WHERE PeriodId=@period AND SchoolId=@school AND CheckId=@check", connection))
+        {
+            binding.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = resource.Period;
+            binding.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = resource.School!;
+            binding.Parameters.Add("@check", SqlDbType.VarChar, 63).Value = resource.Check!;
+            boundReport = await binding.ExecuteScalarAsync(cancellationToken) as string;
+        }
+        if (boundReport is null) return new(ResponseWriteStatus.NotFound);
         await using var transaction = (SqlTransaction)await connection.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken);
         using (var setup = new SqlCommand("SET XACT_ABORT ON", connection, transaction)) await setup.ExecuteNonQueryAsync(cancellationToken);
+        // Shared policy locks are held until commit, so Close's exclusive config lock orders the operations.
+        var policy = await ReadWritePolicy(connection, transaction, resource.Period, boundReport, cancellationToken);
         var schoolRevision = await SchoolRevision(connection, transaction, resource, true, cancellationToken);
         if (schoolRevision is null) return new(ResponseWriteStatus.NotFound);
         DateTime now;
@@ -96,6 +108,19 @@ public sealed class SqlReportRepository : IReportRepository
         }
         var current = await ReadCheck(connection, transaction, resource, schoolRevision.Value, cancellationToken);
         if (current is null) return new(ResponseWriteStatus.NotFound);
+        if (current.ReportId != boundReport) return new(ResponseWriteStatus.VersionConflict);
+        using (var clock = new SqlCommand("SELECT SYSUTCDATETIME()", connection, transaction))
+            now = DateTime.SpecifyKind((DateTime)(await clock.ExecuteScalarAsync(cancellationToken))!, DateTimeKind.Utc);
+        var permission = policy.ReportClosed is null ? PeriodWriteStatus.ConfigurationMissing
+            : PeriodWritePolicy.Evaluate(policy.Period, policy.ReportClosed.Value, new DateTimeOffset(now));
+        if (permission != PeriodWriteStatus.Allowed)
+            return new(permission switch
+            {
+                PeriodWriteStatus.NotOpen => ResponseWriteStatus.PeriodNotOpen,
+                PeriodWriteStatus.PeriodClosed => ResponseWriteStatus.PeriodClosed,
+                PeriodWriteStatus.ReportClosed => ResponseWriteStatus.ReportClosed,
+                _ => ResponseWriteStatus.ConfigurationMissing
+            });
         if (current.ETag != request.ETag) return new(ResponseWriteStatus.VersionConflict);
         if (current.DataRevision != request.DataRevision) return new(ResponseWriteStatus.DataRevisionConflict);
         var revision = checked(current.ResponseRevision + 1);
@@ -160,6 +185,24 @@ public sealed class SqlReportRepository : IReportRepository
         }
         await transaction.CommitAsync(cancellationToken);
         return new(ResponseWriteStatus.Committed, response);
+    }
+
+    private static async Task<(FixedPeriod? Period, bool? ReportClosed)> ReadWritePolicy(
+        SqlConnection connection, SqlTransaction transaction, string period, string report, CancellationToken token)
+    {
+        FixedPeriod? window = null;
+        using (var stage = new SqlCommand("SELECT OpenTimeUtc,CloseTimeUtc FROM verification.VerificationStage WHERE PeriodId=@period AND Stage='first'", connection, transaction))
+        {
+            stage.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = period;
+            await using var reader = await stage.ExecuteReaderAsync(token);
+            if (await reader.ReadAsync(token))
+                window = new(new DateTimeOffset(DateTime.SpecifyKind(reader.GetDateTime(0), DateTimeKind.Utc)),
+                    new DateTimeOffset(DateTime.SpecifyKind(reader.GetDateTime(1), DateTimeKind.Utc)));
+        }
+        using var config = new SqlCommand("SELECT State FROM verification.ReportConfig WHERE PeriodId=@period AND Stage='first' AND ReportId=@report", connection, transaction);
+        config.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = period;
+        config.Parameters.Add("@report", SqlDbType.VarChar, 63).Value = report;
+        return (window, await config.ExecuteScalarAsync(token) is string state ? state == "CLOSED" : null);
     }
 
     private static byte[] Digest(string[] values) => SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(values, Json));

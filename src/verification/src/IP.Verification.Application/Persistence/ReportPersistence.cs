@@ -8,7 +8,11 @@ public sealed record ReportSnapshot(string Name, string ReportId, string DataRev
 public sealed record ResponseWrite(string Name, string ETag, string DataRevision, string Comment, Guid? RequestId);
 public sealed record PersistedResponse(string Name, string ETag, string DataRevision, long ResponseRevision,
     long RequirementRevision, VerificationActor Actor, string Comment, DateTimeOffset UpdateTime);
-public enum ResponseWriteStatus { Committed, Replayed, NotFound, VersionConflict, DataRevisionConflict, RequestIdReused }
+public enum ResponseWriteStatus
+{
+    Committed, Replayed, NotFound, VersionConflict, DataRevisionConflict, RequestIdReused,
+    ConfigurationMissing, PeriodNotOpen, PeriodClosed, ReportClosed
+}
 public sealed record ResponseWriteResult(ResponseWriteStatus Status, PersistedResponse? Response = null);
 
 public interface IReportRepository

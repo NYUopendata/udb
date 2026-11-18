@@ -6,7 +6,9 @@ WI-06-0001：依[資料責任及約束](../../../external/as-is-candidates/verif
 
 | 表 | 鍵與責任 | 本輪約束 |
 |---|---|---|
-| SchemaMigration | Version；migration腳本及實際schema雜湊、套用時間 | 只承認版本1與相符雜湊，拒絕未知schema或自動接管 |
+| SchemaMigration | Version；migration腳本及實際schema雜湊、套用時間 | 承認依序版本1／2及相符腳本雜湊，以最新紀錄比對現況結構；拒絕未知schema或自動接管 |
+| VerificationStage | period＋first/second | 固定UTC開放／截止，開放必須早於截止；rowversion |
+| ReportConfig | period＋config；period＋stage＋report唯一 | FK指向同一期階段；OPEN／CLOSED與關閉時間一致；rowversion |
 | SchoolVerification | period＋school | 核章要求revision為正整數；rowversion保存校期版本 |
 | ReportCheck | period＋school＋check；另以period＋school＋report唯一 | 第一階段有效作業；PENDING／COMPLETED與目前回報參照一致；rowversion |
 | CheckResponseHistory | period＋school＋check＋responseRevision | 資料版本、原始備註、issuer／subject／舊帳號鍵、UTC時間；FK指回同一check |
@@ -22,7 +24,7 @@ erDiagram
 
 兩個FK方向確保目前有效回報不能指到其他校期或表冊；先建立PENDING check，再新增歷史，最後指向該歷史即可於同交易完成。撤回或資料異動可解除目前參照，歷史另外保留。此處描述schema責任；[回報持久化](response-persistence.md)已有實際SQL交易驗證，完整撤回／供數命令另依對應切片。
 
-完成歸屬沒有actor鍵，不因填表人不同增加作業。Second沒有借用此表；其任務粒度尚待X08。來源鍵映射、期程／ReportConfig、核章提交／檔案、解鎖、批次結果及通知資料於對應切片補上，不從legacy表名直接複製。
+完成歸屬沒有actor鍵，不因填表人不同增加作業。Second沒有借用此表；其任務粒度尚待X08。期程／ReportConfig已由WI-07-0002追加；來源鍵映射、核章提交／檔案、解鎖、批次結果及通知資料於對應切片補上，不從legacy表名直接複製。
 
 ## 技術綁定與未決項
 
@@ -41,7 +43,7 @@ migration使用Serializable交易及transaction-owned sp_getapplock序列化。D
 
 重複套用核對腳本hash與實際schema fingerprint，保留原本套用時間。fingerprint含本schema物件、欄位、索引、FK、CHECK、default與SQL module定義，完整串接SQL FOR JSON多段結果；不包含資料值、object id或變動時間。它是漂移檢查，不是抵抗db_owner改寫紀錄的密碼學稽核。
 
-`RevertEmptyAsync` 先核對版本與結構，再鎖住所有五張業務表檢查無資料，才刪除本module六表及schema。任一業務資料存在便拒絕，禁止為回退清空資料；有資料時須採保留資料的後續migration或經核定備份恢復。未知／漂移結構不自動修復。
+`RevertEmptyAsync` 先核對版本與結構，再鎖住所有七張業務表檢查無資料，才刪除本module八表及schema。任一業務資料存在便拒絕，禁止為回退清空資料；有資料時須採保留資料的後續migration或經核定備份恢復。未知／漂移結構不自動修復。
 
 ## 驗證與執行
 
@@ -58,8 +60,12 @@ SQL測試使用獨立solution與真實專用SQL Server，沒有skip或in-memory�
 
 SQL案例包括防止錯誤target、machine不符拒絕、重複套用、空schema回退再套用、兩個並行migration、結構漂移與復原、非空拒絕回退、唯一報表／外鍵／有效狀態／JSON約束，以及建立ReportCheck時注入DDL失敗後整體回滾再重試。DDL故障trigger只在本容器本DB短暫存在，finally移除；中斷恢復須先核對並清除本次具名測試trigger，不能盲目重建環境。
 
-合成constraint資料於測試交易回滾；非空回退案例只清除自己以隨機fixture鍵新增的那一列。測試結束核對六表存在、五張業務表皆0筆、SchemaMigration一筆、暫時故障trigger為0。不清除其他資料、不重置容器。
+合成constraint資料於測試交易回滾；非空回退案例只清除自己以隨機fixture鍵新增的那一列。目前測試結束核對八表存在、七張業務表皆0筆、SchemaMigration兩筆、暫時故障trigger為0。不清除其他資料、不重置容器。
 
 本文件的migration證據涵蓋.NET實際SQL路徑與schema測試。後續[Repository證據](response-persistence.md)已涵蓋回報／歷史／校期版本／稽核／冪等同交易、兩次更新、同etag競爭及中途故障重試；完整HTTP、期程／核章並行、正式授權與獨立複核仍未完成。只能支持AC06／07／14的骨幹子斷言，WI-06維持PARTIAL。
 
 參考：[SQL Server rowversion](https://learn.microsoft.com/en-us/sql/t-sql/data-types/rowversion-transact-sql?view=sql-server-ver15)、[sp_getapplock](https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-getapplock-transact-sql?view=sql-server-ver17)，查閱日期2026-11-18。版本與交易語意採官方文件，業務約束仍以M／BR／AC為準。
+
+## WI-07-0002 前進升版
+
+版本1腳本保持原始bytes與hash；版本2僅增加VerificationStage／ReportConfig，保留所有既有完成、歷史及版本1紀錄。缺期程的舊校期不會自動獲得開放期間，回報會拒絕ConfigurationMissing。升版前先核對現況與版本1結構hash，成功後新增版本2紀錄；失敗回滾新DDL，原資料不變。最新版本後重複套用不重寫歷史紀錄。詳見[期程與Close](period-and-close.md)。

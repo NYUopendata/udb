@@ -139,17 +139,105 @@ public sealed class SchemaMigrationTests
         await transaction.RollbackAsync();
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task V1_forward_upgrade_preserves_existing_rows_and_v1_record_even_after_v2_ddl_failure(bool injectFailure)
+    {
+        var db = Database(); var migrator = new SchemaMigrator(db);
+        await migrator.ApplyAsync(); await migrator.RevertEmptyAsync();
+        await using var c = await db.OpenAsync();
+        using var stream = typeof(SchemaMigrator).Assembly.GetManifestResourceStream("IP.Verification.Infrastructure.Migrations.001-first-stage.sql")!;
+        using var reader = new StreamReader(stream); var originalScript = await reader.ReadToEndAsync();
+        var originalHash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(originalScript)));
+        Assert.Equal("D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F", originalHash);
+        await Execute(c, "EXEC('CREATE SCHEMA verification')"); await Execute(c, originalScript);
+        await Execute(c, """
+            INSERT verification.SchemaMigration(Version,ScriptHash,SchemaHash)
+                VALUES(1,'D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F','B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B');
+            INSERT verification.SchoolVerification(PeriodId,SchoolId) VALUES('fixture-v1','s01');
+            INSERT verification.ReportCheck(PeriodId,SchoolId,CheckId,ReportId,DataRevision)
+                VALUES('fixture-v1','s01','r1','report1',N'existing-version');
+            """);
+        async Task<string> ReadPreserved()
+        {
+            using var command = c.CreateCommand();
+            command.CommandText = "SELECT c.DataRevision,c.ResponseRevision,c.State,c.Version,s.RequirementRevision,s.Version AS SchoolVersion,m.ScriptHash,m.SchemaHash,m.AppliedAtUtc FROM verification.ReportCheck c JOIN verification.SchoolVerification s ON s.PeriodId=c.PeriodId AND s.SchoolId=c.SchoolId CROSS JOIN verification.SchemaMigration m WHERE c.PeriodId='fixture-v1' AND m.Version=1 FOR JSON PATH";
+            return (string)(await command.ExecuteScalarAsync())!;
+        }
+        var before = await ReadPreserved();
+        try
+        {
+            if (injectFailure)
+            {
+                await Execute(c, """
+                    CREATE TRIGGER verification_wi07_ddl_fault ON DATABASE FOR CREATE_TABLE AS
+                    BEGIN
+                        IF EVENTDATA().value('(/EVENT_INSTANCE/SchemaName)[1]','nvarchar(128)')='verification'
+                           AND EVENTDATA().value('(/EVENT_INSTANCE/ObjectName)[1]','nvarchar(128)')='ReportConfig'
+                            THROW 51008,'Synthetic v2 migration fault',1;
+                    END
+                    """);
+                try
+                {
+                    var error = await Assert.ThrowsAsync<SqlException>(() => migrator.ApplyAsync());
+                    Assert.Contains(error.Errors.Cast<SqlError>(), e => e.Number == 51008);
+                    Assert.Equal(6, await CountTables(c)); Assert.Equal(before, await ReadPreserved());
+                }
+                finally { await Execute(c, "DROP TRIGGER verification_wi07_ddl_fault ON DATABASE"); }
+            }
+            await migrator.ApplyAsync(); await AssertReady(db); Assert.Equal(before, await ReadPreserved());
+            await migrator.ApplyAsync(); Assert.Equal(before, await ReadPreserved());
+            using var count = c.CreateCommand(); count.CommandText = "SELECT COUNT(*) FROM verification.VerificationStage";
+            Assert.Equal(0, (int)(await count.ExecuteScalarAsync())!);
+            var repository = new SqlReportRepository(db, TimeSpan.FromMinutes(5));
+            const string name = "verificationPeriods/fixture-v1/schoolVerifications/s01/reportChecks/r1";
+            var check = await repository.ReadAsync(name); Assert.NotNull(check);
+            var actor = new IP.Verification.Application.Authorization.VerificationActor("fixture-issuer", Guid.NewGuid(), "fixture-user");
+            var result = await repository.PersistResponseAsync(actor, new(name, check.ETag, check.DataRevision, "", Guid.NewGuid()));
+            Assert.Equal(IP.Verification.Application.Persistence.ResponseWriteStatus.ConfigurationMissing, result.Status);
+            Assert.Equal(before, await ReadPreserved());
+        }
+        finally
+        {
+            await Execute(c, "DELETE verification.ReportCheck WHERE PeriodId='fixture-v1'; DELETE verification.SchoolVerification WHERE PeriodId='fixture-v1';");
+            await migrator.ApplyAsync();
+        }
+    }
+
+    [Theory]
+    [InlineData("window")]
+    [InlineData("stage")]
+    [InlineData("duplicate")]
+    [InlineData("closed")]
+    public async Task V2_constraints_preserve_stage_identity_window_and_closed_state(string scenario)
+    {
+        var db = Database(); await new SchemaMigrator(db).ApplyAsync();
+        await using var c = await db.OpenAsync(); await using var t = (SqlTransaction)await c.BeginTransactionAsync();
+        await Execute(c, "INSERT verification.VerificationStage(PeriodId,Stage,OpenTimeUtc,CloseTimeUtc) VALUES('fixture-constraint','first','2026-01-01','2026-02-01'); INSERT verification.ReportConfig(PeriodId,ConfigId,ReportId,Stage) VALUES('fixture-constraint','c1','r1','first');", t);
+        var sql = scenario switch
+        {
+            "window" => "UPDATE verification.VerificationStage SET CloseTimeUtc=OpenTimeUtc WHERE PeriodId='fixture-constraint'",
+            "stage" => "INSERT verification.ReportConfig(PeriodId,ConfigId,ReportId,Stage) VALUES('fixture-constraint','c2','r1','second')",
+            "duplicate" => "INSERT verification.ReportConfig(PeriodId,ConfigId,ReportId,Stage) VALUES('fixture-constraint','c2','r1','first')",
+            _ => "UPDATE verification.ReportConfig SET State='CLOSED' WHERE PeriodId='fixture-constraint'"
+        };
+        var error = await Assert.ThrowsAsync<SqlException>(() => Execute(c, sql, t));
+        Assert.Equal(scenario == "duplicate" ? 2627 : 547, error.Number);
+        await t.RollbackAsync();
+    }
+
     private static async Task AssertReady(IsolatedSqlDatabase db)
     {
-        await using var c = await db.OpenAsync(); Assert.Equal(6, await CountTables(c));
-        using var command = c.CreateCommand(); command.CommandText = "SELECT COUNT(*) FROM verification.SchemaMigration WHERE Version=1";
+        await using var c = await db.OpenAsync(); Assert.Equal(8, await CountTables(c));
+        using var command = c.CreateCommand(); command.CommandText = "SELECT COUNT(*) FROM verification.SchemaMigration WHERE Version=2";
         Assert.Equal(1, (int)(await command.ExecuteScalarAsync())!);
     }
 
     private static async Task<string> MigrationRecord(IsolatedSqlDatabase db)
     {
         await using var c = await db.OpenAsync(); using var command = c.CreateCommand();
-        command.CommandText = "SELECT CONCAT(ScriptHash,':',SchemaHash,':',CONVERT(varchar(40),AppliedAtUtc,126)) FROM verification.SchemaMigration WHERE Version=1";
+        command.CommandText = "SELECT CONCAT(ScriptHash,':',SchemaHash,':',CONVERT(varchar(40),AppliedAtUtc,126)) FROM verification.SchemaMigration WHERE Version=2";
         return (string)(await command.ExecuteScalarAsync())!;
     }
 
