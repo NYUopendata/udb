@@ -135,97 +135,76 @@ public sealed class ReportCheckReadTests
         Assert.Equal(0, f.Access.Calls); Assert.Equal(0, f.Repo.Calls);
     }
 
-    [Theory]
-    [InlineData("missing-check")]
-    [InlineData("cross-school")]
-    [InlineData("cross-period")]
-    [InlineData("empty-report")]
-    [InlineData("empty-data")]
-    [InlineData("empty-etag")]
-    [InlineData("zero-requirement")]
-    [InlineData("negative-response")]
-    [InlineData("unknown-state")]
-    [InlineData("missing-stage")]
-    [InlineData("second-stage")]
-    [InlineData("cross-stage-period")]
-    [InlineData("empty-stage-etag")]
-    [InlineData("inverted-window")]
-    [InlineData("missing-config")]
-    [InlineData("cross-config-period")]
-    [InlineData("wrong-config-shape")]
-    [InlineData("second-config")]
-    [InlineData("wrong-report")]
-    [InlineData("empty-config-etag")]
-    [InlineData("unknown-config-state")]
-    [InlineData("closed-without-time")]
-    [InlineData("open-with-close-time")]
-    [InlineData("future-close")]
-    [InlineData("missing-applicability")]
-    [InlineData("cross-applicability-school")]
-    [InlineData("zero-applicability-revision")]
-    [InlineData("partial-members")]
-    [InlineData("too-many-members")]
-    [InlineData("negative-members")]
-    [InlineData("impossible-member")]
-    [InlineData("empty-source")]
-    [InlineData("future-applicability")]
-    [InlineData("missing-history")]
-    [InlineData("cross-history")]
-    [InlineData("wrong-history-revision")]
-    [InlineData("empty-history-data")]
-    [InlineData("future-history")]
-    [InlineData("missing-current-pointer")]
-    [InlineData("wrong-current-pointer")]
-    [InlineData("pending-with-history")]
-    public async Task Unknown_incomplete_or_inconsistent_snapshot_is_not_current_completion(string variant)
+    [Fact]
+    public async Task Another_schools_check_cannot_be_shown_as_this_schools_completion()
     {
-        var f = new Fixture(); var s = f.Repo.Snapshot!; var c = s.Check; var a = s.Applicability!;
-        f.Repo.Snapshot = variant switch
-        {
-            "missing-check" => s with { Check = null! },
-            "cross-school" => s with { Check = c with { Name = Name.Replace("s01", "s02") } },
-            "cross-period" => s with { Check = c with { Name = Name.Replace("p115", "p114") } },
-            "empty-report" => s with { Check = c with { ReportId = " " } },
-            "empty-data" => s with { Check = c with { DataRevision = " " } },
-            "empty-etag" => s with { Check = c with { ETag = " " } },
-            "zero-requirement" => s with { Check = c with { RequirementRevision = 0 } },
-            "negative-response" => s with { Check = c with { ResponseRevision = -1 } },
-            "unknown-state" => s with { Check = c with { State = "COMPLETE" } },
-            "missing-stage" => s with { FirstStage = null },
-            "second-stage" => s with { FirstStage = s.FirstStage! with { Name = "verificationPeriods/p115/stages/second" } },
-            "cross-stage-period" => s with { FirstStage = s.FirstStage! with { Name = "verificationPeriods/p114/stages/first" } },
-            "empty-stage-etag" => s with { FirstStage = s.FirstStage! with { ETag = " " } },
-            "inverted-window" => s with { FirstStage = s.FirstStage! with { OpenTime = Now.AddDays(2) } },
-            "missing-config" => s with { Config = null },
-            "cross-config-period" => s with { Config = s.Config! with { Name = Config.Replace("p115", "p114") } },
-            "wrong-config-shape" => s with { Config = s.Config! with { Name = School } },
-            "second-config" => s with { Config = s.Config! with { Stage = "second" } },
-            "wrong-report" => s with { Config = s.Config! with { ReportId = "r2" } },
-            "empty-config-etag" => s with { Config = s.Config! with { ETag = "" } },
-            "unknown-config-state" => s with { Config = s.Config! with { State = "REMOVED" } },
-            "closed-without-time" => s with { Config = s.Config! with { State = "CLOSED" } },
-            "open-with-close-time" => s with { Config = s.Config! with { ClosedAt = Now } },
-            "future-close" => s with { Config = s.Config! with { State = "CLOSED", ClosedAt = Now.AddTicks(1) } },
-            "missing-applicability" => s with { Applicability = null },
-            "cross-applicability-school" => s with { Applicability = a with { SchoolName = School.Replace("s01", "s02") } },
-            "zero-applicability-revision" => s with { Applicability = a with { Revision = 0 } },
-            "partial-members" => s with { Applicability = a with { ActualCount = 9 } },
-            "too-many-members" => s with { Applicability = a with { ActualCount = 11 } },
-            "negative-members" => s with { Applicability = a with { ActualCount = -1, ExpectedCount = -1 } },
-            "impossible-member" => s with { Applicability = a with { ActualCount = 0, ExpectedCount = 0 } },
-            "empty-source" => s with { Applicability = a with { SourceRevision = " " } },
-            "future-applicability" => s with { Applicability = a with { EstablishedAt = Now.AddTicks(1) } },
-            "missing-history" => s with { CurrentResponse = null },
-            "cross-history" => s with { CurrentResponse = s.CurrentResponse! with { CheckName = Name.Replace("s01", "s02") } },
-            "wrong-history-revision" => s with { CurrentResponse = s.CurrentResponse! with { ResponseRevision = 6 } },
-            "empty-history-data" => s with { CurrentResponse = s.CurrentResponse! with { DataRevision = " " } },
-            "future-history" => s with { CurrentResponse = s.CurrentResponse! with { CreateTime = Now.AddTicks(1) } },
-            "missing-current-pointer" => s with { Check = c with { CurrentResponseRevision = null } },
-            "wrong-current-pointer" => s with { Check = c with { CurrentResponseRevision = 6 } },
-            _ => s with { Check = c with { State = "PENDING" } }
-        };
-        var result = await f.Get(); Assert.Equal(ReportCheckReadOutcome.DataUnavailable, result.Outcome);
-        Assert.Null(result.Resource); Assert.Equal(SchoolSnapshotProblem.InvalidSnapshot, result.SnapshotProblem);
+        var f = new Fixture(); var s = f.Repo.Snapshot!;
+        f.Repo.Snapshot = s with { Check = s.Check with { Name = Name.Replace("s01", "s02") } };
+        await AssertNoCurrentCompletion(f);
+    }
+
+    [Fact]
+    public async Task Second_stage_configuration_cannot_complete_a_first_stage_check()
+    {
+        var f = new Fixture(); var s = f.Repo.Snapshot!;
+        f.Repo.Snapshot = s with { Config = s.Config! with { Stage = "second" } };
+        await AssertNoCurrentCompletion(f);
+    }
+
+    [Fact]
+    public async Task Missing_school_applicability_member_cannot_be_counted_as_completed()
+    {
+        var f = new Fixture(); var s = f.Repo.Snapshot!;
+        f.Repo.Snapshot = s with { Applicability = s.Applicability! with { ActualCount = 9 } };
+        await AssertNoCurrentCompletion(f);
+    }
+
+    [Fact]
+    public async Task Unknown_source_revision_cannot_support_a_completed_check()
+    {
+        var f = new Fixture(); var s = f.Repo.Snapshot!;
+        f.Repo.Snapshot = s with { Applicability = s.Applicability! with { SourceRevision = " " } };
+        await AssertNoCurrentCompletion(f);
+    }
+
+    [Fact]
+    public async Task Completed_check_without_its_response_history_is_unavailable()
+    {
+        var f = new Fixture(); var s = f.Repo.Snapshot!;
+        f.Repo.Snapshot = s with { CurrentResponse = null };
+        await AssertNoCurrentCompletion(f);
+    }
+
+    [Fact]
+    public async Task Wrong_current_response_pointer_cannot_reuse_old_completion()
+    {
+        var f = new Fixture(); var s = f.Repo.Snapshot!;
+        f.Repo.Snapshot = s with { Check = s.Check with { CurrentResponseRevision = 6 } };
+        await AssertNoCurrentCompletion(f);
+    }
+
+    [Fact]
+    public async Task Pending_check_with_leftover_history_cannot_show_a_current_completion()
+    {
+        var f = new Fixture(); var s = f.Repo.Snapshot!;
+        f.Repo.Snapshot = s with { Check = s.Check with { State = "PENDING" } };
+        await AssertNoCurrentCompletion(f);
+    }
+
+    [Fact]
+    public async Task Unknown_check_state_cannot_be_shown_as_completed()
+    {
+        var f = new Fixture(); var s = f.Repo.Snapshot!;
+        f.Repo.Snapshot = s with { Check = s.Check with { State = "COMPLETE" } };
+        await AssertNoCurrentCompletion(f);
+    }
+
+    private static async Task AssertNoCurrentCompletion(Fixture fixture)
+    {
+        var result = await fixture.Get();
+        Assert.Equal(ReportCheckReadOutcome.DataUnavailable, result.Outcome);
+        Assert.Null(result.Resource);
+        Assert.Equal(SchoolSnapshotProblem.InvalidSnapshot, result.SnapshotProblem);
     }
 
     [Theory]

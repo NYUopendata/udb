@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-08-0010",
+  "recorded_at": "2026-11-18T23:33:07.670445+00:00",
+  "evidence_level": "SCENARIO_FIRST_REPORT_CHECK_READ_TEST_REFINEMENT",
+  "source_hashes": [
+    {
+      "path": "external/as-is-candidates/verification/work-items/items.json",
+      "sha256": "2817474fa648f2bce370913829ada623047986a23267de9bc30e089b5d145f7f"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckReadTests.cs",
+      "original_commit": "d5ddc34909fac9db43c87d299e86a7579b29f92c",
+      "sha256": "0abfe110738d298eea41ee33ff765ce372bae137ebb60584ff1c85c214a001a3"
+    }
+  ],
+  "delivered": [
+    "將單筆表冊讀取用例的 41 項欄位異常矩陣改為八項具名業務／關鍵失敗情境：跨校、階段、分母、供數版本、回報歷史、目前指標、待檢舊歷史與未知狀態",
+    "保留修改前完整原始碼與 33 列移除清單、八項 Given／When／Then 對照；承認逐欄位偵錯能力下降，不以綠燈假稱全部欄位仍逐一覆蓋",
+    "回填 state 的情境優先測試政策，後續新增測試須說明獨立業務結果或關鍵失敗模式，不為欄位排列增加案例"
+  ],
+  "verification": {
+    "previous_commit_reconciliation": "PASS_d5ddc34909fac9db43c87d299e86a7579b29f92c",
+    "source_archive_byte_identity": "PASS_0abfe110738d298eea41ee33ff765ce372bae137ebb60584ff1c85c214a001a3",
+    "effective_red": "NOT_RUN_test_refinement_without_product_change",
+    "general_solution_build": {
+      "command": "dotnet build src/verification/Verification.slnx --nologo -v:q",
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0
+    },
+    "focused_general_regression": {
+      "command": "dotnet test src/verification/tests/IP.Verification.Api.Tests/IP.Verification.Api.Tests.csproj --no-build --no-restore --filter FullyQualifiedName~ReportCheckReadTests",
+      "status": "PASS",
+      "passed": 52,
+      "failed": 0,
+      "baseline_expanded": 85
+    },
+    "full_general_regression": {
+      "command": "dotnet test src/verification/Verification.slnx --no-build --no-restore --logger console;verbosity=quiet",
+      "status": "PASS",
+      "passed": 1891,
+      "failed": 0,
+      "baseline_expanded": 1924
+    },
+    "post_build_inventory": {
+      "expanded_cases": 1891,
+      "methods": 594,
+      "report_check_read_cases": 52
+    },
+    "full_isolated_sql_regression": "NOT_RUN_SQL_PRODUCT_AND_TEST_SOURCES_UNCHANGED_PRIOR_WI12_0009_PASS_993_NOT_RELABELED_CURRENT",
+    "formal_business_acceptance": "NOT_RUN",
+    "independent_review": "NOT_RUN"
+  },
+  "limits": [
+    "33 項逐欄位異常不再由此用例個別執行；本輪保留關鍵情境，不宣稱每項已由其他測試等價覆蓋。",
+    "只精簡單筆表冊讀取的一個矩陣；其餘大型矩陣尚待逐案審查。",
+    "SQL 全套本輪未重跑；前輪通過僅作未變來源的歷史證據。",
+    "WI-08 正式身分／資料接合及獨立複核尚未完成。"
+  ],
+  "current_database_accessed": false,
+  "container_database_accessed": false,
+  "push_performed": false
+}

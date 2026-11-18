@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 74,
+  "state_revision": 75,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T23:27:37.383703+00:00",
+  "updated_at": "2026-11-18T23:33:07.670445+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -978,14 +978,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-07-0034",
-    "active_work_item_id": "WI-07",
+    "active_round_id": "WI-08-0010",
+    "active_work_item_id": "WI-08",
     "next_work_item_id": "WI-07",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "CONTINUE_SEMANTIC_TEST_REDUCTION_AND_WI13",
+      "kind": "CONTINUE_SCENARIO_FIRST_TEST_REVIEW_AND_WI13",
       "target": "WI-07/WI-13",
-      "description": "依 test-audit-current.md 繼續逐項審查另一組 HTTP／Application 重疊參數列，先保留原碼與對照再精簡；保留不同失敗模式的完整性與 SQL 約束矩陣，並持續 WI-13 產品實作。"
+      "description": "按情境優先政策審查下一組大型測試矩陣，先對應 BR／AC 與獨立失敗模式、保存原碼，再精簡非關鍵欄位排列；同時接續 WI-13 可信供數異動的產品成果。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -1001,6 +1001,11 @@
       "source": "User instruction in WI-10-0008",
       "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources",
       "rule": "修改或刪除已辨識的問題測試前，先保存完整原始碼與Git/SHA-256來源、案例／參數／斷言定位及修正對照；原始快照不可覆寫。標註與原碼分開，未標註案例不推定為錯誤。"
+    },
+    "scenario_first_test_policy": {
+      "source": "User correction in WI-08-0010",
+      "rule": "新測試須對應具體業務結果或可辨識的關鍵失敗模式；不為每個欄位排列參數列。保留跨校／跨期、授權、資料完整性、交易與截止等高風險代表情境。精簡前保存完整原碼與逐列取捨；不得只以降低計數或綠燈證明風險不變。",
+      "case_count_usage": "僅回歸診斷，不作功能數或完成率"
     }
   },
   "authorization": {
@@ -1886,7 +1891,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-08-0006.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-08-0007.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-08-0008.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-08-0009.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-08-0009.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-08-0010.json"
         ],
         "review_refs": []
       },
@@ -1912,7 +1918,8 @@
         "WI-08-0006",
         "WI-08-0007",
         "WI-08-0008",
-        "WI-08-0009"
+        "WI-08-0009",
+        "WI-08-0010"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -35070,8 +35077,8 @@
           "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0034/InitialSchoolAssignmentTests.Http.before-reduction.cs.txt",
           "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.Http.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "d5ddc34909fac9db43c87d299e86a7579b29f92c",
+        "reconciliation_status": "PASS"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/implementation-evidence/WI-07-0034.json",
@@ -35112,12 +35119,134 @@
           "sha256": "d1c42b94dff74b0783919bec8d36393270cedcaaaa7d4579720c8dab2f1bf8dd"
         }
       ]
+    },
+    {
+      "round_id": "WI-08-0010",
+      "kind": "TEST_QUALITY",
+      "work_item_id": "WI-08",
+      "started_at": "2026-11-18T23:33:07.670445+00:00",
+      "finished_at": "2026-11-18T23:33:07.670445+00:00",
+      "start_head": "d5ddc34909fac9db43c87d299e86a7579b29f92c",
+      "work_outcome": "COMPLETED",
+      "summary": "單筆檢核讀取 41 列欄位異常改為八項具名關鍵情境；保存原碼與 33 列取捨，一般回歸 1891 通過。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-07"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0034.json",
+          "external/as-is-candidates/verification/review/02-requirements-and-flow.md"
+        ],
+        "allowed_actions": [
+          "WI-08 單筆檢核讀取測試情境化",
+          "一般測試完整回歸"
+        ],
+        "blocked_actions": [
+          "宣稱所有被移除欄位異常仍逐一有測試覆蓋",
+          "正式驗收與獨立複核",
+          "正式資料庫寫入"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "d5ddc34909fac9db43c87d299e86a7579b29f92c"
+        },
+        {
+          "id": "original-source-preservation",
+          "status": "PASS",
+          "sha256": "0abfe110738d298eea41ee33ff765ce372bae137ebb60584ff1c85c214a001a3"
+        },
+        {
+          "id": "effective-red",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "general-build",
+          "status": "PASS",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "id": "focused-report-check-read",
+          "status": "PASS",
+          "passed": 52
+        },
+        {
+          "id": "full-general",
+          "status": "PASS",
+          "passed": 1891
+        },
+        {
+          "id": "full-isolated-sql",
+          "status": "NOT_RUN",
+          "reason": "SQL sources unchanged; previous 993 PASS only reused as historical evidence"
+        },
+        {
+          "id": "formal-business-acceptance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-08-0010",
+        "expected_parent": "d5ddc34909fac9db43c87d299e86a7579b29f92c",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-08-0010.json",
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-08-0010/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-08-0010/ReportCheckReadTests.before-scenarios.cs.txt",
+          "src/verification/tests/IP.Verification.Api.Tests/ReportCheckReadTests.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-08-0010.json",
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-08-0010/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-08-0010/ReportCheckReadTests.before-scenarios.cs.txt",
+        "src/verification/tests/IP.Verification.Api.Tests/ReportCheckReadTests.cs"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "簡直是無窮舉，而不是以業務情境，關鍵案例測試",
+      "work_finished_at": "2026-11-18T23:33:07.670445+00:00",
+      "remaining_work": [
+        "其餘大型矩陣尚需依業務情境審查，不以總數作刪除目標",
+        "WI-08 正式驗收、獨立複核 NOT_RUN",
+        "WI-13～WI-21 依既有 goal 繼續"
+      ],
+      "next_action": "按情境優先政策審查下一組大型測試矩陣，先對應 BR／AC 與獨立失敗模式、保存原碼，再精簡非關鍵欄位排列；同時接續 WI-13 可信供數異動的產品成果。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-08-0010.json",
+          "sha256": "e1ea10443e32b168376eb3b1824d3c7f3d211fcc3732819710c1a55d6a4a89ec"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-08-0010/README.md",
+          "sha256": "ab24d5fe9fde38625f19f64905c160cb8dad0021a0d2ff31d54c129c67890faa"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-08-0010/ReportCheckReadTests.before-scenarios.cs.txt",
+          "sha256": "0abfe110738d298eea41ee33ff765ce372bae137ebb60584ff1c85c214a001a3"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckReadTests.cs",
+          "sha256": "a0148896002e8fe4ea940e001ac6e87fd5ab3830f3eb26e90b71ac9486948da7"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "645bdbb78b0310d8ae4d910d9e38b962351ed7ad",
+    "sha": "d5ddc34909fac9db43c87d299e86a7579b29f92c",
     "kind": "round",
-    "round_id": "WI-12-0009"
+    "round_id": "WI-07-0034"
   },
   "completion": {
     "goal_complete": false,
