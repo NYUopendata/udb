@@ -1,0 +1,319 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-07-0031",
+  "recorded_at": "2026-11-18T05:52:34.587839+00:00",
+  "evidence_level": "ISOLATED_SQL_FORWARD_MIGRATION_AND_FAILURE_RECOVERY_PLUS_EXISTING_APPLICATION_REGRESSION",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/report-config-update.md",
+      "sha256": "7a6155e1cb95adcea3190b2400636f68910c3301992f19cde86929c95825b3b9"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/Migrations/007-config-update-metadata.sql",
+      "sha256": "e6e066bc86c013c9ff0205733b381cc34a9af5fba9d537b18056f09a5992cfcb"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+      "sha256": "cbb0e986d230eb4d328082d1939fd1bc97b4083300262a26da10a67b5ed7dd42"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ConfigUpdateMigrationTests.cs",
+      "sha256": "e307ffa743246c987261f8805752ce7271efa54237d80214d078ba2712bec8cc"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+      "sha256": "469c39a0ea32bda90ff78955dc62e1deda7e4593ff370d3cf34f7ee45fcc19b6"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs",
+      "sha256": "24604bb428a5494f4d7ef3505ae30258e2c8940d96edba6908572919565b2a2d"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs",
+      "sha256": "d40892f62ae909ebd5662448173d84a963728995aa05100bcd5423d71bbf77a2"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/StageMigrationTests.cs",
+      "sha256": "07d6f82052f2e4e291e32b6883466ddd8e1dc76e3d1dbf2db8ce5d24ec2ea013"
+    }
+  ],
+  "document_checks": {
+    "result": "PASS",
+    "bound_specification_hashes": 8,
+    "local_markdown_links": 5,
+    "work_items_and_dependencies_unchanged": true,
+    "schema_v1_to_v6_scripts_and_fingerprints_unchanged": true,
+    "openapi_document_validation": "PASS_DOCUMENT_ONLY"
+  },
+  "sql_red": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0031-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 432,
+      "executed": 432,
+      "passed": 424,
+      "failed": 8,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "failed_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.Unknown_creation_history_allows_explicit_order_without_fabricated_metadata(order: -2147483648)",
+        "outcome": "Failed",
+        "error": "Microsoft.Data.SqlClient.SqlException : The UPDATE statement conflicted with the CHECK constraint \"CK_Config_CreationMetadata\". The conflict occurred in database \"VerificationMigration\", table \"verification.ReportConfig\".\nThe statement has been terminated."
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.V6_nonempty_upgrade_preserves_all_facts_and_versions_and_can_retry_after_each_ddl_fault(fault: \"drop-constraint\")",
+        "outcome": "Failed",
+        "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(Microsoft.Data.SqlClient.SqlException)"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.Unknown_creation_history_allows_explicit_order_without_fabricated_metadata(order: 2147483647)",
+        "outcome": "Failed",
+        "error": "Microsoft.Data.SqlClient.SqlException : The UPDATE statement conflicted with the CHECK constraint \"CK_Config_CreationMetadata\". The conflict occurred in database \"VerificationMigration\", table \"verification.ReportConfig\".\nThe statement has been terminated."
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.V6_nonempty_upgrade_preserves_all_facts_and_versions_and_can_retry_after_each_ddl_fault(fault: \"add-constraint\")",
+        "outcome": "Failed",
+        "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(Microsoft.Data.SqlClient.SqlException)"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.V6_nonempty_upgrade_preserves_all_facts_and_versions_and_can_retry_after_each_ddl_fault(fault: \"add-column\")",
+        "outcome": "Failed",
+        "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(Microsoft.Data.SqlClient.SqlException)"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.Known_creation_history_does_not_require_order_and_update_time_preserves_utc_precision",
+        "outcome": "Failed",
+        "error": "Microsoft.Data.SqlClient.SqlException : The UPDATE statement conflicted with the CHECK constraint \"CK_Config_CreationMetadata\". The conflict occurred in database \"VerificationMigration\", table \"verification.ReportConfig\".\nThe statement has been terminated."
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.Unknown_creation_history_allows_explicit_order_without_fabricated_metadata(order: 0)",
+        "outcome": "Failed",
+        "error": "Microsoft.Data.SqlClient.SqlException : The UPDATE statement conflicted with the CHECK constraint \"CK_Config_CreationMetadata\". The conflict occurred in database \"VerificationMigration\", table \"verification.ReportConfig\".\nThe statement has been terminated."
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.V6_nonempty_upgrade_preserves_all_facts_and_versions_and_can_retry_after_each_ddl_fault(fault: \"none\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 7\nActual:   6"
+      }
+    ],
+    "reason": "Existing420 and retained metadata4 pass; new8 fail from absent v7 and old creation/order coupling, not unavailable environment."
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "api_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --no-build --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi07-0031-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 1067,
+      "executed": 1067,
+      "passed": 1067,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "scope": "Existing Application and HTTP regression; no new Update endpoint."
+  },
+  "sql_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0031-sql-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 432,
+      "executed": 432,
+      "passed": 432,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.V6_nonempty_upgrade_preserves_all_facts_and_versions_and_can_retry_after_each_ddl_fault(fault: \"none\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.Creation_metadata_pair_remains_required_even_when_display_order_is_independent(fault: \"missing-catalog\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.Unknown_creation_history_allows_explicit_order_without_fabricated_metadata(order: -2147483648)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.Unknown_creation_history_allows_explicit_order_without_fabricated_metadata(order: 0)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.Creation_metadata_pair_remains_required_even_when_display_order_is_independent(fault: \"missing-created\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.V6_nonempty_upgrade_preserves_all_facts_and_versions_and_can_retry_after_each_ddl_fault(fault: \"add-constraint\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.V6_nonempty_upgrade_preserves_all_facts_and_versions_and_can_retry_after_each_ddl_fault(fault: \"add-column\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.Known_creation_history_does_not_require_order_and_update_time_preserves_utc_precision",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.V6_nonempty_upgrade_preserves_all_facts_and_versions_and_can_retry_after_each_ddl_fault(fault: \"drop-constraint\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.Unknown_creation_history_allows_explicit_order_without_fabricated_metadata(order: 2147483647)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.Creation_metadata_pair_remains_required_even_when_display_order_is_independent(fault: \"blank-catalog\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.Creation_metadata_pair_remains_required_even_when_display_order_is_independent(fault: \"empty-catalog\")",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ],
+    "assertions": [
+      "Nonempty v6 upgrade preserves all preexisting config columns, rowversions, stage dates, school completion, response history, membership, signature evidence and six migration records.",
+      "Faults after column addition, old constraint removal and new constraint addition roll back all DDL and rows; retry succeeds from verified v6.",
+      "Repeat Apply leaves migration records unchanged; RevertEmpty refuses nonempty data without changing facts.",
+      "Unknown creation provenance can retain explicit int32 min, zero and max order without invented history; other period/config rows unchanged.",
+      "Known creation provenance may coexist with unknown display order; update-time storage retains seven fractional digits.",
+      "Creation time and source remain paired; missing/empty/blank source rejected.",
+      "Historical updateTime stays NULL with no default; schema column is nullable datetime2(7)."
+    ]
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "AuditEvent": 0,
+      "CheckResponseHistory": 0,
+      "IdempotencyRecord": 0,
+      "PeriodSchoolRoster": 0,
+      "PeriodSchoolRosterMember": 0,
+      "PeriodSchoolRosterRevision": 0,
+      "ReportCheck": 0,
+      "ReportConfig": 0,
+      "SchemaMigration": 7,
+      "SchoolApplicabilityMember": 0,
+      "SchoolApplicabilityRevision": 0,
+      "SchoolSignatureEvidence": 0,
+      "SchoolVerification": 0,
+      "VerificationStage": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      },
+      {
+        "version": 5,
+        "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+        "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+      },
+      {
+        "version": 6,
+        "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+        "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+      },
+      {
+        "version": 7,
+        "script_sha256": "E6E066BC86C013C9FF0205733B381CC34A9AF5FBA9D537B18056F09A5992CFCB",
+        "schema_sha256": "9337E5FA8B9DEDDB20EFA64FA484E8943D987A2E4ABBE04FB93D494571356390"
+      }
+    ]
+  },
+  "limitations": [
+    "本輪只完成schema v7與隔離SQL升版、故障回復證據；Update Repository、真實updateTime讀寫投影與PATCH入口仍待下一輪。",
+    "12項新SQL案例中8項在舊schema有效RED，4項保留建立metadata約束的測試原本已通過；最終SQL432項與一般1067項全數PASS，兩建置零警告錯誤。",
+    "首次RED啟動因新測試在await中使用Span無法編譯；修正測試後才取得有效RED。故障注入條件後續改用系統catalog狀態定位ALTER步驟，避免整批EVENTDATA文字使三種故障都在第一步觸發。",
+    "升版沒有回填UpdatedAtUtc、CreatedAtUtc或CatalogRevision，沒有UPDATE業務列；舊資料及rowversion／migration紀錄保留，已驗非空RevertEmpty拒絕。",
+    "直接SQL修改排序／更新時間僅驗證schema可表達性，不代表產品已完成授權、ETag／immutable檢查、稽核原子交易。",
+    "既有Repository不使用UpdatedAtUtc；Create／Close／Update與所有設定reader及DTO須在後續切片一起接合真實時間，不能宣稱本輪已完成此行為。",
+    "正式IdentityServer及來源接合、Update入口、獨立複核與業務驗收NOT_RUN；WI-07維持PARTIAL。未讀寫現行DB、未push。"
+  ],
+  "report_config_update_schema": "PASS_ISOLATED_SQL",
+  "report_config_update_sql_transaction": "NOT_RUN",
+  "report_config_update_time_projection": "NOT_RUN",
+  "report_config_update_http": "NOT_RUN",
+  "formal_identityserver_and_sources": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_writes": false,
+  "push_performed": false
+}

@@ -37,7 +37,7 @@ public sealed class StageMigrationTests
         async Task<string> Snapshot()
         {
             var stages = await Scalar(c, "SELECT PeriodId,Stage,OpenTimeUtc,CloseTimeUtc,Version FROM verification.VerificationStage ORDER BY Stage FOR JSON PATH");
-            var configs = await Scalar(c, "SELECT * FROM verification.ReportConfig FOR JSON PATH,INCLUDE_NULL_VALUES");
+            var configs = await Scalar(c, "SELECT PeriodId,ConfigId,ReportId,Stage,State,ClosedAtUtc,Version,DisplayOrder,CreatedAtUtc,CatalogRevision FROM verification.ReportConfig FOR JSON PATH,INCLUDE_NULL_VALUES");
             var history = await Scalar(c, "SELECT * FROM verification.SchemaMigration WHERE Version<=3 ORDER BY Version FOR JSON PATH");
             return stages + "\n" + configs + "\n" + history;
         }
