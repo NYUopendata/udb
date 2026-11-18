@@ -24,6 +24,39 @@ public sealed class SqlSignatureAttachmentDeletionRepository : ISignatureAttachm
         this.database = database; this.authorizer = authorizer; this.files = files; this.cleanupTimeout = cleanupTimeout;
     }
 
+    // Internal maintenance entry point. Only journaled deletion intents are eligible; no caller-supplied path is accepted.
+    public async Task<int> ReconcilePendingAsync(int maximum, CancellationToken cancellationToken = default)
+    {
+        if (maximum is < 1 or > 100) throw new ArgumentOutOfRangeException(nameof(maximum));
+        cancellationToken.ThrowIfCancellationRequested();
+        var pending = new List<SignatureAttachmentDeletionReceipt>();
+        await using (var c = await database.OpenAsync(cancellationToken))
+        using (var query = new SqlCommand("""
+            SELECT TOP (@maximum) PeriodId,SchoolId,DeletionId,SubmissionId,AttachmentId,
+                FileSizeBytes,FileSha256,ActorIssuer,ActorSubject,LegacyUserKey,CreatedAtUtc
+            FROM verification.SignatureAttachmentDeletion
+            WHERE ContentDeletedAtUtc IS NULL ORDER BY CreatedAtUtc,DeletionId
+            """, c))
+        {
+            query.Parameters.Add("@maximum", SqlDbType.Int).Value = maximum;
+            await using var rows = await query.ExecuteReaderAsync(cancellationToken);
+            while (await rows.ReadAsync(cancellationToken))
+                pending.Add(new(rows.GetGuid(2),
+                    $"verificationPeriods/{rows.GetString(0)}/schoolVerifications/{rows.GetString(1)}",
+                    rows.GetGuid(3), rows.GetGuid(4), rows.GetInt32(5), rows.GetString(6),
+                    new(rows.GetString(7), rows.GetGuid(8), rows.GetString(9)), Utc(rows.GetDateTime(10)), null));
+        }
+        var completed = 0;
+        foreach (var receipt in pending)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            var result = await CompleteContentDeletionAsync(receipt, SignatureAttachmentDeletionStatus.CleanupPending,
+                cancellationToken);
+            if (result.Receipt?.ContentDeletedAt is not null) completed++;
+        }
+        return completed;
+    }
+
     public async Task<SignatureAttachmentDeletionResult> DeleteAsync(VerificationActor actor,
         SignatureAttachmentDeletionRequest request, CancellationToken cancellationToken = default)
     {

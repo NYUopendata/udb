@@ -95,6 +95,10 @@ internal static class ApiErrors
         "Signature storage requires reconciliation before completion.", "核章儲存需要先完成對帳處理。");
     public static ApiErrorEnvelope SignatureDataUnavailable() => Create(503, "UNAVAILABLE", "SIGNATURE_DATA_UNAVAILABLE",
         "The signature submission facts could not be verified.", "暫時無法確認核章提交資料。");
+    public static ApiErrorEnvelope SignatureAttachmentDeletionUnavailable() => Create(503, "UNAVAILABLE", "SIGNATURE_ATTACHMENT_DELETION_UNAVAILABLE",
+        "Signature attachment deletion is not available.", "核章附件刪除服務目前無法使用。");
+    public static ApiErrorEnvelope SignatureAttachmentNotCurrent() => Create(400, "FAILED_PRECONDITION", "SIGNATURE_ATTACHMENT_NOT_CURRENT",
+        "Only an attachment in the current signature group can be deleted.", "只能刪除目前核章檔案組中的附件。");
     public static ApiErrorEnvelope SummaryDocumentUnavailable() => Create(503, "UNAVAILABLE", "SUMMARY_DOCUMENT_UNAVAILABLE",
         "The summary document provider is not available.", "核章總表文件來源目前無法使用。");
     public static ApiErrorEnvelope SummaryDocumentInvalid() => Create(503, "UNAVAILABLE", "SUMMARY_DOCUMENT_INVALID",

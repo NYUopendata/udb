@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 67,
+  "state_revision": 68,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T21:55:47.282707+00:00",
+  "updated_at": "2026-11-18T22:12:35.810230+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -33,7 +33,7 @@
       },
       {
         "path": "external/as-is-candidates/verification/review/03-api-contract.md",
-        "sha256": "ad5f0bb52e4519d3ed946d2e49318c7ed3d90ccae658927c521134f231b79c75"
+        "sha256": "5334653b1940de82459bbf39ba4824a068fd7cb08c19fab857ce6cf4b26081c5"
       },
       {
         "path": "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
@@ -965,14 +965,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-11-0014",
+    "active_round_id": "WI-11-0015",
     "active_work_item_id": "WI-11",
     "next_work_item_id": "WI-11",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "IMPLEMENT_SIGNATURE_ATTACHMENT_DELETE_HTTP_AND_RECONCILIATION",
+      "kind": "IMPLEMENT_POST_UPLOAD_CHECK_CHANGE_INVALIDATION",
       "target": "WI-11",
-      "description": "接入學校授權刪除 HTTP 入口；新增不依賴原請求的待清理對帳重試，驗證操作人權限、失敗回應、進度與刪檔紀錄。"
+      "description": "取消截止前已上傳核章即鎖定的舊行為；學校修改或撤回檢核時同交易立即使目前核章失效，進度由綠轉黃，重傳完整組後恢復綠；驗證雙向競爭。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2013,7 +2013,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0011.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0012.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0013.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-11-0014.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0014.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0015.json"
         ],
         "review_refs": []
       },
@@ -2042,7 +2043,8 @@
         "WI-11-0011",
         "WI-11-0012",
         "WI-11-0013",
-        "WI-11-0014"
+        "WI-11-0014",
+        "WI-11-0015"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -33859,8 +33861,8 @@
           "src/verification/tests/IP.Verification.Sql.Tests/SourceChangeReceiptMigrationTests.cs",
           "src/verification/tests/IP.Verification.Sql.Tests/SubmissionHistoryMigrationTests.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "e8eb447d385cab9585d5fa19a83a2060b66e6848",
+        "reconciliation_status": "PASS"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/implementation-evidence/WI-11-0014.json",
@@ -34043,12 +34045,152 @@
           "sha256": "7cd827841fdd1ccfa84848914962c746a3cb70017abb2014788d3a2faa75cc5a"
         }
       ]
+    },
+    {
+      "round_id": "WI-11-0015",
+      "kind": "IMPLEMENTATION",
+      "work_item_id": "WI-11",
+      "started_at": "2026-11-18T22:12:35.810230+00:00",
+      "finished_at": "2026-11-18T22:12:35.810230+00:00",
+      "start_head": "e8eb447d385cab9585d5fa19a83a2060b66e6848",
+      "work_outcome": "COMPLETED",
+      "summary": "接入學校授權單檔刪除 HTTP 與獨立待清理對帳；回應區分已清除和待清理，SQL 982 與一般 1935 回歸通過。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-10"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0014.json"
+        ],
+        "allowed_actions": [
+          "授權 HTTP 刪檔",
+          "隔離 SQL 待清理掃描",
+          "API 契約與測試"
+        ],
+        "blocked_actions": [
+          "正式資料庫寫入",
+          "正式身分／儲存驗收宣稱",
+          "WI-11 結案宣稱"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "e8eb447d385cab9585d5fa19a83a2060b66e6848"
+        },
+        {
+          "id": "sql-build",
+          "status": "PASS",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "id": "focused-delete-http",
+          "status": "PASS",
+          "passed": 2
+        },
+        {
+          "id": "general-regression",
+          "status": "PASS",
+          "passed": 1935
+        },
+        {
+          "id": "full-isolated-sql-regression",
+          "status": "PASS",
+          "passed": 982
+        },
+        {
+          "id": "formal-identity-storage-and-business-acceptance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-11-0015",
+        "expected_parent": "e8eb447d385cab9585d5fa19a83a2060b66e6848",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0015.json",
+          "external/as-is-candidates/verification/review/03-api-contract.md",
+          "external/as-is-candidates/verification/state.json",
+          "src/verification/src/IP.Verification.Api/Controllers/SignatureAttachmentsController.cs",
+          "src/verification/src/IP.Verification.Api/SignatureAttachmentCleanupWorker.cs",
+          "src/verification/src/IP.Verification.Api/SignatureUploadRegistration.cs",
+          "src/verification/src/IP.Verification.Api/Transport/ApiErrors.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlSignatureAttachmentDeletionRepository.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentDeletionHttp.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-11-0015.json",
+        "external/as-is-candidates/verification/review/03-api-contract.md",
+        "external/as-is-candidates/verification/state.json",
+        "src/verification/src/IP.Verification.Api/Controllers/SignatureAttachmentsController.cs",
+        "src/verification/src/IP.Verification.Api/SignatureAttachmentCleanupWorker.cs",
+        "src/verification/src/IP.Verification.Api/SignatureUploadRegistration.cs",
+        "src/verification/src/IP.Verification.Api/Transport/ApiErrors.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlSignatureAttachmentDeletionRepository.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentDeletionHttp.cs"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "pending_clarifications": [
+        "未刪除歷史附件的保留期限與可讀角色／學校範圍"
+      ],
+      "work_finished_at": "2026-11-18T22:12:35.810230+00:00",
+      "remaining_work": [
+        "截止前檢核修改／撤回尚受舊上傳鎖定，須同交易使核章失效",
+        "歷史附件下載與保留權限尚未實作／裁定",
+        "正式身分與儲存邊界驗收、獨立複核 NOT_RUN"
+      ],
+      "next_action": "WI-11 修正上傳後檢核可改及核章立即失效，驗證上傳／撤回競爭。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-11-0015.json",
+          "sha256": "7940b0fedcf1c571608bb612b9553533479d60deb2d03874bd92b32fbe94b836"
+        },
+        {
+          "path": "external/as-is-candidates/verification/review/03-api-contract.md",
+          "sha256": "5334653b1940de82459bbf39ba4824a068fd7cb08c19fab857ce6cf4b26081c5"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/Controllers/SignatureAttachmentsController.cs",
+          "sha256": "2ad5cc2d496330ff120da656bd50cf3a758bd0b16f1357febf62f7fc51e2996f"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/SignatureAttachmentCleanupWorker.cs",
+          "sha256": "dbdced7254b67b7eb6a4b48d0a760f6e3b2370ff42222e2d668d7d7edb8a73a7"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/SignatureUploadRegistration.cs",
+          "sha256": "7b0c4dac8e2673afe116ff07019d0bbf64451e4e5757cc8285ef6f180ae26ac3"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/Transport/ApiErrors.cs",
+          "sha256": "9cbfa830113884c1071abb9ea13e3faf97caeaeb959e152b4785d98bae76ab93"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureAttachmentDeletionRepository.cs",
+          "sha256": "75e545a0b7c3789e7ca26ad35a4f1b89af365cc822c28912683a7ab13f542e73"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentDeletionHttp.cs",
+          "sha256": "ec18e16d4a667fe7b1a3b8cf23834c9360e8303686d45b06611e21faa2f0e7f0"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "980d1a1c041ed35dc1368352afa8955a194319f5",
+    "sha": "e8eb447d385cab9585d5fa19a83a2060b66e6848",
     "kind": "round",
-    "round_id": "WI-11-0013"
+    "round_id": "WI-11-0014"
   },
   "completion": {
     "goal_complete": false,
@@ -34153,11 +34295,12 @@
       "status": "BACKFILLED_SPEC_ONLY",
       "applied_round": "WI-11-0011",
       "evidence_ref": "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
-      "implementation_status": "PARTIAL_REUPLOAD_STORAGE_DELETE_AND_DURABLE_DELETE_CORE",
+      "implementation_status": "PARTIAL_REUPLOAD_SINGLE_FILE_DELETE_HTTP_AND_RECONCILIATION",
       "implementation_rounds": [
         "WI-11-0012",
         "WI-11-0013",
-        "WI-11-0014"
+        "WI-11-0014",
+        "WI-11-0015"
       ]
     }
   ]
