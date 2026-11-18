@@ -72,7 +72,8 @@ public sealed record SignatureSubmissionResource(string Name, string SignatureRe
         var r = result.Receipt ?? throw new InvalidOperationException("Missing signature receipt.");
         return new(r.Name, r.RequirementRevision.ToString(CultureInfo.InvariantCulture), result.Files!.Select(f =>
             new SignatureAttachmentResource(f.Id.ToString("N"), f.File.DisplayName, f.File.ContentType, f.File.SizeBytes, f.File.Sha256)).ToArray(),
-            new(r.Actor.Issuer, r.Actor.Subject.ToString("D"), r.Actor.LegacyUserKey), StageTimestamp.Format(r.CreateTime), "CURRENT");
+            new(r.Actor.Issuer, r.Actor.Subject.ToString("D"), r.Actor.LegacyUserKey), StageTimestamp.Format(r.CreateTime),
+            result.IsCurrent ? "CURRENT" : "SUPERSEDED");
     }
 }
 public sealed record SignatureAttachmentResource(string AttachmentId, string DisplayName, string ContentType, int SizeBytes, string Sha256);

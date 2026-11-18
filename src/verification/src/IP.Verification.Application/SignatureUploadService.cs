@@ -13,7 +13,7 @@ public enum SignatureUploadOutcome
     PersistenceUnavailable, FilesUnavailable, FileIntegrityMismatch, FileConflict, FileCleanupRequired
 }
 public sealed record SignatureUploadResult(SignatureUploadOutcome Outcome, SignatureSubmissionReceipt? Receipt = null,
-    IReadOnlyList<ReservedSignatureFile>? Files = null, bool Replayed = false);
+    IReadOnlyList<ReservedSignatureFile>? Files = null, bool Replayed = false, bool IsCurrent = false);
 
 public sealed class SignatureUploadService(ResourceAuthorizer authorizer, ISignatureUploadRequestJournal requests,
     SignatureGroupStorageService storage, ISignatureSubmissionRepository submissions)
@@ -51,7 +51,7 @@ public sealed class SignatureUploadService(ResourceAuthorizer authorizer, ISigna
             if (found?.Status == SignatureUploadPrepareStatus.Conflict) return new(SignatureUploadOutcome.RequestIdReused);
             if (found is not null && (found.Status != SignatureUploadPrepareStatus.Existing || !Matches(found.Attempt, actor, plan)))
                 return new(SignatureUploadOutcome.DataUnavailable);
-            // A successful old request must be replayed before the current lock/window/summary is evaluated.
+            // A successful old request reuses its receipt, while the repository checks whether it is still current.
             var inspection = await submissions.InspectAsync(actor,
                 new(plan.SchoolName, plan.RequirementRevision, plan.SummaryEtag, found?.Attempt?.AttemptId), cancellationToken);
             if (inspection.Status == SignatureSubmissionCommitStatus.Replayed)
@@ -100,7 +100,8 @@ public sealed class SignatureUploadService(ResourceAuthorizer authorizer, ISigna
         if (a is null || r is null || r.AttemptId != a.AttemptId || r.RequirementRevision != a.RequirementRevision
             || r.SummaryEtag != a.SummaryEtag || r.Actor.Issuer != actor.Issuer || r.Actor.Subject != actor.Subject
             || !r.Name.StartsWith(a.SchoolName + "/signatureSubmissions/", StringComparison.Ordinal)) return new(SignatureUploadOutcome.DataUnavailable);
-        return new(SignatureUploadOutcome.Success, r, Array.AsReadOnly(a.Files.ToArray()), result.Status == SignatureSubmissionCommitStatus.Replayed);
+        return new(SignatureUploadOutcome.Success, r, Array.AsReadOnly(a.Files.ToArray()),
+            result.Status == SignatureSubmissionCommitStatus.Replayed, result.IsCurrent);
     }
 
     private static SignatureUploadOutcome Outcome(SignatureSubmissionCommitStatus status) => status switch

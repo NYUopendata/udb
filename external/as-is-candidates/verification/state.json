@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 69,
+  "state_revision": 70,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T22:34:26.865925+00:00",
+  "updated_at": "2026-11-18T22:45:13.718746+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -33,7 +33,7 @@
       },
       {
         "path": "external/as-is-candidates/verification/review/03-api-contract.md",
-        "sha256": "5334653b1940de82459bbf39ba4824a068fd7cb08c19fab857ce6cf4b26081c5"
+        "sha256": "6609e5511ed876b91ecd4d11fbf9c497d9a91fc36d34e35d188408d4fd3f3632"
       },
       {
         "path": "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
@@ -885,6 +885,19 @@
           "WI-18",
           "WI-19"
         ]
+      },
+      {
+        "round_id": "WI-11-0017",
+        "recorded_at": "2026-11-18T22:45:13.718746+00:00",
+        "path": "external/as-is-candidates/verification/review/03-api-contract.md",
+        "previous_sha256": "5334653b1940de82459bbf39ba4824a068fd7cb08c19fab857ce6cf4b26081c5",
+        "sha256": "6609e5511ed876b91ecd4d11fbf9c497d9a91fc36d34e35d188408d4fd3f3632",
+        "reason": "修正既有 POST 重播將非目前提交標為 CURRENT 的契約缺口；依已確認重傳／失效規則澄清狀態語意，非新增業務裁定。",
+        "impact": "WI-11 提交重播回應與 WI-18 API 契約驗收；不授予歷史附件下載權或設定保存期限。",
+        "affected_items": [
+          "WI-11",
+          "WI-18"
+        ]
       }
     ]
   },
@@ -965,14 +978,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-11-0016",
+    "active_round_id": "WI-11-0017",
     "active_work_item_id": "WI-11",
     "next_work_item_id": "WI-11",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "ASSESS_HISTORICAL_SIGNATURE_ACCESS_AND_RETENTION",
+      "kind": "IMPLEMENT_INTERNAL_SIGNATURE_HISTORY_READ",
       "target": "WI-11",
-      "description": "對照已確認需求與 legacy 附件讀取／保存流程，盤點歷史核章下載、保留期限及可讀角色／學校範圍；先完成可自行查證部分，再取得缺少的業務裁定。"
+      "description": "先實作不對外授權的歷史提交摘要與檔案完整性讀取邊界，並以隔離 SQL 驗證；下載角色／學校範圍及保留期限待業務裁定後再接公開 API。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2015,7 +2028,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0013.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0014.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0015.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-11-0016.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0016.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0017.json"
         ],
         "review_refs": []
       },
@@ -2046,7 +2060,8 @@
         "WI-11-0013",
         "WI-11-0014",
         "WI-11-0015",
-        "WI-11-0016"
+        "WI-11-0016",
+        "WI-11-0017"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -34289,8 +34304,8 @@
           "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockGrantReads.cs",
           "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "32cabf1b10405ec574ae9b31f70aac70f4e68ec6",
+        "reconciliation_status": "PASS"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/implementation-evidence/WI-11-0016.json",
@@ -34447,12 +34462,157 @@
           "sha256": "b0aae421b378c29e1250831972847901faba7d650f0da02fe1dd2bf749c07b0d"
         }
       ]
+    },
+    {
+      "round_id": "WI-11-0017",
+      "kind": "IMPLEMENTATION",
+      "work_item_id": "WI-11",
+      "started_at": "2026-11-18T22:45:13.718746+00:00",
+      "finished_at": "2026-11-18T22:45:13.718746+00:00",
+      "start_head": "32cabf1b10405ec574ae9b31f70aac70f4e68ec6",
+      "work_outcome": "COMPLETED",
+      "summary": "修正舊核章請求重播錯標 CURRENT，檢核撤回或重傳取代後回 SUPERSEDED；補兩項 SQL HTTP 測試及 legacy 歷史附件盤點。SQL 986、一般 1935 通過。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-10"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0016.json"
+        ],
+        "allowed_actions": [
+          "提交重播狀態修正",
+          "歷史附件現況盤點",
+          "隔離 SQL 與 API 測試"
+        ],
+        "blocked_actions": [
+          "歷史附件公開下載授權與保留清理",
+          "正式資料庫寫入",
+          "正式身分／儲存驗收與 WI-11 結案"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "32cabf1b10405ec574ae9b31f70aac70f4e68ec6"
+        },
+        {
+          "id": "effective-red",
+          "status": "PASS",
+          "failed_as_expected": 2
+        },
+        {
+          "id": "sql-build",
+          "status": "PASS",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "id": "focused-replay-sql",
+          "status": "PASS",
+          "passed": 2
+        },
+        {
+          "id": "general-regression",
+          "status": "PASS",
+          "passed": 1935
+        },
+        {
+          "id": "full-isolated-sql-regression",
+          "status": "PASS",
+          "passed": 986
+        },
+        {
+          "id": "formal-identity-storage-and-business-acceptance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-11-0017",
+        "expected_parent": "32cabf1b10405ec574ae9b31f70aac70f4e68ec6",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0017.json",
+          "external/as-is-candidates/verification/review/03-api-contract.md",
+          "external/as-is-candidates/verification/review/historical-signature-access-audit.md",
+          "external/as-is-candidates/verification/state.json",
+          "src/verification/src/IP.Verification.Api/Controllers/SignatureSubmissionsController.cs",
+          "src/verification/src/IP.Verification.Application/Persistence/SignatureSubmissions.cs",
+          "src/verification/src/IP.Verification.Application/SignatureUploadService.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionRepository.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureReplayState.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-11-0017.json",
+        "external/as-is-candidates/verification/review/03-api-contract.md",
+        "external/as-is-candidates/verification/review/historical-signature-access-audit.md",
+        "external/as-is-candidates/verification/state.json",
+        "src/verification/src/IP.Verification.Api/Controllers/SignatureSubmissionsController.cs",
+        "src/verification/src/IP.Verification.Application/Persistence/SignatureSubmissions.cs",
+        "src/verification/src/IP.Verification.Application/SignatureUploadService.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionRepository.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureReplayState.cs"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "pending_clarifications": [
+        "未刪除歷史附件的保留期限",
+        "歷史核章附件可下載角色與各角色學校範圍"
+      ],
+      "work_finished_at": "2026-11-18T22:45:13.718746+00:00",
+      "remaining_work": [
+        "歷史提交摘要／附件讀取與保留政策尚未實作／裁定",
+        "正式身分與儲存邊界驗收、獨立複核 NOT_RUN"
+      ],
+      "next_action": "先實作不對外授權的歷史提交摘要與檔案完整性讀取邊界，並以隔離 SQL 驗證；下載角色／學校範圍及保留期限待業務裁定後再接公開 API。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-11-0017.json",
+          "sha256": "2ee96acf6929937ec9431ed0380fff6bf002946285b1610a870f4c557dd76493"
+        },
+        {
+          "path": "external/as-is-candidates/verification/review/03-api-contract.md",
+          "sha256": "6609e5511ed876b91ecd4d11fbf9c497d9a91fc36d34e35d188408d4fd3f3632"
+        },
+        {
+          "path": "external/as-is-candidates/verification/review/historical-signature-access-audit.md",
+          "sha256": "288fba00e4ed6b9089001db0db0e9c7f105a2638251edee90411316b3d15dc61"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/Controllers/SignatureSubmissionsController.cs",
+          "sha256": "ccf46feee60dc38ac012f616154f99e1cdf67197500f9c189368ed643205eb8a"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/Persistence/SignatureSubmissions.cs",
+          "sha256": "8d83f09353228c92ff11f3028f4d08828fe8a2a8dc79bfcc8e45e1d243fd86e4"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/SignatureUploadService.cs",
+          "sha256": "f37a895ac27af2cb58653b864b53e68ccdc4260289eeece8461d299b369a2a4e"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionRepository.cs",
+          "sha256": "32eae88a252537f16db48f749fe6c5152c1f795874a42cbc90af2186c9980d5a"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureReplayState.cs",
+          "sha256": "20235ec069a4df1230459d310ff2f2fb176eaf93180768c551118c0d43f7b4ea"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "d8a6885558a9bf7980932548824172ddd5f5bb9b",
+    "sha": "32cabf1b10405ec574ae9b31f70aac70f4e68ec6",
     "kind": "round",
-    "round_id": "WI-11-0015"
+    "round_id": "WI-11-0016"
   },
   "completion": {
     "goal_complete": false,

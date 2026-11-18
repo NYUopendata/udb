@@ -134,6 +134,8 @@ CreateReportConfig 明確對應本期表冊建立；First／Second 不能因畫�
 
 標準Create的body不再額外包`signatureSubmission`等同名層；parent在URL，requestId在query。Custom method的路徑name由URL綁定，其餘請求欄位進body（讀取操作進query）。單筆變更成功回同一資源schema，不混入MVC redirect target。
 
+核章提交回應的`state`表示該次交易判定時校期的目前證據是否指向該提交且要求版本相符：`CURRENT`或`SUPERSEDED`；它本身不代替檔案完整性與校級進度驗證。同一requestId重送保留原提交的name與檔案摘要，但須重新讀取目前指標判定`state`；若其後有重傳、檢核修改、解鎖、來源異動或刪檔，舊請求不得回報`CURRENT`或恢復完成。跨請求競爭時，client仍應重新讀取校級進度取得最新狀態。
+
 ### 分頁、篩選與更新
 
 - List共同參數：pageSize可選，預設50、最大200（專案提案）；0視同預設，負值INVALID_ARGUMENT，超過最大值截至最大值。回覆使用資源複數欄位，如`reportChecks`，加`nextPageToken`；token為空才表示結束。

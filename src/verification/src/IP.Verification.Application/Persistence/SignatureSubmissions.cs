@@ -13,11 +13,12 @@ public enum SignatureSubmissionCommitStatus
     ChecksIncomplete, SignatureNotApplicable, PeriodNotOpen, PeriodClosed, PostUploadPolicyRequired,
     FilesUnavailable, FileIntegrityMismatch, ReadyToStore
 }
-public sealed record SignatureSubmissionCommitResult(SignatureSubmissionCommitStatus Status, SignatureSubmissionReceipt? Receipt = null);
+public sealed record SignatureSubmissionCommitResult(SignatureSubmissionCommitStatus Status, SignatureSubmissionReceipt? Receipt = null,
+    bool IsCurrent = false);
 public interface ISignatureSubmissionRepository
 {
     // Read-only preflight; replays a completed attempt before evaluating new-upload eligibility. No file I/O.
     Task<SignatureSubmissionCommitResult> InspectAsync(VerificationActor actor, SignatureSubmissionInspection request, CancellationToken cancellationToken = default);
-    // Commits the whole group and school lock together; an uncertain response must be reconciled by the same attempt.
+    // Commits the whole group and current school evidence together; an uncertain response must be reconciled by the same attempt.
     Task<SignatureSubmissionCommitResult> CommitAsync(VerificationActor actor, SignatureSubmissionCommit request, CancellationToken cancellationToken = default);
 }

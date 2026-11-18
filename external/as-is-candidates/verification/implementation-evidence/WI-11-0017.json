@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-11-0017",
+  "recorded_at": "2026-11-18T22:45:13.718746+00:00",
+  "evidence_level": "ISOLATED_SIGNATURE_REPLAY_CURRENCY_AND_LEGACY_ACCESS_AUDIT",
+  "source_hashes": [
+    {
+      "path": "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+      "sha256": "98ccc5a4aee5d6b19cc8bc90af2b6712546047dcaf8bc7f0de557c1bb8ca505f"
+    },
+    {
+      "path": "external/as-is-candidates/verification/schema/inventory.md",
+      "sha256": "64ba5e174faaed5f6abd30cab80e41c0564d1fbbd97d6d7b7478db584858fc6e"
+    },
+    {
+      "path": "external/as-is-candidates/verification/work-items/items.json",
+      "sha256": "2817474fa648f2bce370913829ada623047986a23267de9bc30e089b5d145f7f"
+    }
+  ],
+  "delivered": [
+    "舊上傳 requestId 重播時保留原提交識別與檔案摘要，並在同一 SQL 交易讀取校期目前證據指標，回覆 CURRENT 或 SUPERSEDED",
+    "檢核撤回後及完整重傳取代後，舊提交重播皆回 SUPERSEDED，且不變更目前進度或提交資料",
+    "核章 API 契約明示 state 為交易時指標判定，校級完成與檔案完整性需分別驗證",
+    "盤點 legacy 核章檔保存、SYS_B_FILE、後台檔案清單及新系統尚無歷史下載入口；未推定歷史讀權或保存期限"
+  ],
+  "verification": {
+    "previous_commit_reconciliation": "PASS_32cabf1b10405ec574ae9b31f70aac70f4e68ec6",
+    "effective_red": {
+      "command": "dotnet test ... --filter Replaying_signature_after_check_withdrawal|Replaying_replaced_signature",
+      "status": "PASS_RED",
+      "failed": 2,
+      "reason": "舊 API 將兩種非目前提交錯標 CURRENT"
+    },
+    "sql_solution_build": {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo -v:q",
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0
+    },
+    "focused_sql_regression": {
+      "command": "dotnet test src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj --filter <two replay scenarios>",
+      "status": "PASS",
+      "passed": 2,
+      "failed": 0
+    },
+    "general_regression": {
+      "command": "dotnet test src/verification/Verification.slnx --no-restore --logger console;verbosity=quiet",
+      "status": "PASS",
+      "passed": 1935,
+      "failed": 0
+    },
+    "full_isolated_sql_regression": {
+      "command": "dotnet test src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj --no-restore --logger console;verbosity=quiet",
+      "status": "PASS",
+      "passed": 986,
+      "failed": 0,
+      "database": "isolated container VerificationMigration"
+    },
+    "formal_identity_storage_and_business_acceptance": "NOT_RUN",
+    "independent_review": "NOT_RUN"
+  },
+  "limits": [
+    "POST replay state 判定不提供歷史附件下載權；List/Get/DownloadSignatureSubmission 尚未交付。",
+    "未刪除歷史附件的保留期限及可下載角色／學校範圍已請業務裁定，尚無答覆。",
+    "正式儲存與 IdentityServer 驗收、獨立複核 NOT_RUN；WI-11 維持 PARTIAL。"
+  ],
+  "current_database_accessed": false,
+  "container_database_accessed": true,
+  "push_performed": false
+}

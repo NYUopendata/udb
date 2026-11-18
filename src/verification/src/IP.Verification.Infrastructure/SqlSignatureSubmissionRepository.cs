@@ -72,7 +72,10 @@ public sealed class SqlSignatureSubmissionRepository : ISignatureSubmissionRepos
             if (replay is not null)
             {
                 var deniedReplay = await Access(actor, target, ct);
-                return deniedReplay is null ? new(SignatureSubmissionCommitStatus.Replayed, replay) : new(deniedReplay.Value);
+                return deniedReplay is null
+                    ? new(SignatureSubmissionCommitStatus.Replayed, replay,
+                        await Current(c, t, target, replay, ct))
+                    : new(deniedReplay.Value);
             }
         }
         bool? submitted; byte[] before; Guid? priorEvidence;
@@ -193,7 +196,21 @@ public sealed class SqlSignatureSubmissionRepository : ISignatureSubmissionRepos
         var denied = await Access(actor, target, ct); if (denied is not null) return new(denied.Value);
         window = Window(snapshot.FirstStage!, await Now(c, t, ct)); if (window is not null) return new(window.Value);
         await t.CommitAsync(ct);
-        return new(SignatureSubmissionCommitStatus.Committed, receipt);
+        return new(SignatureSubmissionCommitStatus.Committed, receipt, true);
+    }
+
+    private static async Task<bool> Current(SqlConnection c, SqlTransaction t, VerificationTarget school,
+        SignatureSubmissionReceipt receipt, CancellationToken ct)
+    {
+        using var query = Command(c, t, school, """
+            SELECT CASE WHEN HasSubmittedSignature=1 AND RequirementRevision=@requirement
+                AND CurrentSignatureEvidenceId=@submission THEN 1 ELSE 0 END
+            FROM verification.SchoolVerification WITH(HOLDLOCK)
+            WHERE PeriodId=@period AND SchoolId=@school
+            """);
+        Put(query, "@requirement", SqlDbType.BigInt, receipt.RequirementRevision);
+        Put(query, "@submission", SqlDbType.UniqueIdentifier, Guid.ParseExact(receipt.Name.Split('/')[^1], "N"));
+        return Convert.ToInt32(await query.ExecuteScalarAsync(ct)) == 1;
     }
 
     private async Task<SignatureSubmissionCommitStatus?> VerifyFiles(PreparedSignatureUpload attempt, CancellationToken ct)
