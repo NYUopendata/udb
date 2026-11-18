@@ -13,6 +13,13 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" PrivateAssets="all" />
     <ProjectReference Include="../../src/IP.Verification.Infrastructure/IP.Verification.Infrastructure.csproj" />
     <ProjectReference Include="../../src/IP.Verification.Api/IP.Verification.Api.csproj" />
+    <ProjectReference Include="../IP.Verification.ProcessHarness/IP.Verification.ProcessHarness.csproj" ReferenceOutputAssembly="false" />
     <Using Include="Xunit" />
   </ItemGroup>
+  <Target Name="CopyVerificationProcessHarness" AfterTargets="Build">
+    <ItemGroup>
+      <ProcessHarnessFiles Include="$(MSBuildThisFileDirectory)../IP.Verification.ProcessHarness/bin/$(Configuration)/$(TargetFramework)/**" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ProcessHarnessFiles)" DestinationFiles="@(ProcessHarnessFiles->'$(OutDir)process-harness/%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
 </Project>

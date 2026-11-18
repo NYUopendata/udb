@@ -1,0 +1,758 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-09-0007",
+  "recorded_at": "2026-11-18T10:01:03.230397+00:00",
+  "evidence_level": "ISOLATED_REAL_OS_PROCESS_KILL_RESTART_WITH_ACTUAL_APPLICATION_AND_SQL",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/batch-process-recovery.md",
+      "sha256": "136c26e5bb997f821aeef4c66e0bc01a89632bb3d63913c3ee3595ab579b9c90"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj",
+      "sha256": "35f69565099d79cedf765c941e15bdbb0e7f709a02c61d971692534dc4dc747c"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchProcessRecoveryTests.cs",
+      "sha256": "c244f408703193876061f078eae9a1d832bc479a08e3baeb2899d878fd3e2a70"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.ProcessHarness/IP.Verification.ProcessHarness.csproj",
+      "sha256": "21d93acb7b85df72b0f93febfbe799aa195637f787062865bc5ac4e6efebf26e"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.ProcessHarness/Program.cs",
+      "sha256": "5f2e400c1afbfd96ea59ed36b0bd32b4851fc79f057c1a12f566c08e9351a214"
+    }
+  ],
+  "document_checks": {
+    "status": "PASS",
+    "bound_specification_hashes": 8,
+    "local_markdown_links": 4,
+    "work_item_ids_dependencies_unchanged": true,
+    "existing_openapi_documents": {
+      "status": "PASS",
+      "scope": "OPENAPI_DOCUMENT_ONLY",
+      "documents": [
+        {
+          "document": "check-response-history.openapi.json",
+          "operations": [
+            "GetCheckResponse",
+            "ListCheckResponses"
+          ]
+        },
+        {
+          "document": "first-stage-read.openapi.json",
+          "operations": [
+            "ListSchoolVerifications",
+            "GetSchoolVerification",
+            "ListReportChecks",
+            "GetReportCheck"
+          ]
+        },
+        {
+          "document": "initial-school-assignment.openapi.json",
+          "operations": [
+            "InitializeSchoolVerifications"
+          ]
+        },
+        {
+          "document": "report-check-commands.openapi.json",
+          "operations": [
+            "RespondReportCheck",
+            "WithdrawReportCheck"
+          ]
+        },
+        {
+          "document": "report-config-close.openapi.json",
+          "operations": [
+            "CloseReportConfig",
+            "GetReportConfig",
+            "UpdateReportConfig",
+            "CreateReportConfig",
+            "ListReportConfigs"
+          ]
+        },
+        {
+          "document": "stage.openapi.json",
+          "operations": [
+            "CreateVerificationStage",
+            "ListVerificationStages",
+            "GetVerificationStage"
+          ]
+        }
+      ],
+      "business_acceptance": "NOT_RUN"
+    },
+    "schema_v1_to_v9_hashes_unchanged": true,
+    "product_service_sources_unchanged": true,
+    "copied_process_assemblies_match_build": true,
+    "remaining_harness_process_count": 0
+  },
+  "sql_red": {
+    "command": "VERIFICATION_PROCESS_EVIDENCE_DIR=/tmp/verification-wi09-0007-process-red DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi09-0007-sql-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 795,
+      "executed": 795,
+      "passed": 786,
+      "failed": 9,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "failed_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchProcess_kill_after_first_commit_then_withdraw_and_restart_uses_current_conditions(change: \"resume\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Strings differ\n           ↓ (pos 0)\nExpected: \"ITEM_COMMITTED:0\"\nActual:   \"{\"Kind\":\"result\",\"Outcome\":\"DataUnavailab\"···\n           ↑ (pos 0)"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchProcess_kill_after_first_commit_then_withdraw_and_restart_uses_current_conditions(change: \"deadline\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Strings differ\n           ↓ (pos 0)\nExpected: \"ITEM_COMMITTED:0\"\nActual:   \"{\"Kind\":\"result\",\"Outcome\":\"DataUnavailab\"···\n           ↑ (pos 0)"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchProcess_kill_after_final_commit_before_application_response_retains_done_after_withdrawal",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Strings differ\n           ↓ (pos 0)\nExpected: \"ITEM_COMMITTED:0\"\nActual:   \"{\"Kind\":\"result\",\"Outcome\":\"DataUnavailab\"···\n           ↑ (pos 0)"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchProcess_restart_never_guesses_preexisting_unknown_running_item_committed_or_rolled_back",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Strings differ\n           ↓ (pos 0)\nExpected: \"Pending\"\nActual:   \"DataUnavailable\"\n           ↑ (pos 0)"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchProcess_two_new_processes_after_crash_commit_remaining_item_only_once",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Strings differ\n           ↓ (pos 0)\nExpected: \"ITEM_COMMITTED:0\"\nActual:   \"{\"Kind\":\"result\",\"Outcome\":\"DataUnavailab\"···\n           ↑ (pos 0)"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchProcess_kill_during_uncommitted_domain_write_rolls_back_before_new_process_resumes",
+        "outcome": "Failed",
+        "error": "Assert.True() Failure\nExpected: True\nActual:   False"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchProcess_kill_after_first_commit_then_withdraw_and_restart_uses_current_conditions(change: \"item-grant\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Strings differ\n           ↓ (pos 0)\nExpected: \"ITEM_COMMITTED:0\"\nActual:   \"{\"Kind\":\"result\",\"Outcome\":\"DataUnavailab\"···\n           ↑ (pos 0)"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchProcess_kill_after_first_commit_then_withdraw_and_restart_uses_current_conditions(change: \"parent-grant\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Strings differ\n           ↓ (pos 0)\nExpected: \"ITEM_COMMITTED:0\"\nActual:   \"{\"Kind\":\"result\",\"Outcome\":\"DataUnavailab\"···\n           ↑ (pos 0)"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchProcess_corrupt_journal_after_crash_stops_restart_without_erasing_committed_facts",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Strings differ\n           ↓ (pos 0)\nExpected: \"ITEM_COMMITTED:0\"\nActual:   \"{\"Kind\":\"result\",\"Outcome\":\"DataUnavailab\"···\n           ↑ (pos 0)"
+      }
+    ],
+    "reason": "Inert test-harness scaffold emits safe DataUnavailable without invoking existing service:9 process-boundary/resume assertions fail;2 opt-in/scope guard tests and784 existing SQL cases pass. Build succeeds. This does not claim the previously implemented product service was broken."
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "general_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --no-build --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi09-0007-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 1643,
+      "executed": 1643,
+      "passed": 1643,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "scope": "Existing1643 regression; product service sources unchanged."
+  },
+  "sql_green": {
+    "command": "VERIFICATION_PROCESS_EVIDENCE_DIR=/tmp/verification-wi09-0007-process-green DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi09-0007-sql-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 795,
+      "executed": 795,
+      "passed": 795,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchProcess_test_harness_rejects_missing_opt_in_or_nonfixture_scope_without_work(variant: \"gate\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchProcess_restart_never_guesses_preexisting_unknown_running_item_committed_or_rolled_back",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchProcess_kill_after_first_commit_then_withdraw_and_restart_uses_current_conditions(change: \"deadline\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchProcess_kill_after_first_commit_then_withdraw_and_restart_uses_current_conditions(change: \"resume\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchProcess_corrupt_journal_after_crash_stops_restart_without_erasing_committed_facts",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchProcess_kill_after_first_commit_then_withdraw_and_restart_uses_current_conditions(change: \"parent-grant\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchProcess_kill_after_final_commit_before_application_response_retains_done_after_withdrawal",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchProcess_test_harness_rejects_missing_opt_in_or_nonfixture_scope_without_work(variant: \"scope\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchProcess_kill_after_first_commit_then_withdraw_and_restart_uses_current_conditions(change: \"item-grant\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchProcess_kill_during_uncommitted_domain_write_rolls_back_before_new_process_resumes",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchProcess_two_new_processes_after_crash_commit_remaining_item_only_once",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ],
+    "assertions": [
+      "Actual child process killed after observing uncommitted Running/history during SQL trigger wait; ordinary journal read waits for transaction end and confirms original Pending/domain facts, then new process commits each item once.",
+      "Actual child killed after independently verified first commit and before Application receives runner result; real Withdraw between processes remains current after restart.",
+      "Restarted process rechecks changed item grant, parent grant and expired period; committed history retained.",
+      "Final commit survives process kill before application response; restart returns existing done with no writes after subsequent withdrawal.",
+      "Two separate restarted processes complete remaining item only once, retaining withdrawn successful item.",
+      "Existing unknown Running is never guessed or reset; other eligible item can finish while operation stays Pending.",
+      "Corrupt journal after actual crash prevents all further writes and preserves previously committed facts.",
+      "Test-only entry requires explicit opt-in and synthetic fixture scope; credentials never serialized in process input/output/artifacts."
+    ]
+  },
+  "process_lifecycle": {
+    "records": [
+      {
+        "label": "concurrent-kill",
+        "pid": 3554476,
+        "startedAt": "2026-11-18T09:58:17.2719871+00:00",
+        "finishedAt": "2026-11-18T09:58:17.935518+00:00",
+        "ready": true,
+        "committedIndex": 0,
+        "observedUncommitted": false,
+        "deliberatelyKilled": true,
+        "cleanupKill": false,
+        "exitCode": 137,
+        "outcome": null
+      },
+      {
+        "label": "concurrent-restart-a",
+        "pid": 3554548,
+        "startedAt": "2026-11-18T09:58:17.946296+00:00",
+        "finishedAt": "2026-11-18T09:58:18.7403429+00:00",
+        "ready": true,
+        "committedIndex": null,
+        "observedUncommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0,
+        "outcome": "Finished"
+      },
+      {
+        "label": "concurrent-restart-b",
+        "pid": 3554576,
+        "startedAt": "2026-11-18T09:58:18.2839914+00:00",
+        "finishedAt": "2026-11-18T09:58:18.7400878+00:00",
+        "ready": true,
+        "committedIndex": null,
+        "observedUncommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0,
+        "outcome": "Finished"
+      },
+      {
+        "label": "corrupt-kill",
+        "pid": 3553343,
+        "startedAt": "2026-11-18T09:58:14.1327982+00:00",
+        "finishedAt": "2026-11-18T09:58:14.7631912+00:00",
+        "ready": true,
+        "committedIndex": 0,
+        "observedUncommitted": false,
+        "deliberatelyKilled": true,
+        "cleanupKill": false,
+        "exitCode": 137,
+        "outcome": null
+      },
+      {
+        "label": "corrupt-restart",
+        "pid": 3553687,
+        "startedAt": "2026-11-18T09:58:14.7763417+00:00",
+        "finishedAt": "2026-11-18T09:58:15.1656304+00:00",
+        "ready": true,
+        "committedIndex": null,
+        "observedUncommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0,
+        "outcome": "DataUnavailable"
+      },
+      {
+        "label": "final-commit-kill",
+        "pid": 3555765,
+        "startedAt": "2026-11-18T09:58:25.1550898+00:00",
+        "finishedAt": "2026-11-18T09:58:25.7891452+00:00",
+        "ready": true,
+        "committedIndex": 0,
+        "observedUncommitted": false,
+        "deliberatelyKilled": true,
+        "cleanupKill": false,
+        "exitCode": 137,
+        "outcome": null
+      },
+      {
+        "label": "final-restart",
+        "pid": 3555991,
+        "startedAt": "2026-11-18T09:58:25.8028814+00:00",
+        "finishedAt": "2026-11-18T09:58:26.2707157+00:00",
+        "ready": true,
+        "committedIndex": null,
+        "observedUncommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0,
+        "outcome": "Finished"
+      },
+      {
+        "label": "guard-gate",
+        "pid": 3553153,
+        "startedAt": "2026-11-18T09:58:12.6176113+00:00",
+        "finishedAt": "2026-11-18T09:58:12.7097581+00:00",
+        "ready": false,
+        "committedIndex": null,
+        "observedUncommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 3,
+        "outcome": null
+      },
+      {
+        "label": "guard-scope",
+        "pid": 3553181,
+        "startedAt": "2026-11-18T09:58:12.7591702+00:00",
+        "finishedAt": "2026-11-18T09:58:12.8314655+00:00",
+        "ready": false,
+        "committedIndex": null,
+        "observedUncommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 3,
+        "outcome": null
+      },
+      {
+        "label": "partial-deadline-kill",
+        "pid": 3551186,
+        "startedAt": "2026-11-18T09:57:56.6985107+00:00",
+        "finishedAt": "2026-11-18T09:57:57.3888115+00:00",
+        "ready": true,
+        "committedIndex": 0,
+        "observedUncommitted": false,
+        "deliberatelyKilled": true,
+        "cleanupKill": false,
+        "exitCode": 137,
+        "outcome": null
+      },
+      {
+        "label": "partial-item-grant-kill",
+        "pid": 3551387,
+        "startedAt": "2026-11-18T09:57:59.1130824+00:00",
+        "finishedAt": "2026-11-18T09:57:59.7952758+00:00",
+        "ready": true,
+        "committedIndex": 0,
+        "observedUncommitted": false,
+        "deliberatelyKilled": true,
+        "cleanupKill": false,
+        "exitCode": 137,
+        "outcome": null
+      },
+      {
+        "label": "partial-parent-grant-kill",
+        "pid": 3551114,
+        "startedAt": "2026-11-18T09:57:55.6072057+00:00",
+        "finishedAt": "2026-11-18T09:57:56.2647332+00:00",
+        "ready": true,
+        "committedIndex": 0,
+        "observedUncommitted": false,
+        "deliberatelyKilled": true,
+        "cleanupKill": false,
+        "exitCode": 137,
+        "outcome": null
+      },
+      {
+        "label": "partial-restart-deadline",
+        "pid": 3551269,
+        "startedAt": "2026-11-18T09:57:57.4024845+00:00",
+        "finishedAt": "2026-11-18T09:57:57.9001745+00:00",
+        "ready": true,
+        "committedIndex": null,
+        "observedUncommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0,
+        "outcome": "Finished"
+      },
+      {
+        "label": "partial-restart-item-grant",
+        "pid": 3551465,
+        "startedAt": "2026-11-18T09:57:59.807236+00:00",
+        "finishedAt": "2026-11-18T09:58:00.314992+00:00",
+        "ready": true,
+        "committedIndex": null,
+        "observedUncommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0,
+        "outcome": "Finished"
+      },
+      {
+        "label": "partial-restart-parent-grant",
+        "pid": 3551146,
+        "startedAt": "2026-11-18T09:57:56.2767215+00:00",
+        "finishedAt": "2026-11-18T09:57:56.6533291+00:00",
+        "ready": true,
+        "committedIndex": null,
+        "observedUncommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0,
+        "outcome": "Denied"
+      },
+      {
+        "label": "partial-restart-resume",
+        "pid": 3551334,
+        "startedAt": "2026-11-18T09:57:58.5793859+00:00",
+        "finishedAt": "2026-11-18T09:57:59.0704341+00:00",
+        "ready": true,
+        "committedIndex": null,
+        "observedUncommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0,
+        "outcome": "Finished"
+      },
+      {
+        "label": "partial-resume-kill",
+        "pid": 3551309,
+        "startedAt": "2026-11-18T09:57:57.9484705+00:00",
+        "finishedAt": "2026-11-18T09:57:58.5672908+00:00",
+        "ready": true,
+        "committedIndex": 0,
+        "observedUncommitted": false,
+        "deliberatelyKilled": true,
+        "cleanupKill": false,
+        "exitCode": 137,
+        "outcome": null
+      },
+      {
+        "label": "uncommitted-kill",
+        "pid": 3555066,
+        "startedAt": "2026-11-18T09:58:23.9264774+00:00",
+        "finishedAt": "2026-11-18T09:58:24.5561736+00:00",
+        "ready": true,
+        "committedIndex": null,
+        "observedUncommitted": true,
+        "deliberatelyKilled": true,
+        "cleanupKill": false,
+        "exitCode": 137,
+        "outcome": null
+      },
+      {
+        "label": "uncommitted-restart",
+        "pid": 3555104,
+        "startedAt": "2026-11-18T09:58:24.5742536+00:00",
+        "finishedAt": "2026-11-18T09:58:25.109601+00:00",
+        "ready": true,
+        "committedIndex": null,
+        "observedUncommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0,
+        "outcome": "Finished"
+      },
+      {
+        "label": "unknown-running",
+        "pid": 3554626,
+        "startedAt": "2026-11-18T09:58:18.8598459+00:00",
+        "finishedAt": "2026-11-18T09:58:19.3892995+00:00",
+        "ready": true,
+        "committedIndex": null,
+        "observedUncommitted": false,
+        "deliberatelyKilled": false,
+        "cleanupKill": false,
+        "exitCode": 0,
+        "outcome": "Pending"
+      }
+    ],
+    "record_count": 20,
+    "deliberate_kill_count": 8,
+    "uncommitted_boundary_kills": 1,
+    "post_commit_boundary_kills": 7,
+    "normal_result_exits": 10,
+    "guard_rejections": 2,
+    "cleanup_kill_count": 0,
+    "remaining_process_count": 0,
+    "artifacts": [
+      {
+        "path": "/tmp/verification-wi09-0007-process-green/process-3551114-98eb931e81dd426197c54b68452f23fb.json",
+        "sha256": "ea91194ce285ca1f7f28e984fd56241bcb2494aef92a36a68d82eabeb6e9ca8a"
+      },
+      {
+        "path": "/tmp/verification-wi09-0007-process-green/process-3551146-9b75b5d99e354fdf820081125b1935fc.json",
+        "sha256": "f8c280aa62dee24be3b8dc48ccf80aea81fcd357f30d1d710b2393fa7d2286c8"
+      },
+      {
+        "path": "/tmp/verification-wi09-0007-process-green/process-3551186-49fdc9dda4cf42138d244a7f7c839522.json",
+        "sha256": "f5dc7779c8a7686a60cf66fa9c548af0d1c02be160549468ddb5425731935d21"
+      },
+      {
+        "path": "/tmp/verification-wi09-0007-process-green/process-3551269-ec18a99db678450d8dec5e9668229989.json",
+        "sha256": "44ce43f509329bf96b43de95be9e1f6e25b1fa47510af3c3ab98e680048e0fac"
+      },
+      {
+        "path": "/tmp/verification-wi09-0007-process-green/process-3551309-ba51374f518e4eac983df38617950111.json",
+        "sha256": "6e503386f8e20d5158a7cb37e1105b28f09cdb652c368d2871efba51fd2fae13"
+      },
+      {
+        "path": "/tmp/verification-wi09-0007-process-green/process-3551334-e564d150ad9e4882afeb08f9b91258db.json",
+        "sha256": "31b138da2b1656792d91843ceebdd09d26beaf5894c868386fd76fd183cbad34"
+      },
+      {
+        "path": "/tmp/verification-wi09-0007-process-green/process-3551387-f363ec52fd7140549c363f75cf0ef41d.json",
+        "sha256": "c3b7c4ea3f4154c7b084a1ce255a77831522a18f3a4471de970dd60990ba39f8"
+      },
+      {
+        "path": "/tmp/verification-wi09-0007-process-green/process-3551465-5da7b6558d4541f1890cdcef735cd516.json",
+        "sha256": "b74535db6466fd73e73291aa55d1fab0465588cb3ef79b17e88de79bae7bb695"
+      },
+      {
+        "path": "/tmp/verification-wi09-0007-process-green/process-3553153-cfcd1ef766e54af997ff9abc85c3baac.json",
+        "sha256": "9e7bf4966e0cf9a06e05032102f74c9104c20cc7a19220affc28c7ac73f2adbb"
+      },
+      {
+        "path": "/tmp/verification-wi09-0007-process-green/process-3553181-794e09dca13949799d53d531cb702523.json",
+        "sha256": "d175803f2316bac6e2b6356afe99de11a36890c9a03bf06b20efc9e9befb9c63"
+      },
+      {
+        "path": "/tmp/verification-wi09-0007-process-green/process-3553343-83b7e809b0f14dbf9095cacbd3736268.json",
+        "sha256": "eac8f753c77c7b9fad715bab8e07ad29ae180a16bfdb7f48a0ea3def4c2ee142"
+      },
+      {
+        "path": "/tmp/verification-wi09-0007-process-green/process-3553687-b4e018c33b284ff99a1ca9ab46427fab.json",
+        "sha256": "83c3b9b478a677100b2f9e7d8501e37ab6e5304b98d55ace7cd8532cc241c478"
+      },
+      {
+        "path": "/tmp/verification-wi09-0007-process-green/process-3554476-0419b1953643429f943f1e13aea1e467.json",
+        "sha256": "0d3be9353fb3f6f412a00fc0b36856c5c25248f457253886ceddfea2565eb247"
+      },
+      {
+        "path": "/tmp/verification-wi09-0007-process-green/process-3554548-d0891db78e9743309bdfc8df5ce479bc.json",
+        "sha256": "a7b24e61ce95594bfe09beb0c6a2f96195c391a0dceaf9f5851e3a0c28c7a2aa"
+      },
+      {
+        "path": "/tmp/verification-wi09-0007-process-green/process-3554576-d4c691dd5df141f08cbcee164381d7b8.json",
+        "sha256": "8dd7c3ae2ac3086217b870b5f70f036dc28571bf3f25802862c3fd4562e3b8c1"
+      },
+      {
+        "path": "/tmp/verification-wi09-0007-process-green/process-3554626-fb86c7da55c94d4fb5fd3f74e2189c39.json",
+        "sha256": "5bdf33085dbb8ac01258299d494db6be1e2d6c53c35e45f4bf6b7824acae7ad9"
+      },
+      {
+        "path": "/tmp/verification-wi09-0007-process-green/process-3555066-28a25b76cb5f43b6b844874bb28d4c03.json",
+        "sha256": "7ac623a948c3978ae202f23e73cbb142ba9371e635295edd80bc79de8dde5487"
+      },
+      {
+        "path": "/tmp/verification-wi09-0007-process-green/process-3555104-1a48a82f12084e44b74ae9528475ab89.json",
+        "sha256": "4f1d3351e9387f127fa75f397765b34e06229e5fbaf433419cbe8f5d67f658dd"
+      },
+      {
+        "path": "/tmp/verification-wi09-0007-process-green/process-3555765-82e2484489b94a12bec66b5bf8faf017.json",
+        "sha256": "de0039a749fa706fa533e3eee5ddb0423bf6934ec344f41a8bed4995720dbb89"
+      },
+      {
+        "path": "/tmp/verification-wi09-0007-process-green/process-3555991-0d497733ba2c4a10bcec40b9bd2879e8.json",
+        "sha256": "ccaba5999cd7329346d2b3fb0fc0c3c2be1161a9c9d4cc543409e0fcb0b7c972"
+      }
+    ]
+  },
+  "process_binary_hashes": [
+    {
+      "assembly": "IP.Verification.ProcessHarness",
+      "built_path": "src/verification/tests/IP.Verification.ProcessHarness/bin/Debug/net10.0/IP.Verification.ProcessHarness.dll",
+      "copied_path": "src/verification/tests/IP.Verification.Sql.Tests/bin/Debug/net10.0/process-harness/IP.Verification.ProcessHarness.dll",
+      "sha256": "ea7cf51136da8facd6714735814a7dd8668870de75c5aeb289277030244224ad",
+      "copied_matches_built": true
+    },
+    {
+      "assembly": "IP.Verification.Application",
+      "built_path": "src/verification/tests/IP.Verification.ProcessHarness/bin/Debug/net10.0/IP.Verification.Application.dll",
+      "copied_path": "src/verification/tests/IP.Verification.Sql.Tests/bin/Debug/net10.0/process-harness/IP.Verification.Application.dll",
+      "sha256": "5e3fab6326dda2c23d16250b776411d0e368f48c2c68e731b6abd8fdacf0236f",
+      "copied_matches_built": true
+    },
+    {
+      "assembly": "IP.Verification.Infrastructure",
+      "built_path": "src/verification/tests/IP.Verification.ProcessHarness/bin/Debug/net10.0/IP.Verification.Infrastructure.dll",
+      "copied_path": "src/verification/tests/IP.Verification.Sql.Tests/bin/Debug/net10.0/process-harness/IP.Verification.Infrastructure.dll",
+      "sha256": "f8e24a67525ea7119f7dc8199de52a0ac390ddecf47691cdb5a62f7b3a49b7cf",
+      "copied_matches_built": true
+    },
+    {
+      "assembly": "IP.Verification.Contracts",
+      "built_path": "src/verification/tests/IP.Verification.ProcessHarness/bin/Debug/net10.0/IP.Verification.Contracts.dll",
+      "copied_path": "src/verification/tests/IP.Verification.Sql.Tests/bin/Debug/net10.0/process-harness/IP.Verification.Contracts.dll",
+      "sha256": "c5490620f8d9ece8684e1ce41dbcfbee54f5681547add7e4ed591848740c3cb0",
+      "copied_matches_built": true
+    }
+  ],
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "AuditEvent": 0,
+      "BatchRespondItem": 0,
+      "BatchRespondOperation": 0,
+      "CheckResponseHistory": 0,
+      "IdempotencyRecord": 0,
+      "PeriodSchoolRoster": 0,
+      "PeriodSchoolRosterMember": 0,
+      "PeriodSchoolRosterRevision": 0,
+      "ReportCheck": 0,
+      "ReportConfig": 0,
+      "SchemaMigration": 9,
+      "SchoolApplicabilityMember": 0,
+      "SchoolApplicabilityRevision": 0,
+      "SchoolSignatureEvidence": 0,
+      "SchoolVerification": 0,
+      "VerificationStage": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      },
+      {
+        "version": 5,
+        "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+        "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+      },
+      {
+        "version": 6,
+        "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+        "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+      },
+      {
+        "version": 7,
+        "script_sha256": "E6E066BC86C013C9FF0205733B381CC34A9AF5FBA9D537B18056F09A5992CFCB",
+        "schema_sha256": "9337E5FA8B9DEDDB20EFA64FA484E8943D987A2E4ABBE04FB93D494571356390"
+      },
+      {
+        "version": 8,
+        "script_sha256": "F55EE80067ACBA43E48B709ECF6E7054101BC4D2CD74CDDDB6EAAD8EB1BD902A",
+        "schema_sha256": "2044DA4D64D7237035B0BD1CE0B6CA786DCAB504140E7AFDBD929E90B2149CB0"
+      },
+      {
+        "version": 9,
+        "script_sha256": "33F37E5A2C1C39C07C6869453B17D7801ED1BB19E000887DE3680E7A64A1D9F8",
+        "schema_sha256": "3C62243DF072CA6C5D54D0FD553D066D98EE5902A2DAFB9B0180182DFF8BB66A"
+      }
+    ]
+  },
+  "limitations": [
+    "本輪新增測試專用獨立.NET入口與真實OS kill／restart測試；產品服務與schema未改，不是正式HTTP或部署入口。",
+    "11項新SQL案例在不執行服務的harness骨架上先失敗9項，2項範圍防護已通過；這是驗證工具RED，不宣稱既有產品功能先前出錯。",
+    "未提交邊界使用dirty read只觀察暫態；真正恢復以正常完整帳本讀取與SQL鎖等待完成，不以dirty read或固定sleep判定回滾。",
+    "提交後暫停由test wrapper放在真實runner返回後；真正kill程序並啟動新程序，不是單純exception注入，但未刻意丟棄SQL COMMIT確認封包或測試任意網路分割。",
+    "權限由新程序中的合成fixture來源提供；已驗重啟後撤權／期限改變，未驗正式IdentityServer／授權來源或HTTP host啟動恢復。",
+    "持久化未知Running仍保留未知、不接管；帳本損毀停止續作，已確認成功保留。",
+    "schema v9與規格雜湊未變；現行DB未存取，未push。核章後整合、標準Operation HTTP、正式來源與獨立驗收仍未完成。"
+  ],
+  "real_process_crash_and_restart": "PASS_ISOLATED",
+  "packet_level_unknown_commit_network_faults": "NOT_RUN",
+  "batch_http_host_and_formal_identityserver": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_accessed": false,
+  "push_performed": false
+}
