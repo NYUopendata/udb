@@ -60,6 +60,15 @@ internal static class ApiErrors
     public static ApiErrorEnvelope SignatureNotApplicable() => Create(400, "FAILED_PRECONDITION", "SIGNATURE_NOT_APPLICABLE",
         "The school has no applicable first-stage checks and does not require a signature summary.", "本校沒有適用的第一階段表冊，無需檢核或核章。");
 
+    public static ApiErrorEnvelope SummaryDownloadUnavailable() => Create(503, "UNAVAILABLE", "SUMMARY_DOWNLOAD_UNAVAILABLE",
+        "Summary downloads are not configured.", "核章總表下載服務尚未設定。");
+    public static ApiErrorEnvelope SummaryDocumentUnavailable() => Create(503, "UNAVAILABLE", "SUMMARY_DOCUMENT_UNAVAILABLE",
+        "The summary document provider is not available.", "核章總表文件來源目前無法使用。");
+    public static ApiErrorEnvelope SummaryDocumentInvalid() => Create(503, "UNAVAILABLE", "SUMMARY_DOCUMENT_INVALID",
+        "The supplied summary document could not be verified.", "核章總表文件的內容或版本無法驗證。");
+    public static ApiErrorEnvelope SummaryOutdated() => Create(400, "FAILED_PRECONDITION", "SUMMARY_OUTDATED",
+        "The summary document definition has changed. Request a current document.", "核章總表的版面或內容來源版本已變更，請重新取得目前文件。");
+
     public static ApiErrorEnvelope CheckResponseHistoryUnavailable() => Create(503, "UNAVAILABLE", "CHECK_RESPONSE_HISTORY_UNAVAILABLE",
         "Check response history reads are not available.", "表冊回報歷史查詢服務目前無法使用。");
     public static ApiErrorEnvelope CheckResponseHistoryDataUnavailable() => Create(503, "UNAVAILABLE", "CHECK_RESPONSE_HISTORY_DATA_UNAVAILABLE",

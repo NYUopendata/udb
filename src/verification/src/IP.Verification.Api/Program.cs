@@ -10,6 +10,7 @@ builder.Services.AddVerificationIdentity();
 builder.Services.AddVerificationPersistence();
 builder.Services.AddConfigurationLists();
 builder.Services.AddSchoolProgress();
+builder.Services.AddSummaryDownloads();
 builder.Services.AddBatchOperations();
 builder.Services.AddBatchExecution();
 builder.Services.AddInitialSchoolAssignments();

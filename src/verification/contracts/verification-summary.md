@@ -1,6 +1,6 @@
 # WI-10 核章總表完成門檻與版本快照
 
-已交付 Application 的 `GetAsync` 與 `ReadForDownloadAsync`、完整全校 snapshot 契約，以及隔離 SQL adapter。已接合 HTTP Get 路由；版面 renderer 與可下載檔案尚待，不能把 JSON 內容讀取當作下載已交付。
+已交付 Application 的 `GetAsync` 與 `ReadForDownloadAsync`、完整全校 snapshot 契約，以及隔離 SQL adapter。已接合 HTTP Get 及 [download 入口與文件協調](verification-summary-download.md)；正式版面 renderer 與檔案驗收尚待，未設定文件供應者時不提供下載。
 
 ## 業務與 legacy 對照
 
@@ -78,7 +78,7 @@ Get 不接受 query 覆寫或 etag 條件，也不從 body 取得身分／學校
 
 成功與錯誤皆 no-store。Get 每次重新驗權及讀取，不以 If-None-Match 回304略過授權／版本檢查；etag僅為資源內容版本，未宣稱HTTP回應bytes的快取驗證器。
 
-[OpenAPI](verification-summary.openapi.json)只列本輪交付的 Get；DownloadVerificationSummary 仍未提供。文件驗證是結構檢查，不宣稱完整AIP認證。既有資料包不因本次總表Get而被加上全校完成門檻。
+[OpenAPI](verification-summary.openapi.json)於WI-10-0005先交付Get，後於WI-10-0009加入DownloadVerificationSummary；下載接合與限制見[下載協調](verification-summary-download.md)。文件驗證是結構檢查，不宣稱完整AIP認證。既有資料包不因本次總表Get而被加上全校完成門檻。
 
 [HTTP案例](../tests/IP.Verification.Api.Tests/VerificationSummaryApiTests.cs)僅補傳輸獨有的精確字串／時間、錯誤映射、無query、授權代表、未設定與取消；完整角色／不一致快照矩陣留在既有Application測試。[SQL接合案例](../tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SummaryHttp.cs)用產品Program／Controller／DI及真實容器SQL，驗全校10／9拒絕、全部完成後Get、撤回與新回報後重新驗證、SQL讀取中撤權不洩漏。Host使用合成JWT／session／授權來源，並非正式IdentityServer驗收。
 

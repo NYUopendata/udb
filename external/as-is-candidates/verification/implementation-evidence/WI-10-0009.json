@@ -1,0 +1,559 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-10-0009",
+  "recorded_at": "2026-11-18T13:06:50.420992+00:00",
+  "evidence_level": "PRODUCT_DOWNLOAD_HTTP_AND_REAL_ISOLATED_SQL_WITH_SYNTHETIC_DOCUMENT_PROVIDER",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/verification-summary-download.md",
+      "sha256": "97f67bd9a98e646ab207928f68150659b9af1c9d72532552fb37ab8a5d741d41"
+    },
+    {
+      "path": "src/verification/contracts/verification-summary.openapi.json",
+      "sha256": "75348f896b13ee6cd41ecba81c16af96170cf31f23a322502d0e2973e245313f"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Program.cs",
+      "sha256": "18c3b35c5363da93d72fe30bb85297d56c27821a9459a71fffba35729a6f62df"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Transport/ApiErrors.cs",
+      "sha256": "4ab667436eaafab1d4b9a430c90f0ce43b3067aaf5383748c039f50021d85451"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/SummaryDownloadRegistration.cs",
+      "sha256": "11414f6fcf48d211a82aa1ba77cb8c1179908a63bfa0efc9344e732bfc947fcb"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Controllers/VerificationSummaryDownloadsController.cs",
+      "sha256": "cd7a30ecfdaddff4a0f389d07c7ca74a3885889c408a666cc159f09ea060c192"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryDownloadApiTests.cs",
+      "sha256": "467012cc333371b007f851dd084e0412afc8effbf5f8e44829b9ebdda801d3dc"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SummaryDownloadHttp.cs",
+      "sha256": "1b19cfdbdb774188d7945723b6acd18d377270a1e370612eb9d82fe16e377b45"
+    },
+    {
+      "path": "src/verification/contracts/verification-summary.md",
+      "sha256": "c322cdb2bcfdfc2e3febc339b699aa9ffa50ac51b4c55cacbe7e3a3cd61a6ca9"
+    }
+  ],
+  "documents": {
+    "specification_hashes": 8,
+    "local_links": 23,
+    "contract_validation": {
+      "status": "PASS",
+      "scope": "OPENAPI_DOCUMENT_ONLY",
+      "documents": [
+        {
+          "document": "batch-operation.openapi.json",
+          "operations": [
+            "GetOperation",
+            "DeleteOperation",
+            "ListOperations",
+            "CancelOperation",
+            "WaitOperation",
+            "BatchRespondReportChecks"
+          ]
+        },
+        {
+          "document": "check-response-history.openapi.json",
+          "operations": [
+            "GetCheckResponse",
+            "ListCheckResponses"
+          ]
+        },
+        {
+          "document": "first-stage-read.openapi.json",
+          "operations": [
+            "ListSchoolVerifications",
+            "GetSchoolVerification",
+            "ListReportChecks",
+            "GetReportCheck"
+          ]
+        },
+        {
+          "document": "initial-school-assignment.openapi.json",
+          "operations": [
+            "InitializeSchoolVerifications"
+          ]
+        },
+        {
+          "document": "report-check-commands.openapi.json",
+          "operations": [
+            "RespondReportCheck",
+            "WithdrawReportCheck"
+          ]
+        },
+        {
+          "document": "report-config-close.openapi.json",
+          "operations": [
+            "CloseReportConfig",
+            "GetReportConfig",
+            "UpdateReportConfig",
+            "CreateReportConfig",
+            "ListReportConfigs"
+          ]
+        },
+        {
+          "document": "stage.openapi.json",
+          "operations": [
+            "CreateVerificationStage",
+            "ListVerificationStages",
+            "GetVerificationStage"
+          ]
+        },
+        {
+          "document": "verification-summary.openapi.json",
+          "operations": [
+            "GetVerificationSummary",
+            "DownloadVerificationSummary"
+          ]
+        }
+      ],
+      "business_acceptance": "NOT_RUN"
+    },
+    "problem_source_archive": {
+      "status": "PASS",
+      "original_files": 3,
+      "issues": 13,
+      "methods": 9,
+      "patches": 2,
+      "source_commit": "2f7b9e012f521818b744ea7e19c3ca339f7b61e3",
+      "verification_scope": "archive integrity and reconstruction; not historical test execution"
+    }
+  },
+  "general_red": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --nologo --filter FullyQualifiedName~VerificationSummaryDownloadApiTests --logger \"trx;LogFileName=api.trx\" --results-directory /tmp/verification-wi10-0009-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 20,
+      "executed": 20,
+      "passed": 1,
+      "failed": 19,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "failed_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Query_requires_one_exact_nonblank_etag_and_no_overrides(query: \"?etag=x&school=s02\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 400\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Query_requires_one_exact_nonblank_etag_and_no_overrides(query: \"?etag=x&etag=y\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 400\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Query_requires_one_exact_nonblank_etag_and_no_overrides(query: \"?etag=\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 400\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.One_incomplete_school_report_prevents_download",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 400\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Stale_query_etag_returns_conflict_without_rendering",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 409\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Query_requires_one_exact_nonblank_etag_and_no_overrides(query: \"\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 400\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Identity_and_exact_school_scope_precede_query_and_provider(authenticated: True)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 403\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Query_requires_one_exact_nonblank_etag_and_no_overrides(query: \"?ETAG=x\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 400\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Document_failures_have_safe_json_errors_not_attachment_responses(fault: \"checksum\", status: 503, reason: \"SUMMARY_DOCUMENT_INVALID\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 503\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Document_failures_have_safe_json_errors_not_attachment_responses(fault: \"version\", status: 400, reason: \"SUMMARY_OUTDATED\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 400\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Download_does_not_accept_a_request_body",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 400\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Http_cancellation_reaches_document_provider_and_next_request_can_succeed",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 200\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Unconfigured_download_progress_or_document_provider_fails_closed(enabled: True, progress: False, provider: True, reason: \"SUMMARY_DOWNLOAD_UNAVAILABLE\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 503\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Revocation_during_render_returns_json_error_without_file",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 403\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Unconfigured_download_progress_or_document_provider_fails_closed(enabled: False, progress: True, provider: True, reason: \"SUMMARY_DOWNLOAD_UNAVAILABLE\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 503\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Download_returns_exact_attachment_bytes_without_cache_or_range_bypass",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 200\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Document_failures_have_safe_json_errors_not_attachment_responses(fault: \"crash\", status: 500, reason: \"INTERNAL_ERROR\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 500\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Unconfigured_download_progress_or_document_provider_fails_closed(enabled: True, progress: True, provider: False, reason: \"SUMMARY_DOCUMENT_UNAVAILABLE\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 503\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Document_failures_have_safe_json_errors_not_attachment_responses(fault: \"unavailable\", status: 503, reason: \"SUMMARY_DOCUMENT_UNAVAILABLE\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 503\nActual:   404"
+      }
+    ],
+    "scope": "Route absent; nineteen assertion failures. Existing unauthenticated protection already passes."
+  },
+  "sql_red": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 python3 /tmp/verification-wi10-0009-filtered-sql.py --results-directory /tmp/verification-wi10-0009-sql-red",
+    "filtered_runner": "# Retain the repository's container/target/credential guards; only narrow the test selection.\nimport importlib.util,subprocess\nfrom pathlib import Path\np=Path('src/verification/tools/run_sql_tests.py').resolve()\nspec=importlib.util.spec_from_file_location('guarded_sql_runner',p);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)\nrun=subprocess.run\ndef filtered(args,**kwargs):\n if args[:2]==['dotnet','test']:args=args+['--filter','FullyQualifiedName~ProductSummaryDownload_http']\n return run(args,**kwargs)\nm.subprocess.run=filtered\nraise SystemExit(m.main())\n",
+    "exit_code": 1,
+    "counters": {
+      "total": 2,
+      "executed": 2,
+      "passed": 0,
+      "failed": 2,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "failed_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.ProductSummaryDownload_http_renders_complete_sql_content_without_mutating_school_facts",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 200\nActual:   404"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.ProductSummaryDownload_http_rereads_sql_after_render_and_rejects_withdrawn_or_old_summary",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 400\nActual:   404"
+      }
+    ]
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "general_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --no-build --nologo --logger \"trx;LogFileName=api.trx\" --results-directory /tmp/verification-wi10-0009-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 1888,
+      "executed": 1888,
+      "passed": 1888,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Query_requires_one_exact_nonblank_etag_and_no_overrides(query: \"?etag=x&school=s02\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Http_cancellation_reaches_document_provider_and_next_request_can_succeed",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Unconfigured_download_progress_or_document_provider_fails_closed(enabled: False, progress: True, provider: True, reason: \"SUMMARY_DOWNLOAD_UNAVAILABLE\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Document_failures_have_safe_json_errors_not_attachment_responses(fault: \"unavailable\", status: 503, reason: \"SUMMARY_DOCUMENT_UNAVAILABLE\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Query_requires_one_exact_nonblank_etag_and_no_overrides(query: \"?ETAG=x\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Identity_and_exact_school_scope_precede_query_and_provider(authenticated: False)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.One_incomplete_school_report_prevents_download",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Unconfigured_download_progress_or_document_provider_fails_closed(enabled: True, progress: True, provider: False, reason: \"SUMMARY_DOCUMENT_UNAVAILABLE\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Unconfigured_download_progress_or_document_provider_fails_closed(enabled: True, progress: False, provider: True, reason: \"SUMMARY_DOWNLOAD_UNAVAILABLE\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Identity_and_exact_school_scope_precede_query_and_provider(authenticated: True)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Document_failures_have_safe_json_errors_not_attachment_responses(fault: \"checksum\", status: 503, reason: \"SUMMARY_DOCUMENT_INVALID\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Query_requires_one_exact_nonblank_etag_and_no_overrides(query: \"?etag=\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Download_returns_exact_attachment_bytes_without_cache_or_range_bypass",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Stale_query_etag_returns_conflict_without_rendering",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Download_does_not_accept_a_request_body",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Query_requires_one_exact_nonblank_etag_and_no_overrides(query: \"?etag=x&etag=y\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Query_requires_one_exact_nonblank_etag_and_no_overrides(query: \"\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Document_failures_have_safe_json_errors_not_attachment_responses(fault: \"version\", status: 400, reason: \"SUMMARY_OUTDATED\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Document_failures_have_safe_json_errors_not_attachment_responses(fault: \"crash\", status: 500, reason: \"INTERNAL_ERROR\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadApiTests.Revocation_during_render_returns_json_error_without_file",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ],
+    "previous_case_set_unchanged": true
+  },
+  "sql_green": {
+    "command": "VERIFICATION_HTTP_PROCESS_EVIDENCE_DIR=/tmp/verification-wi10-0009-http-process-green VERIFICATION_PROCESS_EVIDENCE_DIR=/tmp/verification-wi10-0009-process-green DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi10-0009-sql-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 878,
+      "executed": 878,
+      "passed": 878,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.ProductSummaryDownload_http_rereads_sql_after_render_and_rejects_withdrawn_or_old_summary",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.ProductSummaryDownload_http_renders_complete_sql_content_without_mutating_school_facts",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ]
+  },
+  "process_regression": {
+    "http_records": 25,
+    "http_deliberate_kills": 9,
+    "application_records": 20,
+    "application_deliberate_kills": 8,
+    "cleanup_kills": 0,
+    "remaining_processes": 0
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "AuditEvent": 0,
+      "BatchRespondItem": 0,
+      "BatchRespondOperation": 0,
+      "CheckResponseHistory": 0,
+      "IdempotencyRecord": 0,
+      "PeriodSchoolRoster": 0,
+      "PeriodSchoolRosterMember": 0,
+      "PeriodSchoolRosterRevision": 0,
+      "ReportCheck": 0,
+      "ReportConfig": 0,
+      "SchemaMigration": 9,
+      "SchoolApplicabilityMember": 0,
+      "SchoolApplicabilityRevision": 0,
+      "SchoolSignatureEvidence": 0,
+      "SchoolVerification": 0,
+      "VerificationStage": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      },
+      {
+        "version": 5,
+        "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+        "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+      },
+      {
+        "version": 6,
+        "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+        "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+      },
+      {
+        "version": 7,
+        "script_sha256": "E6E066BC86C013C9FF0205733B381CC34A9AF5FBA9D537B18056F09A5992CFCB",
+        "schema_sha256": "9337E5FA8B9DEDDB20EFA64FA484E8943D987A2E4ABBE04FB93D494571356390"
+      },
+      {
+        "version": 8,
+        "script_sha256": "F55EE80067ACBA43E48B709ECF6E7054101BC4D2CD74CDDDB6EAAD8EB1BD902A",
+        "schema_sha256": "2044DA4D64D7237035B0BD1CE0B6CA786DCAB504140E7AFDBD929E90B2149CB0"
+      },
+      {
+        "version": 9,
+        "script_sha256": "33F37E5A2C1C39C07C6869453B17D7801ED1BB19E000887DE3680E7A64A1D9F8",
+        "schema_sha256": "3C62243DF072CA6C5D54D0FD553D066D98EE5902A2DAFB9B0180182DFF8BB66A"
+      }
+    ]
+  },
+  "acceptance_scenario_mapping": [
+    {
+      "scenario": "WI-10-A01",
+      "status": "PARTIAL",
+      "scope": "HTTP incomplete full-school precondition and complete real SQL content verified; formal print sample and personal-scope acceptance pending."
+    },
+    {
+      "scenario": "WI-10-A02",
+      "status": "PARTIAL",
+      "scope": "Actual HTTP+SQL withdrawal during synthetic rendering denies file; recompletion rejects old etag and permits current content. Formal output acceptance pending."
+    }
+  ],
+  "limitations": [
+    "Product Program/HTTP/DI and real isolated SQL are verified; identity/session/access and document provider remain synthetic.",
+    "Synthetic bytes/JSON verify transport and current SQL content only, not a formal seal layout or independent print output equivalence.",
+    "Default download runtime or document provider fails closed; formal renderer is not configured.",
+    "Q06 layout/package scope and X04 provider/sample evidence remain pending; preview and general report packages are not delivered by this route.",
+    "Application coordination and snapshot rules unchanged; new HTTP tests cover transport differences rather than copying full underlying matrices.",
+    "Historical problem-test archive unchanged and reverified. Business acceptance and independent review remain NOT_RUN; WI-10 stays PARTIAL."
+  ],
+  "formal_output_comparison": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_database_accessed": false,
+  "push_performed": false
+}

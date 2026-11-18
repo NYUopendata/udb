@@ -1,9 +1,9 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "Verification summary Get candidate",
-    "version": "0.1.0",
-    "description": "Get HTTP and guarded isolated SQL content snapshot. Existing IdentityServer integration boundary retained; actual rendering/download, external labels/order/template versions and formal acceptance remain pending. Document validation is not AIP certification."
+    "title": "Verification summary Get and download candidate",
+    "version": "0.2.0",
+    "description": "Get and download HTTP entry points with guarded isolated SQL and versioned document-provider boundary. Default document provider is unavailable. Formal rendering/layout, external content versions and acceptance remain pending. Document validation is not AIP certification."
   },
   "security": [
     {
@@ -176,6 +176,239 @@
           },
           "500": {
             "description": "INTERNAL / INTERNAL_ERROR; safe request identifier, no dependency details.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive read results and errors are not stored.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/verificationPeriods/{period}/schoolVerifications/{school}/summary:download": {
+      "get": {
+        "operationId": "DownloadVerificationSummary",
+        "summary": "Download the current complete school summary as a verified attachment",
+        "x-implementation-status": "IMPLEMENTED_CANDIDATE",
+        "description": "Requires exact school-period capability and one opaque etag query value. Rechecks complete school state and authorization after provider work. No request body, query overrides, public URL, or implied signature upload. Default unconfigured provider fails closed. Formal provider/layout and independent output acceptance pending.",
+        "parameters": [
+          {
+            "name": "period",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
+              "maxLength": 63
+            }
+          },
+          {
+            "name": "school",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
+              "maxLength": 63
+            }
+          },
+          {
+            "name": "etag",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Exact opaque etag from GetVerificationSummary, URL-encoded without trimming or reformatting. Exactly one nonblank value."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Exact verified bytes from the configured trusted provider. Media type and formal layout depend on Q06/X04; synthetic test content is not an accepted print sample. Always full attachment; no304/206 bypass, no HTTP ETag or Last-Modified caching.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive read results and errors are not stored.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              },
+              "Content-Disposition": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Attachment with server-owned basename verification-summary; no provider-supplied path or filename."
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "nosniff"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_ARGUMENT / REQUEST_INVALID for missing, blank, repeated or unknown query fields, request body or invalid resource name; FAILED_PRECONDITION / CHECKS_INCOMPLETE, SIGNATURE_NOT_APPLICABLE or SUMMARY_OUTDATED (external document version changed).",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive read results and errors are not stored.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED / IDENTITY_REQUIRED; valid IdentityServer identity and session required.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive read results and errors are not stored.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              },
+              "WWW-Authenticate": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "Bearer"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "PERMISSION_DENIED / ACCESS_DENIED; School role with exact school-period DownloadSignatureSummary capability required. Personal check or progress grants cannot substitute.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive read results and errors are not stored.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND / RESOURCE_NOT_FOUND; known school-period absence after current authorization.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive read results and errors are not stored.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UNAVAILABLE: existing identity/access/storage/snapshot failures; SUMMARY_DOWNLOAD_UNAVAILABLE when download or progress is not configured; SUMMARY_DOCUMENT_UNAVAILABLE for absent/unavailable provider; SUMMARY_DOCUMENT_INVALID for unbound or unverifiable file bytes. No attachment on errors.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive read results and errors are not stored.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL / INTERNAL_ERROR; safe request identifier, no dependency details.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive read results and errors are not stored.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ABORTED / ETAG_MISMATCH: the requested summary etag no longer identifies current complete content. Read current summary and retry explicitly.",
             "headers": {
               "Cache-Control": {
                 "description": "Sensitive read results and errors are not stored.",
