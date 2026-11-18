@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 48,
+  "state_revision": 49,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T18:34:09.291837+00:00",
+  "updated_at": "2026-11-18T18:50:54.307286+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -697,14 +697,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-13-0005",
+    "active_round_id": "WI-13-0006",
     "active_work_item_id": "WI-13",
     "next_work_item_id": "WI-13",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "IMPLEMENT_ISOLATED_SOURCE_CHANGE_TRANSACTION",
+      "kind": "IMPLEMENT_SOURCE_CHANGE_RECHECK_AND_RESEAL",
       "target": "WI-13",
-      "description": "WI-13 以隔離 SQL 收據和同交易配對預檢實作原子來源異動套用：精準重驗、保留舊回報及核章歷史、每校核章要求更新，並測重送、亂序、失敗回滾及 150 校不變範圍；Q02/X03 未定前不開正式入口。"
+      "description": "WI-13 接通來源異動後已核章學校的指定表冊回報與重新核章上傳，保留只開異動配對的權限；補同校連續異動、結果不明收據對帳及並行上傳測試。Q02/X03 未定前不開正式入口。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -1081,7 +1081,8 @@
         "WI-13-0002",
         "WI-13-0003",
         "WI-13-0004",
-        "WI-13-0005"
+        "WI-13-0005",
+        "WI-13-0006"
       ],
       "evidence_refs": [
         "external/as-is-candidates/verification/implementation-evidence/WI-13-0001.json"
@@ -1708,7 +1709,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-13-0002.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-13-0003.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-13-0004.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-13-0005.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-13-0005.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-13-0006.json"
         ],
         "review_refs": []
       },
@@ -1727,7 +1729,8 @@
         "WI-13-0002",
         "WI-13-0003",
         "WI-13-0004",
-        "WI-13-0005"
+        "WI-13-0005",
+        "WI-13-0006"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -30734,8 +30737,8 @@
           "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0005/SourceChangeReceiptMigrationTests.before-collation-case.cs.txt",
           "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0005/new-test-source.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "7e244d2ee9d563243e45299b62c4c3b21657df2b",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/state.json",
@@ -30873,12 +30876,174 @@
           "sha256": "87fc9263025ff02c1e3f0e58189e8297879b64a7903c301d0f39ee352e9f5efe"
         }
       ]
+    },
+    {
+      "round_id": "WI-13-0006",
+      "kind": "IMPLEMENTATION",
+      "work_item_id": "WI-13",
+      "started_at": "2026-11-18T18:38:22.014510+00:00",
+      "finished_at": "2026-11-18T18:50:54.307286+00:00",
+      "start_head": "7e244d2ee9d563243e45299b62c4c3b21657df2b",
+      "work_outcome": "COMPLETED",
+      "summary": "交付隔離 SQL 來源批次原子套用：150校只改兩個明列配對，重送與亂序拒絕，舊回報／核章保留，已核章校轉待重驗，第二筆故障全回滾。來源為合成替身。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-11",
+          "WI-12"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-13-0004.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-13-0005.json"
+        ],
+        "allowed_actions": [
+          "僅在隔離 SQL 容器內以未正式註冊的可信來源介面模擬已提交且可見之異動批次，驗證同交易精準變更與重送"
+        ],
+        "blocked_actions": [
+          "Q02/X03未定前不接正式來源、不開公開入口、不寫正式資料或聲稱實際來源介接已驗收"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "7e244d2ee9d563243e45299b62c4c3b21657df2b"
+        },
+        {
+          "id": "source-apply-expected-red",
+          "status": "EXPECTED_FAILURE",
+          "details": "新型別與來源介面不存在時編譯失敗。"
+        },
+        {
+          "id": "source-apply-focused-green",
+          "status": "PASS",
+          "details": {
+            "total": 3,
+            "passed": 3,
+            "failed": 0,
+            "notExecuted": 0
+          }
+        },
+        {
+          "id": "both-builds-general-sql-regression",
+          "status": "PASS",
+          "details": {
+            "general": {
+              "total": 1916,
+              "passed": 1916,
+              "failed": 0,
+              "notExecuted": 0
+            },
+            "sql": {
+              "total": 966,
+              "passed": 966,
+              "failed": 0,
+              "notExecuted": 0
+            }
+          }
+        },
+        {
+          "id": "container-clean",
+          "status": "PASS",
+          "details": {
+            "business_nonzero": 0,
+            "ledger": 13,
+            "triggers": 0
+          }
+        },
+        {
+          "id": "formal-source-and-business-acceptance",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI13-SOURCE-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-13-0006",
+        "expected_parent": "7e244d2ee9d563243e45299b62c4c3b21657df2b",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-13-0006.json",
+          "src/verification/contracts/source-change-atomic-apply.md",
+          "src/verification/src/IP.Verification.Application/Catalog/SourceChangeBatch.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeApplyRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlNativeSignatureEvidenceVerifier.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.SourceChangeApply.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeApply.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0006/InitialSchoolAssignmentSqlTests.SourceChangeApply.before-full-unaffected-snapshot.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0006/manifest.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-13-0006.json",
+        "src/verification/contracts/source-change-atomic-apply.md",
+        "src/verification/src/IP.Verification.Application/Catalog/SourceChangeBatch.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeApplyRepository.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlNativeSignatureEvidenceVerifier.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.SourceChangeApply.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeApply.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0006/InitialSchoolAssignmentSqlTests.SourceChangeApply.before-full-unaffected-snapshot.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0006/manifest.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS_AUTHORITATIVE_STATE_CHANGED",
+      "pending_clarifications": [
+        "Q02/X03: 來源系統或資料單位、異動配對與前後版本鏈、資料可見時點及衍生表冊責任"
+      ],
+      "work_finished_at": "2026-11-18T18:50:54.307286+00:00",
+      "remaining_work": [
+        "本輪以隔離替身提供已提交且可見的來源批次；沒有正式來源權威、可見性及衍生表冊配對介接，Q02/X03 未決且無 DI/HTTP 入口。",
+        "已核章學校的異動套用與待重驗讀取通過，但校方後續單表回報授權、重新核章上傳及同校已有待處理證據時的下一批異動尚未實作；不能當作完整流程。",
+        "提交結果不明的獨立收據查詢、真正150校已核章情境、來源/上傳競爭、正式驗收與獨立複核 NOT_RUN；正式資料庫唯讀且未 push。"
+      ],
+      "next_action": "WI-13 接通來源異動後已核章學校的指定表冊回報與重新核章上傳，保留只開異動配對的權限；補同校連續異動、結果不明收據對帳及並行上傳測試。Q02/X03 未定前不開正式入口。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-13-0006.json",
+          "sha256": "dbbea9cefa78fac934bcadb0738f1b53f76176724baf24e74de77ac29d01993d"
+        },
+        {
+          "path": "src/verification/contracts/source-change-atomic-apply.md",
+          "sha256": "9c53cdd5da3f0c2811e4c680c369812bc7742d96de00968141b8b3269996aaa1"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/Catalog/SourceChangeBatch.cs",
+          "sha256": "bcafcea4f7eee20ff3198a452bcf1091d291f3ff9be0a83a855b7c17043f84fd"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeApplyRepository.cs",
+          "sha256": "e41556392bf61f76b9e5c0821b472bfcd10151a31febddcdfeb5d288c54d0c83"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlNativeSignatureEvidenceVerifier.cs",
+          "sha256": "454bd9c462b7f257bade06b4bf19ae53ec1525ee8b913ca2417b9fc8cc998228"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.SourceChangeApply.cs",
+          "sha256": "94b4df8b48a45f3fa16fbe0353f0aade03c626e22f338baf365786d8d6b031ae"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeApply.cs",
+          "sha256": "68ef8b57eab7064f0e9774ca04d64d48227842e00242c20e1afc50af88fe8d39"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0006/InitialSchoolAssignmentSqlTests.SourceChangeApply.before-full-unaffected-snapshot.cs.txt",
+          "sha256": "91ebd0702b0fb1b8cc1f717d595bea80a64dd85f516e623553d40bdf39271333"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0006/manifest.json",
+          "sha256": "daf95330cc19a21e01296397ea58f0695343e90bc503974d3a9b568342ead8ec"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "6f7a271ebbf51bc290c7e64089856a0fda249e29",
+    "sha": "7e244d2ee9d563243e45299b62c4c3b21657df2b",
     "kind": "round",
-    "round_id": "WI-13-0004"
+    "round_id": "WI-13-0005"
   },
   "completion": {
     "goal_complete": false,

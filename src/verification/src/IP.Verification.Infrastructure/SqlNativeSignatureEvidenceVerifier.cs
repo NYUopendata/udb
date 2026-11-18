@@ -26,7 +26,9 @@ public sealed class SqlNativeSignatureEvidenceVerifier : ISignatureEvidenceVerif
             || !VerificationTarget.TryParse(observation.SchoolName, out var school) || school!.Kind != VerificationTargetKind.SchoolVerification)
             return false;
         if (observation.SubmittedRequirementRevision is null && observation.SubmissionReference is null)
-            return observation.SourceRevision.StartsWith("native-unlock-check-v1:", StringComparison.Ordinal)
+            return observation.SourceRevision.StartsWith("native-source-change-v1:", StringComparison.Ordinal)
+                ? await VerifySourceChangeAsync(observation, school, cancellationToken)
+                : observation.SourceRevision.StartsWith("native-unlock-check-v1:", StringComparison.Ordinal)
                 ? await VerifyUnlockedCheckAsync(observation, school, cancellationToken)
                 : await VerifyUnlockAsync(observation, school, cancellationToken);
         if (observation.SubmittedRequirementRevision != observation.ObservedRequirementRevision) return false;
@@ -86,6 +88,62 @@ public sealed class SqlNativeSignatureEvidenceVerifier : ISignatureEvidenceVerif
     }
     private sealed record Header(SignatureEvidenceObservation Observation, Guid Attempt, int Format, long Requirement,
         string SummaryEtag, byte[] Hash, VerificationActor Actor, DateTimeOffset CreatedAt);
+
+    private async Task<bool> VerifySourceChangeAsync(SignatureEvidenceObservation observation,
+        VerificationTarget school, CancellationToken cancellationToken)
+    {
+        const string prefix = "native-source-change-v1:";
+        if (!Guid.TryParseExact(observation.SourceRevision[prefix.Length..], "N", out var receipt)
+            || receipt == Guid.Empty || observation.ObservedRequirementRevision <= 1) return false;
+        using var budget = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        budget.CancelAfter(dependencyTimeout);
+        try
+        {
+            await using var c = await database.OpenAsync(budget.Token);
+            await using var t = (SqlTransaction)await c.BeginTransactionAsync(IsolationLevel.Serializable, budget.Token);
+            using var query = new SqlCommand("""
+                SELECT e.ObservedRequirementRevision,e.SubmittedRequirementRevision,e.SubmissionReference,
+                    e.VerifiedAtUtc,e.SourceRevision,r.SourceEvidenceHash,r.ExpectedPairCount,r.AppliedAtUtc,
+                    (SELECT COUNT(*) FROM verification.SourceChangePair p WHERE p.ReceiptId=r.ReceiptId),
+                    (SELECT COUNT(*) FROM verification.SourceChangePair p WHERE p.ReceiptId=r.ReceiptId
+                        AND p.PeriodId=e.PeriodId AND p.SchoolId=e.SchoolId),
+                    (SELECT COUNT(*) FROM verification.SourceChangePair p WHERE p.ReceiptId=r.ReceiptId
+                        AND p.PeriodId=e.PeriodId AND p.SchoolId=e.SchoolId
+                        AND p.BeforeRequirementRevision=e.ObservedRequirementRevision-1
+                        AND p.AfterRequirementRevision=e.ObservedRequirementRevision),
+                    (SELECT COUNT(*) FROM verification.AuditEvent a WHERE a.Operation='ApplySourceChange'
+                        AND a.ResourceName=@schoolName AND a.RequestId=r.ReceiptId
+                        AND a.OccurredAtUtc=r.AppliedAtUtc
+                        AND JSON_VALUE(a.Reason,'$.receiptId')=@receiptText)
+                FROM verification.SchoolSignatureEvidence e
+                JOIN verification.SourceChangeReceipt r ON r.ReceiptId=@receipt
+                WHERE e.PeriodId=@period AND e.SchoolId=@school AND e.EvidenceId=@evidence
+                """, c, t);
+            query.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+            query.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+            query.Parameters.Add("@evidence", SqlDbType.UniqueIdentifier).Value = observation.EvidenceId;
+            query.Parameters.Add("@receipt", SqlDbType.UniqueIdentifier).Value = receipt;
+            query.Parameters.Add("@schoolName", SqlDbType.VarChar, 256).Value = school.Name;
+            query.Parameters.Add("@receiptText", SqlDbType.NVarChar, 36).Value = receipt.ToString("D");
+            await using var r = await query.ExecuteReaderAsync(budget.Token);
+            if (!await r.ReadAsync(budget.Token)) return false;
+            var schoolPairs = r.GetInt32(9);
+            return r.GetInt64(0) == observation.ObservedRequirementRevision
+                && r.IsDBNull(1) && r.IsDBNull(2)
+                && Utc(r.GetDateTime(3)) == observation.VerifiedAt
+                && r.GetString(4) == observation.SourceRevision
+                && ((byte[])r[5]).Any(value => value != 0)
+                && r.GetInt32(6) > 0 && r.GetInt32(6) == r.GetInt32(8)
+                && Utc(r.GetDateTime(7)) == observation.VerifiedAt
+                && schoolPairs > 0 && schoolPairs == r.GetInt32(10)
+                && r.GetInt32(11) == 1;
+        }
+        catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested) { return false; }
+        catch (SqlException) when (budget.IsCancellationRequested)
+        { cancellationToken.ThrowIfCancellationRequested(); return false; }
+        catch (SqlException e) when (e.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20))
+        { cancellationToken.ThrowIfCancellationRequested(); return false; }
+    }
     private async Task<bool> VerifyUnlockAsync(SignatureEvidenceObservation observation, VerificationTarget school, CancellationToken cancellationToken)
     {
         const string prefix = "native-unlock-v1:";

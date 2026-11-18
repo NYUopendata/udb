@@ -1,0 +1,8 @@
+{
+  "round_id": "WI-13-0006",
+  "source_path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.SourceChangeApply.cs",
+  "source_status": "new uncommitted test, no Git blob",
+  "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0006/InitialSchoolAssignmentSqlTests.SourceChangeApply.before-full-unaffected-snapshot.cs.txt",
+  "sha256": "91ebd0702b0fb1b8cc1f717d595bea80a64dd85f516e623553d40bdf39271333",
+  "reason": "在已通過之 150 校案例增加未受影響學校及其他表冊完整快照比較；原案例未被判定錯誤，保留擴充前原碼供分析。"
+}
