@@ -2,7 +2,7 @@
   "schema_version": "verification.goal-state.v1",
   "state_revision": 46,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T17:35:51.179172+00:00",
+  "updated_at": "2026-11-18T17:46:44.028663+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -697,14 +697,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-12-0008",
-    "active_work_item_id": "WI-12",
-    "next_work_item_id": "WI-12",
+    "active_round_id": "WI-13-0001",
+    "active_work_item_id": "WI-13",
+    "next_work_item_id": "WI-13",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "VERIFY_UNLOCK_REMAINING_AC",
-      "target": "WI-12",
-      "description": "WI-12 核對 AC04/05 其餘情境與正式身分映射缺口；依實際依賴接續下一個可執行 WI，正式接合及獨立驗收仍須真實證據。"
+      "kind": "IMPLEMENT_SOURCE_NEUTRAL_PAIR_CHECKS",
+      "target": "WI-13",
+      "description": "WI-13 在來源權威待確認期間，實作不對外開放的精準配對與版本前置檢查；取得 Q02/X03 真實來源契約後，再接入交易寫入與 150 校驗收。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -1057,6 +1057,31 @@
         "scope": "本遷移任務不以 legacy 建置及其建置環境造成的 test 啟動失敗阻擋分析提交；保留歷史失敗與 NOT_RUN。新服務建置、測試、業務等價驗收及實際資料證據仍須完成。",
         "push_authorized": false
       }
+    },
+    {
+      "id": "WI13-SOURCE-01",
+      "status": "OPEN",
+      "affects": [
+        "WI-13"
+      ],
+      "source_refs": [
+        "Q02",
+        "X03"
+      ],
+      "category": "SOURCE_AUTHORITY",
+      "can_investigate_autonomously": false,
+      "description": "尚無可證明實際異動校期表冊配對、前後版本順序及資料可見時點的指定供數權威。",
+      "required_resolution": "來源系統／資料單位提供可核對的來源契約及真實配對樣本，包含版本鏈、衍生表冊影響與可見時點；核對後才可啟用套用入口及正式驗收。",
+      "owner_roles": [
+        "供數資料單位",
+        "業務"
+      ],
+      "observed_rounds": [
+        "WI-13-0001"
+      ],
+      "evidence_refs": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-13-0001.json"
+      ]
     }
   ],
   "work_items": [
@@ -1671,21 +1696,27 @@
     },
     {
       "id": "WI-13",
-      "execution_status": "NOT_STARTED",
+      "execution_status": "IN_PROGRESS",
       "acceptance": {
-        "status": "NOT_RUN",
-        "evidence_refs": [],
+        "status": "PARTIAL",
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-13-0001.json"
+        ],
         "review_refs": []
       },
       "entry_gates": {
-        "status": "NOT_ASSESSED",
+        "status": "AVAILABLE_SUBDELIVERABLE_ONLY",
         "source_refs": [
           "Q02",
           "X03"
         ],
-        "evidence_refs": []
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-13-0001.json"
+        ]
       },
-      "round_ids": [],
+      "round_ids": [
+        "WI-13-0001"
+      ],
       "completion_round_id": null,
       "last_error": null
     },
@@ -29997,8 +30028,8 @@
           "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0008/UnlockBoundaries.initial.cs.txt",
           "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0008/manifest.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "ba250bc39ec33bb21c237309b1c9c8a589e17fc2",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/state.json",
@@ -30039,12 +30070,125 @@
           "sha256": "99571a76a85a30d88978063d3a90eda5ecfbdd4d87dd427451055cc6ae365c19"
         }
       ]
+    },
+    {
+      "round_id": "WI-13-0001",
+      "kind": "ANALYSIS",
+      "work_item_id": "WI-13",
+      "started_at": "2026-11-18T17:40:15.648639+00:00",
+      "finished_at": "2026-11-18T17:46:44.028663+00:00",
+      "start_head": "ba250bc39ec33bb21c237309b1c9c8a589e17fc2",
+      "work_outcome": "COMPLETED",
+      "summary": "完成 WI-13 來源邊界分析：已查現行唯讀三表與四個 Qa 相關路徑不能證明逐校逐表供數異動；列出可信來源、版本鏈、資料可見及精準配對啟用門檻。未實作異動套用。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-11",
+          "WI-12"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-13-0001.json"
+        ],
+        "allowed_actions": [
+          "只讀查證並建立 WI-13 來源邊界契約；不接收未授權來源或修改正式資料"
+        ],
+        "blocked_actions": [
+          "來源尚未核定前不開啟資料異動寫入入口；不得把模擬當正式來源驗收"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "ba250bc39ec33bb21c237309b1c9c8a589e17fc2"
+        },
+        {
+          "id": "source-schema-and-legacy-trace",
+          "status": "PASS",
+          "details": {
+            "source_count": 8,
+            "live_tables": 3,
+            "links": 8
+          }
+        },
+        {
+          "id": "both-builds-general-sql-regression",
+          "status": "PASS",
+          "details": {
+            "general": {
+              "total": 1914,
+              "passed": 1914,
+              "failed": 0,
+              "notExecuted": 0
+            },
+            "sql": {
+              "total": 957,
+              "passed": 957,
+              "failed": 0,
+              "notExecuted": 0
+            }
+          }
+        },
+        {
+          "id": "container-clean",
+          "status": "PASS",
+          "details": {
+            "business_nonzero": 0,
+            "ledger": 12,
+            "triggers": 0
+          }
+        },
+        {
+          "id": "source-authority-and-business-acceptance",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI13-SOURCE-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-13-0001",
+        "expected_parent": "ba250bc39ec33bb21c237309b1c9c8a589e17fc2",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-13-0001.json",
+          "src/verification/contracts/source-change-boundary.md"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-13-0001.json",
+        "src/verification/contracts/source-change-boundary.md"
+      ],
+      "previous_goal_turn_classification": "PROGRESS_AUTHORITATIVE_STATE_CHANGED",
+      "pending_clarifications": [
+        "Q02/X03: 來源系統或資料單位、異動配對與前後版本鏈、資料可見時點及衍生表冊責任"
+      ],
+      "work_finished_at": "2026-11-18T17:46:44.028663+00:00",
+      "remaining_work": [
+        "Q02/X03 尚缺指定供數權威、真實異動配對、前後版本順序、衍生表冊及資料可見時點；不得開放資料異動寫入入口。",
+        "本輪只使用既有現行唯讀快照及原始碼查證，未執行新的正式資料庫查詢，未建置來源介接、150 校情境或獨立驗收。",
+        "WI-11/WI-12 及其他上游正式接合與獨立複核仍為 PARTIAL；WI-13 本輪分析不代表來源驗收通過。"
+      ],
+      "next_action": "WI-13 在來源權威待確認期間，實作不對外開放的精準配對與版本前置檢查；取得 Q02/X03 真實來源契約後，再接入交易寫入與 150 校驗收。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-13-0001.json",
+          "sha256": "acdf23dcaf8e572c736e2303ea1b2eeacefd5a41a44002e280d7c355a7ba5714"
+        },
+        {
+          "path": "src/verification/contracts/source-change-boundary.md",
+          "sha256": "4f0f4f1053161605085b5ea72c6b5ce460ed28af2e0a99ad3b3d9a8c72f46e87"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "501348b08acd8dbd7754998a0fdeee2115376d8d",
+    "sha": "ba250bc39ec33bb21c237309b1c9c8a589e17fc2",
     "kind": "round",
-    "round_id": "WI-12-0007"
+    "round_id": "WI-12-0008"
   },
   "completion": {
     "goal_complete": false,
