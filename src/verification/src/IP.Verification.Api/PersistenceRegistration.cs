@@ -72,6 +72,12 @@ internal static class PersistenceRegistration
                 : new SqlSchoolProgressReadRepository(new(options.ConnectionString, options.ExpectedMachine),
                     provider.GetRequiredService<ISignatureEvidenceVerifier>());
         });
+        services.TryAddScoped<IReportCheckReadRepository>(provider =>
+        {
+            var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
+            return options.Mode == "Unconfigured" ? new UnconfiguredReportCheckReadRepository()
+                : new SqlReportCheckReadRepository(new(options.ConnectionString, options.ExpectedMachine));
+        });
         services.TryAddScoped<IInitialSchoolAssignmentRepository>(provider =>
         {
             var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
@@ -139,5 +145,11 @@ internal sealed class UnconfiguredInitialSchoolAssignmentRepository : IInitialSc
     public Task<InitialSchoolAssignmentResult?> FindReplayAsync(VerificationActor actor, InitializeSchoolAssignments request, CancellationToken cancellationToken)
         => throw new VerificationPersistenceUnavailableException();
     public Task<InitialSchoolAssignmentResult> CreateAsync(VerificationActor actor, InitialSchoolAssignmentWrite write, CancellationToken cancellationToken)
+        => throw new VerificationPersistenceUnavailableException();
+}
+
+internal sealed class UnconfiguredReportCheckReadRepository : IReportCheckReadRepository
+{
+    public Task<ReportCheckReadSnapshot?> ReadAsync(string name, CancellationToken cancellationToken)
         => throw new VerificationPersistenceUnavailableException();
 }

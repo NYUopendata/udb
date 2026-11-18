@@ -1,0 +1,494 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-07-0026",
+  "recorded_at": "2026-11-18T04:57:13.161553+00:00",
+  "evidence_level": "PRODUCT_HTTP_DI_TO_REAL_GUARDED_SQL_WITH_SYNTHETIC_IDENTITY_ACCESS_AND_DATA",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/src/IP.Verification.Api/SchoolProgressRegistration.cs",
+      "sha256": "a58f902e5333d65cd381260438af5d54195d63ad511d8da49f572ef5d95e929e"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/PersistenceRegistration.cs",
+      "sha256": "56eb856e006887f3ed121d2e014d3fb57eafad2d3dddea51859ca809f8853b27"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Controllers/ReportChecksController.cs",
+      "sha256": "85517ae1343b563e711c46b98866168990cfbe41737ed58ea520547d4515be54"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Transport/ApiErrors.cs",
+      "sha256": "1fa980063878cb6c031c7159592c66e74ff3ca251e7fcb612ded5c355ad09935"
+    },
+    {
+      "path": "src/verification/contracts/first-stage-read.openapi.json",
+      "sha256": "b3e0f30e4122798ae0715a115b77fb90ab5bac324e7a2712a5cd0d7509a785a6"
+    },
+    {
+      "path": "src/verification/contracts/report-check-read.md",
+      "sha256": "9755b173401a2f239045c449d3430b8ca40baab15efda1877f2c9630fdd29959"
+    },
+    {
+      "path": "src/verification/contracts/report-check-http.md",
+      "sha256": "9a02945b24090542d99372cd55a6127d2742a98ed15b0dea0b32898d91714116"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckApiTests.cs",
+      "sha256": "5f0d563a0286fc51f96def30f26622d7cf1ed13ec6097ee2234f202e6f123264"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.cs",
+      "sha256": "fdcffc31230d735558e4f9b3b8d5a0a0becdaf11eb9abdaba00e25835c672fcd"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.Http.cs",
+      "sha256": "c590d6a301d764a376b15963dc5d332e9d9ec7a3e13cd689bf7bc6b9e2ccc9d9"
+    }
+  ],
+  "document_checks": {
+    "result": "PASS",
+    "bound_specification_hashes": 8,
+    "local_markdown_links": 12,
+    "work_items_and_dependencies_unchanged": true,
+    "schema_v1_to_v6_unchanged": true,
+    "openapi_document_validation": {
+      "status": "PASS",
+      "scope": "OPENAPI_DOCUMENT_ONLY",
+      "documents": [
+        {
+          "document": "first-stage-read.openapi.json",
+          "operations": [
+            "ListSchoolVerifications",
+            "GetSchoolVerification",
+            "ListReportChecks",
+            "GetReportCheck"
+          ]
+        },
+        {
+          "document": "initial-school-assignment.openapi.json",
+          "operations": [
+            "InitializeSchoolVerifications"
+          ]
+        },
+        {
+          "document": "report-config-close.openapi.json",
+          "operations": [
+            "CloseReportConfig",
+            "GetReportConfig",
+            "CreateReportConfig",
+            "ListReportConfigs"
+          ]
+        },
+        {
+          "document": "stage.openapi.json",
+          "operations": [
+            "CreateVerificationStage",
+            "ListVerificationStages",
+            "GetVerificationStage"
+          ]
+        }
+      ],
+      "business_acceptance": "NOT_RUN"
+    }
+  },
+  "reference_sources": [
+    {
+      "url": "https://google.aip.dev/131",
+      "accessed_on": "2026-11-18",
+      "scope": "Get by canonical name returns resource directly, no body binding."
+    },
+    {
+      "url": "https://google.aip.dev/122",
+      "accessed_on": "2026-11-18",
+      "scope": "Canonical relative resource names and resource references."
+    }
+  ],
+  "api_red": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi07-0026-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 879,
+      "executed": 879,
+      "passed": 849,
+      "failed": 30,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "reason": "30 missing route failures; existing848 plus new unauthenticated401 pass. Initial fixture CS8602 fixed before valid RED."
+  },
+  "sql_red": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0026-sql-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 367,
+      "executed": 367,
+      "passed": 360,
+      "failed": 7,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "reason": "All7 new SQL HTTP route cases fail with404 or ROUTE_NOT_FOUND; existing360 pass."
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "api_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --no-build --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi07-0026-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 880,
+      "executed": 880,
+      "passed": 880,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Errors_distinguish_absence_unknown_data_and_dependencies(variant: \"old\", status: 503, reason: \"REPORT_CHECK_DATA_UNAVAILABLE\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Errors_distinguish_absence_unknown_data_and_dependencies(variant: \"missing\", status: 404, reason: \"RESOURCE_NOT_FOUND\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Invalid_resource_name_rejected_before_source_or_lookup",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Get_returns_resource_itself_and_only_valid_history_reference(variant: \"withdrawn\", state: \"PENDING\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Int64_response_counter_is_not_rounded_to_javascript_number",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Errors_distinguish_absence_unknown_data_and_dependencies(variant: \"unknown\", status: 503, reason: \"REPORT_CHECK_DATA_UNAVAILABLE\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Explicit_role_read_does_not_add_write_actions(role: DataProvider)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Read_grant_required_before_storage_and_query_validation(variant: \"other-period\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.No_query_fields_are_accepted_as_request_overrides(query: \"?actor=spoof&school=s02\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Revocation_after_lookup_hides_success_and_absence(absent: False)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Get_returns_resource_itself_and_only_valid_history_reference(variant: \"current\", state: \"COMPLETED\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Read_grant_required_before_storage_and_query_validation(variant: \"respond-only\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Read_grant_required_before_storage_and_query_validation(variant: \"inactive\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Unauthenticated_stops_before_source_and_storage",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.No_query_fields_are_accepted_as_request_overrides(query: \"?etag=a&etag=b\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Explicit_role_read_does_not_add_write_actions(role: Workgroup)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Errors_distinguish_absence_unknown_data_and_dependencies(variant: \"storage\", status: 503, reason: \"PERSISTENCE_UNAVAILABLE\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Read_grant_required_before_storage_and_query_validation(variant: \"school-only\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Get_returns_resource_itself_and_only_valid_history_reference(variant: \"stale\", state: \"RECHECK_REQUIRED\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Explicit_role_read_does_not_add_write_actions(role: School)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Unconfigured_policy_or_storage_fails_closed(enabled: True, repository: False, reason: \"PERSISTENCE_UNAVAILABLE\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Read_grant_required_before_storage_and_query_validation(variant: \"none\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Revocation_after_lookup_hides_success_and_absence(absent: True)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.No_query_fields_are_accepted_as_request_overrides(query: \"?state=COMPLETED\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Errors_distinguish_absence_unknown_data_and_dependencies(variant: \"crash\", status: 500, reason: \"INTERNAL_ERROR\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Revocation_after_filter_stops_application_lookup",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Errors_distinguish_absence_unknown_data_and_dependencies(variant: \"removed\", status: 404, reason: \"RESOURCE_NOT_FOUND\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Unconfigured_policy_or_storage_fails_closed(enabled: False, repository: True, reason: \"REPORT_CHECK_UNAVAILABLE\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Client_cancellation_reaches_repository_and_same_client_can_read_again",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Explicit_role_read_does_not_add_write_actions(role: SystemAdministrator)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Read_grant_required_before_storage_and_query_validation(variant: \"other-school\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckApiTests.Errors_distinguish_absence_unknown_data_and_dependencies(variant: \"access\", status: 503, reason: \"ACCESS_SOURCE_UNAVAILABLE\")",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ],
+    "assertions": [
+      "Successful resource fields are explicit; currentResponse is a valid immutable-history name or omitted, long counter serialized losslessly, data/etag preserved.",
+      "Read capability required before input/existence; verified server actor used, revocation afterfilter or afterread prevents disclosure.",
+      "Four roles require exact read grants, no inferred write hints.",
+      "Any query rejected; invalid canonical name fails before data lookup; unconfigured policy/storage fail closed.",
+      "Safe errors distinguish physical/known-current absence, unknown/current-source failure and storage availability; no raw errors or personal data.",
+      "Cancellation observed entering repository, RequestAborted reaches await, same HTTP client can read again after cancellation."
+    ]
+  },
+  "sql_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0026-sql-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 367,
+      "executed": 367,
+      "passed": 367,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.ReportCheckReadSqlTests.Product_http_denied_scope_stops_before_sql_machine_guard",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportCheckReadSqlTests.Product_http_uses_actual_sql_di_and_current_projection_without_writes(variant: \"changed\", expected: \"RECHECK_REQUIRED\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportCheckReadSqlTests.Product_http_uses_actual_sql_di_and_current_projection_without_writes(variant: \"withdrawn\", expected: \"PENDING\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportCheckReadSqlTests.Product_http_two_timeouts_return_safe_errors_and_same_client_recovers",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportCheckReadSqlTests.Product_http_distinguishes_known_removal_from_unknown_current_set(removed: True)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportCheckReadSqlTests.Product_http_uses_actual_sql_di_and_current_projection_without_writes(variant: \"current\", expected: \"COMPLETED\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportCheckReadSqlTests.Product_http_distinguishes_known_removal_from_unknown_current_set(removed: False)",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ],
+    "assertions": [
+      "Product DI resolves actual SqlReportCheckReadRepository; current/stale/withdrawn states preserve original rowETag, history and all stored facts.",
+      "Known removed current set returns404; missing current pointer returns503, neither deletes historical response.",
+      "Denied scope blocks lookup even with invalid SQL machine guard.",
+      "Two real SQL stage-lock timeouts on single-connection pool return safe503; same client then recovers without changes or fabricated signature evidence."
+    ]
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "AuditEvent": 0,
+      "CheckResponseHistory": 0,
+      "IdempotencyRecord": 0,
+      "PeriodSchoolRoster": 0,
+      "PeriodSchoolRosterMember": 0,
+      "PeriodSchoolRosterRevision": 0,
+      "ReportCheck": 0,
+      "ReportConfig": 0,
+      "SchemaMigration": 6,
+      "SchoolApplicabilityMember": 0,
+      "SchoolApplicabilityRevision": 0,
+      "SchoolSignatureEvidence": 0,
+      "SchoolVerification": 0,
+      "VerificationStage": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      },
+      {
+        "version": 5,
+        "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+        "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+      },
+      {
+        "version": 6,
+        "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+        "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+      }
+    ]
+  },
+  "limitations": [
+    "本輪產品Get HTTP／DI到真實隔離SQL，IdentityServer JWT/session、權限與資料皆為合成來源；正式接合與業務驗收NOT_RUN。",
+    "31項初始一般新案例中30項因缺路由404／ROUTE_NOT_FOUND取得有效RED、未登入401原已PASS；另1項取消傳遞及同client恢復於實作後補驗。SQL7項新案例均因缺路由取得有效RED。",
+    "最初一般測試夾具CS8602修正後才取得有效RED；編譯失敗不計行為RED。",
+    "Get沿用VerificationProgress明確正值時效及既有IsolatedSql guard，不新增正式預設、來源fallback或生產連線。",
+    "currentResponse已依review03從OpenAPI暫存object修為歷史資源name；歷史Get／List仍未開放。section映射first，不是報表群組。",
+    "allowedActions暫只提供GetReportCheck，不代表已完成回報／撤回／核章或完整UI操作判斷。",
+    "ListReportChecks仍NOT_IMPLEMENTED；需完成集合授權與個別讀權交集、完整集合、排序來源、篩選分頁與SQL一致性。",
+    "取消一般入口使用可觀測儲存替身；SQL入口實際驗證兩次鎖逾時後同client恢復，取消的真實SQL層證據沿用未變的0025案例。",
+    "OpenAPI四份結構驗證不是全面AIP或正式業務驗收；獨立複核未執行，WI-07維持PARTIAL；未讀寫現行DB、不push。"
+  ],
+  "report_check_product_http": "PASS_ISOLATED_WITH_SYNTHETIC_EXTERNAL_PROVIDERS",
+  "report_check_list": "NOT_RUN",
+  "formal_identityserver_and_sources": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_writes": false,
+  "push_performed": false
+}

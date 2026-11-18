@@ -2,8 +2,8 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Verification first-stage read contract (candidate)",
-    "version": "0.3.0",
-    "description": "Candidate contract. GetSchoolVerification and ListSchoolVerifications are implemented with explicit freshness/pagination configuration and guarded isolated SQL. Formal providers and acceptance remain pending. ReportCheck read operations are not yet implemented."
+    "version": "0.4.0",
+    "description": "Candidate contract. GetSchoolVerification, ListSchoolVerifications and GetReportCheck are implemented with explicit freshness/pagination configuration and guarded isolated SQL. Formal providers and acceptance remain pending. ListReportChecks is not yet implemented."
   },
   "security": [
     {
@@ -434,7 +434,7 @@
     "/v1/verificationPeriods/{period}/schoolVerifications/{school}/reportChecks/{check}": {
       "get": {
         "operationId": "GetReportCheck",
-        "summary": "Get first-stage reportChecks",
+        "summary": "Get a current first-stage ReportCheck",
         "parameters": [
           {
             "$ref": "#/components/parameters/period"
@@ -455,14 +455,34 @@
                   "$ref": "#/components/schemas/ReportCheck"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
             }
           },
           "400": {
-            "description": "INVALID_ARGUMENT",
+            "description": "REQUEST_INVALID: invalid canonical name or any query parameter.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
                 }
               }
             }
@@ -475,6 +495,16 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
             }
           },
           "403": {
@@ -485,14 +515,34 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
             }
           },
           "404": {
-            "description": "NOT_FOUND",
+            "description": "RESOURCE_NOT_FOUND: authorized physical absence or known exclusion from the complete current applicability set. History is not deleted.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
                 }
               }
             }
@@ -505,21 +555,47 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
             }
           },
           "503": {
-            "description": "UNAVAILABLE",
+            "description": "IDENTITY_UNAVAILABLE, ACCESS_SOURCE_UNAVAILABLE, REPORT_CHECK_UNAVAILABLE, PERSISTENCE_UNAVAILABLE or REPORT_CHECK_DATA_UNAVAILABLE; no resource or inferred completion.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
             }
           }
         },
         "x-authorization": "Validate IdentityServer token and active session, then actor capability and school/period/report scope before resource existence. Never infer permission from name syntax.",
-        "x-implementation-status": "NOT_IMPLEMENTED"
+        "x-implementation-status": "IMPLEMENTED_CANDIDATE",
+        "description": "GET of one canonical name, returning the resource directly. No query parameters or request body binding. Exact read capability is required before lookup and rechecked after lookup. Requires VerificationProgress Enabled with explicit positive MaximumSnapshotAgeSeconds; isolated SQL persistence is configured separately. A complete current assignment set excluding the check returns404 while preserving history. Unknown/inconsistent or stale evidence returns503. No write eligibility is implied.",
+        "x-reference-sources": [
+          "https://google.aip.dev/131",
+          "https://google.aip.dev/122"
+        ],
+        "x-reference-access-date": "2026-11-18"
       }
     }
   },
@@ -779,41 +855,59 @@
             "readOnly": true,
             "type": "string",
             "minLength": 1,
-            "description": "Opaque resource version; clients must not interpret it."
+            "description": "Opaque original ReportCheck row ETag. Future commands must also revalidate current authorization and all workflow preconditions."
           },
           "allowedActions": {
             "readOnly": true,
             "type": "array",
             "items": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "GetReportCheck"
+              ]
             },
             "uniqueItems": true,
-            "description": "Server-derived hints; never a replacement for authorization."
+            "description": "Only implemented and authorized Get hint. Not an exhaustive future capability list; no Respond, Withdraw or signature permission is inferred."
           },
           "reportConfig": {
             "readOnly": true,
-            "type": "string"
+            "type": "string",
+            "pattern": "^verificationPeriods/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?/reportConfigs/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"
           },
           "section": {
             "readOnly": true,
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "first"
+            ],
+            "description": "First-stage configuration binding; not a report group."
           },
           "dataRevision": {
             "readOnly": true,
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "description": "Opaque nonblank data version, preserved without numeric conversion or trimming."
           },
           "responseRevision": {
             "readOnly": true,
-            "type": "string"
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "description": "Int64 counter serialized as a decimal string without precision loss. A withdrawn check may retain a positive historical counter."
           },
           "state": {
             "readOnly": true,
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "COMPLETED",
+              "RECHECK_REQUIRED"
+            ]
           },
           "currentResponse": {
             "readOnly": true,
-            "type": "object",
-            "description": "Response shape reserved for the Respond contract; not finalized by this read slice."
+            "type": "string",
+            "pattern": "^verificationPeriods/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?/schoolVerifications/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?/reportChecks/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?/responses/[1-9][0-9]*$",
+            "description": "Resource name of the current immutable response history matching this data version. Omitted for PENDING or RECHECK_REQUIRED; historical GET/List is not implemented by this slice."
           }
         },
         "required": [

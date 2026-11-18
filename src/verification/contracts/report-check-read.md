@@ -1,6 +1,6 @@
 # 第一階段個別表冊 Get 用例
 
-狀態：WI-07-0024／0025 candidate。Application 用例與可信快照已有[隔離 SQL adapter](report-check-sql.md)；產品 HTTP／DI、List 尚未接合，不能稱作正式入口或業務驗收。
+狀態：WI-07-0024／0025／0026 candidate。Application 用例、[隔離 SQL adapter](report-check-sql.md)與[產品 Get HTTP／DI](report-check-http.md)已接合；List、正式來源與業務驗收尚未完成。
 
 依據：[API 資源與不可變回報歷史](../../../external/as-is-candidates/verification/review/03-api-contract.md)、[學校進度狀態](school-progress.md)、[完整適用集合 SQL 契約](school-progress-sql.md)。採用目前已確認「移除表冊保留歷史、不計入目前分母」及「只有異動學校的表冊重驗」；不新增重新納入舊表冊時是否沿用完成的規則。
 
@@ -39,7 +39,7 @@ Close 與期程截止不抹除既有完成，也不將未完成自動補完成�
 
 回傳 name、reportConfig、dataRevision、responseRevision、有效 state、currentResponse 參照、原 ReportCheck row ETag。此投影不包含全校分母、核章有效性、其他表冊、備註／actor 或可寫入提示。ETag 保留單筆 row version，供未來條件命令另行核對全部前置條件；它不是整份校級快照版本。
 
-[既有 OpenAPI](first-stage-read.openapi.json) 的 Get／ListReportCheck 仍標 NOT_IMPLEMENTED，`currentResponse` 的 object 暫存欄位尚未完成 HTTP schema。接合 HTTP 時須依上述已綁定審查契約改為歷史資源參照，不直接序列化此 Application 型別或宣稱現有 OpenAPI 已涵蓋本輪。WI-07-0025 已對照既有 ReportConfigResource.From：section 對應 Config.Stage，本查詢限定 first；它不是報表群組。HTTP 接合可沿用此映射，List 的群組／表冊排序及 allowedActions 仍須對應其實際能力，不臆造寫權。
+[OpenAPI](first-stage-read.openapi.json) v0.4.0 已將 GetReportCheck 標為 IMPLEMENTED_CANDIDATE，ListReportChecks 仍為 NOT_IMPLEMENTED。WI-07-0026 使用明確 HTTP DTO，currentResponse 依既有審查契約回歷史資源參照；section 沿用 Config.Stage／first 映射，並非報表群組。allowedActions 只回目前已實作的 GetReportCheck 提示；List 群組／表冊排序及寫入能力仍待後續接合。
 
 ## 時效、失敗與證據
 
@@ -47,4 +47,4 @@ Close 與期程截止不抹除既有完成，也不將未完成自動補完成�
 
 區分 InvalidRequest、Denied、AccessUnavailable、NotFound、PersistenceUnavailable 與 DataUnavailable；失敗不附資源。只有既有 `VerificationPersistenceUnavailableException` 轉為儲存不可用，來源或程式未分類錯誤不吞掉。
 
-[本輪證據](../../../external/as-is-candidates/verification/implementation-evidence/WI-07-0024.json) 記錄有效 RED、一般建置／測試及既有 SQL 回歸。個別查詢的 SQL 一致性另見 [WI-07-0025](report-check-sql.md)；產品路由、正式 IdentityServer／資料來源、獨立複核及業務驗收均未完成。
+[本輪證據](../../../external/as-is-candidates/verification/implementation-evidence/WI-07-0024.json) 記錄有效 RED、一般建置／測試及既有 SQL 回歸。個別查詢的 SQL 一致性另見 [WI-07-0025](report-check-sql.md)；產品 Get 路由另見 [WI-07-0026](report-check-http.md)；正式 IdentityServer／資料來源、獨立複核及業務驗收均未完成。

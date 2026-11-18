@@ -13,7 +13,8 @@ internal sealed class SchoolProgressOptions
     public int MaximumSnapshotAgeSeconds { get; set; }
     public bool IsValid() => Mode == "Unconfigured" || Mode == "Enabled" && MaximumSnapshotAgeSeconds > 0;
 }
-public sealed record SchoolProgressRuntime(SchoolProgressReadService? Service, SchoolProgressListService? ListService = null);
+public sealed record SchoolProgressRuntime(SchoolProgressReadService? Service, SchoolProgressListService? ListService = null,
+    ReportCheckReadService? CheckService = null);
 internal static class SchoolProgressRegistration
 {
     public static IServiceCollection AddSchoolProgress(this IServiceCollection services)
@@ -33,7 +34,8 @@ internal static class SchoolProgressRegistration
                 provider.GetRequiredService<ISchoolProgressListRepository>(),
                 new AesPageTokenCodec(Convert.FromBase64String(pagination.TokenKeyBase64)),
                 new(pagination.DefaultPageSize, pagination.MaximumPageSize, TimeSpan.FromSeconds(pagination.TokenLifetimeSeconds)), freshness, clock);
-            return new(new(authorizer, provider.GetRequiredService<ISchoolProgressReadRepository>(), freshness, clock), list);
+            return new(new(authorizer, provider.GetRequiredService<ISchoolProgressReadRepository>(), freshness, clock), list,
+                new(authorizer, provider.GetRequiredService<IReportCheckReadRepository>(), freshness, clock));
         });
         return services;
     }

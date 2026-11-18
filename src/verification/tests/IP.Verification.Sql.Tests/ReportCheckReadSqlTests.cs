@@ -9,7 +9,7 @@ using Microsoft.Data.SqlClient;
 
 namespace IP.Verification.Sql.Tests;
 
-public sealed class ReportCheckReadSqlTests
+public sealed partial class ReportCheckReadSqlTests
 {
     [Fact]
     public async Task Real_snapshot_contains_complete_applicability_and_exact_current_history_without_signature_lookup()
