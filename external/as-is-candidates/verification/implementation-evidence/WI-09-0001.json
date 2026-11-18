@@ -1,0 +1,788 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-09-0001",
+  "recorded_at": "2026-11-18T08:31:34.700580+00:00",
+  "evidence_level": "PURE_APPLICATION_RECOVERY_POLICY_WITH_SYNTHETIC_JOURNAL_AND_RECONCILIATION",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/batch-respond-recovery.md",
+      "sha256": "d5507ebe0276528ad131e10995ff78036dbaa1a76bbfbfd9cff635972c7f5f7c"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Persistence/BatchRespondJournal.cs",
+      "sha256": "612ef3807ff11f6be0a8576490677dcd43cf5b1e4040a36735dce89bb1333f34"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/BatchRespondRecoveryPolicy.cs",
+      "sha256": "5f70726fb747c0a31c085ab92bde9347a624145ffe471164eda7cfe60fbf0d7e"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondRecoveryTests.cs",
+      "sha256": "a6ea55a0ad1c739771b4a3f77eaa6c7cefcaba18a7607d3d3205a5f35e86a2ec"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Contracts/VerificationOperationName.cs",
+      "sha256": "f8b362da5cebadf1e3d5773255ce79ba0e0a2a2d54e1dd19d3d36b8e8bfc9909"
+    }
+  ],
+  "document_checks": {
+    "status": "PASS",
+    "bound_specification_hashes": 8,
+    "local_markdown_links": 5,
+    "work_item_ids_dependencies_unchanged": true,
+    "existing_openapi_documents": {
+      "status": "PASS",
+      "scope": "OPENAPI_DOCUMENT_ONLY",
+      "documents": [
+        {
+          "document": "check-response-history.openapi.json",
+          "operations": [
+            "GetCheckResponse",
+            "ListCheckResponses"
+          ]
+        },
+        {
+          "document": "first-stage-read.openapi.json",
+          "operations": [
+            "ListSchoolVerifications",
+            "GetSchoolVerification",
+            "ListReportChecks",
+            "GetReportCheck"
+          ]
+        },
+        {
+          "document": "initial-school-assignment.openapi.json",
+          "operations": [
+            "InitializeSchoolVerifications"
+          ]
+        },
+        {
+          "document": "report-check-commands.openapi.json",
+          "operations": [
+            "RespondReportCheck",
+            "WithdrawReportCheck"
+          ]
+        },
+        {
+          "document": "report-config-close.openapi.json",
+          "operations": [
+            "CloseReportConfig",
+            "GetReportConfig",
+            "UpdateReportConfig",
+            "CreateReportConfig",
+            "ListReportConfigs"
+          ]
+        },
+        {
+          "document": "stage.openapi.json",
+          "operations": [
+            "CreateVerificationStage",
+            "ListVerificationStages",
+            "GetVerificationStage"
+          ]
+        }
+      ],
+      "business_acceptance": "NOT_RUN"
+    },
+    "schema_v1_to_v8_unchanged": true
+  },
+  "general_red": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --no-build --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi09-0001-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 1559,
+      "executed": 1559,
+      "passed": 1535,
+      "failed": 24,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "failed_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.All_failed_is_normal_completion_and_never_retries_previous_failure(failure: DataRevisionConflict)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Valid\nActual:   JournalCorrupt"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.All_failed_is_normal_completion_and_never_retries_previous_failure(failure: PeriodNotOpen)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Valid\nActual:   JournalCorrupt"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Confirmed_failed_attempt_is_terminal_while_other_items_can_continue",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Valid\nActual:   JournalCorrupt"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Fenced_proof_of_no_commit_returns_only_that_attempt_to_pending_for_current_validation",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Valid\nActual:   JournalCorrupt"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Large_original_revision_is_preserved_without_arithmetic_or_reopening_terminal_work",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Valid\nActual:   JournalCorrupt"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.New_batch_runs_exact_selected_indices_in_original_order_and_preserves_input",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Valid\nActual:   JournalCorrupt"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.All_failed_is_normal_completion_and_never_retries_previous_failure(failure: InvalidRequest)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Valid\nActual:   JournalCorrupt"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.All_failed_is_normal_completion_and_never_retries_previous_failure(failure: DataUnavailable)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Valid\nActual:   JournalCorrupt"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.All_failed_is_normal_completion_and_never_retries_previous_failure(failure: VersionConflict)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Valid\nActual:   JournalCorrupt"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.All_failed_is_normal_completion_and_never_retries_previous_failure(failure: ReportClosed)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Valid\nActual:   JournalCorrupt"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Historical_replay_can_have_old_legacy_key_but_same_authenticated_issuer_and_subject",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Valid\nActual:   JournalCorrupt"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Per_item_invalid_fields_stay_in_accepted_journal_for_individual_failure_not_whole_batch_rejection",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Valid\nActual:   JournalCorrupt"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Committed_attempt_restores_original_receipt_without_replaying_even_if_receipt_cache_expired",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Valid\nActual:   JournalCorrupt"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Missing_or_explicit_unknown_evidence_holds_only_running_item_and_does_not_fake_failure(explicitUnknown: True)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Valid\nActual:   JournalCorrupt"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.All_failed_is_normal_completion_and_never_retries_previous_failure(failure: Denied)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Valid\nActual:   JournalCorrupt"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.All_failed_is_normal_completion_and_never_retries_previous_failure(failure: AccessUnavailable)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Valid\nActual:   JournalCorrupt"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.All_failed_is_normal_completion_and_never_retries_previous_failure(failure: NotFound)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Valid\nActual:   JournalCorrupt"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Missing_or_explicit_unknown_evidence_holds_only_running_item_and_does_not_fake_failure(explicitUnknown: False)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Valid\nActual:   JournalCorrupt"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.All_failed_is_normal_completion_and_never_retries_previous_failure(failure: StorageRolledBack)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Valid\nActual:   JournalCorrupt"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.All_failed_is_normal_completion_and_never_retries_previous_failure(failure: PeriodClosed)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Valid\nActual:   JournalCorrupt"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Confirmed_success_remains_historical_after_later_withdrawal_and_only_pending_revalidates",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Valid\nActual:   JournalCorrupt"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.All_failed_is_normal_completion_and_never_retries_previous_failure(failure: PostUploadPolicyRequired)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Valid\nActual:   JournalCorrupt"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Ten_selected_checks_recover_nine_success_one_failure_at_original_index_without_reexecution",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Valid\nActual:   JournalCorrupt"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.All_failed_is_normal_completion_and_never_retries_previous_failure(failure: RequestIdReused)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Valid\nActual:   JournalCorrupt"
+      }
+    ],
+    "reason": "Fail-closed stub returns JournalCorrupt;24 expected valid recovery behaviors fail assertions. Existing1480 and55 new corrupt-input refusals pass. Compilation succeeded before RED."
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "general_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --no-build --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi09-0001-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 1559,
+      "executed": 1559,
+      "passed": 1559,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Inconsistent_item_states_are_not_silently_repaired(fault: \"failed-no-error\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Invalid_success_receipt_blocks_whole_recovery_for_durable_and_reconciled_success(fault: \"config\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.All_failed_is_normal_completion_and_never_retries_previous_failure(failure: ReportClosed)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Per_item_invalid_fields_stay_in_accepted_journal_for_individual_failure_not_whole_batch_rejection",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.All_failed_is_normal_completion_and_never_retries_previous_failure(failure: StorageRolledBack)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Invalid_success_receipt_blocks_whole_recovery_for_durable_and_reconciled_success(fault: \"format\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Structural_corruption_stops_whole_batch_and_returns_no_execution_plan(fault: \"duplicate\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Invalid_success_receipt_blocks_whole_recovery_for_durable_and_reconciled_success(fault: \"actor\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Structural_corruption_stops_whole_batch_and_returns_no_execution_plan(fault: \"empty\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Invalid_success_receipt_blocks_whole_recovery_for_durable_and_reconciled_success(fault: \"revision\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Inconsistent_item_states_are_not_silently_repaired(fault: \"succeeded-attempt\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Committed_attempt_restores_original_receipt_without_replaying_even_if_receipt_cache_expired",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Invalid_success_receipt_blocks_whole_recovery_for_durable_and_reconciled_success(fault: \"unchanged-etag\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Structural_corruption_stops_whole_batch_and_returns_no_execution_plan(fault: \"count\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.All_failed_is_normal_completion_and_never_retries_previous_failure(failure: DataUnavailable)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Invalid_success_receipt_blocks_whole_recovery_for_durable_and_reconciled_success(fault: \"time\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Large_original_revision_is_preserved_without_arithmetic_or_reopening_terminal_work",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Invalid_success_receipt_blocks_whole_recovery_for_durable_and_reconciled_success(fault: \"operation\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.All_failed_is_normal_completion_and_never_retries_previous_failure(failure: Denied)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Inconsistent_item_states_are_not_silently_repaired(fault: \"running-empty-attempt\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Invalid_success_receipt_blocks_whole_recovery_for_durable_and_reconciled_success(fault: \"pointer\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.All_failed_is_normal_completion_and_never_retries_previous_failure(failure: NotFound)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Reconciliation_must_match_exact_operation_index_and_attempt_and_valid_outcome(fault: \"other-attempt\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Reconciliation_must_match_exact_operation_index_and_attempt_and_valid_outcome(fault: \"not-committed-receipt\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Structural_corruption_stops_whole_batch_and_returns_no_execution_plan(fault: \"null-journal\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Confirmed_success_remains_historical_after_later_withdrawal_and_only_pending_revalidates",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Invalid_success_receipt_blocks_whole_recovery_for_durable_and_reconciled_success(fault: \"key\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Invalid_success_receipt_blocks_whole_recovery_for_durable_and_reconciled_success(fault: \"data\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Inconsistent_item_states_are_not_silently_repaired(fault: \"pending-attempt\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Reconciliation_must_match_exact_operation_index_and_attempt_and_valid_outcome(fault: \"unknown-failure\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Structural_corruption_stops_whole_batch_and_returns_no_execution_plan(fault: \"batch-request-id\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Structural_corruption_stops_whole_batch_and_returns_no_execution_plan(fault: \"withdraw\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Inconsistent_item_states_are_not_silently_repaired(fault: \"pending-success\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.All_failed_is_normal_completion_and_never_retries_previous_failure(failure: PeriodClosed)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Structural_corruption_stops_whole_batch_and_returns_no_execution_plan(fault: \"null-item\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Reconciliation_must_match_exact_operation_index_and_attempt_and_valid_outcome(fault: \"committed-no-receipt\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Invalid_success_receipt_blocks_whole_recovery_for_durable_and_reconciled_success(fault: \"requirement\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Structural_corruption_stops_whole_batch_and_returns_no_execution_plan(fault: \"actor\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Reconciliation_must_match_exact_operation_index_and_attempt_and_valid_outcome(fault: \"other-index\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.All_failed_is_normal_completion_and_never_retries_previous_failure(failure: RequestIdReused)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Structural_corruption_stops_whole_batch_and_returns_no_execution_plan(fault: \"null-request\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.All_failed_is_normal_completion_and_never_retries_previous_failure(failure: DataRevisionConflict)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Reconciliation_must_match_exact_operation_index_and_attempt_and_valid_outcome(fault: \"not-running\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Structural_corruption_stops_whole_batch_and_returns_no_execution_plan(fault: \"revision\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Confirmed_failed_attempt_is_terminal_while_other_items_can_continue",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Structural_corruption_stops_whole_batch_and_returns_no_execution_plan(fault: \"cross-school\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Missing_or_explicit_unknown_evidence_holds_only_running_item_and_does_not_fake_failure(explicitUnknown: False)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Structural_corruption_stops_whole_batch_and_returns_no_execution_plan(fault: \"index\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Structural_corruption_stops_whole_batch_and_returns_no_execution_plan(fault: \"version\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Inconsistent_item_states_are_not_silently_repaired(fault: \"succeeded-failure\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Structural_corruption_stops_whole_batch_and_returns_no_execution_plan(fault: \"null-command\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Reconciliation_must_match_exact_operation_index_and_attempt_and_valid_outcome(fault: \"other-operation\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.All_failed_is_normal_completion_and_never_retries_previous_failure(failure: InvalidRequest)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Reconciliation_must_match_exact_operation_index_and_attempt_and_valid_outcome(fault: \"null\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Inconsistent_item_states_are_not_silently_repaired(fault: \"failed-success\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Inconsistent_item_states_are_not_silently_repaired(fault: \"failed-unknown-error\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Inconsistent_item_states_are_not_silently_repaired(fault: \"running-no-attempt\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Missing_or_explicit_unknown_evidence_holds_only_running_item_and_does_not_fake_failure(explicitUnknown: True)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.New_batch_runs_exact_selected_indices_in_original_order_and_preserves_input",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.All_failed_is_normal_completion_and_never_retries_previous_failure(failure: PeriodNotOpen)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Reconciliation_must_match_exact_operation_index_and_attempt_and_valid_outcome(fault: \"duplicate\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Reconciliation_must_match_exact_operation_index_and_attempt_and_valid_outcome(fault: \"unknown-outcome\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.All_failed_is_normal_completion_and_never_retries_previous_failure(failure: PostUploadPolicyRequired)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Historical_replay_can_have_old_legacy_key_but_same_authenticated_issuer_and_subject",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Inconsistent_item_states_are_not_silently_repaired(fault: \"succeeded-no-result\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.All_failed_is_normal_completion_and_never_retries_previous_failure(failure: VersionConflict)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Invalid_success_receipt_blocks_whole_recovery_for_durable_and_reconciled_success(fault: \"name\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Inconsistent_item_states_are_not_silently_repaired(fault: \"pending-failure\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Invalid_success_receipt_blocks_whole_recovery_for_durable_and_reconciled_success(fault: \"state\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Structural_corruption_stops_whole_batch_and_returns_no_execution_plan(fault: \"name\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Reconciliation_must_match_exact_operation_index_and_attempt_and_valid_outcome(fault: \"failed-no-error\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.All_failed_is_normal_completion_and_never_retries_previous_failure(failure: AccessUnavailable)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Structural_corruption_stops_whole_batch_and_returns_no_execution_plan(fault: \"operation\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Inconsistent_item_states_are_not_silently_repaired(fault: \"unknown-state\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Invalid_success_receipt_blocks_whole_recovery_for_durable_and_reconciled_success(fault: \"etag\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Fenced_proof_of_no_commit_returns_only_that_attempt_to_pending_for_current_validation",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Ten_selected_checks_recover_nine_success_one_failure_at_original_index_without_reexecution",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Structural_corruption_stops_whole_batch_and_returns_no_execution_plan(fault: \"parent\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.BatchRespondRecoveryTests.Inconsistent_item_states_are_not_silently_repaired(fault: \"running-success\")",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ],
+    "assertions": [
+      "Ten selected items yield nine historical successes and one failed original index3, pending0 and no reexecution; all failed also normally completes.",
+      "Successful item remains historical and never enters execution plan even when current table model is withdrawn; pending items require fresh authorization/time/version validation.",
+      "Running committed evidence restores original receipt, failed evidence preserves terminal failure, positive no-commit evidence requeues only that index, missing/unknown evidence holds that item without faking failure.",
+      "Evidence must match operation/index/attempt; duplicate or mismatched evidence, malformed receipt, invalid state payload and journal structure reject whole plan without mutating input.",
+      "Per-item invalid command fields remain individually rejectable rather than invalidating whole accepted structure; original actor issuer/subject and old legacy key receipt semantics retained.",
+      "Output preserves original order, read-only collections, original receipt versions and ExpectedRevision. No clock/current-state/auth dependency is smuggled into pure planning."
+    ]
+  },
+  "sql_regression": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi09-0001-sql-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 639,
+      "executed": 639,
+      "passed": 639,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "scope": "Existing639 regression only; no batch journal persistence or crash recovery implemented this round."
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "AuditEvent": 0,
+      "CheckResponseHistory": 0,
+      "IdempotencyRecord": 0,
+      "PeriodSchoolRoster": 0,
+      "PeriodSchoolRosterMember": 0,
+      "PeriodSchoolRosterRevision": 0,
+      "ReportCheck": 0,
+      "ReportConfig": 0,
+      "SchemaMigration": 8,
+      "SchoolApplicabilityMember": 0,
+      "SchoolApplicabilityRevision": 0,
+      "SchoolSignatureEvidence": 0,
+      "SchoolVerification": 0,
+      "VerificationStage": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      },
+      {
+        "version": 5,
+        "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+        "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+      },
+      {
+        "version": 6,
+        "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+        "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+      },
+      {
+        "version": 7,
+        "script_sha256": "E6E066BC86C013C9FF0205733B381CC34A9AF5FBA9D537B18056F09A5992CFCB",
+        "schema_sha256": "9337E5FA8B9DEDDB20EFA64FA484E8943D987A2E4ABBE04FB93D494571356390"
+      },
+      {
+        "version": 8,
+        "script_sha256": "F55EE80067ACBA43E48B709ECF6E7054101BC4D2CD74CDDDB6EAAD8EB1BD902A",
+        "schema_sha256": "2044DA4D64D7237035B0BD1CE0B6CA786DCAB504140E7AFDBD929E90B2149CB0"
+      }
+    ]
+  },
+  "design_sources": [
+    {
+      "url": "https://google.aip.dev/151",
+      "checked_on": "2026-11-18"
+    },
+    {
+      "url": "https://google.aip.dev/193",
+      "checked_on": "2026-11-18"
+    }
+  ],
+  "limitations": [
+    "本輪只驗純恢復判定與內部帳本模型，資料／對帳證據為合成；未新增批次SQL／HTTP或假稱AC08／24／25通過。",
+    "79項新增測試中24項先有效行為RED；55項損毀拒絕沿用預設拒絕的stub先PASS，不宣稱全部先RED。",
+    "成功後撤回的保留是純模型情境；真正批次提交、撤回及程序中斷競爭待SQL／入口驗收。",
+    "NotCommitted必須由後續受控repository證明無效果且無存活寫入者；本輪不驗證這項外部證據為真，也不能用缺receipt推定。",
+    "受理／冪等、Operation與逐筆SQL帳本、當前授權及截止逐筆重驗、執行器、標準Operation查詢、HTTP及保留政策接合仍未完成。",
+    "上游WI-08正式IdentityServer／授權來源及核章後整合仍PARTIAL；WI-09正式與獨立驗收NOT_RUN。",
+    "SQL639為既有功能回歸，不是新批次持久帳本的證據；schema v8不變，現行DB未存取，未push。"
+  ],
+  "batch_policy_validation": "PASS_SYNTHETIC_POLICY",
+  "batch_sql_and_http": "NOT_RUN",
+  "batch_process_crash_recovery": "NOT_RUN",
+  "formal_identityserver_and_sources": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_accessed": false,
+  "push_performed": false
+}
