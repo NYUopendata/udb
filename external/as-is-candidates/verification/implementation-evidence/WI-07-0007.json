@@ -1,0 +1,712 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-07-0007",
+  "recorded_at": "2026-11-18T01:19:00.589402+00:00",
+  "evidence_level": "APPLICATION_WITH_SYNTHETIC_GRANT_CATALOG_REPOSITORY",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/initial-stage.md",
+      "sha256": "ed63b31d28b042b49cbc63f3dbf2466c1ea7863a68d5aa78f0d3950c9174cf84"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Contracts/VerificationStageName.cs",
+      "sha256": "9cf1953baacecd167b15c4ee0b8bda8aa99018ea3ed6b631bb52540fa9600dab"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Authorization/AccessModels.cs",
+      "sha256": "412473507e41452a53c748112c560d840a745cd74c77b697068677a91f1e131c"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Authorization/VerificationTarget.cs",
+      "sha256": "3a48dd0e64dfcc5d9515deb17a492f528f005ed8e44ca02fbebf302c3b944e04"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Authorization/ResourceAuthorizer.cs",
+      "sha256": "28a0b510c12e4d4c91d853f51a3347e2f36ec98e5aa4fb5834415185927d698e"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Catalog/PeriodCatalog.cs",
+      "sha256": "6cc82c9c914344b507797856d626f035d693901b2a423a00093f80007456e2f6"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Persistence/StageConfiguration.cs",
+      "sha256": "54c97eefa0b85f362f2817932bdc100027f794f5ce5934e503bd5c96befa989b"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/StageConfigurationService.cs",
+      "sha256": "b340b062039581a8b436375f201f9bd10067c890682770df1fd2a9934c54c2d3"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/StageConfigurationTests.cs",
+      "sha256": "58f76c479acdaf0e40eca2e549898a3c05a8f12625a97a3b4e07623079f3fb48"
+    },
+    {
+      "path": "src/verification/README.md",
+      "sha256": "5203967114bf366d13511d27d5c8009d9a824bb03e56bfcf2ae729185799c356"
+    }
+  ],
+  "legacy_source_observations": [
+    {
+      "path": "IP_Web.DataAccess.IP/SYS_B_PERIOD.cs",
+      "sha256": "ae4e95574e00b9acd5372845d4d2ceb20c0c85fb7e0bf586dd0243e4067dc72a",
+      "scope": "static observation only; see initial-stage.md"
+    },
+    {
+      "path": "IP_Web.DataAccess.IP/QA_OPENDATA_STAT_FORM.cs",
+      "sha256": "e9d8c101ae3a44cf69f7a573ca52ea1156683f5eca20d772711df8b56a5a192b",
+      "scope": "static observation only; see initial-stage.md"
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatFormController.cs",
+      "sha256": "12ac5866897b51bdc593645778c3954f56fcbcbd92db30ea03f9391387ac9eb1",
+      "scope": "static observation only; see initial-stage.md"
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpendataStatAuditSignatureController.cs",
+      "sha256": "027f4cce7e04db688cc08d7535fc50b0bf0d992b8fc8374a1dacd3df3f008a0b",
+      "scope": "static observation only; see initial-stage.md"
+    },
+    {
+      "path": "slnOpenInfo/ActionFilter/ActionTimeAttribute.cs",
+      "sha256": "bba9dea3dad159eed35e5dcbbd863e5b2c3d02b7e2d98074da0dad504151e5d6",
+      "scope": "static observation only; see initial-stage.md"
+    },
+    {
+      "path": "external/as-is-candidates/verification/interfaces/content-storage-notification.md",
+      "sha256": "268a155bc7e48006bfe988ec544e26d97d9cf9f117220a4ff79e3567af0539b0",
+      "scope": "static observation only; see initial-stage.md"
+    }
+  ],
+  "document_checks": {
+    "bound_specification_hashes": 8,
+    "plan_dependencies_unchanged": true,
+    "local_markdown_links": 18,
+    "schema_and_openapi_unchanged": true,
+    "result": "PASS"
+  },
+  "red": {
+    "command": "dotnet test src/verification/Verification.slnx --nologo --filter FullyQualifiedName~StageConfigurationTests",
+    "exit_code": 1,
+    "results": {
+      "counters": {
+        "total": 52,
+        "executed": 52,
+        "passed": 8,
+        "failed": 44,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "cases": [
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Catalog_binding_and_eligibility_are_required_for_new_policy(variant: \"wrong-period\", expected: CatalogUnavailable)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Get_requires_exact_read_assignment_and_school_cannot_read_internal_stage(role: DataProvider, stage: \"first\", allowed: True)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Get_requires_exact_read_assignment_and_school_cannot_read_internal_stage(role: School, stage: \"second\", allowed: False)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Storage_unavailable_is_typed_and_never_fabricates_policy(point: \"receipt\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Create_denial_precedes_catalog_receipt_and_write(variant: \"other-period\", expected: Denied)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Invalid_policy_never_reaches_catalog_or_repository(variant: \"parent\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Catalog_binding_and_eligibility_are_required_for_new_policy(variant: \"no-revision\", expected: CatalogUnavailable)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Broken_repository_contract_is_never_a_success(variant: \"wrong-result\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Receipt_is_resolved_after_current_auth_before_catalog(status: Replayed, expected: Success)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Authorized_missing_read_returns_not_found_without_catalog_or_write",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Fixed_stage_names_are_canonical(name: \"verificationPeriods/P115/stages/first\", valid: False)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Invalid_policy_never_reaches_catalog_or_repository(variant: \"case\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Create_denial_precedes_catalog_receipt_and_write(variant: \"read-only\", expected: Denied)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Initial_policy_uses_explicit_instants_and_trusted_actor_and_period_revision(stage: \"second\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Fixed_stage_names_are_canonical(name: \"verificationPeriods/p115/stages/first/extra\", valid: False)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Existing_policy_is_not_overwritten_and_conflict_requires_read_capability(canRead: False, expected: Denied)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Invalid_policy_never_reaches_catalog_or_repository(variant: \"third\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Broken_repository_contract_is_never_a_success(variant: \"missing-result\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Read_denial_never_discloses_missing_policy(variant: \"ambiguous-school\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Existing_policy_is_not_overwritten_and_conflict_requires_read_capability(canRead: True, expected: AlreadyExists)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Invalid_policy_never_reaches_catalog_or_repository(variant: \"path\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Fixed_stage_names_are_canonical(name: \"verificationPeriods/p115/stages/second\", valid: True)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Cancellation_does_not_create_or_become_success",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Create_denial_precedes_catalog_receipt_and_write(variant: \"school\", expected: Denied)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Invalid_policy_never_reaches_catalog_or_repository(variant: \"equal\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Storage_unavailable_is_typed_and_never_fabricates_policy(point: \"create\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Receipt_is_resolved_after_current_auth_before_catalog(status: RequestIdReused, expected: RequestIdReused)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Read_denial_never_discloses_missing_policy(variant: \"create-only\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Get_requires_exact_read_assignment_and_school_cannot_read_internal_stage(role: Workgroup, stage: \"second\", allowed: True)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Fixed_stage_names_are_canonical(name: \"verificationPeriods/p115/stages/First\", valid: False)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Catalog_binding_and_eligibility_are_required_for_new_policy(variant: \"inactive\", expected: CatalogIneligible)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Fixed_stage_names_are_canonical(name: \"verificationPeriods/p115/stages/%66irst\", valid: False)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Invalid_policy_never_reaches_catalog_or_repository(variant: \"same-instant-offset\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Invalid_policy_never_reaches_catalog_or_repository(variant: \"reversed\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Create_denial_precedes_catalog_receipt_and_write(variant: \"unavailable\", expected: AccessUnavailable)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Create_denial_precedes_catalog_receipt_and_write(variant: \"inactive\", expected: Denied)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Read_denial_never_discloses_missing_policy(variant: \"other-stage\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Get_requires_exact_read_assignment_and_school_cannot_read_internal_stage(role: School, stage: \"first\", allowed: True)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Create_denial_precedes_catalog_receipt_and_write(variant: \"actor-mismatch\", expected: Denied)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Fixed_stage_names_are_canonical(name: \"verificationPeriods/p115/stages/first\", valid: True)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Create_denial_precedes_catalog_receipt_and_write(variant: \"none\", expected: Denied)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Unconfigured_period_catalog_refuses_to_infer_dates_or_eligibility",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Catalog_binding_and_eligibility_are_required_for_new_policy(variant: \"unavailable\", expected: CatalogUnavailable)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Get_requires_exact_read_assignment_and_school_cannot_read_internal_stage(role: SystemAdministrator, stage: \"second\", allowed: True)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Initial_policy_uses_explicit_instants_and_trusted_actor_and_period_revision(stage: \"first\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Read_denial_never_discloses_missing_policy(variant: \"no-school\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Fixed_stage_names_are_canonical(name: \"verificationPeriods/p115/stages/third\", valid: False)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Catalog_binding_and_eligibility_are_required_for_new_policy(variant: \"missing\", expected: CatalogNotFound)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Read_denial_never_discloses_missing_policy(variant: \"other-period\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Broken_repository_contract_is_never_a_success(variant: \"invalid-receipt-status\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Invalid_policy_never_reaches_catalog_or_repository(variant: \"request-id\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Storage_unavailable_is_typed_and_never_fabricates_policy(point: \"read\")",
+          "outcome": "Failed"
+        }
+      ]
+    },
+    "reason": "44個用例在可編譯stub下因NotImplementedException失敗，非建置環境失敗。"
+  },
+  "review_found_regression": {
+    "command": "dotnet test src/verification/Verification.slnx --nologo --filter FullyQualifiedName~Read_denial_never_discloses_missing_policy",
+    "exit_code": 1,
+    "results": {
+      "counters": {
+        "total": 6,
+        "executed": 6,
+        "passed": 5,
+        "failed": 1,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "cases": [
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Read_denial_never_discloses_missing_policy(variant: \"no-school\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Read_denial_never_discloses_missing_policy(variant: \"ambiguous-school\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Read_denial_never_discloses_missing_policy(variant: \"school-path\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Read_denial_never_discloses_missing_policy(variant: \"other-period\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Read_denial_never_discloses_missing_policy(variant: \"create-only\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageConfigurationTests.Read_denial_never_discloses_missing_policy(variant: \"other-stage\")",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    "cause": "學校對照錯含reportChecks子路徑時既有parser仍辨識為合法資源；新增Stage判斷須要求校期資源本身。",
+    "fix": "School映射解析成功之外要求Check為null，拒絕子資源。"
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "application_green": {
+    "command": "dotnet test src/verification/Verification.slnx --no-build --nologo",
+    "exit_code": 0,
+    "counters": {
+      "total": 333,
+      "executed": 333,
+      "passed": 333,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Invalid_get_target_does_not_query_access_or_storage(name: \"verificationPeriods/p115\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Get_requires_exact_read_assignment_and_school_cannot_read_internal_stage(role: SystemAdministrator, stage: \"second\", allowed: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Repository_cannot_substitute_different_policy_in_success_receipt",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Catalog_binding_and_eligibility_are_required_for_new_policy(variant: \"unavailable\", expected: CatalogUnavailable)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Management_is_an_explicit_capability_not_an_administrator_role_requirement(role: Workgroup)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Fixed_stage_names_are_canonical(name: \"verificationPeriods/p115/stages/third\", valid: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Receipt_is_resolved_after_current_auth_before_catalog(status: Replayed, expected: Success)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Create_denial_precedes_catalog_receipt_and_write(variant: \"unavailable\", expected: AccessUnavailable)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Receipt_is_resolved_after_current_auth_before_catalog(status: RequestIdReused, expected: RequestIdReused)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Read_denial_never_discloses_missing_policy(variant: \"school-path\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Invalid_policy_never_reaches_catalog_or_repository(variant: \"same-instant-offset\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Invalid_policy_never_reaches_catalog_or_repository(variant: \"parent\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Fixed_stage_names_are_canonical(name: \"verificationPeriods/p115/stages/First\", valid: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Fixed_stage_names_are_canonical(name: \"verificationPeriods/p115/stages/second\", valid: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Get_requires_exact_read_assignment_and_school_cannot_read_internal_stage(role: DataProvider, stage: \"first\", allowed: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Catalog_binding_and_eligibility_are_required_for_new_policy(variant: \"no-revision\", expected: CatalogUnavailable)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Create_denial_precedes_catalog_receipt_and_write(variant: \"read-only\", expected: Denied)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Initial_policy_uses_explicit_instants_and_trusted_actor_and_period_revision(stage: \"second\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Invalid_policy_never_reaches_catalog_or_repository(variant: \"equal\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Invalid_policy_never_reaches_catalog_or_repository(variant: \"third\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Create_denial_precedes_catalog_receipt_and_write(variant: \"inactive\", expected: Denied)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Read_denial_never_discloses_missing_policy(variant: \"ambiguous-school\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Get_requires_exact_read_assignment_and_school_cannot_read_internal_stage(role: Workgroup, stage: \"second\", allowed: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Storage_unavailable_is_typed_and_never_fabricates_policy(point: \"receipt\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Unconfigured_period_catalog_refuses_to_infer_dates_or_eligibility",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Initial_policy_uses_explicit_instants_and_trusted_actor_and_period_revision(stage: \"first\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Read_denial_never_discloses_missing_policy(variant: \"other-stage\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Fixed_stage_names_are_canonical(name: \"verificationPeriods/p115/stages/%66irst\", valid: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Corrupt_read_snapshot_is_not_returned_as_valid_policy(variant: \"no-etag\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Corrupt_read_snapshot_is_not_returned_as_valid_policy(variant: \"equal-times\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Storage_unavailable_is_typed_and_never_fabricates_policy(point: \"create\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Storage_unavailable_is_typed_and_never_fabricates_policy(point: \"read\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Get_requires_exact_read_assignment_and_school_cannot_read_internal_stage(role: School, stage: \"second\", allowed: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Fixed_stage_names_are_canonical(name: \"verificationPeriods/p115/stages/first\", valid: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Fixed_stage_names_are_canonical(name: \"verificationPeriods/p115/stages/first/extra\", valid: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Get_requires_exact_read_assignment_and_school_cannot_read_internal_stage(role: School, stage: \"first\", allowed: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Catalog_binding_and_eligibility_are_required_for_new_policy(variant: \"missing\", expected: CatalogNotFound)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Read_denial_never_discloses_missing_policy(variant: \"other-period\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Management_is_an_explicit_capability_not_an_administrator_role_requirement(role: DataProvider)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Existing_policy_is_not_overwritten_and_conflict_requires_read_capability(canRead: True, expected: AlreadyExists)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Broken_repository_contract_is_never_a_success(variant: \"invalid-receipt-status\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Invalid_policy_never_reaches_catalog_or_repository(variant: \"request-id\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Read_denial_never_discloses_missing_policy(variant: \"no-school\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Create_denial_precedes_catalog_receipt_and_write(variant: \"none\", expected: Denied)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Corrupt_read_snapshot_is_not_returned_as_valid_policy(variant: \"wrong-name\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Create_denial_precedes_catalog_receipt_and_write(variant: \"actor-mismatch\", expected: Denied)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Invalid_get_target_does_not_query_access_or_storage(name: \"verificationPeriods/p115/stages/third\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Invalid_policy_never_reaches_catalog_or_repository(variant: \"path\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Invalid_policy_never_reaches_catalog_or_repository(variant: \"case\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Broken_repository_contract_is_never_a_success(variant: \"wrong-result\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Catalog_binding_and_eligibility_are_required_for_new_policy(variant: \"inactive\", expected: CatalogIneligible)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Existing_policy_is_not_overwritten_and_conflict_requires_read_capability(canRead: False, expected: Denied)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Read_denial_never_discloses_missing_policy(variant: \"create-only\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Fixed_stage_names_are_canonical(name: \"verificationPeriods/P115/stages/first\", valid: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Create_denial_precedes_catalog_receipt_and_write(variant: \"other-period\", expected: Denied)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Cancellation_does_not_create_or_become_success",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Authorized_missing_read_returns_not_found_without_catalog_or_write",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Create_denial_precedes_catalog_receipt_and_write(variant: \"school\", expected: Denied)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Invalid_policy_never_reaches_catalog_or_repository(variant: \"reversed\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Catalog_binding_and_eligibility_are_required_for_new_policy(variant: \"wrong-period\", expected: CatalogUnavailable)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageConfigurationTests.Broken_repository_contract_is_never_a_success(variant: \"missing-result\")",
+        "outcome": "Passed"
+      }
+    ],
+    "scope": "新用例為直接Application合成測試；沒有Stage HTTP/SQL測試。"
+  },
+  "sql_regression": {
+    "command": "python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0007-sql",
+    "exit_code": 0,
+    "counters": {
+      "total": 103,
+      "executed": 103,
+      "passed": 103,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "scope": "既有回報與Create/Get/Close實際隔離SQL回歸；不是新Stage持久化驗收。"
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "SchemaMigration": 3,
+      "SchoolVerification": 0,
+      "ReportCheck": 0,
+      "CheckResponseHistory": 0,
+      "AuditEvent": 0,
+      "IdempotencyRecord": 0,
+      "VerificationStage": 0,
+      "ReportConfig": 0
+    },
+    "temporary_fault_trigger_count": 0
+  },
+  "limitations": [
+    "Stage用例只有Application與替身，尚無Stage SQL Repository、HTTP入口、DI或OpenAPI；不可宣稱已可由API建立期程。",
+    "唯一期程、並行、稽核／收據同交易與故障回滾屬儲存契約，必須在下一輪實際SQL驗證。",
+    "正式期別ID、catalog revision及新鮮度、正式Identity／session／權限adapter仍待接合。",
+    "初始時間由具能力管理者明確輸入；不從legacy年度／學期或寫死通知日期推導，HTTP仍須嚴格拒絕無時區輸入。",
+    "既有日期修改／重開、公開排程、適用集合與核章失效／管理者一併解鎖、設定List／全校進度仍待處理。",
+    "44案有效RED後通過；其餘8個parser／未設定目錄案例一開始已通過。追加8個案例無個別RED；學校對照子路徑再補1件有效RED與修正。",
+    "正式業務驗收及獨立複核NOT_RUN；WI-07仍PARTIAL。"
+  ],
+  "stage_http_acceptance": "NOT_RUN",
+  "stage_sql_acceptance": "NOT_RUN",
+  "formal_identity_acceptance": "NOT_RUN",
+  "formal_catalog_acceptance": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_writes": false,
+  "push_performed": false
+}

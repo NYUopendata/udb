@@ -21,10 +21,21 @@ public sealed class ResourceAuthorizer(IAccessGrantSource source)
             // An operation and its scope must come from the SAME effective assignment.
             if (!grant.Active || !Enum.IsDefined(grant.Role) || grant.Operation != operation ||
                 !string.Equals(grant.ResourceName, target.Name, StringComparison.Ordinal)) continue;
-            if (operation is VerificationOperation.CloseReportConfig or VerificationOperation.ReadReportConfig or VerificationOperation.CreateReportConfig)
+            if (operation is VerificationOperation.CloseReportConfig or VerificationOperation.ReadReportConfig or VerificationOperation.CreateReportConfig or VerificationOperation.CreateVerificationStage)
             {
                 // Management is an explicit capability, not implied by a non-school role.
                 if (grant.Role == BusinessRole.School) continue;
+            }
+            else if (operation == VerificationOperation.ReadVerificationStage)
+            {
+                // A stage grant proves participation; it never grants access to school records.
+                if (grant.Role == BusinessRole.School)
+                {
+                    var schools = snapshot.SchoolIds.Distinct(StringComparer.Ordinal).ToArray();
+                    if (target.Stage != "first" || schools.Length != 1 ||
+                        !IP.Verification.Contracts.VerificationResourceName.TryParse(
+                            $"verificationPeriods/{target.Period}/schoolVerifications/{schools[0]}", out var school) || school!.Check is not null) continue;
+                }
             }
             else if (operation == VerificationOperation.RespondInternalCheck)
             {
