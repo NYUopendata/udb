@@ -10,6 +10,7 @@ builder.Services.AddVerificationIdentity();
 builder.Services.AddVerificationPersistence();
 builder.Services.AddConfigurationLists();
 builder.Services.AddSchoolProgress();
+builder.Services.AddInitialSchoolAssignments();
 builder.Services.AddControllers().ConfigureApiBehaviorOptions(options =>
 {
     options.InvalidModelStateResponseFactory = _ => new BadRequestObjectResult(ApiErrors.InvalidRequest());

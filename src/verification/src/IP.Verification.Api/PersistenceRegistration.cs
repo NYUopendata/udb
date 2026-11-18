@@ -72,6 +72,13 @@ internal static class PersistenceRegistration
                 : new SqlSchoolProgressReadRepository(new(options.ConnectionString, options.ExpectedMachine),
                     provider.GetRequiredService<ISignatureEvidenceVerifier>());
         });
+        services.TryAddScoped<IInitialSchoolAssignmentRepository>(provider =>
+        {
+            var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
+            return options.Mode == "Unconfigured" ? new UnconfiguredInitialSchoolAssignmentRepository()
+                : new SqlInitialSchoolAssignmentRepository(new(options.ConnectionString, options.ExpectedMachine),
+                    TimeSpan.FromSeconds(options.IdempotencyRetentionSeconds));
+        });
         services.TryAddScoped<IPeriodCatalog, UnconfiguredPeriodCatalog>();
         services.AddScoped<StageConfigurationService>();
         services.TryAddScoped<IConfigurationCatalog, UnconfiguredConfigurationCatalog>();
@@ -124,5 +131,13 @@ internal sealed class UnconfiguredSchoolProgressReadRepository : ISchoolProgress
 internal sealed class UnconfiguredSchoolProgressListRepository : ISchoolProgressListRepository
 {
     public Task<SchoolProgressListSnapshot?> ReadAsync(string parent, IReadOnlyList<string> readableSchoolNames, CancellationToken cancellationToken)
+        => throw new VerificationPersistenceUnavailableException();
+}
+
+internal sealed class UnconfiguredInitialSchoolAssignmentRepository : IInitialSchoolAssignmentRepository
+{
+    public Task<InitialSchoolAssignmentResult?> FindReplayAsync(VerificationActor actor, InitializeSchoolAssignments request, CancellationToken cancellationToken)
+        => throw new VerificationPersistenceUnavailableException();
+    public Task<InitialSchoolAssignmentResult> CreateAsync(VerificationActor actor, InitialSchoolAssignmentWrite write, CancellationToken cancellationToken)
         => throw new VerificationPersistenceUnavailableException();
 }

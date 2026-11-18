@@ -63,6 +63,17 @@ internal static class ApiErrors
     public static ApiErrorEnvelope UnboundChecks() => Create(400, "FAILED_PRECONDITION", "UNBOUND_CHECKS",
         "Existing checks require configuration reconciliation before creation.", "既有檢核與設定尚未完成對帳，無法直接建立。");
 
+    public static ApiErrorEnvelope InitialAssignmentUnavailable() => Create(503, "UNAVAILABLE", "INITIAL_ASSIGNMENT_UNAVAILABLE",
+        "Initial school assignments are not available.", "初始學校適用集合服務目前無法使用。");
+    public static ApiErrorEnvelope InitialAssignmentSourceUnavailable() => Create(503, "UNAVAILABLE", "INITIAL_ASSIGNMENT_SOURCE_UNAVAILABLE",
+        "The complete initial assignment source cannot be verified.", "暫時無法確認完整學校名單與適用表冊來源。");
+    public static ApiErrorEnvelope InitialAssignmentsExist() => Create(409, "ALREADY_EXISTS", "INITIAL_ASSIGNMENTS_EXIST",
+        "Existing assignment facts prevent initialization.", "此期別已有檢核資料，無法重新初始化。");
+    public static ApiErrorEnvelope InitialAssignmentConfigurationChanged() => Create(409, "ABORTED", "INITIAL_ASSIGNMENT_CONFIG_CHANGED",
+        "The initial assignment configuration has changed. Retry with a fresh source.", "來源與目前表冊設定不一致，請更新來源後重新操作。");
+    public static ApiErrorEnvelope InitialAssignmentSourceExpired() => Create(409, "ABORTED", "INITIAL_ASSIGNMENT_SOURCE_EXPIRED",
+        "The initialization source expired before commit. Retry with a fresh source.", "初始化來源已超過有效時間，請重新操作以取得新來源。");
+
     public static ApiErrorEnvelope InvalidRequest() => Create(400, "INVALID_ARGUMENT", "REQUEST_INVALID",
         "The request could not be parsed or validated.", "請求格式或欄位驗證失敗。",
         new BadRequestDetail([new FieldViolation("request", "Check the request format and required fields.")]));

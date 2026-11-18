@@ -34,3 +34,7 @@ SchoolVerification 是第一階段投影。Second 由作業小組執行，須使
 從 repository 根目錄建立隔離 Python 環境，安裝 `src/verification/tools/requirements-contract.txt` 後執行 `python src/verification/tools/validate_contract.py`。使用 openapi-spec-validator 0.7.2 驗證文件；不是自己寫規則冒充完整 OpenAPI 驗證。
 
 .NET 建置與測試沿用上層 README。ResourceNameTests 的合法／非法字串由 AIP 及本文件的範圍直接列舉，沒有以受測 parser 產生預期值。解析測試不涵蓋JWT、路由URL解碼、資料庫或HTTP授權。
+
+## 初始完整集合操作
+
+[InitializeSchoolVerifications](initial-school-assignment-http.md) 與[獨立OpenAPI](initial-school-assignment.openapi.json)提供一次整期初始化；使用伺服器來源與期別管理能力，不開放用戶填寫名單、完成或解鎖。此操作不代表四個讀取契約中的ReportCheck入口已完成。

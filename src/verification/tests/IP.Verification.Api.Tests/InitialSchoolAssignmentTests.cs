@@ -5,7 +5,7 @@ using IP.Verification.Application.Persistence;
 
 namespace IP.Verification.Api.Tests;
 
-public sealed class InitialSchoolAssignmentTests
+public sealed partial class InitialSchoolAssignmentTests
 {
     private const string Parent = "verificationPeriods/p115";
     private static readonly VerificationActor Actor = new("https://identity.example.invalid", Guid.NewGuid(), "admin");

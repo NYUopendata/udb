@@ -1,0 +1,325 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Verification first-stage initialization candidate",
+    "version": "0.1.0",
+    "description": "WI-07-0023 product HTTP/DI candidate. Formal IdentityServer, roster mapping/source, signature evidence and independent acceptance are not verified."
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/v1/verificationPeriods/{period}/schoolVerifications:initialize": {
+      "post": {
+        "operationId": "InitializeSchoolVerifications",
+        "x-implementation-status": "IMPLEMENTED_CANDIDATE",
+        "summary": "Initialize the complete first-stage school assignment collection once",
+        "description": "AIP-136 collection custom method. Canonical parent is verificationPeriods/{period}; server resolves complete roster and assignments. Requires exact InitializeSchoolAssignments management capability; School role denied. Existing facts are never overwritten; this is not an applicability-adjustment or unlock operation. Optional requestId is in JSON body, no query parameters accepted. Success is a historical initialization summary, not current progress or signature status.",
+        "parameters": [
+          {
+            "name": "period",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InitializeSchoolVerificationsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Initialized once or original successful request replayed.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InitializeSchoolVerificationsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "REQUEST_INVALID, STAGE_NOT_CONFIGURED or PERIOD_CLOSED; no write.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "IDENTITY_REQUIRED; no authorization/source/storage probe.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "ACCESS_DENIED; exact management scope required.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "INITIAL_ASSIGNMENTS_EXIST, INITIAL_ASSIGNMENT_CONFIG_CHANGED or INITIAL_ASSIGNMENT_SOURCE_EXPIRED. No partial writes.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "IDENTITY_UNAVAILABLE, ACCESS_SOURCE_UNAVAILABLE, INITIAL_ASSIGNMENT_UNAVAILABLE, INITIAL_ASSIGNMENT_SOURCE_UNAVAILABLE or PERSISTENCE_UNAVAILABLE.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR with safe trace identifier; no raw exception.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Existing IdentityServer Udb token and active session; does not grant management capability by itself."
+      }
+    },
+    "schemas": {
+      "InitializeSchoolVerificationsRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "description": "Optional UUIDv4; omitted or null means no retained request replay. Non-null must be exactly36 ASCII characters. Duplicate properties, other body fields and query parameters rejected."
+          }
+        }
+      },
+      "InitializeSchoolVerificationsResponse": {
+        "type": "object",
+        "required": [
+          "initialization"
+        ],
+        "properties": {
+          "initialization": {
+            "$ref": "#/components/schemas/InitializationSummary"
+          }
+        }
+      },
+      "InitializationSummary": {
+        "type": "object",
+        "required": [
+          "parent",
+          "rosterRevision",
+          "schoolCount",
+          "reportCheckCount",
+          "sourceRevision",
+          "createTime",
+          "etag"
+        ],
+        "properties": {
+          "parent": {
+            "type": "string",
+            "pattern": "^verificationPeriods/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+          },
+          "rosterRevision": {
+            "type": "string",
+            "enum": [
+              "1"
+            ],
+            "description": "Original initialization roster revision; serialized int64 string."
+          },
+          "schoolCount": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "reportCheckCount": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)$",
+            "description": "Original total number of pending checks; int64 serialized as string."
+          },
+          "sourceRevision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "createTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Original SQL establishment time normalized to UTC."
+          },
+          "etag": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "description": "Persisted original initialization summary. No completion results, signature existence assertion or school-level personal data."
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer"
+              },
+              "status": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "@type": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "@type"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "code",
+              "status",
+              "message",
+              "details"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      }
+    }
+  },
+  "x-runtime-configuration": {
+    "VerificationInitialization:Mode": "Unconfigured by default; Enabled requires explicit positive MaximumSourceAgeSeconds.",
+    "VerificationPersistence": "Existing guarded IsolatedSql mode and explicit positive IdempotencyRetentionSeconds required for actual writes.",
+    "source": "Default unconfigured adapter rejects new initialization. No legacy query or synthetic roster is registered by product."
+  },
+  "x-reference-sources": [
+    "https://google.aip.dev/136",
+    "https://google.aip.dev/155"
+  ],
+  "x-reference-access-date": "2026-11-18"
+}

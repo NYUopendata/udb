@@ -1,0 +1,587 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-07-0023",
+  "recorded_at": "2026-11-18T04:22:01.601617+00:00",
+  "evidence_level": "PRODUCT_HTTP_DI_TO_REAL_GUARDED_SQL_WITH_SYNTHETIC_IDENTITY_ACCESS_AND_ASSIGNMENT_SOURCE",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/README.md",
+      "sha256": "17b08ee03581a6f3ca2eee9985dfd9617c121b7f40c155ee2ba54819b77e1d00"
+    },
+    {
+      "path": "src/verification/contracts/README.md",
+      "sha256": "8ee3d6e43aac92faea60a860aec2c31383601da323ff4f1a520b15e601538c38"
+    },
+    {
+      "path": "src/verification/contracts/initial-school-assignment-http.md",
+      "sha256": "efebf96ab9f65ad6d21891a7fb671de6501a4097d362cfabca2c491e1c0e7531"
+    },
+    {
+      "path": "src/verification/contracts/initial-school-assignment.openapi.json",
+      "sha256": "c16d1980559075ffc6c2ea67d48896df499f7435db2b30da5ad2a7f14bb70df6"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Program.cs",
+      "sha256": "3c401f65d71e8e72ff0689af3fcad0b6625102a04c701feb966adc8f2a413c26"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/PersistenceRegistration.cs",
+      "sha256": "53ab25adb3436701b9651f425d39c0b30c5b8abecfae4804eedbec45e91a7b5f"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/InitialSchoolAssignmentRegistration.cs",
+      "sha256": "873c44f0cdd03a58c949a6ac47c0aea9c95e88a911ea858b8fff0ffa1c572746"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Controllers/InitialSchoolAssignmentsController.cs",
+      "sha256": "08a1f5921b5d6b60fcd5401914412b02619fda9463becf898d0569db0643816b"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Security/VerificationAccessAttribute.cs",
+      "sha256": "fb7dd6107bb7359d1ebded939df7166aaec3fe249c7da26d8ee64cdf1c3f5c7c"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Transport/ApiErrors.cs",
+      "sha256": "62b10760eec1eb4ae8968b0d10442387ebcd18004e483e713b26d91297d633e8"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs",
+      "sha256": "9ec7ae29bab63078c4f0fb5242a64bbd45b59b82df7bdf9860e6006850820b83"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.Http.cs",
+      "sha256": "02a562cad74537070fef984dfdcbe000eb5b9f36365913fe7b8c3c7179b87f78"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.cs",
+      "sha256": "806c87571fbb9f05b8eeb279b201baad4e3f5e1cca32c9b9f36782bb578a23ff"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.Http.cs",
+      "sha256": "587f4637b1bfa8890e71deaccc54dd87df8e17977e5a30d693eb6df2be309104"
+    }
+  ],
+  "document_checks": {
+    "result": "PASS",
+    "bound_specification_hashes": 8,
+    "local_markdown_links": 40,
+    "work_items_and_dependencies_unchanged": true,
+    "schema_v1_to_v6_unchanged": true,
+    "openapi_document_validation": {
+      "status": "PASS",
+      "scope": "OPENAPI_DOCUMENT_ONLY",
+      "documents": [
+        {
+          "document": "first-stage-read.openapi.json",
+          "operations": [
+            "ListSchoolVerifications",
+            "GetSchoolVerification",
+            "ListReportChecks",
+            "GetReportCheck"
+          ]
+        },
+        {
+          "document": "initial-school-assignment.openapi.json",
+          "operations": [
+            "InitializeSchoolVerifications"
+          ]
+        },
+        {
+          "document": "report-config-close.openapi.json",
+          "operations": [
+            "CloseReportConfig",
+            "GetReportConfig",
+            "CreateReportConfig",
+            "ListReportConfigs"
+          ]
+        },
+        {
+          "document": "stage.openapi.json",
+          "operations": [
+            "CreateVerificationStage",
+            "ListVerificationStages",
+            "GetVerificationStage"
+          ]
+        }
+      ],
+      "business_acceptance": "NOT_RUN"
+    }
+  },
+  "reference_sources": [
+    {
+      "url": "https://google.aip.dev/136",
+      "accessed_on": "2026-11-18",
+      "scope": "Collection custom POST, parent route and initialize verb."
+    },
+    {
+      "url": "https://google.aip.dev/155",
+      "accessed_on": "2026-11-18",
+      "scope": "Optional requestId, documented UUIDv4 format, replay original successful response within configured retention."
+    }
+  ],
+  "api_red": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi07-0023-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 761,
+      "executed": 761,
+      "passed": 717,
+      "failed": 44,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "reason": "44 new route cases actual404; new unauthenticated401 case and existing716 already pass."
+  },
+  "sql_red": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0023-sql-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 323,
+      "executed": 323,
+      "passed": 317,
+      "failed": 6,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "reason": "6 new route cases actual404; new unauthenticated401 and existing316 pass."
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "api_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --no-build --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi07-0023-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 763,
+      "executed": 763,
+      "passed": 763,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_invalid_ambiguous_or_extra_body_fields_never_probe_source_or_storage(body: \"[]\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_invalid_ambiguous_or_extra_body_fields_never_probe_source_or_storage(body: \"{\\\"requestId\\\":\\\"11111111-1111-1111-8111-111111111\"···)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_invalid_period_is_rejected_before_permission_lookup",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_revocation_between_filter_source_and_write_is_rechecked(call: 2)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_unconfigured_dependencies_fail_closed(missing: \"policy\", reason: \"INITIAL_ASSIGNMENT_UNAVAILABLE\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_unconfigured_dependencies_fail_closed(missing: \"storage\", reason: \"PERSISTENCE_UNAVAILABLE\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_invalid_ambiguous_or_extra_body_fields_never_probe_source_or_storage(body: \"{\\\"requestId\\\":\\\"00000000-0000-0000-0000-000000000\"···)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_invalid_ambiguous_or_extra_body_fields_never_probe_source_or_storage(body: \"{\\\"schools\\\":[]}\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_authorization_precedes_malformed_body_and_any_dependency(variant: \"school\", status: 403)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_revocation_between_filter_source_and_write_is_rechecked(call: 3)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_query_cannot_replace_body_request_id_or_route_scope",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_invalid_ambiguous_or_extra_body_fields_never_probe_source_or_storage(body: \"{\\\"unlock\\\":true}\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_invalid_ambiguous_or_extra_body_fields_never_probe_source_or_storage(body: \"{\\\"actor\\\":\\\"spoof\\\"}\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_optional_request_id_does_not_create_a_client_identity(body: \"{}\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_initialization_preconditions_have_safe_canonical_errors(status: AlreadyInitialized, code: 409, canonical: \"ALREADY_EXISTS\", reason: \"INITIAL_ASSIGNMENTS_EXIST\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_unverified_source_is_unavailable_without_writes(reason: \"old\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_invalid_ambiguous_or_extra_body_fields_never_probe_source_or_storage(body: \"{\\\"parent\\\":\\\"verificationPeriods/other\\\"}\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_initialize_returns_original_summary_with_server_actor_and_body_request_id(role: Workgroup)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_invalid_ambiguous_or_extra_body_fields_never_probe_source_or_storage(body: \"{\\\"requestId\\\":3}\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_authorization_precedes_malformed_body_and_any_dependency(variant: \"config-capability\", status: 403)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_unverified_source_is_unavailable_without_writes(reason: \"outage\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_invalid_initialization_configuration_prevents_startup(mode: \"Unexpected\", age: \"60\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_invalid_initialization_configuration_prevents_startup(mode: \"Enabled\", age: \"0\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_unverified_source_is_unavailable_without_writes(reason: \"unknown\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_optional_request_id_does_not_create_a_client_identity(body: \"{\\\"requestId\\\":null}\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_invalid_ambiguous_or_extra_body_fields_never_probe_source_or_storage(body: \"{\\\"completed\\\":true}\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_unauthenticated_request_never_looks_up_authorization_or_source",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_invalid_ambiguous_or_extra_body_fields_never_probe_source_or_storage(body: \"\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_initialization_preconditions_have_safe_canonical_errors(status: PeriodEnded, code: 400, canonical: \"FAILED_PRECONDITION\", reason: \"PERIOD_CLOSED\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_invalid_ambiguous_or_extra_body_fields_never_probe_source_or_storage(body: \"{bad-json\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_invalid_ambiguous_or_extra_body_fields_never_probe_source_or_storage(body: \"{\\\"requestId\\\":\\\"\\\"}\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_authorization_precedes_malformed_body_and_any_dependency(variant: \"outage\", status: 503)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_invalid_ambiguous_or_extra_body_fields_never_probe_source_or_storage(body: \"{\\\"requestId\\\":\\\"11111111111141118111111111111111\\\"···)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_invalid_ambiguous_or_extra_body_fields_never_probe_source_or_storage(body: \"null\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_initialization_preconditions_have_safe_canonical_errors(status: ConfigurationChanged, code: 409, canonical: \"ABORTED\", reason: \"INITIAL_ASSIGNMENT_CONFIG_CHANGED\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_unexpected_source_error_is_sanitized",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_replay_returns_original_summary_even_when_source_is_unavailable",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_authorization_precedes_malformed_body_and_any_dependency(variant: \"other-period\", status: 403)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_initialization_preconditions_have_safe_canonical_errors(status: StageMissing, code: 400, canonical: \"FAILED_PRECONDITION\", reason: \"STAGE_NOT_CONFIGURED\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_initialize_returns_original_summary_with_server_actor_and_body_request_id(role: DataProvider)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_authorization_precedes_malformed_body_and_any_dependency(variant: \"inactive\", status: 403)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_initialize_returns_original_summary_with_server_actor_and_body_request_id(role: SystemAdministrator)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_unverified_source_is_unavailable_without_writes(reason: \"incomplete\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_invalid_ambiguous_or_extra_body_fields_never_probe_source_or_storage(body: \"{\\\"requestId\\\":null,\\\"requestId\\\":null}\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_initialization_preconditions_have_safe_canonical_errors(status: SourceExpired, code: 409, canonical: \"ABORTED\", reason: \"INITIAL_ASSIGNMENT_SOURCE_EXPIRED\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_unconfigured_dependencies_fail_closed(missing: \"source\", reason: \"INITIAL_ASSIGNMENT_SOURCE_UNAVAILABLE\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.InitialSchoolAssignmentTests.Http_authorization_precedes_malformed_body_and_any_dependency(variant: \"none\", status: 403)",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ],
+    "assertions": [
+      "Exact management capability required, all3 nonSchool roles need scope; malformed body processed only after authorization.",
+      "Only optional body requestId accepted; duplicates, unknown fields, query parameters, invalid UUID and nonobject JSON rejected before source/storage probes.",
+      "Filter, before-receipt and after-source authorization use verified server actor; revocation prevents writes.",
+      "Successful response is original summary, int64 fields use strings, UTC time, no personal/completion/signature result.",
+      "Explicit initialization policy, source and storage defaults fail closed; invalid enabled policy or mode prevents startup.",
+      "Precondition/error mapping and unexpected source failure are safe; replay remains independent of current source availability."
+    ]
+  },
+  "sql_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0023-sql-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 323,
+      "executed": 323,
+      "passed": 323,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.InitialSchoolAssignmentSqlTests.Product_http_unauthorized_initialization_never_writes_even_with_malformed_body(authenticated: False)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.InitialSchoolAssignmentSqlTests.Product_http_unconfigured_real_source_fails_closed_then_configured_source_can_initialize",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.InitialSchoolAssignmentSqlTests.Product_http_initializes_150_schools_and_replays_original_summary_during_source_outage",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.InitialSchoolAssignmentSqlTests.Product_http_two_real_timeouts_return_503_then_same_client_initializes",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.InitialSchoolAssignmentSqlTests.Product_http_configuration_conflict_and_invalid_body_leave_no_partial_rows",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.InitialSchoolAssignmentSqlTests.Product_http_receipt_fault_rolls_back_and_original_request_recovers",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.InitialSchoolAssignmentSqlTests.Product_http_unauthorized_initialization_never_writes_even_with_malformed_body(authenticated: True)",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ],
+    "assertions": [
+      "Product DI uses actual SqlInitialSchoolAssignmentRepository for150schools1490checks, real audited JWT actor and no fabricated completion/history/signature.",
+      "Same request replays original JSON during source outage; new initialization conflicts and leaves one audit/receipt.",
+      "Unauthorized requests, invalid body, unconfigured source and stale setting produce no partial rows.",
+      "Real receipt trigger error returns safe500, rolls back all rows and same request then recovers.",
+      "Two actual blocked-stage command timeouts return503, release locks/pool and same HTTP client then commits once."
+    ]
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "AuditEvent": 0,
+      "CheckResponseHistory": 0,
+      "IdempotencyRecord": 0,
+      "PeriodSchoolRoster": 0,
+      "PeriodSchoolRosterMember": 0,
+      "PeriodSchoolRosterRevision": 0,
+      "ReportCheck": 0,
+      "ReportConfig": 0,
+      "SchemaMigration": 6,
+      "SchoolApplicabilityMember": 0,
+      "SchoolApplicabilityRevision": 0,
+      "SchoolSignatureEvidence": 0,
+      "SchoolVerification": 0,
+      "VerificationStage": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      },
+      {
+        "version": 5,
+        "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+        "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+      },
+      {
+        "version": 6,
+        "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+        "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+      }
+    ]
+  },
+  "limitations": [
+    "產品HTTP／DI已接真實隔離SQL；IdentityServer token/session與授權、完整來源仍為測試替身，正式接合與驗收NOT_RUN。",
+    "一般45項初始新案例中44項因缺路由404取得RED、未登入401原已PASS；另外2項非法配置啟動拒絕案例於實作後補驗。SQL7項新案例中6項缺路由404取得RED、未登入401原已PASS。",
+    "本輪47項新一般與7項新SQL入口案例通過，總計一般763、SQL323；測試使用DOTNET_USE_POLLING_FILE_WATCHER=1，不變更產品配置或跳過測試。",
+    "MaximumSourceAgeSeconds及IdempotencyRetentionSeconds必須明確配置；測試60／300秒不是X09或正式SLA裁定。",
+    "初始化來源沒有產品合成fallback或legacy帳號join，預設拒絕；正式學校鍵映射、來源完整性及版本權威仍待接合。",
+    "回應是原始初始化摘要，不是目前學校進度；不產生核章不存在或有效核章證據，不代校補完成。",
+    "進行中適用集合調整、管理者確認解鎖、授權ReportCheck查詢及回報API仍待對應工作，不能用此入口覆蓋既有事實。",
+    "OpenAPI validator只證明四份文件結構合法；AIP136／155用於此次操作表達，不宣稱全面AIP／正式業務驗收通過。",
+    "150校1490筆待檢資料與真實逾時恢復是隔離證據，不代表正式負載或網路故障驗收。",
+    "獨立複核未執行，WI-07維持PARTIAL；未查詢或寫入現行DB、不push。"
+  ],
+  "initial_assignment_product_http": "PASS_ISOLATED_SYNTHETIC_EXTERNAL_PROVIDERS",
+  "formal_source_mapping_and_signature": "NOT_RUN",
+  "formal_identityserver": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_writes": false,
+  "push_performed": false
+}

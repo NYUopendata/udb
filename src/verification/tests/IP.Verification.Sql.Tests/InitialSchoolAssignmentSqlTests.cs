@@ -11,7 +11,7 @@ using Microsoft.Data.SqlClient;
 
 namespace IP.Verification.Sql.Tests;
 
-public sealed class InitialSchoolAssignmentSqlTests
+public sealed partial class InitialSchoolAssignmentSqlTests
 {
     [Theory]
     [InlineData(3, 2)]
