@@ -92,7 +92,8 @@ public sealed partial class PreUploadCheckCommandTests
             {
                 ["Identity:Profile"]="Udb",["Identity:Issuer"]="https://identity.example.invalid",["Identity:Audience"]="batch-operation-sql",["Identity:PublicKeyPem"]=key.ExportSubjectPublicKeyInfoPem(),["Identity:SessionEndpoint"]="https://identity.example.invalid/auth/api/v1/auth/session",
                 ["VerificationPersistence:Mode"]="IsolatedSql",["VerificationPersistence:ConnectionString"]=connection.ConnectionString,["VerificationPersistence:ExpectedMachine"]=Environment.GetEnvironmentVariable("VERIFICATION_SQL_MACHINE"),["VerificationPersistence:IdempotencyRetentionSeconds"]="300",
-                ["VerificationBatch:Mode"]="Enabled",["VerificationBatch:MaximumItems"]="10"
+                ["VerificationBatch:Mode"]="Enabled",["VerificationBatch:MaximumItems"]="10",
+                ["VerificationLists:Mode"]="Enabled",["VerificationLists:DefaultPageSize"]="2",["VerificationLists:MaximumPageSize"]="10",["VerificationLists:TokenLifetimeSeconds"]="300",["VerificationLists:TokenKeyBase64"]=Convert.ToBase64String(RandomNumberGenerator.GetBytes(32))
             }));builder.ConfigureServices(s=>{s.RemoveAll<IAccessGrantSource>();s.AddSingleton<IAccessGrantSource>(access);s.AddHttpClient("IdentitySession").ConfigurePrimaryHttpMessageHandler(()=>new Session());});
         }
         public HttpClient Client()

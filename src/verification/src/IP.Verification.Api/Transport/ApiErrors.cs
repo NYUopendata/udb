@@ -56,6 +56,8 @@ internal static class ApiErrors
     public static ApiErrorEnvelope CheckResponseHistoryDataUnavailable() => Create(503, "UNAVAILABLE", "CHECK_RESPONSE_HISTORY_DATA_UNAVAILABLE",
         "Check response history cannot be verified. Retry later.", "暫時無法確認表冊回報歷史資料，請稍後再試。");
 
+    public static ApiErrorEnvelope BatchOperationListUnavailable() => Create(503, "UNAVAILABLE", "BATCH_OPERATION_LIST_UNAVAILABLE",
+        "Batch operation lists are not configured.", "批次作業清單服務尚未設定。");
     public static ApiErrorEnvelope BatchOperationDataUnavailable() => Create(503, "UNAVAILABLE", "BATCH_OPERATION_DATA_UNAVAILABLE",
         "The batch operation journal cannot be verified.", "暫時無法確認批次作業紀錄。");
     public static ApiErrorEnvelope MethodUnimplemented() => Create(501, "UNIMPLEMENTED", "METHOD_UNIMPLEMENTED",

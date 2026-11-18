@@ -2,8 +2,8 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Verification batch Operation polling candidate",
-    "version": "0.1.0",
-    "description": "Official Operation/Status ProtoJSON. Get implemented; List/Cancel/Delete/Wait explicitly unimplemented. Admission HTTP and host execution/recovery pending. Guarded isolated SQL only; formal IdentityServer and acceptance not run."
+    "version": "0.2.0",
+    "description": "Official Operation/Status ProtoJSON. Get and List implemented; Cancel/Delete/Wait explicitly unimplemented. Admission HTTP and host execution/recovery pending. Guarded isolated SQL only; formal IdentityServer and acceptance not run."
   },
   "security": [
     {
@@ -232,7 +232,7 @@
             }
           }
         ],
-        "description": "Currently UNIMPLEMENTED. Exact-parent authorization precedes response; no existence read or mutation. List remains a future deliverable.",
+        "description": "Currently UNIMPLEMENTED. Exact-parent authorization precedes response; no existence read or mutation.",
         "responses": {
           "400": {
             "description": "INVALID_ARGUMENT / REQUEST_INVALID; malformed name or unsupported query.",
@@ -388,9 +388,51 @@
               "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
               "maxLength": 63
             }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0,
+              "default": 0
+            },
+            "description": "0 uses explicit configured default; capped at configured maximum. Only this value may change on continuation."
+          },
+          {
+            "name": "pageToken",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 4096
+            },
+            "description": "Opaque authenticated cursor bound to current actor, exact parent, normalized filter and original expiry. Not authorization."
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "description": "Empty, done=true or done=false. Whitespace around equals is accepted. Done includes completed and failed operations."
+          },
+          {
+            "name": "returnPartialSuccess",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "description": "true is UNIMPLEMENTED. Cross-collection partial availability is not supported."
           }
         ],
-        "description": "Currently UNIMPLEMENTED. Exact-parent authorization precedes response; no existence read or mutation. List remains a future deliverable.",
+        "description": "Current exact-parent ReadBatchOperation before and after bounded full-journal read. Immutable createTime desc then name ordinal desc; authenticated cursor retains upper/after bounds and original expiry. Page progress/filter membership is live, not a cross-page frozen snapshot. No writes or task execution.",
         "responses": {
           "400": {
             "description": "INVALID_ARGUMENT / REQUEST_INVALID; malformed name or unsupported query.",
@@ -481,7 +523,7 @@
             }
           },
           "503": {
-            "description": "UNAVAILABLE; identity, grant, persistence or verified journal unavailable. No operation result is invented.",
+            "description": "UNAVAILABLE; identity, grant, persistence or verified journal unavailable. No operation result is invented. Pagination configuration absent: BATCH_OPERATION_LIST_UNAVAILABLE.",
             "headers": {
               "Cache-Control": {
                 "schema": {
@@ -501,7 +543,47 @@
             }
           },
           "501": {
-            "description": "UNIMPLEMENTED / METHOD_UNIMPLEMENTED.",
+            "description": "UNIMPLEMENTED / METHOD_UNIMPLEMENTED when returnPartialSuccess=true.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Standard ListOperationsResponse; nextPageToken empty means end of the currently matching window.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListOperationsResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND / RESOURCE_NOT_FOUND after current authorization.",
             "headers": {
               "Cache-Control": {
                 "schema": {
@@ -558,7 +640,7 @@
             }
           }
         ],
-        "description": "Currently UNIMPLEMENTED. Exact-parent authorization precedes response; no existence read or mutation. List remains a future deliverable.",
+        "description": "Currently UNIMPLEMENTED. Exact-parent authorization precedes response; no existence read or mutation.",
         "responses": {
           "400": {
             "description": "INVALID_ARGUMENT / REQUEST_INVALID; malformed name or unsupported query.",
@@ -726,7 +808,7 @@
             }
           }
         ],
-        "description": "Currently UNIMPLEMENTED. Exact-parent authorization precedes response; no existence read or mutation. List remains a future deliverable.",
+        "description": "Currently UNIMPLEMENTED. Exact-parent authorization precedes response; no existence read or mutation.",
         "responses": {
           "400": {
             "description": "INVALID_ARGUMENT / REQUEST_INVALID; malformed name or unsupported query.",
@@ -1232,6 +1314,33 @@
         "required": [
           "error"
         ]
+      },
+      "ListOperationsResponse": {
+        "type": "object",
+        "required": [
+          "operations",
+          "nextPageToken",
+          "unreachable"
+        ],
+        "properties": {
+          "operations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Operation"
+            }
+          },
+          "nextPageToken": {
+            "type": "string"
+          },
+          "unreachable": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 0
+          }
+        },
+        "description": "Official google.longrunning.ListOperationsResponse ProtoJSON. No local proto redefinition."
       }
     }
   }

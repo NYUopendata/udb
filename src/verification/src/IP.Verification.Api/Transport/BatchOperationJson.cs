@@ -15,7 +15,14 @@ internal static class BatchOperationJson
         .WithTypeRegistry(TypeRegistry.FromMessages(P.BatchRespondReportChecksMetadata.Descriptor,
             P.BatchRespondReportChecksResponse.Descriptor, Google.Rpc.ErrorInfo.Descriptor, Google.Rpc.LocalizedMessage.Descriptor)));
 
-    public static string Format(BatchOperationView view)
+    public static string Format(BatchOperationView view) => Formatter.Format(Project(view));
+    public static string Format(BatchOperationListPage page)
+    {
+        var response = new ListOperationsResponse { NextPageToken = page.NextPageToken };
+        response.Operations.Add(page.Operations.Select(Project));
+        return Formatter.Format(response);
+    }
+    private static Operation Project(BatchOperationView view)
     {
         var metadata = new P.BatchRespondReportChecksMetadata
         {
@@ -57,7 +64,7 @@ internal static class BatchOperationJson
                 operation.Response = Any.Pack(response);
             }
         }
-        return Formatter.Format(operation);
+        return operation;
     }
     private static Google.Rpc.Status ItemError(BatchItemFailure failure) => failure switch
     {

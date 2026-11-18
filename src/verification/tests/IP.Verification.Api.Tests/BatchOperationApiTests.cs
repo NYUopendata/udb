@@ -146,7 +146,7 @@ public sealed class BatchOperationApiTests
     public async Task Unconfigured_storage_is_unavailable_without_fallback_or_writes()
     {await using var f=new Fixture(false);await f.Get(503,"PERSISTENCE_UNAVAILABLE");Assert.Equal(0,f.Repo.Reads);}
     [Theory]
-    [InlineData("GET","",true)][InlineData("DELETE","",false)][InlineData("POST",":cancel",false)][InlineData("POST",":wait",false)]
+    [InlineData("DELETE","",false)][InlineData("POST",":cancel",false)][InlineData("POST",":wait",false)]
     public async Task Unimplemented_standard_methods_require_current_scope_and_never_mutate(string method,string suffix,bool collection)
     {
         await using var f=new Fixture();using var request=new HttpRequestMessage(new HttpMethod(method),"/v1/"+(collection?Parent+"/operations":Name+suffix));

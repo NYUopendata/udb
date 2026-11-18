@@ -1,6 +1,6 @@
 # WI-09 標準 Operation 查詢
 
-本輪接合 [批次 Application](batch-respond-application.md) 與 SQL 完整帳本讀取，提供 GetOperation。批次受理 HTTP、host 執行／恢復及 ListOperations 後續接續；目前未提供受理入口，不把已建立帳本等同正在由 host 執行。
+本輪接合 [批次 Application](batch-respond-application.md) 與 SQL 完整帳本讀取，提供 GetOperation 與 ListOperations。批次受理 HTTP、host 執行／恢復後續接續；目前未提供受理入口，不把已建立帳本等同正在由 host 執行。
 
 ## 標準與序列化
 
@@ -35,10 +35,24 @@ Status.code 是 canonical 數字，不是 HTTP code；沒有外層 HTTP error.st
 
 作業級 Internal／Unavailable／CorruptJournal 分別映射 13／14／15，reason 為 BATCH_OPERATION_FAILED／BATCH_OPERATION_UNAVAILABLE／BATCH_OPERATION_JOURNAL_CORRUPT。這是已保存的作業級分類映射，不表示讀取會把未知結果判為失敗。
 
-未實作的 List（GET collection）、Delete、Cancel、Wait（`:wait` HTTP 綁定）在驗證目前 parent 權限與必要 name 格式後回 501 UNIMPLEMENTED／METHOD_UNIMPLEMENTED，不查詢是否存在、不刪除、不取消、不推進。List 仍列為 WI-09 待交付，不能以此回應結案。
+未實作的 Delete、Cancel、Wait（`:wait` HTTP 綁定）在驗證目前 parent 權限與必要 name 格式後回 501 UNIMPLEMENTED／METHOD_UNIMPLEMENTED，不查詢是否存在、不刪除、不取消、不推進。
+
+## ListOperations 分頁
+
+GET `/v1/verificationPeriods/{period}/schoolVerifications/{school}/operations` 回官方 `google.longrunning.ListOperationsResponse` 的 JSON：operations、nextPageToken、unreachable。此入口限定單一校期；unreachable 為空，沒有跨校 wildcard 或部分可達結果。
+
+- 標準 query 為 pageSize、pageToken、filter、returnPartialSuccess。0／未填 pageSize 用明示設定預設值，超過最大值截至最大值；負數、溢位、重複參數與未知參數（含 orderBy、actor、name override）拒絕。
+- filter 支援空值或 `done=true`／`done=false`，等號周圍空白可接受。done 依作業終態判定：Completed 與 Failed 均為 true；不是逐筆成功數。其他運算式拒絕。returnPartialSuccess=false／未填為一般查詢；true 依標準回 UNIMPLEMENTED，不略過損毀紀錄。
+- 依不可變的 createTime 降序，再以 operation name ordinal 降序排序；SQL 對 OperationId 使用 BIN2，等時間仍有唯一順序。第一頁捕捉首筆上界，續頁只取不大於上界且嚴格小於前頁末筆的項目。
+- pageToken 使用既有 AES-GCM codec，綁用途版本、受驗證 issuer／subject／user key、精確 parent、正規化 filter 與期限政策。只允許 pageSize 改變；每次重新驗權，不能持 token 跨帳號或校期。續頁保留原到期時間，不滑動展延；讀取期間到期也拒絕。
+- 這是可重現排序與導航邊界，**不是跨頁凍結的完整資料快照**。各頁顯示當次進度；篩選相符狀態可能變更。新的排序鍵大於首頁上界者不加入續頁；若資料庫時鐘回撥或外部調整歷史建立時間，不能據此宣稱絕對固定成員。重新從第一頁查詢取得目前集合。
+- 同一 Serializable 交易持有既有校期讀鎖，取得至多 pageSize+1 筆，包含下一頁探查筆；每筆重用完整帳本驗證。任一受查筆損毀回 DATA_UNAVAILABLE，不略過、不修補、不推進。查詢範圍外的帳本不宣稱已驗證。
+- 回傳前再次驗權；有權但不存在的校期回 404，存在但無符合條件作業回空清單。後續頁因狀態改變而無符合項目亦可為空。查詢、逾時與取消不產生任何寫入。
 
 ## DI 與驗證邊界
 
 `VerificationBatch:Mode=Enabled` 與正整數 MaximumItems，加既有 VerificationPersistence:IsolatedSql、guarded connection／machine／正值 IdempotencyRetentionSeconds，接合 SqlBatchRespondRepository。未設定時拒絕為 PERSISTENCE_UNAVAILABLE。MaximumItems／保留期限沿用 repository admission policy 契約；Get 不套用新上限或變更既有保留時間。測試的 10／300 秒僅 fixture 設定，非正式業務值；本輪不開放 HTTP admission。
+
+List 另需既有 VerificationLists 的明示預設／最大頁數、token lifetime 與 256-bit key；缺少分頁設定回 BATCH_OPERATION_LIST_UNAVAILABLE。容器 adapter 與正式部署邊界不變。
 
 [OpenAPI](batch-operation.openapi.json) 記錄本輪入口與標準形狀。一般 HTTP 測試使用現有 synthetic identity、grant／repository fixture；SQL 測試使用真實容器、實際 DI／Application／SQL、synthetic 身分與 grant。正式 IdentityServer／授權來源及 host 恢復尚未驗證；[真實子程序恢復](batch-process-recovery.md) 證據仍屬隔離範圍。資料庫 schema v9 未改。
