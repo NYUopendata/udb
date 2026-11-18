@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-17-0001",
+  "recorded_at": "2026-11-18T23:56:18.646547+00:00",
+  "evidence_level": "SOURCE_TARGET_MAPPING_GATES_NOT_MIGRATION_EXECUTION",
+  "source_hashes": [
+    {
+      "path": "external/as-is-candidates/verification/work-items/items.json",
+      "sha256": "2817474fa648f2bce370913829ada623047986a23267de9bc30e089b5d145f7f"
+    },
+    {
+      "path": "external/as-is-candidates/verification/local-db/reference-schema.sql",
+      "sha256": "102a41e945b909de255e9816891f66c562735eb36299afcd06938d7cc55d50d9"
+    },
+    {
+      "path": "external/as-is-candidates/verification/read-only/README.md",
+      "sha256": "552ffd0317fa4e12de00d928e7abaee81cab72313706568d03c97a321580f3c1"
+    }
+  ],
+  "delivered": [
+    "對照四類舊來源、歷史 LOG 與六個新 schema 概念的鍵、欄位及不可直接映射原因",
+    "明列隔離分類、來源版本／原始雜湊、附件內容驗證、逐列逐欄對帳、次輪增量與只回復隔離目標的必要門檻",
+    "標示 Q08/X01 與正式附件證據未具備，不執行現行資料庫寫入或實際搬移"
+  ],
+  "verification": {
+    "previous_commit_reconciliation": "PASS_3d39e0a715415879184940c4ae510beda490b9e4",
+    "source_target_schema_anchor_check": {
+      "status": "PASS",
+      "source_tables": 4,
+      "target_concepts": 6
+    },
+    "general_solution_build": {
+      "command": "dotnet build src/verification/Verification.slnx --nologo -v:q",
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0
+    },
+    "full_general_regression": {
+      "command": "dotnet test src/verification/Verification.slnx --no-restore --logger 'console;verbosity=quiet'",
+      "status": "PASS",
+      "passed": 1869,
+      "failed": 0
+    },
+    "isolated_sql_migration_rehearsal": "NOT_RUN_NO_AUTHORIZED_FIXED_SOURCE_SNAPSHOT_OR_Q08_MAPPING",
+    "formal_source_access": "NOT_RUN_THIS_ROUND",
+    "formal_attachment_checksum": "NOT_RUN",
+    "independent_review": "NOT_RUN"
+  },
+  "limits": [
+    "此文件是來源與目標欄位門檻，不是可重跑搬移工具、隔離清單實際資料或兩輪搬移結果。",
+    "既有統計不是交易一致的全庫快照，不能作增量水位或正式逐列對帳基線。",
+    "Q08 歷史映射及 X01 已授權固定版本樣本／附件未取得，WI-17-A01/A02 與 AC10/13/14 仍未驗收。"
+  ],
+  "current_database_accessed": false,
+  "container_database_accessed": false,
+  "push_performed": false
+}

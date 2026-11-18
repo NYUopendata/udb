@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 78,
+  "state_revision": 79,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T23:52:45.661969+00:00",
+  "updated_at": "2026-11-18T23:56:18.646547+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -978,14 +978,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-16-0001",
-    "active_work_item_id": "WI-16",
+    "active_round_id": "WI-17-0001",
+    "active_work_item_id": "WI-17",
     "next_work_item_id": "WI-07",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "CONTINUE_WI17_READ_ONLY_INVENTORY",
-      "target": "WI-17",
-      "description": "接續 WI-17 的歷史資料及附件唯讀盤點與可回退的隔離搬移演練；WI-16 待 Q10/X08 後才做真實交接。"
+      "kind": "PREPARE_WI18_API_ACCEPTANCE",
+      "target": "WI-18",
+      "description": "先做 WI-18 不依賴真實來源的 API 驗收清單與故障入口盤點；WI-17 真實兩輪演練等待 Q08/X01。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -1533,6 +1533,57 @@
       ],
       "evidence_refs": [
         "external/as-is-candidates/verification/implementation-evidence/WI-16-0001.json"
+      ]
+    },
+    {
+      "id": "WI17-HISTORY-01",
+      "status": "OPEN",
+      "affects": [
+        "WI-17"
+      ],
+      "source_refs": [
+        "Q08"
+      ],
+      "category": "BUSINESS_DECISION",
+      "can_investigate_autonomously": false,
+      "description": "歷史保留、重複結果、NULL SECTION、缺校／缺期別及舊碼歸屬處置未核定。",
+      "required_resolution": "資料負責人核定保留／隔離／映射策略並簽認逐列差異規則，才可執行正式來源演練。",
+      "owner_roles": [
+        "業務資料負責人",
+        "DBA"
+      ],
+      "observed_rounds": [
+        "WI-17-0001"
+      ],
+      "evidence_refs": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-17-0001.json",
+        "external/as-is-candidates/verification/migration/wi17-source-target-gates.md"
+      ]
+    },
+    {
+      "id": "WI17-SOURCE-01",
+      "status": "OPEN",
+      "affects": [
+        "WI-17"
+      ],
+      "source_refs": [
+        "X01"
+      ],
+      "category": "EXTERNAL_EVIDENCE",
+      "can_investigate_autonomously": true,
+      "description": "缺正式部署來源版本、固定一致快照、去識別化逐列樣本及核章附件 bytes 授權。",
+      "required_resolution": "維運與資料單位提供授權來源版本、可重現快照／增量界線、去識別化明細及附件 manifest／bytes，核對後只在隔離容器演練。",
+      "owner_roles": [
+        "DBA",
+        "維運",
+        "業務資料負責人"
+      ],
+      "observed_rounds": [
+        "WI-17-0001"
+      ],
+      "evidence_refs": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-17-0001.json",
+        "external/as-is-candidates/verification/migration/wi17-source-target-gates.md"
       ]
     }
   ],
@@ -2323,23 +2374,38 @@
     },
     {
       "id": "WI-17",
-      "execution_status": "NOT_STARTED",
+      "execution_status": "IN_PROGRESS",
       "acceptance": {
-        "status": "NOT_RUN",
-        "evidence_refs": [],
+        "status": "PARTIAL",
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-17-0001.json"
+        ],
         "review_refs": []
       },
       "entry_gates": {
-        "status": "NOT_ASSESSED",
+        "status": "AVAILABLE_SUBDELIVERABLE_ONLY",
         "source_refs": [
+          "WI-06",
+          "WI-11",
+          "WI-14",
+          "WI-16",
           "Q08",
           "X01"
         ],
-        "evidence_refs": []
+        "evidence_refs": [
+          "external/as-is-candidates/verification/migration/wi17-source-target-gates.md"
+        ],
+        "scope": "來源／目標對照準備可進行；正式來源演練及逐列驗收待 Q08/X01。"
       },
-      "round_ids": [],
+      "round_ids": [
+        "WI-17-0001"
+      ],
       "completion_round_id": null,
-      "last_error": null
+      "last_error": {
+        "category": "HISTORY_MAPPING_AND_SOURCE_SAMPLE_PENDING",
+        "message": "來源／目標門檻已整理；固定來源樣本、附件及歧義處置尚缺，不能做兩輪實際搬移。",
+        "blocks_entire_goal": false
+      }
     },
     {
       "id": "WI-18",
@@ -35671,8 +35737,8 @@
           "src/verification/src/IP.Verification.Application/Progress/FirstPublicationHandoff.cs",
           "src/verification/tests/IP.Verification.Api.Tests/FirstPublicationHandoffTests.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "3d39e0a715415879184940c4ae510beda490b9e4",
+        "reconciliation_status": "MATCHED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/implementation-evidence/WI-16-0001.json",
@@ -35707,12 +35773,120 @@
           "sha256": "21e01ec40b9528334c92684f101df04166fd52f1f0a0683dc979d0215378a669"
         }
       ]
+    },
+    {
+      "round_id": "WI-17-0001",
+      "kind": "MIGRATION_PREPARATION",
+      "work_item_id": "WI-17",
+      "started_at": "2026-11-18T23:56:18.646547+00:00",
+      "finished_at": "2026-11-18T23:56:18.646547+00:00",
+      "start_head": "3d39e0a715415879184940c4ae510beda490b9e4",
+      "work_outcome": "PARTIAL",
+      "summary": "建立 WI-17 舊來源／新 schema 對照與逐列、附件、增量、隔離及回退門檻；schema 錨點核對，未搬移正式資料。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-01",
+          "WI-06",
+          "WI-11",
+          "WI-14",
+          "WI-16"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/read-only/README.md",
+          "external/as-is-candidates/verification/local-db/reference-schema.sql",
+          "external/as-is-candidates/verification/migration/cutover-plan.md"
+        ],
+        "allowed_actions": [
+          "來源與目標欄位對照",
+          "隔離與逐列對帳門檻準備"
+        ],
+        "blocked_actions": [
+          "正式來源資料載入與附件搬移",
+          "兩輪隔離資料搬移驗收",
+          "WI-17 結案"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "3d39e0a715415879184940c4ae510beda490b9e4"
+        },
+        {
+          "id": "source-target-schema-anchors",
+          "status": "PASS",
+          "source_tables": 4,
+          "target_concepts": 6
+        },
+        {
+          "id": "general-build",
+          "status": "PASS",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "id": "full-general",
+          "status": "PASS",
+          "passed": 1869
+        },
+        {
+          "id": "isolated-migration-rehearsal",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "formal-source-and-attachment-sample",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI17-HISTORY-01",
+        "WI17-SOURCE-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-17-0001",
+        "expected_parent": "3d39e0a715415879184940c4ae510beda490b9e4",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-17-0001.json",
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/migration/wi17-source-target-gates.md"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-17-0001.json",
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/migration/wi17-source-target-gates.md"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "正式資料唯讀、資料修正另處理；未核定歷史歸屬不自行補猜。",
+      "work_finished_at": "2026-11-18T23:56:18.646547+00:00",
+      "remaining_work": [
+        "Q08 歷史處置與 X01 固定來源／附件樣本",
+        "可重跑搬移工具、隔離清單、首輪與次輪逐列逐欄及 checksum 對帳、故障回退與資料負責人簽認"
+      ],
+      "next_action": "先做 WI-18 不依賴真實來源的 API 驗收清單與故障入口盤點；WI-17 真實兩輪演練等待 Q08/X01。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-17-0001.json",
+          "sha256": "e5702b0f53f1ced4ce03b4d863cee1b568a80d4a99073299fffddecce34387cb"
+        },
+        {
+          "path": "external/as-is-candidates/verification/migration/wi17-source-target-gates.md",
+          "sha256": "d20094095768aa5dc43b28ca49f9c86cac71f7df94bb27bdb7cc41de0fa55727"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "2276139d3d6e8f1060127ad8d2bd0be8f019f3c7",
+    "sha": "3d39e0a715415879184940c4ae510beda490b9e4",
     "kind": "round",
-    "round_id": "WI-15-0007"
+    "round_id": "WI-16-0001"
   },
   "completion": {
     "goal_complete": false,
