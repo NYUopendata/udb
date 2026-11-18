@@ -39,7 +39,7 @@ dotnet run --project src/verification/src/IP.Verification.Api --no-build --urls 
 
 ## 依賴與實作界線
 
-WI-08 已新增[核章前單筆檢核／撤回規則](contracts/pre-upload-check-policy.md)：使用完整鎖定快照與明確未曾核章事實產生轉移計畫，保留問題備註與歷史、驗版本及期程。[schema v8 核章歷史事實](contracts/signature-write-facts.md)區分未知、未曾核章與已核章；舊列維持未知，新初始化同交易建立未曾核章事實且重送不重設。Respond／Withdraw 的完整持久化、授權命令與 HTTP 入口仍待接合。
+WI-08 已新增[核章前單筆檢核／撤回規則](contracts/pre-upload-check-policy.md)：使用完整鎖定快照與明確未曾核章事實產生轉移計畫，保留問題備註與歷史、驗版本及期程。[schema v8 核章歷史事實](contracts/signature-write-facts.md)區分未知、未曾核章與已核章；舊列維持未知，新初始化同交易建立未曾核章事實且重送不重設。[核章前 Respond／Withdraw 交易](contracts/pre-upload-command-persistence.md)已接合完整集合／期程／核章歷史規則與原子歷史、要求版本、稽核及 receipt；精確授權命令、HTTP／DI 與上傳後解鎖流程仍待接合。
 
 首批四個第一階段查詢的 [OpenAPI 候選與審查界線](contracts/README.md)、[後續HTTP案例](contracts/first-read-test-plan.md) 已可閱讀；校級 Get／List 已映射，ReportCheck 兩個讀取操作也已提供隔離驗證candidate。Contracts專案提供精確的資源名稱解析，拒絕其他路徑與不合法ID，解析成功不代表通過授權。文件檢查命令見契約README。
 

@@ -79,7 +79,7 @@ public sealed class SqlReportCheckReadRepository(IsolatedSqlDatabase database) :
         await using var r = await cmd.ExecuteReaderAsync(token);
         return await r.ReadAsync(token) ? new(r.GetInt64(0), r.IsDBNull(1) ? null : r.GetInt64(1)) : null;
     }
-    private static async Task<ReportSnapshot?> Check(SqlConnection c, SqlTransaction t, VerificationResourceName resource, long requirement, CancellationToken token)
+    internal static async Task<ReportSnapshot?> Check(SqlConnection c, SqlTransaction t, VerificationResourceName resource, long requirement, CancellationToken token)
     {
         using var cmd = Command(c, t, """
             SELECT ReportId,DataRevision,ResponseRevision,CurrentResponseRevision,State,Version
@@ -89,7 +89,7 @@ public sealed class SqlReportCheckReadRepository(IsolatedSqlDatabase database) :
         return await r.ReadAsync(token) ? new(resource.Name, r.GetString(0), r.GetString(1), r.GetInt64(2),
             r.IsDBNull(3) ? null : r.GetInt64(3), r.GetString(4), ETag((byte[])r[5]), requirement) : null;
     }
-    private static async Task<ReportCheckApplicability?> Applicability(SqlConnection c, SqlTransaction t, VerificationResourceName resource, long revision, CancellationToken token)
+    internal static async Task<ReportCheckApplicability?> Applicability(SqlConnection c, SqlTransaction t, VerificationResourceName resource, long revision, CancellationToken token)
     {
         int expected; DateTimeOffset establishedAt; string source;
         using (var cmd = Command(c, t, """
@@ -112,7 +112,7 @@ public sealed class SqlReportCheckReadRepository(IsolatedSqlDatabase database) :
         return new("verificationPeriods/" + resource.Period + "/schoolVerifications/" + resource.School,
             revision, expected, members.GetInt32(0), members.GetInt32(1) == 1, source, establishedAt);
     }
-    private static async Task<CurrentCheckResponse?> Response(SqlConnection c, SqlTransaction t, VerificationResourceName resource, long revision, CancellationToken token)
+    internal static async Task<CurrentCheckResponse?> Response(SqlConnection c, SqlTransaction t, VerificationResourceName resource, long revision, CancellationToken token)
     {
         using var cmd = Command(c, t, """
             SELECT ResponseRevision,DataRevision,RecordedAtUtc FROM verification.CheckResponseHistory

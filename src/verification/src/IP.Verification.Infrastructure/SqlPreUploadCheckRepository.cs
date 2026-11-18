@@ -1,0 +1,236 @@
+using System.Data;
+using System.Globalization;
+using System.Security.Cryptography;
+using System.Text.Json;
+using IP.Verification.Application;
+using IP.Verification.Application.Authorization;
+using IP.Verification.Application.Persistence;
+using IP.Verification.Application.Progress;
+using IP.Verification.Contracts;
+using Microsoft.Data.SqlClient;
+
+namespace IP.Verification.Infrastructure;
+
+public sealed class SqlPreUploadCheckRepository : IPreUploadCheckRepository
+{
+    private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
+    private readonly IsolatedSqlDatabase database;
+    private readonly TimeSpan retention;
+    public SqlPreUploadCheckRepository(IsolatedSqlDatabase database, TimeSpan idempotencyRetention)
+    {
+        if (idempotencyRetention <= TimeSpan.Zero) throw new ArgumentOutOfRangeException(nameof(idempotencyRetention));
+        this.database = database; retention = idempotencyRetention;
+    }
+
+    public async Task<PreUploadCheckWriteResult> ExecuteAsync(VerificationActor actor, PreUploadCheckWrite request,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested(); var resource = Validate(actor, request);
+        try { return await ExecuteTransaction(actor, request, resource, cancellationToken); }
+        catch (SqlException) when (cancellationToken.IsCancellationRequested) { throw new OperationCanceledException(cancellationToken); }
+        catch (SqlException e) when (e.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20))
+        { throw new VerificationPersistenceUnavailableException(); }
+    }
+
+    private async Task<PreUploadCheckWriteResult> ExecuteTransaction(VerificationActor actor, PreUploadCheckWrite request,
+        VerificationResourceName resource, CancellationToken ct)
+    {
+        var command = request.Command;
+        var operation = command.Operation == PreUploadCheckOperation.Respond ? "RespondReportCheck" : "WithdrawReportCheck";
+        var trace = request.RequestId ?? Guid.NewGuid();
+        var key = Digest([actor.Issuer, actor.Subject.ToString("D"), operation, resource.Name, trace.ToString("D")]);
+        var payload = command.Operation == PreUploadCheckOperation.Respond
+            ? Digest([command.ETag, command.DataRevision!, command.Comment!]) : Digest([command.ETag]);
+        await using var c = await database.OpenAsync(ct);
+        await using var t = (SqlTransaction)await c.BeginTransactionAsync(IsolationLevel.Serializable, ct);
+        using (var setup = new SqlCommand("SET XACT_ABORT ON", c, t)) await setup.ExecuteNonQueryAsync(ct);
+        // Same lock order as current readers, configuration Close and other school mutations.
+        var stage = await SqlReportCheckReadRepository.Stage(c, t, resource.Period, ct);
+        var configs = await SqlReportCheckReadRepository.Configs(c, t, resource.Period, ct);
+        var root = await Root(c, t, resource, ct);
+        if (request.RequestId is not null)
+        {
+            var replay = await ReadReceipt(c, t, actor, request, operation, key, payload, ct);
+            if (replay is not null) return replay;
+        }
+        if (root is null) return new(PreUploadCheckWriteStatus.NotFound);
+        var check = await SqlReportCheckReadRepository.Check(c, t, resource, root.Requirement, ct);
+        if (check is null) return new(PreUploadCheckWriteStatus.NotFound);
+        var applicability = root.Applicability is { } revision
+            ? await SqlReportCheckReadRepository.Applicability(c, t, resource, revision, ct) : null;
+        var response = check.CurrentResponseRevision is { } current
+            ? await SqlReportCheckReadRepository.Response(c, t, resource, current, ct) : null;
+        configs.TryGetValue(check.ReportId, out var config);
+        // A false native fact and any observed prior submission contradict each other. Fail closed;
+        // neither an obsolete pointer nor an absent file can silently erase submission history.
+        if (root.HasSubmitted == false)
+        {
+            using var history = Command(c, t, resource, "SELECT COUNT(*) FROM verification.SchoolSignatureEvidence WHERE PeriodId=@period AND SchoolId=@school AND SubmittedRequirementRevision IS NOT NULL");
+            if ((int)(await history.ExecuteScalarAsync(ct))! != 0) return new(PreUploadCheckWriteStatus.DataUnavailable);
+        }
+        var now = await Now(c, t, ct);
+        var snapshot = new ReportCheckReadSnapshot(check, stage, config, applicability, response, now);
+        var submission = root.HasSubmitted is { } submitted
+            ? new SchoolSubmissionHistory($"verificationPeriods/{resource.Period}/schoolVerifications/{resource.School}", root.Requirement, submitted) : null;
+        var decision = PreUploadReportCheckPolicy.Evaluate(command, snapshot, submission);
+        if (decision.Outcome != PreUploadCheckOutcome.Ready) return new(Map(decision.Outcome));
+        var change = decision.Transition!;
+        var before = ParseETag(command.ETag);
+        if (command.Operation == PreUploadCheckOperation.Respond)
+        {
+            using var history = Command(c, t, resource, """
+                INSERT verification.CheckResponseHistory(PeriodId,SchoolId,CheckId,ResponseRevision,DataRevision,Comment,ActorIssuer,ActorSubject,LegacyUserKey,RecordedAtUtc)
+                VALUES(@period,@school,@check,@revision,@data,@comment,@issuer,@subject,@user,@now)
+                """);
+            Identity(history, actor); Put(history, "@revision", SqlDbType.BigInt, change.ResponseRevision);
+            Put(history, "@data", SqlDbType.NVarChar, change.DataRevision, -1); Put(history, "@comment", SqlDbType.NVarChar, change.NewResponseComment!, -1);
+            Put(history, "@now", SqlDbType.DateTime2, now.UtcDateTime); await history.ExecuteNonQueryAsync(ct);
+        }
+        byte[] after;
+        using (var update = Command(c, t, resource, """
+            UPDATE verification.ReportCheck SET ResponseRevision=@revision,CurrentResponseRevision=@current,State=@state
+            WHERE PeriodId=@period AND SchoolId=@school AND CheckId=@check AND Version=@before;
+            IF @@ROWCOUNT<>1 THROW 51032,'Check changed during command',1;
+            UPDATE verification.SchoolVerification SET RequirementRevision=@requirement
+            WHERE PeriodId=@period AND SchoolId=@school AND RequirementRevision=@oldRequirement AND HasSubmittedSignature=0;
+            IF @@ROWCOUNT<>1 THROW 51033,'School changed during command',1;
+            SELECT Version FROM verification.ReportCheck WHERE PeriodId=@period AND SchoolId=@school AND CheckId=@check;
+            """))
+        {
+            Put(update, "@revision", SqlDbType.BigInt, change.ResponseRevision); Put(update, "@current", SqlDbType.BigInt, (object?)change.CurrentResponseRevision ?? DBNull.Value);
+            Put(update, "@state", SqlDbType.VarChar, change.State, 16); Put(update, "@before", SqlDbType.Binary, before, 8);
+            Put(update, "@requirement", SqlDbType.BigInt, change.RequirementRevision); Put(update, "@oldRequirement", SqlDbType.BigInt, root.Requirement);
+            after = (byte[])(await update.ExecuteScalarAsync(ct))!;
+        }
+        using (var audit = new SqlCommand("""
+            INSERT verification.AuditEvent(AuditId,ActorIssuer,ActorSubject,LegacyUserKey,Operation,ResourceName,BeforeVersion,AfterVersion,Reason,RequestId,OccurredAtUtc)
+            VALUES(@id,@issuer,@subject,@user,@operation,@name,@before,@after,@reason,@request,@now)
+            """, c, t))
+        {
+            Identity(audit, actor); Put(audit, "@id", SqlDbType.UniqueIdentifier, Guid.NewGuid()); Put(audit, "@operation", SqlDbType.VarChar, operation, 64);
+            Put(audit, "@name", SqlDbType.VarChar, resource.Name, 256); Put(audit, "@before", SqlDbType.Binary, before, 8); Put(audit, "@after", SqlDbType.Binary, after, 8);
+            Put(audit, "@reason", SqlDbType.NVarChar, JsonSerializer.Serialize(new { beforeResponseRevision = check.CurrentResponseRevision,
+                afterResponseRevision = change.CurrentResponseRevision, beforeRequirementRevision = root.Requirement, afterRequirementRevision = change.RequirementRevision }, Json), -1);
+            Put(audit, "@request", SqlDbType.UniqueIdentifier, trace); Put(audit, "@now", SqlDbType.DateTime2, now.UtcDateTime); await audit.ExecuteNonQueryAsync(ct);
+        }
+        var view = new ReportCheckView(resource.Name, config!.Name, change.DataRevision, change.ResponseRevision,
+            command.Operation == PreUploadCheckOperation.Respond ? CheckProgressState.Completed : CheckProgressState.Pending,
+            change.CurrentResponseRevision is { } pointer ? resource.Name + "/responses/" + pointer.ToString(CultureInfo.InvariantCulture) : null,
+            SqlReportCheckReadRepository.ETag(after));
+        var receipt = new PersistedCheckMutation(1, command.Operation, view, change.RequirementRevision, actor, now);
+        if (request.RequestId is not null)
+        {
+            using var save = new SqlCommand("""
+                INSERT verification.IdempotencyRecord(KeyHash,ActorIssuer,ActorSubject,Operation,ResourceName,RequestId,PayloadHash,ResponseJson,CreatedAtUtc,ExpiresAtUtc)
+                VALUES(@key,@issuer,@subject,@operation,@name,@request,@payload,@response,@now,@expires)
+                """, c, t);
+            Put(save, "@key", SqlDbType.Binary, key, 32); Put(save, "@issuer", SqlDbType.NVarChar, actor.Issuer, -1); Put(save, "@subject", SqlDbType.UniqueIdentifier, actor.Subject);
+            Put(save, "@operation", SqlDbType.VarChar, operation, 64); Put(save, "@name", SqlDbType.VarChar, resource.Name, 256); Put(save, "@request", SqlDbType.UniqueIdentifier, trace);
+            Put(save, "@payload", SqlDbType.Binary, payload, 32); Put(save, "@response", SqlDbType.NVarChar, JsonSerializer.Serialize(receipt, Json), -1);
+            Put(save, "@now", SqlDbType.DateTime2, now.UtcDateTime); Put(save, "@expires", SqlDbType.DateTime2, now.Add(retention).UtcDateTime); await save.ExecuteNonQueryAsync(ct);
+        }
+        // Delayed audit/receipt writes must not commit new school work after the locked period's deadline.
+        var commitTime = await Now(c, t, ct);
+        if (commitTime < stage!.OpenTime) return new(PreUploadCheckWriteStatus.PeriodNotOpen);
+        if (commitTime >= stage.CloseTime) return new(PreUploadCheckWriteStatus.PeriodClosed);
+        await t.CommitAsync(ct);
+        // Known committed results are not relabelled as rollback by a late cancellation/access recheck.
+        return new(PreUploadCheckWriteStatus.Committed, receipt);
+    }
+
+    private sealed record SchoolRoot(long Requirement, long? Applicability, bool? HasSubmitted);
+    private static async Task<SchoolRoot?> Root(SqlConnection c, SqlTransaction t, VerificationResourceName resource, CancellationToken ct)
+    {
+        using var cmd = Command(c, t, resource, "SELECT RequirementRevision,CurrentApplicabilityRevision,HasSubmittedSignature FROM verification.SchoolVerification WITH(XLOCK,HOLDLOCK) WHERE PeriodId=@period AND SchoolId=@school");
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        return await r.ReadAsync(ct) ? new(r.GetInt64(0), r.IsDBNull(1) ? null : r.GetInt64(1), r.IsDBNull(2) ? null : r.GetBoolean(2)) : null;
+    }
+    private sealed record StoredReceipt(byte[] Payload, string Content, DateTimeOffset ExpiresAt);
+    private static async Task<PreUploadCheckWriteResult?> ReadReceipt(SqlConnection c, SqlTransaction t, VerificationActor actor,
+        PreUploadCheckWrite request, string operation, byte[] key, byte[] payload, CancellationToken ct)
+    {
+        StoredReceipt? stored = null;
+        using (var lookup = new SqlCommand("SELECT ActorIssuer,ActorSubject,Operation,ResourceName,RequestId,PayloadHash,ResponseJson,ExpiresAtUtc FROM verification.IdempotencyRecord WITH(UPDLOCK,HOLDLOCK) WHERE KeyHash=@key", c, t))
+        {
+            Put(lookup, "@key", SqlDbType.Binary, key, 32); await using var r = await lookup.ExecuteReaderAsync(ct);
+            if (await r.ReadAsync(ct))
+            {
+                if (r.GetString(0) != actor.Issuer || r.GetGuid(1) != actor.Subject || r.GetString(2) != operation
+                    || r.GetString(3) != request.Command.Name || r.GetGuid(4) != request.RequestId)
+                    throw new InvalidOperationException("Command receipt scope integrity failure.");
+                stored = new((byte[])r[5], r.GetString(6), SqlReportCheckReadRepository.Utc(r.GetDateTime(7)));
+            }
+        }
+        if (stored is null) return null;
+        // Obtain time after the receipt row/range lock, not before a potentially long wait.
+        if (stored.ExpiresAt > await Now(c, t, ct))
+        {
+            if (!CryptographicOperations.FixedTimeEquals(stored.Payload, payload)) return new(PreUploadCheckWriteStatus.RequestIdReused);
+            PersistedCheckMutation? receipt;
+            try { receipt = JsonSerializer.Deserialize<PersistedCheckMutation>(stored.Content, Json); }
+            catch (JsonException e) { throw new InvalidOperationException("Command receipt format is invalid.", e); }
+            ValidateReceipt(receipt, actor, request.Command);
+            return new(PreUploadCheckWriteStatus.Replayed, receipt);
+        }
+        using var remove = new SqlCommand("DELETE verification.IdempotencyRecord WHERE KeyHash=@key", c, t); Put(remove, "@key", SqlDbType.Binary, key, 32);
+        await remove.ExecuteNonQueryAsync(ct); // Rolled back too if the new request fails any precondition.
+        return null;
+    }
+    private static void ValidateReceipt(PersistedCheckMutation? receipt, VerificationActor actor, PreUploadCheckCommand command)
+    {
+        var view = receipt?.Resource; var original = receipt?.Actor;
+        if (receipt is null || receipt.FormatVersion != 1 || receipt.Operation != command.Operation
+            || receipt.RequirementRevision <= 1 || receipt.UpdateTime == default || original is null
+            || original.Issuer != actor.Issuer || original.Subject != actor.Subject || string.IsNullOrWhiteSpace(original.LegacyUserKey)
+            || view is null || view.Name != command.Name || view.ResponseRevision <= 0 || string.IsNullOrWhiteSpace(view.DataRevision)
+            || !VerificationResourceName.TryParse(command.Name, out var target)
+            || !ReportConfigName.TryParse(view.ReportConfig, out var config) || config!.Period != target!.Period
+            || (command.Operation == PreUploadCheckOperation.Respond
+                ? view.State != CheckProgressState.Completed || view.DataRevision != command.DataRevision
+                    || view.CurrentResponse != command.Name + "/responses/" + view.ResponseRevision.ToString(CultureInfo.InvariantCulture)
+                : view.State != CheckProgressState.Pending || view.CurrentResponse is not null))
+            throw new InvalidOperationException("Command receipt content integrity failure.");
+        try { ParseETag(view.ETag); } catch (ArgumentException e) { throw new InvalidOperationException("Command receipt version is invalid.", e); }
+    }
+    private static VerificationResourceName Validate(VerificationActor actor, PreUploadCheckWrite request)
+    {
+        ArgumentNullException.ThrowIfNull(actor); ArgumentNullException.ThrowIfNull(request);
+        var command = request.Command;
+        if (command is null || !Enum.IsDefined(command.Operation) || !VerificationResourceName.TryParse(command.Name, out var resource) || resource!.Check is null
+            || actor.Subject == Guid.Empty || string.IsNullOrWhiteSpace(actor.Issuer) || string.IsNullOrWhiteSpace(actor.LegacyUserKey)
+            || !ReportConfigCreationWrite.ValidRequestId(request.RequestId)
+            || (command.Operation == PreUploadCheckOperation.Respond ? string.IsNullOrWhiteSpace(command.DataRevision) || command.Comment is null
+                : command.DataRevision is not null || command.Comment is not null)) throw new ArgumentException("Invalid check command identity or input.");
+        ParseETag(command.ETag); return resource;
+    }
+    private static byte[] ParseETag(string value)
+    {
+        if (value is null || value.Length != 14 || value[0] != '"' || value[^1] != '"') throw new ArgumentException("A canonical check version is required.");
+        Span<byte> bytes = stackalloc byte[8];
+        if (!Convert.TryFromBase64String(value[1..^1], bytes, out var count) || count != 8 || Convert.ToBase64String(bytes) != value[1..^1])
+            throw new ArgumentException("A canonical check version is required.");
+        return bytes.ToArray();
+    }
+    private static PreUploadCheckWriteStatus Map(PreUploadCheckOutcome outcome) => outcome switch
+    {
+        PreUploadCheckOutcome.NotFound => PreUploadCheckWriteStatus.NotFound,
+        PreUploadCheckOutcome.DataUnavailable => PreUploadCheckWriteStatus.DataUnavailable,
+        PreUploadCheckOutcome.VersionConflict => PreUploadCheckWriteStatus.VersionConflict,
+        PreUploadCheckOutcome.DataRevisionConflict => PreUploadCheckWriteStatus.DataRevisionConflict,
+        PreUploadCheckOutcome.PeriodNotOpen => PreUploadCheckWriteStatus.PeriodNotOpen,
+        PreUploadCheckOutcome.PeriodClosed => PreUploadCheckWriteStatus.PeriodClosed,
+        PreUploadCheckOutcome.ReportClosed => PreUploadCheckWriteStatus.ReportClosed,
+        PreUploadCheckOutcome.PostUploadPolicyRequired => PreUploadCheckWriteStatus.PostUploadPolicyRequired,
+        PreUploadCheckOutcome.CheckNotCompleted => PreUploadCheckWriteStatus.CheckNotCompleted,
+        _ => throw new InvalidOperationException("Invalid transaction policy outcome.")
+    };
+    private static async Task<DateTimeOffset> Now(SqlConnection c, SqlTransaction t, CancellationToken ct)
+    { using var cmd = new SqlCommand("SELECT SYSUTCDATETIME()", c, t); return SqlReportCheckReadRepository.Utc((DateTime)(await cmd.ExecuteScalarAsync(ct))!); }
+    private static byte[] Digest(string[] values) => SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(values, Json));
+    private static void Identity(SqlCommand cmd, VerificationActor actor)
+    { Put(cmd, "@issuer", SqlDbType.NVarChar, actor.Issuer, -1); Put(cmd, "@subject", SqlDbType.UniqueIdentifier, actor.Subject); Put(cmd, "@user", SqlDbType.NVarChar, actor.LegacyUserKey, -1); }
+    private static SqlCommand Command(SqlConnection c, SqlTransaction t, VerificationResourceName resource, string sql)
+    { var cmd = new SqlCommand(sql, c, t); Put(cmd, "@period", SqlDbType.VarChar, resource.Period, 63); Put(cmd, "@school", SqlDbType.VarChar, resource.School!, 63); Put(cmd, "@check", SqlDbType.VarChar, resource.Check!, 63); return cmd; }
+    private static void Put(SqlCommand cmd, string name, SqlDbType type, object value, int size = 0)
+        => (size == 0 ? cmd.Parameters.Add(name, type) : cmd.Parameters.Add(name, type, size)).Value = value;
+}

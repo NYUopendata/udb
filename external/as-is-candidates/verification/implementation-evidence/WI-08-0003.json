@@ -1,0 +1,490 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-08-0003",
+  "recorded_at": "2026-11-18T06:55:10.032701+00:00",
+  "evidence_level": "PRODUCT_PRE_UPLOAD_COMMAND_REPOSITORY_WITH_ISOLATED_SQL_TRANSACTIONS_AND_SYNTHETIC_FACTS",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/pre-upload-command-persistence.md",
+      "sha256": "9e7efe930f8fcceb84b0933d879c313c1a1fcb7f76735f84d6fdfc8f2276440a"
+    },
+    {
+      "path": "src/verification/README.md",
+      "sha256": "20799a6fd902bde7035fea97f84a0a9928666196bc383b2fdc7529f0256a10e1"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Persistence/PreUploadCheckPersistence.cs",
+      "sha256": "67948a510c46e1b3ec9fd6ef9cf6e2f302a5368dc667e3e19bd890e3c807c622"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlPreUploadCheckRepository.cs",
+      "sha256": "aa038ed98df40fe1083a7c71e82fc68d00704bcaf3920a10c60d9e85d495f021"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportCheckReadRepository.cs",
+      "sha256": "3a90009e8adcae34a8410de4b7827d0879e7009aac77e79cc91bcd5e46e922aa"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+      "sha256": "51e9e489150944dea0a5a204b69bc4e73f1cc84c70415a4824216755c020bf56"
+    }
+  ],
+  "document_checks": {
+    "result": "PASS",
+    "bound_specification_hashes": 8,
+    "local_markdown_links": 37,
+    "work_items_and_dependencies_unchanged": true,
+    "schema_v1_to_v8_unchanged": true,
+    "openapi_document_validation": "PASS_DOCUMENT_ONLY_UNCHANGED_CONTRACTS"
+  },
+  "test_fixture_failure": {
+    "status": "FIXED_NOT_VALID_RED",
+    "error": "CS8752 target-typed new supplied to params SqlParameter[]",
+    "resolution": "Use explicit SqlParameter; split CREATE TRIGGER into its own SQL batch before effective RED."
+  },
+  "sql_red": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi08-0003-sql-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 527,
+      "executed": 527,
+      "passed": 496,
+      "failed": 31,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "reason": "31 new transactional tests fail with NotImplementedException, existing496 pass."
+  },
+  "receipt_expiry_red_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 python3 /tmp/verification-wi08-0003-targeted.py --results-directory /tmp/verification-wi08-0003-expiry-{red,green}",
+    "harness": "Exact guarded run_sql_tests.py body with --filter FullyQualifiedName~Receipt_expiring_while_waiting injected; repository runner unchanged and credentials remain child-environment-only.",
+    "red_exit_code": 1,
+    "red": {
+      "counters": {
+        "total": 1,
+        "executed": 1,
+        "passed": 0,
+        "failed": 1,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "cases": [
+        {
+          "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Receipt_expiring_while_waiting_for_its_lock_cannot_replay_using_pre_wait_time",
+          "outcome": "Failed",
+          "error": "Assert.Equal() Failure: Values differ\nExpected: VersionConflict\nActual:   Replayed"
+        }
+      ]
+    },
+    "green_exit_code": 0,
+    "green": {
+      "counters": {
+        "total": 1,
+        "executed": 1,
+        "passed": 1,
+        "failed": 0,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "cases": [
+        {
+          "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Receipt_expiring_while_waiting_for_its_lock_cannot_replay_using_pre_wait_time",
+          "outcome": "Passed",
+          "error": ""
+        }
+      ]
+    },
+    "finding": "A receipt expiring during row-lock wait was replayed using the pre-wait clock; fixed by reading SQL time after obtaining and consuming the locked receipt row."
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "general_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --no-build --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi08-0003-final",
+    "exit_code": 0,
+    "counters": {
+      "total": 1188,
+      "executed": 1188,
+      "passed": 1188,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "scope": "Existing general tests, not new Respond/Withdraw HTTP validation."
+  },
+  "sql_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi08-0003-sql-final",
+    "exit_code": 0,
+    "counters": {
+      "total": 538,
+      "executed": 538,
+      "passed": 538,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Every_failed_precondition_preserves_all_facts(scenario: \"missing-check\", expected: NotFound)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Malformed_input_is_rejected_before_opening_guarded_database(kind: \"actor\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Concurrent_different_checks_keep_both_results_and_increment_shared_requirement_twice",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Every_failed_precondition_preserves_all_facts(scenario: \"partial\", expected: DataUnavailable)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Real_sql_timeouts_release_transaction_and_pool_and_recover_without_retrying_implicitly",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Late_failure_rolls_back_history_pointer_requirement_audit_and_receipt_then_same_request_recovers(op: Withdraw, table: \"IdempotencyRecord\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Respond_withdraw_respond_appends_history_invalidates_summary_and_preserves_other_targets(comment: \" 資料待修正\\r\\n\\ud83e\\uddea ' ; -- \")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Malformed_input_is_rejected_before_opening_guarded_database(kind: \"etag\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Same_request_id_is_separated_by_operation_subject_issuer_and_target",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Every_failed_precondition_preserves_all_facts(scenario: \"no-membership\", expected: DataUnavailable)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Malformed_input_is_rejected_before_opening_guarded_database(kind: \"withdraw-content\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Incompatible_or_corrupt_receipt_is_not_overwritten_or_executed_again(kind: \"scope\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Incompatible_or_corrupt_receipt_is_not_overwritten_or_executed_again(kind: \"format\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Every_failed_precondition_preserves_all_facts(scenario: \"ended\", expected: PeriodClosed)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Every_failed_precondition_preserves_all_facts(scenario: \"not-open\", expected: PeriodNotOpen)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Every_failed_precondition_preserves_all_facts(scenario: \"unknown\", expected: DataUnavailable)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Every_failed_precondition_preserves_all_facts(scenario: \"no-stage\", expected: DataUnavailable)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Malformed_input_is_rejected_before_opening_guarded_database(kind: \"target\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Malformed_input_is_rejected_before_opening_guarded_database(kind: \"respond-data\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Source_change_requires_new_response_and_old_completion_cannot_be_withdrawn",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Audit_delay_crossing_deadline_rolls_back_pending_mutation",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Malformed_input_is_rejected_before_opening_guarded_database(kind: \"request-id\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Late_failure_rolls_back_history_pointer_requirement_audit_and_receipt_then_same_request_recovers(op: Respond, table: \"IdempotencyRecord\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Every_failed_precondition_preserves_all_facts(scenario: \"withdraw-pending\", expected: CheckNotCompleted)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Respond_withdraw_respond_appends_history_invalidates_summary_and_preserves_other_targets(comment: \"\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Every_failed_precondition_preserves_all_facts(scenario: \"submitted\", expected: PostUploadPolicyRequired)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Every_failed_precondition_preserves_all_facts(scenario: \"contradictory\", expected: DataUnavailable)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Every_failed_precondition_preserves_all_facts(scenario: \"etag\", expected: VersionConflict)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Every_failed_precondition_preserves_all_facts(scenario: \"removed\", expected: NotFound)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Every_failed_precondition_preserves_all_facts(scenario: \"data\", expected: DataRevisionConflict)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Receipt_expiring_while_waiting_for_its_lock_cannot_replay_using_pre_wait_time",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Every_failed_precondition_preserves_all_facts(scenario: \"closed\", expected: ReportClosed)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Concurrent_same_check_has_one_commit_and_never_two_histories(sameRequest: False)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Late_failure_rolls_back_history_pointer_requirement_audit_and_receipt_then_same_request_recovers(op: Respond, table: \"AuditEvent\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.No_request_id_uses_etag_without_receipt_and_expired_receipt_does_not_reapply_old_request",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Concurrent_same_check_has_one_commit_and_never_two_histories(sameRequest: True)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Every_failed_precondition_preserves_all_facts(scenario: \"no-config\", expected: DataUnavailable)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Cancellation_while_waiting_for_school_lock_releases_transaction_and_allows_retry",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Late_failure_rolls_back_history_pointer_requirement_audit_and_receipt_then_same_request_recovers(op: Withdraw, table: \"AuditEvent\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Historical_receipt_replays_after_withdraw_close_deadline_and_later_signature_without_overwriting_current_facts",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Cancellation_after_observed_pending_updates_rolls_back_before_audit_commit",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Every_failed_precondition_preserves_all_facts(scenario: \"missing-school\", expected: NotFound)",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ],
+    "assertions": [
+      "Respond/Withdraw/Respond preserve immutable comments/actors/history, advance requirement revision and sequence without affecting other targets or fabricating signature evidence.",
+      "Unknown/submitted/contradictory history, removed/incomplete applicability, configuration/window/version and noncompleted-withdraw preconditions leave all facts unchanged.",
+      "Concurrent same-ETag requests commit once; same id replays; separate checks serialize school requirement increments without lost results.",
+      "Receipts remain historical after withdrawal/Close/deadline/signature; operation/subject/issuer/target scope, expired/missing requestId and malformed/incompatible receipt behavior tested.",
+      "Both operations roll back on audit/receipt faults, retry same request; audit delay crossing deadline rolls back the whole pending mutation.",
+      "Real repeated SQL timeouts, cancellation while waiting for school lock and cancellation after observed pending update release resources and allow recovery.",
+      "Direct invalid inputs rejected before database guard; changed source version permits new response but not withdrawal of stale completion.",
+      "Receipt expiry uses post-lock SQL time; expired record deletion rolls back when stale-ETag request is rejected."
+    ]
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "AuditEvent": 0,
+      "CheckResponseHistory": 0,
+      "IdempotencyRecord": 0,
+      "PeriodSchoolRoster": 0,
+      "PeriodSchoolRosterMember": 0,
+      "PeriodSchoolRosterRevision": 0,
+      "ReportCheck": 0,
+      "ReportConfig": 0,
+      "SchemaMigration": 8,
+      "SchoolApplicabilityMember": 0,
+      "SchoolApplicabilityRevision": 0,
+      "SchoolSignatureEvidence": 0,
+      "SchoolVerification": 0,
+      "VerificationStage": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      },
+      {
+        "version": 5,
+        "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+        "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+      },
+      {
+        "version": 6,
+        "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+        "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+      },
+      {
+        "version": 7,
+        "script_sha256": "E6E066BC86C013C9FF0205733B381CC34A9AF5FBA9D537B18056F09A5992CFCB",
+        "schema_sha256": "9337E5FA8B9DEDDB20EFA64FA484E8943D987A2E4ABBE04FB93D494571356390"
+      },
+      {
+        "version": 8,
+        "script_sha256": "F55EE80067ACBA43E48B709ECF6E7054101BC4D2CD74CDDDB6EAAD8EB1BD902A",
+        "schema_sha256": "2044DA4D64D7237035B0BD1CE0B6CA786DCAB504140E7AFDBD929E90B2149CB0"
+      }
+    ]
+  },
+  "limitations": [
+    "本輪是完整核章前SQL交易，沒有Application資源授權命令、HTTP或DI註冊；傳入actor不是權限證明，每次重送仍須上層驗權。",
+    "42項SQL新案例中31項在交易未實作時有效RED；另有receipt等待跨保存期限的真實RED，修正鎖後取SQL時間後通過；其餘10項為追加範圍隔離／來源異動／逾時／取消／輸入驗證案例。",
+    "一般1188／SQL538全過，兩建置零警告錯誤；首次測試fixture params target-typed new編譯錯誤已修正，不當有效RED。",
+    "未知／曾提交校期及矛盾核章歷史拒絕這條核章前寫入，並不裁定已解鎖者永遠不能修改；真正上傳、解鎖及來源異動競爭仍交WI-11／12／13。",
+    "舊低階SqlReportRepository仍未接API；新receipt格式明確驗證，遇不相容舊格式保留並拒絕重放，不換去重鍵重做可能成功請求。",
+    "校級進度仍使用既有核章證據讀取；後續須接合可信原生未曾核章事實，不能把本輪當操作後三色流程已驗收。",
+    "正式IdentityServer／授權／外部來源、獨立複核及業務驗收NOT_RUN；WI-08與WI-07未結案，現行DB未存取、未push。"
+  ],
+  "new_command_http_validation": "NOT_RUN",
+  "upstream_resource_authorization_integration": "NOT_RUN",
+  "signature_upload_or_unlock_races": "NOT_RUN",
+  "formal_identityserver_and_sources": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_accessed": false,
+  "push_performed": false
+}
