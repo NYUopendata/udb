@@ -69,7 +69,7 @@ public sealed class ConfigUpdateMigrationTests
                 finally { await Execute(c, "DROP TRIGGER verification_wi07_v7_fault ON DATABASE"); }
             }
             await migrator.ApplyAsync();
-            Assert.Equal(10, await Scalar(c, "SELECT MAX(Version) FROM verification.SchemaMigration"));
+            Assert.Equal(11, await Scalar(c, "SELECT MAX(Version) FROM verification.SchemaMigration"));
             Assert.Equal(before, await Snapshot(c));
             Assert.Equal(4, await Scalar(c, "SELECT COUNT(*) FROM verification.ReportConfig WHERE UpdatedAtUtc IS NULL"));
             Assert.NotEqual(oldConstraint, await Constraint(c));

@@ -1,0 +1,20 @@
+using IP.Verification.Application.Authorization;
+
+namespace IP.Verification.Application.Persistence;
+
+// Internal finalization identity. The public optional requestId is mapped upstream, not required here.
+public sealed record SignatureSubmissionCommit(string SchoolName, Guid AttemptId);
+public sealed record SignatureSubmissionReceipt(string Name, Guid AttemptId, long RequirementRevision,
+    string SummaryEtag, string ManifestHash, VerificationActor Actor, DateTimeOffset CreateTime, string SchoolEtag);
+public enum SignatureSubmissionCommitStatus
+{
+    Committed, Replayed, Denied, AccessUnavailable, NotFound, DataUnavailable, SummaryOutdated,
+    ChecksIncomplete, SignatureNotApplicable, PeriodNotOpen, PeriodClosed, PostUploadPolicyRequired,
+    FilesUnavailable, FileIntegrityMismatch
+}
+public sealed record SignatureSubmissionCommitResult(SignatureSubmissionCommitStatus Status, SignatureSubmissionReceipt? Receipt = null);
+public interface ISignatureSubmissionRepository
+{
+    // Commits the whole group and school lock together; an uncertain response must be reconciled by the same attempt.
+    Task<SignatureSubmissionCommitResult> CommitAsync(VerificationActor actor, SignatureSubmissionCommit request, CancellationToken cancellationToken = default);
+}

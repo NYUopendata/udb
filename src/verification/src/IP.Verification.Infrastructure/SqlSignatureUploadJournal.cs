@@ -77,6 +77,13 @@ public sealed partial class SqlSignatureUploadJournal(IsolatedSqlDatabase databa
         }, cancellationToken);
     }
 
+    internal static async Task<(PreparedSignatureUpload Attempt, byte[] Hash)?> LoadForSubmissionAsync(SqlConnection c,
+        SqlTransaction t, VerificationActor actor, VerificationTarget school, Guid attemptId, CancellationToken ct)
+    {
+        var stored = await Load(c, t, attemptId, true, ct);
+        return stored is not null && Matches(stored, actor, school) ? (Decode(stored, attemptId), stored.Hash) : null;
+    }
+
     private sealed record Stored(string Period, string School, int Format, VerificationActor Actor, long Requirement,
         int Count, int Bytes, byte[] Hash, string Json, DateTimeOffset CreatedAt);
 

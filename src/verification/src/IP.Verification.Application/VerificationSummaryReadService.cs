@@ -38,7 +38,7 @@ public sealed class VerificationSummaryReadService(ResourceAuthorizer authorizer
         denied = await CheckAccess(actor, parent, ct);
         if (denied is not null) return new(denied.Value);
         if (snapshot is null) return new(VerificationSummaryOutcome.NotFound);
-        var result = Project(parent, snapshot, clock.GetUtcNow());
+        var result = Project(parent, snapshot, clock.GetUtcNow(), freshness.MaximumSnapshotAge);
         ct.ThrowIfCancellationRequested();
         return conditional && result.Outcome == VerificationSummaryOutcome.Success && !string.Equals(result.Resource!.ETag, etag, StringComparison.Ordinal)
             ? new(VerificationSummaryOutcome.SummaryOutdated) : result;
@@ -50,14 +50,15 @@ public sealed class VerificationSummaryReadService(ResourceAuthorizer authorizer
         return access.Status == AccessStatus.Allowed ? null : access.Status == AccessStatus.Unavailable
             ? VerificationSummaryOutcome.AccessUnavailable : VerificationSummaryOutcome.Denied;
     }
-    private VerificationSummaryResult Project(VerificationTarget parent, VerificationSummaryReadSnapshot snapshot, DateTimeOffset now)
+    // Shared consistency projection; authorization and mutation eligibility remain caller responsibilities.
+    public static VerificationSummaryResult Project(VerificationTarget parent, VerificationSummaryReadSnapshot snapshot, DateTimeOffset now, TimeSpan maximumSnapshotAge)
     {
         var stage = snapshot.FirstStage;
         var age = now - snapshot.SnapshotTime;
         if (snapshot.SchoolName != parent.Name || snapshot.RequirementRevision <= 0 || snapshot.ApplicabilityRevision <= 0
             || string.IsNullOrWhiteSpace(snapshot.SourceRevision) || !ValidText(snapshot.SourceRevision)
             || snapshot.EstablishedAt == default || snapshot.EstablishedAt > snapshot.SnapshotTime || snapshot.ExpectedCount < 0
-            || snapshot.Checks is null || snapshot.Checks.Count != snapshot.ExpectedCount || age < TimeSpan.Zero || age > freshness.MaximumSnapshotAge
+            || snapshot.Checks is null || snapshot.Checks.Count != snapshot.ExpectedCount || age < TimeSpan.Zero || age > maximumSnapshotAge
             || stage is null || stage.Name != $"verificationPeriods/{parent.Period}/stages/first"
             || string.IsNullOrWhiteSpace(stage.ETag) || !ValidText(stage.ETag) || stage.OpenTime >= stage.CloseTime)
             return Unavailable();
@@ -77,7 +78,7 @@ public sealed class VerificationSummaryReadService(ResourceAuthorizer authorizer
                 || app.SchoolName != parent.Name || app.Revision != snapshot.ApplicabilityRevision || app.SourceRevision != snapshot.SourceRevision
                 || app.EstablishedAt != snapshot.EstablishedAt || !app.ContainsCheck || app.ExpectedCount != snapshot.ExpectedCount || app.ActualCount != rows.Length)
                 return Unavailable();
-            var projected = ReportCheckReadService.Project(target, read, freshness.MaximumSnapshotAge, now);
+            var projected = ReportCheckReadService.Project(target, read, maximumSnapshotAge, now);
             if (projected.Outcome != ReportCheckReadOutcome.Success) return Unavailable();
             var response = row!.Response; var current = read.CurrentResponse;
             if (current is null)

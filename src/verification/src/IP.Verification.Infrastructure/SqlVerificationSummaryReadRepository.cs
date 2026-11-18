@@ -20,39 +20,7 @@ public sealed class SqlVerificationSummaryReadRepository(IsolatedSqlDatabase dat
         {
             await using var c = await database.OpenAsync(cancellationToken);
             await using var t = (SqlTransaction)await c.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken);
-            // Keep the established stage -> configs -> school -> checks -> membership -> history order.
-            // Every SELECT retains locks until the snapshot is complete; no independent per-check calls.
-            var stage = await Stage(c, t, school.Period, cancellationToken);
-            var configs = await Configs(c, t, school.Period, cancellationToken);
-            long requirement; long? revision;
-            using (var cmd = Command(c, t, school, "SELECT RequirementRevision,CurrentApplicabilityRevision FROM verification.SchoolVerification WHERE PeriodId=@period AND SchoolId=@school"))
-            {
-                await using var r = await cmd.ExecuteReaderAsync(cancellationToken);
-                if (!await r.ReadAsync(cancellationToken)) return null;
-                requirement = r.GetInt64(0); revision = r.IsDBNull(1) ? null : r.GetInt64(1);
-            }
-            var checks = await Checks(c, t, school, requirement, cancellationToken);
-            var membership = revision is { } current ? await Membership(c, t, school, current, cancellationToken) : null;
-            var members = membership?.Names.ToHashSet(StringComparer.Ordinal) ?? [];
-            var applicable = checks.Where(x => members.Contains(x.Name)).ToArray();
-            var responses = await Responses(c, t, school, applicable, cancellationToken);
-            using var time = new SqlCommand("SELECT SYSUTCDATETIME()", c, t);
-            var observedAt = Utc((DateTime)(await time.ExecuteScalarAsync(cancellationToken))!);
-            // Missing assignment evidence is an invalid snapshot, never known absence or known zero.
-            // Preserve the complete member count independently of successfully joined checks.
-            var app = membership is null ? null : new ReportCheckApplicability(schoolName, revision!.Value,
-                membership.Expected, membership.Names.Count, true, membership.Source, membership.EstablishedAt);
-            var rows = applicable.Select(check =>
-            {
-                var response = responses.GetValueOrDefault(check.Name);
-                CurrentCheckResponse? pointer = response is null ? null : new(check.Name, response.ResponseRevision, response.DataRevision, response.CreateTime);
-                return new SummaryCheckSnapshot(new(check, stage, configs.GetValueOrDefault(check.ReportId), app, pointer, observedAt), response);
-            }).ToArray();
-            // Even an orphaned member in an otherwise zero assignment must fail closed.
-            var completeMembers = membership is not null && applicable.Length == membership.Names.Count;
-            var snapshot = new VerificationSummaryReadSnapshot(schoolName, requirement, revision ?? 0, membership?.Source ?? "",
-                membership?.EstablishedAt ?? default, membership?.Expected ?? -1, stage, observedAt,
-                completeMembers ? Array.AsReadOnly(rows) : null);
+            var snapshot = await ReadWithinTransactionAsync(c, t, school, false, cancellationToken);
             await t.CommitAsync(cancellationToken);
             cancellationToken.ThrowIfCancellationRequested();
             return snapshot;
@@ -64,6 +32,47 @@ public sealed class SqlVerificationSummaryReadRepository(IsolatedSqlDatabase dat
             // Availability only; target/integrity/programming faults are not absence. No implicit retry.
             throw new VerificationPersistenceUnavailableException();
         }
+    }
+
+    // The owning transaction retains stage/config/root/check/member/history locks through final mutation.
+    internal static async Task<VerificationSummaryReadSnapshot?> ReadWithinTransactionAsync(SqlConnection c, SqlTransaction t,
+        VerificationResourceName school, bool lockSchoolForWrite, CancellationToken cancellationToken)
+    {
+        // Keep the established stage -> configs -> school -> checks -> membership -> history order.
+        // Every SELECT retains locks until the snapshot is complete; no independent per-check calls.
+        var stage = await Stage(c, t, school.Period, cancellationToken);
+        var configs = await Configs(c, t, school.Period, cancellationToken);
+        var schoolName = school.Name;
+        long requirement; long? revision;
+        var rootHint = lockSchoolForWrite ? " WITH(XLOCK,HOLDLOCK)" : "";
+        using (var cmd = Command(c, t, school, "SELECT RequirementRevision,CurrentApplicabilityRevision FROM verification.SchoolVerification" + rootHint + " WHERE PeriodId=@period AND SchoolId=@school"))
+        {
+            await using var r = await cmd.ExecuteReaderAsync(cancellationToken);
+            if (!await r.ReadAsync(cancellationToken)) return null;
+            requirement = r.GetInt64(0); revision = r.IsDBNull(1) ? null : r.GetInt64(1);
+        }
+        var checks = await Checks(c, t, school, requirement, cancellationToken);
+        var membership = revision is { } current ? await Membership(c, t, school, current, cancellationToken) : null;
+        var members = membership?.Names.ToHashSet(StringComparer.Ordinal) ?? [];
+        var applicable = checks.Where(x => members.Contains(x.Name)).ToArray();
+        var responses = await Responses(c, t, school, applicable, cancellationToken);
+        using var time = new SqlCommand("SELECT SYSUTCDATETIME()", c, t);
+        var observedAt = Utc((DateTime)(await time.ExecuteScalarAsync(cancellationToken))!);
+        // Missing assignment evidence is an invalid snapshot, never known absence or known zero.
+        // Preserve the complete member count independently of successfully joined checks.
+        var app = membership is null ? null : new ReportCheckApplicability(schoolName, revision!.Value,
+            membership.Expected, membership.Names.Count, true, membership.Source, membership.EstablishedAt);
+        var rows = applicable.Select(check =>
+        {
+            var response = responses.GetValueOrDefault(check.Name);
+            CurrentCheckResponse? pointer = response is null ? null : new(check.Name, response.ResponseRevision, response.DataRevision, response.CreateTime);
+            return new SummaryCheckSnapshot(new(check, stage, configs.GetValueOrDefault(check.ReportId), app, pointer, observedAt), response);
+        }).ToArray();
+        // Even an orphaned member in an otherwise zero assignment must fail closed.
+        var completeMembers = membership is not null && applicable.Length == membership.Names.Count;
+        return new VerificationSummaryReadSnapshot(schoolName, requirement, revision ?? 0, membership?.Source ?? "",
+            membership?.EstablishedAt ?? default, membership?.Expected ?? -1, stage, observedAt,
+            completeMembers ? Array.AsReadOnly(rows) : null);
     }
 
     private static async Task<List<ReportSnapshot>> Checks(SqlConnection c, SqlTransaction t, VerificationResourceName school,

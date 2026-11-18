@@ -1,0 +1,9 @@
+# WI-11-0005 開發中測試問題原碼
+
+原始來源：尚未提交的 `src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs`，基於 parent `3bc30b684824532eb126211ada2ab326779738c8`。SHA-256：`3109d7fb1f81a8f8b1a1971212ed94f70e033f66078321afb509c6fe39cd4d28`。本目錄不納入測試編譯，亦不混入既有13項問題案例清單。
+
+案例 `Signature_and_withdraw_serialize_both_commit_orders_without_two_effective_results(uploadFirst: true)` 等待檔案讀取 gate，未同時觀察 Commit task。當待實作程式直接返回DataUnavailable，測試等15秒後以TaskCanceledException失敗，而非對缺少鎖定的明確斷言。這一例不算有效行為RED；同次其他9例是斷言失敗，schema升級1例通過。
+
+修正：同時等待 gate 或 Commit 結束，提前結束即明確斷言失敗；兩種順序在finally釋放阻擋並等已啟動工作結束，避免測試斷言失敗後背景工作與fixture清理競爭。修正不變更產品成功條件。
+
+另識別 `Signature_audit_crossing_deadline_rolls_back_all_completion_facts` 原案例只斷言PeriodClosed，若執行前已到期也可能通過；該方法與本封存版本逐字相同。改為在稽核延遲期間觀察實際未提交的HasSubmittedSignature=true，再斷言最終PeriodClosed與整組回滾，避免只測到入口已到期。

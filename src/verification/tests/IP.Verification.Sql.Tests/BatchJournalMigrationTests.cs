@@ -8,7 +8,7 @@ namespace IP.Verification.Sql.Tests;
 public sealed class BatchJournalMigrationTests
 {
     private static IsolatedSqlDatabase Database() => new(Environment.GetEnvironmentVariable("VERIFICATION_SQL_CONNECTION") ?? "", Environment.GetEnvironmentVariable("VERIFICATION_SQL_MACHINE") ?? "");
-    private static async Task Ready(SqlConnection c) => Assert.Equal(10, await Scalar(c, "SELECT MAX(Version) FROM verification.SchemaMigration"));
+    private static async Task Ready(SqlConnection c) => Assert.Equal(11, await Scalar(c, "SELECT MAX(Version) FROM verification.SchemaMigration"));
 
     [Theory]
     [InlineData("none")] [InlineData("operation")] [InlineData("item")] [InlineData("request-index")] [InlineData("attempt-index")]
@@ -193,7 +193,7 @@ public sealed class BatchJournalMigrationTests
         }
         finally { await Execute(c, Cleanup); }
         await migrator.RevertEmptyAsync(); await migrator.ApplyAsync(); await Ready(c);
-        Assert.Equal(17, await Scalar(c, "SELECT COUNT(*) FROM sys.tables WHERE schema_id=SCHEMA_ID('verification')"));
+        Assert.Equal(18, await Scalar(c, "SELECT COUNT(*) FROM sys.tables WHERE schema_id=SCHEMA_ID('verification')"));
     }
 
     private static async Task<string> OldSnapshot(SqlConnection c)
