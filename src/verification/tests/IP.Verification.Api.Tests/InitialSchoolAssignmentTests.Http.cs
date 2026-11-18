@@ -14,13 +14,10 @@ namespace IP.Verification.Api.Tests;
 
 public sealed partial class InitialSchoolAssignmentTests
 {
-    [Theory]
-    [InlineData(BusinessRole.SystemAdministrator)]
-    [InlineData(BusinessRole.DataProvider)]
-    [InlineData(BusinessRole.Workgroup)]
-    public async Task Http_initialize_returns_original_summary_with_server_actor_and_body_request_id(BusinessRole role)
+    [Fact]
+    public async Task Http_initialize_returns_original_summary_with_server_actor_and_body_request_id()
     {
-        await using var f = new HttpFixture(); f.Core.Access.Grants = [Grant(role)]; var id = Guid.NewGuid();
+        await using var f = new HttpFixture(); f.Core.Access.Grants = [Grant(BusinessRole.SystemAdministrator)]; var id = Guid.NewGuid();
         var body = await f.Post(JsonSerializer.Serialize(new { requestId = id })); var summary = body.GetProperty("initialization");
         Assert.Equal(Parent, summary.GetProperty("parent").GetString()); Assert.Equal("1", summary.GetProperty("rosterRevision").GetString());
         Assert.Equal(2, summary.GetProperty("schoolCount").GetInt32()); Assert.Equal("1", summary.GetProperty("reportCheckCount").GetString());
@@ -49,9 +46,6 @@ public sealed partial class InitialSchoolAssignmentTests
     [InlineData("{\"requestId\":null,\"requestId\":null}")]
     [InlineData("{\"parent\":\"verificationPeriods/other\"}")]
     [InlineData("{\"actor\":\"spoof\"}")]
-    [InlineData("{\"schools\":[]}")]
-    [InlineData("{\"unlock\":true}")]
-    [InlineData("{\"completed\":true}")]
     public async Task Http_invalid_ambiguous_or_extra_body_fields_never_probe_source_or_storage(string body)
     {
         await using var f = new HttpFixture(); await f.Post(body, 400, "REQUEST_INVALID");
@@ -67,21 +61,16 @@ public sealed partial class InitialSchoolAssignmentTests
 
     [Theory]
     [InlineData("none", 403)]
-    [InlineData("school", 403)]
     [InlineData("other-period", 403)]
-    [InlineData("config-capability", 403)]
-    [InlineData("inactive", 403)]
     [InlineData("outage", 503)]
     public async Task Http_authorization_precedes_malformed_body_and_any_dependency(string variant, int status)
     {
         await using var f = new HttpFixture(); var g = Grant();
         f.Core.Access.Grants = variant switch
         {
-            "none" => [], "school" => [g with { Role = BusinessRole.School }],
-            "other-period" => [g with { ResourceName = "verificationPeriods/other" }],
-            "config-capability" => [g with { Operation = VerificationOperation.CreateReportConfig }], _ => [g]
+            "none" => [], "other-period" => [g with { ResourceName = "verificationPeriods/other" }], _ => [g]
         };
-        f.Core.Access.Active = variant != "inactive"; f.Core.Access.Unavailable = variant == "outage";
+        f.Core.Access.Unavailable = variant == "outage";
         await f.Post("{bad-json", status, status == 503 ? "ACCESS_SOURCE_UNAVAILABLE" : "ACCESS_DENIED");
         Assert.Equal(0, f.Core.Repository.Reads); Assert.Equal(0, f.Core.Source.Calls);
     }
@@ -109,16 +98,10 @@ public sealed partial class InitialSchoolAssignmentTests
         var json = await f.Post("{}", code, reason); Assert.Equal(canonical, json.GetProperty("error").GetProperty("status").GetString());
     }
 
-    [Theory]
-    [InlineData("unknown")]
-    [InlineData("old")]
-    [InlineData("incomplete")]
-    [InlineData("outage")]
-    public async Task Http_unverified_source_is_unavailable_without_writes(string reason)
+    [Fact]
+    public async Task Http_unverified_source_is_unavailable_without_writes()
     {
-        await using var f = new HttpFixture(); f.Core.Source.Plan = reason switch
-        { "unknown" => null, "old" => Plan() with { ObservedAt = Now.AddMinutes(-2) }, "incomplete" => Plan() with { ExpectedSchoolCount = 3 }, _ => Plan() };
-        if (reason == "outage") f.Core.Source.Error = new InitialSchoolAssignmentSourceUnavailableException();
+        await using var f = new HttpFixture(); f.Core.Source.Error = new InitialSchoolAssignmentSourceUnavailableException();
         await f.Post("{}", 503, "INITIAL_ASSIGNMENT_SOURCE_UNAVAILABLE"); Assert.Equal(0, f.Core.Repository.Writes);
     }
 

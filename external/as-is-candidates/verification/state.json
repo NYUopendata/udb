@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 73,
+  "state_revision": 74,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T23:20:28.403906+00:00",
+  "updated_at": "2026-11-18T23:27:37.383703+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -978,14 +978,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-12-0009",
-    "active_work_item_id": "WI-12",
-    "next_work_item_id": "WI-13",
+    "active_round_id": "WI-07-0034",
+    "active_work_item_id": "WI-07",
+    "next_work_item_id": "WI-07",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "INSPECT_WI13_REMAINING_API_SQL_GAPS",
-      "target": "WI-13",
-      "description": "核對 WI-13 可信供數異動尚缺的情境與依賴，選一項可獨立驗證的 API／SQL 成果；WI-11／12 正式接合與獨立複核保持未完成。"
+      "kind": "CONTINUE_SEMANTIC_TEST_REDUCTION_AND_WI13",
+      "target": "WI-07/WI-13",
+      "description": "依 test-audit-current.md 繼續逐項審查另一組 HTTP／Application 重疊參數列，先保留原碼與對照再精簡；保留不同失敗模式的完整性與 SQL 約束矩陣，並持續 WI-13 產品實作。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -1816,7 +1816,8 @@
           "src/verification/contracts/report-config-update.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0031.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0032.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-07-0033.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0033.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0034.json"
         ],
         "review_refs": []
       },
@@ -1865,7 +1866,8 @@
         "WI-07-0030",
         "WI-07-0031",
         "WI-07-0032",
-        "WI-07-0033"
+        "WI-07-0033",
+        "WI-07-0034"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -34942,8 +34944,8 @@
           "src/verification/contracts/admin-unlock-preparation.md",
           "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockAfterSignatureDeletion.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "645bdbb78b0310d8ae4d910d9e38b962351ed7ad",
+        "reconciliation_status": "PASS"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/implementation-evidence/WI-12-0009.json",
@@ -34975,12 +34977,147 @@
           "sha256": "741c556cba61ea19c8ec8225585cb93677b413982d8a0840d1ff4ef5665f9cc5"
         }
       ]
+    },
+    {
+      "round_id": "WI-07-0034",
+      "kind": "TEST_QUALITY",
+      "work_item_id": "WI-07",
+      "started_at": "2026-11-18T23:27:37.383703+00:00",
+      "finished_at": "2026-11-18T23:27:37.383703+00:00",
+      "start_head": "645bdbb78b0310d8ae4d910d9e38b962351ed7ad",
+      "work_outcome": "COMPLETED",
+      "summary": "回應測試數量過高：現版 1935／993 展開案例盤點，保存原碼後精簡初始學校指派 HTTP 11 個重複參數列；一般回歸 1924 通過。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-04",
+          "WI-05"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/test-audit-general.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0033.json"
+        ],
+        "allowed_actions": [
+          "WI-07 初始學校指派 HTTP 測試品質審查與安全精簡",
+          "一般測試完整回歸"
+        ],
+        "blocked_actions": [
+          "宣稱整體測試規模已合理或所有測試已逐一複核",
+          "正式資料庫寫入",
+          "WI-07 正式驗收及獨立複核"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "645bdbb78b0310d8ae4d910d9e38b962351ed7ad"
+        },
+        {
+          "id": "original-source-preservation",
+          "status": "PASS",
+          "sha256": "02a562cad74537070fef984dfdcbe000eb5b9f36365913fe7b8c3c7179b87f78"
+        },
+        {
+          "id": "effective-red",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "sql-build",
+          "status": "PASS",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "id": "general-build",
+          "status": "PASS",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "id": "focused-general",
+          "status": "PASS",
+          "passed": 110
+        },
+        {
+          "id": "full-general",
+          "status": "PASS",
+          "passed": 1924
+        },
+        {
+          "id": "full-isolated-sql",
+          "status": "NOT_RUN",
+          "reason": "SQL sources unchanged; prior 993 PASS only reused as previous evidence"
+        },
+        {
+          "id": "formal-business-acceptance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-07-0034",
+        "expected_parent": "645bdbb78b0310d8ae4d910d9e38b962351ed7ad",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0034.json",
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/test-audit-current.md",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0034/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0034/InitialSchoolAssignmentTests.Http.before-reduction.cs.txt",
+          "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.Http.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-07-0034.json",
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/test-audit-current.md",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0034/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0034/InitialSchoolAssignmentTests.Http.before-reduction.cs.txt",
+        "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.Http.cs"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "是測試的數量太誇張了",
+      "work_finished_at": "2026-11-18T23:27:37.383703+00:00",
+      "remaining_work": [
+        "其餘一般與 SQL 測試方法尚未逐項語意審查，不以計數目標大量刪除",
+        "WI-07 正式依賴／業務驗收及獨立複核 NOT_RUN",
+        "WI-13～WI-21 仍需依實際依賴接續"
+      ],
+      "next_action": "依 test-audit-current.md 繼續逐項審查另一組 HTTP／Application 重疊參數列，先保留原碼與對照再精簡；保留不同失敗模式的完整性與 SQL 約束矩陣，並持續 WI-13 產品實作。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-07-0034.json",
+          "sha256": "c3405eeb262300aa259003b8b4c1fe797fbd1681a44dc8fabec9e6f31b1c091b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-audit-current.md",
+          "sha256": "4750b7bba8b2cc7a866e6c7463bbf97499186f6bd18bd6253ea04713f5e0cf85"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0034/README.md",
+          "sha256": "46800495e9d4d7e2f419c258be1b2cf8fcce5b24615f9ca26d2961a85ba20f3f"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0034/InitialSchoolAssignmentTests.Http.before-reduction.cs.txt",
+          "sha256": "02a562cad74537070fef984dfdcbe000eb5b9f36365913fe7b8c3c7179b87f78"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.Http.cs",
+          "sha256": "d1c42b94dff74b0783919bec8d36393270cedcaaaa7d4579720c8dab2f1bf8dd"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "edb8ae2e7ed8e092c1e8aa6c29de7afdd178f041",
+    "sha": "645bdbb78b0310d8ae4d910d9e38b962351ed7ad",
     "kind": "round",
-    "round_id": "WI-11-0019"
+    "round_id": "WI-12-0009"
   },
   "completion": {
     "goal_complete": false,

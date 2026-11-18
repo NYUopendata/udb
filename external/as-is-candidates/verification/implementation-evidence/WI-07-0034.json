@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-07-0034",
+  "recorded_at": "2026-11-18T23:27:37.383703+00:00",
+  "evidence_level": "CURRENT_TEST_CASE_INVENTORY_AND_FIRST_EXACT_HTTP_DUPLICATE_REDUCTION",
+  "source_hashes": [
+    {
+      "path": "external/as-is-candidates/verification/work-items/items.json",
+      "sha256": "2817474fa648f2bce370913829ada623047986a23267de9bc30e089b5d145f7f"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.Http.cs",
+      "original_commit": "645bdbb78b0310d8ae4d910d9e38b962351ed7ad",
+      "sha256": "02a562cad74537070fef984dfdcbe000eb5b9f36365913fe7b8c3c7179b87f78"
+    }
+  ],
+  "delivered": [
+    "現版一般測試清冊：修改前 1935 展開案例／587 方法／51 類；隔離 SQL 993 展開案例／485 方法／28 類，並區分案例數與業務功能數",
+    "保留初始學校指派 HTTP 完整原始碼與 SHA-256；逐列記錄 11 個可去重參數及其存續 Application／HTTP 保障",
+    "從同一 HTTP 成功回應、未知欄位拒絕、授權拒絕及來源不可用中精簡 11 個重複參數列；產品程式未修改",
+    "修改後一般測試 1924 展開案例／587 方法，初始學校指派類別 110 案；沒有用測試迴圈或發現器設定降低計數"
+  ],
+  "verification": {
+    "previous_commit_reconciliation": "PASS_645bdbb78b0310d8ae4d910d9e38b962351ed7ad",
+    "source_archive_byte_identity": "PASS_02a562cad74537070fef984dfdcbe000eb5b9f36365913fe7b8c3c7179b87f78",
+    "effective_red": "NOT_RUN_test_quality_change_no_product_behavior_change",
+    "sql_solution_build": {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo -v:q",
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0
+    },
+    "general_solution_build": {
+      "command": "dotnet build src/verification/Verification.slnx --nologo -v:q",
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0
+    },
+    "focused_general_regression": {
+      "command": "dotnet test src/verification/tests/IP.Verification.Api.Tests/IP.Verification.Api.Tests.csproj --no-build --no-restore --filter FullyQualifiedName~InitialSchoolAssignmentTests",
+      "status": "PASS",
+      "passed": 110,
+      "failed": 0,
+      "baseline_expanded": 121
+    },
+    "full_general_regression": {
+      "command": "dotnet test src/verification/Verification.slnx --no-build --no-restore --logger console;verbosity=quiet",
+      "status": "PASS",
+      "passed": 1924,
+      "failed": 0,
+      "baseline_expanded": 1935
+    },
+    "full_isolated_sql_regression": "NOT_RUN_SQL_PRODUCT_AND_TEST_SOURCES_UNCHANGED_PRIOR_WI12_0009_PASS_993_NOT_RELABELED_CURRENT",
+    "post_build_inventory": {
+      "status": "PASS",
+      "expanded_cases": 1924,
+      "methods": 587,
+      "initial_assignment_cases": 110
+    },
+    "formal_business_acceptance": "NOT_RUN",
+    "independent_review": "NOT_RUN"
+  },
+  "limits": [
+    "刪除的只是已對應存續保護的 HTTP 參數列；未審查全部 1072 個測試方法，不能宣稱整體測試規模已合理。",
+    "全量 SQL 本輪未重跑；前輪 993 PASS 只作未變來源的沿用證據。",
+    "首次 --no-build 的局部執行讀到舊組件 121 案，不計本輪變更驗證；重新建置後核對為 110 案。",
+    "不把 1924 或 993 當作功能數、完成率或品質分數。"
+  ],
+  "current_database_accessed": false,
+  "container_database_accessed": false,
+  "push_performed": false
+}
