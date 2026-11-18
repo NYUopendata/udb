@@ -1,0 +1,489 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-10-0007",
+  "recorded_at": "2026-11-18T12:45:38.680086+00:00",
+  "evidence_level": "APPLICATION_DOWNLOAD_COORDINATION_WITH_SYNTHETIC_DOCUMENT_PROVIDER",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/verification-summary-download.md",
+      "sha256": "030cf6ef9cb3959d05fbe04d4662d40f2540897082304f47db48b85b1fc5db6a"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Persistence/VerificationSummaryDocuments.cs",
+      "sha256": "220cb1c95738db09f84d6f1638559cc19de743c99243e6779096ad566a32d91b"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/VerificationSummaryDownloadService.cs",
+      "sha256": "681ac013dca99b71e97b3bce97ae528b967e85f6582107b1e39f8da4eedd4af4"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryDownloadTests.cs",
+      "sha256": "613a228622a12ae84e87419d10677d1fa194b11b8d7c4579f9d6693c6272c3c1"
+    }
+  ],
+  "documents": {
+    "specification_hashes": 8,
+    "local_links": 5,
+    "contract_validation": {
+      "status": "PASS",
+      "scope": "OPENAPI_DOCUMENT_ONLY",
+      "documents": [
+        {
+          "document": "batch-operation.openapi.json",
+          "operations": [
+            "GetOperation",
+            "DeleteOperation",
+            "ListOperations",
+            "CancelOperation",
+            "WaitOperation",
+            "BatchRespondReportChecks"
+          ]
+        },
+        {
+          "document": "check-response-history.openapi.json",
+          "operations": [
+            "GetCheckResponse",
+            "ListCheckResponses"
+          ]
+        },
+        {
+          "document": "first-stage-read.openapi.json",
+          "operations": [
+            "ListSchoolVerifications",
+            "GetSchoolVerification",
+            "ListReportChecks",
+            "GetReportCheck"
+          ]
+        },
+        {
+          "document": "initial-school-assignment.openapi.json",
+          "operations": [
+            "InitializeSchoolVerifications"
+          ]
+        },
+        {
+          "document": "report-check-commands.openapi.json",
+          "operations": [
+            "RespondReportCheck",
+            "WithdrawReportCheck"
+          ]
+        },
+        {
+          "document": "report-config-close.openapi.json",
+          "operations": [
+            "CloseReportConfig",
+            "GetReportConfig",
+            "UpdateReportConfig",
+            "CreateReportConfig",
+            "ListReportConfigs"
+          ]
+        },
+        {
+          "document": "stage.openapi.json",
+          "operations": [
+            "CreateVerificationStage",
+            "ListVerificationStages",
+            "GetVerificationStage"
+          ]
+        },
+        {
+          "document": "verification-summary.openapi.json",
+          "operations": [
+            "GetVerificationSummary"
+          ]
+        }
+      ],
+      "business_acceptance": "NOT_RUN"
+    }
+  },
+  "red": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --nologo --filter FullyQualifiedName~VerificationSummaryDownloadTests --logger \"trx;LogFileName=api.trx\" --results-directory /tmp/verification-wi10-0007-red",
+    "exit_code": 1,
+    "stub_behavior": "DownloadAsync returned DocumentUnavailable without invoking dependencies.",
+    "counters": {
+      "total": 21,
+      "executed": 21,
+      "passed": 2,
+      "failed": 19,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "failed_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Changes_during_document_work_prevent_release(change: \"revoked\", expected: Denied)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: SummaryRejected\nActual:   DocumentUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Changes_during_document_work_prevent_release(change: \"withdrawn\", expected: ChecksIncomplete)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: SummaryRejected\nActual:   DocumentUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Changed_external_content_version_does_not_release_old_document",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: DocumentOutdated\nActual:   DocumentUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Unbound_corrupt_or_invalid_document_is_not_released(fault: \"scope\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: DocumentInvalid\nActual:   DocumentUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Unbound_corrupt_or_invalid_document_is_not_released(fault: \"oversize\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: DocumentInvalid\nActual:   DocumentUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Unbound_corrupt_or_invalid_document_is_not_released(fault: \"media-type\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: DocumentInvalid\nActual:   DocumentUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Final_authorization_rejection_takes_precedence_over_provider_failure",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: SummaryRejected\nActual:   DocumentUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Unbound_corrupt_or_invalid_document_is_not_released(fault: \"empty\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: DocumentInvalid\nActual:   DocumentUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Unbound_corrupt_or_invalid_document_is_not_released(fault: \"version\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: DocumentInvalid\nActual:   DocumentUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Unbound_corrupt_or_invalid_document_is_not_released(fault: \"checksum\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: DocumentInvalid\nActual:   DocumentUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Initial_rejection_never_requests_document(change: \"old\", expected: SummaryOutdated)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: SummaryRejected\nActual:   DocumentUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Cancellation_during_provider_work_is_not_converted_to_success_or_unavailable(validating: False)",
+        "outcome": "Failed",
+        "error": "Assert.ThrowsAny() Failure: No exception was thrown\nExpected: typeof(System.OperationCanceledException)"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Initial_rejection_never_requests_document(change: \"denied\", expected: Denied)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: SummaryRejected\nActual:   DocumentUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Changes_during_document_work_prevent_release(change: \"changed\", expected: SummaryOutdated)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: SummaryRejected\nActual:   DocumentUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Unbound_corrupt_or_invalid_document_is_not_released(fault: \"etag\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: DocumentInvalid\nActual:   DocumentUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Unexpected_provider_error_is_not_reported_as_known_unavailability",
+        "outcome": "Failed",
+        "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.InvalidOperationException)"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Initial_rejection_never_requests_document(change: \"incomplete\", expected: ChecksIncomplete)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: SummaryRejected\nActual:   DocumentUnavailable"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Cancellation_during_provider_work_is_not_converted_to_success_or_unavailable(validating: True)",
+        "outcome": "Failed",
+        "error": "Assert.ThrowsAny() Failure: No exception was thrown\nExpected: typeof(System.OperationCanceledException)"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Verified_content_is_detached_from_provider_memory_and_keeps_bound_manifest",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   DocumentUnavailable"
+      }
+    ]
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "general_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --no-build --nologo --logger \"trx;LogFileName=api.trx\" --results-directory /tmp/verification-wi10-0007-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 1868,
+      "executed": 1868,
+      "passed": 1868,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Initial_rejection_never_requests_document(change: \"incomplete\", expected: ChecksIncomplete)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Unbound_corrupt_or_invalid_document_is_not_released(fault: \"oversize\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Cancellation_during_provider_work_is_not_converted_to_success_or_unavailable(validating: False)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Verified_content_is_detached_from_provider_memory_and_keeps_bound_manifest",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Unbound_corrupt_or_invalid_document_is_not_released(fault: \"empty\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Unbound_corrupt_or_invalid_document_is_not_released(fault: \"etag\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Changes_during_document_work_prevent_release(change: \"changed\", expected: SummaryOutdated)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Cancellation_during_provider_work_is_not_converted_to_success_or_unavailable(validating: True)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Changes_during_document_work_prevent_release(change: \"revoked\", expected: Denied)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Unbound_corrupt_or_invalid_document_is_not_released(fault: \"checksum\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Unbound_corrupt_or_invalid_document_is_not_released(fault: \"media-type\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Final_authorization_rejection_takes_precedence_over_provider_failure",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Unexpected_provider_error_is_not_reported_as_known_unavailability",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Initial_rejection_never_requests_document(change: \"denied\", expected: Denied)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Changed_external_content_version_does_not_release_old_document",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Unbound_corrupt_or_invalid_document_is_not_released(fault: \"version\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Changes_during_document_work_prevent_release(change: \"withdrawn\", expected: ChecksIncomplete)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Known_provider_failure_never_becomes_a_successful_file(validating: False)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Known_provider_failure_never_becomes_a_successful_file(validating: True)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Unbound_corrupt_or_invalid_document_is_not_released(fault: \"scope\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.VerificationSummaryDownloadTests.Initial_rejection_never_requests_document(change: \"old\", expected: SummaryOutdated)",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ],
+    "previous_case_set_unchanged": true
+  },
+  "sql_green": {
+    "command": "VERIFICATION_HTTP_PROCESS_EVIDENCE_DIR=/tmp/verification-wi10-0007-http-process-green VERIFICATION_PROCESS_EVIDENCE_DIR=/tmp/verification-wi10-0007-process-green DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi10-0007-sql-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 876,
+      "executed": 876,
+      "passed": 876,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "scope": "Existing SQL and process regression; no new SQL document-provider adapter."
+  },
+  "process_regression": {
+    "http_records": 25,
+    "http_deliberate_kills": 9,
+    "application_records": 20,
+    "application_deliberate_kills": 8,
+    "cleanup_kills": 0,
+    "remaining_processes": 0
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "AuditEvent": 0,
+      "BatchRespondItem": 0,
+      "BatchRespondOperation": 0,
+      "CheckResponseHistory": 0,
+      "IdempotencyRecord": 0,
+      "PeriodSchoolRoster": 0,
+      "PeriodSchoolRosterMember": 0,
+      "PeriodSchoolRosterRevision": 0,
+      "ReportCheck": 0,
+      "ReportConfig": 0,
+      "SchemaMigration": 9,
+      "SchoolApplicabilityMember": 0,
+      "SchoolApplicabilityRevision": 0,
+      "SchoolSignatureEvidence": 0,
+      "SchoolVerification": 0,
+      "VerificationStage": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      },
+      {
+        "version": 5,
+        "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+        "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+      },
+      {
+        "version": 6,
+        "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+        "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+      },
+      {
+        "version": 7,
+        "script_sha256": "E6E066BC86C013C9FF0205733B381CC34A9AF5FBA9D537B18056F09A5992CFCB",
+        "schema_sha256": "9337E5FA8B9DEDDB20EFA64FA484E8943D987A2E4ABBE04FB93D494571356390"
+      },
+      {
+        "version": 8,
+        "script_sha256": "F55EE80067ACBA43E48B709ECF6E7054101BC4D2CD74CDDDB6EAAD8EB1BD902A",
+        "schema_sha256": "2044DA4D64D7237035B0BD1CE0B6CA786DCAB504140E7AFDBD929E90B2149CB0"
+      },
+      {
+        "version": 9,
+        "script_sha256": "33F37E5A2C1C39C07C6869453B17D7801ED1BB19E000887DE3680E7A64A1D9F8",
+        "schema_sha256": "3C62243DF072CA6C5D54D0FD553D066D98EE5902A2DAFB9B0180182DFF8BB66A"
+      }
+    ]
+  },
+  "acceptance_scenario_mapping": [
+    {
+      "scenario": "WI-10-A01",
+      "status": "PARTIAL",
+      "scope": "Existing complete-school rule is consumed before provider invocation; incomplete summary never requests a document. No formal download entry."
+    },
+    {
+      "scenario": "WI-10-A02",
+      "status": "PARTIAL",
+      "scope": "Changes during provider work trigger final current-state rejection; immutable bytes and external version checked. No formal print output acceptance."
+    }
+  ],
+  "limitations": [
+    "Application download coordination uses actual summary/authorization services with synthetic repository and document provider; not actual output or HTTP download acceptance.",
+    "The provider must bind layout, labels, order and external revisions in an immutable contentVersion; formal provider and independent samples remain unavailable.",
+    "Final checks have separate observation points, not a distributed transaction freezing external content and grants through network delivery.",
+    "Known provider-unavailable tests also passed the fail-closed stub; meaningful RED is the nineteen behavior assertion failures, not a compile or environment failure.",
+    "Q06 layout/package scope remains awaiting reply; no inferred format, signature placement or package scope.",
+    "Business acceptance and independent review remain NOT_RUN; WI-10 stays PARTIAL."
+  ],
+  "formal_output_comparison": "NOT_RUN",
+  "http_download": "NOT_IMPLEMENTED",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_database_accessed": false,
+  "push_performed": false
+}
