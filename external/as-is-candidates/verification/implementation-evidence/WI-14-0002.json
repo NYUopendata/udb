@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-14-0002",
+  "recorded_at": "2026-11-18T19:36:34.302840+00:00",
+  "evidence_level": "LIVE_READ_ONLY_SECOND_STAGE_AGGREGATE_PROFILE",
+  "source_hashes": [
+    {
+      "path": "external/as-is-candidates/verification/read-only/second-stage-profile.py",
+      "sha256": "8dc1298f3de3ec4ec81af5a48e0792c718bf3c4b8bf2b8227543cc48a01d7597"
+    },
+    {
+      "path": "external/as-is-candidates/verification/read-only/second-stage-profile.json",
+      "sha256": "e96bcf6fa9c615cb87e37c4e0928ece293944951d150c104d63962a28a65ed53"
+    },
+    {
+      "path": "external/as-is-candidates/verification/read-only/second-stage-profile.md",
+      "sha256": "627c56c73fdfd7fc37dd92a6d8d22eecb17c631cb99f0dea8b521ce9c8783686"
+    }
+  ],
+  "legacy_source_hashes": [
+    {
+      "path": "Docs/ERD/IP_114_PRODUCTION/views/QA_OPENDATA_STAT_AUDIT_FORM_VIEW.md",
+      "sha256": "48e906893159219b8021941aa1b5f6c69bd31c5c6911a93622d68dd894044841"
+    },
+    {
+      "path": "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatFormController.cs",
+      "sha256": "12ac5866897b51bdc593645778c3954f56fcbcbd92db30ea03f9391387ac9eb1"
+    },
+    {
+      "path": "IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs",
+      "sha256": "5bb2156481139f50f989e948758486590a4ec983608685d4b2b7a06aca25d084"
+    }
+  ],
+  "live_read_only_capture": {
+    "path": "external/as-is-candidates/verification/read-only/second-stage-profile.json",
+    "sha256": "e96bcf6fa9c615cb87e37c4e0928ece293944951d150c104d63962a28a65ed53",
+    "database_identity": "IP_114_PRODUCTION",
+    "queries": 7,
+    "status": "CAPTURED",
+    "writes_executed": 0,
+    "personal_rows_exported": 0,
+    "aggregates": {
+      "second_form_totals": {
+        "form_rows": 321,
+        "distinct_periods": 13,
+        "distinct_report_forms": 61,
+        "processing_rows": 33,
+        "finished_rows": 288
+      },
+      "second_view_expansion": {
+        "expanded_rows": 4569,
+        "distinct_form_keys": 33,
+        "distinct_user_keys": 168,
+        "null_user_rows": 0
+      },
+      "second_view_duplicate_assignments": {
+        "duplicate_form_user_groups": 0,
+        "excess_rows": 0
+      },
+      "second_results": {
+        "active_result_rows": 160,
+        "forms_with_results": 1,
+        "distinct_result_actors": 160,
+        "null_actor_rows": 0
+      },
+      "second_forms_without_results": {
+        "form_rows_without_active_results": 320
+      },
+      "second_forms_with_multiple_result_actors": {
+        "form_groups_with_multiple_actors": 1
+      }
+    }
+  },
+  "verification_commands": [
+    {
+      "label": "build",
+      "command": [
+        "dotnet",
+        "build",
+        "src/verification/Verification.slnx",
+        "--nologo"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "sql-build",
+      "command": [
+        "dotnet",
+        "build",
+        "src/verification/Verification.Sql.slnx",
+        "--nologo"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "general",
+      "command": [
+        "dotnet",
+        "test",
+        "src/verification/Verification.slnx",
+        "--no-build",
+        "--nologo",
+        "--logger",
+        "trx;LogFileName=api.trx",
+        "--results-directory",
+        "/tmp/verification-wi14-0002-general-green"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "builds": {
+    "warnings": 0,
+    "errors": 0,
+    "both_solutions": "PASS"
+  },
+  "general_regression": {
+    "counters": {
+      "total": 1919,
+      "passed": 1919,
+      "failed": 0,
+      "notExecuted": 0
+    },
+    "exit_code": 0
+  },
+  "sql_regression": {
+    "status": "NOT_RUN",
+    "reason": "No SQL schema or persistence changed."
+  },
+  "limits": [
+    "7個唯讀彙總跨13個歷史期別且不是單一交易快照；321筆Second表冊、4569筆可見列、160筆結果均不得當成已核定任務分母或當期完成數。",
+    "X08仍缺指定期別有效任務清冊、粒度、作業小組逐任務指派、可操作期程、資料版本和發布交接維護方證據；K10內部批次仍待審。",
+    "沒有正式Second入口寫入或業務驗收；獨立複核NOT_RUN；現行資料庫只執行固定SELECT，未寫入或輸出個人明細，未push。"
+  ],
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_database_accessed": true,
+  "current_database_writes_executed": 0,
+  "container_database_accessed": false,
+  "push_performed": false
+}

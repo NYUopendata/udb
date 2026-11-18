@@ -1,0 +1,128 @@
+{
+  "schema_version": "verification.second-stage-profile.v1",
+  "captured_at": "2026-11-18T19:33:30.707928+00:00",
+  "source_kind": "LIVE_READ_ONLY",
+  "status": "CAPTURED",
+  "database_identity": "IP_114_PRODUCTION",
+  "profiles": {
+    "second_form_totals": {
+      "status": "PASS",
+      "rows": [
+        {
+          "form_rows": 321,
+          "distinct_periods": 13,
+          "distinct_report_forms": 61,
+          "processing_rows": 33,
+          "finished_rows": 288
+        }
+      ]
+    },
+    "second_view_expansion": {
+      "status": "PASS",
+      "rows": [
+        {
+          "expanded_rows": 4569,
+          "distinct_form_keys": 33,
+          "distinct_user_keys": 168,
+          "null_user_rows": 0
+        }
+      ]
+    },
+    "second_view_duplicate_assignments": {
+      "status": "PASS",
+      "rows": [
+        {
+          "duplicate_form_user_groups": 0,
+          "excess_rows": 0
+        }
+      ]
+    },
+    "second_results": {
+      "status": "PASS",
+      "rows": [
+        {
+          "active_result_rows": 160,
+          "forms_with_results": 1,
+          "distinct_result_actors": 160,
+          "null_actor_rows": 0
+        }
+      ]
+    },
+    "second_forms_without_results": {
+      "status": "PASS",
+      "rows": [
+        {
+          "form_rows_without_active_results": 320
+        }
+      ]
+    },
+    "second_forms_with_multiple_result_actors": {
+      "status": "PASS",
+      "rows": [
+        {
+          "form_groups_with_multiple_actors": 1
+        }
+      ]
+    }
+  },
+  "query_audit": [
+    {
+      "label": "identity",
+      "statement_sha256": "02721714f86f0bb7027f5dc43f7019113b7e89f7f4a557bac19399c288f7f0d8",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "label": "second_form_totals",
+      "statement_sha256": "b429a2d9b82874fadcd9de2344b63ef3f0286240d319e898eec60c99f53ab2c2",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "label": "second_view_expansion",
+      "statement_sha256": "edee65f880ab8d8411d7750e3196726a734ff3f1830fdd63533639d1a940163c",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "label": "second_view_duplicate_assignments",
+      "statement_sha256": "a7f21f66f73156993efccee28ddd8463142898b7a78ff4568d1feb1cf36a072a",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "label": "second_results",
+      "statement_sha256": "ad35facfea49356a309eaaf02d76837c83cc9619c11169314776cb4115d553f9",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "label": "second_forms_without_results",
+      "statement_sha256": "3fbd42c907bd4192e70750a63011137c513a098c2b008445afc83e019959f952",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "label": "second_forms_with_multiple_result_actors",
+      "statement_sha256": "5ba47a11ff29b5869f4407377c9565e9d2c049c0aed99540234d500baec2f10f",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 1
+    }
+  ],
+  "query_failures": [],
+  "writes_executed": 0,
+  "personal_rows_exported": 0,
+  "limitations": [
+    "Aggregates span historical active Second rows, not one nominated current period.",
+    "Separate SELECT statements are not a transactionally consistent snapshot.",
+    "Legacy user expansion and result actors do not establish workgroup task authority or task grain.",
+    "No publication schedule, version handoff, production mutation or API acceptance is inferred."
+  ]
+}

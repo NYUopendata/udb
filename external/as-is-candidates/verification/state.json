@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 53,
+  "state_revision": 54,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T19:30:40.121165+00:00",
+  "updated_at": "2026-11-18T19:36:34.302840+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -697,14 +697,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-14-0001",
+    "active_round_id": "WI-14-0002",
     "active_work_item_id": "WI-14",
-    "next_work_item_id": "WI-14",
+    "next_work_item_id": "WI-15",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "INVESTIGATE_SECOND_STAGE_TASK_SOURCE",
-      "target": "WI-14",
-      "description": "WI-14 查明 X08 的第二階段實際任務來源與粒度；在此以前只接續不依賴該映射的讀取／授權契約，不建立具體任務表或內部批次。"
+      "kind": "PREPARE_REMINDER_INTENT_AND_DELIVERY_STATES",
+      "target": "WI-15",
+      "description": "WI-15 先交付不依賴Q07收件人與重試裁定的催辦意圖／派送狀態契約，沿用已實作的第一階段未完成進度與核章狀態；不寄真實郵件。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -1110,7 +1110,8 @@
         "發布維護"
       ],
       "observed_rounds": [
-        "WI-14-0001"
+        "WI-14-0001",
+        "WI-14-0002"
       ],
       "evidence_refs": [
         "external/as-is-candidates/verification/implementation-evidence/WI-14-0001.json"
@@ -1135,7 +1136,8 @@
         "QA"
       ],
       "observed_rounds": [
-        "WI-14-0001"
+        "WI-14-0001",
+        "WI-14-0002"
       ],
       "evidence_refs": [
         "external/as-is-candidates/verification/implementation-evidence/WI-14-0001.json"
@@ -1800,7 +1802,8 @@
       "acceptance": {
         "status": "PARTIAL",
         "evidence_refs": [
-          "external/as-is-candidates/verification/implementation-evidence/WI-14-0001.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-14-0001.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-14-0002.json"
         ],
         "review_refs": []
       },
@@ -1811,11 +1814,13 @@
           "K10"
         ],
         "evidence_refs": [
-          "external/as-is-candidates/verification/implementation-evidence/WI-14-0001.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-14-0001.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-14-0002.json"
         ]
       },
       "round_ids": [
-        "WI-14-0001"
+        "WI-14-0001",
+        "WI-14-0002"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -31613,8 +31618,8 @@
           "src/verification/src/IP.Verification.Application/Progress/SecondStageProgress.cs",
           "src/verification/tests/IP.Verification.Api.Tests/SecondStageProgressTests.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "c6551f24edc4c4f7844b6fd4e783653054425a7d",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/state.json",
@@ -31654,12 +31659,130 @@
           "sha256": "04c4d983e27d56e550910bee8a4c5c953000793d55f2e5bc1d2e2466a4d12fd3"
         }
       ]
+    },
+    {
+      "round_id": "WI-14-0002",
+      "kind": "PREPARATION",
+      "work_item_id": "WI-14",
+      "started_at": "2026-11-18T19:32:34.064081+00:00",
+      "finished_at": "2026-11-18T19:36:34.302840+00:00",
+      "start_head": "c6551f24edc4c4f7844b6fd4e783653054425a7d",
+      "work_outcome": "COMPLETED",
+      "summary": "現行資料庫7個固定唯讀彙總確認Second歷史設定、使用者可見展開與結果列非同一母體；整理X08仍需的具體任務／授權／發布證據，未以舊分布猜新任務。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-07",
+          "WI-08",
+          "WI-13"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-14-0001.json",
+          "external/as-is-candidates/verification/read-only/snapshot.json"
+        ],
+        "allowed_actions": [
+          "對指定現行資料庫執行固定SELECT彙總，不輸出個人資料列或任務識別值"
+        ],
+        "blocked_actions": [
+          "不寫正式資料、不修改legacy、不擴張已排除Qc Controller或推測背景排程",
+          "資料列分布不當作Second任務權威契約或正式驗收"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "c6551f24edc4c4f7844b6fd4e783653054425a7d"
+        },
+        {
+          "id": "live-second-aggregate-capture",
+          "status": "PASS",
+          "details": {
+            "queries": 7,
+            "writes": 0,
+            "personal_rows": 0
+          }
+        },
+        {
+          "id": "both-builds-general-regression",
+          "status": "PASS",
+          "details": {
+            "total": 1919,
+            "passed": 1919,
+            "failed": 0,
+            "notExecuted": 0
+          }
+        },
+        {
+          "id": "sql-regression",
+          "status": "NOT_RUN",
+          "details": "無SQL實作改動。"
+        },
+        {
+          "id": "task-authority-and-business-acceptance",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI14-TASK-01",
+        "WI14-BATCH-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-14-0002",
+        "expected_parent": "c6551f24edc4c4f7844b6fd4e783653054425a7d",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-14-0002.json",
+          "external/as-is-candidates/verification/read-only/second-stage-profile.py",
+          "external/as-is-candidates/verification/read-only/second-stage-profile.json",
+          "external/as-is-candidates/verification/read-only/second-stage-profile.md"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-14-0002.json",
+        "external/as-is-candidates/verification/read-only/second-stage-profile.py",
+        "external/as-is-candidates/verification/read-only/second-stage-profile.json",
+        "external/as-is-candidates/verification/read-only/second-stage-profile.md"
+      ],
+      "previous_goal_turn_classification": "PROGRESS_AUTHORITATIVE_STATE_CHANGED",
+      "pending_clarifications": [
+        "X08：第二階段任務粒度、組內指派、期程與公開交接證據",
+        "K10：第二階段多選批次的逐筆結果與重試語意"
+      ],
+      "work_finished_at": "2026-11-18T19:36:34.302840+00:00",
+      "remaining_work": [
+        "7個唯讀彙總跨13個歷史期別且不是單一交易快照；321筆Second表冊、4569筆可見列、160筆結果均不得當成已核定任務分母或當期完成數。",
+        "X08仍缺指定期別有效任務清冊、粒度、作業小組逐任務指派、可操作期程、資料版本和發布交接維護方證據；K10內部批次仍待審。",
+        "沒有正式Second入口寫入或業務驗收；獨立複核NOT_RUN；現行資料庫只執行固定SELECT，未寫入或輸出個人明細，未push。"
+      ],
+      "next_action": "WI-15 先交付不依賴Q07收件人與重試裁定的催辦意圖／派送狀態契約，沿用已實作的第一階段未完成進度與核章狀態；不寄真實郵件。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-14-0002.json",
+          "sha256": "fc34e9fb007b9992fddbb76a824fe72aef02161409c85d4b3fad4ffed6a8a08b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/read-only/second-stage-profile.py",
+          "sha256": "8dc1298f3de3ec4ec81af5a48e0792c718bf3c4b8bf2b8227543cc48a01d7597"
+        },
+        {
+          "path": "external/as-is-candidates/verification/read-only/second-stage-profile.json",
+          "sha256": "e96bcf6fa9c615cb87e37c4e0928ece293944951d150c104d63962a28a65ed53"
+        },
+        {
+          "path": "external/as-is-candidates/verification/read-only/second-stage-profile.md",
+          "sha256": "627c56c73fdfd7fc37dd92a6d8d22eecb17c631cb99f0dea8b521ce9c8783686"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "91892e76e84234c111fae7cdbe00d9d834c58b09",
+    "sha": "c6551f24edc4c4f7844b6fd4e783653054425a7d",
     "kind": "round",
-    "round_id": "WI-13-0009"
+    "round_id": "WI-14-0001"
   },
   "completion": {
     "goal_complete": false,
