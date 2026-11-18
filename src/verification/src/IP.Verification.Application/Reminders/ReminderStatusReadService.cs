@@ -1,0 +1,83 @@
+using IP.Verification.Application.Authorization;
+using IP.Verification.Application.Persistence;
+
+namespace IP.Verification.Application.Reminders;
+
+public enum ReminderStatusReadOutcome
+{
+    Success, InvalidRequest, Denied, AccessUnavailable, NotFound, DataUnavailable, PersistenceUnavailable
+}
+
+public sealed record ReminderStatusView(string Name, Guid RequestId, string ProgressETag,
+    long RequirementRevision, string Reason, int OutstandingCheckCount, string Status,
+    DateTimeOffset CreatedAt, string? RecipientSnapshotJson, string? ContentSnapshotJson,
+    IReadOnlyList<ReminderAttemptFact> Attempts);
+
+public sealed record ReminderStatusReadResult(ReminderStatusReadOutcome Outcome, ReminderStatusView? Resource = null);
+
+public sealed class ReminderStatusReadService(ResourceAuthorizer authorizer, IReminderStatusRepository repository)
+{
+    public async Task<ReminderStatusReadResult> GetAsync(VerificationActor actor, string? name,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        if (!TryName(name, out var school, out var id)) return new(ReminderStatusReadOutcome.InvalidRequest);
+        var access = await authorizer.AuthorizeAsync(actor, VerificationOperation.ReadReminder, school!, cancellationToken);
+        if (access.Status != AccessStatus.Allowed) return AccessFailure(access.Status);
+        ReminderStatusFact? fact;
+        try { fact = await repository.ReadAsync(school!.Name, id, cancellationToken); }
+        catch (VerificationPersistenceUnavailableException) { return new(ReminderStatusReadOutcome.PersistenceUnavailable); }
+        access = await authorizer.AuthorizeAsync(actor, VerificationOperation.ReadReminder, school!, cancellationToken);
+        if (access.Status != AccessStatus.Allowed) return AccessFailure(access.Status);
+        if (fact is null) return new(ReminderStatusReadOutcome.NotFound);
+        if (fact.ReminderId != id || fact.SchoolName != school!.Name || fact.RequestId == Guid.Empty
+            || string.IsNullOrWhiteSpace(fact.ProgressETag) || fact.RequirementRevision <= 0
+            || fact.Attempts is null || fact.CreatedAt == default)
+            return new(ReminderStatusReadOutcome.DataUnavailable);
+
+        string status;
+        if (fact.IntentState == "SKIPPED" && fact.Reason == "SKIPPED"
+            && fact.OutstandingCheckCount == 0 && fact.Attempts.Count == 0
+            && fact.RecipientSnapshotJson is null && fact.ContentSnapshotJson is null)
+            status = "SKIPPED";
+        else if (fact.IntentState == "QUEUED" && fact.Reason is "OUTSTANDING_CHECKS" or "AWAITING_SIGNATURE"
+            && (fact.Reason == "OUTSTANDING_CHECKS" ? fact.OutstandingCheckCount > 0 : fact.OutstandingCheckCount == 0)
+            && fact.RecipientSnapshotJson is not null && fact.ContentSnapshotJson is not null)
+        {
+            status = "QUEUED";
+            for (var i = 0; i < fact.Attempts.Count; i++)
+            {
+                var attempt = fact.Attempts[i];
+                if (attempt.Ordinal != i + 1 || attempt.AttemptId == Guid.Empty
+                    || attempt.StartedAt < fact.CreatedAt || attempt.State is not ("DISPATCHING" or "ACCEPTED" or "FAILED" or "UNKNOWN")
+                    || i < fact.Attempts.Count - 1 && attempt.State is ("DISPATCHING" or "ACCEPTED")
+                    || attempt.State == "DISPATCHING" && (attempt.FinishedAt is not null || attempt.AcceptedAt is not null || attempt.ErrorCode is not null)
+                    || attempt.State == "ACCEPTED" && (attempt.AcceptedAt is null || attempt.FinishedAt is null || attempt.ErrorCode is not null
+                        || attempt.AcceptedAt < attempt.StartedAt || attempt.AcceptedAt > attempt.FinishedAt)
+                    || attempt.State is ("FAILED" or "UNKNOWN") && (attempt.FinishedAt is null || attempt.AcceptedAt is not null || string.IsNullOrWhiteSpace(attempt.ErrorCode))
+                    || attempt.FinishedAt is { } finish && finish < attempt.StartedAt)
+                    return new(ReminderStatusReadOutcome.DataUnavailable);
+                status = attempt.State;
+            }
+        }
+        else return new(ReminderStatusReadOutcome.DataUnavailable);
+
+        return new(ReminderStatusReadOutcome.Success, new(name!, fact.RequestId, fact.ProgressETag,
+            fact.RequirementRevision, fact.Reason, fact.OutstandingCheckCount, status, fact.CreatedAt,
+            fact.RecipientSnapshotJson, fact.ContentSnapshotJson, fact.Attempts));
+    }
+
+    private static ReminderStatusReadResult AccessFailure(AccessStatus status)
+        => new(status == AccessStatus.Unavailable ? ReminderStatusReadOutcome.AccessUnavailable : ReminderStatusReadOutcome.Denied);
+
+    private static bool TryName(string? name, out VerificationTarget? school, out Guid id)
+    {
+        school = null; id = default;
+        const string marker = "/reminders/";
+        var offset = name?.LastIndexOf(marker, StringComparison.Ordinal) ?? -1;
+        return offset > 0 && Guid.TryParseExact(name![(offset + marker.Length)..], "N", out id)
+            && id != Guid.Empty && name[(offset + marker.Length)..] == id.ToString("N")
+            && VerificationTarget.TryParse(name[..offset], out school)
+            && school!.Kind == VerificationTargetKind.SchoolVerification;
+    }
+}

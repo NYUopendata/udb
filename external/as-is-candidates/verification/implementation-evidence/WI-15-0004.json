@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-15-0004",
+  "recorded_at": "2026-11-18T20:34:59.491104+00:00",
+  "evidence_level": "ISOLATED_AUTHORIZED_REMINDER_STATUS_READ",
+  "source_hashes": [
+    {
+      "path": "src/verification/src/IP.Verification.Application/Authorization/AccessModels.cs",
+      "sha256": "aa3e3cd734c20c6d78b9ec38c37ed24fd5749f42991038b508c09ac18f4fbe10"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Authorization/ResourceAuthorizer.cs",
+      "sha256": "6804b5ff6b7e2d335f3f0615ea561427884fbac5462c189e31c8bea5e27cb034"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Authorization/VerificationTarget.cs",
+      "sha256": "70eb60c13dfb6e7082330617c6855f66cd97cba5279d9bb2eaa8fe669534f87a"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Persistence/ReminderStatus.cs",
+      "sha256": "0b4585eead3e509a901558c7a56b1f1d929827c1b1da012672a9fff17a643498"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Reminders/ReminderStatusReadService.cs",
+      "sha256": "1f1412525d8466c704bc2ee0e7f33be24d5b0706754262344ff1b489180c60ec"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReminderStatusRepository.cs",
+      "sha256": "9c231e631b4493372a175cb8fe6944ca66ad1db6e0e4407ebd4f4708f79adfba"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ReminderStatusReadServiceTests.cs",
+      "sha256": "cac7648edfa1637438f28b59a809b07fc023a6fcf29acde9a0557ad6896814d1"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReminderStatusSqlTests.cs",
+      "sha256": "e2d2d00d788cd2ef88e098b4bb274858174e1246f61c6e5cd7deb645b98e02d2"
+    },
+    {
+      "path": "src/verification/contracts/reminder-intent-and-delivery.md",
+      "sha256": "d5ab8ea426058c58b2fb4cf279c7492a3d4d4b8ad22b30179c9648ba158e5a10"
+    }
+  ],
+  "verification": {
+    "app_focused": "2/2 PASS",
+    "sql_focused": "1/1 PASS",
+    "api_build": "PASS 0 warnings 0 errors",
+    "sql_build": "PASS 0 errors",
+    "general_regression": "1926/1926 PASS",
+    "isolated_sql_regression": "976/976 PASS",
+    "database_after_tests": {
+      "ReminderRequest": 0,
+      "ReminderAttempt": 0,
+      "CreateReminderAudit": 0
+    }
+  },
+  "delivered": [
+    "ReadReminder exact school grant for workgroup/system administrator, rechecked after read",
+    "Serializable SQL snapshot of request and all attempts, scoped by school and reminder ID",
+    "Distinct Skipped/Queued/Dispatching/Accepted/Failed/Unknown status; inconsistent sequences fail closed"
+  ],
+  "limits": [
+    "Q07 and X05 outstanding; no queue creation, send or retry",
+    "Formal IdentityServer mapping, HTTP endpoint, business acceptance and independent review NOT_RUN"
+  ],
+  "current_database_accessed": false,
+  "container_database_accessed": true,
+  "mail_dispatched": false,
+  "push_performed": false
+}

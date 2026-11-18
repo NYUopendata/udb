@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 60,
+  "state_revision": 61,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T20:23:38.707695+00:00",
+  "updated_at": "2026-11-18T20:34:59.491104+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -697,14 +697,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-15-0003",
+    "active_round_id": "WI-15-0004",
     "active_work_item_id": "WI-15",
     "next_work_item_id": "WI-15",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "IMPLEMENT_REMINDER_STATUS_READ",
+      "kind": "IMPLEMENT_REMINDER_READ_HTTP",
       "target": "WI-15",
-      "description": "先做Reminder及Attempt的受授權狀態查詢與結果對帳，保留Queued／Accepted／Failed／Unknown區別；不派送郵件，Q07/X05仍阻擋實際寄送。"
+      "description": "完成不依賴Q07/X05的Reminder唯讀HTTP入口；政策與隔離郵件證據齊備再接待辦入列與派送。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -1890,7 +1890,8 @@
         "evidence_refs": [
           "external/as-is-candidates/verification/implementation-evidence/WI-15-0001.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-15-0002.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-15-0003.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0003.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0004.json"
         ],
         "review_refs": []
       },
@@ -1903,13 +1904,15 @@
         "evidence_refs": [
           "external/as-is-candidates/verification/implementation-evidence/WI-15-0001.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-15-0002.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-15-0003.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0003.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0004.json"
         ]
       },
       "round_ids": [
         "WI-15-0001",
         "WI-15-0002",
-        "WI-15-0003"
+        "WI-15-0003",
+        "WI-15-0004"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -32320,7 +32323,7 @@
         "WI15-MAIL-01"
       ],
       "commit_checkpoint": {
-        "phase": "PREPARED",
+        "phase": "VERIFIED",
         "trailer": "Verification-Round: WI-15-0003",
         "expected_parent": "ca37b720cff2f2c0a1fe6b5b1ad29364197bb122",
         "allowed_paths": [
@@ -32336,8 +32339,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-15-0003.json",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "6de9dbf306b6ca4c16b337f317c52652f95a3a0f",
+        "reconciliation_status": "PASS"
       },
       "deliverable_paths": [
         "src/verification/src/IP.Verification.Application/Authorization/AccessModels.cs",
@@ -32406,12 +32409,174 @@
           "sha256": "3c088dfc48dc42f1ccda46deacacefdf66bcadab8db35b043fcb7e6db3fcb9c8"
         }
       ]
+    },
+    {
+      "round_id": "WI-15-0004",
+      "kind": "IMPLEMENTATION",
+      "work_item_id": "WI-15",
+      "started_at": "2026-11-18T20:34:59.491104+00:00",
+      "finished_at": "2026-11-18T20:34:59.491104+00:00",
+      "start_head": "6de9dbf306b6ca4c16b337f317c52652f95a3a0f",
+      "work_outcome": "COMPLETED",
+      "summary": "完成受授權催辦狀態唯讀查詢與SQL一致快照；隔離回歸通過，WI-15維持PARTIAL。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-07",
+          "WI-11",
+          "WI-14"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0003.json"
+        ],
+        "allowed_actions": [
+          "隔離唯讀狀態查詢"
+        ],
+        "blocked_actions": [
+          "正式資料寫入、寄信、重試"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "6de9dbf306b6ca4c16b337f317c52652f95a3a0f"
+        },
+        {
+          "id": "application-focused",
+          "status": "PASS",
+          "passed": 2
+        },
+        {
+          "id": "isolated-sql-focused",
+          "status": "PASS",
+          "passed": 1
+        },
+        {
+          "id": "api-build",
+          "status": "PASS",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "id": "sql-build",
+          "status": "PASS",
+          "errors": 0
+        },
+        {
+          "id": "general-regression",
+          "status": "PASS",
+          "passed": 1926
+        },
+        {
+          "id": "full-isolated-sql-regression",
+          "status": "PASS",
+          "passed": 976
+        },
+        {
+          "id": "formal-identity-mail-ac12",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI15-POLICY-01",
+        "WI15-MAIL-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-15-0004",
+        "expected_parent": "6de9dbf306b6ca4c16b337f317c52652f95a3a0f",
+        "allowed_paths": [
+          "src/verification/src/IP.Verification.Application/Authorization/AccessModels.cs",
+          "src/verification/src/IP.Verification.Application/Authorization/ResourceAuthorizer.cs",
+          "src/verification/src/IP.Verification.Application/Authorization/VerificationTarget.cs",
+          "src/verification/src/IP.Verification.Application/Persistence/ReminderStatus.cs",
+          "src/verification/src/IP.Verification.Application/Reminders/ReminderStatusReadService.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlReminderStatusRepository.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/ReminderStatusReadServiceTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/ReminderStatusSqlTests.cs",
+          "src/verification/contracts/reminder-intent-and-delivery.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0004.json",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "src/verification/src/IP.Verification.Application/Authorization/AccessModels.cs",
+        "src/verification/src/IP.Verification.Application/Authorization/ResourceAuthorizer.cs",
+        "src/verification/src/IP.Verification.Application/Authorization/VerificationTarget.cs",
+        "src/verification/src/IP.Verification.Application/Persistence/ReminderStatus.cs",
+        "src/verification/src/IP.Verification.Application/Reminders/ReminderStatusReadService.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlReminderStatusRepository.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/ReminderStatusReadServiceTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/ReminderStatusSqlTests.cs",
+        "src/verification/contracts/reminder-intent-and-delivery.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-15-0004.json",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS_AUTHORITATIVE_STATE_CHANGED",
+      "pending_clarifications": [
+        "Q07：收件人、副本、節流與重試政策",
+        "X05：隔離郵件sink與供應者契約"
+      ],
+      "work_finished_at": "2026-11-18T20:34:59.491104+00:00",
+      "remaining_work": [
+        "Q07/X05未補齊，待辦入列與派送不可啟用",
+        "HTTP與正式IdentityServer映射、業務驗收、獨立複核NOT_RUN"
+      ],
+      "next_action": "完成不依賴Q07/X05的Reminder唯讀HTTP入口；政策與隔離郵件證據齊備再接待辦入列與派送。",
+      "artifact_hashes": [
+        {
+          "path": "src/verification/src/IP.Verification.Application/Authorization/AccessModels.cs",
+          "sha256": "aa3e3cd734c20c6d78b9ec38c37ed24fd5749f42991038b508c09ac18f4fbe10"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/Authorization/ResourceAuthorizer.cs",
+          "sha256": "6804b5ff6b7e2d335f3f0615ea561427884fbac5462c189e31c8bea5e27cb034"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/Authorization/VerificationTarget.cs",
+          "sha256": "70eb60c13dfb6e7082330617c6855f66cd97cba5279d9bb2eaa8fe669534f87a"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/Persistence/ReminderStatus.cs",
+          "sha256": "0b4585eead3e509a901558c7a56b1f1d929827c1b1da012672a9fff17a643498"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/Reminders/ReminderStatusReadService.cs",
+          "sha256": "1f1412525d8466c704bc2ee0e7f33be24d5b0706754262344ff1b489180c60ec"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlReminderStatusRepository.cs",
+          "sha256": "9c231e631b4493372a175cb8fe6944ca66ad1db6e0e4407ebd4f4708f79adfba"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/ReminderStatusReadServiceTests.cs",
+          "sha256": "cac7648edfa1637438f28b59a809b07fc023a6fcf29acde9a0557ad6896814d1"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/ReminderStatusSqlTests.cs",
+          "sha256": "e2d2d00d788cd2ef88e098b4bb274858174e1246f61c6e5cd7deb645b98e02d2"
+        },
+        {
+          "path": "src/verification/contracts/reminder-intent-and-delivery.md",
+          "sha256": "d5ab8ea426058c58b2fb4cf279c7492a3d4d4b8ad22b30179c9648ba158e5a10"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-15-0004.json",
+          "sha256": "9f121b3f04f2567622cd95d3698d6437b6142e9711d025acdefe79fa3817363d"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "ca37b720cff2f2c0a1fe6b5b1ad29364197bb122",
+    "sha": "6de9dbf306b6ca4c16b337f317c52652f95a3a0f",
     "kind": "round",
-    "round_id": "WI-15-0002"
+    "round_id": "WI-15-0003"
   },
   "completion": {
     "goal_complete": false,
