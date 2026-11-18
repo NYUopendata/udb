@@ -1,0 +1,678 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-08-0004",
+  "recorded_at": "2026-11-18T07:11:09.348127+00:00",
+  "evidence_level": "PRODUCT_APPLICATION_COMMAND_WITH_SYNTHETIC_AUTHORIZATION_AND_ISOLATED_SQL",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/pre-upload-check-commands.md",
+      "sha256": "bf285256ab897131ed8af3fccb61be73796b4642254f5fe262bb4c713bd66e62"
+    },
+    {
+      "path": "src/verification/README.md",
+      "sha256": "d83085f171b8e9fa48145770a3cb0a19abb3ed9c94082b8b47501404ecf7e29e"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/ReportCheckCommandService.cs",
+      "sha256": "d47448227f1f8d22ecc4dc583d7129c6053f3e1b1960f50542a9d7091fa0e2fd"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandTests.cs",
+      "sha256": "34c34182848f9118f74f41d12574240357405d09dab34826f162ba2e0744a6a8"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+      "sha256": "da6410b307104c2a37fa7b8262087934140990fffa415f8030617f5562ba0844"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Application.cs",
+      "sha256": "6fd795e73d4f19a344089a9b9c5c766c4a02773ecca8d8f7bfe557831f24d734"
+    }
+  ],
+  "document_checks": {
+    "result": "PASS",
+    "bound_specification_hashes": 8,
+    "local_markdown_links": 39,
+    "work_items_and_dependencies_unchanged": true,
+    "schema_v1_to_v8_unchanged": true,
+    "openapi_document_validation": {
+      "status": "PASS",
+      "scope": "OPENAPI_DOCUMENT_ONLY",
+      "documents": [
+        {
+          "document": "first-stage-read.openapi.json",
+          "operations": [
+            "ListSchoolVerifications",
+            "GetSchoolVerification",
+            "ListReportChecks",
+            "GetReportCheck"
+          ]
+        },
+        {
+          "document": "initial-school-assignment.openapi.json",
+          "operations": [
+            "InitializeSchoolVerifications"
+          ]
+        },
+        {
+          "document": "report-config-close.openapi.json",
+          "operations": [
+            "CloseReportConfig",
+            "GetReportConfig",
+            "UpdateReportConfig",
+            "CreateReportConfig",
+            "ListReportConfigs"
+          ]
+        },
+        {
+          "document": "stage.openapi.json",
+          "operations": [
+            "CreateVerificationStage",
+            "ListVerificationStages",
+            "GetVerificationStage"
+          ]
+        }
+      ],
+      "business_acceptance": "NOT_RUN"
+    }
+  },
+  "general_red": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --no-build --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi08-0004-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 1262,
+      "executed": 1262,
+      "passed": 1188,
+      "failed": 74,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "reason": "74 new command tests fail with NotImplementedException; existing1188 pass. Skeleton compiles with zero warnings/errors."
+  },
+  "sql_red": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi08-0004-sql-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 544,
+      "executed": 544,
+      "passed": 538,
+      "failed": 6,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "reason": "6 new application-to-SQL cases fail with NotImplementedException; existing538 pass. No fixture or environment failures counted as RED."
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "general_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --no-build --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi08-0004-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 1262,
+      "executed": 1262,
+      "passed": 1262,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Malformed_persisted_success_never_becomes_a_valid_response(fault: \"operation\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Invalid_authorization_cannot_read_receipt_or_learn_body_validation(variant: \"other-period\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Transaction_rejections_do_not_become_success_or_expose_a_resource(status: NotFound, expected: NotFound)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Authorized_invalid_payload_is_rejected_before_repository(variant: \"data-null\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Authorized_invalid_payload_is_rejected_before_repository(variant: \"id-empty\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Authorized_invalid_payload_is_rejected_before_repository(variant: \"id-variant\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Malformed_persisted_success_never_becomes_a_valid_response(fault: \"requirement\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Malformed_persisted_success_never_becomes_a_valid_response(fault: \"missing\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Malformed_persisted_success_never_becomes_a_valid_response(fault: \"format\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Transaction_rejections_do_not_become_success_or_expose_a_resource(status: CheckNotCompleted, expected: CheckNotCompleted)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Authorized_invalid_payload_is_rejected_before_repository(variant: \"etag-weak\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Authorized_invalid_payload_is_rejected_before_repository(variant: \"etag-length\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Invalid_authorization_cannot_read_receipt_or_learn_body_validation(variant: \"subject\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Exact_school_operation_passes_verified_actor_and_input_once(operation: Respond)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Invalid_authorization_cannot_read_receipt_or_learn_body_validation(variant: \"no-school\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Malformed_target_or_operation_stops_before_access_lookup(variant: \"school-target\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Dependency_failures_and_cancellation_remain_distinct(fault: \"access-crash\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Invalid_authorization_cannot_read_receipt_or_learn_body_validation(variant: \"provider\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Transaction_rejections_do_not_become_success_or_expose_a_resource(status: ReportClosed, expected: ReportClosed)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Withdraw_cannot_carry_response_content_or_reuse_respond_permission",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Invalid_authorization_cannot_read_receipt_or_learn_body_validation(variant: \"account\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Invalid_authorization_cannot_read_receipt_or_learn_body_validation(variant: \"withdraw\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Transaction_rejections_do_not_become_success_or_expose_a_resource(status: DataUnavailable, expected: DataUnavailable)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Malformed_target_or_operation_stops_before_access_lookup(variant: \"null-command\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Malformed_persisted_success_never_becomes_a_valid_response(fault: \"status\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Invalid_authorization_cannot_read_receipt_or_learn_body_validation(variant: \"other-check\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Malformed_persisted_success_never_becomes_a_valid_response(fault: \"config\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Invalid_authorization_cannot_read_receipt_or_learn_body_validation(variant: \"read\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Transaction_rejections_do_not_become_success_or_expose_a_resource(status: PeriodNotOpen, expected: PeriodNotOpen)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Malformed_persisted_success_never_becomes_a_valid_response(fault: \"name\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Malformed_persisted_success_never_becomes_a_valid_response(fault: \"state\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Dependency_failures_and_cancellation_remain_distinct(fault: \"persistence-unavailable\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Invalid_authorization_cannot_read_receipt_or_learn_body_validation(variant: \"admin\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Dependency_failures_and_cancellation_remain_distinct(fault: \"cancel\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Optional_comment_is_empty_and_200_scalars_whitespace_and_opaque_revision_are_preserved",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Replay_still_needs_current_operation_permission(op: Withdraw)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Invalid_authorization_cannot_read_receipt_or_learn_body_validation(variant: \"issuer\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Exact_school_operation_passes_verified_actor_and_input_once(operation: Withdraw)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Malformed_persisted_success_never_becomes_a_valid_response(fault: \"data\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Dependency_failures_and_cancellation_remain_distinct(fault: \"access-unavailable\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Transaction_rejections_do_not_become_success_or_expose_a_resource(status: VersionConflict, expected: VersionConflict)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Authorized_invalid_payload_is_rejected_before_repository(variant: \"data-blank\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Malformed_persisted_success_never_becomes_a_valid_response(fault: \"etag\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Invalid_authorization_cannot_read_receipt_or_learn_body_validation(variant: \"inactive\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Authorized_invalid_payload_is_rejected_before_repository(variant: \"id-version\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Late_cancellation_and_revocation_do_not_relabel_known_success(status: Committed)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Transaction_rejections_do_not_become_success_or_expose_a_resource(status: PeriodClosed, expected: PeriodClosed)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Malformed_persisted_success_never_becomes_a_valid_response(fault: \"actor\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Malformed_persisted_success_never_becomes_a_valid_response(fault: \"time\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Invalid_authorization_cannot_read_receipt_or_learn_body_validation(variant: \"none\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Authorized_invalid_payload_is_rejected_before_repository(variant: \"etag-null\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Replay_still_needs_current_operation_permission(op: Respond)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Authorized_invalid_payload_is_rejected_before_repository(variant: \"comment-201\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Authorized_invalid_payload_is_rejected_before_repository(variant: \"etag-padding\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Invalid_authorization_cannot_read_receipt_or_learn_body_validation(variant: \"user-key\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Malformed_target_or_operation_stops_before_access_lookup(variant: \"noncanonical\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Late_cancellation_and_revocation_do_not_relabel_known_success(status: Replayed)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Malformed_target_or_operation_stops_before_access_lookup(variant: \"internal-target\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Malformed_persisted_success_never_becomes_a_valid_response(fault: \"revision\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Invalid_authorization_cannot_read_receipt_or_learn_body_validation(variant: \"other-school\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Invalid_authorization_cannot_read_receipt_or_learn_body_validation(variant: \"mixed\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Transaction_rejections_do_not_become_success_or_expose_a_resource(status: RequestIdReused, expected: RequestIdReused)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Malformed_target_or_operation_stops_before_access_lookup(variant: \"null\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Malformed_persisted_success_never_becomes_a_valid_response(fault: \"pointer\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Transaction_rejections_do_not_become_success_or_expose_a_resource(status: PostUploadPolicyRequired, expected: PostUploadPolicyRequired)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Cancellation_before_or_during_authorization_prevents_repository_entry",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Invalid_authorization_cannot_read_receipt_or_learn_body_validation(variant: \"workgroup\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Malformed_target_or_operation_stops_before_access_lookup(variant: \"operation\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Malformed_persisted_success_never_becomes_a_valid_response(fault: \"unchanged-etag\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Invalid_authorization_cannot_read_receipt_or_learn_body_validation(variant: \"ambiguous-school\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Authorized_invalid_payload_is_rejected_before_repository(variant: \"comment-surrogate\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Dependency_failures_and_cancellation_remain_distinct(fault: \"persistence-crash\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Transaction_rejections_do_not_become_success_or_expose_a_resource(status: DataRevisionConflict, expected: DataRevisionConflict)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportCheckCommandTests.Authorized_invalid_payload_is_rejected_before_repository(variant: \"data-surrogate\")",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ],
+    "assertions": [
+      "Exact school operation/scope and current account required before body validation or persistence; no administrator/provider/workgroup proxy.",
+      "Replay reauthorizes; operation grants do not substitute for each other; malformed targets stop before access lookup.",
+      "Canonical ETag, UUIDv4, opaque data revision, optional/empty comment, 200 Unicode scalar count, malformed UTF16 and withdraw content validated.",
+      "Atomic transaction rejections remain distinct and expose no resource; access/storage failure, cancellation, unexpected exception and late known success remain distinct.",
+      "Malformed or cross-scope persisted success is not accepted as a valid response."
+    ]
+  },
+  "sql_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi08-0004-sql-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 544,
+      "executed": 544,
+      "passed": 544,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Application_rejection_leaves_real_database_facts_unchanged(variant: \"admin\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Revocation_blocks_real_receipt_replay_and_restored_permission_returns_original_result(operation: Respond)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Application_rejection_leaves_real_database_facts_unchanged(variant: \"other-school\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Authorized_application_preserves_problem_comment_and_withdrawal_history_in_real_sql",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Revocation_blocks_real_receipt_replay_and_restored_permission_returns_original_result(operation: Withdraw)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Application_rejection_leaves_real_database_facts_unchanged(variant: \"oversized-comment\")",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ],
+    "assertions": [
+      "Application invokes guarded SQL transaction: 200 supplementary-plane Unicode characters preserved, completed state, actual actor, withdrawal history, requirement revision and replay without further writes.",
+      "Respond and Withdraw replay are denied after access revocation; restoring the same grant returns original result without database changes.",
+      "Administrator, other-school and oversized-comment application rejection preserves all scoped database facts."
+    ]
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "AuditEvent": 0,
+      "CheckResponseHistory": 0,
+      "IdempotencyRecord": 0,
+      "PeriodSchoolRoster": 0,
+      "PeriodSchoolRosterMember": 0,
+      "PeriodSchoolRosterRevision": 0,
+      "ReportCheck": 0,
+      "ReportConfig": 0,
+      "SchemaMigration": 8,
+      "SchoolApplicabilityMember": 0,
+      "SchoolApplicabilityRevision": 0,
+      "SchoolSignatureEvidence": 0,
+      "SchoolVerification": 0,
+      "VerificationStage": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      },
+      {
+        "version": 5,
+        "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+        "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+      },
+      {
+        "version": 6,
+        "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+        "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+      },
+      {
+        "version": 7,
+        "script_sha256": "E6E066BC86C013C9FF0205733B381CC34A9AF5FBA9D537B18056F09A5992CFCB",
+        "schema_sha256": "9337E5FA8B9DEDDB20EFA64FA484E8943D987A2E4ABBE04FB93D494571356390"
+      },
+      {
+        "version": 8,
+        "script_sha256": "F55EE80067ACBA43E48B709ECF6E7054101BC4D2CD74CDDDB6EAAD8EB1BD902A",
+        "schema_sha256": "2044DA4D64D7237035B0BD1CE0B6CA786DCAB504140E7AFDBD929E90B2149CB0"
+      }
+    ]
+  },
+  "limitations": [
+    "本輪完成Application命令與直接隔離SQL整合，沒有HTTP路由、DI或新OpenAPI；不能把既有HTTP一般回歸視為Respond／Withdraw入口驗收。",
+    "授權來源為合成替身；每次重送先以精確School／operation／scope驗權，正式IdentityServer與權限adapter仍NOT_RUN。",
+    "備註200個Unicode scalar上限沿用既有候選API契約，並非新業務裁定或正式驗收；null與省略同空字串，其他原文保留，未對現行DB寫入。",
+    "校級進度原生未曾核章事實整合與不可變回報歷史Get／List尚待實作，不能宣稱完整三色操作流程通過。",
+    "真正上傳／管理者解鎖／來源異動競爭仍交WI-11／12／13；一般解鎖效力、重新加入、期程修改與重開未知不猜。",
+    "已知提交結果不因晚到取消或事後驗權改稱失敗；提交結果不明需原requestId對帳，沒有推定必然回滾。",
+    "獨立複核與業務驗收NOT_RUN，WI-08保持PARTIAL；現行DB未存取、未push。"
+  ],
+  "new_command_http_validation": "NOT_RUN",
+  "formal_identityserver_and_sources": "NOT_RUN",
+  "signature_upload_or_unlock_races": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_accessed": false,
+  "push_performed": false
+}

@@ -9,7 +9,7 @@ using Microsoft.Data.SqlClient;
 
 namespace IP.Verification.Sql.Tests;
 
-public sealed class PreUploadCheckCommandTests
+public sealed partial class PreUploadCheckCommandTests
 {
     [Theory]
     [InlineData("")]
