@@ -1,0 +1,388 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-07-0013",
+  "recorded_at": "2026-11-18T02:21:41.912857+00:00",
+  "evidence_level": "ACTUAL_ISOLATED_SQL_SCHEMA_MIGRATION_WITH_SYNTHETIC_FACTS",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/progress-snapshot-persistence.md",
+      "sha256": "5910eeef41a25dedc4afe65b6d98eabecb735002fae60024482dd2c5629506bd"
+    },
+    {
+      "path": "src/verification/contracts/persistence.md",
+      "sha256": "ad434c3d1fa01d0465a826d8f0a8bae613cd0d12a0e3b437c3372c76fce2aade"
+    },
+    {
+      "path": "src/verification/contracts/school-progress-read.md",
+      "sha256": "5de1bba0d325edcedab24a0967ebfaac15ff531d12a0f77a2e5ad872bf9a0125"
+    },
+    {
+      "path": "src/verification/README.md",
+      "sha256": "70b683dedd5f9cd3977a4ba8ac6289869356dccb6f92cdcd38e3f3408debc2ed"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/Migrations/005-school-progress-evidence.sql",
+      "sha256": "361ce656a13e73a81ac851a1b6e87118405df73f1b26c8faf8d46ffbf713d801"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+      "sha256": "7947a05721f9d1b0e782e3840a1d7c96ed258865c1faac00f58d30c7ef773c42"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+      "sha256": "02ecfcd65b113fe9645fc3da60688ab120f67e10ad220364198c4ceb60ae4aa5"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs",
+      "sha256": "51c842bdedd4e4ce31324d10d788ce5e14a87376279c6ab8a8e2283ce8e4311d"
+    }
+  ],
+  "document_checks": {
+    "bound_specification_hashes": 8,
+    "plan_dependencies_unchanged": true,
+    "local_markdown_links": 35,
+    "schema_v1_to_v4_hashes_unchanged": true,
+    "schema_v5_script_hash_matches_applied_record": true,
+    "result": "PASS"
+  },
+  "red": {
+    "command": "python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0013-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 178,
+      "executed": 178,
+      "passed": 155,
+      "failed": 23,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Retained_evidence_blocks_empty_rollback_and_is_not_deleted",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"pointer-wrong-school-evidence\", expected: 547)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"pointer-missing-revision\", expected: 547)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"member-wrong-school\", expected: 547)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"zero-revision\", expected: 547)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.V4_upgrade_preserves_existing_facts_and_unknowns_and_failure_rolls_back(fault: \"pointer\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"zero-observed-revision\", expected: 547)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"member-missing-revision\", expected: 547)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"future-submission-revision\", expected: 547)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"blank-submission-reference\", expected: 547)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"blank-source\", expected: 547)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"reference-without-submission\", expected: 547)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"duplicate-member\", expected: 2627)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"delete-member-check\", expected: 547)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"delete-current-manifest\", expected: 547)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Signature_unknown_no_submission_and_observed_submission_are_distinct_and_keep_old_evidence",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"negative-count\", expected: 547)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.New_applicability_revision_changes_current_set_without_deleting_old_members_or_responses",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"empty-evidence-id\", expected: 547)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"missing-submission-reference\", expected: 547)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"delete-current-evidence\", expected: 547)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.V4_upgrade_preserves_existing_facts_and_unknowns_and_failure_rolls_back(fault: \"none\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.V4_upgrade_preserves_existing_facts_and_unknowns_and_failure_rolls_back(fault: \"table\")",
+        "outcome": "Failed"
+      }
+    ],
+    "reason": "23項新案例先檢查需要v5，因目前v4失敗；既有155項通過。這是migration交付缺失RED，不是每項約束單獨RED。"
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "api_regression": {
+    "command": "dotnet test src/verification/Verification.slnx --no-build --nologo --logger trx;LogFileName=api.trx --results-directory /tmp/verification-wi07-0013-api",
+    "exit_code": 0,
+    "counters": {
+      "total": 518,
+      "executed": 518,
+      "passed": 518,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": []
+  },
+  "sql_green": {
+    "command": "python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0013-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 178,
+      "executed": 178,
+      "passed": 178,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"member-wrong-school\", expected: 547)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"blank-source\", expected: 547)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"pointer-missing-revision\", expected: 547)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.New_applicability_revision_changes_current_set_without_deleting_old_members_or_responses",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"delete-current-manifest\", expected: 547)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.V4_upgrade_preserves_existing_facts_and_unknowns_and_failure_rolls_back(fault: \"none\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"duplicate-member\", expected: 2627)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"missing-submission-reference\", expected: 547)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"delete-member-check\", expected: 547)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.V4_upgrade_preserves_existing_facts_and_unknowns_and_failure_rolls_back(fault: \"table\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"delete-current-evidence\", expected: 547)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"empty-evidence-id\", expected: 547)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"member-missing-revision\", expected: 547)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"pointer-wrong-school-evidence\", expected: 547)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"zero-revision\", expected: 547)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Signature_unknown_no_submission_and_observed_submission_are_distinct_and_keep_old_evidence",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"blank-submission-reference\", expected: 547)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"zero-observed-revision\", expected: 547)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"reference-without-submission\", expected: 547)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.V4_upgrade_preserves_existing_facts_and_unknowns_and_failure_rolls_back(fault: \"pointer\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"future-submission-revision\", expected: 547)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: \"negative-count\", expected: 547)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ProgressMigrationTests.Retained_evidence_blocks_empty_rollback_and_is_not_deleted",
+        "outcome": "Passed"
+      }
+    ],
+    "scope": "Real guarded SQL Server migration v4->v5, transactional DDL fault/retry, relational constraints, historical applicability and evidence, empty/nonempty rollback.",
+    "assertions": [
+      "Existing school/check/history values, rowversions and v1-v4 migration records survive v4 upgrade unchanged; new pointers stay null and no fabricated evidence is inserted.",
+      "CREATE_TABLE and ALTER_TABLE faults roll back all new objects/columns/version record, then retry succeeds.",
+      "New current applicability version can exclude checks or be explicitly zero while old member sets, checks and response history remain.",
+      "Unknown signature and observed no-submission differ; matching and older submission observations retain prior evidence.",
+      "17 constraints reject malformed versions/counts/refs, duplicate members, dangling or cross-school pointers and deletion of referenced data.",
+      "Nonempty rollback refuses; after fixture cleanup empty rollback/recreate succeeds. Existing migration/concurrency/drift and API-SQL suites pass."
+    ]
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "SchemaMigration": 5,
+      "SchoolVerification": 0,
+      "ReportCheck": 0,
+      "CheckResponseHistory": 0,
+      "AuditEvent": 0,
+      "IdempotencyRecord": 0,
+      "VerificationStage": 0,
+      "ReportConfig": 0,
+      "SchoolApplicabilityRevision": 0,
+      "SchoolApplicabilityMember": 0,
+      "SchoolSignatureEvidence": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      },
+      {
+        "version": 5,
+        "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+        "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+      }
+    ]
+  },
+  "limitations": [
+    "只在專用VerificationMigration套用候選schema v5；未接合適用管理命令、校級SQL Reader或HTTP。",
+    "核章證據使用合成SourceRevision／SubmissionReference；不是實際附件保存、核章上傳或可靠檔案驗收。",
+    "完整集合count與成員數、觀測要求版本與目前校期、來源可信度／附件有效性仍需後續用例與讀取交易核對；FK不能證明上述跨列／外部事實。",
+    "歷史保留結構已提供，但db_owner仍可改資料；只追加Repository路徑及正式最小權限尚待實作／驗證。",
+    "既有低階回報Repository尚未整合目前適用集合及核章鎖定守衛，仍不能發布為學校回報HTTP。",
+    "23項新增測試初始因缺v5版本失敗，不宣稱各資料約束個別RED；既有155項在RED通過。",
+    "尚未驗正式資料來源、正式IdentityServer、核章檔案、業務驗收及獨立複核；WI-07保持PARTIAL。"
+  ],
+  "new_progress_sql_reader_verification": "NOT_RUN",
+  "new_progress_http_verification": "NOT_RUN",
+  "formal_file_verification": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_writes": false,
+  "push_performed": false
+}

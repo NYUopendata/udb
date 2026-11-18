@@ -6,10 +6,12 @@ WI-06-0001：依[資料責任及約束](../../../external/as-is-candidates/verif
 
 | 表 | 鍵與責任 | 本輪約束 |
 |---|---|---|
-| SchemaMigration | Version；migration腳本及實際schema雜湊、套用時間 | 承認依序版本1–4及相符腳本雜湊，以最新紀錄比對現況結構；拒絕未知schema或自動接管 |
+| SchemaMigration | Version；migration腳本及實際schema雜湊、套用時間 | 承認依序版本1–5及相符腳本雜湊，以最新紀錄比對現況結構；拒絕未知schema或自動接管 |
 | VerificationStage | period＋first/second | 固定UTC開放／截止，開放必須早於截止；rowversion；版本4保存成對建立時間／來源revision，既有未知值留null |
 | ReportConfig | period＋config；period＋stage＋report唯一 | FK指向同一期階段；OPEN／CLOSED與關閉時間一致；rowversion |
-| SchoolVerification | period＋school | 核章要求revision為正整數；rowversion保存校期版本 |
+| SchoolVerification | period＋school | 核章要求revision為正整數；rowversion保存校期版本；v5新增可空的目前適用集合／核章證據指標 |
+| SchoolApplicabilityRevision／SchoolApplicabilityMember | 校期＋集合版本／check | 完整集合header與成員；保留舊版，FK限定同校期 |
+| SchoolSignatureEvidence | 校期＋EvidenceId | 可信核章觀測及提交版本／參照；不存在證據仍為未知 |
 | ReportCheck | period＋school＋check；另以period＋school＋report唯一 | 第一階段有效作業；PENDING／COMPLETED與目前回報參照一致；rowversion |
 | CheckResponseHistory | period＋school＋check＋responseRevision | 資料版本、原始備註、issuer／subject／舊帳號鍵、UTC時間；FK指回同一check |
 | AuditEvent | AuditId | 實際操作者、操作、資源、前後rowversion、原因、requestId及UTC時間 |
@@ -43,7 +45,7 @@ migration使用Serializable交易及transaction-owned sp_getapplock序列化。D
 
 重複套用核對腳本hash與實際schema fingerprint，保留原本套用時間。fingerprint含本schema物件、欄位、索引、FK、CHECK、default與SQL module定義，完整串接SQL FOR JSON多段結果；不包含資料值、object id或變動時間。它是漂移檢查，不是抵抗db_owner改寫紀錄的密碼學稽核。
 
-`RevertEmptyAsync` 先核對版本與結構，再鎖住所有七張業務表檢查無資料，才刪除本module八表及schema。任一業務資料存在便拒絕，禁止為回退清空資料；有資料時須採保留資料的後續migration或經核定備份恢復。未知／漂移結構不自動修復。
+`RevertEmptyAsync` 先核對版本與結構，再鎖住所有十張業務表檢查無資料，才刪除本module十一表及schema。任一業務資料存在便拒絕，禁止為回退清空資料；有資料時須採保留資料的後續migration或經核定備份恢復。未知／漂移結構不自動修復。
 
 ## 驗證與執行
 
@@ -56,11 +58,11 @@ dotnet build src/verification/Verification.Sql.slnx --nologo
 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-sql-results
 ```
 
-SQL測試使用獨立solution與真實專用SQL Server，沒有skip或in-memory替代；缺環境會失敗，不能算PASS。一般API solution不包含SQL tests，因此只跑一般dotnet test不代表已跑SQL驗證。migration不註冊到API啟動；目前API僅有設定Create／Get／Close，階段及學校回報HTTP入口仍待接合。
+SQL測試使用獨立solution與真實專用SQL Server，沒有skip或in-memory替代；缺環境會失敗，不能算PASS。一般API solution不包含SQL tests，因此只跑一般dotnet test不代表已跑SQL驗證。migration不註冊到API啟動；目前API已提供階段與設定Create／Get／List及設定Close；學校進度與回報HTTP入口仍待接合。
 
 SQL案例包括防止錯誤target、machine不符拒絕、重複套用、空schema回退再套用、兩個並行migration、結構漂移與復原、非空拒絕回退、唯一報表／外鍵／有效狀態／JSON約束，以及建立ReportCheck時注入DDL失敗後整體回滾再重試。DDL故障trigger只在本容器本DB短暫存在，finally移除；中斷恢復須先核對並清除本次具名測試trigger，不能盲目重建環境。
 
-合成constraint資料於測試交易回滾；非空回退案例只清除自己以隨機fixture鍵新增的那一列。目前測試結束核對八表存在、七張業務表皆0筆、SchemaMigration四筆、暫時故障trigger為0。不清除其他資料、不重置容器。
+合成constraint資料於測試交易回滾；非空回退案例只清除自己以隨機fixture鍵新增的那一列。目前測試結束核對十一表存在、十張業務表皆0筆、SchemaMigration五筆、暫時故障trigger為0。不清除其他資料、不重置容器。
 
 本文件的migration證據涵蓋.NET實際SQL路徑與schema測試。後續[Repository證據](response-persistence.md)已涵蓋回報／歷史／校期版本／稽核／冪等同交易、兩次更新、同etag競爭及中途故障重試；完整HTTP、期程／核章並行、正式授權與獨立複核仍未完成。只能支持AC06／07／14的骨幹子斷言，WI-06維持PARTIAL。
 
@@ -73,4 +75,8 @@ SQL案例包括防止錯誤target、machine不符拒絕、重複套用、空sche
 
 ## WI-07-0008 階段建立 metadata
 
-版本3已保存ReportConfig的DisplayOrder／CreatedAtUtc／CatalogRevision；版本4新增VerificationStage的CreatedAtUtc／CatalogRevision及成對非空、revision非空字串約束（Application另拒絕全空白）。前3版腳本不改，既有階段未知建立歷史不回填；不改既有時間或rowversion。版本3升版與注入ALTER_TABLE失敗／回滾／重試均有實際SQL證據，原紀錄與表冊狀態保留。最新schema仍是八表，見[初始期程交易及驗證](initial-stage.md)。正式核章、授權來源與部署驗收尚未完成。
+版本3已保存ReportConfig的DisplayOrder／CreatedAtUtc／CatalogRevision；版本4新增VerificationStage的CreatedAtUtc／CatalogRevision及成對非空、revision非空字串約束（Application另拒絕全空白）。前3版腳本不改，既有階段未知建立歷史不回填；不改既有時間或rowversion。版本3升版與注入ALTER_TABLE失敗／回滾／重試均有實際SQL證據，原紀錄與表冊狀態保留。版本4當時為八表，見[初始期程交易及驗證](initial-stage.md)。正式核章、授權來源與部署驗收尚未完成。
+
+## WI-07-0013 校級進度證據
+
+v5增加版本化完整適用集合與核章觀測證據，舊校期指標保留null，不回填為免檢或無提交。帶資料升版、故障回滾與保留歷史驗證見[校級進度證據schema](progress-snapshot-persistence.md)。本輪尚未接合進度SQL Reader、管理寫入或核章檔案；最新schema為十一表。

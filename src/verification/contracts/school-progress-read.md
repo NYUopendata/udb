@@ -58,3 +58,5 @@ WI-07-0012 接合 [SchoolProgress 純投影](school-progress.md) 與既有校級
 42 項用例有效 RED 後通過，兩項政策建構檢查在 RED 已通過；發現期程來源範圍需明確後，另加跨期／Second 混入兩項，先失敗再修正。追加缺階段版本、讀取耗時與零適用截止三項沒有個別 RED。完整 49 項涵蓋四校矩陣、個人 3 表但全校 10 表、截止保留、讀權先於存在性、撤權、資料缺漏、同版本及時間邊界。
 
 詳見 [WI-07-0012](../../../external/as-is-candidates/verification/implementation-evidence/WI-07-0012.json)。以上使用合成 Repository／授權／時鐘，只證明 Application 對該契約的處理；沒有本輪新 SQL 讀取驗證、產品 HTTP、正式 IdentityServer、正式新鮮度門檻或獨立複核。WI-07 保持 PARTIAL。
+
+WI-07-0013 後續：[schema v5](progress-snapshot-persistence.md)已提供版本化適用集合及核章觀測證據結構，舊未知列保留null；以上v4缺口保留作查證歷程。下一步為完整交易讀取與並行驗證，尚不能由新增欄位直接宣稱進度API或附件驗收完成。

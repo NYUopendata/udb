@@ -291,15 +291,15 @@ public sealed class SchemaMigrationTests
 
     private static async Task AssertReady(IsolatedSqlDatabase db)
     {
-        await using var c = await db.OpenAsync(); Assert.Equal(8, await CountTables(c));
-        using var command = c.CreateCommand(); command.CommandText = "SELECT COUNT(*) FROM verification.SchemaMigration WHERE Version=4";
+        await using var c = await db.OpenAsync(); Assert.Equal(11, await CountTables(c));
+        using var command = c.CreateCommand(); command.CommandText = "SELECT COUNT(*) FROM verification.SchemaMigration WHERE Version=5";
         Assert.Equal(1, (int)(await command.ExecuteScalarAsync())!);
     }
 
     private static async Task<string> MigrationRecord(IsolatedSqlDatabase db)
     {
         await using var c = await db.OpenAsync(); using var command = c.CreateCommand();
-        command.CommandText = "SELECT CONCAT(ScriptHash,':',SchemaHash,':',CONVERT(varchar(40),AppliedAtUtc,126)) FROM verification.SchemaMigration WHERE Version=4";
+        command.CommandText = "SELECT CONCAT(ScriptHash,':',SchemaHash,':',CONVERT(varchar(40),AppliedAtUtc,126)) FROM verification.SchemaMigration WHERE Version=5";
         return (string)(await command.ExecuteScalarAsync())!;
     }
 
