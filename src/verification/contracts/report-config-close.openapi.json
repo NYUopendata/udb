@@ -1,9 +1,9 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "Verification report configuration Create, Get, List and Close candidate",
-    "version": "0.5.0",
-    "description": "Product routes with isolated SQL. List uses explicit pagination settings and per-resource read grants. Formal IdentityServer/access/catalog and complete business acceptance remain pending."
+    "title": "Verification report configuration Create, Get, List, Update and Close candidate",
+    "version": "0.6.0",
+    "description": "Product routes with isolated SQL. Update uses PATCH, an optional query field mask, exact management capability and required resource etag. Formal IdentityServer/access/catalog and complete business acceptance remain pending."
   },
   "security": [
     {
@@ -167,7 +167,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Current ReportConfig subset; unknown updateTime is omitted for OPEN schema-v2 rows.",
+            "description": "Current ReportConfig; metadata is omitted only when its persisted history is unknown.",
             "content": {
               "application/json": {
                 "schema": {
@@ -237,6 +237,215 @@
             }
           }
         }
+      },
+      "patch": {
+        "operationId": "UpdateReportConfig",
+        "summary": "Update display order without changing workflow state, school membership or completion.",
+        "x-google-resource-name": "verificationPeriods/{period}/reportConfigs/{config}",
+        "parameters": [
+          {
+            "name": "period",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+            }
+          },
+          {
+            "name": "config",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+            }
+          },
+          {
+            "name": "updateMask",
+            "in": "query",
+            "required": false,
+            "allowEmptyValue": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated relative camelCase paths. Omitted infers presence; empty selects no fields. Single * selects all mutable fields; no trimming, scalar child paths or wildcard/path mixtures. Known output-only paths are ignored for mutation; etag remains required. Repeating a path is allowed, repeating the query key is not."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportConfigUpdateInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Committed current resource or unchanged resource for a valid no-op. Unknown historical updateTime/createTime can remain omitted on no-op.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportConfig"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid body, query, field mask, etag format or selected immutable binding mismatch.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid identity/session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No effective management capability for this exact resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Authorized target does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ETag mismatch; canonical ABORTED.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected persistence or service failure with safe tracking identifier.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Identity, permission source or persistence is not available.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "description": "Resource body and query updateMask. Omitted mask infers populated nullable fields including explicit zero; empty mask is a no-op; wildcard clears absent displayOrder to zero. Route identifies the resource. Required etag is checked even for no-op. report and section, when selected, must match current immutable bindings. Unknown/repeated query parameters and invalid mask paths are rejected after authorization. No allowMissing/upsert or requestId. Output-only body fields cannot change state or actor.",
+        "x-implementation-status": "IMPLEMENTED_CANDIDATE"
       }
     },
     "/v1/verificationPeriods/{period}/reportConfigs": {
@@ -646,7 +855,7 @@
             "type": "string",
             "format": "date-time",
             "readOnly": true,
-            "description": "Close SQL UTC time when CLOSED, otherwise actual creation time when saved. Omitted only when unknown for older OPEN rows."
+            "description": "Actual persisted SQL UTC time of latest Create, Close or display-order Update. For older rows without that field, use saved Close/Create time when known; otherwise omitted. No-op does not advance it."
           },
           "createTime": {
             "type": "string",
@@ -753,6 +962,37 @@
             "description": "Empty only at the end of this current query. Not an authorization credential."
           }
         }
+      },
+      "ReportConfigUpdateInput": {
+        "type": "object",
+        "required": [
+          "etag"
+        ],
+        "properties": {
+          "etag": {
+            "type": "string",
+            "minLength": 1
+          },
+          "displayOrder": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": -2147483648,
+            "maximum": 2147483647,
+            "nullable": true,
+            "description": "JSON integer or null; numeric strings rejected. Omitted/null means absent. Explicitly selecting an absent value or * clears it to zero; unselected values are ignored."
+          },
+          "report": {
+            "type": "string",
+            "nullable": true,
+            "description": "If selected, must be canonical reports/{id} matching the stored immutable report. Omitted/null cannot clear a selected immutable field."
+          },
+          "section": {
+            "type": "string",
+            "nullable": true,
+            "description": "If selected, must be first/second matching the immutable stored section."
+          }
+        },
+        "description": "Resource itself is the body. Route supplies name. Output metadata, workflow state, actor and body updateMask/requestId are not authority; query updateMask alone selects fields. Other JSON members are ignored."
       }
     }
   }

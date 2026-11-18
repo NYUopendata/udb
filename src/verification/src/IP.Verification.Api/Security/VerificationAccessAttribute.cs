@@ -25,7 +25,7 @@ public sealed class VerificationAccessAttribute(VerificationOperation operation)
             or VerificationOperation.ListReportConfigs or VerificationOperation.ListVerificationStages or VerificationOperation.ListSchoolVerifications
             or VerificationOperation.InitializeSchoolAssignments
             ? $"verificationPeriods/{Route("period")}"
-            : operation is VerificationOperation.CloseReportConfig or VerificationOperation.ReadReportConfig
+            : operation is VerificationOperation.CloseReportConfig or VerificationOperation.ReadReportConfig or VerificationOperation.UpdateReportConfig
             ? $"verificationPeriods/{Route("period")}/reportConfigs/{Route("config")}"
             : operation == VerificationOperation.ReadVerificationStage
             ? $"verificationPeriods/{Route("period")}/stages/{Route("stage")}"

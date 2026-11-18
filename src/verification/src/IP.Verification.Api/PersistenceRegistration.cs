@@ -44,6 +44,12 @@ internal static class PersistenceRegistration
                 : new SqlReportConfigCreationRepository(new(options.ConnectionString, options.ExpectedMachine),
                     TimeSpan.FromSeconds(options.IdempotencyRetentionSeconds));
         });
+        services.TryAddScoped<IReportConfigUpdateRepository>(provider =>
+        {
+            var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
+            return options.Mode == "Unconfigured" ? new UnconfiguredReportConfigUpdateRepository()
+                : new SqlReportConfigUpdateRepository(new(options.ConnectionString, options.ExpectedMachine));
+        });
         services.TryAddScoped<IStageRepository>(provider =>
         {
             var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
@@ -100,6 +106,7 @@ internal static class PersistenceRegistration
         services.TryAddScoped<IConfigurationCatalog, UnconfiguredConfigurationCatalog>();
         services.AddScoped<ReportConfigCreationService>();
         services.AddScoped<ReportConfigurationService>();
+        services.AddScoped<ReportConfigUpdateService>();
         return services;
     }
 }
@@ -167,5 +174,11 @@ internal sealed class UnconfiguredReportCheckReadRepository : IReportCheckReadRe
 internal sealed class UnconfiguredReportCheckListRepository : IReportCheckListRepository
 {
     public Task<ReportCheckListSnapshot?> ReadAsync(string parent, IReadOnlyList<string> names, CancellationToken cancellationToken)
+        => throw new VerificationPersistenceUnavailableException();
+}
+
+internal sealed class UnconfiguredReportConfigUpdateRepository : IReportConfigUpdateRepository
+{
+    public Task<ConfigUpdateResult> UpdateAsync(VerificationActor actor, ReportConfigUpdateWrite request, CancellationToken cancellationToken)
         => throw new VerificationPersistenceUnavailableException();
 }

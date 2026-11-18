@@ -21,7 +21,7 @@ dotnet run --project src/verification/src/IP.Verification.Api --no-build --urls 
 ## 目前提供的行為
 
 - GET `/_health/live`回200及`{"status":"alive"}`，只代表程序存活，不代表資料庫、身分服務或業務已就緒。
-- 除明確匿名的liveness外，預設要求有效身分。未驗證的請求（含未知路由）回401；已驗證的未映射路由回404、NOT_FOUND及ROUTE_NOT_FOUND。已提供下列Create、Get、List、Close及Initialize入口，其餘未實作路由仍回404。
+- 除明確匿名的liveness外，預設要求有效身分。未驗證的請求（含未知路由）回401；已驗證的未映射路由回404、NOT_FOUND及ROUTE_NOT_FOUND。已提供下列Create、Get、List、Update、Close及Initialize入口，其餘未實作路由仍回404。
 - GET `/v1/verificationPeriods/{period}/schoolVerifications/{school}` 提供校級完整進度、核章狀態與觀測時間，須明確配置進度時效；未知證據不回假計數，詳見[校級進度入口](contracts/school-progress-http.md)；[SQL 逾時及恢復](contracts/school-progress-failures.md)已在隔離容器驗證。
 - GET `/v1/verificationPeriods/{period}/schoolVerifications` 提供目前授權學校的完整進度分頁，包含未開始及零適用學校；須同時啟用進度與分頁配置，詳見[全校進度清單入口](contracts/school-progress-list-http.md)。
 - POST `/v1/verificationPeriods/{period}/schoolVerifications:initialize` 從伺服器完整來源一次建立本期學校名單與待檢集合；需精確管理能力、明確來源時效及儲存配置，禁止覆寫既有資料。詳見[初始集合入口](contracts/initial-school-assignment-http.md)。
@@ -29,6 +29,7 @@ dotnet run --project src/verification/src/IP.Verification.Api --no-build --urls 
 - POST `/v1/verificationPeriods/{period}/stages`以必填query verificationStageId及明確帶時區的openTime／closeTime建立初始階段；GET `/v1/verificationPeriods/{period}/stages/{stage}`依參與權限讀取。詳見[期程入口](contracts/initial-stage.md)，既有期程不覆寫或重開。
 - POST `/v1/verificationPeriods/{period}/reportConfigs`建立目錄查核後的設定；body為report／section／displayOrder，query可提供reportConfigId與requestId；詳見[建立入口](contracts/create-report-config-api.md)。預設目錄未配置時拒絕。
 - GET `/v1/verificationPeriods/{period}/reportConfigs/{config}`取得目前設定及etag，要求獨立讀取能力，詳見[設定查詢](contracts/get-report-config.md)。
+- PATCH `/v1/verificationPeriods/{period}/reportConfigs/{config}` 以精確Update能力、etag與query updateMask調整排序；無變更保留版本及時間，更新與稽核同交易。詳見[更新入口](contracts/report-config-update.md)，不修改學校集合或作業狀態。
 - POST `/v1/verificationPeriods/{period}/reportConfigs/{config}:close`經精確管理能力及Application重驗權後關閉指定作業，保留學校完成／未完成事實；詳見[Close API與隔離設定](contracts/close-api.md)。預設權限及儲存未配置時拒絕，不會開放任意管理操作。
 - Udb profile驗證RS256、issuer、audience、期限、唯一sub／auth_ver／user_key，再向固定session端點查證。session回401拒絕身分；其他非204、連線或逾時失敗回503，不離線放行。權限政策拒絕回403；身分成功不代表具有表冊權限。
 - MVC請求解析／模型驗證失敗回400、INVALID_ARGUMENT及REQUEST_INVALID；不回傳輸入值或解析器原始訊息。
@@ -38,7 +39,7 @@ dotnet run --project src/verification/src/IP.Verification.Api --no-build --urls 
 
 ## 依賴與實作界線
 
-首批四個第一階段查詢的 [OpenAPI 候選與審查界線](contracts/README.md)、[後續HTTP案例](contracts/first-read-test-plan.md) 已可閱讀；校級 Get／List 已映射，ReportCheck 兩個讀取操作尚未提供。Contracts專案提供精確的資源名稱解析，拒絕其他路徑與不合法ID，解析成功不代表通過授權。文件檢查命令見契約README。
+首批四個第一階段查詢的 [OpenAPI 候選與審查界線](contracts/README.md)、[後續HTTP案例](contracts/first-read-test-plan.md) 已可閱讀；校級 Get／List 已映射，ReportCheck 兩個讀取操作也已提供隔離驗證candidate。Contracts專案提供精確的資源名稱解析，拒絕其他路徑與不合法ID，解析成功不代表通過授權。文件檢查命令見契約README。
 
 Close API已有明確IsolatedSql配置與實際Repository接合；沒有正式DB模式、自動migration、內建帳密、SMTP、檔案儲存或登入端點。設定Create／Get已提供；[初始期程Create／Get用例](contracts/initial-stage.md)已完成HTTP與隔離SQL接合／升版驗證；正式目錄adapter仍未提供。[設定List用例與隔離SQL](contracts/configuration-lists.md)已提供精確集合／逐筆讀權、篩選排序及加密分頁；List HTTP／DI與OpenAPI已接合，正式授權來源及部署配置仍待驗收。[校級進度讀取用例](contracts/school-progress-read.md)已接合校級讀權、完整快照核對、截止原因及明確新鮮度政策；其[SQL完整快照讀取](contracts/school-progress-sql.md)與[Get HTTP](contracts/school-progress-http.md)已接合；核章確認來源預設未配置，資料列不能直接證明檔案有效；[schema v5](contracts/progress-snapshot-persistence.md)已新增保留歷史的適用集合及核章觀測證據，未知舊列不回填。[全校進度清單用例](contracts/school-progress-list.md)已提供完整名單來源契約、集合／逐校授權及分頁，[schema v6期別名單](contracts/period-school-roster.md)已提供版本／成員／統計代碼及未知與明確零校的區分；[SQL清單](contracts/school-progress-list-sql.md)已在同一交易核對完整名單、授權交集與共同校級快照；[清單HTTP／DI](contracts/school-progress-list-http.md)已接合明確進度／分頁配置與產品入口驗證。[初始完整集合HTTP／DI](contracts/initial-school-assignment-http.md)已接合來源完整性與隔離SQL原子建立；正式名單來源、進行中適用集合調整及學校回報API仍待完成。Infrastructure已有僅可連專用容器的[schema migration與SQL測試](contracts/persistence.md)，SQL測試須另執行，不能以一般API測試通過代替。WI-05已完成身分消費端與[資源授權判斷](contracts/resource-authorization.md)的合成驗證；正式授權adapter尚未接合，預設拒絕取得資源，真實IdentityServer接合仍待完成；WI-06已建立隔離候選schema與[回報Repository一致交易](contracts/response-persistence.md)，仍待完整業務命令及API接合；之後依[切片](../../external/as-is-candidates/verification/migration/slices.md)實作。主機、parser及身分測試不代表檢核功能完成。
 

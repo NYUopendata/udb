@@ -10,7 +10,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace IP.Verification.Api.Controllers;
 
 [ApiController]
-public sealed class ReportConfigsController(ReportConfigurationService service, ReportConfigCreationService creation) : ControllerBase
+public sealed class ReportConfigsController(ReportConfigurationService service, ReportConfigCreationService creation, ReportConfigUpdateService update) : ControllerBase
 {
     [HttpPost("/v1/verificationPeriods/{period}/reportConfigs")]
     [VerificationAccess(VerificationOperation.CreateReportConfig)]
@@ -61,6 +61,35 @@ public sealed class ReportConfigsController(ReportConfigurationService service, 
         return ToResponse(await service.GetAsync(actor, $"verificationPeriods/{period}/reportConfigs/{config}", cancellationToken));
     }
 
+    [HttpPatch("/v1/verificationPeriods/{period}/reportConfigs/{config}")]
+    [VerificationAccess(VerificationOperation.UpdateReportConfig)]
+    public async Task<IActionResult> Update(string period, string config, [FromBody] UpdateReportConfigBody body, CancellationToken cancellationToken)
+    {
+        // Read the raw query collection: model binding can collapse omitted and explicitly empty masks.
+        if (Request.Query.Keys.Any(key => key != "updateMask")) return BadRequest(ApiErrors.InvalidRequest());
+        IReadOnlyList<string>? mask = null;
+        if (Request.Query.TryGetValue("updateMask", out var values))
+        {
+            if (values.Count != 1) return BadRequest(ApiErrors.InvalidRequest());
+            var text = values[0] ?? "";
+            mask = text.Length == 0 ? [] : text.Split(',');
+        }
+        var actor = HttpContext.Features.Get<VerificationActor>() ?? throw new InvalidOperationException("Missing verified actor.");
+        var result = await update.UpdateAsync(actor, new($"verificationPeriods/{period}/reportConfigs/{config}",
+            body.Etag!, body.DisplayOrder, body.Report, body.Section, mask), cancellationToken);
+        return result.Outcome switch
+        {
+            ConfigUpdateOutcome.Success => Ok(ReportConfigResource.From(result.Resource!)),
+            ConfigUpdateOutcome.InvalidRequest => BadRequest(ApiErrors.InvalidRequest()),
+            ConfigUpdateOutcome.Denied => StatusCode(403, ApiErrors.PermissionDenied()),
+            ConfigUpdateOutcome.AccessUnavailable => StatusCode(503, ApiErrors.AccessUnavailable()),
+            ConfigUpdateOutcome.NotFound => NotFound(ApiErrors.ResourceNotFound()),
+            ConfigUpdateOutcome.VersionConflict => StatusCode(409, ApiErrors.VersionConflict()),
+            ConfigUpdateOutcome.PersistenceUnavailable => StatusCode(503, ApiErrors.PersistenceUnavailable()),
+            _ => throw new InvalidOperationException("Unknown update result.")
+        };
+    }
+
     [HttpPost("/v1/verificationPeriods/{period}/reportConfigs/{config}:close")]
     [VerificationAccess(VerificationOperation.CloseReportConfig)]
     public async Task<IActionResult> Close(string period, string config, [FromBody] CloseReportConfigBody body,
@@ -101,3 +130,6 @@ public sealed record ReportConfigResource(string Name, string Report, string Sec
 }
 
 public sealed record CreateReportConfigBody([Required] string? Report, [Required] string? Section, [Required] int? DisplayOrder);
+
+public sealed record UpdateReportConfigBody(string? Etag,
+    [property: JsonNumberHandling(JsonNumberHandling.Strict)] int? DisplayOrder, string? Report, string? Section);

@@ -18,7 +18,7 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace IP.Verification.Sql.Tests;
 
-public sealed class ReportConfigHttpTests
+public sealed partial class ReportConfigHttpTests
 {
     [Theory]
     [InlineData("first")]
@@ -276,6 +276,7 @@ public sealed class ReportConfigHttpTests
         public BusinessRole Role = BusinessRole.SystemAdministrator;
         public bool Granted = true;
         public bool AllowRead;
+        public bool AllowUpdate;
         public string? CreateParent;
         public bool RevokeAfterFirstLookup;
         private int calls;
@@ -287,6 +288,7 @@ public sealed class ReportConfigHttpTests
             {
                 grants.Add(new(Role, VerificationOperation.CloseReportConfig, Resource, true));
                 if (AllowRead) grants.Add(new(Role, VerificationOperation.ReadReportConfig, Resource, true));
+                if (AllowUpdate) grants.Add(new(Role, VerificationOperation.UpdateReportConfig, Resource, true));
                 if (CreateParent is not null) grants.Add(new(Role, VerificationOperation.CreateReportConfig, CreateParent, true));
             }
             return Task.FromResult<AccessSnapshot?>(new(actor, true, ["s01"], grants));
@@ -382,7 +384,7 @@ public sealed class ReportConfigHttpTests
             if (sql.Contains("@period", StringComparison.Ordinal)) cmd.Parameters.AddWithValue("@period", Period);
             await cmd.ExecuteNonQueryAsync();
         }
-        private async Task<object?> Scalar(string sql)
+        public async Task<object?> Scalar(string sql)
         {
             await using var c = await db.OpenAsync(); using var cmd = c.CreateCommand(); cmd.CommandText = sql;
             cmd.Parameters.AddWithValue("@period", Period); return await cmd.ExecuteScalarAsync();

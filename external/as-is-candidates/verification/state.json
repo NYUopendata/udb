@@ -2,7 +2,7 @@
   "schema_version": "verification.goal-state.v1",
   "state_revision": 46,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T06:03:31.833246+00:00",
+  "updated_at": "2026-11-18T06:16:24.514440+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -508,14 +508,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-07-0032",
+    "active_round_id": "WI-07-0033",
     "active_work_item_id": "WI-07",
     "next_work_item_id": "WI-07",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "IMPLEMENT_REPORT_CONFIG_UPDATE_HTTP",
+      "kind": "IMPLEMENT_APPLICABILITY_CHANGE_AVAILABLE_SLICE",
       "target": "WI-07",
-      "description": "續WI-07：完成ReportConfig PATCH HTTP／DI與OpenAPI實作對照。接合既有UpdateReportConfigService及已完成SQL Repository，保留省略／空／全量updateMask及displayOrder presence，處理canonical資源名稱、精確Update能力、ETag、immutable相等斷言、錯誤及取消；由真正HTTP入口透過隔離SQL驗證同交易稽核、無變更與時間讀取，不能把直接Repository測試當入口驗收。schema v7及Update SQL／時間投影已完成不重做。正式來源、剩餘期程／重開與重加適用表冊裁定、獨立複核及業務驗收仍保留。"
+      "description": "續WI-07：設定Create／Get／List／Update／Close與完整校級／表冊讀取入口已接合，不重做。開始適用集合增減的可驗證用例：對照已核定的其他完成保留、新增未開始、移除保留歷史不計分母、受影響核章失效及管理者確認解鎖，先確認目前版本／鎖定資料模型與WI-10／11／12實際依賴。重新加入的歷史復用已提出具體問題，等回覆才實作該分支；期程修改／重開的未決部分亦不猜。若集合子項需後續核章／解鎖成果，記明實際依賴並先推進WI-08可用的校方檢核子項，不虛報WI-07結案。正式來源、獨立複核及業務驗收保留。"
     }
   },
   "authorization": {
@@ -1188,7 +1188,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0030.json",
           "src/verification/contracts/report-config-update.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0031.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-07-0032.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0032.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0033.json"
         ],
         "review_refs": []
       },
@@ -1236,7 +1237,8 @@
         "WI-07-0029",
         "WI-07-0030",
         "WI-07-0031",
-        "WI-07-0032"
+        "WI-07-0032",
+        "WI-07-0033"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -14992,7 +14994,7 @@
       "kind": "IMPLEMENTATION",
       "work_item_id": "WI-07",
       "started_at": "2026-11-18T05:54:37.515757+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-18T06:06:26.685779+00:00",
       "start_head": "8f508ab8a10728160311e697caddd510a30d235d",
       "work_outcome": "COMPLETED",
       "summary": "完成UpdateReportConfig SQL原子更新與稽核，串接Create／Close／Get／List／內部reader及DTO真實updateTime。並行ETag、no-op、immutable、跨期／階段、稽核故障及已更新待稽核時取消均驗證；SQL468／一般1067全過，兩建置零警告錯誤。PATCH／DI仍待下一輪。",
@@ -15229,8 +15231,8 @@
           "src/verification/src/IP.Verification.Api/Controllers/ReportConfigsController.cs",
           "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigUpdateSqlTests.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "0800094b90be9cf6bcc3f0637654f0e7a6ce4704",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/state.json",
@@ -15301,6 +15303,321 @@
           "sha256": "c71d4f8dee94fac3b2bd8d30ecafb021947406caf9670852df4f0b9b4a272b48"
         }
       ]
+    },
+    {
+      "round_id": "WI-07-0033",
+      "kind": "IMPLEMENTATION",
+      "work_item_id": "WI-07",
+      "started_at": "2026-11-18T06:06:26.685779+00:00",
+      "finished_at": null,
+      "start_head": "0800094b90be9cf6bcc3f0637654f0e7a6ce4704",
+      "work_outcome": "COMPLETED",
+      "summary": "完成ReportConfig PATCH／DI、原始query遮罩presence與安全錯誤映射，OpenAPI0.6.0回填入口與更新時間。新增一般HTTP62／HTTP到SQL16案例，包含授權重驗、兩階段、no-op、immutable、並行衝突、稽核回滾及取消；一般1129／SQL484全過，兩建置零警告錯誤。正式來源及WI-07其餘子項仍未結案。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-05",
+          "WI-06"
+        ],
+        "evidence_refs": [
+          "src/verification/contracts/first-stage-read.openapi.json",
+          "external/as-is-candidates/verification/review/03-api-contract.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0032.json"
+        ],
+        "allowed_actions": [
+          "真實HTTP管線與隔離SQL Repository接合；合成token／session／授權來源不代表正式接合",
+          "沿用已完成SQL交易與schema v7，驗證HTTP輸入與版本／時間／稽核結果"
+        ],
+        "blocked_actions": [
+          "直接將低階Repository當完整入口",
+          "正式DB寫入、push、推定核章或操作權",
+          "把隔離SQL與合成權限當正式HTTP或來源驗收"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "0800094b90be9cf6bcc3f0637654f0e7a6ce4704"
+        },
+        {
+          "id": "document-and-bound-hashes",
+          "status": "PASS",
+          "details": {
+            "result": "PASS",
+            "bound_specification_hashes": 8,
+            "local_markdown_links": 39,
+            "work_items_and_dependencies_unchanged": true,
+            "schema_v1_to_v7_unchanged": true,
+            "openapi_document_validation": "PASS_DOCUMENT_ONLY",
+            "report_config_openapi_version": "0.6.0"
+          }
+        },
+        {
+          "id": "patch-http-red",
+          "status": "EXPECTED_FAILURE",
+          "exit_code": 1,
+          "details": {
+            "total": 1129,
+            "executed": 1129,
+            "passed": 1068,
+            "failed": 61,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "patch-http-sql-red",
+          "status": "EXPECTED_FAILURE",
+          "exit_code": 1,
+          "details": {
+            "total": 484,
+            "executed": 484,
+            "passed": 470,
+            "failed": 14,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "both-builds",
+          "status": "PASS",
+          "details": [
+            {
+              "command": "dotnet build src/verification/Verification.slnx --nologo",
+              "exit_code": 0,
+              "warnings": 0,
+              "errors": 0
+            },
+            {
+              "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+              "exit_code": 0,
+              "warnings": 0,
+              "errors": 0
+            }
+          ]
+        },
+        {
+          "id": "patch-http-and-regression",
+          "status": "PASS",
+          "exit_code": 0,
+          "details": {
+            "total": 1129,
+            "executed": 1129,
+            "passed": 1129,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "patch-http-sql-and-regression",
+          "status": "PASS",
+          "exit_code": 0,
+          "details": {
+            "total": 484,
+            "executed": 484,
+            "passed": 484,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "database-cleanup-schema-unchanged",
+          "status": "PASS",
+          "details": {
+            "database": "VerificationMigration",
+            "table_counts": {
+              "AuditEvent": 0,
+              "CheckResponseHistory": 0,
+              "IdempotencyRecord": 0,
+              "PeriodSchoolRoster": 0,
+              "PeriodSchoolRosterMember": 0,
+              "PeriodSchoolRosterRevision": 0,
+              "ReportCheck": 0,
+              "ReportConfig": 0,
+              "SchemaMigration": 7,
+              "SchoolApplicabilityMember": 0,
+              "SchoolApplicabilityRevision": 0,
+              "SchoolSignatureEvidence": 0,
+              "SchoolVerification": 0,
+              "VerificationStage": 0
+            },
+            "temporary_fault_trigger_count": 0,
+            "migrations": [
+              {
+                "version": 1,
+                "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+                "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+              },
+              {
+                "version": 2,
+                "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+                "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+              },
+              {
+                "version": 3,
+                "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+                "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+              },
+              {
+                "version": 4,
+                "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+                "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+              },
+              {
+                "version": 5,
+                "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+                "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+              },
+              {
+                "version": 6,
+                "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+                "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+              },
+              {
+                "version": 7,
+                "script_sha256": "E6E066BC86C013C9FF0205733B381CC34A9AF5FBA9D537B18056F09A5992CFCB",
+                "schema_sha256": "9337E5FA8B9DEDDB20EFA64FA484E8943D987A2E4ABBE04FB93D494571356390"
+              }
+            ]
+          }
+        },
+        {
+          "id": "formal-acceptance-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-07-0033",
+        "expected_parent": "0800094b90be9cf6bcc3f0637654f0e7a6ce4704",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0033.json",
+          "src/verification/contracts/report-config-update.md",
+          "src/verification/contracts/report-config-close.openapi.json",
+          "src/verification/README.md",
+          "src/verification/src/IP.Verification.Api/Controllers/ReportConfigsController.cs",
+          "src/verification/src/IP.Verification.Api/PersistenceRegistration.cs",
+          "src/verification/src/IP.Verification.Api/Security/VerificationAccessAttribute.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateApiTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.Update.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-07-0033.json",
+        "src/verification/contracts/report-config-update.md",
+        "src/verification/contracts/report-config-close.openapi.json",
+        "src/verification/README.md",
+        "src/verification/src/IP.Verification.Api/Controllers/ReportConfigsController.cs",
+        "src/verification/src/IP.Verification.Api/PersistenceRegistration.cs",
+        "src/verification/src/IP.Verification.Api/Security/VerificationAccessAttribute.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateApiTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.Update.cs"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "本輪完成產品PATCH路由／DI及OpenAPI，通過ASP.NET實際管線與HTTP到隔離SQL；token、公鑰、session及授權來源仍為合成fixture，不是正式IdentityServer驗收。",
+        "新增62項一般HTTP案例與16項HTTP到SQL案例；61／14項在PATCH未映射時有效RED，原本已通過的3項是既有身分管線拒絕案例。最終一般1129／SQL484全過，兩建置零警告錯誤。",
+        "updateMask只由query提供：省略推導presence、空值no-op、單獨*全量；displayOrder接受int32或null，明確0保留、數字字串拒絕。未知／重複query拒絕，body輸出欄位、actor及updateMask不能改變路由、操作者或mask。",
+        "Update獨立於Read／Close／Create；拒絕學校角色與錯誤資源範圍，Application於HTTP filter後再次驗權；無權請求不解析內容探知存在性。",
+        "真實DI指向SqlReportConfigUpdateRepository，驗證變更後GET一致、兩階段／Close後排序、no-op、ETag衝突、並行單一提交、immutable拒絕、稽核故障回復及取消pending SQL交易。",
+        "取消測試使用READUNCOMMITTED只觀察尚未提交的測試資料，以確認HTTP已抵達SQL後才取消；產品查詢仍保持原交易一致性。",
+        "OpenAPI0.6.0只證明結構合法與本輪子集對照，不代表完整AIP合規、正式來源或全項業務驗收。",
+        "適用集合增減、期程調整／重開仍未完成；重新加入表冊的歷史復用裁定仍需確認，不自行解釋既有新增規則。",
+        "正式身分／授權來源、獨立複核與業務驗收NOT_RUN；WI-07維持PARTIAL。未讀寫現行DB、未push。"
+      ],
+      "next_action": "續WI-07：設定Create／Get／List／Update／Close與完整校級／表冊讀取入口已接合，不重做。開始適用集合增減的可驗證用例：對照已核定的其他完成保留、新增未開始、移除保留歷史不計分母、受影響核章失效及管理者確認解鎖，先確認目前版本／鎖定資料模型與WI-10／11／12實際依賴。重新加入的歷史復用已提出具體問題，等回覆才實作該分支；期程修改／重開的未決部分亦不猜。若集合子項需後續核章／解鎖成果，記明實際依賴並先推進WI-08可用的校方檢核子項，不虛報WI-07結案。正式來源、獨立複核及業務驗收保留。",
+      "work_finished_at": "2026-11-18T06:16:24.514440+00:00",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-07-0033.json",
+          "sha256": "11e46ed86d30cfc5d2eefd9d3b117004a7d8ff12712dcdc9bc37c29b6b49f3e9"
+        },
+        {
+          "path": "src/verification/README.md",
+          "sha256": "7d1757f74b11f92e51f91db20a7478152ffb391d5aac258e637f357bea5c22ea"
+        },
+        {
+          "path": "src/verification/contracts/report-config-close.openapi.json",
+          "sha256": "bed4390e2f50fe63e7eeb06b6a7d74fb6a8eda18d476bc02fb5e26ba5fee28ff"
+        },
+        {
+          "path": "src/verification/contracts/report-config-update.md",
+          "sha256": "8b0ac0e5128fcc1216e3b41f6f11a6229f90216880a039e39a4e824eadde4c23"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/Controllers/ReportConfigsController.cs",
+          "sha256": "9e25e8c1000e187047af0fc4c46629730319f432925612020a92ba702ce2b2ee"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/PersistenceRegistration.cs",
+          "sha256": "d8588299019b288af82ecd690d81b839bccb4e96e1f4b222ffbbc843fada0ea3"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/Security/VerificationAccessAttribute.cs",
+          "sha256": "3c6952cdab67b4cb06192b2192d5c82d54850ffb42d8da77aab1f381d6ccdb70"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateApiTests.cs",
+          "sha256": "c3862e5860845e226118a36085f496b4b0a0ef09f97937d7cc40d70f6a65c59a"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.Update.cs",
+          "sha256": "a09758eee8346d1bb0135ccaaa52e32ef867addd61417b1fac0eafe8e00aa01e"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.cs",
+          "sha256": "5dd1c20e7e6b235048cfdc0dda1bdc9fc21d9796f6a98bd1543fbaf263c7e20f"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
@@ -15328,19 +15645,19 @@
     "migration_database": "VerificationMigration",
     "username": "verification_migration",
     "credentials_file": "/home/cys/.local/state/udb/verification-migration/credentials.json",
-    "observed_at": "2026-11-18T06:03:31.833246+00:00",
+    "observed_at": "2026-11-18T06:16:24.514440+00:00",
     "verification_ref": "external/as-is-candidates/verification/local-db/checks.json",
     "reference_schema_status": "MODEL_SNAPSHOT_29_TABLES_2_VIEWS",
     "migration_domain_schema_status": "CANDIDATE_V7_APPLIED_14_TABLES",
-    "data_origin": "Synthetic SQL update, time, concurrency and failure fixtures cleaned; thirteen business tables empty, seven migration records retained; no current or legacy DB data copied.",
+    "data_origin": "Synthetic HTTP-to-SQL update, failure and cancellation fixtures cleaned; thirteen business tables empty, seven migration records retained; no current or legacy DB data copied.",
     "production_database_accessed": false,
     "catalog_reference_database": "VerificationLegacyCatalog",
     "catalog_reference_schema_status": "MODEL_COLUMNS_PK_PLUS_28_LIVE_UNIQUE_CONSTRAINTS",
     "catalog_verification_ref": "external/as-is-candidates/verification/local-db/catalog-checks.json",
-    "design_boundary": "Schema v7 unchanged. Update SQL and shared time persistence/read projection verified in isolated SQL; Update DI/PATCH and formal acceptance pending.",
+    "design_boundary": "Schema v7 unchanged. ReportConfig PATCH/DI verified with guarded SQL and synthetic identity/session/grants; formal external integration and business acceptance pending.",
     "migration_domain_schema_version": 7,
     "migration_domain_schema_sha256": "9337E5FA8B9DEDDB20EFA64FA484E8943D987A2E4ABBE04FB93D494571356390",
-    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-07-0032.json"
+    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-07-0033.json"
   },
   "pending_specification_updates": [
     {

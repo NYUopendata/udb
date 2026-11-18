@@ -1,10 +1,10 @@
 # 表冊顯示設定更新用例
 
-狀態：WI-07-0032 candidate。已完成 UpdateReportConfig Application、管理能力、schema v7及SQL更新交易與時間讀寫投影；HTTP PATCH與DI接合仍待實作。對應 [03 API 契約](../../../external/as-is-candidates/verification/review/03-api-contract.md) 的 ReportConfig 更新；學校檢核結果、適用集合及期程變更仍是不同操作。
+狀態：WI-07-0033 candidate。已完成 UpdateReportConfig Application、管理能力、schema v7、SQL更新交易與時間讀寫投影，以及HTTP PATCH／DI隔離接合。對應 [03 API 契約](../../../external/as-is-candidates/verification/review/03-api-contract.md) 的 ReportConfig 更新；學校檢核結果、適用集合及期程變更仍是不同操作。
 
 ## 輸入與更新語意
 
-資源 name 必須為 `verificationPeriods/{period}/reportConfigs/{config}`；ETag 必填且為既有 canonical 引號包住的8-byte版本。名稱解析不授權。payload包含 displayOrder、report、section及updateMask，displayOrder以nullable int32保留「省略」與「明確0」差異。
+資源 name 必須為 `verificationPeriods/{period}/reportConfigs/{config}`；ETag 必填且為既有 canonical 引號包住的8-byte版本。名稱解析不授權。Application payload包含 displayOrder、report、section及updateMask，displayOrder以nullable int32保留「省略」與「明確0」差異。
 
 唯一可變業務欄位為 displayOrder；report及section建立後不可改歸屬。遮罩選到report／section時，產生對目前鎖定資料的相等斷言，交給Repository與版本檢查在同一交易內執行；不能先查再寫而留下競爭空窗。不相等回InvalidRequest，不能把First換成Second或將既有完成移到另一報表。
 
@@ -21,7 +21,17 @@
 
 0的清除語意只出現在客戶端明確選取該欄位或全量遮罩時，不是替未知歷史或省略欄位捏造排序。全int32範圍均可，不自行限制正數或新增業務順序範圍。
 
-重複相同path等價一次；未知欄位、大小寫錯誤、前後空白、scalar的子路徑、null項目、`*`與其他path混用皆InvalidRequest。未選取的report／section值不做變更或相等檢查。HTTP後續必須保留「未提供mask」與「空mask」差異，不可在binding階段合併；遮罩是相對資源的欄位集合，不是任意SQL欄位名。
+重複相同path等價一次；未知欄位、大小寫錯誤、前後空白、scalar的子路徑、null項目、`*`與其他path混用皆InvalidRequest。未選取的report／section值不做變更或相等檢查。HTTP已保留「未提供mask」與「空mask」差異，不可在binding階段合併；遮罩是相對資源的欄位集合，不是任意SQL欄位名。
+
+## HTTP PATCH 入口
+
+`PATCH /v1/verificationPeriods/{period}/reportConfigs/{config}` 的body為資源欄位，etag必填；`updateMask`只由query提供逗號分隔字串。沒帶query保留null，`?updateMask=`為空集合，`?updateMask=*`為全量可變欄位。原始query集合直接判斷presence，不讓模型binding把省略與空值合併；不修剪path。重複query鍵、大小寫不同鍵、未知query（含requestId／allowMissing）回400；body中的updateMask不是資源欄位，忽略且不改變query語意。
+
+displayOrder接受JSON int32或null，拒絕數字字串、非整數或越界值。null與省略皆視為沒有提供值；只有遮罩明確選取該欄位／全量時清為0。report／section的相等斷言依遮罩套用；未選到的格式合法JSON字串不改綁定。name由路由提供，body的name、actor、state與輸出metadata皆不能改變對象、操作者或狀態。
+
+先由既有Identity管線驗證token／session與精確Update能力，再解析body及query；Application再驗權後才呼叫SQL。成功回完整目前資源與200，無變更也回200；非法輸入或immutable衝突400、無身分401、無權403、授權後已知不存在404、ETag衝突409、依賴不可用503、未預期錯誤500。回應沿用安全ErrorInfo／中文訊息及no-store。用戶取消不偽造成功；已驗證HTTP request cancellation會傳到SQL並回復尚未提交的更新。
+
+[設定OpenAPI 0.6.0](report-config-close.openapi.json)新增UpdateReportConfig及欄位遮罩、nullable輸入、錯誤與最新時間說明。這是AIP更新子集與隔離入口驗證，不代表Google認證、正式IdentityServer／權限來源接合或全部AC驗收。
 
 ## 授權與儲存邊界
 
@@ -34,19 +44,19 @@ ReportConfigUpdateWrite只帶canonical name、ETag、可選的新displayOrder、
 3. 確有變更才更新displayOrder、真實updateTime及版本，與伺服器actor／變更前後版本及排序值的稽核同交易提交。
 4. 保留report、section、state、Close時間與建立metadata；不增減學校分母、不改檢核結果、不使核章或解鎖自動成立。
 
-顯示排序本身不是作業開關；Application不以First／Second、OPEN／CLOSED或作業截止推定狀態變更，不引入重開或期程修改政策。這些Repository要求已以隔離SQL及合成資料驗證，尚未接合PATCH產品入口或正式來源。
+顯示排序本身不是作業開關；Application不以First／Second、OPEN／CLOSED或作業截止推定狀態變更，不引入重開或期程修改政策。這些Repository要求及PATCH產品入口已以隔離SQL及合成資料驗證，正式來源仍未接合。
 
 應用程式將Updated／Unchanged映為成功，NotFound／VersionConflict保留獨立結果，immutable衝突映為InvalidRequest。成功資源必須同名、具合法綁定／state／ETag，符合要求的新值或相等斷言；不完整或錯誤Repository結果視為程式錯誤，不回假成功。
 
 取消在驗權前、驗權後及儲存故障時優先傳遞；Repository已明確回報提交成功後，不以較晚取消或再次驗權宣稱回滾。資料庫與授權服務之間沒有分散式交易。提交結果不明時不得盲目重送：後續以Get重新讀取並依ETag決定；本標準Update尚未新增requestId或upsert語意。
 
-## schema v7 與後續 SQL 子成果
+## schema v7 與 SQL 交易
 
 已核對 [schema v3](../src/IP.Verification.Infrastructure/Migrations/003-config-creation-metadata.sql)：當時的CK_Config_CreationMetadata將DisplayOrder、CreatedAtUtc、CatalogRevision綁為全空或全非空。直接更新舊未知列的displayOrder會違反約束；不能填假createTime／catalogRevision來湊合法。
 
 [schema v7](../src/IP.Verification.Infrastructure/Migrations/007-config-update-metadata.sql) 保留001–006腳本與現存rowversion，將DisplayOrder與CreatedAtUtc／CatalogRevision的成對約束分離。排序可獨立調整，建立來源仍須全空或完整且非空白；新增 nullable UpdatedAtUtc datetime2(7)，沒有預設值或歷史回填。既有建立時間、Close時間、排序、來源、版本、校級完成與核章證據皆保留。升版本身不宣稱既有設定剛被業務更新。
 
-本輪以真正隔離SQL驗證非空v6升v7、各ALTER步驟故障的全交易回滾／重試、重複Apply不變，以及非空RevertEmpty拒絕。對舊未知列修改排序不需填假建立metadata；全int32範圍仍可使用。直接SQL測試僅驗證schema可表達性，不能作為Update用例、精確授權、樂觀鎖或稽核提交驗收。
+0031輪以真正隔離SQL驗證非空v6升v7、各ALTER步驟故障的全交易回滾／重試、重複Apply不變，以及非空RevertEmpty拒絕。對舊未知列修改排序不需填假建立metadata；全int32範圍仍可使用。直接SQL測試僅驗證schema可表達性，不能作為Update用例、精確授權、樂觀鎖或稽核提交驗收。
 
 Create、Close及Update以同一交易取得的SQL UTC時點寫入UpdatedAtUtc；Create的建立時間與更新時間相同，Close同時保存ClosedAtUtc，後續排序更新保留建立／Close時間。Get、List、Create重複設定回傳及檢核Get／List共用的設定reader讀取同一欄位。DTO優先使用UpdateTime；舊資料未保存時才沿用既有Close／Create時間，兩者也未知時省略，不以現在時間補值。
 
@@ -54,10 +64,10 @@ Update使用Serializable交易，按stage→config順序鎖定；交易外只定
 
 取消與SQL逾時／死結／連線失敗按既有可用性邊界回報；完整性或程式錯誤維持錯誤，不自動重送。已知成功不因晚到取消宣稱回滾；提交結果不明仍須用Get及ETag對帳。隔離測試另外觀察已更新但尚未提交的列，再於稽核阻塞時取消，驗證版本、時間與稽核一起回復。此髒讀只用於測試觀察，不用於產品查詢。
 
-Create／Close的冪等回執保持原始版本與時間；後續更新不覆寫回執。新增nullable快照欄位保留舊JSON相容性：缺少UpdateTime的舊回執仍可讀取，不捏造原始更新時間。本輪Update Repository尚未註冊到產品DI，也沒有PATCH路由；下一輪須完成HTTP遮罩binding、精確授權、錯誤映射及入口驗證。
+Create／Close的冪等回執保持原始版本與時間；後續更新不覆寫回執。新增nullable快照欄位保留舊JSON相容性：缺少UpdateTime的舊回執仍可讀取，不捏造原始更新時間。0033輪已將Update Repository註冊到產品DI並接上PATCH；預設Unconfigured回503，啟用IsolatedSql沿用既有目標guard與明確設定，沒有正式DB模式或自動migration。
 
 ## 證據與限制
 
 [WI-07-0030](../../../external/as-is-candidates/verification/implementation-evidence/WI-07-0030.json)記錄70項新增用例的有效RED與後續驗證：精確能力、三種管理角色／學校拒絕、遮罩省略／空／全量、顯式0與int32邊界、immutable斷言、輸出欄位忽略、非法path及ETag、儲存結果映射、取消與錯誤分類。0030輪的SQL suite僅作既有功能回歸，未驗證Update SQL或HTTP。
 
-[WI-07-0031](../../../external/as-is-candidates/verification/implementation-evidence/WI-07-0031.json) 保存schema v7的有效RED、升版／回復案例與全套回歸結果。[WI-07-0032](../../../external/as-is-candidates/verification/implementation-evidence/WI-07-0032.json) 記錄SQL交易、完整時間投影、並行衝突與故障回復證據。正式身分／授權來源、PATCH更新入口、獨立複核及業務驗收仍NOT_RUN，WI-07維持PARTIAL。
+[WI-07-0031](../../../external/as-is-candidates/verification/implementation-evidence/WI-07-0031.json) 保存schema v7的有效RED、升版／回復案例與全套回歸結果。[WI-07-0032](../../../external/as-is-candidates/verification/implementation-evidence/WI-07-0032.json) 記錄SQL交易、完整時間投影、並行衝突與故障回復證據。[WI-07-0033](../../../external/as-is-candidates/verification/implementation-evidence/WI-07-0033.json) 記錄PATCH／DI、一般HTTP替身與HTTP到隔離SQL的驗證。正式身分／授權來源、獨立複核及業務驗收仍NOT_RUN，WI-07維持PARTIAL。
