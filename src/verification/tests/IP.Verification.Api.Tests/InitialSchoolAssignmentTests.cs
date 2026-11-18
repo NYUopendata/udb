@@ -11,7 +11,7 @@ public sealed class InitialSchoolAssignmentTests
     private static readonly VerificationActor Actor = new("https://identity.example.invalid", Guid.NewGuid(), "admin");
     private static readonly DateTimeOffset Now = new(2026, 11, 18, 8, 0, 0, TimeSpan.Zero);
     private static readonly InitializeSchoolAssignments Request = new(Parent, Guid.NewGuid());
-    private static InitialReportAssignment Report(string id = "r1") => new(Parent + "/reportConfigs/" + id, "\"config-v1\"", id, 7);
+    private static InitialReportAssignment Report(string id = "r1") => new(Parent + "/reportConfigs/" + id, "\"config-v1\"", id, "source:007");
     private static InitialSchoolAssignment School(string id = "s1") => new(Parent + "/schoolVerifications/" + id, "001", 1, [Report()]);
     private static InitialSchoolAssignmentPlan Plan() => new(Parent, "source-v1", Now, "\"stage-v1\"", 2,
         [School(), new(Parent + "/schoolVerifications/s2", "001", 0, [])]);
@@ -30,7 +30,7 @@ public sealed class InitialSchoolAssignmentTests
         Assert.Equal(TimeSpan.FromMinutes(1), f.Repository.Write.MaximumSourceAge);
         var schools = f.Repository.Write.Plan.Schools;
         Assert.Equal(2, schools.Count); Assert.Equal("001", schools[0].StatisticalCode);
-        Assert.Empty(schools[1].Reports); Assert.Equal(7, schools[0].Reports[0].DataRevision);
+        Assert.Empty(schools[1].Reports); Assert.Equal("source:007", schools[0].Reports[0].DataRevision);
         Assert.Equal("\"stage-v1\"", f.Repository.Write.Plan.FirstStageETag);
         Assert.Equal("\"config-v1\"", schools[0].Reports[0].ReportConfigETag);
         Assert.Equal(2, f.Access.Calls); Assert.Equal(1, f.Source.Calls); Assert.Equal(1, f.Repository.Writes);
@@ -129,7 +129,7 @@ public sealed class InitialSchoolAssignmentTests
             "invalid-config" => OneReport(r with { ReportConfigName = "reports/r1" }),
             "missing-config-etag" => OneReport(r with { ReportConfigETag = "" }),
             "invalid-report-id" => OneReport(r with { ReportId = "../r1" }),
-            "invalid-data-revision" => OneReport(r with { DataRevision = 0 }),
+            "invalid-data-revision" => OneReport(r with { DataRevision = " " }),
             "conflicting-config-version" => p with { Schools = [s, School("s2") with { Reports = [r with { ReportConfigETag = "v2" }] }] },
             "conflicting-report-config" => p with { Schools = [s, School("s2") with { Reports = [r with { ReportConfigName = Parent + "/reportConfigs/other" }] }] },
             "conflicting-config-report" => p with { Schools = [s, School("s2") with { Reports = [r with { ReportId = "other" }] }] },
@@ -152,9 +152,9 @@ public sealed class InitialSchoolAssignmentTests
     [Fact]
     public async Task Same_report_can_have_different_school_data_revisions_and_source_age_boundary_is_inclusive()
     {
-        var f = new Fixture(); f.Source.Plan = Plan() with { ObservedAt = Now.AddMinutes(-1), Schools = [School(), School("s2") with { Reports = [Report() with { DataRevision = 9 }] }] };
+        var f = new Fixture(); f.Source.Plan = Plan() with { ObservedAt = Now.AddMinutes(-1), Schools = [School(), School("s2") with { Reports = [Report() with { DataRevision = "source:009" }] }] };
         Assert.Equal(InitialSchoolAssignmentOutcome.Success, (await f.Service.InitializeAsync(Actor, Request)).Outcome);
-        Assert.Equal(9, f.Repository.Write!.Plan.Schools[1].Reports[0].DataRevision);
+        Assert.Equal("source:009", f.Repository.Write!.Plan.Schools[1].Reports[0].DataRevision);
     }
 
     [Theory]

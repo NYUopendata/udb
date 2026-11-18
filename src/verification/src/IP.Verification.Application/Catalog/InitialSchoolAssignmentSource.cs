@@ -3,7 +3,7 @@ namespace IP.Verification.Application.Catalog;
 // Server-owned, complete first-stage snapshot, independent of the caller's readable subset.
 // Implementations must resolve authoritative school/report identities; counts are completeness declarations.
 public sealed record InitialReportAssignment(string ReportConfigName, string ReportConfigETag,
-    string ReportId, long DataRevision);
+    string ReportId, string DataRevision);
 public sealed record InitialSchoolAssignment(string Name, string StatisticalCode, int ExpectedReportCount,
     IReadOnlyList<InitialReportAssignment> Reports);
 public sealed record InitialSchoolAssignmentPlan(string Parent, string SourceRevision, DateTimeOffset ObservedAt,
