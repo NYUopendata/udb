@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 51,
+  "state_revision": 52,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T19:15:02.794432+00:00",
+  "updated_at": "2026-11-18T19:24:17.180442+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -697,14 +697,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-13-0008",
+    "active_round_id": "WI-13-0009",
     "active_work_item_id": "WI-13",
-    "next_work_item_id": "WI-13",
+    "next_work_item_id": "WI-14",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "IMPLEMENT_SOURCE_RECEIPT_RECONCILIATION",
-      "target": "WI-13",
-      "description": "WI-13 補來源不可用時的已套用收據獨立對帳，與來源先於核章提交時的過期上傳拒絕；Q02/X03 未定前不開正式入口。"
+      "kind": "PREPARE_SECOND_STAGE_INTERNAL_TASK_API",
+      "target": "WI-14",
+      "description": "WI-14 依已確認的第二階段作業小組角色，先完成不依賴 X08/K10 的內部任務與進度 API 契約及隔離實作；正式來源與批次處置仍按門檻保留。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -1083,7 +1083,9 @@
         "WI-13-0004",
         "WI-13-0005",
         "WI-13-0006",
-        "WI-13-0007"
+        "WI-13-0007",
+        "WI-13-0008",
+        "WI-13-0009"
       ],
       "evidence_refs": [
         "external/as-is-candidates/verification/implementation-evidence/WI-13-0001.json"
@@ -1713,7 +1715,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-13-0005.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-13-0006.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-13-0007.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-13-0008.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-13-0008.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-13-0009.json"
         ],
         "review_refs": []
       },
@@ -1734,7 +1737,9 @@
         "WI-13-0004",
         "WI-13-0005",
         "WI-13-0006",
-        "WI-13-0007"
+        "WI-13-0007",
+        "WI-13-0008",
+        "WI-13-0009"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -31284,8 +31289,8 @@
           "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeRecheckAuthorization.cs",
           "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeContinuous.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "fc05d5beddda3a935ab6857b33871364ec440d10",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/state.json",
@@ -31329,12 +31334,149 @@
           "sha256": "188283ee8460de992406100d88400ec3f0d4bebe1a95a7718a30983486b8f38b"
         }
       ]
+    },
+    {
+      "round_id": "WI-13-0009",
+      "kind": "IMPLEMENTATION",
+      "work_item_id": "WI-13",
+      "started_at": "2026-11-18T19:16:37.583122+00:00",
+      "finished_at": "2026-11-18T19:24:17.180442+00:00",
+      "start_head": "fc05d5beddda3a935ab6857b33871364ec440d10",
+      "work_outcome": "COMPLETED",
+      "summary": "新增不依賴來源連線的隔離 SQL 已提交批次收據查詢，檢查逐筆配對與逐校稽核；來源先提交後舊核章嘗試被拒，重新準備後才可上傳。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-11",
+          "WI-12"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-13-0008.json"
+        ],
+        "allowed_actions": [
+          "隔離 SQL 已套用來源收據查詢及過期核章拒絕驗證"
+        ],
+        "blocked_actions": [
+          "Q02/X03未定前不接正式來源、不開公開入口、不寫正式資料或宣稱正式驗收"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "fc05d5beddda3a935ab6857b33871364ec440d10"
+        },
+        {
+          "id": "source-receipt-expected-red",
+          "status": "EXPECTED_FAILURE",
+          "details": "獨立收據查詢型別與儲存庫尚不存在。"
+        },
+        {
+          "id": "source-receipt-focused-green",
+          "status": "PASS",
+          "details": {
+            "total": 2,
+            "passed": 2,
+            "failed": 0,
+            "notExecuted": 0
+          }
+        },
+        {
+          "id": "both-builds-general-sql-regression",
+          "status": "PASS",
+          "details": {
+            "general": {
+              "total": 1916,
+              "passed": 1916,
+              "failed": 0,
+              "notExecuted": 0
+            },
+            "sql": {
+              "total": 971,
+              "passed": 971,
+              "failed": 0,
+              "notExecuted": 0
+            }
+          }
+        },
+        {
+          "id": "container-clean",
+          "status": "PASS",
+          "details": {
+            "business_nonzero": 0,
+            "ledger": 13,
+            "triggers": 0
+          }
+        },
+        {
+          "id": "formal-source-and-business-acceptance",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI13-SOURCE-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-13-0009",
+        "expected_parent": "fc05d5beddda3a935ab6857b33871364ec440d10",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-13-0009.json",
+          "src/verification/contracts/source-change-recheck-and-reseal.md",
+          "src/verification/src/IP.Verification.Application/Catalog/SourceChangeBatch.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeReceiptReadRepository.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeReceipt.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-13-0009.json",
+        "src/verification/contracts/source-change-recheck-and-reseal.md",
+        "src/verification/src/IP.Verification.Application/Catalog/SourceChangeBatch.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeReceiptReadRepository.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeReceipt.cs"
+      ],
+      "previous_goal_turn_classification": "PROGRESS_AUTHORITATIVE_STATE_CHANGED",
+      "pending_clarifications": [
+        "Q02/X03: 來源系統或資料單位、異動配對與前後版本鏈、資料可見時點及衍生表冊責任"
+      ],
+      "work_finished_at": "2026-11-18T19:24:17.180442+00:00",
+      "remaining_work": [
+        "收據對帳是隔離 SQL 本地已提交事實，不證明正式供數來源已提交、版本鏈或資料可見；Q02/X03 未補，無正式入口。",
+        "本輪沒有來源單位真實批次、150校真實對帳與衍生表冊影響資料；正式業務驗收與獨立複核 NOT_RUN。",
+        "正式資料庫唯讀；沒有寫入正式資料、沒有 push。"
+      ],
+      "next_action": "WI-14 依已確認的第二階段作業小組角色，先完成不依賴 X08/K10 的內部任務與進度 API 契約及隔離實作；正式來源與批次處置仍按門檻保留。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-13-0009.json",
+          "sha256": "d15d808693d4b6e60e4ab83cf9642333d072df14ef1cbe00e85dfce4a1df3e7e"
+        },
+        {
+          "path": "src/verification/contracts/source-change-recheck-and-reseal.md",
+          "sha256": "726d43461958523e534a3b6ab2076cda4ba3df8c2e384d43a8ab03b5b344ab3d"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/Catalog/SourceChangeBatch.cs",
+          "sha256": "11ae9b3589b082b2bcabee7b3754755a57b0919c9c2996f72db33ff97b0eb339"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeReceiptReadRepository.cs",
+          "sha256": "3ece9689d57d2ef0e880b688928e5b76bba9690b13eb2ed07000e1cbbe7c7bca"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeReceipt.cs",
+          "sha256": "979d8d7210b3042e7f327171ee7bee5d05c8c175a603f37bdcef7fb7117f6ccc"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "cfae906555848c9845fd4c6420629ed14175e656",
+    "sha": "fc05d5beddda3a935ab6857b33871364ec440d10",
     "kind": "round",
-    "round_id": "WI-13-0007"
+    "round_id": "WI-13-0008"
   },
   "completion": {
     "goal_complete": false,

@@ -1,0 +1,237 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-13-0009",
+  "recorded_at": "2026-11-18T19:24:17.180442+00:00",
+  "evidence_level": "ISOLATED_SQL_DURABLE_SOURCE_RECEIPT_RECONCILIATION_AND_STALE_UPLOAD_REJECTION",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/source-change-recheck-and-reseal.md",
+      "sha256": "726d43461958523e534a3b6ab2076cda4ba3df8c2e384d43a8ab03b5b344ab3d"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Catalog/SourceChangeBatch.cs",
+      "sha256": "11ae9b3589b082b2bcabee7b3754755a57b0919c9c2996f72db33ff97b0eb339"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeReceiptReadRepository.cs",
+      "sha256": "3ece9689d57d2ef0e880b688928e5b76bba9690b13eb2ed07000e1cbbe7c7bca"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeReceipt.cs",
+      "sha256": "979d8d7210b3042e7f327171ee7bee5d05c8c175a603f37bdcef7fb7117f6ccc"
+    }
+  ],
+  "red": {
+    "kind": "expected_missing_implementation_compile",
+    "log_sha256": "e00d2f824cf9ea1c050b430e0a60f6e0b76dae74213f306e847fa5acf60b80bc",
+    "expected_missing_type": "SqlSourceChangeReceiptReadRepository"
+  },
+  "focused_green": {
+    "counters": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "notExecuted": 0
+    },
+    "exit_code": 0,
+    "cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Committed_source_receipt_is_readable_without_source_authority_and_detects_incomplete_ledger",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Source_change_committed_before_stale_signature_attempt_rejects_old_manifest",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "verification_commands": [
+    {
+      "label": "build",
+      "command": [
+        "dotnet",
+        "build",
+        "src/verification/Verification.slnx",
+        "--nologo"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "sql-build",
+      "command": [
+        "dotnet",
+        "build",
+        "src/verification/Verification.Sql.slnx",
+        "--nologo"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "general",
+      "command": [
+        "dotnet",
+        "test",
+        "src/verification/Verification.slnx",
+        "--no-build",
+        "--nologo",
+        "--logger",
+        "trx;LogFileName=api.trx",
+        "--results-directory",
+        "/tmp/verification-wi13-0009-green"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "sql",
+      "command": [
+        "python3",
+        "src/verification/tools/run_sql_tests.py",
+        "--results-directory",
+        "/tmp/verification-wi13-0009-sql-green"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "builds": {
+    "warnings": 0,
+    "errors": 0,
+    "both_solutions": "PASS"
+  },
+  "general_regression": {
+    "counters": {
+      "total": 1916,
+      "passed": 1916,
+      "failed": 0,
+      "notExecuted": 0
+    },
+    "exit_code": 0
+  },
+  "sql_regression": {
+    "counters": {
+      "total": 971,
+      "passed": 971,
+      "failed": 0,
+      "notExecuted": 0
+    },
+    "exit_code": 0,
+    "new_substantive_scenarios": 2,
+    "new_cases": [
+      "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Committed_source_receipt_is_readable_without_source_authority_and_detects_incomplete_ledger",
+      "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Source_change_committed_before_stale_signature_attempt_rejects_old_manifest"
+    ]
+  },
+  "process_cleanup": {
+    "http_records": 30,
+    "application_records": 20,
+    "cleanup_kills": 0
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "AuditEvent": 0,
+      "BatchRespondItem": 0,
+      "BatchRespondOperation": 0,
+      "CheckResponseHistory": 0,
+      "IdempotencyRecord": 0,
+      "PeriodSchoolRoster": 0,
+      "PeriodSchoolRosterMember": 0,
+      "PeriodSchoolRosterRevision": 0,
+      "ReportCheck": 0,
+      "ReportConfig": 0,
+      "SchemaMigration": 13,
+      "SchoolApplicabilityMember": 0,
+      "SchoolApplicabilityRevision": 0,
+      "SchoolSignatureEvidence": 0,
+      "SchoolVerification": 0,
+      "SignatureSubmission": 0,
+      "SignatureUploadAttempt": 0,
+      "SourceChangePair": 0,
+      "SourceChangeReceipt": 0,
+      "UnlockGrant": 0,
+      "VerificationStage": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      },
+      {
+        "version": 5,
+        "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+        "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+      },
+      {
+        "version": 6,
+        "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+        "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+      },
+      {
+        "version": 7,
+        "script_sha256": "E6E066BC86C013C9FF0205733B381CC34A9AF5FBA9D537B18056F09A5992CFCB",
+        "schema_sha256": "9337E5FA8B9DEDDB20EFA64FA484E8943D987A2E4ABBE04FB93D494571356390"
+      },
+      {
+        "version": 8,
+        "script_sha256": "F55EE80067ACBA43E48B709ECF6E7054101BC4D2CD74CDDDB6EAAD8EB1BD902A",
+        "schema_sha256": "2044DA4D64D7237035B0BD1CE0B6CA786DCAB504140E7AFDBD929E90B2149CB0"
+      },
+      {
+        "version": 9,
+        "script_sha256": "33F37E5A2C1C39C07C6869453B17D7801ED1BB19E000887DE3680E7A64A1D9F8",
+        "schema_sha256": "3C62243DF072CA6C5D54D0FD553D066D98EE5902A2DAFB9B0180182DFF8BB66A"
+      },
+      {
+        "version": 10,
+        "script_sha256": "300F1AEA274C4E1A115049BDF27C9352BBC0B6E7479677D62E5B09DA9CF18F2F",
+        "schema_sha256": "E891828E230687E950EB4A4835E26C326B90BD5A2D0CE8EA5952067E5B22789C"
+      },
+      {
+        "version": 11,
+        "script_sha256": "2E40E1F786B5EF25169A2DD8F5CCD54A92A76E02BD6E7DA8C00FE6935767D86A",
+        "schema_sha256": "B9EF0E592C9243F248FD23A606F42CA32CD960F5CF38CD9D513FB2234B7F8F87"
+      },
+      {
+        "version": 12,
+        "script_sha256": "2D34A9EC82294B6C83D94F4B2A9E8B5063BD562EED49A088E89205C755269D32",
+        "schema_sha256": "9840FA7D712B09143B3B6B106CBF6B8D50FEE143979407860CF4E6CFF6424171"
+      },
+      {
+        "version": 13,
+        "script_sha256": "A5EC5C9C6668701FBFEB6BBD1D40915193206F03FA7D8F4263D273CCECD8736A",
+        "schema_sha256": "91C4D1C81E910AAF95F27D57152156EB8E3B5DFDC5A7AE35F0C3C32B4CABE2D9"
+      }
+    ],
+    "version_collations": {
+      "NewDataRevision": "Latin1_General_100_BIN2",
+      "PreviousDataRevision": "Latin1_General_100_BIN2"
+    },
+    "batch_unique": true
+  },
+  "limits": [
+    "收據對帳是隔離 SQL 本地已提交事實，不證明正式供數來源已提交、版本鏈或資料可見；Q02/X03 未補，無正式入口。",
+    "本輪沒有來源單位真實批次、150校真實對帳與衍生表冊影響資料；正式業務驗收與獨立複核 NOT_RUN。",
+    "正式資料庫唯讀；沒有寫入正式資料、沒有 push。"
+  ],
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_database_accessed": false,
+  "container_database_accessed": true,
+  "push_performed": false
+}

@@ -23,3 +23,11 @@ public enum SourceChangeApplyStatus
 
 public sealed record SourceChangeApplyResult(SourceChangeApplyStatus Status, Guid? ReceiptId = null,
     int AppliedPairCount = 0);
+
+// Local ledger observation only. Found proves this batch was committed in the migration
+// database; the source authority must still prove source identity and visibility.
+public enum SourceChangeReceiptLookupStatus { Found, NotFound, DataUnavailable }
+
+public sealed record SourceChangeReceiptLookupResult(SourceChangeReceiptLookupStatus Status,
+    Guid? ReceiptId = null, int AppliedPairCount = 0, string? PayloadSha256 = null,
+    string? SourceEvidenceSha256 = null, DateTimeOffset? AppliedAt = null);
