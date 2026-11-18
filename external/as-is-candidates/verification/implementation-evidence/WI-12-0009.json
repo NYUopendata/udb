@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-12-0009",
+  "recorded_at": "2026-11-18T23:20:28.403906+00:00",
+  "evidence_level": "ISOLATED_UNLOCK_AFTER_SINGLE_SIGNATURE_FILE_DELETION",
+  "source_hashes": [
+    {
+      "path": "external/as-is-candidates/verification/review/decisions-admin-unlock.md",
+      "sha256": "15b3feb2cd128afdd149e13cef2ab6d4f3c8917a69ec670e39ea0b325a84a883"
+    },
+    {
+      "path": "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+      "sha256": "98ccc5a4aee5d6b19cc8bc90af2b6712546047dcaf8bc7f0de557c1bb8ca505f"
+    },
+    {
+      "path": "external/as-is-candidates/verification/work-items/items.json",
+      "sha256": "2817474fa648f2bce370913829ada623047986a23267de9bc30e089b5d145f7f"
+    }
+  ],
+  "delivered": [
+    "新增跨 WI-11／WI-12 隔離 SQL 案例：刪除核章組內單檔即退回未完成，即使內容清理待辦，管理者也不能以舊核章建立解鎖，零新增 grant／校期變更",
+    "重新上傳完整核章組後，完成狀態恢復，管理者可依新校期 ETag 建立 grant",
+    "修正 WI-12 接合文件的歷史基線與現況區別，移除重新上傳後即鎖定的過時說法"
+  ],
+  "verification": {
+    "previous_commit_reconciliation": "PASS_edb8ae2e7ed8e092c1e8aa6c29de7afdd178f041",
+    "effective_red": "NOT_RUN_existing_behavior_characterization_no_failing_preimplementation_case",
+    "focused_sql_regression": {
+      "command": "dotnet test src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj --no-restore --filter FullyQualifiedName~Deleted_signature_attachment_cannot_be_used_as_the_basis_for_admin_unlock",
+      "status": "PASS",
+      "passed": 1,
+      "failed": 0
+    },
+    "sql_solution_build": {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo -v:q",
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0
+    },
+    "general_regression": {
+      "command": "dotnet test src/verification/Verification.slnx --no-restore --logger console;verbosity=quiet",
+      "status": "PASS",
+      "passed": 1935,
+      "failed": 0
+    },
+    "full_isolated_sql_regression": {
+      "command": "dotnet test src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj --no-restore --logger console;verbosity=quiet",
+      "status": "PASS",
+      "passed": 993,
+      "failed": 0,
+      "database": "isolated container VerificationMigration"
+    },
+    "formal_identity_storage_and_business_acceptance": "NOT_RUN",
+    "independent_review": "NOT_RUN"
+  },
+  "limits": [
+    "本輪只補一項跨功能隔離情境；WI-12 的正式身分、儲存與業務驗收及獨立複核尚未完成。",
+    "直接更新隔離資料庫期程的既有測試不證明 Q01 正式期程調整授權與重開政策。",
+    "資料庫為可拋棄容器；未對目前唯讀正式資料庫寫入。"
+  ],
+  "current_database_accessed": false,
+  "container_database_accessed": true,
+  "push_performed": false
+}

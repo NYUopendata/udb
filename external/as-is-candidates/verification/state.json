@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 72,
+  "state_revision": 73,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T23:11:05.430653+00:00",
+  "updated_at": "2026-11-18T23:20:28.403906+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -978,14 +978,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-11-0019",
-    "active_work_item_id": "WI-11",
-    "next_work_item_id": "WI-11",
+    "active_round_id": "WI-12-0009",
+    "active_work_item_id": "WI-12",
+    "next_work_item_id": "WI-13",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "PLAN_AUTHORIZED_SIGNATURE_HISTORY_API_OR_WI12",
-      "target": "WI-11/WI-12",
-      "description": "待歷史讀取角色與保留期限裁定後，設計對外歷史 List/Get/Download 的授權與保留策略；同時盤點 WI-12 可獨立實作的後續解鎖成果。"
+      "kind": "INSPECT_WI13_REMAINING_API_SQL_GAPS",
+      "target": "WI-13",
+      "description": "核對 WI-13 可信供數異動尚缺的情境與依賴，選一項可獨立驗證的 API／SQL 成果；WI-11／12 正式接合與獨立複核保持未完成。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2083,7 +2083,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-12-0005.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-12-0006.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-12-0007.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-12-0008.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-12-0008.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-12-0009.json"
         ],
         "review_refs": []
       },
@@ -2105,7 +2106,8 @@
         "WI-12-0005",
         "WI-12-0006",
         "WI-12-0007",
-        "WI-12-0008"
+        "WI-12-0008",
+        "WI-12-0009"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -34820,8 +34822,8 @@
           "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionHistoryRepository.cs",
           "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureHistoryList.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "edb8ae2e7ed8e092c1e8aa6c29de7afdd178f041",
+        "reconciliation_status": "PASS"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/implementation-evidence/WI-11-0019.json",
@@ -34860,12 +34862,125 @@
           "sha256": "b004fc72eababd046cc8a8c96cacfd2b95bb38ed946c67920961876af7088df8"
         }
       ]
+    },
+    {
+      "round_id": "WI-12-0009",
+      "kind": "IMPLEMENTATION",
+      "work_item_id": "WI-12",
+      "started_at": "2026-11-18T23:20:28.403906+00:00",
+      "finished_at": "2026-11-18T23:20:28.403906+00:00",
+      "start_head": "edb8ae2e7ed8e092c1e8aa6c29de7afdd178f041",
+      "work_outcome": "COMPLETED",
+      "summary": "補驗刪除核章單檔後不能以舊核章建立管理解鎖；重傳後可建立，隔離 SQL 993、一般 1935 通過。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-11"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0016.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0019.json"
+        ],
+        "allowed_actions": [
+          "隔離 SQL 刪檔後管理解鎖驗證",
+          "修正接合文件過時說法"
+        ],
+        "blocked_actions": [
+          "正式身分／儲存驗收與 WI-12 結案",
+          "正式資料庫寫入",
+          "Q01 期程調整資格／重開策略驗收"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "edb8ae2e7ed8e092c1e8aa6c29de7afdd178f041"
+        },
+        {
+          "id": "effective-red",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "focused-unlock-after-deletion-sql",
+          "status": "PASS",
+          "passed": 1
+        },
+        {
+          "id": "sql-build",
+          "status": "PASS",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "id": "general-regression",
+          "status": "PASS",
+          "passed": 1935
+        },
+        {
+          "id": "full-isolated-sql-regression",
+          "status": "PASS",
+          "passed": 993
+        },
+        {
+          "id": "formal-identity-storage-and-business-acceptance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-12-0009",
+        "expected_parent": "edb8ae2e7ed8e092c1e8aa6c29de7afdd178f041",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-12-0009.json",
+          "external/as-is-candidates/verification/state.json",
+          "src/verification/contracts/admin-unlock-preparation.md",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockAfterSignatureDeletion.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-12-0009.json",
+        "external/as-is-candidates/verification/state.json",
+        "src/verification/contracts/admin-unlock-preparation.md",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockAfterSignatureDeletion.cs"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "pending_clarifications": [
+        "Q01 期程調整資格／重開政策仍只阻擋相應正式驗收"
+      ],
+      "work_finished_at": "2026-11-18T23:20:28.403906+00:00",
+      "remaining_work": [
+        "WI-12 正式身分與儲存邊界驗收、獨立複核 NOT_RUN",
+        "Q01 期程調整資格與重開策略未核定；不能以直接 SQL 測試代替"
+      ],
+      "next_action": "核對 WI-13 可信供數異動尚缺的情境與依賴，選一項可獨立驗證的 API／SQL 成果；WI-11／12 正式接合與獨立複核保持未完成。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-12-0009.json",
+          "sha256": "7d9120aed4d2cb1d62b7af4a8d4097bc087a42388049c77d256caa5919f96132"
+        },
+        {
+          "path": "src/verification/contracts/admin-unlock-preparation.md",
+          "sha256": "8016bb149f63b6794c91492a8e1ca459e5913bc42753f47c723cad36b5b716fa"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockAfterSignatureDeletion.cs",
+          "sha256": "741c556cba61ea19c8ec8225585cb93677b413982d8a0840d1ff4ef5665f9cc5"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "2f1775d65613524dc5957334543a8b5297048b21",
+    "sha": "edb8ae2e7ed8e092c1e8aa6c29de7afdd178f041",
     "kind": "round",
-    "round_id": "WI-11-0018"
+    "round_id": "WI-11-0019"
   },
   "completion": {
     "goal_complete": false,
