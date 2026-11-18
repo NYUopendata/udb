@@ -22,7 +22,7 @@ dotnet run --project src/verification/src/IP.Verification.Api --no-build --urls 
 
 - GET `/_health/live`回200及`{"status":"alive"}`，只代表程序存活，不代表資料庫、身分服務或業務已就緒。
 - 除明確匿名的liveness外，預設要求有效身分。未驗證的請求（含未知路由）回401；已驗證的未映射路由回404、NOT_FOUND及ROUTE_NOT_FOUND。已提供下列Create、Get、List及Close入口，其餘未實作路由仍回404。
-- GET `/v1/verificationPeriods/{period}/schoolVerifications/{school}` 提供校級完整進度、核章狀態與觀測時間，須明確配置進度時效；未知證據不回假計數，詳見[校級進度入口](contracts/school-progress-http.md)。
+- GET `/v1/verificationPeriods/{period}/schoolVerifications/{school}` 提供校級完整進度、核章狀態與觀測時間，須明確配置進度時效；未知證據不回假計數，詳見[校級進度入口](contracts/school-progress-http.md)；[SQL 逾時及恢復](contracts/school-progress-failures.md)已在隔離容器驗證。
 - GET `/v1/verificationPeriods/{period}/stages` 與 `/v1/verificationPeriods/{period}/reportConfigs` 提供目前可讀設定的分頁清單，需明確配置分頁政策與共用金鑰；詳見[清單入口與配置](contracts/configuration-lists.md)。
 - POST `/v1/verificationPeriods/{period}/stages`以必填query verificationStageId及明確帶時區的openTime／closeTime建立初始階段；GET `/v1/verificationPeriods/{period}/stages/{stage}`依參與權限讀取。詳見[期程入口](contracts/initial-stage.md)，既有期程不覆寫或重開。
 - POST `/v1/verificationPeriods/{period}/reportConfigs`建立目錄查核後的設定；body為report／section／displayOrder，query可提供reportConfigId與requestId；詳見[建立入口](contracts/create-report-config-api.md)。預設目錄未配置時拒絕。

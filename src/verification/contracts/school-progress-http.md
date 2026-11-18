@@ -47,7 +47,7 @@ WI-07-0015 接合 [Application](school-progress-read.md) 與 [SQL Reader](school
 | 缺漏／矛盾／過期／未來快照或核章證據不足 | 503／SCHOOL_PROGRESS_DATA_UNAVAILABLE |
 | 未預期依賴例外 | 500／INTERNAL_ERROR，只有安全訊息與追蹤識別 |
 
-未知進度不回成功資源、假 0 或業務三色。未預期 SQL 例外仍走既有安全 500；實際斷線分類、復原及逾時的 503 整合驗證仍待後續，不將替身的 unavailable 當作真實 DB 故障驗收。
+未知進度不回成功資源、假 0 或業務三色。WI-07-0016 已補[真實 SQL 命令逾時與恢復](school-progress-failures.md)：可辨識的逾時／重大 SQL 故障轉 503；取消保持取消，未預期錯誤仍為安全 500。實體網路斷線與其他故障注入仍待驗證，不將命令逾時視為所有不可用情境已驗收。
 
 ## 驗證範圍
 

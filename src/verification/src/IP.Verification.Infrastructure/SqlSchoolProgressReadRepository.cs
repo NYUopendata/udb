@@ -1,6 +1,7 @@
 using System.Data;
 using System.Security.Cryptography;
 using System.Text.Json;
+using IP.Verification.Application;
 using IP.Verification.Application.Persistence;
 using IP.Verification.Application.Progress;
 using IP.Verification.Contracts;
@@ -17,55 +18,69 @@ public sealed class SqlSchoolProgressReadRepository(IsolatedSqlDatabase database
             throw new ArgumentException("A canonical school verification name is required.");
         SchoolProgressFacts facts; StageSnapshot? stage; SignatureEvidenceObservation? observation = null;
         string etag; DateTimeOffset observedAt;
-        await using (var connection = await database.OpenAsync(cancellationToken))
-        await using (var transaction = (SqlTransaction)await connection.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken))
+        try
         {
-            // Match existing response/Close order: First stage -> configs -> school -> checks/evidence.
-            stage = await Stage(connection, transaction, school.Period, cancellationToken);
-            var configs = await Configs(connection, transaction, school.Period, cancellationToken);
-            var root = await Root(connection, transaction, school, cancellationToken);
-            if (root is null) return null;
-            var manifest = root.Applicability is { } revision ? await Manifest(connection, transaction, school, revision, cancellationToken) : null;
-            var rows = new List<ReportProgressFact>(); var versions = new List<object>(); var valid = manifest is not null;
-            if (root.Applicability is { } current)
+            await using (var connection = await database.OpenAsync(cancellationToken))
+            await using (var transaction = (SqlTransaction)await connection.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken))
             {
-                using var cmd = Command(connection, transaction, """
-                    SELECT m.CheckId,c.ReportId,c.DataRevision,c.ResponseRevision,c.CurrentResponseRevision,c.State,c.Version,h.DataRevision,h.ResponseRevision
-                    FROM verification.SchoolApplicabilityMember m
-                    LEFT JOIN verification.ReportCheck c ON c.PeriodId=m.PeriodId AND c.SchoolId=m.SchoolId AND c.CheckId=m.CheckId
-                    LEFT JOIN verification.CheckResponseHistory h ON h.PeriodId=c.PeriodId AND h.SchoolId=c.SchoolId AND h.CheckId=c.CheckId AND h.ResponseRevision=c.CurrentResponseRevision
-                    WHERE m.PeriodId=@period AND m.SchoolId=@school AND m.ApplicabilityRevision=@revision ORDER BY m.CheckId
-                    """, school);
-                cmd.Parameters.Add("@revision", SqlDbType.BigInt).Value = current;
-                await using var reader = await cmd.ExecuteReaderAsync(cancellationToken);
-                while (await reader.ReadAsync(cancellationToken))
+                // Match existing response/Close order: First stage -> configs -> school -> checks/evidence.
+                stage = await Stage(connection, transaction, school.Period, cancellationToken);
+                var configs = await Configs(connection, transaction, school.Period, cancellationToken);
+                var root = await Root(connection, transaction, school, cancellationToken);
+                if (root is null) return null;
+                var manifest = root.Applicability is { } revision ? await Manifest(connection, transaction, school, revision, cancellationToken) : null;
+                var rows = new List<ReportProgressFact>(); var versions = new List<object>(); var valid = manifest is not null;
+                if (root.Applicability is { } current)
                 {
-                    if (reader.IsDBNull(1)) { valid = false; continue; }
-                    var check = reader.GetString(0); var report = reader.GetString(1); var data = reader.GetString(2);
-                    var response = reader.GetInt64(3); long? currentResponse = reader.IsDBNull(4) ? null : reader.GetInt64(4); var state = reader.GetString(5);
-                    var version = Convert.ToHexString((byte[])reader[6]); var historyData = reader.IsDBNull(7) ? null : reader.GetString(7);
-                    long? historyRevision = reader.IsDBNull(8) ? null : reader.GetInt64(8);
-                    configs.TryGetValue(report, out var config);
-                    versions.Add(new { check, report, data, response, currentResponse, state, version, historyData, historyRevision, config });
-                    if (config is null || config.State is not ("OPEN" or "CLOSED") || string.IsNullOrWhiteSpace(data)) { valid = false; continue; }
-                    CheckProgressState effective;
-                    if (state == "PENDING" && currentResponse is null && response >= 0) effective = CheckProgressState.Pending;
-                    else if (state == "COMPLETED" && response > 0 && currentResponse == response && historyRevision == currentResponse && historyData is not null)
-                        effective = string.Equals(data, historyData, StringComparison.Ordinal) ? CheckProgressState.Completed : CheckProgressState.RecheckRequired;
-                    else { valid = false; continue; }
-                    rows.Add(new(schoolName + "/reportChecks/" + check, report, root.Requirement, effective));
+                    using var cmd = Command(connection, transaction, """
+                        SELECT m.CheckId,c.ReportId,c.DataRevision,c.ResponseRevision,c.CurrentResponseRevision,c.State,c.Version,h.DataRevision,h.ResponseRevision
+                        FROM verification.SchoolApplicabilityMember m
+                        LEFT JOIN verification.ReportCheck c ON c.PeriodId=m.PeriodId AND c.SchoolId=m.SchoolId AND c.CheckId=m.CheckId
+                        LEFT JOIN verification.CheckResponseHistory h ON h.PeriodId=c.PeriodId AND h.SchoolId=c.SchoolId AND h.CheckId=c.CheckId AND h.ResponseRevision=c.CurrentResponseRevision
+                        WHERE m.PeriodId=@period AND m.SchoolId=@school AND m.ApplicabilityRevision=@revision ORDER BY m.CheckId
+                        """, school);
+                    cmd.Parameters.Add("@revision", SqlDbType.BigInt).Value = current;
+                    await using var reader = await cmd.ExecuteReaderAsync(cancellationToken);
+                    while (await reader.ReadAsync(cancellationToken))
+                    {
+                        if (reader.IsDBNull(1)) { valid = false; continue; }
+                        var check = reader.GetString(0); var report = reader.GetString(1); var data = reader.GetString(2);
+                        var response = reader.GetInt64(3); long? currentResponse = reader.IsDBNull(4) ? null : reader.GetInt64(4); var state = reader.GetString(5);
+                        var version = Convert.ToHexString((byte[])reader[6]); var historyData = reader.IsDBNull(7) ? null : reader.GetString(7);
+                        long? historyRevision = reader.IsDBNull(8) ? null : reader.GetInt64(8);
+                        configs.TryGetValue(report, out var config);
+                        versions.Add(new { check, report, data, response, currentResponse, state, version, historyData, historyRevision, config });
+                        if (config is null || config.State is not ("OPEN" or "CLOSED") || string.IsNullOrWhiteSpace(data)) { valid = false; continue; }
+                        CheckProgressState effective;
+                        if (state == "PENDING" && currentResponse is null && response >= 0) effective = CheckProgressState.Pending;
+                        else if (state == "COMPLETED" && response > 0 && currentResponse == response && historyRevision == currentResponse && historyData is not null)
+                            effective = string.Equals(data, historyData, StringComparison.Ordinal) ? CheckProgressState.Completed : CheckProgressState.RecheckRequired;
+                        else { valid = false; continue; }
+                        rows.Add(new(schoolName + "/reportChecks/" + check, report, root.Requirement, effective));
+                    }
                 }
+                if (root.Signature is { } evidence)
+                    observation = await Evidence(connection, transaction, school, evidence, cancellationToken);
+                using (var clock = new SqlCommand("SELECT SYSUTCDATETIME()", connection, transaction))
+                    observedAt = Utc((DateTime)(await clock.ExecuteScalarAsync(cancellationToken))!);
+                valid = valid && manifest!.EstablishedAt <= observedAt && !string.IsNullOrWhiteSpace(manifest.SourceRevision)
+                    && manifest.ExpectedCount == rows.Count;
+                facts = new(schoolName, root.Requirement, manifest?.ExpectedCount ?? -1, valid ? rows.ToArray() : null, null);
+                etag = "\"" + Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(new
+                { schoolName, root, stage, manifest, versions, observation }))) + "\"";
+                await transaction.CommitAsync(cancellationToken);
             }
-            if (root.Signature is { } evidence)
-                observation = await Evidence(connection, transaction, school, evidence, cancellationToken);
-            using (var clock = new SqlCommand("SELECT SYSUTCDATETIME()", connection, transaction))
-                observedAt = Utc((DateTime)(await clock.ExecuteScalarAsync(cancellationToken))!);
-            valid = valid && manifest!.EstablishedAt <= observedAt && !string.IsNullOrWhiteSpace(manifest.SourceRevision)
-                && manifest.ExpectedCount == rows.Count;
-            facts = new(schoolName, root.Requirement, manifest?.ExpectedCount ?? -1, valid ? rows.ToArray() : null, null);
-            etag = "\"" + Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(new
-            { schoolName, root, stage, manifest, versions, observation }))) + "\"";
-            await transaction.CommitAsync(cancellationToken);
+        }
+        catch (SqlException) when (cancellationToken.IsCancellationRequested)
+        {
+            // SqlClient may report a SQL exception while aborting a pending command.
+            throw new OperationCanceledException(cancellationToken);
+        }
+        catch (SqlException error) when (IsSourceUnavailable(error))
+        {
+            // Translate only this SQL read boundary, not external signature verifier failures.
+            // No automatic retry: callers must reauthorize and obtain a fresh complete snapshot.
+            throw new VerificationPersistenceUnavailableException();
         }
         // Confirm the exact captured source assertion after releasing SQL locks. Never combine it with a newer DB read.
         // Application checks snapshot age after this potentially slow step. The verifier must bound external calls.
@@ -83,6 +98,9 @@ public sealed class SqlSchoolProgressReadRepository(IsolatedSqlDatabase database
         cancellationToken.ThrowIfCancellationRequested();
         return new(facts, etag, observedAt, stage);
     }
+
+    private static bool IsSourceUnavailable(SqlException error)
+        => error.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20);
 
     private sealed record SchoolRoot(long Requirement, string Version, long? Applicability, Guid? Signature);
     private sealed record ManifestRow(int ExpectedCount, DateTimeOffset EstablishedAt, string SourceRevision);

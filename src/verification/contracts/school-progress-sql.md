@@ -1,6 +1,6 @@
 # 校級進度 SQL 讀取
 
-WI-07-0014 將 [Application 讀取用例](school-progress-read.md) 接到 [schema v5](progress-snapshot-persistence.md)。這是專用容器的候選 Repository；尚未接合產品 HTTP／DI、正式授權與核章檔案來源。
+WI-07-0014 將 [Application 讀取用例](school-progress-read.md) 接到 [schema v5](progress-snapshot-persistence.md)。這是專用容器的候選 Repository；WI-07-0015 已接合[產品 HTTP／DI](school-progress-http.md)，正式授權與核章檔案來源仍待完成。
 
 ## 完整集合與一致性
 
@@ -30,4 +30,4 @@ WI-07-0014 將 [Application 讀取用例](school-progress-read.md) 接到 [schem
 
 完整結果見 [本輪證據](../../../external/as-is-candidates/verification/implementation-evidence/WI-07-0014.json)。SQL 使用真正隔離容器，資料、授權與核章來源為合成；一般回歸與 SQL 測試不等於正式入口、實際檔案、業務驗收或獨立複核。
 
-讀取目前會鎖定該期 First 設定範圍，正式多校負載下的鎖競爭與延遲尚未量測。SQL 與應用時鐘須可靠同步；正式新鮮度門檻 X09 尚未裁定，測試的一分鐘不是產品預設。下一步接合校級 Get HTTP／DI 與明確的新鮮度配置，再依依賴處理全校清單及適用集合管理。
+讀取目前會鎖定該期 First 設定範圍，正式多校負載下的鎖競爭與延遲尚未量測。SQL 與應用時鐘須可靠同步；正式新鮮度門檻 X09 尚未裁定，測試的一分鐘不是產品預設。校級 Get HTTP／DI 與明確的新鮮度配置已接合；[SQL 故障處理](school-progress-failures.md)已驗命令逾時／取消與解除阻塞後恢復。接續依依賴處理全校清單及適用集合管理。

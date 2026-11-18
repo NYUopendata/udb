@@ -1,0 +1,257 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-07-0016",
+  "recorded_at": "2026-11-18T02:53:12.949285+00:00",
+  "evidence_level": "ACTUAL_ISOLATED_SQL_COMMAND_TIMEOUT_CANCELLATION_AND_PRODUCT_HTTP_RECOVERY",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/README.md",
+      "sha256": "72f7ab41daf2ff779deb6b7dba0c0e545d6ed31550b8aac058619878b91ac152"
+    },
+    {
+      "path": "src/verification/contracts/school-progress-sql.md",
+      "sha256": "d20a53227ea6f025ae2aa9484f406e62e86fda06cbe7e0232f49a7786fb1304d"
+    },
+    {
+      "path": "src/verification/contracts/school-progress-http.md",
+      "sha256": "100a64fbeee9ad767d5f92b6859412f27fd77996220fd71e9fa0119050772096"
+    },
+    {
+      "path": "src/verification/contracts/school-progress-failures.md",
+      "sha256": "14a3ee98655778f23b3f2b25243d3fdd673974e50e5c30ca8f4c566eed93dc7d"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolProgressReadRepository.cs",
+      "sha256": "097af97bc106b5a485a4e1e5c45acbe9fee84518f3709d0b7486893011dd5e64"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressReadSqlTests.cs",
+      "sha256": "0e59015bbfaa07f0fdae2f156174eafefd6aa0dc1a5af6a4a0b5cb987a608861"
+    }
+  ],
+  "document_checks": {
+    "bound_specification_hashes": 8,
+    "plan_dependencies_unchanged": true,
+    "local_markdown_links": 35,
+    "schema_v1_to_v5_hashes_unchanged": true,
+    "result": "PASS"
+  },
+  "reference_sources": [
+    {
+      "url": "https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/connect/timeout-expired-error",
+      "scope": "Connection/command timeouts and pool exhaustion distinction",
+      "accessed_on": "2026-11-18"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/errors-events/mssqlserver-1205-database-engine-error?view=sql-server-ver17",
+      "scope": "deadlock victim",
+      "accessed_on": "2026-11-18"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/errors-events/mssqlserver-1222-database-engine-error?view=sql-server-ver17",
+      "scope": "lock wait timeout",
+      "accessed_on": "2026-11-18"
+    },
+    {
+      "source": "Microsoft.Data.SqlClient 5.2.2 ref/net8.0/Microsoft.Data.SqlClient.xml, SqlError.Class",
+      "scope": "Severity>=20 usually closes connection; no actual fatal fault injection claimed."
+    }
+  ],
+  "red": {
+    "command": "python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0016-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 219,
+      "executed": 219,
+      "passed": 217,
+      "failed": 2,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Sql_machine_guard_failure_remains_safe_internal_error",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Product_http_timeout_releases_single_connection_pool_and_same_client_recovers",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Real_sql_command_timeout_becomes_unavailable_and_reader_recovers_without_writes",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Unexpected_external_verifier_fault_is_not_mislabeled_as_sql_unavailability",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Cancellation_with_blocked_sql_stays_cancellation_and_reader_can_be_reused",
+        "outcome": "Passed"
+      }
+    ],
+    "reason": "Reader預期PersistenceUnavailable卻收到真實SqlException；產品HTTP預期503卻回500。其餘3項新案例及既有214項通過。"
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "api_regression": {
+    "command": "dotnet test src/verification/Verification.slnx --no-build --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi07-0016-api",
+    "exit_code": 0,
+    "counters": {
+      "total": 550,
+      "executed": 550,
+      "passed": 550,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": []
+  },
+  "sql_green": {
+    "command": "python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0016-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 219,
+      "executed": 219,
+      "passed": 219,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Product_http_timeout_releases_single_connection_pool_and_same_client_recovers",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Sql_machine_guard_failure_remains_safe_internal_error",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Real_sql_command_timeout_becomes_unavailable_and_reader_recovers_without_writes",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Unexpected_external_verifier_fault_is_not_mislabeled_as_sql_unavailability",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Cancellation_with_blocked_sql_stays_cancellation_and_reader_can_be_reused",
+        "outcome": "Passed"
+      }
+    ],
+    "fault_method": "A second guarded connection holds an XLOCK/HOLDLOCK read on the synthetic First-stage row inside a transaction. Reader/HTTP uses a separate one-connection pool with CommandTimeout=1; blocker rollback is in finally.",
+    "scope": "Actual SQL commands and product HTTP; identity/session/grants/signature verifier synthetic.",
+    "assertions": [
+      "Actual SqlCommand timeout configuration is1 second; timeout maps to typed PersistenceUnavailable and HTTP503 without counts or sensitive SQL text.",
+      "Two consecutive HTTP timeouts use MaxPoolSize=1; neither reaches the external verifier or leaks the pool connection.",
+      "After releasing the blocking transaction, the same host/client and reader recover original completed/total counts.",
+      "Blocked-read cancellation stays OperationCanceledException, never an unavailable or successful resource; reader is reusable after release.",
+      "Unexpected external verifier faults and machine guard failures stay sanitized500; external verification is outside SQL catch.",
+      "School/check facts and rowversions stay unchanged; no audit writes. Fixtures and faults are cleaned."
+    ]
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "AuditEvent": 0,
+      "CheckResponseHistory": 0,
+      "IdempotencyRecord": 0,
+      "ReportCheck": 0,
+      "ReportConfig": 0,
+      "SchemaMigration": 5,
+      "SchoolApplicabilityMember": 0,
+      "SchoolApplicabilityRevision": 0,
+      "SchoolSignatureEvidence": 0,
+      "SchoolVerification": 0,
+      "VerificationStage": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      },
+      {
+        "version": 5,
+        "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+        "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+      }
+    ]
+  },
+  "limitations": [
+    "本輪真實故障為隔離SQL命令逾時與取消；沒有停止容器、封鎖網路、改登入帳密或操作現行DB。",
+    "1205／1222及severity>=20依Microsoft文件分類為不可用，但本輪未注入這些錯誤，不能宣稱每種SQL故障已驗收。",
+    "連線池耗盡的InvalidOperationException與未列入SQL錯誤仍走安全500；沒有catch-all或自動重試。",
+    "新邊界只套用校級SQL讀取，不宣稱其他Repository或寫入命令故障處理已完成。",
+    "測試使用CommandTimeout=1／ConnectTimeout=3／MaxPoolSize=1，並非正式配置、最大總請求時間或X09門檻。",
+    "身分、授權、核章provider為合成；正式IdentityServer、來源、核章檔案、全校清單與主檔映射仍待完成。",
+    "5項新增案例中2項逾時有有效RED，取消／verifier故障／目標守衛3項在RED已通過。",
+    "業務驗收、正式新鮮度驗收及獨立複核NOT_RUN；WI-07保持PARTIAL。"
+  ],
+  "network_outage_deadlock_and_fatal_sql_injection": "NOT_RUN",
+  "formal_file_verification": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_writes": false,
+  "push_performed": false
+}
