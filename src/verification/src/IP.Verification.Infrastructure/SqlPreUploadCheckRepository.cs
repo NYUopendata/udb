@@ -25,25 +25,36 @@ public sealed class SqlPreUploadCheckRepository : IPreUploadCheckRepository
     public async Task<PreUploadCheckWriteResult> ExecuteAsync(VerificationActor actor, PreUploadCheckWrite request,
         CancellationToken cancellationToken = default)
     {
-        cancellationToken.ThrowIfCancellationRequested(); var resource = Validate(actor, request);
-        try { return await ExecuteTransaction(actor, request, resource, cancellationToken); }
+        cancellationToken.ThrowIfCancellationRequested(); Validate(actor, request);
+        try { return await ExecuteTransaction(actor, request, cancellationToken); }
         catch (SqlException) when (cancellationToken.IsCancellationRequested) { throw new OperationCanceledException(cancellationToken); }
         catch (SqlException e) when (e.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20))
         { throw new VerificationPersistenceUnavailableException(); }
     }
 
     private async Task<PreUploadCheckWriteResult> ExecuteTransaction(VerificationActor actor, PreUploadCheckWrite request,
-        VerificationResourceName resource, CancellationToken ct)
+        CancellationToken ct)
     {
+        await using var c = await database.OpenAsync(ct);
+        await using var t = (SqlTransaction)await c.BeginTransactionAsync(IsolationLevel.Serializable, ct);
+        using (var setup = new SqlCommand("SET XACT_ABORT ON", c, t)) await setup.ExecuteNonQueryAsync(ct);
+        var result = await ExecuteWithinTransactionAsync(c, t, actor, request, ct);
+        if (result.Status == PreUploadCheckWriteStatus.Committed) await t.CommitAsync(ct);
+        return result;
+    }
+
+    // The owner MUST roll back all work on any non-success result, including a late deadline.
+    // Committed here means ready for the owning transaction to commit; this method never commits.
+    internal async Task<PreUploadCheckWriteResult> ExecuteWithinTransactionAsync(SqlConnection c, SqlTransaction t,
+        VerificationActor actor, PreUploadCheckWrite request, CancellationToken ct)
+    {
+        var resource = Validate(actor, request);
         var command = request.Command;
         var operation = command.Operation == PreUploadCheckOperation.Respond ? "RespondReportCheck" : "WithdrawReportCheck";
         var trace = request.RequestId ?? Guid.NewGuid();
         var key = Digest([actor.Issuer, actor.Subject.ToString("D"), operation, resource.Name, trace.ToString("D")]);
         var payload = command.Operation == PreUploadCheckOperation.Respond
             ? Digest([command.ETag, command.DataRevision!, command.Comment!]) : Digest([command.ETag]);
-        await using var c = await database.OpenAsync(ct);
-        await using var t = (SqlTransaction)await c.BeginTransactionAsync(IsolationLevel.Serializable, ct);
-        using (var setup = new SqlCommand("SET XACT_ABORT ON", c, t)) await setup.ExecuteNonQueryAsync(ct);
         // Same lock order as current readers, configuration Close and other school mutations.
         var stage = await SqlReportCheckReadRepository.Stage(c, t, resource.Period, ct);
         var configs = await SqlReportCheckReadRepository.Configs(c, t, resource.Period, ct);
@@ -133,8 +144,6 @@ public sealed class SqlPreUploadCheckRepository : IPreUploadCheckRepository
         var commitTime = await Now(c, t, ct);
         if (commitTime < stage!.OpenTime) return new(PreUploadCheckWriteStatus.PeriodNotOpen);
         if (commitTime >= stage.CloseTime) return new(PreUploadCheckWriteStatus.PeriodClosed);
-        await t.CommitAsync(ct);
-        // Known committed results are not relabelled as rollback by a late cancellation/access recheck.
         return new(PreUploadCheckWriteStatus.Committed, receipt);
     }
 

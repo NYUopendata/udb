@@ -133,7 +133,7 @@ public sealed class SqlBatchRespondRepository(IsolatedSqlDatabase database, Batc
     private sealed record Header(int Format, long Revision, VerificationActor Actor, Guid? RequestId, byte[]? Key,
         DateTimeOffset? Expires, byte[] Payload, string Json, int Total, string State, string? Error,
         DateTimeOffset Created, DateTimeOffset? Completed, DateTimeOffset? RetainUntil);
-    private static async Task<BatchJournalReadResult> ReadLocked(SqlConnection c, SqlTransaction t,
+    internal static async Task<BatchJournalReadResult> ReadLocked(SqlConnection c, SqlTransaction t,
         VerificationOperationName operation, bool schoolExists, CancellationToken ct)
     {
         Header? header = null;
@@ -237,19 +237,20 @@ public sealed class SqlBatchRespondRepository(IsolatedSqlDatabase database, Batc
     }
     private static byte[] RequestKey(VerificationActor actor, string parent, Guid requestId)
         => SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(new[] { "BatchRespondReportChecks", actor.Issuer, actor.Subject.ToString("D"), parent, requestId.ToString("D") }, Json));
+    internal static string FailureCode(BatchItemFailure failure) => Failures.Single(x => x.Value == failure).Key;
     private static bool Unavailable(SqlException e) => e.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20);
     private static BatchJournalReadResult Corrupt() => new(BatchJournalReadStatus.DataUnavailable);
     private static DateTimeOffset? Date(SqlDataReader row, int index) => row.IsDBNull(index) ? null : SqlReportCheckReadRepository.Utc(row.GetDateTime(index));
-    private static async Task<DateTimeOffset> Now(SqlConnection c, SqlTransaction t, CancellationToken ct)
+    internal static async Task<DateTimeOffset> Now(SqlConnection c, SqlTransaction t, CancellationToken ct)
     { using var cmd = new SqlCommand("SELECT SYSUTCDATETIME()", c, t); return SqlReportCheckReadRepository.Utc((DateTime)(await cmd.ExecuteScalarAsync(ct))!); }
-    private static async Task<bool> School(SqlConnection c, SqlTransaction t, string parent, bool write, CancellationToken ct)
+    internal static async Task<bool> School(SqlConnection c, SqlTransaction t, string parent, bool write, CancellationToken ct)
     {
         using var cmd = Scope(c, t, parent, write
             ? "SELECT COUNT(*) FROM verification.SchoolVerification WITH(XLOCK,HOLDLOCK) WHERE PeriodId=@period AND SchoolId=@school"
             : "SELECT COUNT(*) FROM verification.SchoolVerification WITH(HOLDLOCK) WHERE PeriodId=@period AND SchoolId=@school");
         return (int)(await cmd.ExecuteScalarAsync(ct))! == 1;
     }
-    private static SqlCommand Operation(SqlConnection c, SqlTransaction t, VerificationOperationName name, string sql)
+    internal static SqlCommand Operation(SqlConnection c, SqlTransaction t, VerificationOperationName name, string sql)
     { var cmd = Scope(c, t, name.Parent, sql); Put(cmd, "@operation", SqlDbType.VarChar, name.OperationId, 63); return cmd; }
     private static SqlCommand Scope(SqlConnection c, SqlTransaction t, string parent, string sql)
     {

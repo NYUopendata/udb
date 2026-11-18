@@ -33,19 +33,9 @@ public sealed class ReportCheckCommandService(ResourceAuthorizer authorizer, IPr
         cancellationToken.ThrowIfCancellationRequested();
         if (access.Status != AccessStatus.Allowed)
             return new(access.Status == AccessStatus.Unavailable ? ReportCheckCommandOutcome.AccessUnavailable : ReportCheckCommandOutcome.Denied);
-        if (!ValidETag(command.ETag) || !ReportConfigCreationWrite.ValidRequestId(request!.RequestId))
-            return new(ReportCheckCommandOutcome.InvalidRequest);
-        if (command.Operation == PreUploadCheckOperation.Respond)
-        {
-            if (string.IsNullOrWhiteSpace(command.DataRevision) || !ValidText(command.DataRevision)
-                || !ValidText(command.Comment ?? "", 200)) return new(ReportCheckCommandOutcome.InvalidRequest);
-            // Omitted problem content is the same quick-check request as an explicitly empty comment.
-            // All other characters, whitespace and opaque data versions remain byte-for-byte unchanged.
-            command = command with { Comment = command.Comment ?? "" };
-        }
-        else if (command.DataRevision is not null || command.Comment is not null)
-            return new(ReportCheckCommandOutcome.InvalidRequest);
-        var write = request! with { Command = command };
+        var write = PreUploadCheckInput.Normalize(request!);
+        if (write is null) return new(ReportCheckCommandOutcome.InvalidRequest);
+        command = write.Command;
         PreUploadCheckWriteResult result;
         try { result = await repository.ExecuteAsync(access.Actor!, write, cancellationToken); }
         catch (VerificationPersistenceUnavailableException)
