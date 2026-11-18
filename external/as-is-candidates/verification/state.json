@@ -2,7 +2,7 @@
   "schema_version": "verification.goal-state.v1",
   "state_revision": 46,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T08:31:34.700580+00:00",
+  "updated_at": "2026-11-18T08:44:43.250102+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -508,14 +508,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-09-0001",
+    "active_round_id": "WI-09-0002",
     "active_work_item_id": "WI-09",
     "next_work_item_id": "WI-09",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "IMPLEMENT_DURABLE_BATCH_OPERATION_ITEM_SCHEMA",
+      "kind": "IMPLEMENT_BATCH_ADMISSION_AND_JOURNAL_REPOSITORY",
       "target": "WI-09",
-      "description": "接續WI-09持久帳本：設計／驗證Operation與逐筆結果SQL schema、原始payload與index、正確終態及排他attempt限制；再讓逐筆回報／稽核／結果同交易，才接合恢復計畫。不可用單筆receipt缺失或目前ReportCheck狀態推定可重做；保留正式、核章後與獨立驗收缺口。"
+      "description": "接續WI-09受理／持久帳本repository：以明確最大筆數與冪等保證政策保存原始payload與index，驗證重送返回相同Operation、完整讀取與未知／損毀拒絕；再接單筆回報／稽核／結果同交易及排他attempt恢復，不能靠暫時receipt或目前表冊狀態推定重做。"
     }
   },
   "authorization": {
@@ -1294,7 +1294,8 @@
       "acceptance": {
         "status": "PARTIAL",
         "evidence_refs": [
-          "external/as-is-candidates/verification/implementation-evidence/WI-09-0001.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-09-0001.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-09-0002.json"
         ],
         "review_refs": []
       },
@@ -1306,12 +1307,13 @@
         "evidence_refs": [
           "external/as-is-candidates/verification/implementation-evidence/WI-08-0003.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-08-0005.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-08-0009.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-09-0001.json",
           "external/as-is-candidates/verification/review/decisions-withdrawal-and-batch.md"
         ]
       },
       "round_ids": [
-        "WI-09-0001"
+        "WI-09-0001",
+        "WI-09-0002"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -18621,7 +18623,7 @@
       "kind": "IMPLEMENTATION",
       "work_item_id": "WI-09",
       "started_at": "2026-11-18T08:22:45.553275+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-18T08:34:19.746838+00:00",
       "start_head": "4ac8e8096d306de1322ece4ce7a165600fcf6cc7",
       "work_outcome": "COMPLETED",
       "summary": "完成批次回報帳本契約與純恢復判定：9＋1原index、歷史成功不重做、逐筆未知停止、損毀整批停止及版本保護計畫。新增79合成案例；一般1559／既有SQL639通過，批次SQL／HTTP及實際中斷驗收尚未完成。",
@@ -18886,8 +18888,8 @@
           "src/verification/tests/IP.Verification.Api.Tests/BatchRespondRecoveryTests.cs",
           "src/verification/src/IP.Verification.Contracts/VerificationOperationName.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "678a6138674813302558c12b736231752c1cd09f",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/state.json",
@@ -18936,12 +18938,370 @@
           "sha256": "a6ea55a0ad1c739771b4a3f77eaa6c7cefcaba18a7607d3d3205a5f35e86a2ec"
         }
       ]
+    },
+    {
+      "round_id": "WI-09-0002",
+      "kind": "IMPLEMENTATION",
+      "work_item_id": "WI-09",
+      "started_at": "2026-11-18T08:34:19.746838+00:00",
+      "finished_at": null,
+      "start_head": "678a6138674813302558c12b736231752c1cd09f",
+      "work_outcome": "COMPLETED",
+      "summary": "完成schema v9批次作業與逐筆帳本：狀態／唯一性／JSON／保存約束，v8保留升級與四個DDL故障回復。新增52 SQL案例；一般1559／SQL691通過。尚無受理／執行repository或批次API，WI-09保持PARTIAL。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-08"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-08-0003.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-08-0005.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-09-0001.json",
+          "external/as-is-candidates/verification/review/decisions-withdrawal-and-batch.md"
+        ],
+        "allowed_actions": [
+          "消費已驗證恢復契約與schema v8，新增候選帳本資料結構與容器故障測試",
+          "驗證新表約束、原資料不變、DDL交易及可重複升級；不宣稱批次執行器完成"
+        ],
+        "blocked_actions": [
+          "上游PARTIAL不等於正式或獨立驗收完成",
+          "不以暫時requestId receipt到期或目前表冊狀態判定重做",
+          "本輪不新增正式資料存取、核章後行為或背景排程"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "678a6138674813302558c12b736231752c1cd09f"
+        },
+        {
+          "id": "documents-and-specification",
+          "status": "PASS",
+          "details": {
+            "status": "PASS",
+            "bound_specification_hashes": 8,
+            "local_markdown_links": 8,
+            "work_item_ids_dependencies_unchanged": true,
+            "existing_openapi_documents": {
+              "status": "PASS",
+              "scope": "OPENAPI_DOCUMENT_ONLY",
+              "documents": [
+                {
+                  "document": "check-response-history.openapi.json",
+                  "operations": [
+                    "GetCheckResponse",
+                    "ListCheckResponses"
+                  ]
+                },
+                {
+                  "document": "first-stage-read.openapi.json",
+                  "operations": [
+                    "ListSchoolVerifications",
+                    "GetSchoolVerification",
+                    "ListReportChecks",
+                    "GetReportCheck"
+                  ]
+                },
+                {
+                  "document": "initial-school-assignment.openapi.json",
+                  "operations": [
+                    "InitializeSchoolVerifications"
+                  ]
+                },
+                {
+                  "document": "report-check-commands.openapi.json",
+                  "operations": [
+                    "RespondReportCheck",
+                    "WithdrawReportCheck"
+                  ]
+                },
+                {
+                  "document": "report-config-close.openapi.json",
+                  "operations": [
+                    "CloseReportConfig",
+                    "GetReportConfig",
+                    "UpdateReportConfig",
+                    "CreateReportConfig",
+                    "ListReportConfigs"
+                  ]
+                },
+                {
+                  "document": "stage.openapi.json",
+                  "operations": [
+                    "CreateVerificationStage",
+                    "ListVerificationStages",
+                    "GetVerificationStage"
+                  ]
+                }
+              ],
+              "business_acceptance": "NOT_RUN"
+            },
+            "schema_v1_to_v8_hashes_unchanged": true,
+            "candidate_schema_version": 9
+          }
+        },
+        {
+          "id": "new-schema-red",
+          "status": "EXPECTED_FAILURE",
+          "exit_code": 1,
+          "details": {
+            "total": 691,
+            "executed": 691,
+            "passed": 639,
+            "failed": 52,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "both-builds",
+          "status": "PASS",
+          "details": [
+            {
+              "command": "dotnet build src/verification/Verification.slnx --nologo",
+              "exit_code": 0,
+              "warnings": 0,
+              "errors": 0
+            },
+            {
+              "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+              "exit_code": 0,
+              "warnings": 0,
+              "errors": 0
+            }
+          ]
+        },
+        {
+          "id": "general-regression",
+          "status": "PASS",
+          "details": {
+            "total": 1559,
+            "executed": 1559,
+            "passed": 1559,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "v9-migration-constraints-and-sql-regression",
+          "status": "PASS",
+          "details": {
+            "total": 691,
+            "executed": 691,
+            "passed": 691,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "container-cleanup-and-v9-ledger",
+          "status": "PASS",
+          "details": {
+            "database": "VerificationMigration",
+            "table_counts": {
+              "AuditEvent": 0,
+              "BatchRespondItem": 0,
+              "BatchRespondOperation": 0,
+              "CheckResponseHistory": 0,
+              "IdempotencyRecord": 0,
+              "PeriodSchoolRoster": 0,
+              "PeriodSchoolRosterMember": 0,
+              "PeriodSchoolRosterRevision": 0,
+              "ReportCheck": 0,
+              "ReportConfig": 0,
+              "SchemaMigration": 9,
+              "SchoolApplicabilityMember": 0,
+              "SchoolApplicabilityRevision": 0,
+              "SchoolSignatureEvidence": 0,
+              "SchoolVerification": 0,
+              "VerificationStage": 0
+            },
+            "temporary_fault_trigger_count": 0,
+            "migrations": [
+              {
+                "version": 1,
+                "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+                "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+              },
+              {
+                "version": 2,
+                "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+                "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+              },
+              {
+                "version": 3,
+                "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+                "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+              },
+              {
+                "version": 4,
+                "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+                "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+              },
+              {
+                "version": 5,
+                "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+                "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+              },
+              {
+                "version": 6,
+                "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+                "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+              },
+              {
+                "version": 7,
+                "script_sha256": "E6E066BC86C013C9FF0205733B381CC34A9AF5FBA9D537B18056F09A5992CFCB",
+                "schema_sha256": "9337E5FA8B9DEDDB20EFA64FA484E8943D987A2E4ABBE04FB93D494571356390"
+              },
+              {
+                "version": 8,
+                "script_sha256": "F55EE80067ACBA43E48B709ECF6E7054101BC4D2CD74CDDDB6EAAD8EB1BD902A",
+                "schema_sha256": "2044DA4D64D7237035B0BD1CE0B6CA786DCAB504140E7AFDBD929E90B2149CB0"
+              },
+              {
+                "version": 9,
+                "script_sha256": "33F37E5A2C1C39C07C6869453B17D7801ED1BB19E000887DE3680E7A64A1D9F8",
+                "schema_sha256": "3C62243DF072CA6C5D54D0FD553D066D98EE5902A2DAFB9B0180182DFF8BB66A"
+              }
+            ]
+          }
+        },
+        {
+          "id": "batch-execution-http-crash-and-independent-acceptance",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-09-0002",
+        "expected_parent": "678a6138674813302558c12b736231752c1cd09f",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-09-0002.json",
+          "src/verification/contracts/batch-respond-journal-sql.md",
+          "src/verification/contracts/batch-respond-recovery.md",
+          "src/verification/src/IP.Verification.Infrastructure/Migrations/009-batch-respond-journal.sql",
+          "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SubmissionHistoryMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/ConfigUpdateMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-09-0002.json",
+        "src/verification/contracts/batch-respond-journal-sql.md",
+        "src/verification/contracts/batch-respond-recovery.md",
+        "src/verification/src/IP.Verification.Infrastructure/Migrations/009-batch-respond-journal.sql",
+        "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SubmissionHistoryMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/ConfigUpdateMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "work_finished_at": "2026-11-18T08:44:43.250102+00:00",
+      "remaining_work": [
+        "本輪只實作批次帳本schema與migration，未接合受理／執行repository、同交易單筆結果或批次HTTP，不宣稱AC08／24／25通過。",
+        "52項新SQL測試全部先因缺少schema v9有效RED；更新既有升版測試的最新版本與表數斷言，保留舊版故障與保留資料判準。",
+        "schema測試中的請求／receipt JSON為合成物件，只證明儲存約束，不是已驗證Application結果；JSON重複屬性／語意及完整index需repository驗證。",
+        "同交易更新、當前授權與期程、終態不可倒退、hash語意、排他attempt／真實中斷恢復及Operation HTTP仍未完成。",
+        "ISJSON OBJECT要求SQL Server2022；本次容器16.0.4250.1／compatibility160已確認，正式引擎相容與部署仍NOT_RUN。",
+        "沒有保存期限預設、清理器、背景排程、正式資料寫入或push；上游正式來源與核章後整合、獨立驗收仍PARTIAL／NOT_RUN。"
+      ],
+      "next_action": "接續WI-09受理／持久帳本repository：以明確最大筆數與冪等保證政策保存原始payload與index，驗證重送返回相同Operation、完整讀取與未知／損毀拒絕；再接單筆回報／稽核／結果同交易及排他attempt恢復，不能靠暫時receipt或目前表冊狀態推定重做。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-09-0002.json",
+          "sha256": "e3ea1b962e20330d89cd9dc08911cd9879dd7c72c1381937c466608b47be9206"
+        },
+        {
+          "path": "src/verification/contracts/batch-respond-journal-sql.md",
+          "sha256": "95eddeadb2ea82f58d5cffcb95316ab119b0e58581731675d25ad9a73c4bd011"
+        },
+        {
+          "path": "src/verification/contracts/batch-respond-recovery.md",
+          "sha256": "a5a660f88f25ff6e712cb3c76245d98a6fc5d5225b34cfce55a18e29f036d863"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/Migrations/009-batch-respond-journal.sql",
+          "sha256": "33f37e5a2c1c39c07c6869453b17d7801ed1bb19e000887de3680e7a64a1d9f8"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+          "sha256": "4763ead95bcd417fc39e1cd37994a121caa4e1eaf58aa604c15880a5e414a7e0"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+          "sha256": "9b7802adc8bf9a630b23b2d50a44d0d73511e28081cf7b8fd28bd91c3ac8c53f"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/ConfigUpdateMigrationTests.cs",
+          "sha256": "b2399d5a5dac0a2c20310f93afa5e366e7fd7efcc3838cafbef80467f43a39a3"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs",
+          "sha256": "cfcf738cd6ebfbb3d02626caa880c6f1bb51bd52867b9359a9602f59e4f1b1b5"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+          "sha256": "19b75eae9619ee0c4dc513601d77dffaba1ea7dce520af97d1f9ce8e320ca1d3"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs",
+          "sha256": "f51686958d1f36cefbf569ae34ecceef47d36898f4d2e0ae13d130700ebfbb77"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SubmissionHistoryMigrationTests.cs",
+          "sha256": "075790dea797aa81f09bb586c6b57f86d0060f4cdb3b6c123585ae9e08836627"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "4ac8e8096d306de1322ece4ce7a165600fcf6cc7",
+    "sha": "678a6138674813302558c12b736231752c1cd09f",
     "kind": "round",
-    "round_id": "WI-08-0009"
+    "round_id": "WI-09-0001"
   },
   "completion": {
     "goal_complete": false,
@@ -18963,19 +19323,19 @@
     "migration_database": "VerificationMigration",
     "username": "verification_migration",
     "credentials_file": "/home/cys/.local/state/udb/verification-migration/credentials.json",
-    "observed_at": "2026-11-18T08:31:34.700580+00:00",
+    "observed_at": "2026-11-18T08:44:43.250102+00:00",
     "verification_ref": "external/as-is-candidates/verification/local-db/checks.json",
     "reference_schema_status": "MODEL_SNAPSHOT_29_TABLES_2_VIEWS",
-    "migration_domain_schema_status": "CANDIDATE_V8_APPLIED_14_TABLES",
-    "data_origin": "Existing synthetic SQL regression fixtures cleaned; thirteen business tables empty, eight migration records retained. No current/legacy data copied.",
+    "migration_domain_schema_status": "CANDIDATE_V9_APPLIED_16_TABLES",
+    "data_origin": "Synthetic v9 migration/constraint and existing SQL fixtures cleaned; fifteen business tables empty, nine migration records retained. No current/legacy data copied.",
     "production_database_accessed": false,
     "catalog_reference_database": "VerificationLegacyCatalog",
     "catalog_reference_schema_status": "MODEL_COLUMNS_PK_PLUS_28_LIVE_UNIQUE_CONSTRAINTS",
     "catalog_verification_ref": "external/as-is-candidates/verification/local-db/catalog-checks.json",
-    "design_boundary": "Schema v8 unchanged; new recovery policy uses synthetic journal only. Batch SQL/HTTP, crash recovery, formal sources and independent acceptance pending.",
-    "migration_domain_schema_version": 8,
-    "migration_domain_schema_sha256": "2044DA4D64D7237035B0BD1CE0B6CA786DCAB504140E7AFDBD929E90B2149CB0",
-    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-09-0001.json"
+    "design_boundary": "Batch journal schema v9 verified in guarded SQL2022 container. Admission/execution repository, batch HTTP, crash recovery, formal sources and independent acceptance pending.",
+    "migration_domain_schema_version": 9,
+    "migration_domain_schema_sha256": "3C62243DF072CA6C5D54D0FD553D066D98EE5902A2DAFB9B0180182DFF8BB66A",
+    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-09-0002.json"
   },
   "pending_specification_updates": [
     {

@@ -1,6 +1,6 @@
 # 批次回報逐筆帳本與恢復判定
 
-WI-09-0001。依 [M17 部分成功裁定](../../../external/as-is-candidates/verification/review/decisions-withdrawal-and-batch.md)、[批次 API 契約](../../../external/as-is-candidates/verification/review/03-api-contract.md)及 [WI-09 工作定義](../../../external/as-is-candidates/verification/work-items/items.json)，建立可供後續 SQL 執行器使用的純恢復判定。核章前單筆回報、撤回及持久 receipt 沿用 [WI-08 交易](pre-upload-command-persistence.md)。本輪不是批次 HTTP、SQL 持久化或中斷演練的驗收。
+WI-09-0001。依 [M17 部分成功裁定](../../../external/as-is-candidates/verification/review/decisions-withdrawal-and-batch.md)、[批次 API 契約](../../../external/as-is-candidates/verification/review/03-api-contract.md)及 [WI-09 工作定義](../../../external/as-is-candidates/verification/work-items/items.json)，建立可供後續 SQL 執行器使用的純恢復判定。核章前單筆回報、撤回及持久 receipt 沿用 [WI-08 交易](pre-upload-command-persistence.md)。本輪不是批次 HTTP、SQL 持久化或中斷演練的驗收。後續 WI-09-0002 已新增 [帳本 SQL schema v9](batch-respond-journal-sql.md)，受理／執行 repository 與同交易逐筆結果仍待接合。
 
 ## 本輪資料邊界
 

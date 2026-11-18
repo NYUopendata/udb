@@ -7,8 +7,8 @@ namespace IP.Verification.Infrastructure;
 
 public sealed class SchemaMigrator(IsolatedSqlDatabase database)
 {
-    private static readonly string[] Scripts = [ReadScript("001-first-stage.sql"), ReadScript("002-period-and-config.sql"), ReadScript("003-config-creation-metadata.sql"), ReadScript("004-stage-creation-metadata.sql"), ReadScript("005-school-progress-evidence.sql"), ReadScript("006-period-school-roster.sql"), ReadScript("007-config-update-metadata.sql"), ReadScript("008-school-submission-history.sql")];
-    private static readonly string[] BusinessTables = ["SchoolVerification", "ReportCheck", "CheckResponseHistory", "AuditEvent", "IdempotencyRecord", "ReportConfig", "VerificationStage", "SchoolApplicabilityRevision", "SchoolApplicabilityMember", "SchoolSignatureEvidence", "PeriodSchoolRoster", "PeriodSchoolRosterRevision", "PeriodSchoolRosterMember"];
+    private static readonly string[] Scripts = [ReadScript("001-first-stage.sql"), ReadScript("002-period-and-config.sql"), ReadScript("003-config-creation-metadata.sql"), ReadScript("004-stage-creation-metadata.sql"), ReadScript("005-school-progress-evidence.sql"), ReadScript("006-period-school-roster.sql"), ReadScript("007-config-update-metadata.sql"), ReadScript("008-school-submission-history.sql"), ReadScript("009-batch-respond-journal.sql")];
+    private static readonly string[] BusinessTables = ["BatchRespondItem", "BatchRespondOperation", "SchoolVerification", "ReportCheck", "CheckResponseHistory", "AuditEvent", "IdempotencyRecord", "ReportConfig", "VerificationStage", "SchoolApplicabilityRevision", "SchoolApplicabilityMember", "SchoolSignatureEvidence", "PeriodSchoolRoster", "PeriodSchoolRosterRevision", "PeriodSchoolRosterMember"];
 
     public async Task ApplyAsync(CancellationToken cancellationToken = default)
     {
@@ -47,6 +47,8 @@ public sealed class SchemaMigrator(IsolatedSqlDatabase database)
                 $"SELECT CASE WHEN EXISTS(SELECT 1 FROM verification.[{table}] WITH(TABLOCKX,HOLDLOCK)) THEN 1 ELSE 0 END", cancellationToken)) != 0)
                 throw new InvalidOperationException("Rollback refused: verification business data exists. Preserve data and use a forward migration.");
         await ExecuteAsync(connection, transaction, """
+            DROP TABLE verification.BatchRespondItem;
+            DROP TABLE verification.BatchRespondOperation;
             ALTER TABLE verification.PeriodSchoolRoster DROP CONSTRAINT FK_Roster_CurrentRevision;
             DROP TABLE verification.PeriodSchoolRosterMember;
             DROP TABLE verification.PeriodSchoolRosterRevision;

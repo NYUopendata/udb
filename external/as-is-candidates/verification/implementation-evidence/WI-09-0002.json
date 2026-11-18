@@ -1,0 +1,821 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-09-0002",
+  "recorded_at": "2026-11-18T08:44:43.250102+00:00",
+  "evidence_level": "ISOLATED_SQL_SCHEMA_MIGRATION_CONSTRAINTS_AND_DDL_ROLLBACK_WITH_SYNTHETIC_DATA",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/batch-respond-journal-sql.md",
+      "sha256": "95eddeadb2ea82f58d5cffcb95316ab119b0e58581731675d25ad9a73c4bd011"
+    },
+    {
+      "path": "src/verification/contracts/batch-respond-recovery.md",
+      "sha256": "a5a660f88f25ff6e712cb3c76245d98a6fc5d5225b34cfce55a18e29f036d863"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/Migrations/009-batch-respond-journal.sql",
+      "sha256": "33f37e5a2c1c39c07c6869453b17d7801ed1bb19e000887de3680e7a64a1d9f8"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+      "sha256": "4763ead95bcd417fc39e1cd37994a121caa4e1eaf58aa604c15880a5e414a7e0"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+      "sha256": "9b7802adc8bf9a630b23b2d50a44d0d73511e28081cf7b8fd28bd91c3ac8c53f"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+      "sha256": "19b75eae9619ee0c4dc513601d77dffaba1ea7dce520af97d1f9ce8e320ca1d3"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SubmissionHistoryMigrationTests.cs",
+      "sha256": "075790dea797aa81f09bb586c6b57f86d0060f4cdb3b6c123585ae9e08836627"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ConfigUpdateMigrationTests.cs",
+      "sha256": "b2399d5a5dac0a2c20310f93afa5e366e7fd7efcc3838cafbef80467f43a39a3"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs",
+      "sha256": "f51686958d1f36cefbf569ae34ecceef47d36898f4d2e0ae13d130700ebfbb77"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs",
+      "sha256": "cfcf738cd6ebfbb3d02626caa880c6f1bb51bd52867b9359a9602f59e4f1b1b5"
+    }
+  ],
+  "document_checks": {
+    "status": "PASS",
+    "bound_specification_hashes": 8,
+    "local_markdown_links": 8,
+    "work_item_ids_dependencies_unchanged": true,
+    "existing_openapi_documents": {
+      "status": "PASS",
+      "scope": "OPENAPI_DOCUMENT_ONLY",
+      "documents": [
+        {
+          "document": "check-response-history.openapi.json",
+          "operations": [
+            "GetCheckResponse",
+            "ListCheckResponses"
+          ]
+        },
+        {
+          "document": "first-stage-read.openapi.json",
+          "operations": [
+            "ListSchoolVerifications",
+            "GetSchoolVerification",
+            "ListReportChecks",
+            "GetReportCheck"
+          ]
+        },
+        {
+          "document": "initial-school-assignment.openapi.json",
+          "operations": [
+            "InitializeSchoolVerifications"
+          ]
+        },
+        {
+          "document": "report-check-commands.openapi.json",
+          "operations": [
+            "RespondReportCheck",
+            "WithdrawReportCheck"
+          ]
+        },
+        {
+          "document": "report-config-close.openapi.json",
+          "operations": [
+            "CloseReportConfig",
+            "GetReportConfig",
+            "UpdateReportConfig",
+            "CreateReportConfig",
+            "ListReportConfigs"
+          ]
+        },
+        {
+          "document": "stage.openapi.json",
+          "operations": [
+            "CreateVerificationStage",
+            "ListVerificationStages",
+            "GetVerificationStage"
+          ]
+        }
+      ],
+      "business_acceptance": "NOT_RUN"
+    },
+    "schema_v1_to_v8_hashes_unchanged": true,
+    "candidate_schema_version": 9
+  },
+  "sql_red": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi09-0002-sql-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 691,
+      "executed": 691,
+      "passed": 639,
+      "failed": 52,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "failed_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"complete-error\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"op-state\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"success-array\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"expiry\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Unstarted_and_terminal_items_preserve_original_payload_index_and_missing_target_without_creating_checks",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"delete-school\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Populated_journal_prevents_empty_rollback_and_empty_round_trip_recreates_all_constraints",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"request-key-only\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"op-id\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"json\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"duplicate-attempt\", expected: 2601)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"duplicate-index\", expected: 2627)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"success-no-time\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"format\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"revision\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"duplicate-check\", expected: 2627)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"failed-no-error\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"pending-time\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(fault: \"none\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"issuer\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(fault: \"operation\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"count\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"user\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"retain-running\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"failed-array-error\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"running-no-attempt\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(fault: \"attempt-index\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"array\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Request_id_guarantee_and_result_retention_are_explicit_and_not_tied_to_temporary_single_receipts",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(fault: \"item\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"negative-index\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"complete-no-time\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"check-id\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"failed-unknown-code\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(fault: \"request-index\")",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"request-id-only\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"success-no-receipt\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"failed-no-code\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"op-space\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"subject\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"pending-success\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"school\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"missing-operation\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"delete-operation\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"request-version\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"early-retain\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"empty-attempt\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"short-retain\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"check-space\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"terminal-attempt\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"failed-with-success\", expected: 547)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"duplicate-request-key\", expected: 2601)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: 9\nActual:   8"
+      }
+    ],
+    "reason": "All52 new cases require migration9; before implementation actual latest is8. All639 existing SQL cases pass. Red build succeeded."
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "general_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --no-build --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi09-0002-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 1559,
+      "executed": 1559,
+      "passed": 1559,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "scope": "Existing1559 regression; no new general tests this round."
+  },
+  "sql_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi09-0002-sql-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 691,
+      "executed": 691,
+      "passed": 691,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(fault: \"item\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"pending-time\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"duplicate-index\", expected: 2627)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"negative-index\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"op-state\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"array\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Populated_journal_prevents_empty_rollback_and_empty_round_trip_recreates_all_constraints",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"check-space\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"success-no-time\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"revision\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"user\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Request_id_guarantee_and_result_retention_are_explicit_and_not_tied_to_temporary_single_receipts",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"check-id\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"op-id\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"success-no-receipt\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"terminal-attempt\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Unstarted_and_terminal_items_preserve_original_payload_index_and_missing_target_without_creating_checks",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"complete-no-time\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"count\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"request-id-only\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"missing-operation\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"early-retain\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"short-retain\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"request-version\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"format\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"retain-running\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(fault: \"attempt-index\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(fault: \"request-index\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"empty-attempt\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(fault: \"operation\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"delete-operation\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"issuer\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"failed-with-success\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"pending-success\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"success-array\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"subject\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"duplicate-request-key\", expected: 2601)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"failed-array-error\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"complete-error\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"failed-unknown-code\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"running-no-attempt\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"duplicate-attempt\", expected: 2601)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"failed-no-error\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"expiry\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"json\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"failed-no-code\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(fault: \"none\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"school\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"op-space\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"duplicate-check\", expected: 2627)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"delete-school\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: \"request-key-only\", expected: 547)",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ],
+    "assertions": [
+      "V8 trusted reconstruction and forward upgrade preserve existing rows, rowversions, unknown/false/true lifetime submission facts, long original comment and all previous migration records.",
+      "Faults after operation table, item table, request-key index and attempt index roll back all v9 objects and keep v8 unchanged; removing fault allows repeatable upgrade.",
+      "Database constraints reject duplicate operation-item/index/check/attempt/request key, invalid state payloads, malformed JSON/array, invalid identity and retention boundaries.",
+      "Missing ReportCheck is still representable by failed item at original index without creating a check; original long Unicode request JSON persists.",
+      "Request-id guarantee and retention have explicit boundaries, nullable keys allow multiple no-id operations, and no FK couples journal lifetime to single-command receipts.",
+      "Populated journal blocks empty rollback; empty rollback/reapply recreates16 tables. Old migration tests retain historical-boundary assertions while latest schema expectations update."
+    ]
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "AuditEvent": 0,
+      "BatchRespondItem": 0,
+      "BatchRespondOperation": 0,
+      "CheckResponseHistory": 0,
+      "IdempotencyRecord": 0,
+      "PeriodSchoolRoster": 0,
+      "PeriodSchoolRosterMember": 0,
+      "PeriodSchoolRosterRevision": 0,
+      "ReportCheck": 0,
+      "ReportConfig": 0,
+      "SchemaMigration": 9,
+      "SchoolApplicabilityMember": 0,
+      "SchoolApplicabilityRevision": 0,
+      "SchoolSignatureEvidence": 0,
+      "SchoolVerification": 0,
+      "VerificationStage": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      },
+      {
+        "version": 5,
+        "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+        "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+      },
+      {
+        "version": 6,
+        "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+        "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+      },
+      {
+        "version": 7,
+        "script_sha256": "E6E066BC86C013C9FF0205733B381CC34A9AF5FBA9D537B18056F09A5992CFCB",
+        "schema_sha256": "9337E5FA8B9DEDDB20EFA64FA484E8943D987A2E4ABBE04FB93D494571356390"
+      },
+      {
+        "version": 8,
+        "script_sha256": "F55EE80067ACBA43E48B709ECF6E7054101BC4D2CD74CDDDB6EAAD8EB1BD902A",
+        "schema_sha256": "2044DA4D64D7237035B0BD1CE0B6CA786DCAB504140E7AFDBD929E90B2149CB0"
+      },
+      {
+        "version": 9,
+        "script_sha256": "33F37E5A2C1C39C07C6869453B17D7801ED1BB19E000887DE3680E7A64A1D9F8",
+        "schema_sha256": "3C62243DF072CA6C5D54D0FD553D066D98EE5902A2DAFB9B0180182DFF8BB66A"
+      }
+    ]
+  },
+  "sql_engine_observed": {
+    "product_version": "16.0.4250.1",
+    "compatibility_level": 160,
+    "database": "VerificationMigration"
+  },
+  "design_sources": [
+    {
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/isjson-transact-sql?view=sql-server-ver16",
+      "checked_on": "2026-11-18"
+    }
+  ],
+  "limitations": [
+    "本輪只實作批次帳本schema與migration，未接合受理／執行repository、同交易單筆結果或批次HTTP，不宣稱AC08／24／25通過。",
+    "52項新SQL測試全部先因缺少schema v9有效RED；更新既有升版測試的最新版本與表數斷言，保留舊版故障與保留資料判準。",
+    "schema測試中的請求／receipt JSON為合成物件，只證明儲存約束，不是已驗證Application結果；JSON重複屬性／語意及完整index需repository驗證。",
+    "同交易更新、當前授權與期程、終態不可倒退、hash語意、排他attempt／真實中斷恢復及Operation HTTP仍未完成。",
+    "ISJSON OBJECT要求SQL Server2022；本次容器16.0.4250.1／compatibility160已確認，正式引擎相容與部署仍NOT_RUN。",
+    "沒有保存期限預設、清理器、背景排程、正式資料寫入或push；上游正式來源與核章後整合、獨立驗收仍PARTIAL／NOT_RUN。"
+  ],
+  "batch_schema_validation": "PASS_ISOLATED_SQL",
+  "batch_execution_repository_and_http": "NOT_RUN",
+  "batch_process_crash_recovery": "NOT_RUN",
+  "formal_identityserver_and_sources": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_accessed": false,
+  "push_performed": false
+}
