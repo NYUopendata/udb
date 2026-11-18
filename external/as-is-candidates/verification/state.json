@@ -2,7 +2,7 @@
   "schema_version": "verification.goal-state.v1",
   "state_revision": 46,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T15:52:50.116391+00:00",
+  "updated_at": "2026-11-18T16:02:28.580865+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -697,14 +697,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-12-0001",
+    "active_round_id": "WI-12-0002",
     "active_work_item_id": "WI-12",
     "next_work_item_id": "WI-12",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "IMPLEMENT_ADMIN_UNLOCK_CREATION_TRANSACTION_AND_API",
+      "kind": "IMPLEMENT_ADMIN_UNLOCK_CREATE_API_AND_INVALIDATION",
       "target": "WI-12",
-      "description": "WI-12實作管理者建立解鎖的垂直切片：精準校期／單表管理驗權、etag與requestId、解鎖紀錄＋新核章要求＋失效觀測＋稽核原子提交，讀取進度立即由綠轉黃；保留HasSubmittedSignature歷史與已完成表冊。期限依當前First期程，不實作Revoke/Delete或提前重新鎖定。再接核章後單筆／批次修改及再次上傳消耗解鎖；Q03不再重問。"
+      "description": "WI-12在v12解鎖紀錄上實作Create API與SQL同交易：管理者精準校期／單表授權、school etag與requestId、核章要求遞增／舊核章失效／稽核；進度讀取必須驗證失效觀測後立即由綠轉黃，不能只清空指標或重設HasSubmittedSignature。其後接已核章校方單筆／批次修改與再次上傳消耗grant；驗證期程跟隨及截止。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -1635,7 +1635,8 @@
       "acceptance": {
         "status": "PARTIAL",
         "evidence_refs": [
-          "external/as-is-candidates/verification/implementation-evidence/WI-12-0001.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-12-0001.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-12-0002.json"
         ],
         "review_refs": []
       },
@@ -1650,7 +1651,8 @@
         ]
       },
       "round_ids": [
-        "WI-12-0001"
+        "WI-12-0001",
+        "WI-12-0002"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -28541,7 +28543,7 @@
       "kind": "PREPARATION",
       "work_item_id": "WI-12",
       "started_at": "2026-11-18T15:44:07.621291+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-18T15:55:14.345995+00:00",
       "start_head": "f23f4184fa1f5419b1e97d9d9dd2af0a1375a37c",
       "work_outcome": "COMPLETED",
       "summary": "Q03三項裁定已回填BR08/10、AC04/05/16、API與WI12計畫：解鎖立即使原核章失效、期限跟隨合法期程、不提供提前重新鎖定，移除撤銷API提案。完成12個來源檔的接合分析及具體驗證計畫；未冒稱已實作解鎖。",
@@ -28663,8 +28665,8 @@
           "external/as-is-candidates/verification/work-items/work-items.md",
           "src/verification/contracts/admin-unlock-preparation.md"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "1dd7b4ce4b479b2155136c8ed0097a9fb566b72c",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/state.json",
@@ -28737,12 +28739,368 @@
           "sha256": "2e4c39af36cb04a3a309013c1a10f6414b74ad6adb36a0f1388a26c37054a58c"
         }
       ]
+    },
+    {
+      "round_id": "WI-12-0002",
+      "kind": "IMPLEMENTATION",
+      "work_item_id": "WI-12",
+      "started_at": "2026-11-18T15:55:14.345995+00:00",
+      "finished_at": null,
+      "start_head": "1dd7b4ce4b479b2155136c8ed0097a9fb566b72c",
+      "work_outcome": "COMPLETED",
+      "summary": "新增隔離SQL v12 UnlockGrant前向遷移，第一階段校期／單表／消耗參照及主體完整性由FK與CHECK約束；空庫回退與既有v1-v11升級回歸通過。保存8個過時版本預期測試的完整原始碼；產品API尚未實作。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-11"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-12-0001.json"
+        ],
+        "allowed_actions": [
+          "在隔離SQL容器實作並驗證解鎖紀錄schema，不觸碰正式資料"
+        ],
+        "blocked_actions": [
+          "正式身分／儲存與獨立驗收；不改現行資料庫或正式發布"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "1dd7b4ce4b479b2155136c8ed0097a9fb566b72c"
+        },
+        {
+          "id": "unlock-schema-absent-red",
+          "status": "EXPECTED_FAILURE",
+          "details": {
+            "total": 1,
+            "executed": 1,
+            "passed": 0,
+            "failed": 1,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "v12-scope-school-fk-focused-and-sql-regression",
+          "status": "PASS",
+          "details": {
+            "total": 935,
+            "executed": 935,
+            "passed": 935,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "both-builds-and-general-regression",
+          "status": "PASS",
+          "details": {
+            "total": 1914,
+            "executed": 1914,
+            "passed": 1914,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "container-v12-and-old-hashes-clean",
+          "status": "PASS",
+          "details": {
+            "database": "VerificationMigration",
+            "table_counts": {
+              "AuditEvent": 0,
+              "BatchRespondItem": 0,
+              "BatchRespondOperation": 0,
+              "CheckResponseHistory": 0,
+              "IdempotencyRecord": 0,
+              "PeriodSchoolRoster": 0,
+              "PeriodSchoolRosterMember": 0,
+              "PeriodSchoolRosterRevision": 0,
+              "ReportCheck": 0,
+              "ReportConfig": 0,
+              "SchemaMigration": 12,
+              "SchoolApplicabilityMember": 0,
+              "SchoolApplicabilityRevision": 0,
+              "SchoolSignatureEvidence": 0,
+              "SchoolVerification": 0,
+              "SignatureSubmission": 0,
+              "SignatureUploadAttempt": 0,
+              "UnlockGrant": 0,
+              "VerificationStage": 0
+            },
+            "temporary_fault_trigger_count": 0,
+            "migrations": [
+              {
+                "version": 1,
+                "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+                "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+              },
+              {
+                "version": 2,
+                "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+                "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+              },
+              {
+                "version": 3,
+                "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+                "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+              },
+              {
+                "version": 4,
+                "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+                "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+              },
+              {
+                "version": 5,
+                "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+                "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+              },
+              {
+                "version": 6,
+                "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+                "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+              },
+              {
+                "version": 7,
+                "script_sha256": "E6E066BC86C013C9FF0205733B381CC34A9AF5FBA9D537B18056F09A5992CFCB",
+                "schema_sha256": "9337E5FA8B9DEDDB20EFA64FA484E8943D987A2E4ABBE04FB93D494571356390"
+              },
+              {
+                "version": 8,
+                "script_sha256": "F55EE80067ACBA43E48B709ECF6E7054101BC4D2CD74CDDDB6EAAD8EB1BD902A",
+                "schema_sha256": "2044DA4D64D7237035B0BD1CE0B6CA786DCAB504140E7AFDBD929E90B2149CB0"
+              },
+              {
+                "version": 9,
+                "script_sha256": "33F37E5A2C1C39C07C6869453B17D7801ED1BB19E000887DE3680E7A64A1D9F8",
+                "schema_sha256": "3C62243DF072CA6C5D54D0FD553D066D98EE5902A2DAFB9B0180182DFF8BB66A"
+              },
+              {
+                "version": 10,
+                "script_sha256": "300F1AEA274C4E1A115049BDF27C9352BBC0B6E7479677D62E5B09DA9CF18F2F",
+                "schema_sha256": "E891828E230687E950EB4A4835E26C326B90BD5A2D0CE8EA5952067E5B22789C"
+              },
+              {
+                "version": 11,
+                "script_sha256": "2E40E1F786B5EF25169A2DD8F5CCD54A92A76E02BD6E7DA8C00FE6935767D86A",
+                "schema_sha256": "B9EF0E592C9243F248FD23A606F42CA32CD960F5CF38CD9D513FB2234B7F8F87"
+              },
+              {
+                "version": 12,
+                "script_sha256": "2D34A9EC82294B6C83D94F4B2A9E8B5063BD562EED49A088E89205C755269D32",
+                "schema_sha256": "9840FA7D712B09143B3B6B106CBF6B8D50FEE143979407860CF4E6CFF6424171"
+              }
+            ]
+          }
+        },
+        {
+          "id": "preserved-original-test-sources",
+          "status": "PASS",
+          "details": {
+            "count": 8
+          }
+        },
+        {
+          "id": "create-unlock-api-progress-reseal-independent-acceptance",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-12-0002",
+        "expected_parent": "1dd7b4ce4b479b2155136c8ed0097a9fb566b72c",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-12-0002.json",
+          "src/verification/contracts/admin-unlock-schema.md",
+          "src/verification/src/IP.Verification.Infrastructure/Migrations/012-unlock-grant.sql",
+          "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/UnlockGrantMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SubmissionHistoryMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/ConfigUpdateMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0002/BatchJournalMigrationTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0002/ConfigUpdateMigrationTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0002/PreUploadCheckCommandTests.SignatureSubmission.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0002/ProgressMigrationTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0002/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0002/SchemaMigrationTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0002/SchoolRosterMigrationTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0002/SignatureUploadJournalTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0002/SubmissionHistoryMigrationTests.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-12-0002.json",
+        "src/verification/contracts/admin-unlock-schema.md",
+        "src/verification/src/IP.Verification.Infrastructure/Migrations/012-unlock-grant.sql",
+        "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/UnlockGrantMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SubmissionHistoryMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/ConfigUpdateMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0002/BatchJournalMigrationTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0002/ConfigUpdateMigrationTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0002/PreUploadCheckCommandTests.SignatureSubmission.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0002/ProgressMigrationTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0002/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0002/SchemaMigrationTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0002/SchoolRosterMigrationTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0002/SignatureUploadJournalTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0002/SubmissionHistoryMigrationTests.cs"
+      ],
+      "previous_goal_turn_classification": "PROGRESS_AUTHORITATIVE_STATE_CHANGED",
+      "pending_clarifications": [],
+      "work_finished_at": "2026-11-18T16:02:28.580865+00:00",
+      "remaining_work": [
+        "v12 has only a guarded isolated SQL schema and constraint test; no CreateUnlockGrant API, grant authorization, invalidation transaction, progress yellow transition or re-upload implementation is delivered.",
+        "Legacy database remains read-only and untouched. Formal schema adoption, IdentityServer mapping, storage acceptance, business acceptance and independent review are NOT_RUN.",
+        "Historical v1-v11 migration scripts and hashes unchanged; all eight modified test files have full original parent-commit snapshots."
+      ],
+      "next_action": "WI-12在v12解鎖紀錄上實作Create API與SQL同交易：管理者精準校期／單表授權、school etag與requestId、核章要求遞增／舊核章失效／稽核；進度讀取必須驗證失效觀測後立即由綠轉黃，不能只清空指標或重設HasSubmittedSignature。其後接已核章校方單筆／批次修改與再次上傳消耗grant；驗證期程跟隨及截止。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-12-0002.json",
+          "sha256": "4d3f62758302be424fefe169ab1e5bf9797697234f1c8de5817e899e7ca20af8"
+        },
+        {
+          "path": "src/verification/contracts/admin-unlock-schema.md",
+          "sha256": "242e4182792a6edf142abd54219f23dc5cca06c4d4c6e1d0f1c3dc898e818caf"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/Migrations/012-unlock-grant.sql",
+          "sha256": "2d34a9ec82294b6c83d94f4b2a9e8b5063bd562eed49a088e89205c755269d32"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+          "sha256": "e1524c1e90bfcace22a983ef5f99809c2cbe054f8ec2b5cbf5525f0848a56ce0"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/UnlockGrantMigrationTests.cs",
+          "sha256": "23108e1df08a8abe23635a4d1ce23a8bb4a1365e65410741280ea6068a479677"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+          "sha256": "f7d9fdffa9b13df75eb754ab18aced2b1cbf53d0feebe7ade85fb5a56537bffe"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+          "sha256": "5665f32f090f9e73c09c3c7b06648413605ccb0f08842d3cef541499d4511b08"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs",
+          "sha256": "6ef2028e28b74e1822dd0bfefd319387c5c7d0c06ecf0d0c9bcb18ded196bc86"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SubmissionHistoryMigrationTests.cs",
+          "sha256": "8b89a0367112f070fb14a74a925b5f295498a36b800c183b05f25d9d3931854c"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/ConfigUpdateMigrationTests.cs",
+          "sha256": "7afc818ccd652a3ff652a2553704af8c5805782de6f589767d8cb8512a490f3c"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs",
+          "sha256": "88cc5671132421f83c3b011cd156dece897c49a36992e83df85dc203ab116854"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+          "sha256": "ea39a002eec6313145ef3de55a6127eed81cdac0b63b1e92ad5489ecdd1407da"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+          "sha256": "d7b96bb8b231e0555d09739fc69a0adda43fcf4680bdc9dd87de2975462a91f0"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0002/BatchJournalMigrationTests.cs",
+          "sha256": "90ba89746db76180e2cdb77fa2f690e6241e7b01911727d2dc62c9a57345f1ad"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0002/ConfigUpdateMigrationTests.cs",
+          "sha256": "bccaddd62523460c3889d9a5609a35fff54267ed04fcf83f5a8c18e9f0293d1c"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0002/PreUploadCheckCommandTests.SignatureSubmission.cs",
+          "sha256": "e4ab426e0911b5dacdf84493414605e705540677591702e0af00d33ee2b0f872"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0002/ProgressMigrationTests.cs",
+          "sha256": "d3606ee5af4000d6321d8e70c06ca2349920f3af9058794b997583a6c8816864"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0002/README.md",
+          "sha256": "ec0522890951664250962fe62b5b5ef6c16abf57952b457c3e6ab64e64b2a0fc"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0002/SchemaMigrationTests.cs",
+          "sha256": "d0773c1baa392830feeb5f963b5846bdbc176c643b32475b5d63147bccf36839"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0002/SchoolRosterMigrationTests.cs",
+          "sha256": "2eb1831ee3792ba8c4503c759a6f02c32636affaa458abd42c04b0df1bcc197d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0002/SignatureUploadJournalTests.cs",
+          "sha256": "8559e1b534b6edf94b0aa51eaea87c27aecf732940dc928c37a0402d3dbefea2"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0002/SubmissionHistoryMigrationTests.cs",
+          "sha256": "7ec722b356736b521ac2b2d0419d2e70ead2b421cd7f20bbe4b18f2c7f7bc06a"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "f23f4184fa1f5419b1e97d9d9dd2af0a1375a37c",
+    "sha": "1dd7b4ce4b479b2155136c8ed0097a9fb566b72c",
     "kind": "round",
-    "round_id": "WI-11-0010"
+    "round_id": "WI-12-0001"
   },
   "completion": {
     "goal_complete": false,
@@ -28764,19 +29122,19 @@
     "migration_database": "VerificationMigration",
     "username": "verification_migration",
     "credentials_file": "/home/cys/.local/state/udb/verification-migration/credentials.json",
-    "observed_at": "2026-11-18T15:52:50.116391+00:00",
+    "observed_at": "2026-11-18T16:02:28.580865+00:00",
     "verification_ref": "external/as-is-candidates/verification/local-db/checks.json",
     "reference_schema_status": "MODEL_SNAPSHOT_29_TABLES_2_VIEWS",
     "migration_domain_schema_status": "CANDIDATE_V11_APPLIED_18_TABLES",
-    "data_origin": "Existing regression fixtures cleaned; seventeen business tables empty, eleven migration records retained; all50 child processes exited.",
+    "data_origin": "v12 forward migration in isolated SQL; eighteen business tables empty, twelve migration records retained; all50 regression child processes exited.",
     "production_database_accessed": false,
     "catalog_reference_database": "VerificationLegacyCatalog",
     "catalog_reference_schema_status": "MODEL_COLUMNS_PK_PLUS_28_LIVE_UNIQUE_CONSTRAINTS",
     "catalog_verification_ref": "external/as-is-candidates/verification/local-db/catalog-checks.json",
-    "design_boundary": "No schema or product change in WI12 decision/preparation round; all new unlock behavior remains to implement and verify.",
+    "design_boundary": "UnlockGrant schema only. No product mutation or invalidation API yet; old v1-v11 migration scripts unchanged.",
     "migration_domain_schema_version": 11,
     "migration_domain_schema_sha256": "B9EF0E592C9243F248FD23A606F42CA32CD960F5CF38CD9D513FB2234B7F8F87",
-    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-12-0001.json"
+    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-12-0002.json"
   },
   "pending_specification_updates": [
     {
