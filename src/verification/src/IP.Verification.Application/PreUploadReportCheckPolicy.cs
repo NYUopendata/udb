@@ -9,7 +9,7 @@ public enum PreUploadCheckOperation { Respond, Withdraw }
 public sealed record PreUploadCheckCommand(PreUploadCheckOperation Operation, string Name, string ETag,
     string? DataRevision = null, string? Comment = null);
 // Must be established from complete durable submission history inside the mutation transaction.
-// A null current signature, obsolete evidence or missing file cannot prove HasEverSubmitted=false.
+// A prior submission requires a trusted current evidence pointer; the repository validates it.
 public sealed record SchoolSubmissionHistory(string SchoolName, long RequirementRevision, bool HasEverSubmitted,
     bool HasEffectiveUnlock = false);
 public enum PreUploadCheckOutcome
@@ -54,9 +54,7 @@ public static class PreUploadReportCheckPolicy
         if (snapshot.SnapshotTime < snapshot.FirstStage!.OpenTime) return new(PreUploadCheckOutcome.PeriodNotOpen);
         if (snapshot.SnapshotTime >= snapshot.FirstStage.CloseTime) return new(PreUploadCheckOutcome.PeriodClosed);
         if (snapshot.Config!.State == "CLOSED") return new(PreUploadCheckOutcome.ReportClosed);
-        // A lifetime submission remains true. Only a current scoped grant can reopen this check.
-        if (submissions.HasEverSubmitted && !submissions.HasEffectiveUnlock)
-            return new(PreUploadCheckOutcome.PostUploadPolicyRequired);
+        // A school may revise checks until the period closes. The transaction invalidates its current signature.
         if (command.Operation == PreUploadCheckOperation.Withdraw && projected.Resource!.State != CheckProgressState.Completed)
             return new(PreUploadCheckOutcome.CheckNotCompleted);
         if (check.RequirementRevision == long.MaxValue

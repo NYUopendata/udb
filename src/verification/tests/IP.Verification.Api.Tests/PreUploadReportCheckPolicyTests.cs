@@ -153,9 +153,13 @@ public sealed class PreUploadReportCheckPolicyTests
     [Theory]
     [InlineData(PreUploadCheckOperation.Respond)]
     [InlineData(PreUploadCheckOperation.Withdraw)]
-    public void Any_historical_submission_requires_separate_unlock_policy_even_if_current_signature_is_obsolete(PreUploadCheckOperation op)
-        => Rejected(PreUploadCheckOutcome.PostUploadPolicyRequired, Evaluate(op == PreUploadCheckOperation.Respond ? Respond() : Withdraw,
-            Snapshot(true), History with { HasEverSubmitted = true }));
+    public void Historical_submission_allows_school_check_change_during_open_period(PreUploadCheckOperation op)
+    {
+        var decision = Evaluate(op == PreUploadCheckOperation.Respond ? Respond() : Withdraw,
+            Snapshot(true), History with { HasEverSubmitted = true });
+        Assert.Equal(PreUploadCheckOutcome.Ready, decision.Outcome);
+        Assert.Equal(12, decision.Transition!.RequirementRevision);
+    }
     [Fact]
     public void Known_absence_or_removed_assignment_is_not_current_work()
     {

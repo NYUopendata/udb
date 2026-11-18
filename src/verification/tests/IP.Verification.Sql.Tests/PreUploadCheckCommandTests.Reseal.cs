@@ -54,7 +54,7 @@ public sealed partial class PreUploadCheckCommandTests
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public async Task Reupload_consumes_unlock_and_relocks_even_without_a_check_change(bool modifyCheck)
+    public async Task Reupload_consumes_unlock_but_allows_further_check_changes_before_deadline(bool modifyCheck)
     {
         await using var s = await SignatureFixture.Create();
         var first = await s.Repo().CommitAsync(s.F.Actor, s.Request);
@@ -84,17 +84,21 @@ public sealed partial class PreUploadCheckCommandTests
         Assert.Equal(SchoolProgressState.Completed,
             SchoolProgress.Evaluate((await progress.ReadAsync(school, default))!.Facts).State);
         var before = await s.F.Facts();
-        Assert.Equal(PreUploadCheckWriteStatus.PostUploadPolicyRequired,
+        Assert.Equal(PreUploadCheckWriteStatus.Committed,
             (await s.F.Repo.ExecuteAsync(s.F.Actor, await s.F.Write())).Status);
-        Assert.Equal(before, await s.F.Facts());
+        Assert.NotEqual(before, await s.F.Facts());
+        Assert.Equal(SchoolProgressState.InProgress,
+            SchoolProgress.Evaluate((await progress.ReadAsync(school, default))!.Facts).State);
+        var afterFirst = await s.F.Facts();
         await s.F.Execute("UPDATE verification.VerificationStage SET CloseTimeUtc=DATEADD(day,2,CloseTimeUtc) WHERE PeriodId=@p AND Stage='first'");
-        Assert.Equal(PreUploadCheckWriteStatus.PostUploadPolicyRequired,
+        Assert.Equal(PreUploadCheckWriteStatus.Committed,
             (await s.F.Repo.ExecuteAsync(s.F.Actor, await s.F.Write())).Status);
-        Assert.Equal(before, await s.F.Facts());
+        Assert.NotEqual(afterFirst, await s.F.Facts());
+        var afterSecond = await s.F.Facts();
         var oldReplay = await s.Repo().CommitAsync(s.F.Actor, oldRequest);
         Assert.Equal(SignatureSubmissionCommitStatus.Replayed, oldReplay.Status);
         Assert.Equal(first.Receipt, oldReplay.Receipt);
-        Assert.Equal(before, await s.F.Facts());
+        Assert.Equal(afterSecond, await s.F.Facts());
     }
 
     [Fact]

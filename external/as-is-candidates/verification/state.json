@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 68,
+  "state_revision": 69,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T22:12:35.810230+00:00",
+  "updated_at": "2026-11-18T22:34:26.865925+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -965,14 +965,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-11-0015",
+    "active_round_id": "WI-11-0016",
     "active_work_item_id": "WI-11",
     "next_work_item_id": "WI-11",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "IMPLEMENT_POST_UPLOAD_CHECK_CHANGE_INVALIDATION",
+      "kind": "ASSESS_HISTORICAL_SIGNATURE_ACCESS_AND_RETENTION",
       "target": "WI-11",
-      "description": "取消截止前已上傳核章即鎖定的舊行為；學校修改或撤回檢核時同交易立即使目前核章失效，進度由綠轉黃，重傳完整組後恢復綠；驗證雙向競爭。"
+      "description": "對照已確認需求與 legacy 附件讀取／保存流程，盤點歷史核章下載、保留期限及可讀角色／學校範圍；先完成可自行查證部分，再取得缺少的業務裁定。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2014,7 +2014,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0012.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0013.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0014.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-11-0015.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0015.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0016.json"
         ],
         "review_refs": []
       },
@@ -2044,7 +2045,8 @@
         "WI-11-0012",
         "WI-11-0013",
         "WI-11-0014",
-        "WI-11-0015"
+        "WI-11-0015",
+        "WI-11-0016"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -34126,8 +34128,8 @@
           "src/verification/src/IP.Verification.Infrastructure/SqlSignatureAttachmentDeletionRepository.cs",
           "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentDeletionHttp.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "d8a6885558a9bf7980932548824172ddd5f5bb9b",
+        "reconciliation_status": "PASS"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/implementation-evidence/WI-11-0015.json",
@@ -34185,12 +34187,272 @@
           "sha256": "ec18e16d4a667fe7b1a3b8cf23834c9360e8303686d45b06611e21faa2f0e7f0"
         }
       ]
+    },
+    {
+      "round_id": "WI-11-0016",
+      "kind": "IMPLEMENTATION",
+      "work_item_id": "WI-11",
+      "started_at": "2026-11-18T22:34:26.865925+00:00",
+      "finished_at": "2026-11-18T22:34:26.865925+00:00",
+      "start_head": "d8a6885558a9bf7980932548824172ddd5f5bb9b",
+      "work_outcome": "COMPLETED",
+      "summary": "截止前已上傳核章後仍可修改或撤回檢核；同交易使核章失效並轉黃，重新上傳完整組恢復綠。保留 15 個舊規則失敗測試原碼；SQL 984、一般 1935 回歸通過。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-10",
+          "WI-12"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0015.json"
+        ],
+        "allowed_actions": [
+          "截止前檢核修改／撤回及核章失效",
+          "隔離 SQL 與 API 測試",
+          "問題測試原碼封存"
+        ],
+        "blocked_actions": [
+          "正式資料庫寫入",
+          "正式身分／儲存驗收宣稱",
+          "WI-11 結案宣稱"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "d8a6885558a9bf7980932548824172ddd5f5bb9b"
+        },
+        {
+          "id": "sql-build",
+          "status": "PASS",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "id": "focused-old-failure-regression",
+          "status": "PASS",
+          "passed": 40
+        },
+        {
+          "id": "general-regression",
+          "status": "PASS",
+          "passed": 1935
+        },
+        {
+          "id": "full-isolated-sql-regression",
+          "status": "PASS",
+          "passed": 984
+        },
+        {
+          "id": "formal-identity-storage-and-business-acceptance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-11-0016",
+        "expected_parent": "d8a6885558a9bf7980932548824172ddd5f5bb9b",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0016.json",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/BatchItemExecutionTests.cs.before-revision.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.Http.cs.before-revision.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.PostUnlock.cs.before-revision.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.Reseal.cs.before-revision.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.SignatureSubmission.cs.before-revision.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.SignatureUploadHttp.cs.before-revision.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.SourceChangeContinuous.cs.before-revision.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.SourceChangeRecheck.cs.before-revision.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.UnlockGrantReads.cs.before-revision.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.cs.before-revision.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadReportCheckPolicyTests.cs.before-revision.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/README.md",
+          "external/as-is-candidates/verification/state.json",
+          "src/verification/src/IP.Verification.Application/PreUploadReportCheckPolicy.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlNativeSignatureEvidenceVerifier.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlPreUploadCheckRepository.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/PreUploadReportCheckPolicyTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/BatchItemExecutionTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Http.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.PostUnlock.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.PostUploadModification.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Reseal.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadHttp.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeContinuous.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeRecheck.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockGrantReads.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-11-0016.json",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/BatchItemExecutionTests.cs.before-revision.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.Http.cs.before-revision.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.PostUnlock.cs.before-revision.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.Reseal.cs.before-revision.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.SignatureSubmission.cs.before-revision.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.SignatureUploadHttp.cs.before-revision.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.SourceChangeContinuous.cs.before-revision.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.SourceChangeRecheck.cs.before-revision.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.UnlockGrantReads.cs.before-revision.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.cs.before-revision.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadReportCheckPolicyTests.cs.before-revision.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/README.md",
+        "external/as-is-candidates/verification/state.json",
+        "src/verification/src/IP.Verification.Application/PreUploadReportCheckPolicy.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlNativeSignatureEvidenceVerifier.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlPreUploadCheckRepository.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/PreUploadReportCheckPolicyTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/BatchItemExecutionTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Http.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.PostUnlock.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.PostUploadModification.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Reseal.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadHttp.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeContinuous.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeRecheck.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockGrantReads.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "pending_clarifications": [
+        "未刪除歷史附件的保留期限與可讀角色／學校範圍"
+      ],
+      "work_finished_at": "2026-11-18T22:34:26.865925+00:00",
+      "remaining_work": [
+        "歷史附件下載與保留權限尚未實作／裁定",
+        "正式身分與儲存邊界驗收、獨立複核 NOT_RUN"
+      ],
+      "next_action": "對照已確認需求與 legacy 附件讀取／保存流程，盤點歷史核章下載、保留期限及可讀角色／學校範圍；先完成可自行查證部分，再取得缺少的業務裁定。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-11-0016.json",
+          "sha256": "3b37c5fc9f6666a83104830454987d5f85ef52d18ec2573896f9b791ec4bdd57"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/BatchItemExecutionTests.cs.before-revision.cs",
+          "sha256": "2d2363086526262f338fa5ecc6222354c7c717cdc202966dfe5b4c7d1b532825"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.Http.cs.before-revision.cs",
+          "sha256": "f71cc74cf51e0ecc985e8966ba76fe7d5ac12824cb8cd701c103e5780c81c554"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.PostUnlock.cs.before-revision.cs",
+          "sha256": "24d7d560f9bc0671e7367f4e96da78e3837f0a08be98e0246b9204fa574ecc77"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.Reseal.cs.before-revision.cs",
+          "sha256": "47b165022935df15300df056b79cccd2dfbf3abb39c88f1fc376270611ee5f1b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.SignatureSubmission.cs.before-revision.cs",
+          "sha256": "632a9a2825a67692bfd54b4784c1bbc9a798b6e786a263a7f26d452651a3b51b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.SignatureUploadHttp.cs.before-revision.cs",
+          "sha256": "d55712f9f7c30235452a72da7b6d005a8c12a0d5e8bbb0c5d423d934729f564e"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.SourceChangeContinuous.cs.before-revision.cs",
+          "sha256": "188283ee8460de992406100d88400ec3f0d4bebe1a95a7718a30983486b8f38b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.SourceChangeRecheck.cs.before-revision.cs",
+          "sha256": "e1122e8c5b9595d82b7b59767bcc36562a3f5078546a5b2f51054c0d36710ee8"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.UnlockGrantReads.cs.before-revision.cs",
+          "sha256": "393ca3a1e34e17af5134f25cfff1068a4fd3fbf9a0bce8cb5c3ad835843583ce"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.cs.before-revision.cs",
+          "sha256": "0aec2e13f58546b9786eb12dc69e25bd66983323088c8c1c20935e7600a3f796"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadReportCheckPolicyTests.cs.before-revision.cs",
+          "sha256": "79e588155244f55858b16183331d69ccb31e779cd474c36150d2406e061197f3"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/README.md",
+          "sha256": "02ad94748b0df96191e90b812e4f28a485eb84460676c7de7041c6c1bd36a940"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/PreUploadReportCheckPolicy.cs",
+          "sha256": "f3489537e9428885434cdc347ddc366da3bfaed3c59834b76c180aae290e8792"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlNativeSignatureEvidenceVerifier.cs",
+          "sha256": "eebb3e20b96a20db8f7d14b5b2f2310d05d17d10b07ecc7afbc1473852756069"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlPreUploadCheckRepository.cs",
+          "sha256": "cc82a97b45f1418997d2995a2a1d5debc7f83e9e7e2113384fe2e088f0e5a3f0"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/PreUploadReportCheckPolicyTests.cs",
+          "sha256": "989a6eb47d9deaa002d2b3bfd29c94b1ff638bdee5c2de4fc7250d13242d1c6b"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchItemExecutionTests.cs",
+          "sha256": "775c314019ba489f8ce3c2d770a9477f8732ee09733640e130b7fc5a347a5a8f"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Http.cs",
+          "sha256": "a6dabef3fcdeee5fd9cedc5eb16c29c7dd9be0388a7370f376f51527fa3df1d7"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.PostUnlock.cs",
+          "sha256": "517c0070e93f1a381d02b8b0792dc37f61930768587090520c267758a79d57dc"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.PostUploadModification.cs",
+          "sha256": "9eb682a67cb93ea408d775f93d1e83acd47ee16b616f5271108f7feba129c7a5"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Reseal.cs",
+          "sha256": "9f7c60c7d6a2b77441c7ac047b5d5bad0038fca31185715f6ae43456585d90c9"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+          "sha256": "d4a1827d01683a21c6bfc0dc9ce07b04f70007fe0ea3295878a8f1a167a6f148"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadHttp.cs",
+          "sha256": "339cb28dc31372303387ace7dcec971129d5341365c1410aa7d421e528dcd588"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeContinuous.cs",
+          "sha256": "6bb5b32ae15a04a90717e3b27503fffa811425889afd28cdba58e9428060cc2c"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeRecheck.cs",
+          "sha256": "9cf6f2af329f07144270f9ea014d7c6601dd68d135fd0f1b04c0c88433d60355"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockGrantReads.cs",
+          "sha256": "a8a9c885d37c3efea7e9384393d4142805404ea8a85a7a34466b25d0f3479db0"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+          "sha256": "b0aae421b378c29e1250831972847901faba7d650f0da02fe1dd2bf749c07b0d"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "e8eb447d385cab9585d5fa19a83a2060b66e6848",
+    "sha": "d8a6885558a9bf7980932548824172ddd5f5bb9b",
     "kind": "round",
-    "round_id": "WI-11-0014"
+    "round_id": "WI-11-0015"
   },
   "completion": {
     "goal_complete": false,
@@ -34295,12 +34557,13 @@
       "status": "BACKFILLED_SPEC_ONLY",
       "applied_round": "WI-11-0011",
       "evidence_ref": "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
-      "implementation_status": "PARTIAL_REUPLOAD_SINGLE_FILE_DELETE_HTTP_AND_RECONCILIATION",
+      "implementation_status": "PARTIAL_REUPLOAD_SINGLE_FILE_DELETE_HTTP_RECONCILIATION_AND_POST_UPLOAD_CHECK_CHANGE",
       "implementation_rounds": [
         "WI-11-0012",
         "WI-11-0013",
         "WI-11-0014",
-        "WI-11-0015"
+        "WI-11-0015",
+        "WI-11-0016"
       ]
     }
   ]

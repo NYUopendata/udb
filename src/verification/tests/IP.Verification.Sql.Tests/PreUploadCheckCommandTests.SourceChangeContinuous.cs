@@ -58,8 +58,8 @@ public sealed partial class PreUploadCheckCommandTests
             Assert.Equal(SignatureSubmissionCommitStatus.Committed, (await upload).Status);
             Assert.Equal(SourceChangeApplyStatus.Committed, (await apply).Status);
             Assert.Equal(2, await f.Count("SignatureSubmission"));
-            Assert.Equal(PreUploadCheckWriteStatus.PostUploadPolicyRequired,
-                (await f.Repo.ExecuteAsync(f.Actor, await f.Write(PreUploadCheckOperation.Withdraw))).Status);
+            Assert.Equal(PreUploadCheckWriteStatus.Committed,
+                (await f.Repo.ExecuteAsync(f.Actor, await f.Write())).Status);
             Assert.Equal(PreUploadCheckWriteStatus.Committed,
                 (await f.Repo.ExecuteAsync(f.Actor, await f.Write(check: "c2"))).Status);
             await s.RefreshManifest();
@@ -124,9 +124,9 @@ public sealed partial class PreUploadCheckCommandTests
                 (await s.Repo().CommitAsync(f.Actor, s.Request)).Status);
             Assert.Equal(2, await f.Count("SignatureSubmission"));
             Assert.Equal(2, await f.Count("SourceChangePair"));
-            Assert.Equal(PreUploadCheckWriteStatus.PostUploadPolicyRequired,
+            Assert.Equal(PreUploadCheckWriteStatus.Committed,
                 (await f.Repo.ExecuteAsync(f.Actor, await f.Write(PreUploadCheckOperation.Withdraw))).Status);
-            Assert.Equal(PreUploadCheckWriteStatus.PostUploadPolicyRequired,
+            Assert.Equal(PreUploadCheckWriteStatus.Committed,
                 (await f.Repo.ExecuteAsync(f.Actor, await f.Write(PreUploadCheckOperation.Withdraw, "c2"))).Status);
         }
         finally { await RemoveSourceFixture(f); }

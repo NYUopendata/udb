@@ -1,6 +1,7 @@
 using IP.Verification.Application;
 using IP.Verification.Application.Authorization;
 using IP.Verification.Application.Persistence;
+using IP.Verification.Application.Progress;
 using IP.Verification.Infrastructure;
 using Microsoft.Data.SqlClient;
 
@@ -9,7 +10,7 @@ namespace IP.Verification.Sql.Tests;
 public sealed partial class PreUploadCheckCommandTests
 {
     [Fact]
-    public async Task Signature_commit_persists_whole_group_and_lock_once_and_replays_original_receipt()
+    public async Task Signature_commit_persists_whole_group_and_replay_does_not_restore_after_withdrawal()
     {
         await using var s = await SignatureFixture.Create(); var other = await s.F.OtherFacts(); var audits = await s.F.Audits();
         var result = await s.Repo().CommitAsync(s.F.Actor, s.Request);
@@ -22,7 +23,13 @@ public sealed partial class PreUploadCheckCommandTests
         var again = await s.Repo().CommitAsync(s.F.Actor, s.Request);
         Assert.Equal(SignatureSubmissionCommitStatus.Replayed, again.Status); Assert.Equal(result.Receipt, again.Receipt); Assert.Equal(before, await s.F.Facts());
         var withdraw = await s.F.Repo.ExecuteAsync(s.F.Actor, await s.F.Write(PreUploadCheckOperation.Withdraw));
-        Assert.Equal(PreUploadCheckWriteStatus.PostUploadPolicyRequired, withdraw.Status); Assert.Equal(before, await s.F.Facts());
+        Assert.Equal(PreUploadCheckWriteStatus.Committed, withdraw.Status);
+        Assert.NotEqual(before, await s.F.Facts());
+        Assert.Equal(SchoolProgressState.InProgress,
+            SchoolProgress.Evaluate((await NativeProgress(s).ReadAsync(SummaryParent(s.F), default))!.Facts).State);
+        var afterWithdraw = await s.F.Facts();
+        Assert.Equal(SignatureSubmissionCommitStatus.Replayed, (await s.Repo().CommitAsync(s.F.Actor, s.Request)).Status);
+        Assert.Equal(afterWithdraw, await s.F.Facts());
     }
 
     [Theory]
@@ -46,7 +53,7 @@ public sealed partial class PreUploadCheckCommandTests
             finally { gate.Release.TrySetResult(); await pending; if (waiting is not null) await waiting; }
             upload = await pending; undone = await waiting!;
             Assert.Equal(SignatureSubmissionCommitStatus.Committed, upload.Status);
-            Assert.Equal(PreUploadCheckWriteStatus.PostUploadPolicyRequired, undone.Status);
+            Assert.Equal(PreUploadCheckWriteStatus.Committed, undone.Status);
         }
         else
         {

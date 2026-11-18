@@ -40,7 +40,7 @@ public sealed partial class PreUploadCheckCommandTests
 
     [Theory]
     [InlineData("unknown", PreUploadCheckWriteStatus.DataUnavailable)]
-    [InlineData("submitted", PreUploadCheckWriteStatus.PostUploadPolicyRequired)]
+    [InlineData("submitted", PreUploadCheckWriteStatus.DataUnavailable)]
     [InlineData("contradictory", PreUploadCheckWriteStatus.DataUnavailable)]
     [InlineData("removed", PreUploadCheckWriteStatus.NotFound)]
     [InlineData("partial", PreUploadCheckWriteStatus.DataUnavailable)]

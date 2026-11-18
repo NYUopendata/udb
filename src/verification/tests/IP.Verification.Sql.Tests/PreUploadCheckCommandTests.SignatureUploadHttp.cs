@@ -42,9 +42,10 @@ public sealed partial class PreUploadCheckCommandTests
         var changed = UploadHttpBody(request); changed["summaryEtag"] = "different";
         await UploadHttpPost(client, u, changed.ToJsonString(), request.RequestId, 400, "REQUEST_ID_REUSED");
         var withdraw = await u.F.Write(PreUploadCheckOperation.Withdraw);
-        using var rejected = await client.PostAsJsonAsync("/v1/" + u.F.Name + ":withdraw", new { etag = withdraw.Command.ETag, requestId = Guid.NewGuid() });
-        await UploadHttpResult(rejected, 400, "CHECK_LOCKED");
-        Assert.Equal(before, await u.F.Facts()); Assert.Equal(1, await u.F.Count("SignatureSubmission")); Assert.Equal(1, await u.F.Count("SignatureUploadAttempt"));
+        using var accepted = await client.PostAsJsonAsync("/v1/" + u.F.Name + ":withdraw", new { etag = withdraw.Command.ETag, requestId = Guid.NewGuid() });
+        Assert.Equal(HttpStatusCode.OK, accepted.StatusCode);
+        Assert.Equal("IN_PROGRESS", (await HistoryHttp(client, school)).GetProperty("progressState").GetString());
+        Assert.NotEqual(before, await u.F.Facts()); Assert.Equal(1, await u.F.Count("SignatureSubmission")); Assert.Equal(1, await u.F.Count("SignatureUploadAttempt"));
     }
 
     [Fact]

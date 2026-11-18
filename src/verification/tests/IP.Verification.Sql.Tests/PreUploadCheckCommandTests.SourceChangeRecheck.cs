@@ -38,13 +38,14 @@ public sealed partial class PreUploadCheckCommandTests
                     .ApplyAsync(batch.SourceSystem, batch.SourceBatchId, default)).Status);
 
             var beforeOther = await f.OtherFacts();
-            Assert.Equal(PreUploadCheckWriteStatus.PostUploadPolicyRequired,
-                (await f.Repo.ExecuteAsync(f.Actor, await f.Write(PreUploadCheckOperation.Withdraw, "c2"))).Status);
+            Assert.Equal(PreUploadCheckWriteStatus.Committed,
+                (await f.Repo.ExecuteAsync(f.Actor, await f.Write(check: "c2"))).Status);
+            beforeOther = await f.OtherFacts();
             Assert.Equal(beforeOther, await f.OtherFacts());
             Assert.Equal(PreUploadCheckWriteStatus.Committed,
                 (await f.Repo.ExecuteAsync(f.Actor, await f.Write(PreUploadCheckOperation.Respond))).Status);
             Assert.Equal(beforeOther, await f.OtherFacts());
-            Assert.Equal(3, await f.Count("CheckResponseHistory"));
+            Assert.Equal(4, await f.Count("CheckResponseHistory"));
 
             var reader = new SqlSchoolProgressReadRepository(f.Db,
                 new SqlNativeSignatureEvidenceVerifier(f.Db, s.Disk, TimeSpan.FromSeconds(5)));
@@ -56,12 +57,14 @@ public sealed partial class PreUploadCheckCommandTests
             Assert.Equal(SignatureSubmissionCommitStatus.Committed,
                 (await s.Repo().CommitAsync(f.Actor, s.Request)).Status);
             Assert.Equal(2, await f.Count("SignatureSubmission"));
-            Assert.Equal(3, await f.Count("CheckResponseHistory"));
+            Assert.Equal(4, await f.Count("CheckResponseHistory"));
             var complete = SchoolProgress.Evaluate((await reader.ReadAsync(SummaryParent(f), default))!.Facts);
             Assert.Equal(SchoolProgressState.Completed, complete.State);
             Assert.Equal(ProgressSignatureState.Submitted, complete.SignatureState);
-            Assert.Equal(PreUploadCheckWriteStatus.PostUploadPolicyRequired,
+            Assert.Equal(PreUploadCheckWriteStatus.Committed,
                 (await f.Repo.ExecuteAsync(f.Actor, await f.Write(PreUploadCheckOperation.Withdraw))).Status);
+            Assert.Equal(SchoolProgressState.InProgress,
+                SchoolProgress.Evaluate((await reader.ReadAsync(SummaryParent(f), default))!.Facts).State);
         }
         finally
         {

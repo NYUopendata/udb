@@ -70,7 +70,7 @@ public sealed partial class PreUploadCheckCommandTests
 
     [Theory]
     [InlineData("ended", BatchItemFailure.PeriodClosed)] [InlineData("not-open", BatchItemFailure.PeriodNotOpen)]
-    [InlineData("closed", BatchItemFailure.ReportClosed)] [InlineData("submitted", BatchItemFailure.PostUploadPolicyRequired)]
+    [InlineData("closed", BatchItemFailure.ReportClosed)] [InlineData("submitted", BatchItemFailure.DataUnavailable)]
     [InlineData("unknown", BatchItemFailure.DataUnavailable)] [InlineData("data", BatchItemFailure.DataRevisionConflict)]
     [InlineData("missing", BatchItemFailure.NotFound)]
     public async Task BatchItem_rechecks_current_business_preconditions_without_mutating_domain(string variant, BatchItemFailure expected)

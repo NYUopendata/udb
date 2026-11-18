@@ -90,7 +90,7 @@ public sealed partial class PreUploadCheckCommandTests
         var consumed = await HistoryHttp(school, name);
         Assert.Equal("CONSUMED", consumed.GetProperty("state").GetString());
         Assert.NotEqual(reopened.GetProperty("etag").GetString(), consumed.GetProperty("etag").GetString());
-        Assert.Equal(PreUploadCheckWriteStatus.PostUploadPolicyRequired,
+        Assert.Equal(PreUploadCheckWriteStatus.Committed,
             (await s.F.Repo.ExecuteAsync(s.F.Actor, await s.F.Write())).Status);
         await s.F.Execute("UPDATE verification.VerificationStage SET CloseTimeUtc=DATEADD(second,-1,SYSUTCDATETIME()) WHERE PeriodId=@p AND Stage='first'");
         Assert.Equal("CONSUMED", (await HistoryHttp(school, name)).GetProperty("state").GetString());

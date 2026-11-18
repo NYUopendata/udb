@@ -90,7 +90,7 @@ public sealed partial class PreUploadCheckCommandTests
     }
 
     [Theory]
-    [InlineData("unknown", 503, "REPORT_CHECK_DATA_UNAVAILABLE")][InlineData("submitted", 400, "CHECK_LOCKED")]
+    [InlineData("unknown", 503, "REPORT_CHECK_DATA_UNAVAILABLE")][InlineData("submitted", 503, "REPORT_CHECK_DATA_UNAVAILABLE")]
     [InlineData("closed", 400, "REPORT_CONFIG_CLOSED")][InlineData("ended", 400, "PERIOD_CLOSED")]
     [InlineData("data", 400, "DATA_REVISION_CHANGED")][InlineData("etag", 409, "ETAG_MISMATCH")]
     public async Task Product_http_transaction_precondition_failure_leaves_all_facts_unchanged(string scenario, int code, string reason)

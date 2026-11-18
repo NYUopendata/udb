@@ -21,18 +21,19 @@ public sealed partial class PreUploadCheckCommandTests
         Assert.Equal(UnlockGrantCreateOutcome.Success,
             (await UnlockService(s.F.Db, progress, new AdminUnlockAccess(admin, school)).CreateAsync(admin, grant)).Outcome);
         var other = await s.F.OtherFacts(); var before = await s.F.Facts();
-        Assert.Equal(PreUploadCheckWriteStatus.PostUploadPolicyRequired,
+        Assert.Equal(PreUploadCheckWriteStatus.Committed,
             (await s.F.Repo.ExecuteAsync(s.F.Actor, await s.F.Write(check: "c2"))).Status);
-        Assert.Equal(before, await s.F.Facts());
+        Assert.NotEqual(before, await s.F.Facts());
+        other = await s.F.OtherFacts();
         var respond = await s.F.Repo.ExecuteAsync(s.F.Actor, await s.F.Write());
         Assert.Equal(PreUploadCheckWriteStatus.Committed, respond.Status);
         Assert.Equal(other, await s.F.OtherFacts());
         var yellow = (await progress.ReadAsync(school, default))!;
         Assert.Equal(SchoolProgressState.InProgress, SchoolProgress.Evaluate(yellow.Facts).State);
         Assert.Equal(ProgressSignatureState.AwaitingSignature, SchoolProgress.Evaluate(yellow.Facts).SignatureState);
-        Assert.Equal(signed.Facts.RequirementRevision + 2, yellow.Facts.RequirementRevision);
+        Assert.Equal(signed.Facts.RequirementRevision + 3, yellow.Facts.RequirementRevision);
         Assert.Equal(2, yellow.Facts.Reports!.Count);
-        Assert.Equal(3, await s.F.Count("SchoolSignatureEvidence"));
+        Assert.Equal(4, await s.F.Count("SchoolSignatureEvidence"));
         Assert.Equal(true, await s.F.Scalar("SELECT HasSubmittedSignature FROM verification.SchoolVerification WHERE PeriodId=@p AND SchoolId='s1'"));
         Assert.Equal(1, await s.F.Count("SignatureSubmission"));
 
@@ -41,7 +42,7 @@ public sealed partial class PreUploadCheckCommandTests
         var pending = (await progress.ReadAsync(school, default))!;
         Assert.Equal(SchoolProgressState.InProgress, SchoolProgress.Evaluate(pending.Facts).State);
         Assert.Equal(1, SchoolProgress.Evaluate(pending.Facts).PendingCount);
-        Assert.Equal(4, await s.F.Count("SchoolSignatureEvidence"));
+        Assert.Equal(5, await s.F.Count("SchoolSignatureEvidence"));
         await s.F.Execute("UPDATE verification.VerificationStage SET CloseTimeUtc=DATEADD(second,-1,SYSUTCDATETIME()) WHERE PeriodId=@p AND Stage='first'");
         var closed = await s.F.Facts();
         Assert.Equal(PreUploadCheckWriteStatus.PeriodClosed,
@@ -51,7 +52,7 @@ public sealed partial class PreUploadCheckCommandTests
 
     [Theory]
     [InlineData("SCHOOL_PERIOD", 2, 0)]
-    [InlineData("REPORT_CHECK", 1, 1)]
+    [InlineData("REPORT_CHECK", 2, 0)]
     public async Task Batch_items_use_same_unlock_scope_and_keep_partial_success(string scope, int success, int failure)
     {
         await using var s = await SignatureFixture.Create();
@@ -97,7 +98,7 @@ public sealed partial class PreUploadCheckCommandTests
         await s.F.Execute("UPDATE verification.SchoolSignatureEvidence SET SourceRevision=N'native-unlock-check-v1:"
             + grant.ToString("N") + ":11111111111141118111111111111111' WHERE PeriodId=@p AND EvidenceId=(SELECT CurrentSignatureEvidenceId FROM verification.SchoolVerification WHERE PeriodId=@p AND SchoolId='s1')");
         var before = await s.F.Facts();
-        Assert.Equal(PreUploadCheckWriteStatus.PostUploadPolicyRequired,
+        Assert.Equal(PreUploadCheckWriteStatus.DataUnavailable,
             (await s.F.Repo.ExecuteAsync(s.F.Actor, await s.F.Write())).Status);
         Assert.Equal(before, await s.F.Facts());
         Assert.Equal(SchoolProgressState.DataUnavailable,

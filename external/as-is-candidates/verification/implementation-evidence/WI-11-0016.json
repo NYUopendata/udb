@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-11-0016",
+  "recorded_at": "2026-11-18T22:34:26.865925+00:00",
+  "evidence_level": "ISOLATED_POST_UPLOAD_CHECK_CHANGE_INVALIDATION",
+  "user_statements": [
+    "可修改；現有核章立即失效，須重新上傳",
+    "截止前多次重傳；刪檔後完成退回未完成"
+  ],
+  "source_hashes": [
+    {
+      "path": "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+      "sha256": "98ccc5a4aee5d6b19cc8bc90af2b6712546047dcaf8bc7f0de557c1bb8ca505f"
+    },
+    {
+      "path": "external/as-is-candidates/verification/review/03-api-contract.md",
+      "sha256": "5334653b1940de82459bbf39ba4824a068fd7cb08c19fab857ce6cf4b26081c5"
+    },
+    {
+      "path": "external/as-is-candidates/verification/work-items/items.json",
+      "sha256": "2817474fa648f2bce370913829ada623047986a23267de9bc30e089b5d145f7f"
+    }
+  ],
+  "delivered": [
+    "截止前上傳後仍可回覆或撤回表冊檢核；成功修改於同一 SQL 交易遞增需求版本並切換為待核章證據",
+    "目前核章在檢核修改後立即失效，學校進度由綠轉黃；重新完成檢核並上傳完整核章組才恢復綠",
+    "原上傳 requestId 重播僅回原收據，不恢復已失效核章",
+    "管理者解鎖、來源資料異動及批次檢核沿用稽核證據驗證；偽造或缺失證據時拒絕修改",
+    "保留 15 個舊規則失敗案例的完整原始碼及修正對照，未以刪除案例消除失敗"
+  ],
+  "test_problem_sources": {
+    "index": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/README.md",
+    "original_snapshots": [
+      {
+        "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/BatchItemExecutionTests.cs.before-revision.cs",
+        "sha256": "2d2363086526262f338fa5ecc6222354c7c717cdc202966dfe5b4c7d1b532825"
+      },
+      {
+        "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.Http.cs.before-revision.cs",
+        "sha256": "f71cc74cf51e0ecc985e8966ba76fe7d5ac12824cb8cd701c103e5780c81c554"
+      },
+      {
+        "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.PostUnlock.cs.before-revision.cs",
+        "sha256": "24d7d560f9bc0671e7367f4e96da78e3837f0a08be98e0246b9204fa574ecc77"
+      },
+      {
+        "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.Reseal.cs.before-revision.cs",
+        "sha256": "47b165022935df15300df056b79cccd2dfbf3abb39c88f1fc376270611ee5f1b"
+      },
+      {
+        "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.SignatureSubmission.cs.before-revision.cs",
+        "sha256": "632a9a2825a67692bfd54b4784c1bbc9a798b6e786a263a7f26d452651a3b51b"
+      },
+      {
+        "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.SignatureUploadHttp.cs.before-revision.cs",
+        "sha256": "d55712f9f7c30235452a72da7b6d005a8c12a0d5e8bbb0c5d423d934729f564e"
+      },
+      {
+        "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.SourceChangeContinuous.cs.before-revision.cs",
+        "sha256": "188283ee8460de992406100d88400ec3f0d4bebe1a95a7718a30983486b8f38b"
+      },
+      {
+        "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.SourceChangeRecheck.cs.before-revision.cs",
+        "sha256": "e1122e8c5b9595d82b7b59767bcc36562a3f5078546a5b2f51054c0d36710ee8"
+      },
+      {
+        "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.UnlockGrantReads.cs.before-revision.cs",
+        "sha256": "393ca3a1e34e17af5134f25cfff1068a4fd3fbf9a0bce8cb5c3ad835843583ce"
+      },
+      {
+        "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadCheckCommandTests.cs.before-revision.cs",
+        "sha256": "0aec2e13f58546b9786eb12dc69e25bd66983323088c8c1c20935e7600a3f796"
+      },
+      {
+        "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0016/PreUploadReportCheckPolicyTests.cs.before-revision.cs",
+        "sha256": "79e588155244f55858b16183331d69ccb31e779cd474c36150d2406e061197f3"
+      }
+    ],
+    "initial_sql_failures": 15,
+    "initial_sql_passed": 969,
+    "changed_tests_kept_executable": true
+  },
+  "verification": {
+    "previous_commit_reconciliation": "PASS_d8a6885558a9bf7980932548824172ddd5f5bb9b",
+    "sql_solution_build": {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo -v:q",
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0
+    },
+    "focused_sql_regression": {
+      "command": "dotnet test src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj --no-restore --filter <14 original failing names> --logger console;verbosity=quiet",
+      "status": "PASS",
+      "passed": 40,
+      "failed": 0
+    },
+    "general_regression": {
+      "command": "dotnet test src/verification/Verification.slnx --no-restore --logger console;verbosity=quiet",
+      "status": "PASS",
+      "passed": 1935,
+      "failed": 0
+    },
+    "full_isolated_sql_regression": {
+      "command": "dotnet test src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj --no-restore --logger console;verbosity=quiet",
+      "status": "PASS",
+      "passed": 984,
+      "failed": 0,
+      "database": "isolated container VerificationMigration"
+    },
+    "formal_identity_storage_and_business_acceptance": "NOT_RUN",
+    "independent_review": "NOT_RUN"
+  },
+  "limits": [
+    "僅在隔離容器資料庫與測試儲存驗證；未執行正式身分、儲存或業務驗收。",
+    "歷史附件下載、保留與讀取權限尚未完成；WI-11 維持 PARTIAL。"
+  ],
+  "current_database_accessed": false,
+  "container_database_accessed": true,
+  "push_performed": false
+}
