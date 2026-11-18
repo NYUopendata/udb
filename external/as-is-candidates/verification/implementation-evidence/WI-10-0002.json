@@ -1,0 +1,596 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-10-0002",
+  "recorded_at": "2026-11-18T12:02:36.863985+00:00",
+  "evidence_level": "APPLICATION_AND_REAL_ISOLATED_SQL_WITH_SYNTHETIC_DATA_AND_ACCESS_SOURCE",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/verification-summary.md",
+      "sha256": "348e473cfa7b260b357f5295fa59e3fd055c9b7d47b0d7b5c45ba8c747c5474e"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlVerificationSummaryReadRepository.cs",
+      "sha256": "da858e7c57e2fc4c546b4fff071f095571050c3b32403324f1e93c0bc06834ba"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Summary.cs",
+      "sha256": "c2a171ee9b9e34990d375eff9fff48276790d32761c6fc47e0ec88fcc14d8a09"
+    }
+  ],
+  "document_checks": {
+    "status": "PASS",
+    "bound_specification_hashes": 8,
+    "local_markdown_links": 8,
+    "work_item_ids_dependencies_unchanged": true,
+    "existing_openapi_document_checks": {
+      "status": "PASS",
+      "scope": "OPENAPI_DOCUMENT_ONLY",
+      "documents": [
+        {
+          "document": "batch-operation.openapi.json",
+          "operations": [
+            "GetOperation",
+            "DeleteOperation",
+            "ListOperations",
+            "CancelOperation",
+            "WaitOperation",
+            "BatchRespondReportChecks"
+          ]
+        },
+        {
+          "document": "check-response-history.openapi.json",
+          "operations": [
+            "GetCheckResponse",
+            "ListCheckResponses"
+          ]
+        },
+        {
+          "document": "first-stage-read.openapi.json",
+          "operations": [
+            "ListSchoolVerifications",
+            "GetSchoolVerification",
+            "ListReportChecks",
+            "GetReportCheck"
+          ]
+        },
+        {
+          "document": "initial-school-assignment.openapi.json",
+          "operations": [
+            "InitializeSchoolVerifications"
+          ]
+        },
+        {
+          "document": "report-check-commands.openapi.json",
+          "operations": [
+            "RespondReportCheck",
+            "WithdrawReportCheck"
+          ]
+        },
+        {
+          "document": "report-config-close.openapi.json",
+          "operations": [
+            "CloseReportConfig",
+            "GetReportConfig",
+            "UpdateReportConfig",
+            "CreateReportConfig",
+            "ListReportConfigs"
+          ]
+        },
+        {
+          "document": "stage.openapi.json",
+          "operations": [
+            "CreateVerificationStage",
+            "ListVerificationStages",
+            "GetVerificationStage"
+          ]
+        }
+      ],
+      "business_acceptance": "NOT_RUN"
+    },
+    "schema_v1_to_v9_hashes_unchanged": true,
+    "existing_api_application_contract_legacy_sources_unchanged": true,
+    "remaining_harness_process_count": 0,
+    "setup_0001_committed": "4536f65b9"
+  },
+  "sql_red": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 python3 /tmp/verification-wi10-0002-filtered-sql.py --results-directory /tmp/verification-wi10-0002-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 27,
+      "executed": 27,
+      "passed": 0,
+      "failed": 27,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "failed_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_distinguishes_incomplete_evidence_from_known_empty_and_read_only_closed_state(fault: \"extra-member\", expected: DataUnavailable)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: DataUnavailable\nActual:   NotFound"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_withdraw_or_data_change_invalidates_and_recompletion_issues_new_version(dataChange: False)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   NotFound"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_timeout_releases_single_connection_pool_and_retry_reads_fresh_snapshot",
+        "outcome": "Failed",
+        "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IP.Verification.Application.VerificationPersistenceUnavailableException)"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_distinguishes_incomplete_evidence_from_known_empty_and_read_only_closed_state(fault: \"unknown\", expected: DataUnavailable)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: DataUnavailable\nActual:   NotFound"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_known_absence_differs_from_existing_school_with_unknown_assignment",
+        "outcome": "Failed",
+        "error": "Assert.NotNull() Failure: Value is null"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_distinguishes_incomplete_evidence_from_known_empty_and_read_only_closed_state(fault: \"zero\", expected: SignatureNotApplicable)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: SignatureNotApplicable\nActual:   NotFound"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_distinguishes_incomplete_evidence_from_known_empty_and_read_only_closed_state(fault: \"empty-source\", expected: DataUnavailable)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: DataUnavailable\nActual:   NotFound"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_distinguishes_incomplete_evidence_from_known_empty_and_read_only_closed_state(fault: \"future-established\", expected: DataUnavailable)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: DataUnavailable\nActual:   NotFound"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_distinguishes_incomplete_evidence_from_known_empty_and_read_only_closed_state(fault: \"removed\", expected: Success)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   NotFound"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_distinguishes_incomplete_evidence_from_known_empty_and_read_only_closed_state(fault: \"missing-stage\", expected: DataUnavailable)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: DataUnavailable\nActual:   NotFound"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_rejects_non_school_names_before_database_guard(name: \"verificationPeriods/p1\")",
+        "outcome": "Failed",
+        "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.ArgumentException)"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_keeps_school_version_locked_until_last_history_read_finishes",
+        "outcome": "Failed",
+        "error": "Assert.False() Failure\nExpected: False\nActual:   True"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_reauthorizes_after_wait_and_releases_cancelled_transaction",
+        "outcome": "Failed",
+        "error": "Assert.False() Failure\nExpected: False\nActual:   True"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_waits_for_atomic_school_update_and_observes_commit_or_rollback(rollback: True)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   NotFound"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_waits_for_atomic_school_update_and_observes_commit_or_rollback(rollback: False)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   NotFound"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_withdraw_or_data_change_invalidates_and_recompletion_issues_new_version(dataChange: True)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   NotFound"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_distinguishes_incomplete_evidence_from_known_empty_and_read_only_closed_state(fault: \"closed\", expected: Success)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   NotFound"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_distinguishes_incomplete_evidence_from_known_empty_and_read_only_closed_state(fault: \"future-response\", expected: DataUnavailable)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: DataUnavailable\nActual:   NotFound"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_distinguishes_incomplete_evidence_from_known_empty_and_read_only_closed_state(fault: \"missing-config\", expected: DataUnavailable)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: DataUnavailable\nActual:   NotFound"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_rejects_non_school_names_before_database_guard(name: \"bad\")",
+        "outcome": "Failed",
+        "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.ArgumentException)"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_reads_all_ten_current_responses_and_exact_comments_without_mutation",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   NotFound"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_distinguishes_incomplete_evidence_from_known_empty_and_read_only_closed_state(fault: \"deadline\", expected: Success)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Success\nActual:   NotFound"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_nine_of_ten_blocks_even_when_personal_three_are_complete",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: ChecksIncomplete\nActual:   NotFound"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_does_not_hide_guard_failure_and_honors_pre_cancelled_token",
+        "outcome": "Failed",
+        "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.InvalidOperationException)"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_rejects_non_school_names_before_database_guard(name: \"verificationPeriods/p1/schoolVerifications/s1/repo\"···)",
+        "outcome": "Failed",
+        "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.ArgumentException)"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_distinguishes_incomplete_evidence_from_known_empty_and_read_only_closed_state(fault: \"missing-author\", expected: DataUnavailable)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: DataUnavailable\nActual:   NotFound"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_distinguishes_incomplete_evidence_from_known_empty_and_read_only_closed_state(fault: \"partial\", expected: DataUnavailable)",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: DataUnavailable\nActual:   NotFound"
+      }
+    ],
+    "reason": "Repository scaffold returns null: all27 cases fail behavioral assertions. Preliminary fixture whitespace faults were corrected from SQL-rejected spaces to SQL-valid tabs before final RED; fixture/setup failures are not counted as valid RED.",
+    "filtered_runner": {
+      "source": "src/verification/tools/run_sql_tests.py",
+      "sha256": "50bbe1df06fd954e33b24e3a4cbb1bfeec33be8515a61b39d29642ae34abce80",
+      "wrapper": "# Retain the repository's container/target/credential guards; only narrow the test selection.\nimport importlib.util,subprocess\nfrom pathlib import Path\np=Path('src/verification/tools/run_sql_tests.py').resolve()\nspec=importlib.util.spec_from_file_location('guarded_sql_runner',p);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)\nrun=subprocess.run\ndef filtered(args,**kwargs):\n if args[:2]==['dotnet','test']:args=args+['--filter','FullyQualifiedName~Summary_sql']\n return run(args,**kwargs)\nm.subprocess.run=filtered\nraise SystemExit(m.main())\n",
+      "scope": "Keeps container endpoint/credentials/machine guards, appends --filter FullyQualifiedName~Summary_sql to dotnet test only."
+    }
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "target_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 python3 /tmp/verification-wi10-0002-filtered-sql.py --results-directory /tmp/verification-wi10-0002-target-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 27,
+      "executed": 27,
+      "passed": 27,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    }
+  },
+  "general_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --no-build --nologo --logger \"trx;LogFileName=api.trx\" --results-directory /tmp/verification-wi10-0002-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 1839,
+      "executed": 1839,
+      "passed": 1839,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    }
+  },
+  "sql_green": {
+    "command": "VERIFICATION_HTTP_PROCESS_EVIDENCE_DIR=/tmp/verification-wi10-0002-http-process-green VERIFICATION_PROCESS_EVIDENCE_DIR=/tmp/verification-wi10-0002-process-green DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi10-0002-sql-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 873,
+      "executed": 873,
+      "passed": 873,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_distinguishes_incomplete_evidence_from_known_empty_and_read_only_closed_state(fault: \"closed\", expected: Success)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_distinguishes_incomplete_evidence_from_known_empty_and_read_only_closed_state(fault: \"removed\", expected: Success)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_rejects_non_school_names_before_database_guard(name: \"verificationPeriods/p1\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_waits_for_atomic_school_update_and_observes_commit_or_rollback(rollback: False)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_distinguishes_incomplete_evidence_from_known_empty_and_read_only_closed_state(fault: \"missing-stage\", expected: DataUnavailable)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_nine_of_ten_blocks_even_when_personal_three_are_complete",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_does_not_hide_guard_failure_and_honors_pre_cancelled_token",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_reads_all_ten_current_responses_and_exact_comments_without_mutation",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_known_absence_differs_from_existing_school_with_unknown_assignment",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_rejects_non_school_names_before_database_guard(name: \"bad\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_withdraw_or_data_change_invalidates_and_recompletion_issues_new_version(dataChange: False)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_distinguishes_incomplete_evidence_from_known_empty_and_read_only_closed_state(fault: \"empty-source\", expected: DataUnavailable)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_distinguishes_incomplete_evidence_from_known_empty_and_read_only_closed_state(fault: \"deadline\", expected: Success)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_distinguishes_incomplete_evidence_from_known_empty_and_read_only_closed_state(fault: \"partial\", expected: DataUnavailable)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_distinguishes_incomplete_evidence_from_known_empty_and_read_only_closed_state(fault: \"extra-member\", expected: DataUnavailable)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_reauthorizes_after_wait_and_releases_cancelled_transaction",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_distinguishes_incomplete_evidence_from_known_empty_and_read_only_closed_state(fault: \"missing-author\", expected: DataUnavailable)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_distinguishes_incomplete_evidence_from_known_empty_and_read_only_closed_state(fault: \"future-response\", expected: DataUnavailable)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_distinguishes_incomplete_evidence_from_known_empty_and_read_only_closed_state(fault: \"future-established\", expected: DataUnavailable)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_timeout_releases_single_connection_pool_and_retry_reads_fresh_snapshot",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_distinguishes_incomplete_evidence_from_known_empty_and_read_only_closed_state(fault: \"zero\", expected: SignatureNotApplicable)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_waits_for_atomic_school_update_and_observes_commit_or_rollback(rollback: True)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_withdraw_or_data_change_invalidates_and_recompletion_issues_new_version(dataChange: True)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_distinguishes_incomplete_evidence_from_known_empty_and_read_only_closed_state(fault: \"missing-config\", expected: DataUnavailable)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_rejects_non_school_names_before_database_guard(name: \"verificationPeriods/p1/schoolVerifications/s1/repo\"···)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_keeps_school_version_locked_until_last_history_read_finishes",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_distinguishes_incomplete_evidence_from_known_empty_and_read_only_closed_state(fault: \"unknown\", expected: DataUnavailable)",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ],
+    "assertions": [
+      "Full school10/9 gate despite personal3 complete; exact comments/current historical authors preserved; no read mutations.",
+      "Actual Respond/Withdraw/recompletion and changed-data fixtures invalidate old summary version.",
+      "Unknown/partial membership and malformed source/history/config fail closed; known zero exempt, removed rows excluded without deleting history.",
+      "Expired stage and closed config do not invent a read prohibition or grant write permission.",
+      "Blocked reader observes whole committed or rolled-back synthetic school update.",
+      "Reader waiting for final history retains school root lock: separate XLOCK,NOWAIT probe receives1222 before reader completion.",
+      "Post-read revocation, cancellation, timeout with single-connection-pool recovery, target guards and canonical names verified."
+    ]
+  },
+  "process_regression": {
+    "http_process_records": 25,
+    "http_deliberate_kills": 9,
+    "prior_process_records": 20,
+    "prior_deliberate_kills": 8,
+    "cleanup_kills": 0,
+    "remaining_processes": 0,
+    "status": "PASS_ISOLATED"
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "AuditEvent": 0,
+      "BatchRespondItem": 0,
+      "BatchRespondOperation": 0,
+      "CheckResponseHistory": 0,
+      "IdempotencyRecord": 0,
+      "PeriodSchoolRoster": 0,
+      "PeriodSchoolRosterMember": 0,
+      "PeriodSchoolRosterRevision": 0,
+      "ReportCheck": 0,
+      "ReportConfig": 0,
+      "SchemaMigration": 9,
+      "SchoolApplicabilityMember": 0,
+      "SchoolApplicabilityRevision": 0,
+      "SchoolSignatureEvidence": 0,
+      "SchoolVerification": 0,
+      "VerificationStage": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      },
+      {
+        "version": 5,
+        "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+        "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+      },
+      {
+        "version": 6,
+        "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+        "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+      },
+      {
+        "version": 7,
+        "script_sha256": "E6E066BC86C013C9FF0205733B381CC34A9AF5FBA9D537B18056F09A5992CFCB",
+        "schema_sha256": "9337E5FA8B9DEDDB20EFA64FA484E8943D987A2E4ABBE04FB93D494571356390"
+      },
+      {
+        "version": 8,
+        "script_sha256": "F55EE80067ACBA43E48B709ECF6E7054101BC4D2CD74CDDDB6EAAD8EB1BD902A",
+        "schema_sha256": "2044DA4D64D7237035B0BD1CE0B6CA786DCAB504140E7AFDBD929E90B2149CB0"
+      },
+      {
+        "version": 9,
+        "script_sha256": "33F37E5A2C1C39C07C6869453B17D7801ED1BB19E000887DE3680E7A64A1D9F8",
+        "schema_sha256": "3C62243DF072CA6C5D54D0FD553D066D98EE5902A2DAFB9B0180182DFF8BB66A"
+      }
+    ]
+  },
+  "acceptance_scenario_mapping": [
+    {
+      "scenario": "WI-10-A01",
+      "status": "PARTIAL",
+      "scope": "Application + SQL10/9 gate with3 personal read grants; actual HTTP/download not delivered."
+    },
+    {
+      "scenario": "WI-10-A02",
+      "status": "PARTIAL",
+      "scope": "Actual isolated SQL response/withdraw/read and changed-data fixtures prove version invalidation; file lifecycle pending."
+    }
+  ],
+  "limitations": [
+    "交付同一Serializable交易的全校SQL快照與Application接合；尚無新的summary HTTP入口或可下載檔案。",
+    "27個新SQL案例全部通過；合成資料、受控容器與合成授權來源不等於正式IdentityServer或現行DB驗收。",
+    "並行提交／回滾案例使用合成交易修改版本與歷史內容以檢驗一致性，不是產品提供修改不可變歷史的操作。",
+    "完整集合不依個人可見項目縮小；未知集合、來源、設定與不完整回報失敗關閉，已知零集合免核章。",
+    "既有語意ETag不是正式輸出檔checksum，canonical順序不是核定列印順序；Q06版面／保留範圍與X04樣本／一致版本供應仍待。",
+    "讀取完成後再次驗權已由既有Application執行；產檔後再次驗權／版本及釋出bytes流程未交付。",
+    "schema v9未改，所有測試資料及45個恢復子程序均已清理；本輪未存取現行資料庫、未push。",
+    "正式身分來源、實際輸出比較、業務驗收及獨立複核仍NOT_RUN，WI-10保持PARTIAL。"
+  ],
+  "summary_sql_and_application": "PASS_ISOLATED",
+  "summary_http": "NOT_RUN",
+  "actual_output_and_sample_comparison": "NOT_RUN",
+  "formal_identityserver_and_access_source": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_accessed": false,
+  "push_performed": false
+}

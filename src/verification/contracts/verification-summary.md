@@ -1,6 +1,6 @@
 # WI-10 核章總表完成門檻與版本快照
 
-本輪交付 Application 的 `GetAsync` 與 `ReadForDownloadAsync`、完整全校 snapshot repository 契約及合成測試。尚無新的 SQL adapter、HTTP summary 路由、版面 renderer 或可下載檔案；不得把 Application 成功結果當作下載已交付。
+已交付 Application 的 `GetAsync` 與 `ReadForDownloadAsync`、完整全校 snapshot 契約，以及隔離 SQL adapter。尚無 HTTP summary 路由、版面 renderer 或可下載檔案；不得把 Application／SQL 成功結果當作下載已交付。
 
 ## 業務與 legacy 對照
 
@@ -42,4 +42,16 @@ generatedTime、讀取者與資料列技術 ETag 不參與內容 ETag；相同�
 
 [VerificationSummaryReadTests](../tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs) 覆蓋 10／9 與個人 3 表、零適用、撤回／來源改變、完整性、精確授權與撤權、穩定／過期 ETag、備註與版本保留、時效、取消及依賴錯誤。這是 Application 合成快照驗證；完整 SQL／既有 HTTP 回歸不代表新的 summary 已接到 SQL 或 HTTP。
 
-完整證據見 [WI-10-0001](../../../external/as-is-candidates/verification/implementation-evidence/WI-10-0001.json)。下一輪接合同交易 SQL snapshot，再接 summary HTTP；實際版面與資料包仍受 Q06／X04 驗收門檻約束。正式來源、獨立複核及業務驗收仍 NOT_RUN。
+Application 證據見 [WI-10-0001](../../../external/as-is-candidates/verification/implementation-evidence/WI-10-0001.json)。同交易 SQL snapshot 已於下節接合，後續接 summary HTTP；實際版面與資料包仍受 Q06／X04 驗收門檻約束。正式來源、獨立複核及業務驗收仍 NOT_RUN。
+
+## WI-10-0002：隔離 SQL 一致性讀取
+
+`SqlVerificationSummaryReadRepository` 使用受控容器連線及單一 Serializable 交易，依既有期程、設定、校期、表冊、適用集合、歷史回報順序讀取。交易完成前保留讀取鎖定，最後以資料庫 UTC 時間標記整份快照；不逐筆呼叫各自建立交易的 Get。完整集合不接受個人可見清單參數，歷史僅取每張表冊目前指向的回報，保留備註原文及作者供完整性驗證。
+
+校期不存在才回 null；已有校期但集合指標未知時回傳無效證據，由 Application 判為 DataUnavailable。集合預期數、實際成員數與成功讀取數分開保留，缺漏不能因 join 或篩選消失。已移除表冊保留資料但不納入目前集合；完整零集合仍免核章。讀取不新增歷史、核章、稽核或冪等紀錄。
+
+SQL 逾時、死結與連線不可用轉為 PersistenceUnavailable；不自動重試。取消保留取消語意，交易與連線釋放後可重新讀取。目標 guard 失敗與未分類程式／完整性錯誤不偽裝成已知不存在。Application 在 SQL 完成後再驗授權。
+
+[隔離 SQL 案例](../tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Summary.cs) 驗證全校 10／9、目前回報與備註、撤回／資料改變後舊版本失效、集合與來源缺漏、已移除與零適用、期程結束／表冊關閉的唯讀行為、並行交易提交／回滾、撤權、取消、逾時及連線池恢復。合成並行交易是讀取一致性故障／版本模擬，不是允許修改不可變歷史的產品入口。
+
+本輪證據見 [WI-10-0002](../../../external/as-is-candidates/verification/implementation-evidence/WI-10-0002.json)。SQL 使用合成資料與授權來源；HTTP、正式 IdentityServer、實際輸出、獨立樣本及獨立複核仍未驗收。後續接合 summary HTTP，再依 Q06／X04 接合輸出。

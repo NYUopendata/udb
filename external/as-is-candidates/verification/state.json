@@ -2,7 +2,7 @@
   "schema_version": "verification.goal-state.v1",
   "state_revision": 46,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T11:47:39.669620+00:00",
+  "updated_at": "2026-11-18T12:02:36.863985+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -508,14 +508,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-10-0001",
+    "active_round_id": "WI-10-0002",
     "active_work_item_id": "WI-10",
     "next_work_item_id": "WI-10",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "IMPLEMENT_SUMMARY_CONSISTENT_SQL_SNAPSHOT",
+      "kind": "IMPLEMENT_SUMMARY_GET_HTTP",
       "target": "WI-10",
-      "description": "接續WI-10核章總表Sql snapshot adapter：同一交易取得校期要求／完整適用集合／First期程／全部目前表冊與不可變回報內容，接合已驗Application門檻；以真實隔離SQL驗證完整性、10/9、撤回與版本競爭。HTTP與renderer後續接合；Q06/X04正式輸出門檻保留。"
+      "description": "接續WI-10 summary Get HTTP契約與入口，沿精確校期DownloadSignatureSummary授權與已驗全校SQL快照，驗證狀態碼、版本與真實HTTP／SQL接合；實際下載／renderer及資料包仍待Q06/X04，不以內容讀取當產檔完成。"
     }
   },
   "authorization": {
@@ -1342,7 +1342,8 @@
       "acceptance": {
         "status": "PARTIAL",
         "evidence_refs": [
-          "external/as-is-candidates/verification/implementation-evidence/WI-10-0001.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-10-0001.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-10-0002.json"
         ],
         "review_refs": []
       },
@@ -1359,7 +1360,8 @@
         ]
       },
       "round_ids": [
-        "WI-10-0001"
+        "WI-10-0001",
+        "WI-10-0002"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -22724,7 +22726,7 @@
       "kind": "IMPLEMENTATION",
       "work_item_id": "WI-10",
       "started_at": "2026-11-18T11:39:28.678849+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-18T11:51:53.626899+00:00",
       "start_head": "e7edcad6939144fe4b0cc9f01c3577cc043cb818",
       "work_outcome": "COMPLETED",
       "summary": "完成核章總表Application與完整全校snapshot契約：10/9拒絕、零適用免核章、目前回報／備註、穩定語意ETag與下載前重新驗權／版本。63新一般案例，一般1839／SQL846回歸通過；新summary SQL／HTTP／檔案未交付，WI-10保持PARTIAL。",
@@ -23008,8 +23010,8 @@
           "src/verification/src/IP.Verification.Application/VerificationSummaryReadService.cs",
           "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "f9b4a4e2adb18f0699140971369c30c8acbad248",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/state.json",
@@ -23055,12 +23057,345 @@
           "sha256": "78cfc49e53aaa9bed25223fd582a9753338ff0e7c889f8b7b1c1f954d5e7e915"
         }
       ]
+    },
+    {
+      "round_id": "WI-10-0002",
+      "kind": "IMPLEMENTATION",
+      "work_item_id": "WI-10",
+      "started_at": "2026-11-18T11:51:53.626899+00:00",
+      "finished_at": null,
+      "start_head": "f9b4a4e2adb18f0699140971369c30c8acbad248",
+      "work_outcome": "COMPLETED",
+      "summary": "完成核章總表同交易SQL完整快照及Application接合。27個新SQL案例，一般1839／SQL873通過，校期鎖定保留、並行提交／回滾、取消／逾時恢復皆驗證；HTTP與輸出未交付，WI-10仍PARTIAL。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-08",
+          "WI-09"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-08-0009.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-09-0011.json",
+          "src/verification/contracts/report-check-read.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-10-0001.json"
+        ],
+        "allowed_actions": [
+          "消費單筆目前回報一致性與批次保留成功結果，實作全校快照讀取契約與核章完成門檻",
+          "沿既有DownloadSignatureSummary精確校期能力；測試使用隔離SQL合成資料，不依個人篩選縮減分母"
+        ],
+        "blocked_actions": [
+          "Q06版面、輸出保留範圍與X04獨立正式樣本／版本供應仍待；不得假造實際輸出驗收",
+          "禁止正式DB寫入、push；不自行重寫表冊計算或授權跨校下載",
+          "核章後流程、正式身分／授權來源與獨立驗收未結案"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "f9b4a4e2adb18f0699140971369c30c8acbad248"
+        },
+        {
+          "id": "documents-specifications-setup",
+          "status": "PASS",
+          "details": {
+            "status": "PASS",
+            "bound_specification_hashes": 8,
+            "local_markdown_links": 8,
+            "work_item_ids_dependencies_unchanged": true,
+            "existing_openapi_document_checks": {
+              "status": "PASS",
+              "scope": "OPENAPI_DOCUMENT_ONLY",
+              "documents": [
+                {
+                  "document": "batch-operation.openapi.json",
+                  "operations": [
+                    "GetOperation",
+                    "DeleteOperation",
+                    "ListOperations",
+                    "CancelOperation",
+                    "WaitOperation",
+                    "BatchRespondReportChecks"
+                  ]
+                },
+                {
+                  "document": "check-response-history.openapi.json",
+                  "operations": [
+                    "GetCheckResponse",
+                    "ListCheckResponses"
+                  ]
+                },
+                {
+                  "document": "first-stage-read.openapi.json",
+                  "operations": [
+                    "ListSchoolVerifications",
+                    "GetSchoolVerification",
+                    "ListReportChecks",
+                    "GetReportCheck"
+                  ]
+                },
+                {
+                  "document": "initial-school-assignment.openapi.json",
+                  "operations": [
+                    "InitializeSchoolVerifications"
+                  ]
+                },
+                {
+                  "document": "report-check-commands.openapi.json",
+                  "operations": [
+                    "RespondReportCheck",
+                    "WithdrawReportCheck"
+                  ]
+                },
+                {
+                  "document": "report-config-close.openapi.json",
+                  "operations": [
+                    "CloseReportConfig",
+                    "GetReportConfig",
+                    "UpdateReportConfig",
+                    "CreateReportConfig",
+                    "ListReportConfigs"
+                  ]
+                },
+                {
+                  "document": "stage.openapi.json",
+                  "operations": [
+                    "CreateVerificationStage",
+                    "ListVerificationStages",
+                    "GetVerificationStage"
+                  ]
+                }
+              ],
+              "business_acceptance": "NOT_RUN"
+            },
+            "schema_v1_to_v9_hashes_unchanged": true,
+            "existing_api_application_contract_legacy_sources_unchanged": true,
+            "remaining_harness_process_count": 0,
+            "setup_0001_committed": "4536f65b9"
+          }
+        },
+        {
+          "id": "summary-sql-red",
+          "status": "EXPECTED_FAILURE",
+          "exit_code": 1,
+          "details": {
+            "total": 27,
+            "executed": 27,
+            "passed": 0,
+            "failed": 27,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "both-builds",
+          "status": "PASS",
+          "details": [
+            {
+              "command": "dotnet build src/verification/Verification.slnx --nologo",
+              "exit_code": 0,
+              "warnings": 0,
+              "errors": 0
+            },
+            {
+              "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+              "exit_code": 0,
+              "warnings": 0,
+              "errors": 0
+            }
+          ]
+        },
+        {
+          "id": "general-regression",
+          "status": "PASS",
+          "details": {
+            "total": 1839,
+            "executed": 1839,
+            "passed": 1839,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "summary-and-existing-sql-http-process-regression",
+          "status": "PASS",
+          "details": {
+            "total": 873,
+            "executed": 873,
+            "passed": 873,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "container-cleanup-and-v9-unchanged",
+          "status": "PASS",
+          "details": {
+            "database": "VerificationMigration",
+            "table_counts": {
+              "AuditEvent": 0,
+              "BatchRespondItem": 0,
+              "BatchRespondOperation": 0,
+              "CheckResponseHistory": 0,
+              "IdempotencyRecord": 0,
+              "PeriodSchoolRoster": 0,
+              "PeriodSchoolRosterMember": 0,
+              "PeriodSchoolRosterRevision": 0,
+              "ReportCheck": 0,
+              "ReportConfig": 0,
+              "SchemaMigration": 9,
+              "SchoolApplicabilityMember": 0,
+              "SchoolApplicabilityRevision": 0,
+              "SchoolSignatureEvidence": 0,
+              "SchoolVerification": 0,
+              "VerificationStage": 0
+            },
+            "temporary_fault_trigger_count": 0,
+            "migrations": [
+              {
+                "version": 1,
+                "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+                "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+              },
+              {
+                "version": 2,
+                "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+                "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+              },
+              {
+                "version": 3,
+                "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+                "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+              },
+              {
+                "version": 4,
+                "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+                "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+              },
+              {
+                "version": 5,
+                "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+                "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+              },
+              {
+                "version": 6,
+                "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+                "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+              },
+              {
+                "version": 7,
+                "script_sha256": "E6E066BC86C013C9FF0205733B381CC34A9AF5FBA9D537B18056F09A5992CFCB",
+                "schema_sha256": "9337E5FA8B9DEDDB20EFA64FA484E8943D987A2E4ABBE04FB93D494571356390"
+              },
+              {
+                "version": 8,
+                "script_sha256": "F55EE80067ACBA43E48B709ECF6E7054101BC4D2CD74CDDDB6EAAD8EB1BD902A",
+                "schema_sha256": "2044DA4D64D7237035B0BD1CE0B6CA786DCAB504140E7AFDBD929E90B2149CB0"
+              },
+              {
+                "version": 9,
+                "script_sha256": "33F37E5A2C1C39C07C6869453B17D7801ED1BB19E000887DE3680E7A64A1D9F8",
+                "schema_sha256": "3C62243DF072CA6C5D54D0FD553D066D98EE5902A2DAFB9B0180182DFF8BB66A"
+              }
+            ]
+          }
+        },
+        {
+          "id": "summary-http-output-formal-independent-acceptance",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-10-0002",
+        "expected_parent": "f9b4a4e2adb18f0699140971369c30c8acbad248",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-10-0002.json",
+          "src/verification/contracts/verification-summary.md",
+          "src/verification/src/IP.Verification.Infrastructure/SqlVerificationSummaryReadRepository.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Summary.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-10-0002.json",
+        "src/verification/contracts/verification-summary.md",
+        "src/verification/src/IP.Verification.Infrastructure/SqlVerificationSummaryReadRepository.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Summary.cs"
+      ],
+      "previous_goal_turn_classification": "NO_PROGRESS_STATUS_REPORT_ONLY",
+      "recovery_action": "前一對話依要求回報進度，未產生新變更；本輪核對已提交WI-10-0001後接續既定WI-10。",
+      "work_finished_at": "2026-11-18T12:02:36.863985+00:00",
+      "remaining_work": [
+        "交付同一Serializable交易的全校SQL快照與Application接合；尚無新的summary HTTP入口或可下載檔案。",
+        "27個新SQL案例全部通過；合成資料、受控容器與合成授權來源不等於正式IdentityServer或現行DB驗收。",
+        "並行提交／回滾案例使用合成交易修改版本與歷史內容以檢驗一致性，不是產品提供修改不可變歷史的操作。",
+        "完整集合不依個人可見項目縮小；未知集合、來源、設定與不完整回報失敗關閉，已知零集合免核章。",
+        "既有語意ETag不是正式輸出檔checksum，canonical順序不是核定列印順序；Q06版面／保留範圍與X04樣本／一致版本供應仍待。",
+        "讀取完成後再次驗權已由既有Application執行；產檔後再次驗權／版本及釋出bytes流程未交付。",
+        "schema v9未改，所有測試資料及45個恢復子程序均已清理；本輪未存取現行資料庫、未push。",
+        "正式身分來源、實際輸出比較、業務驗收及獨立複核仍NOT_RUN，WI-10保持PARTIAL。"
+      ],
+      "next_action": "接續WI-10 summary Get HTTP契約與入口，沿精確校期DownloadSignatureSummary授權與已驗全校SQL快照，驗證狀態碼、版本與真實HTTP／SQL接合；實際下載／renderer及資料包仍待Q06/X04，不以內容讀取當產檔完成。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-10-0002.json",
+          "sha256": "a205f2144efc50af146f8c028d7fca8215ad0d48cf14ef649eb520c1360c72b8"
+        },
+        {
+          "path": "src/verification/contracts/verification-summary.md",
+          "sha256": "348e473cfa7b260b357f5295fa59e3fd055c9b7d47b0d7b5c45ba8c747c5474e"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlVerificationSummaryReadRepository.cs",
+          "sha256": "da858e7c57e2fc4c546b4fff071f095571050c3b32403324f1e93c0bc06834ba"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Summary.cs",
+          "sha256": "c2a171ee9b9e34990d375eff9fff48276790d32761c6fc47e0ec88fcc14d8a09"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "e7edcad6939144fe4b0cc9f01c3577cc043cb818",
+    "sha": "f9b4a4e2adb18f0699140971369c30c8acbad248",
     "kind": "round",
-    "round_id": "WI-09-0011"
+    "round_id": "WI-10-0001"
   },
   "completion": {
     "goal_complete": false,
@@ -23082,19 +23417,19 @@
     "migration_database": "VerificationMigration",
     "username": "verification_migration",
     "credentials_file": "/home/cys/.local/state/udb/verification-migration/credentials.json",
-    "observed_at": "2026-11-18T11:47:39.669620+00:00",
+    "observed_at": "2026-11-18T12:02:36.863985+00:00",
     "verification_ref": "external/as-is-candidates/verification/local-db/checks.json",
     "reference_schema_status": "MODEL_SNAPSHOT_29_TABLES_2_VIEWS",
     "migration_domain_schema_status": "CANDIDATE_V9_APPLIED_16_TABLES",
-    "data_origin": "Existing synthetic SQL/HTTP/process fixtures cleaned; fifteen business tables empty, nine migration records retained. All45 child processes exited. Summary application uses synthetic snapshots only.",
+    "data_origin": "Synthetic SQL/application summary fixtures and existing process fixtures cleaned; fifteen business tables empty, nine migration records retained. All45 child processes exited.",
     "production_database_accessed": false,
     "catalog_reference_database": "VerificationLegacyCatalog",
     "catalog_reference_schema_status": "MODEL_COLUMNS_PK_PLUS_28_LIVE_UNIQUE_CONSTRAINTS",
     "catalog_verification_ref": "external/as-is-candidates/verification/local-db/catalog-checks.json",
-    "design_boundary": "Schema v9 unchanged. Summary application gate/content version verified; summary SQL/HTTP/rendered output, formal sources and independent acceptance pending.",
+    "design_boundary": "Schema v9 unchanged. Summary SQL/application consistent reads verified; summary HTTP/rendered output, formal sources and independent acceptance pending.",
     "migration_domain_schema_version": 9,
     "migration_domain_schema_sha256": "3C62243DF072CA6C5D54D0FD553D066D98EE5902A2DAFB9B0180182DFF8BB66A",
-    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-10-0001.json"
+    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-10-0002.json"
   },
   "pending_specification_updates": [
     {
