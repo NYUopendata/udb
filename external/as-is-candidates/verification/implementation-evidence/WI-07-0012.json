@@ -1,0 +1,605 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-07-0012",
+  "recorded_at": "2026-11-18T02:11:32.125394+00:00",
+  "evidence_level": "APPLICATION_WITH_SYNTHETIC_SCHOOL_SNAPSHOT_AND_GRANTS",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/school-progress-read.md",
+      "sha256": "5d16ef50705de754335914ce58254b305e34e2d96030de967e113b29b000a56b"
+    },
+    {
+      "path": "src/verification/contracts/school-progress.md",
+      "sha256": "b6f962c75f13f24d090afc6f8a0ec55291a2eefd982f8f7c46d228ad20d549e1"
+    },
+    {
+      "path": "src/verification/README.md",
+      "sha256": "0c7356e5f0bce95695717f6865910fd815e5a9ee36f7c3d6ba5d67d8517ba307"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Persistence/SchoolProgressReads.cs",
+      "sha256": "cce443dde21ed7c4a5565fa3aaf084ee95fe5425127327c66584fd5d71cc13cb"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/SchoolProgressReadService.cs",
+      "sha256": "cd14fd614f6188e767dc23a3e420857d9bd96f2fa9541245de58467469aaa8bf"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressReadTests.cs",
+      "sha256": "9e9d3a22367601ddf9726e1095c8fb595aecc8cc1aa8c0cc9e714189cae5ac44"
+    }
+  ],
+  "document_checks": {
+    "bound_specification_hashes": 8,
+    "plan_dependencies_unchanged": true,
+    "local_markdown_links": 25,
+    "schema_v4_and_migration_hashes_unchanged": true,
+    "result": "PASS"
+  },
+  "red": {
+    "command": "dotnet test src/verification/Verification.slnx --nologo --filter FullyQualifiedName~SchoolProgressReadTests",
+    "exit_code": 1,
+    "results": {
+      "counters": {
+        "total": 44,
+        "executed": 44,
+        "passed": 2,
+        "failed": 42,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "cases": [
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Window_uses_snapshot_instant_and_half_open_period(variant: \"exact-open\", expected: Open)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Cancellation_precedes_authorization",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Each_read_rechecks_current_authorization",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Denial_precedes_lookup_and_does_not_disclose_existence(variant: \"inactive\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Incomplete_or_cross_scope_snapshots_never_yield_zero_or_green(variant: \"wrong-school\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Denial_precedes_lookup_and_does_not_disclose_existence(variant: \"other-school\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Non_school_names_rejected_before_dependencies(name: \"verificationPeriods/p115\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Known_zero_assignment_needs_no_signature_and_is_not_a_color",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Incomplete_or_cross_scope_snapshots_never_yield_zero_or_green(variant: \"missing-etag\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Current_complete_school_snapshot_projects_four_school_matrix(completed: 4, signature: null, expected: InProgress)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Denial_precedes_lookup_and_does_not_disclose_existence(variant: \"ambiguous-school\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Denial_precedes_lookup_and_does_not_disclose_existence(variant: \"report-only\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Non_school_names_rejected_before_dependencies(name: \"\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Incomplete_or_cross_scope_snapshots_never_yield_zero_or_green(variant: \"invalid-period\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Individual_three_readable_reports_do_not_reduce_ten_report_school_denominator",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Distinguishes_dependency_failure_and_known_absence(variant: \"access\", expected: AccessUnavailable)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Distinguishes_dependency_failure_and_known_absence(variant: \"storage\", expected: PersistenceUnavailable)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Non_school_names_rejected_before_dependencies(name: \"verificationPeriods/p115/stages/second/internalChe\"···)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Window_uses_snapshot_instant_and_half_open_period(variant: \"before-close\", expected: Open)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Before_open_reports_window_without_discarding_progress",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Window_uses_snapshot_instant_and_half_open_period(variant: \"after-close\", expected: Ended)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.At_deadline_completion_is_preserved_and_unfinished_reason_is_added(completed: 0, signature: null, unfinished: True)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Current_complete_school_snapshot_projects_four_school_matrix(completed: 0, signature: null, expected: NotStarted)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Out_of_policy_snapshot_time_has_no_progress_resource(ticks: -101, problem: SnapshotTooOld)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Incomplete_or_cross_scope_snapshots_never_yield_zero_or_green(variant: \"missing-period\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.At_deadline_completion_is_preserved_and_unfinished_reason_is_added(completed: 10, signature: null, unfinished: True)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Incomplete_or_cross_scope_snapshots_never_yield_zero_or_green(variant: \"partial-reports\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.At_deadline_completion_is_preserved_and_unfinished_reason_is_added(completed: 10, signature: 11, unfinished: False)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Freshness_threshold_requires_positive_explicit_policy(ticks: -1)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Current_complete_school_snapshot_projects_four_school_matrix(completed: 10, signature: null, expected: InProgress)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Incomplete_or_cross_scope_snapshots_never_yield_zero_or_green(variant: \"mixed-revision\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Unexpected_repository_error_is_not_misreported_as_absence_or_success",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Incomplete_or_cross_scope_snapshots_never_yield_zero_or_green(variant: \"missing-facts\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Exact_age_limit_and_equivalent_offset_are_accepted_without_claiming_wall_clock_freshness",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Denial_precedes_lookup_and_does_not_disclose_existence(variant: \"other-period\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Current_complete_school_snapshot_projects_four_school_matrix(completed: 10, signature: 11, expected: Completed)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Freshness_threshold_requires_positive_explicit_policy(ticks: 0)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Denial_precedes_lookup_and_does_not_disclose_existence(variant: \"none\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Incomplete_or_cross_scope_snapshots_never_yield_zero_or_green(variant: \"inconsistent-green\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Out_of_policy_snapshot_time_has_no_progress_resource(ticks: 1, problem: SnapshotFromFuture)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Denial_precedes_lookup_and_does_not_disclose_existence(variant: \"wrong-actor\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Incomplete_or_cross_scope_snapshots_never_yield_zero_or_green(variant: \"unknown-signature\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Non_school_names_rejected_before_dependencies(name: \"verificationPeriods/p115/schoolVerifications/s01/r\"···)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Distinguishes_dependency_failure_and_known_absence(variant: \"absent\", expected: NotFound)",
+          "outcome": "Failed"
+        }
+      ]
+    },
+    "reason": "42件因讀取用例尚未實作失敗；明確政策建構2項已通過。"
+  },
+  "stage_scope_red": {
+    "command": "dotnet test src/verification/Verification.slnx --nologo --filter FullyQualifiedName~Stage_scope_must_match_school_period_and_first",
+    "exit_code": 1,
+    "results": {
+      "counters": {
+        "total": 2,
+        "executed": 2,
+        "passed": 0,
+        "failed": 2,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "cases": [
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Stage_scope_must_match_school_period_and_first(name: \"verificationPeriods/p114/stages/first\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Stage_scope_must_match_school_period_and_first(name: \"verificationPeriods/p115/stages/second\")",
+          "outcome": "Failed"
+        }
+      ]
+    },
+    "reason": "初稿僅有時間無來源階段；改為StageSnapshot後先測跨期／Second混入會被拒絕，兩件失敗，再補實際範圍驗證。"
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "api_green": {
+    "command": "dotnet test src/verification/Verification.slnx --no-build --nologo --logger trx;LogFileName=api.trx --results-directory /tmp/verification-wi07-0012-all",
+    "exit_code": 0,
+    "counters": {
+      "total": 518,
+      "executed": 518,
+      "passed": 518,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.At_deadline_completion_is_preserved_and_unfinished_reason_is_added(completed: 0, signature: null, unfinished: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Current_complete_school_snapshot_projects_four_school_matrix(completed: 4, signature: null, expected: InProgress)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Incomplete_or_cross_scope_snapshots_never_yield_zero_or_green(variant: \"partial-reports\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Stage_scope_must_match_school_period_and_first(name: \"verificationPeriods/p115/stages/second\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Non_school_names_rejected_before_dependencies(name: \"verificationPeriods/p115/schoolVerifications/s01/r\"···)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Denial_precedes_lookup_and_does_not_disclose_existence(variant: \"wrong-actor\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Window_uses_snapshot_instant_and_half_open_period(variant: \"after-close\", expected: Ended)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Zero_applicability_at_deadline_is_not_incomplete",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Incomplete_or_cross_scope_snapshots_never_yield_zero_or_green(variant: \"missing-stage-etag\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Incomplete_or_cross_scope_snapshots_never_yield_zero_or_green(variant: \"missing-period\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Current_complete_school_snapshot_projects_four_school_matrix(completed: 0, signature: null, expected: NotStarted)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Denial_precedes_lookup_and_does_not_disclose_existence(variant: \"ambiguous-school\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Denial_precedes_lookup_and_does_not_disclose_existence(variant: \"none\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Incomplete_or_cross_scope_snapshots_never_yield_zero_or_green(variant: \"missing-facts\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Distinguishes_dependency_failure_and_known_absence(variant: \"absent\", expected: NotFound)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Window_uses_snapshot_instant_and_half_open_period(variant: \"exact-open\", expected: Open)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Out_of_policy_snapshot_time_has_no_progress_resource(ticks: 1, problem: SnapshotFromFuture)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Before_open_reports_window_without_discarding_progress",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Incomplete_or_cross_scope_snapshots_never_yield_zero_or_green(variant: \"wrong-school\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Stage_scope_must_match_school_period_and_first(name: \"verificationPeriods/p114/stages/first\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Known_zero_assignment_needs_no_signature_and_is_not_a_color",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Freshness_threshold_requires_positive_explicit_policy(ticks: -1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Out_of_policy_snapshot_time_has_no_progress_resource(ticks: -101, problem: SnapshotTooOld)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.At_deadline_completion_is_preserved_and_unfinished_reason_is_added(completed: 10, signature: null, unfinished: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Denial_precedes_lookup_and_does_not_disclose_existence(variant: \"report-only\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Freshness_threshold_requires_positive_explicit_policy(ticks: 0)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Exact_age_limit_and_equivalent_offset_are_accepted_without_claiming_wall_clock_freshness",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Current_complete_school_snapshot_projects_four_school_matrix(completed: 10, signature: 11, expected: Completed)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Each_read_rechecks_current_authorization",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.At_deadline_completion_is_preserved_and_unfinished_reason_is_added(completed: 10, signature: 11, unfinished: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Current_complete_school_snapshot_projects_four_school_matrix(completed: 10, signature: null, expected: InProgress)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Non_school_names_rejected_before_dependencies(name: \"verificationPeriods/p115\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Denial_precedes_lookup_and_does_not_disclose_existence(variant: \"inactive\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Cancellation_precedes_authorization",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Incomplete_or_cross_scope_snapshots_never_yield_zero_or_green(variant: \"invalid-period\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Unexpected_repository_error_is_not_misreported_as_absence_or_success",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Incomplete_or_cross_scope_snapshots_never_yield_zero_or_green(variant: \"unknown-signature\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Non_school_names_rejected_before_dependencies(name: \"verificationPeriods/p115/stages/second/internalChe\"···)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Incomplete_or_cross_scope_snapshots_never_yield_zero_or_green(variant: \"inconsistent-green\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Dependency_duration_counts_toward_snapshot_age",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Denial_precedes_lookup_and_does_not_disclose_existence(variant: \"other-school\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Window_uses_snapshot_instant_and_half_open_period(variant: \"before-close\", expected: Open)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Denial_precedes_lookup_and_does_not_disclose_existence(variant: \"other-period\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Incomplete_or_cross_scope_snapshots_never_yield_zero_or_green(variant: \"missing-etag\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Distinguishes_dependency_failure_and_known_absence(variant: \"access\", expected: AccessUnavailable)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Individual_three_readable_reports_do_not_reduce_ten_report_school_denominator",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Distinguishes_dependency_failure_and_known_absence(variant: \"storage\", expected: PersistenceUnavailable)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Non_school_names_rejected_before_dependencies(name: \"\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressReadTests.Incomplete_or_cross_scope_snapshots_never_yield_zero_or_green(variant: \"mixed-revision\")",
+        "outcome": "Passed"
+      }
+    ],
+    "scope": "Application Get -> exact current school progress authorization -> synthetic full school snapshot -> scope/age/version validation -> existing SchoolProgress projection. No new HTTP or SQL entry."
+  },
+  "sql_regression": {
+    "command": "python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0012-sql",
+    "exit_code": 0,
+    "counters": {
+      "total": 155,
+      "executed": 155,
+      "passed": 155,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [],
+    "scope": "Existing isolated schema/command/configuration HTTP regressions only. Does not exercise the new school progress read contract."
+  },
+  "schema_gap_analysis": {
+    "schema_version": 4,
+    "source_paths": [
+      "src/verification/src/IP.Verification.Infrastructure/Migrations/001-first-stage.sql",
+      "src/verification/contracts/persistence.md",
+      "external/as-is-candidates/verification/review/decisions-applicability-changes.md"
+    ],
+    "findings": [
+      "No persisted completion marker or expected count proving complete school applicability initialization.",
+      "No active/inactive applicability relation to exclude removed checks while retaining history.",
+      "No signature submission/file-validity facts; missing storage cannot mean no signature.",
+      "New read contract requires one coherent complete school-period snapshot including matching First stage and effective data/response/signature revisions."
+    ],
+    "schema_mutated": false,
+    "sql_adapter_implemented": false
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "SchemaMigration": 4,
+      "SchoolVerification": 0,
+      "ReportCheck": 0,
+      "CheckResponseHistory": 0,
+      "AuditEvent": 0,
+      "IdempotencyRecord": 0,
+      "VerificationStage": 0,
+      "ReportConfig": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      }
+    ]
+  },
+  "limitations": [
+    "本輪是校級Get的Application契約／用例與合成Repository、授權、時鐘驗證；尚無校級SQL Repository、HTTP／DI或全校清單。",
+    "schema v4沒有適用集合完整建立證據、移除但保留歷史的有效關係及核章提交／檔案事實；不能由ReportCheck筆數或缺表推定完整、免檢或無上傳。",
+    "同版本型別與筆數可檢出不一致，不能證明來源沒有漏資料；完整集合／核章證據仍需同一SQL交易及並行驗證。",
+    "MaximumSnapshotAge必須由可信政策明確提供；100 ticks只是邊界測試，X09正式新鮮度上限與部署值未核定。",
+    "期程狀態以觀測時間計算，不作目前寫入授權；逐表Close原因、UI最後成功時間與失聯提示仍待接合。",
+    "42項用例與另2項階段範圍取得有效RED；政策建構2項在RED已PASS，追加階段版本、依賴耗時與零適用截止3項沒有個別RED。",
+    "完整SQL155項僅既有功能回歸，不是新校級SQL讀取驗證；正式IdentityServer、業務驗收及獨立複核NOT_RUN。"
+  ],
+  "new_progress_sql_verification": "NOT_RUN",
+  "new_progress_http_verification": "NOT_RUN",
+  "formal_identity_acceptance": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_writes": false,
+  "push_performed": false
+}
