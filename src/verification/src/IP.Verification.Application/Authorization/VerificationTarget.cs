@@ -40,7 +40,7 @@ public sealed record VerificationTarget
             => Kind == VerificationTargetKind.ReportCheck,
         VerificationOperation.RespondInternalCheck => Kind == VerificationTargetKind.InternalCheck,
         VerificationOperation.CreateReportConfig or VerificationOperation.CreateVerificationStage
-            or VerificationOperation.ListVerificationStages or VerificationOperation.ListReportConfigs => Kind == VerificationTargetKind.Period,
+            or VerificationOperation.ListVerificationStages or VerificationOperation.ListReportConfigs or VerificationOperation.ListSchoolVerifications => Kind == VerificationTargetKind.Period,
         VerificationOperation.ReadVerificationStage => Kind == VerificationTargetKind.Stage,
         VerificationOperation.CloseReportConfig or VerificationOperation.ReadReportConfig => Kind == VerificationTargetKind.ReportConfig,
         _ => false

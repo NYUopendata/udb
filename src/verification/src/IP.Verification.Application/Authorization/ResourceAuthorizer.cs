@@ -22,14 +22,14 @@ public sealed class ResourceAuthorizer(IAccessGrantSource source)
         VerificationTarget parent, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        if (!ValidActor(actor) || operation is not (VerificationOperation.ListVerificationStages or VerificationOperation.ListReportConfigs)
+        if (!ValidActor(actor) || operation is not (VerificationOperation.ListVerificationStages or VerificationOperation.ListReportConfigs or VerificationOperation.ListSchoolVerifications)
             || !parent.Supports(operation)) return new(AccessStatus.Denied, null, []);
         AccessSnapshot? snapshot;
         try { snapshot = await source.ReadAsync(actor, cancellationToken); }
         catch (AccessSourceUnavailableException) { return new(AccessStatus.Unavailable, null, []); }
         if (!MatchesActor(snapshot, actor) || !snapshot!.Grants.Any(g => Allows(snapshot, g, operation, parent)))
             return new(AccessStatus.Denied, null, []);
-        var read = operation == VerificationOperation.ListVerificationStages ? VerificationOperation.ReadVerificationStage : VerificationOperation.ReadReportConfig;
+        var read = operation switch { VerificationOperation.ListVerificationStages => VerificationOperation.ReadVerificationStage, VerificationOperation.ListSchoolVerifications => VerificationOperation.ReadSchoolProgress, _ => VerificationOperation.ReadReportConfig };
         var names = new SortedSet<string>(StringComparer.Ordinal);
         foreach (var grant in snapshot.Grants)
             if (grant.Operation == read && VerificationTarget.TryParse(grant.ResourceName, out var target)
@@ -51,11 +51,11 @@ public sealed class ResourceAuthorizer(IAccessGrantSource source)
         if (operation is VerificationOperation.CloseReportConfig or VerificationOperation.ReadReportConfig or VerificationOperation.CreateReportConfig
             or VerificationOperation.CreateVerificationStage or VerificationOperation.ListReportConfigs)
             return grant.Role != BusinessRole.School;
-        if (operation is VerificationOperation.ReadVerificationStage or VerificationOperation.ListVerificationStages)
+        if (operation is VerificationOperation.ReadVerificationStage or VerificationOperation.ListVerificationStages or VerificationOperation.ListSchoolVerifications)
         {
             if (grant.Role != BusinessRole.School) return true;
             var schools = snapshot.SchoolIds.Distinct(StringComparer.Ordinal).ToArray();
-            return (operation == VerificationOperation.ListVerificationStages || target.Stage == "first") && schools.Length == 1
+            return (operation is VerificationOperation.ListVerificationStages or VerificationOperation.ListSchoolVerifications || target.Stage == "first") && schools.Length == 1
                 && VerificationResourceName.TryParse($"verificationPeriods/{target.Period}/schoolVerifications/{schools[0]}", out var school)
                 && school!.Check is null;
         }

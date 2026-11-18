@@ -1,0 +1,457 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-07-0017",
+  "recorded_at": "2026-11-18T03:05:33.813817+00:00",
+  "evidence_level": "APPLICATION_COLLECTION_WITH_SYNTHETIC_ROSTER_ACCESS_CLOCK_AND_REAL_AES_CODEC",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/README.md",
+      "sha256": "492f96ebd2bc1fd4dbf9881064d954f9104f97e9edc2a93a7e479ee4f1cb7cd7"
+    },
+    {
+      "path": "src/verification/contracts/school-progress-list.md",
+      "sha256": "4b6ee6ccc9774e5b313f45313c38871562904ec61e8bbd5d751cbe996ab6f5ac"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Authorization/AccessModels.cs",
+      "sha256": "276fffb484ae8519be4fdac2afb6c06691fb53e4ffce782eaf15aa682f406acb"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Authorization/VerificationTarget.cs",
+      "sha256": "aa2d7eeb844c3d98d05c6d9c19925fb1949bc1035a74472071f3baf9bca9a434"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Authorization/ResourceAuthorizer.cs",
+      "sha256": "15a63b75a8537b0f7bc50d694a9c24943897c99a3bff2066f3d2bb0280c474e3"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/SchoolProgressReadService.cs",
+      "sha256": "47931d91a4009bd67a4c24765449147086fd2149b1a74193713de84ea360b7c6"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/SchoolProgressListService.cs",
+      "sha256": "745253be24bf89fe8ebf691b46cedf4d9b29eed0abd446c61a48c38a722bfaaf"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Persistence/SchoolProgressLists.cs",
+      "sha256": "6675bf5be8aaccf90cdb624a5a8802f98da5fd160091549662d99d5548efc222"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListTests.cs",
+      "sha256": "dcd876bcb0bb6c3828e02a0b819a8c2e1ef61d635f070a817aff26a47e6d4a8b"
+    }
+  ],
+  "document_checks": {
+    "bound_specification_hashes": 8,
+    "plan_dependencies_unchanged": true,
+    "local_markdown_links": 27,
+    "schema_v1_to_v5_hashes_unchanged": true,
+    "result": "PASS"
+  },
+  "reference_sources": [
+    {
+      "url": "https://google.aip.dev/132",
+      "scope": "List parent/resource collection conventions; scoped authorization remains project policy.",
+      "accessed_on": "2026-11-18"
+    },
+    {
+      "url": "https://google.aip.dev/158",
+      "scope": "Opaque cursor, size changes, expiry and reauthorization",
+      "accessed_on": "2026-11-18"
+    }
+  ],
+  "red": {
+    "command": "dotnet test src/verification/Verification.slnx --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi07-0017-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 600,
+      "executed": 600,
+      "passed": 550,
+      "failed": 50,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "reason": "50項新清單用例因未實作NotImplementedException失敗；既有550項通過。"
+  },
+  "stage_consistency_red": {
+    "command": "dotnet test src/verification/Verification.slnx --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi07-0017-stage-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 602,
+      "executed": 602,
+      "passed": 601,
+      "failed": 1,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "failed_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Incomplete_or_untrusted_collection_is_not_empty_success(variant: \"mixed-stage\")",
+        "outcome": "Failed"
+      }
+    ],
+    "reason": "同一集合混用First期程版本，原本錯誤回Success；補共同期程核對後拒絕。"
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "api_green": {
+    "command": "dotnet test src/verification/Verification.slnx --no-build --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi07-0017-green-final2",
+    "exit_code": 0,
+    "counters": {
+      "total": 602,
+      "executed": 602,
+      "passed": 602,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Explicit_whitelisted_sort_has_stable_name_tie_break(order: \"name desc\", first: \"s04\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Cursor_is_bound_to_current_actor_query_scope_and_roster(variant: \"expired\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Incomplete_or_untrusted_collection_is_not_empty_success(variant: \"scope\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Filters_apply_to_same_get_projection_before_pagination(filter: \"school = \\\"s02\\\" AND state = \\\"IN_PROGRESS\\\"\", school: \"s02\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Cursor_is_bound_to_current_actor_query_scope_and_roster(variant: \"actor\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Revoked_collection_capability_cannot_be_replaced_by_saved_cursor",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Slow_source_does_not_refresh_old_observation_time",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Incomplete_or_untrusted_collection_is_not_empty_success(variant: \"duplicate\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Full_roster_includes_unstarted_and_zero_schools_and_matches_get_projection",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Permissions_changed_while_reading_prevent_return_of_stale_scope(readOnly: True, expected: InvalidRequest)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Cursor_is_bound_to_current_actor_query_scope_and_roster(variant: \"tamper\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Permissions_changed_while_reading_prevent_return_of_stale_scope(readOnly: False, expected: Denied)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Cursor_is_bound_to_current_actor_query_scope_and_roster(variant: \"roster-code\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Filters_apply_to_same_get_projection_before_pagination(filter: \"school = \\\"s03\\\"\", school: \"s03\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Cursor_is_bound_to_current_actor_query_scope_and_roster(variant: \"order\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Progress_changes_can_be_seen_on_next_page_without_changing_roster_cursor",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Incomplete_or_untrusted_collection_is_not_empty_success(variant: \"revision\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Incomplete_or_untrusted_collection_is_not_empty_success(variant: \"missing-rows\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Explicit_whitelisted_sort_has_stable_name_tie_break(order: \"statisticalCode desc\", first: \"s04\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Incomplete_or_untrusted_collection_is_not_empty_success(variant: \"old\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Incomplete_or_untrusted_collection_is_not_empty_success(variant: \"count\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Invalid_query_does_not_read_roster(filter: \"school = \\\"s01\\\" AND school = \\\"s02\\\"\", order: \"\", size: 1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Invalid_query_does_not_read_roster(filter: \"\", order: \"\", size: -1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Cursor_is_bound_to_current_actor_query_scope_and_roster(variant: \"roster-revision\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Invalid_query_does_not_read_roster(filter: \"school = \\\"BAD\\\"\", order: \"\", size: 1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Incomplete_or_untrusted_collection_is_not_empty_success(variant: \"statistical-code\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Collection_authorization_precedes_invalid_query_and_source_read(variant: \"no-list\", expected: Denied)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Incomplete_or_untrusted_collection_is_not_empty_success(variant: \"mixed-time\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Incomplete_or_untrusted_collection_is_not_empty_success(variant: \"unknown\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Collection_authorization_precedes_invalid_query_and_source_read(variant: \"ambiguous-school\", expected: Denied)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Cursor_is_bound_to_current_actor_query_scope_and_roster(variant: \"scope\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Filters_apply_to_same_get_projection_before_pagination(filter: \"state = \\\"NOT_REQUIRED\\\"\", school: \"s04\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Explicit_page_policy_defaults_and_caps(size: 99, count: 4)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Incomplete_or_untrusted_collection_is_not_empty_success(variant: \"signature\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.School_list_grant_restricts_rows_to_its_single_school",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Explicit_whitelisted_sort_has_stable_name_tie_break(order: \"statisticalCode,name\", first: \"s02\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Invalid_query_does_not_read_roster(filter: \"\", order: \"name;DROP\", size: 1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Invalid_query_does_not_read_roster(filter: \"unknown = \\\"x\\\"\", order: \"\", size: 1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Collection_permission_does_not_implicitly_grant_school_data",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Missing_persistence_is_not_an_empty_success",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Explicit_page_policy_defaults_and_caps(size: 1, count: 1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Incomplete_or_untrusted_collection_is_not_empty_success(variant: \"mixed-stage\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Collection_authorization_precedes_invalid_query_and_source_read(variant: \"source-failure\", expected: AccessUnavailable)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Incomplete_or_untrusted_collection_is_not_empty_success(variant: \"future\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Collection_authorization_precedes_invalid_query_and_source_read(variant: \"inactive\", expected: Denied)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Collection_authorization_precedes_invalid_query_and_source_read(variant: \"other-parent\", expected: Denied)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Cancellation_precedes_authorization_and_roster",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Invalid_query_does_not_read_roster(filter: \"school = \\\"s01\\\" OR school = \\\"s02\\\"\", order: \"\", size: 1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Invalid_query_does_not_read_roster(filter: \"state = \\\"UNKNOWN\\\"\", order: \"\", size: 1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Cursor_is_bound_to_current_actor_query_scope_and_roster(variant: \"filter\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Stable_statistical_code_tie_break_and_page_resize_reach_end",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressListTests.Explicit_page_policy_defaults_and_caps(size: 0, count: 2)",
+        "outcome": "Passed"
+      }
+    ],
+    "assertions": [
+      "Complete synthetic roster includes unstarted and zero-applicability schools; all views share Get projection logic.",
+      "Default statistical-code/name ordering, tie-breaks, explicit descending sorts, equality/AND filters and page-size resize produce expected sequences.",
+      "Collection permission does not grant rows; School role remains unique-school scoped; current per-school grants are resolved before source access.",
+      "Unknown/incomplete/duplicate/cross-scope/old/future/mixed-observation/mixed-First-stage facts return DataUnavailable with no page/token.",
+      "AES cursor binds actor/parent/query/current read scope and roster membership/code metadata; revoked or changed scope cannot be bypassed.",
+      "Permission recheck after read rejects mid-read revocation; slow reads do not refresh snapshot age.",
+      "Progress updates with unchanged roster are visible on next page without pretending a cross-page historical snapshot."
+    ]
+  },
+  "sql_regression": {
+    "command": "python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0017-sql",
+    "exit_code": 0,
+    "counters": {
+      "total": 219,
+      "executed": 219,
+      "passed": 219,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [],
+    "scope": "Existing schema/SQL/Get HTTP/failure recovery regression; no list SQL implementation."
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "AuditEvent": 0,
+      "CheckResponseHistory": 0,
+      "IdempotencyRecord": 0,
+      "ReportCheck": 0,
+      "ReportConfig": 0,
+      "SchemaMigration": 5,
+      "SchoolApplicabilityMember": 0,
+      "SchoolApplicabilityRevision": 0,
+      "SchoolSignatureEvidence": 0,
+      "SchoolVerification": 0,
+      "VerificationStage": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      },
+      {
+        "version": 5,
+        "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+        "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+      }
+    ]
+  },
+  "limitations": [
+    "只有全校清單Application與來源契約；完整期別名單持久化、統計代碼來源、SQL List Reader及HTTP／DI尚未提供。",
+    "清單來源、授權與時鐘為合成；加密cursor使用真正AES-GCM codec，不代表正式來源與部署金鑰已接合。",
+    "ExpectedSchoolCount與RosterRevision不能獨自證明原始名單無遺漏；可靠來源建立與同一交易證據仍待後續。",
+    "目前驗全部授權學校再篩選／分頁；任一校資料未知整次DataUnavailable，不回假部分成功。正式多校負載與時效尚待量測。",
+    "各頁讀目前進度，非跨頁固定歷史快照；state篩選下已越過位置的學校稍後改狀態需重新查詢。",
+    "名單／統計代碼變更拒絕舊cursor；SchoolId與StatisticalCode不自動等同，未填入猜測碼或正式主檔URI。",
+    "初始50項有效RED；追加混合期程版本1項亦先失敗再修正；另加進度更新後續讀1項沒有個別RED。",
+    "SQL219為既有回歸，不是新清單SQL驗證。最後僅調整加密token測試為完整資源名稱斷言以免短隨機子字串誤判，產品碼／SQL測試未變，沿用同輪SQL回歸。",
+    "正式IdentityServer、主檔／授權／核章來源、新鮮度驗收與獨立複核NOT_RUN；WI-07保持PARTIAL。"
+  ],
+  "new_list_sql_verification": "NOT_RUN",
+  "new_list_http_verification": "NOT_RUN",
+  "formal_roster_and_school_master": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_writes": false,
+  "push_performed": false
+}

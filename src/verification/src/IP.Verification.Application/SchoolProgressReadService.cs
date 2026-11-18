@@ -20,6 +20,13 @@ public sealed class SchoolProgressReadService(ResourceAuthorizer authorizer, ISc
         try { snapshot = await repository.ReadAsync(target.Name, cancellationToken); }
         catch (VerificationPersistenceUnavailableException) { return new(SchoolProgressReadOutcome.PersistenceUnavailable); }
         if (snapshot is null) return new(SchoolProgressReadOutcome.NotFound);
+        return Project(target, snapshot, policy, clock);
+    }
+
+    // Shared projection only; callers must establish current authorization before invoking it.
+    internal static SchoolProgressReadResult Project(VerificationTarget target, SchoolProgressReadSnapshot snapshot,
+        SchoolProgressReadPolicy policy, TimeProvider clock)
+    {
         if (snapshot.Facts is null || snapshot.Facts.Name != target.Name || string.IsNullOrWhiteSpace(snapshot.ETag)
             || snapshot.FirstStage is null || snapshot.FirstStage.Name != $"verificationPeriods/{target.Period}/stages/first"
             || string.IsNullOrWhiteSpace(snapshot.FirstStage.ETag) || snapshot.FirstStage.OpenTime >= snapshot.FirstStage.CloseTime)
