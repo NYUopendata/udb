@@ -6,7 +6,7 @@ namespace IP.Verification.Infrastructure;
 
 // Internal provider for a private, operator-controlled directory outside the web root.
 // It is not registered by default and does not authorize school access or commit a submission.
-public sealed class LocalSignatureFileStore : ISignatureFileStore
+public sealed class LocalSignatureFileStore : ISignatureFileStore, ISignatureFileContentDeleter
 {
     private readonly string rootDirectory;
 
@@ -106,6 +106,30 @@ public sealed class LocalSignatureFileStore : ISignatureFileStore
             return bytes;
         }
         catch (FileNotFoundException) { return null; }
+        catch (UnauthorizedAccessException e) { throw new IOException("Signature storage access failed.", e); }
+    }
+
+    public Task DeleteAsync(StoredSignatureFile expected, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        ArgumentNullException.ThrowIfNull(expected);
+        if (expected.Id == Guid.Empty || expected.SizeBytes is <= 0 or > SignatureUploadLimits.MaximumFileBytes
+            || expected.Sha256 is not { Length: 64 } || !expected.Sha256.All(Uri.IsHexDigit))
+            throw new ArgumentException("Invalid trusted storage receipt.");
+        CheckDirectoryLinks();
+        try
+        {
+            var path = BlobPath(expected.Id);
+            FileAttributes attributes;
+            try { attributes = File.GetAttributes(path); }
+            catch (FileNotFoundException) { return Task.CompletedTask; }
+            if ((attributes & FileAttributes.ReparsePoint) != 0) throw new SignatureFileIntegrityException();
+            if ((attributes & FileAttributes.Directory) != 0) throw new IOException("A signature file cannot be a directory.");
+            cancellationToken.ThrowIfCancellationRequested();
+            File.Delete(path);
+            if (EntryExists(path)) throw new IOException("Signature content remains after deletion.");
+            return Task.CompletedTask;
+        }
         catch (UnauthorizedAccessException e) { throw new IOException("Signature storage access failed.", e); }
     }
 

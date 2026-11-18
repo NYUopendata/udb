@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-11-0013",
+  "recorded_at": "2026-11-18T21:25:38.146735+00:00",
+  "evidence_level": "CONFIRMED_PHYSICAL_DELETION_POLICY_AND_ISOLATED_STORAGE_PRIMITIVE",
+  "user_statement": "刪除內容，只保留檔案摘要與刪除紀錄",
+  "source_hashes": [
+    {
+      "path": "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+      "sha256": "98ccc5a4aee5d6b19cc8bc90af2b6712546047dcaf8bc7f0de557c1bb8ca505f"
+    },
+    {
+      "path": "external/as-is-candidates/verification/review/03-api-contract.md",
+      "sha256": "ad5f0bb52e4519d3ed946d2e49318c7ed3d90ccae658927c521134f231b79c75"
+    },
+    {
+      "path": "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
+      "sha256": "06d42ed655a12c92790e5a4083a298b6fa6fc39ec7695f1c6b9b418f8cc24ba5"
+    },
+    {
+      "path": "external/as-is-candidates/verification/work-items/items.json",
+      "sha256": "2817474fa648f2bce370913829ada623047986a23267de9bc30e089b5d145f7f"
+    },
+    {
+      "path": "external/as-is-candidates/verification/work-items/work-items.md",
+      "sha256": "b5576fbe4800f4650f8293c56fb8e4a6ae02deb35ff61acd84658f5194c713b0"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Persistence/SignatureFileStorage.cs",
+      "sha256": "5fc9f9144e46e4a7f7905384ae9447fa8286890d2188914279fa32bac475651a"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/LocalSignatureFileStore.cs",
+      "sha256": "db5c8ce5bff54a43ae3cc9b2375385f87a8293e44c84e10687d4dac8f42bb434"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/LocalSignatureFileStoreTests.cs",
+      "sha256": "b437197f4ecc3254ae4c8220a33174a4d95ab4c0d2b02591270f296e4c40ccb4"
+    }
+  ],
+  "delivered": [
+    "Updated specification: deleted attachment content is removed; only digest and deletion audit remain",
+    "Added separate signature content deletion capability to local private file store; does not change existing save/read contract",
+    "Deletion is idempotent when content is already missing; rejects links, directories, invalid trusted receipt, and cancellation"
+  ],
+  "verification": {
+    "focused_file_store": {
+      "command": "dotnet test src/verification/tests/IP.Verification.Api.Tests/IP.Verification.Api.Tests.csproj --filter FullyQualifiedName~LocalSignatureFileStoreTests",
+      "status": "PASS",
+      "passed": 12,
+      "failed": 0
+    },
+    "sql_solution_build": {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo -v:q",
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0
+    },
+    "full_general_and_sql_regression": "NOT_RUN_NO_CONNECTED_TRANSACTION_CHANGED",
+    "current_database": "NOT_ACCESSED",
+    "container_database": "NOT_ACCESSED",
+    "independent_review": "NOT_RUN"
+  },
+  "limits": [
+    "No delete HTTP endpoint or persisted invalidation/cleanup journal yet; storage DeleteAsync must never be called before durable invalidation",
+    "Physical deletion decision applies to explicitly deleted attachment; retention of other historical files remains separate",
+    "No production storage acceptance; WI-11 remains PARTIAL"
+  ],
+  "current_database_accessed": false,
+  "container_database_accessed": false,
+  "push_performed": false
+}

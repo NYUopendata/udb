@@ -102,5 +102,39 @@ public sealed class LocalSignatureFileStoreTests : IDisposable
         Assert.Equal(new byte[] { 1, 2 }, await File.ReadAllBytesAsync(other));
     }
 
+    [Fact]
+    public async Task Delete_removes_only_the_selected_blob_and_missing_retry_is_idempotent()
+    {
+        var store = Store();
+        var selected = await store.SaveAsync(Guid.NewGuid(), new byte[] { 1, 2 }, default);
+        var other = await store.SaveAsync(Guid.NewGuid(), new byte[] { 3, 4 }, default);
+        await store.DeleteAsync(selected, default);
+        Assert.Null(await store.ReadAsync(selected, default));
+        Assert.False(File.Exists(Blob(selected.Id)));
+        Assert.Equal(new byte[] { 3, 4 }, await store.ReadAsync(other, default));
+        await store.DeleteAsync(selected, default);
+        Assert.Equal(new byte[] { 3, 4 }, await store.ReadAsync(other, default));
+    }
+
+    [Fact]
+    public async Task Cancelled_delete_keeps_content_for_reconciliation()
+    {
+        var store = Store(); var receipt = await store.SaveAsync(Guid.NewGuid(), new byte[] { 1 }, default);
+        using var stop = new CancellationTokenSource(); stop.Cancel();
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => store.DeleteAsync(receipt, stop.Token));
+        Assert.Equal(new byte[] { 1 }, await store.ReadAsync(receipt, default));
+    }
+
+    [Fact]
+    public async Task Delete_rejects_symbolic_link_without_touching_its_target()
+    {
+        var store = Store(); var receipt = await store.SaveAsync(Guid.NewGuid(), new byte[] { 1, 2 }, default);
+        var other = Path.Combine(root, "other"); await File.WriteAllBytesAsync(other, [7, 8]);
+        File.Delete(Blob(receipt.Id)); File.CreateSymbolicLink(Blob(receipt.Id), other);
+        await Assert.ThrowsAsync<SignatureFileIntegrityException>(() => store.DeleteAsync(receipt, default));
+        Assert.Equal(new byte[] { 7, 8 }, await File.ReadAllBytesAsync(other));
+        Assert.True(File.Exists(Blob(receipt.Id)));
+    }
+
     public void Dispose() { if (Directory.Exists(root)) Directory.Delete(root, true); }
 }

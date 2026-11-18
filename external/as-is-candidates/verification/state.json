@@ -1,15 +1,15 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 65,
+  "state_revision": 66,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T21:19:41.212433+00:00",
+  "updated_at": "2026-11-18T21:26:18.380089+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
   "specification": {
     "plan_path": "external/as-is-candidates/verification/work-items/items.json",
     "plan_status": "candidate/pending-review",
-    "decision_revision": "M01-M20+SIGNATURE-REPLACEMENT-20261119",
+    "decision_revision": "M01-M20+SIGNATURE-REPLACEMENT-20261119+PHYSICAL-DELETE",
     "rules_count": 18,
     "acceptance_case_count": 32,
     "work_item_count": 23,
@@ -17,11 +17,11 @@
     "inputs": [
       {
         "path": "external/as-is-candidates/verification/work-items/items.json",
-        "sha256": "954b9f581ce205fa3ef2ba1db075c471190f3292ba9abf219486746cce29196c"
+        "sha256": "2817474fa648f2bce370913829ada623047986a23267de9bc30e089b5d145f7f"
       },
       {
         "path": "external/as-is-candidates/verification/work-items/work-items.md",
-        "sha256": "74f655df699a9cca833c374d0e881f8bcb1dd2113f75ad9aefab303185565fde"
+        "sha256": "b5576fbe4800f4650f8293c56fb8e4a6ae02deb35ff61acd84658f5194c713b0"
       },
       {
         "path": "external/as-is-candidates/verification/work-items/goal-runbook.md",
@@ -33,11 +33,11 @@
       },
       {
         "path": "external/as-is-candidates/verification/review/03-api-contract.md",
-        "sha256": "e41965d0c30e91852506aae76f65f7ddb5a7b4c716f17aa98d29bb291b6c6519"
+        "sha256": "ad5f0bb52e4519d3ed946d2e49318c7ed3d90ccae658927c521134f231b79c75"
       },
       {
         "path": "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
-        "sha256": "2f9ef747182d52dab018d6a017f40957b0630480d85cd5c6553e36ff18a9d2bd"
+        "sha256": "06d42ed655a12c92790e5a4083a298b6fa6fc39ec7695f1c6b9b418f8cc24ba5"
       },
       {
         "path": "external/as-is-candidates/verification/review/05-review-decisions.md",
@@ -57,7 +57,7 @@
       },
       {
         "path": "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
-        "sha256": "4d0ff83c08c8e1d8fcfd5677ec68ff8b9f6269d2115e0d0c44da9f67ba0a6d1b"
+        "sha256": "98ccc5a4aee5d6b19cc8bc90af2b6712546047dcaf8bc7f0de557c1bb8ca505f"
       }
     ],
     "change_history": [
@@ -810,6 +810,81 @@
           "WI-12",
           "WI-19"
         ]
+      },
+      {
+        "round_id": "WI-11-0013",
+        "recorded_at": "2026-11-18T21:26:18.380089+00:00",
+        "path": "external/as-is-candidates/verification/work-items/items.json",
+        "previous_sha256": "954b9f581ce205fa3ef2ba1db075c471190f3292ba9abf219486746cce29196c",
+        "sha256": "2817474fa648f2bce370913829ada623047986a23267de9bc30e089b5d145f7f",
+        "user_statement": "刪除內容，只保留檔案摘要與刪除紀錄",
+        "reason": "核定已刪核章附件的實體清除及稽核邊界；非自動重置雜湊。",
+        "impact": "WI-11刪檔儲存、待清理工作、歷史下載與故障恢復；不變更23 WI、18 BR、32 AC及依賴。",
+        "affected_items": [
+          "WI-11",
+          "WI-18",
+          "WI-19"
+        ]
+      },
+      {
+        "round_id": "WI-11-0013",
+        "recorded_at": "2026-11-18T21:26:18.380089+00:00",
+        "path": "external/as-is-candidates/verification/work-items/work-items.md",
+        "previous_sha256": "74f655df699a9cca833c374d0e881f8bcb1dd2113f75ad9aefab303185565fde",
+        "sha256": "b5576fbe4800f4650f8293c56fb8e4a6ae02deb35ff61acd84658f5194c713b0",
+        "user_statement": "刪除內容，只保留檔案摘要與刪除紀錄",
+        "reason": "核定已刪核章附件的實體清除及稽核邊界；非自動重置雜湊。",
+        "impact": "WI-11刪檔儲存、待清理工作、歷史下載與故障恢復；不變更23 WI、18 BR、32 AC及依賴。",
+        "affected_items": [
+          "WI-11",
+          "WI-18",
+          "WI-19"
+        ]
+      },
+      {
+        "round_id": "WI-11-0013",
+        "recorded_at": "2026-11-18T21:26:18.380089+00:00",
+        "path": "external/as-is-candidates/verification/review/03-api-contract.md",
+        "previous_sha256": "e41965d0c30e91852506aae76f65f7ddb5a7b4c716f17aa98d29bb291b6c6519",
+        "sha256": "ad5f0bb52e4519d3ed946d2e49318c7ed3d90ccae658927c521134f231b79c75",
+        "user_statement": "刪除內容，只保留檔案摘要與刪除紀錄",
+        "reason": "核定已刪核章附件的實體清除及稽核邊界；非自動重置雜湊。",
+        "impact": "WI-11刪檔儲存、待清理工作、歷史下載與故障恢復；不變更23 WI、18 BR、32 AC及依賴。",
+        "affected_items": [
+          "WI-11",
+          "WI-18",
+          "WI-19"
+        ]
+      },
+      {
+        "round_id": "WI-11-0013",
+        "recorded_at": "2026-11-18T21:26:18.380089+00:00",
+        "path": "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
+        "previous_sha256": "2f9ef747182d52dab018d6a017f40957b0630480d85cd5c6553e36ff18a9d2bd",
+        "sha256": "06d42ed655a12c92790e5a4083a298b6fa6fc39ec7695f1c6b9b418f8cc24ba5",
+        "user_statement": "刪除內容，只保留檔案摘要與刪除紀錄",
+        "reason": "核定已刪核章附件的實體清除及稽核邊界；非自動重置雜湊。",
+        "impact": "WI-11刪檔儲存、待清理工作、歷史下載與故障恢復；不變更23 WI、18 BR、32 AC及依賴。",
+        "affected_items": [
+          "WI-11",
+          "WI-18",
+          "WI-19"
+        ]
+      },
+      {
+        "round_id": "WI-11-0013",
+        "recorded_at": "2026-11-18T21:26:18.380089+00:00",
+        "path": "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+        "previous_sha256": "4d0ff83c08c8e1d8fcfd5677ec68ff8b9f6269d2115e0d0c44da9f67ba0a6d1b",
+        "sha256": "98ccc5a4aee5d6b19cc8bc90af2b6712546047dcaf8bc7f0de557c1bb8ca505f",
+        "user_statement": "刪除內容，只保留檔案摘要與刪除紀錄",
+        "reason": "核定已刪核章附件的實體清除及稽核邊界；非自動重置雜湊。",
+        "impact": "WI-11刪檔儲存、待清理工作、歷史下載與故障恢復；不變更23 WI、18 BR、32 AC及依賴。",
+        "affected_items": [
+          "WI-11",
+          "WI-18",
+          "WI-19"
+        ]
       }
     ]
   },
@@ -890,14 +965,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-11-0012",
+    "active_round_id": "WI-11-0013",
     "active_work_item_id": "WI-11",
     "next_work_item_id": "WI-11",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "IMPLEMENT_SIGNATURE_ATTACHMENT_DELETE",
+      "kind": "IMPLEMENT_DURABLE_SIGNATURE_ATTACHMENT_DELETION",
       "target": "WI-11",
-      "description": "實作截止前刪除目前核章組單一檔案、整組失效與校級進度退回未完成；驗證授權、期程、並行重傳及稽核。"
+      "description": "建立刪檔先失效的持久交易與待清理工作，接入已驗證的實體清除能力、失敗重試和授權 HTTP；刪後進度應黃而非資料不可用。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -1936,7 +2011,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0009.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0010.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0011.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-11-0012.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0012.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0013.json"
         ],
         "review_refs": []
       },
@@ -1963,7 +2039,8 @@
         "WI-11-0009",
         "WI-11-0010",
         "WI-11-0011",
-        "WI-11-0012"
+        "WI-11-0012",
+        "WI-11-0013"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -33365,8 +33442,8 @@
           "src/verification/tests/IP.Verification.Sql.Tests/SourceChangeReceiptMigrationTests.cs",
           "src/verification/tests/IP.Verification.Sql.Tests/SubmissionHistoryMigrationTests.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "8e13d62deff1253f1c3083dedba40dac0bc0d5cb",
+        "reconciliation_status": "PASS"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/implementation-evidence/WI-11-0012.json",
@@ -33529,12 +33606,152 @@
           "sha256": "6e9a65ac864c1561e376e532819530b5aa464b5d6a3e852c205b362899bef3cb"
         }
       ]
+    },
+    {
+      "round_id": "WI-11-0013",
+      "kind": "IMPLEMENTATION_PREPARATION",
+      "work_item_id": "WI-11",
+      "started_at": "2026-11-18T21:26:18.380089+00:00",
+      "finished_at": "2026-11-18T21:26:18.380089+00:00",
+      "start_head": "8e13d62deff1253f1c3083dedba40dac0bc0d5cb",
+      "work_outcome": "COMPLETED",
+      "summary": "核定刪單檔需清除內容僅留摘要與稽核；新增隔離本機儲存刪除原語，12項聚焦測試及SQL方案建置通過。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-10"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0012.json"
+        ],
+        "allowed_actions": [
+          "規格修訂",
+          "私有檔案儲存刪除原語與聚焦測試"
+        ],
+        "blocked_actions": [
+          "尚無持久失效紀錄前呼叫刪除原語",
+          "對外開放刪檔",
+          "正式資料庫寫入"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "8e13d62deff1253f1c3083dedba40dac0bc0d5cb"
+        },
+        {
+          "id": "file-store-focused",
+          "status": "PASS",
+          "passed": 12
+        },
+        {
+          "id": "sql-solution-build",
+          "status": "PASS",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "id": "full-regressions",
+          "status": "NOT_RUN",
+          "reason": "未改既有儲存讀寫或SQL交易；新刪除能力尚未接入"
+        },
+        {
+          "id": "formal-acceptance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-11-0013",
+        "expected_parent": "8e13d62deff1253f1c3083dedba40dac0bc0d5cb",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0013.json",
+          "external/as-is-candidates/verification/review/03-api-contract.md",
+          "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
+          "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/work-items/items.json",
+          "external/as-is-candidates/verification/work-items/work-items.md",
+          "src/verification/src/IP.Verification.Application/Persistence/SignatureFileStorage.cs",
+          "src/verification/src/IP.Verification.Infrastructure/LocalSignatureFileStore.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/LocalSignatureFileStoreTests.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-11-0013.json",
+        "external/as-is-candidates/verification/review/03-api-contract.md",
+        "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
+        "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/work-items/items.json",
+        "external/as-is-candidates/verification/work-items/work-items.md",
+        "src/verification/src/IP.Verification.Application/Persistence/SignatureFileStorage.cs",
+        "src/verification/src/IP.Verification.Infrastructure/LocalSignatureFileStore.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/LocalSignatureFileStoreTests.cs"
+      ],
+      "previous_goal_turn_classification": "PROGRESS_USER_STEERING_IMPLEMENTATION",
+      "pending_clarifications": [
+        "未刪除歷史附件的保留期限與可讀角色／學校範圍"
+      ],
+      "work_finished_at": "2026-11-18T21:26:18.380089+00:00",
+      "remaining_work": [
+        "單檔刪除持久交易、待清理工作、授權HTTP、重試及進度尚未實作",
+        "檢核修改使核章失效尚未實作",
+        "正式儲存與身分驗收、獨立複核NOT_RUN"
+      ],
+      "next_action": "WI-11接入持久刪除工作、核章失效與進度投影，再安全清除內容並提供重試。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-11-0013.json",
+          "sha256": "b2c2fa350769571bd0f7e57325eff2059278edf15234c83fc29ccc0b71084ddc"
+        },
+        {
+          "path": "external/as-is-candidates/verification/review/03-api-contract.md",
+          "sha256": "ad5f0bb52e4519d3ed946d2e49318c7ed3d90ccae658927c521134f231b79c75"
+        },
+        {
+          "path": "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
+          "sha256": "06d42ed655a12c92790e5a4083a298b6fa6fc39ec7695f1c6b9b418f8cc24ba5"
+        },
+        {
+          "path": "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+          "sha256": "98ccc5a4aee5d6b19cc8bc90af2b6712546047dcaf8bc7f0de557c1bb8ca505f"
+        },
+        {
+          "path": "external/as-is-candidates/verification/work-items/items.json",
+          "sha256": "2817474fa648f2bce370913829ada623047986a23267de9bc30e089b5d145f7f"
+        },
+        {
+          "path": "external/as-is-candidates/verification/work-items/work-items.md",
+          "sha256": "b5576fbe4800f4650f8293c56fb8e4a6ae02deb35ff61acd84658f5194c713b0"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/Persistence/SignatureFileStorage.cs",
+          "sha256": "5fc9f9144e46e4a7f7905384ae9447fa8286890d2188914279fa32bac475651a"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/LocalSignatureFileStore.cs",
+          "sha256": "db5c8ce5bff54a43ae3cc9b2375385f87a8293e44c84e10687d4dac8f42bb434"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/LocalSignatureFileStoreTests.cs",
+          "sha256": "b437197f4ecc3254ae4c8220a33174a4d95ab4c0d2b02591270f296e4c40ccb4"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "b90f3b9009f3c92dc964a8b9c3829454baaedf8b",
+    "sha": "8e13d62deff1253f1c3083dedba40dac0bc0d5cb",
     "kind": "round",
-    "round_id": "WI-11-0011"
+    "round_id": "WI-11-0012"
   },
   "completion": {
     "goal_complete": false,
@@ -33632,15 +33849,17 @@
       "confirmed_texts": [
         "截止前多次重傳；刪檔後完成退回未完成",
         "可修改；現有核章立即失效，須重新上傳",
-        "可刪單檔；缺任一必要檔即未完成"
+        "可刪單檔；缺任一必要檔即未完成",
+        "刪除內容，只保留檔案摘要與刪除紀錄"
       ],
       "scope": "第一階段學校核章提交、單檔刪除、檢核修改及進度；取代上傳即鎖定",
       "status": "BACKFILLED_SPEC_ONLY",
       "applied_round": "WI-11-0011",
       "evidence_ref": "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
-      "implementation_status": "PARTIAL_REUPLOAD_ONLY",
+      "implementation_status": "PARTIAL_REUPLOAD_AND_STORAGE_DELETE_PRIMITIVE",
       "implementation_rounds": [
-        "WI-11-0012"
+        "WI-11-0012",
+        "WI-11-0013"
       ]
     }
   ]

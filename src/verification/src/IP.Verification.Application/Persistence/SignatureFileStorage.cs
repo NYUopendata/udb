@@ -14,6 +14,13 @@ public interface ISignatureFileStore
     Task<byte[]?> ReadAsync(StoredSignatureFile expected, CancellationToken cancellationToken);
 }
 
+// Called only after the database has durably invalidated the current submission and
+// recorded a deletion task. A missing blob is an idempotent completion, not a restored signature.
+public interface ISignatureFileContentDeleter
+{
+    Task DeleteAsync(StoredSignatureFile expected, CancellationToken cancellationToken);
+}
+
 public sealed class SignatureFileConflictException : IOException
 {
     public SignatureFileConflictException() : base("The storage identity already contains different or invalid content.") { }

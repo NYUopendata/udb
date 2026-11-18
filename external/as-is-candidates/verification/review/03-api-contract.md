@@ -74,7 +74,7 @@ status: proposed / pending-review；L4操作與L5 HTTP表達分列。依 M10 使
 | DownloadVerificationSummary | name=S/summary、etag → 可列印核章總表bytes | 同Get門檻，下載時重新驗全校完成及版本；不能用已取得的過期連結繞過；格式待Q06。這是待核章總表，不是下載已上傳的證據檔 |
 | CompleteInternalCheck | name=I、etag、dataRevision、comment、requestId → InternalCheck | 內部檢核能力、第二階段可操作及當前版本；寫入內部結果與稽核；全部內部任務完成時結束準備公開，不產生學校核章要求 |
 | CreateSignatureSubmission | parent=S、signatureSubmission、requestId → SignatureSubmission | 有適用表冊且全部完成、當前summaryEtag／要求版本及檔案符合；截止前可多次提交完整組，成功後新組成為目前有效核章；不得只成功一檔就標整組成功 |
-| DeleteSignatureAttachment | name=S/signatureSubmissions/{submission}/attachments/{attachment}、requestId → 更新後的核章狀態 | 校方具權限且截止前可刪目前組內單檔；缺任一必要檔即使整組失效，進度退回未完成；保留刪除稽核，歷史檔案清理依儲存政策 |
+| DeleteSignatureAttachment | name=S/signatureSubmissions/{submission}/attachments/{attachment}、requestId → 更新後的核章狀態 | 校方具權限且截止前可刪目前組內單檔；缺任一必要檔即使整組失效，進度退回未完成；刪除內容，只保留檔案摘要與刪除紀錄。外部清理失敗須可對帳重試，不回報已清理 |
 | DownloadSignatureSubmission | name、attachmentId → 已授權檔案bytes | 權限及保留政策適用歷史檔；不存在回NOT_FOUND，metadata存在但實體不可讀回可追蹤失敗；不改鎖定 |
 | CreateUnlockGrant | parent=S、unlockGrant、requestId → UnlockGrant | 管理能力、原因、合法範圍、當前schoolVerificationEtag（請求參數）；期程未結束；當下原核章立即失效並產生新要求，保留表冊完成；期限跟隨合法調整後的期程結束時間 |
 | CreateSourceChange | parent=P、sourceChange、requestId → SourceChange | 可信來源；配對均屬P且版本鏈連續；sourceSystem+sourceBatchId唯一；同批不同內容拒絕；成功時精準重開與核章失效已提交 |
