@@ -180,7 +180,8 @@ public sealed class SqlPreUploadCheckRepository : IPreUploadCheckRepository
         return await r.ReadAsync(ct) ? new(r.GetInt64(0), r.IsDBNull(1) ? null : r.GetInt64(1),
             r.IsDBNull(2) ? null : r.GetBoolean(2), r.IsDBNull(3) ? null : r.GetGuid(3)) : null;
     }
-    private static async Task<Guid?> ActiveGrant(SqlConnection c, SqlTransaction t, VerificationResourceName resource,
+    // A school-level caller passes no check to settle the currently active grant at re-upload.
+    internal static async Task<Guid?> ActiveGrant(SqlConnection c, SqlTransaction t, VerificationResourceName resource,
         long requirement, Guid currentEvidence, CancellationToken ct)
     {
         using var query = Command(c, t, resource, """
@@ -190,7 +191,7 @@ public sealed class SqlPreUploadCheckRepository : IPreUploadCheckRepository
             JOIN verification.SchoolSignatureEvidence e ON e.PeriodId=g.PeriodId AND e.SchoolId=g.SchoolId
                 AND e.EvidenceId=@evidence
             WHERE g.PeriodId=@period AND g.SchoolId=@school AND g.ConsumedSubmissionId IS NULL
-              AND g.Stage='first' AND (g.Scope='SCHOOL_PERIOD' OR (g.Scope='REPORT_CHECK' AND g.CheckId=@check))
+              AND g.Stage='first' AND (g.Scope='SCHOOL_PERIOD' OR (g.Scope='REPORT_CHECK' AND (@check IS NULL OR g.CheckId=@check)))
             """);
         Put(query, "@evidence", SqlDbType.UniqueIdentifier, currentEvidence);
         Guid? matched = null;
@@ -311,7 +312,7 @@ public sealed class SqlPreUploadCheckRepository : IPreUploadCheckRepository
     private static void Identity(SqlCommand cmd, VerificationActor actor)
     { Put(cmd, "@issuer", SqlDbType.NVarChar, actor.Issuer, -1); Put(cmd, "@subject", SqlDbType.UniqueIdentifier, actor.Subject); Put(cmd, "@user", SqlDbType.NVarChar, actor.LegacyUserKey, -1); }
     private static SqlCommand Command(SqlConnection c, SqlTransaction t, VerificationResourceName resource, string sql)
-    { var cmd = new SqlCommand(sql, c, t); Put(cmd, "@period", SqlDbType.VarChar, resource.Period, 63); Put(cmd, "@school", SqlDbType.VarChar, resource.School!, 63); Put(cmd, "@check", SqlDbType.VarChar, resource.Check!, 63); return cmd; }
+    { var cmd = new SqlCommand(sql, c, t); Put(cmd, "@period", SqlDbType.VarChar, resource.Period, 63); Put(cmd, "@school", SqlDbType.VarChar, resource.School!, 63); Put(cmd, "@check", SqlDbType.VarChar, (object?)resource.Check ?? DBNull.Value, 63); return cmd; }
     private static void Put(SqlCommand cmd, string name, SqlDbType type, object value, int size = 0)
         => (size == 0 ? cmd.Parameters.Add(name, type) : cmd.Parameters.Add(name, type, size)).Value = value;
 }

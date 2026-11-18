@@ -1,0 +1,12 @@
+{
+  "round_id": "WI-12-0006",
+  "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Reseal.cs",
+  "preserved_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-12-0006/PreUploadCheckCommandTests.Reseal.before.cs.txt",
+  "sha256": "cede4181aedcb3f48e10c6d745832d4fce5466afbdabc117ff3f42c37a2284b0",
+  "observed_at": "2026-11-18T17:01:32.379329+00:00",
+  "case": "Reupload_failure_rolls_back_new_signature_and_grant_consumption",
+  "evidence_trx": "/tmp/verification-wi12-0006-rollback/sql.trx",
+  "failure": "Assert.Null failed because SqlClient ExecuteScalar returns DBNull.Value for a SQL NULL. This is a test assertion error; the transaction rollback is not disproved by that result.",
+  "classification": "new-test-assertion-error",
+  "repair": "Compare DBNull.Value explicitly; retain the full original source for later error-pattern analysis."
+}

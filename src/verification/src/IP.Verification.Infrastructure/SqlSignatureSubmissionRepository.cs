@@ -75,18 +75,30 @@ public sealed class SqlSignatureSubmissionRepository : ISignatureSubmissionRepos
                 return deniedReplay is null ? new(SignatureSubmissionCommitStatus.Replayed, replay) : new(deniedReplay.Value);
             }
         }
-        bool? submitted; byte[] before;
-        using (var root = Command(c, t, target, "SELECT HasSubmittedSignature,Version FROM verification.SchoolVerification WHERE PeriodId=@period AND SchoolId=@school"))
+        bool? submitted; byte[] before; Guid? priorEvidence;
+        using (var root = Command(c, t, target, "SELECT HasSubmittedSignature,Version,CurrentSignatureEvidenceId FROM verification.SchoolVerification WHERE PeriodId=@period AND SchoolId=@school"))
         {
             await using var reader = await root.ExecuteReaderAsync(ct);
             if (!await reader.ReadAsync(ct)) return new(SignatureSubmissionCommitStatus.NotFound);
             submitted = reader.IsDBNull(0) ? null : reader.GetBoolean(0); before = (byte[])reader[1];
+            priorEvidence = reader.IsDBNull(2) ? null : reader.GetGuid(2);
         }
-        // Imported/unknown history is never silently adopted as native first-upload permission.
+        // Imported/unknown history is never silently adopted as native upload permission.
         if (submitted is null) return new(SignatureSubmissionCommitStatus.DataUnavailable);
-        if (submitted.Value) return new(SignatureSubmissionCommitStatus.PostUploadPolicyRequired);
-        using (var history = Command(c, t, target, "SELECT COUNT(*) FROM verification.SchoolSignatureEvidence WHERE PeriodId=@period AND SchoolId=@school AND SubmittedRequirementRevision IS NOT NULL"))
+        Guid? grant = null;
+        if (submitted.Value)
+        {
+            if (priorEvidence is null) return new(SignatureSubmissionCommitStatus.DataUnavailable);
+            using (var history = Command(c, t, target, "SELECT COUNT(*) FROM verification.SignatureSubmission WHERE PeriodId=@period AND SchoolId=@school"))
+                if ((int)(await history.ExecuteScalarAsync(ct))! == 0) return new(SignatureSubmissionCommitStatus.DataUnavailable);
+            grant = await SqlPreUploadCheckRepository.ActiveGrant(c, t, school!, snapshot.RequirementRevision, priorEvidence.Value, ct);
+            if (grant is null) return new(SignatureSubmissionCommitStatus.PostUploadPolicyRequired);
+        }
+        else
+        {
+            using var history = Command(c, t, target, "SELECT COUNT(*) FROM verification.SchoolSignatureEvidence WHERE PeriodId=@period AND SchoolId=@school AND SubmittedRequirementRevision IS NOT NULL");
             if ((int)(await history.ExecuteScalarAsync(ct))! != 0) return new(SignatureSubmissionCommitStatus.DataUnavailable);
+        }
         var summary = VerificationSummaryReadService.Project(target, snapshot, snapshot.SnapshotTime, TimeSpan.Zero);
         if (summary.Outcome != VerificationSummaryOutcome.Success) return new(summary.Outcome switch
         {
@@ -125,13 +137,18 @@ public sealed class SqlSignatureSubmissionRepository : ISignatureSubmissionRepos
         byte[] after;
         using (var update = Command(c, t, target, """
             UPDATE verification.SchoolVerification SET HasSubmittedSignature=1,CurrentSignatureEvidenceId=@id
-            WHERE PeriodId=@period AND SchoolId=@school AND Version=@before AND HasSubmittedSignature=0 AND RequirementRevision=@revision;
+            WHERE PeriodId=@period AND SchoolId=@school AND Version=@before AND RequirementRevision=@revision
+              AND ((@grant IS NULL AND HasSubmittedSignature=0) OR
+                   (@grant IS NOT NULL AND HasSubmittedSignature=1 AND CurrentSignatureEvidenceId=@priorEvidence));
             IF @@ROWCOUNT<>1 THROW 51048,'School changed during signature submission',1;
             SELECT Version FROM verification.SchoolVerification WHERE PeriodId=@period AND SchoolId=@school;
             """))
         {
             Put(update, "@id", SqlDbType.UniqueIdentifier, id); Put(update, "@before", SqlDbType.Binary, before, 8);
-            Put(update, "@revision", SqlDbType.BigInt, attempt.RequirementRevision); after = (byte[])(await update.ExecuteScalarAsync(ct))!;
+            Put(update, "@revision", SqlDbType.BigInt, attempt.RequirementRevision);
+            Put(update, "@grant", SqlDbType.UniqueIdentifier, (object?)grant ?? DBNull.Value);
+            Put(update, "@priorEvidence", SqlDbType.UniqueIdentifier, (object?)priorEvidence ?? DBNull.Value);
+            after = (byte[])(await update.ExecuteScalarAsync(ct))!;
         }
         var receipt = new SignatureSubmissionReceipt(name, attempt.AttemptId, attempt.RequirementRevision, attempt.SummaryEtag,
             Convert.ToHexString(hash), actor, now, ETag(after));
@@ -145,6 +162,20 @@ public sealed class SqlSignatureSubmissionRepository : ISignatureSubmissionRepos
             Put(save, "@revision", SqlDbType.BigInt, attempt.RequirementRevision); Put(save, "@summary", SqlDbType.NVarChar, attempt.SummaryEtag, -1);
             Put(save, "@hash", SqlDbType.Binary, hash, 32); Identity(save, actor); Put(save, "@now", SqlDbType.DateTime2, now.UtcDateTime);
             Put(save, "@after", SqlDbType.Binary, after, 8); await save.ExecuteNonQueryAsync(ct);
+        }
+        if (grant is { } activeGrant)
+        {
+            using var consume = Command(c, t, target, """
+                UPDATE verification.UnlockGrant SET ConsumedSubmissionId=@submission,ConsumedAtUtc=@now
+                WHERE PeriodId=@period AND SchoolId=@school AND GrantId=@grant AND ConsumedSubmissionId IS NULL
+                  AND CreatedRequirementRevision<@revision;
+                IF @@ROWCOUNT<>1 THROW 51050,'Unlock changed during signature submission',1;
+                """);
+            Put(consume, "@submission", SqlDbType.UniqueIdentifier, id);
+            Put(consume, "@now", SqlDbType.DateTime2, now.UtcDateTime);
+            Put(consume, "@grant", SqlDbType.UniqueIdentifier, activeGrant);
+            Put(consume, "@revision", SqlDbType.BigInt, attempt.RequirementRevision);
+            await consume.ExecuteNonQueryAsync(ct);
         }
         using (var audit = new SqlCommand("""
             INSERT verification.AuditEvent(AuditId,ActorIssuer,ActorSubject,LegacyUserKey,Operation,ResourceName,
