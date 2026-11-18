@@ -43,7 +43,7 @@ public sealed record VerificationTarget
             or VerificationOperation.ListVerificationStages or VerificationOperation.ListReportConfigs or VerificationOperation.ListSchoolVerifications
             or VerificationOperation.InitializeSchoolAssignments => Kind == VerificationTargetKind.Period,
         VerificationOperation.ReadVerificationStage => Kind == VerificationTargetKind.Stage,
-        VerificationOperation.CloseReportConfig or VerificationOperation.ReadReportConfig => Kind == VerificationTargetKind.ReportConfig,
+        VerificationOperation.UpdateReportConfig or VerificationOperation.CloseReportConfig or VerificationOperation.ReadReportConfig => Kind == VerificationTargetKind.ReportConfig,
         _ => false
     };
 }

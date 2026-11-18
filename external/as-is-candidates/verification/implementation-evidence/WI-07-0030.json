@@ -1,0 +1,571 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-07-0030",
+  "recorded_at": "2026-11-18T05:41:46.064781+00:00",
+  "evidence_level": "APPLICATION_UPDATE_WITH_ACCESS_AND_PERSISTENCE_TEST_DOUBLES_PLUS_EXISTING_SQL_REGRESSION",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/report-config-update.md",
+      "sha256": "c548772699ebbf880b5bf8e60ace5d6d02247d919bed35e6cd57f5233eb2300c"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/ReportConfigUpdateService.cs",
+      "sha256": "a33577589c36ca4f580af63cea0899e711c1c38e7df14c08102a65c1dafc0a78"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Persistence/ReportConfigUpdate.cs",
+      "sha256": "6446c86b8a4f52b83abbc740f86cc8efadaae5bf7ed6661698f3ef4e2657d51e"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Authorization/AccessModels.cs",
+      "sha256": "7c6787c8350723fee1b650fe57da51699f0f20779aedaa8372b3a8c733fb96f0"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Authorization/ResourceAuthorizer.cs",
+      "sha256": "4692d11bcc46abedfaa7864e215252c6ab0b89f50a61497afbfe78b428763716"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Authorization/VerificationTarget.cs",
+      "sha256": "2a49cc34eff4251b4556fe9aacfd40969a5c6eb43311fd9eef58ffb1b0e2c4ab"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateTests.cs",
+      "sha256": "348ef7557437af93d1fac94047514c0b1f2a0bad9d07a1c15c113b82a266213f"
+    }
+  ],
+  "document_checks": {
+    "result": "PASS",
+    "bound_specification_hashes": 8,
+    "local_markdown_links": 3,
+    "work_items_and_dependencies_unchanged": true,
+    "schema_v1_to_v6_unchanged": true
+  },
+  "reference_sources": [
+    {
+      "url": "https://google.aip.dev/134",
+      "accessed_on": "2026-11-18",
+      "scope": "Update fields, omitted/empty/wildcard masks and avoiding workflow state side effects."
+    },
+    {
+      "url": "https://google.aip.dev/161",
+      "accessed_on": "2026-11-18",
+      "scope": "Relative field paths, unselected values, output-only fields and invalid write paths."
+    }
+  ],
+  "api_red": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi07-0030-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 1067,
+      "executed": 1067,
+      "passed": 997,
+      "failed": 70,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "reason": "70 new cases all fail from Update Application stub NotImplementedException; existing997 pass."
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "api_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --no-build --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi07-0030-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 1067,
+      "executed": 1067,
+      "passed": 1067,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Access_outage_or_cancel_prevents_repository_entry",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Exact_non_school_capability_supplies_verified_actor_to_atomic_write(role: Workgroup)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Explicit_empty_mask_ignores_populated_fields_but_still_checks_version_in_repository",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Wildcard_uses_mutable_field_and_asserts_supplied_immutable_binding",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Repository_contract_violation_is_not_success(fault: \"name\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Selected_immutable_fields_cannot_be_cleared_or_malformed(field: \"section\", value: \"First\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Invalid_noncanonical_etag_is_not_a_write(etag: \"AAAAAAAAAAE=\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Atomic_precondition_failures_return_no_resource(status: VersionConflict, expected: VersionConflict)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Invalid_mask_paths_fail_before_repository(field: \" displayOrder\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Storage_failure_cancel_and_programming_error_remain_distinct(fault: \"cancel\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Selected_immutable_fields_cannot_be_cleared_or_malformed(field: \"section\", value: null)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Missing_update_capability_never_looks_up_or_changes_config_even_with_invalid_payload(variant: \"undefined-role\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Wildcard_combination_and_null_mask_entry_are_invalid",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Mask_preserves_unselected_fields_and_normalizes_duplicates",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Missing_update_capability_never_looks_up_or_changes_config_even_with_invalid_payload(variant: \"create\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Invalid_target_stops_before_authorization(name: \"verificationPeriods/p115/schoolVerifications/s01\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Selected_missing_scalar_explicitly_clears_to_zero(mask: \"displayOrder\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Output_only_mask_paths_do_not_request_state_or_metadata_mutations(field: \"name\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Output_only_mask_paths_do_not_request_state_or_metadata_mutations(field: \"updateTime\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Selected_immutable_fields_cannot_be_cleared_or_malformed(field: \"section\", value: \"third\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Invalid_mask_paths_fail_before_repository(field: \"unknown\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Repository_contract_violation_is_not_success(fault: \"missing\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Invalid_noncanonical_etag_is_not_a_write(etag: \"W/\\\"AAAAAAAAAAE=\\\"\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Cancellation_after_authorization_takes_priority_over_outage",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Selected_immutable_fields_cannot_be_cleared_or_malformed(field: \"report\", value: \"\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Exact_non_school_capability_supplies_verified_actor_to_atomic_write(role: DataProvider)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Exact_non_school_capability_supplies_verified_actor_to_atomic_write(role: SystemAdministrator)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Storage_failure_cancel_and_programming_error_remain_distinct(fault: \"unexpected\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Invalid_noncanonical_etag_is_not_a_write(etag: \"\\\"AAAAAAAAAAF=\\\"\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Invalid_mask_paths_fail_before_repository(field: \"displayOrder.value\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Repository_contract_violation_is_not_success(fault: \"status\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Display_update_preserves_returned_stage_state_and_creation_metadata(stage: \"first\", state: \"CLOSED\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Output_only_mask_paths_do_not_request_state_or_metadata_mutations(field: \"createTime\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Missing_update_capability_never_looks_up_or_changes_config_even_with_invalid_payload(variant: \"other-period\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Selected_immutable_fields_cannot_be_cleared_or_malformed(field: \"report\", value: null)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Omitted_mask_uses_presence_including_explicit_zero_without_inventing_a_default(value: -2147483648)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Storage_failure_cancel_and_programming_error_remain_distinct(fault: \"unavailable\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Invalid_mask_paths_fail_before_repository(field: \"DisplayOrder\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Output_only_mask_paths_do_not_request_state_or_metadata_mutations(field: \"etag\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Output_only_mask_paths_do_not_request_state_or_metadata_mutations(field: \"state\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Missing_update_capability_never_looks_up_or_changes_config_even_with_invalid_payload(variant: \"other-config\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Missing_update_capability_never_looks_up_or_changes_config_even_with_invalid_payload(variant: \"account\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Repository_contract_violation_is_not_success(fault: \"report\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Repository_contract_violation_is_not_success(fault: \"display\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Display_update_preserves_returned_stage_state_and_creation_metadata(stage: \"first\", state: \"OPEN\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Late_cancellation_does_not_change_known_commit_into_claimed_rollback",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Invalid_target_stops_before_authorization(name: \"verificationPeriods/p115\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Omitted_mask_uses_presence_including_explicit_zero_without_inventing_a_default(value: 2147483647)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Missing_update_capability_never_looks_up_or_changes_config_even_with_invalid_payload(variant: \"inactive\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Atomic_precondition_failures_return_no_resource(status: NotFound, expected: NotFound)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Display_update_preserves_returned_stage_state_and_creation_metadata(stage: \"second\", state: \"OPEN\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Missing_update_capability_never_looks_up_or_changes_config_even_with_invalid_payload(variant: \"read\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Invalid_noncanonical_etag_is_not_a_write(etag: \"\\\"AAA=\\\"\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Invalid_mask_paths_fail_before_repository(field: \"reportConfig.displayOrder\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Omitted_mask_infers_immutable_fields_for_locked_row_comparison",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Invalid_noncanonical_etag_is_not_a_write(etag: \"\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Atomic_precondition_failures_return_no_resource(status: ImmutableConflict, expected: InvalidRequest)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Missing_update_capability_never_looks_up_or_changes_config_even_with_invalid_payload(variant: \"school\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Omitted_mask_uses_presence_including_explicit_zero_without_inventing_a_default(value: null)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Invalid_target_stops_before_authorization(name: \"verificationPeriods/P115/reportConfigs/c1\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Invalid_mask_paths_fail_before_repository(field: \"\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Selected_immutable_fields_cannot_be_cleared_or_malformed(field: \"report\", value: \"reports/R1\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Selected_immutable_fields_cannot_be_cleared_or_malformed(field: \"report\", value: \"reports/r1/extra\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Repository_contract_violation_is_not_success(fault: \"section\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Invalid_target_stops_before_authorization(name: \"verificationPeriods/p115/stages/first\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Display_update_preserves_returned_stage_state_and_creation_metadata(stage: \"second\", state: \"CLOSED\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Missing_update_capability_never_looks_up_or_changes_config_even_with_invalid_payload(variant: \"none\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Omitted_mask_uses_presence_including_explicit_zero_without_inventing_a_default(value: 0)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Missing_update_capability_never_looks_up_or_changes_config_even_with_invalid_payload(variant: \"close\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ReportConfigUpdateTests.Selected_missing_scalar_explicitly_clears_to_zero(mask: \"*\")",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ],
+    "assertions": [
+      "Exact UpdateReportConfig capability required for each of three non-school roles; school, wrong period/config, inactive/undefined role and Read/Create/Close grants are denied before payload/storage.",
+      "Omitted mask infers nullable field presence including explicit zero; explicit empty mask ignores supplied values while preserving version precondition.",
+      "Selected absent scalar and full wildcard clear displayOrder to0; unselected data remains untouched; output metadata/state paths request no mutation.",
+      "Immutable report/section produce locked-row assertions; malformed or cleared bindings rejected only when selected, duplicate mask paths are idempotent.",
+      "Invalid paths, canonical names and noncanonical ETags never enter repository.",
+      "Storage status mapping distinguishes absence, version conflict, immutable conflict and availability; invalid success payloads and unexpected statuses are errors.",
+      "Before-entry cancellation and cancellation during availability failure take priority; known committed result is not relabeled rollback by late cancellation."
+    ]
+  },
+  "sql_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0030-sql-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 420,
+      "executed": 420,
+      "passed": 420,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [],
+    "scope": "Existing isolated SQL regression only; Update repository is a new interface without SQL implementation."
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "AuditEvent": 0,
+      "CheckResponseHistory": 0,
+      "IdempotencyRecord": 0,
+      "PeriodSchoolRoster": 0,
+      "PeriodSchoolRosterMember": 0,
+      "PeriodSchoolRosterRevision": 0,
+      "ReportCheck": 0,
+      "ReportConfig": 0,
+      "SchemaMigration": 6,
+      "SchoolApplicabilityMember": 0,
+      "SchoolApplicabilityRevision": 0,
+      "SchoolSignatureEvidence": 0,
+      "SchoolVerification": 0,
+      "VerificationStage": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      },
+      {
+        "version": 5,
+        "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+        "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+      },
+      {
+        "version": 6,
+        "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+        "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+      }
+    ]
+  },
+  "limitations": [
+    "本輪為UpdateReportConfig Application、FieldMask語意及授權／儲存介面；未實作新Update SQL或HTTP／DI，不宣稱設定已可由產品入口修改。",
+    "70項新用例取得NotImplementedException有效RED後通過，一般1067項與既有SQL420項回歸全數PASS；兩建置零警告錯誤。",
+    "SQL420項是既有功能回歸，不能當成Update的真實交易、稽核、並行或HTTP驗收。",
+    "遮罩省略按presence推導，明確空為no-op，單獨*選所有可變欄位；顯式選取而省略displayOrder才清為0，不是替未知歷史補預設。report／section為同交易immutable相等斷言。",
+    "管理能力依既有設定政策允許取得精確Update grant的三種非學校角色；學校與Read／Create／Close能力不擴張。",
+    "已查證v3將DisplayOrder／CreatedAtUtc／CatalogRevision綁為全空或全非空；未來必須forward migration分離可變排序與建立來源、持久化真實updateTime並更新全部讀寫投影，不能填假歷史。",
+    "儲存替身只證明App傳遞與結果映射；無變更保留版本／時間／稽核、SQL提交與回滾、修改後Get／List一致均待下一輪真實證據。",
+    "已知提交成功不因晚到取消宣稱回滾；未知提交結果仍需重新讀取核對，沒有擅自增加requestId／upsert或跨服務交易。",
+    "正式身分／授權來源、SQL／HTTP更新、獨立複核與業務驗收NOT_RUN；WI-07維持PARTIAL。未讀寫現行DB、未push。"
+  ],
+  "report_config_update_application": "PASS_WITH_TEST_DOUBLES",
+  "report_config_update_sql": "NOT_RUN",
+  "report_config_update_http": "NOT_RUN",
+  "formal_identityserver_and_sources": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_writes": false,
+  "push_performed": false
+}
