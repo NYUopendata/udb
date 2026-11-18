@@ -84,6 +84,13 @@ internal static class PersistenceRegistration
             return options.Mode == "Unconfigured" ? new UnconfiguredReportCheckReadRepository()
                 : new SqlReportCheckReadRepository(new(options.ConnectionString, options.ExpectedMachine));
         });
+        services.TryAddScoped<IPreUploadCheckRepository>(provider =>
+        {
+            var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
+            return options.Mode == "Unconfigured" ? new UnconfiguredPreUploadCheckRepository()
+                : new SqlPreUploadCheckRepository(new(options.ConnectionString, options.ExpectedMachine),
+                    TimeSpan.FromSeconds(options.IdempotencyRetentionSeconds));
+        });
         services.TryAddScoped<IReportGroupOrderingSource, UnconfiguredReportGroupOrderingSource>();
         services.TryAddScoped<IReportCheckListRepository>(provider =>
         {
@@ -107,6 +114,7 @@ internal static class PersistenceRegistration
         services.AddScoped<ReportConfigCreationService>();
         services.AddScoped<ReportConfigurationService>();
         services.AddScoped<ReportConfigUpdateService>();
+        services.AddScoped<ReportCheckCommandService>();
         return services;
     }
 }
@@ -180,5 +188,11 @@ internal sealed class UnconfiguredReportCheckListRepository : IReportCheckListRe
 internal sealed class UnconfiguredReportConfigUpdateRepository : IReportConfigUpdateRepository
 {
     public Task<ConfigUpdateResult> UpdateAsync(VerificationActor actor, ReportConfigUpdateWrite request, CancellationToken cancellationToken)
+        => throw new VerificationPersistenceUnavailableException();
+}
+
+internal sealed class UnconfiguredPreUploadCheckRepository : IPreUploadCheckRepository
+{
+    public Task<PreUploadCheckWriteResult> ExecuteAsync(VerificationActor actor, PreUploadCheckWrite request, CancellationToken cancellationToken = default)
         => throw new VerificationPersistenceUnavailableException();
 }

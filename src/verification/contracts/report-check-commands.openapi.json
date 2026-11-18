@@ -1,0 +1,624 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Verification pre-upload Respond and Withdraw candidate",
+    "version": "0.1.0",
+    "description": "Product HTTP/DI with guarded isolated SQL; formal IdentityServer/access adapter, post-upload workflow and business acceptance pending. AIP-136/154/155/193 expression does not imply full AIP certification."
+  },
+  "security": [
+    {
+      "IdentityServerBearer": []
+    }
+  ],
+  "paths": {
+    "/v1/verificationPeriods/{period}/schoolVerifications/{school}/reportChecks/{check}:respond": {
+      "post": {
+        "operationId": "RespondReportCheck",
+        "summary": "Complete checking and append immutable problem content.",
+        "description": "Pre-upload workflow only. Exact School operation authorization in HTTP and Application, then one atomic SQL transaction. Query parameters are rejected. Unknown body fields are ignored and cannot override route, identity, role or state. Receipt replay is historical; original contents and request ID must be retained. Previously submitted/unknown signature history does not imply permission to write; post-upload unlock/source-change workflows remain pending.",
+        "parameters": [
+          {
+            "name": "period",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+            }
+          },
+          {
+            "name": "school",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+            }
+          },
+          {
+            "name": "check",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RespondReportCheckRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Committed ReportCheck, or original successful replay; no new read permissions implied.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportCheck"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_ARGUMENT for invalid request/UUID or request ID reuse; FAILED_PRECONDITION for data revision change, not-open/closed period, closed report, locked check or noncompleted withdrawal.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid identity or inactive session.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No exact active School grant for this operation and resource. Checked before body validation and receipt lookup.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Authorized target absent or no longer in current applicability.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ETag mismatch: ABORTED.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Safe internal error and tracking identifier; never expose SQL or dependency details.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Identity/access/storage unavailable or required check facts cannot be verified.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-google-resource-name": "verificationPeriods/{period}/schoolVerifications/{school}/reportChecks/{check}",
+        "x-implementation-status": "IMPLEMENTED_CANDIDATE"
+      }
+    },
+    "/v1/verificationPeriods/{period}/schoolVerifications/{school}/reportChecks/{check}:withdraw": {
+      "post": {
+        "operationId": "WithdrawReportCheck",
+        "summary": "Withdraw current completion while preserving history.",
+        "description": "Pre-upload workflow only. Exact School operation authorization in HTTP and Application, then one atomic SQL transaction. Query parameters are rejected. Unknown body fields are ignored and cannot override route, identity, role or state. Receipt replay is historical; original contents and request ID must be retained. Previously submitted/unknown signature history does not imply permission to write; post-upload unlock/source-change workflows remain pending.",
+        "parameters": [
+          {
+            "name": "period",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+            }
+          },
+          {
+            "name": "school",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+            }
+          },
+          {
+            "name": "check",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WithdrawReportCheckRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Committed ReportCheck, or original successful replay; no new read permissions implied.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportCheck"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_ARGUMENT for invalid request/UUID or request ID reuse; FAILED_PRECONDITION for data revision change, not-open/closed period, closed report, locked check or noncompleted withdrawal.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid identity or inactive session.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No exact active School grant for this operation and resource. Checked before body validation and receipt lookup.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Authorized target absent or no longer in current applicability.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ETag mismatch: ABORTED.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Safe internal error and tracking identifier; never expose SQL or dependency details.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Identity/access/storage unavailable or required check facts cannot be verified.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-google-resource-name": "verificationPeriods/{period}/schoolVerifications/{school}/reportChecks/{check}",
+        "x-implementation-status": "IMPLEMENTED_CANDIDATE"
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "IdentityServerBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Existing IdentityServer. Exact issuer/audience/active-session configuration is a WI-05 integration dependency."
+      }
+    },
+    "schemas": {
+      "ReportCheck": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "readOnly": true,
+            "type": "string",
+            "pattern": "^verificationPeriods/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?/schoolVerifications/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?/reportChecks/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+          },
+          "etag": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Opaque committed ETag. Send this value unchanged for a later command; replay returns its historical value."
+          },
+          "allowedActions": {
+            "readOnly": true,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "GetReportCheck"
+              ]
+            },
+            "uniqueItems": true,
+            "description": "Empty conservative hint on command results. The write grant is not proof of Read or further writes; not an exhaustive capability list.",
+            "maxItems": 0
+          },
+          "reportConfig": {
+            "readOnly": true,
+            "type": "string",
+            "pattern": "^verificationPeriods/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?/reportConfigs/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+          },
+          "section": {
+            "readOnly": true,
+            "type": "string",
+            "enum": [
+              "first"
+            ],
+            "description": "First-stage configuration binding; not a report group."
+          },
+          "dataRevision": {
+            "readOnly": true,
+            "type": "string",
+            "minLength": 1,
+            "description": "Opaque nonblank data version, preserved without numeric conversion or trimming."
+          },
+          "responseRevision": {
+            "readOnly": true,
+            "type": "string",
+            "pattern": "^[1-9][0-9]*$",
+            "description": "Int64 counter serialized as a decimal string without precision loss. A withdrawn check may retain a positive historical counter."
+          },
+          "state": {
+            "readOnly": true,
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "COMPLETED"
+            ]
+          },
+          "currentResponse": {
+            "readOnly": true,
+            "type": "string",
+            "pattern": "^verificationPeriods/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?/schoolVerifications/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?/reportChecks/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?/responses/[1-9][0-9]*$",
+            "description": "Current response name at the original successful Respond. Omitted after Withdraw. Replay is historical, not a read of current state."
+          }
+        },
+        "required": [
+          "name",
+          "reportConfig",
+          "section",
+          "dataRevision",
+          "responseRevision",
+          "state",
+          "allowedActions",
+          "etag"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer"
+              },
+              "status": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "@type": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "@type"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "code",
+              "status",
+              "message",
+              "details"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "RespondReportCheckRequest": {
+        "type": "object",
+        "required": [
+          "etag",
+          "dataRevision"
+        ],
+        "properties": {
+          "etag": {
+            "type": "string",
+            "minLength": 14,
+            "maxLength": 14,
+            "description": "Required canonical quoted eight-byte rowversion base64 value, returned by the service. Stale ETag is ABORTED; malformed or omitted is INVALID_ARGUMENT."
+          },
+          "dataRevision": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Nonblank opaque current source version. Preserved exactly; whitespace is not trimmed."
+          },
+          "comment": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 200,
+            "description": "Optional problem comment; omitted/null is empty. At most 200 Unicode scalars, no unpaired surrogates; preserves other characters and whitespace. A problem comment still completes checking."
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "description": "Optional UUIDv4. Null/omitted creates no replay receipt. Configured retention is finite; every replay still requires current authorization."
+          }
+        },
+        "additionalProperties": true
+      },
+      "WithdrawReportCheckRequest": {
+        "type": "object",
+        "required": [
+          "etag"
+        ],
+        "properties": {
+          "etag": {
+            "type": "string",
+            "minLength": 14,
+            "maxLength": 14,
+            "description": "Required canonical quoted eight-byte rowversion base64 value, returned by the service. Stale ETag is ABORTED; malformed or omitted is INVALID_ARGUMENT."
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+            "description": "Optional UUIDv4. Null/omitted creates no replay receipt. Configured retention is finite; every replay still requires current authorization."
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

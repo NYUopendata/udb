@@ -65,6 +65,14 @@ internal static class ApiErrors
         "The stage policy must be configured first.", "此階段尚未設定作業期程。");
     public static ApiErrorEnvelope PeriodClosed() => Create(400, "FAILED_PRECONDITION", "PERIOD_CLOSED",
         "The operation period has ended.", "作業期程已結束。");
+    public static ApiErrorEnvelope PeriodNotOpen() => Create(400, "FAILED_PRECONDITION", "PERIOD_NOT_OPEN",
+        "The operation period has not started.", "作業期程尚未開始。");
+    public static ApiErrorEnvelope DataRevisionChanged() => Create(400, "FAILED_PRECONDITION", "DATA_REVISION_CHANGED",
+        "The report data version has changed. Review the current data before responding.", "表冊資料版本已變更，請確認目前資料後重新檢核。");
+    public static ApiErrorEnvelope CheckLocked() => Create(400, "FAILED_PRECONDITION", "CHECK_LOCKED",
+        "This check cannot currently be changed after signature submission.", "完成核章上傳後，目前無法修改此表冊。");
+    public static ApiErrorEnvelope CheckNotCompleted() => Create(400, "FAILED_PRECONDITION", "CHECK_NOT_COMPLETED",
+        "Only a completed current check can be withdrawn.", "只有目前已完成檢核的表冊才能撤回。");
     public static ApiErrorEnvelope UnboundChecks() => Create(400, "FAILED_PRECONDITION", "UNBOUND_CHECKS",
         "Existing checks require configuration reconciliation before creation.", "既有檢核與設定尚未完成對帳，無法直接建立。");
 
