@@ -29,7 +29,7 @@ status: proposed / pending-review；L4操作與L5 HTTP表達分列。依 M10 使
 4. 主資料、回報歷史、核章要求、稽核與持久通知意圖需一致提交；不可出現主資料已更新但回應稱未處理、無法追查的狀態。外部檔案及郵件另有補償與狀態查詢。
 5. 原始資料由外部資料單位處理。本API不接受學校直接PATCH來源數字，也不將問題備註設為「未完成」。
 6. 解鎖有效至第一階段作業期程結束；成功再次上傳仍立即結束並鎖定。學校修改命令必須在執行時檢查期程，不能只靠到期清理排程；到期尚未完成者保留未完成原因，不清掉已完成表冊。
-7. 第一階段總表取得／下載及核章上傳都驗證全校負責表冊全部完成。第二階段不建立學校核章要求；校方不能存取內部檢核入口。檢核完成與實際發布是不同邊界，本API不因完成或到期自動發布。
+7. 第一階段總表取得／下載及核章上傳都驗證有適用表冊且全校全部完成；零適用免核章，不以空集合建立核章義務。第二階段不建立學校核章要求；校方不能存取內部檢核入口。檢核完成與實際發布是不同邊界，本API不因完成或到期自動發布。
 8. 依BR15核章前允許撤回，保留歷史、撤回稽核與版本；已上傳後不能藉撤回自行解鎖。依BR16批次逐筆提交，單筆失敗不回滾其他成功項；此規則不擴大到核章多檔提交或來源異動事件。
 
 ### 資源及欄位
@@ -66,14 +66,14 @@ status: proposed / pending-review；L4操作與L5 HTTP表達分列。依 M10 使
 | List／Get資源 | parent或name＋分頁／有限filter → 指定資源／清單 | 僅授權範圍；不存在與無權限分開；不靠未核定View的第一筆決定期別 |
 | UpdateVerificationStage | 資源含name、etag，updateMask限openTime/closeTime/scheduledPublicationTime → VerificationStage | 管理能力；不改主檔或階段參與者／核章要求；時間順序、進行中調整及發布來源待Q01/X08 |
 | Create／UpdateReportConfig | report、section、displayOrder；修改含etag/updateMask → ReportConfig | 管理能力；report必須來自已知目錄；已建立階段歸屬不可換；同一期不同階段分開識別，舊重複資料待X01 |
-| CloseReportConfig | name、etag、reason、requestId → ReportConfig | 管理能力；停止新操作的語意待Q01；不把學校未完成改成完成，不刪歷史 |
+| CloseReportConfig | name、etag、reason、requestId → ReportConfig | 管理能力；允許截止前關閉該表冊作業範圍並停止後續檢核操作，即使仍有學校未完成；保留未完成及已完成事實，不補核章、不發布、不刪歷史；重開與期程調整仍待Q01 |
 | RespondReportCheck | name、etag、dataRevision、comment、requestId → ReportCheck | 可操作＋目前版本；新增歷史、更新當前結果及進度；核章後需有效解鎖或精準再檢核；見BR01–BR08 |
 | WithdrawReportCheck | name=C、etag、requestId → ReportCheck | 作業期間、核章上傳前、校方有操作權且目前已完成；改PENDING、解除目前有效回報參照，保留原歷史與撤回稽核，遞增版本並使總表失效；不改來源dataRevision |
 | BatchRespondReportChecks | parent=S、requests[]（每筆name/etag/dataRevision/comment，可附requestId）、requestId → google.longrunning.Operation | 同校同期、1–100筆提案、name不重複；每筆驗權及前置條件並獨立提交；成功保留，失敗透過metadata逐筆回報；詳細語意見下節 |
-| GetVerificationSummary | name=S/summary → VerificationSummary | 第一階段全校負責表冊全部完成；未完成回FAILED_PRECONDITION；零適用表是否免核章仍屬Q01 |
+| GetVerificationSummary | name=S/summary → VerificationSummary | 第一階段有適用表冊且全校全部完成；未完成回FAILED_PRECONDITION；零適用免核章，不產生核章待辦，總表操作以SIGNATURE_NOT_APPLICABLE拒絕 |
 | DownloadVerificationSummary | name=S/summary、etag → 可列印核章總表bytes | 同Get門檻，下載時重新驗全校完成及版本；不能用已取得的過期連結繞過；格式待Q06。這是待核章總表，不是下載已上傳的證據檔 |
 | CompleteInternalCheck | name=I、etag、dataRevision、comment、requestId → InternalCheck | 內部檢核能力、第二階段可操作及當前版本；寫入內部結果與稽核；全部內部任務完成時結束準備公開，不產生學校核章要求 |
-| CreateSignatureSubmission | parent=S、signatureSubmission、requestId → SignatureSubmission | 全部完成、當前summaryEtag／要求版本及檔案符合；整組持久保存後立即結束並鎖定；不得只成功一檔就標整組成功 |
+| CreateSignatureSubmission | parent=S、signatureSubmission、requestId → SignatureSubmission | 有適用表冊且全部完成、當前summaryEtag／要求版本及檔案符合；整組持久保存後立即結束並鎖定；不得只成功一檔就標整組成功 |
 | DownloadSignatureSubmission | name、attachmentId → 已授權檔案bytes | 權限及保留政策適用歷史檔；不存在回NOT_FOUND，metadata存在但實體不可讀回可追蹤失敗；不改鎖定 |
 | CreateUnlockGrant | parent=S、unlockGrant、requestId → UnlockGrant | 管理能力、原因、合法範圍、當前schoolVerificationEtag（請求參數）；期程未結束；有效至期程結束；未修改核章效力仍待Q03，不任意裁定 |
 | RevokeUnlockGrant | name、etag、reason、requestId → UnlockGrant | 管理能力；收回後續修改許可；已修改仍欠新核章，不能因撤銷而恢復舊檔效力 |
@@ -86,7 +86,7 @@ status: proposed / pending-review；L4操作與L5 HTTP表達分列。依 M10 使
 
 ## 即時進度與 UI 操作的契約補充（M18–M20）
 
-依[UI 對照](06-ui-and-progress.md)，List/GetSchoolVerification 應涵蓋所選期別全部授權適用學校，包含尚無回報者。SchoolVerification 增補候選 output-only 欄位 `progressState`（NOT_STARTED／IN_PROGRESS／COMPLETED）、`statusReasons`、`snapshotTime` 與 `freshness`；數字及核章狀態必須由同一一致性口徑計算。UI 將狀態映成紅／黃／綠，不傳入顏色要求後端改完成狀態。核章未滿足時，即使 completedCount=totalCount 仍回 IN_PROGRESS；零適用／資料異常不可偽裝業務三色，表達方式須於 K09 核定。
+依[UI 對照](06-ui-and-progress.md)，List/GetSchoolVerification 應涵蓋所選期別全部授權適用學校，包含尚無回報者。SchoolVerification 增補候選 output-only 欄位 `progressState`（NOT_STARTED／IN_PROGRESS／COMPLETED／NOT_REQUIRED）、`statusReasons`、`snapshotTime` 與 `freshness`；數字及核章狀態必須由同一一致性口徑計算。UI 將狀態映成紅／黃／綠，不傳入顏色要求後端改完成狀態。有適用表冊且核章未滿足時，即使 completedCount=totalCount 仍回 IN_PROGRESS。零適用顯示「無需檢核」，不列紅／黃／綠且免核章；候選progressState為NOT_REQUIRED、signatureState為NOT_APPLICABLE。資料異常不偽裝業務三色；wire欄位及異常表達方式仍於K09審查。
 
 即時包含操作後取得已提交狀態及其他帳號異動的畫面自動更新；推播／輪詢、快取失效、跨頁一致性與可量測延遲依 K09/X09 核定。metadata 時間必須說明資料實際觀測時點，不能以查詢回應時間掩蓋過期投影。未核定且未量測前，不宣稱零延遲或全校快照一致性已達成。
 
@@ -94,7 +94,7 @@ status: proposed / pending-review；L4操作與L5 HTTP表達分列。依 M10 使
 
 CreateReportConfig 明確對應本期表冊建立；First／Second 不能因畫面共用而混用學校結果。Second 的快速檢核對應 CompleteInternalCheck；內部多選完成需獨立的批次契約（K10），候選操作名 BatchCompleteInternalChecks，parent 為第二階段，輸入為明確內部任務及各自版本。是否沿用逐筆部分成功／Operation、上限與重試語意須於 WI-14 審查；目前不將 First 的 batch API 或 M17 自動擴張成已核定 Second 契約。
 
-管理者「作業完成」對應 CloseReportConfig，僅關閉作業設定。提前關閉及未完成學校處置仍依 Q01；UI 的多選完成檢核不能被綁到 Close。第一階段核章上傳成功即作業結束，不能增加校方 CompleteSchoolVerification 命令；Second 內部完成仍依 BR14 準備公開。
+管理者「作業完成」對應 CloseReportConfig，僅關閉作業設定。已確認允許提前關閉，未完成紀錄仍保留為未完成（見[Q01裁定](decisions-progress-and-close.md)）；UI 的多選完成檢核不能被綁到 Close。第一階段核章上傳成功即作業結束，不能增加校方 CompleteSchoolVerification 命令；Second 內部完成仍依 BR14 準備公開。
 
 ## L5：HTTP 映射
 
@@ -173,7 +173,7 @@ HTTP JSON外層`error`包含`code`（HTTP整數）、`status`（canonical名稱�
 | 404 NOT_FOUND | RESOURCE_NOT_FOUND | 已授權範圍內資源不存在 |
 | 409 ALREADY_EXISTS | SOURCE_BATCH_EXISTS、REPORT_CONFIG_EXISTS | 不同請求撞唯一識別；同requestId成功重送另按去重回應 |
 | 409 ABORTED | ETAG_MISMATCH | 重新讀取、合併後用新版本送出，不能盲目重試覆蓋 |
-| 400 FAILED_PRECONDITION | CHECK_LOCKED、CHECK_NOT_COMPLETED、CHECKS_INCOMPLETE、DATA_REVISION_CHANGED、SUMMARY_OUTDATED、PERIOD_CLOSED、UNLOCK_EXPIRED、SIGNATURE_NOT_APPLICABLE | 未完成項目不能撤回；未完成全校第一階段表冊不能下載核章總表；到期解鎖不再允許修改；第二階段不接受核章流程 |
+| 400 FAILED_PRECONDITION | CHECK_LOCKED、CHECK_NOT_COMPLETED、CHECKS_INCOMPLETE、DATA_REVISION_CHANGED、SUMMARY_OUTDATED、PERIOD_CLOSED、UNLOCK_EXPIRED、SIGNATURE_NOT_APPLICABLE | 未完成項目不能撤回；未完成全校第一階段表冊不能下載核章總表；到期解鎖不再允許修改；第二階段與第一階段零適用均不要求核章，拒絕不適用的核章操作 |
 | 400 INVALID_ARGUMENT | FILE_TYPE_INVALID、FILE_SIZE_INVALID、FILE_COUNT_INVALID | 核定的單次請求檔案規格不符；不提交任何核章狀態 |
 | 429 RESOURCE_EXHAUSTED | REQUEST_RATE_LIMITED、STORAGE_QUOTA_EXCEEDED | 依RetryInfo重試或解除配額；不等同檔案格式／大小驗證 |
 | 503 UNAVAILABLE | STORAGE_UNAVAILABLE、REPORT_SOURCE_UNAVAILABLE | 可按冪等規則重試；不要假報上傳成功 |
