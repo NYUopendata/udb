@@ -8,6 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.Warning);
 builder.Services.AddVerificationIdentity();
 builder.Services.AddVerificationPersistence();
+builder.Services.AddConfigurationLists();
 builder.Services.AddControllers().ConfigureApiBehaviorOptions(options =>
 {
     options.InvalidModelStateResponseFactory = _ => new BadRequestObjectResult(ApiErrors.InvalidRequest());

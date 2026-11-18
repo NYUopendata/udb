@@ -1,9 +1,9 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "Verification initial stage API",
-    "version": "0.1.0",
-    "description": "Candidate HTTP + isolated SQL implementation; formal IdentityServer/catalog/business acceptance remains pending. Source: AIP-133/142/155. Timestamp precision is explicitly limited to SQL datetime2(7), not the full protobuf nanosecond range."
+    "title": "Verification stage Create, Get and List candidate",
+    "version": "0.5.0",
+    "description": "Product routes with isolated SQL. List uses explicit pagination settings and per-resource read grants. Formal IdentityServer/access/catalog and complete business acceptance remain pending."
   },
   "security": [
     {
@@ -215,6 +215,185 @@
           },
           "503": {
             "description": "Identity/access/catalog/persistence unavailable.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "ListVerificationStages",
+        "summary": "List currently readable stages in a precisely granted period.",
+        "description": "Collection permission and individual Read grants are independent. Per-user filtering follows the local contract, a documented difference from AIP-132 same-result guidance. School may list granted First stage only; School cannot list report configurations. Known query parameters must occur once; unknown parameters are ignored and cannot change actor/parent/scope.",
+        "parameters": [
+          {
+            "name": "period",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            },
+            "description": "Omitted or zero uses the configured default; values above the configured maximum are clamped. Proposed deployment values 50/200; enabled deployment must explicitly configure both. Empty, non-integer, out-of-int32-range and repeated values are invalid."
+          },
+          {
+            "name": "pageToken",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 4096
+            },
+            "description": "Opaque continuation token. Same actor, parent, collection, normalized filter/order and current readable scope required. Page size may change; authorization is repeated. Empty starts the first page."
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 256
+            },
+            "description": "Empty only."
+          },
+          {
+            "name": "orderBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "description": "name (default) or name desc."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One currently authorized page; end indicated by empty nextPageToken. No total or cross-page snapshot guarantee.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListVerificationStagesResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parent, query, repeated parameter or invalid/expired/context-mismatched page token.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid identity or inactive session.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No current collection capability; List does not confer per-resource Read.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Safe internal failure without provider details.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Identity/access/persistence unavailable or list pagination not configured.",
             "headers": {
               "Cache-Control": {
                 "schema": {
@@ -545,6 +724,25 @@
         "required": [
           "error"
         ]
+      },
+      "ListVerificationStagesResponse": {
+        "type": "object",
+        "required": [
+          "verificationStages",
+          "nextPageToken"
+        ],
+        "properties": {
+          "verificationStages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VerificationStage"
+            }
+          },
+          "nextPageToken": {
+            "type": "string",
+            "description": "Empty only at the end of this current query. Not an authorization credential."
+          }
+        }
       }
     }
   }

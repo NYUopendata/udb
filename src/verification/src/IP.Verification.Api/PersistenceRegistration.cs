@@ -51,6 +51,12 @@ internal static class PersistenceRegistration
                 : new SqlStageRepository(new(options.ConnectionString, options.ExpectedMachine),
                     TimeSpan.FromSeconds(options.IdempotencyRetentionSeconds));
         });
+        services.TryAddScoped<IConfigurationListRepository>(provider =>
+        {
+            var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
+            return options.Mode == "Unconfigured" ? new UnconfiguredConfigurationListRepository()
+                : new SqlConfigurationListRepository(new(options.ConnectionString, options.ExpectedMachine));
+        });
         services.TryAddScoped<IPeriodCatalog, UnconfiguredPeriodCatalog>();
         services.AddScoped<StageConfigurationService>();
         services.TryAddScoped<IConfigurationCatalog, UnconfiguredConfigurationCatalog>();
@@ -83,5 +89,13 @@ internal sealed class UnconfiguredStageRepository : IStageRepository
     public Task<StageCreateResult?> FindReplayAsync(VerificationActor actor, StageCreationWrite request, CancellationToken cancellationToken)
         => throw new VerificationPersistenceUnavailableException();
     public Task<StageCreateResult> CreateAsync(VerificationActor actor, StageCreationWrite request, string catalogRevision, CancellationToken cancellationToken)
+        => throw new VerificationPersistenceUnavailableException();
+}
+
+internal sealed class UnconfiguredConfigurationListRepository : IConfigurationListRepository
+{
+    public Task<IReadOnlyList<StageSnapshot>> ReadStagesAsync(string parent, IReadOnlyList<string> names, CancellationToken cancellationToken)
+        => throw new VerificationPersistenceUnavailableException();
+    public Task<IReadOnlyList<ReportConfigSnapshot>> ReadConfigsAsync(string parent, IReadOnlyList<string> names, CancellationToken cancellationToken)
         => throw new VerificationPersistenceUnavailableException();
 }

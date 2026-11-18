@@ -1,0 +1,615 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-07-0011",
+  "recorded_at": "2026-11-18T02:01:41.940801+00:00",
+  "evidence_level": "PRODUCT_HTTP_APPLICATION_ISOLATED_SQL_WITH_SYNTHETIC_IDENTITY_AND_GRANTS",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/configuration-lists.md",
+      "sha256": "35888b113bfe96886c8f357a01ba61353fe99e553b69f9b647ee85842e7cede7"
+    },
+    {
+      "path": "src/verification/contracts/stage.openapi.json",
+      "sha256": "91230516cd696b08928134cb8efddcc9aa2f989803ba0369fd98fe9ff2d29d6c"
+    },
+    {
+      "path": "src/verification/contracts/report-config-close.openapi.json",
+      "sha256": "efbadcfb4f6c5a5e95e6aed0c9e674b579e7c341101b4519fe55b8c88a2d7a2e"
+    },
+    {
+      "path": "src/verification/README.md",
+      "sha256": "2bca67c904b455556aeee88cea3b6d2d110d023abc9909715cfa59c139059e20"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Program.cs",
+      "sha256": "72a5cfb71c580cadd397f12d35de0fd1988a56f9ec4457e653f1d6cdc30302a9"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/PersistenceRegistration.cs",
+      "sha256": "a5a5e1c6ac2b7dd5e7b22ed070752d99d070c12c5be1e4503cd7bc7426f74970"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/ConfigurationListRegistration.cs",
+      "sha256": "0ef614a621d331df07003ae5ddb7531692f5109551b2ea70ccc481f211da714c"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Controllers/ConfigurationListsController.cs",
+      "sha256": "3a1ddfece64e5f84a4e57d160d69ca7b809a42a5f616f044ec766ff293036e7d"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Security/VerificationAccessAttribute.cs",
+      "sha256": "c2136a40c83c6e1d06620f33f0281312542147067a3f2b5448bb1ffe2dd12b3f"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Transport/ApiErrors.cs",
+      "sha256": "391f5089f64fe63d00b67e2db58edc667535a19c013f65e3ad687ccb17b910b5"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListApiTests.cs",
+      "sha256": "0c28ee5ff382e62c64278b91667cac08b19e177e5996376ccd763757afc951c1"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ConfigurationListHttpTests.cs",
+      "sha256": "a7f0f7e2dddbb668b0be3d7bdb550bb988394cc9ffdc152b6e4c2c8405262bb4"
+    }
+  ],
+  "document_checks": {
+    "bound_specification_hashes": 8,
+    "plan_dependencies_unchanged": true,
+    "local_markdown_links": 22,
+    "schema_v4_and_migration_hashes_unchanged": true,
+    "result": "PASS"
+  },
+  "red": {
+    "command": "dotnet test src/verification/Verification.slnx --nologo --filter FullyQualifiedName~ConfigurationListApiTests",
+    "exit_code": 1,
+    "results": {
+      "counters": {
+        "total": 41,
+        "executed": 41,
+        "passed": 1,
+        "failed": 40,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "cases": [
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_enabled_configuration_fails_startup(field: \"TokenKeyBase64\", value: \"\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_or_ambiguous_queries_do_not_read_storage(query: \"?orderBy=unknown\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_enabled_configuration_fails_startup(field: \"TokenLifetimeSeconds\", value: \"0\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Stage_list_enforces_participation_and_resource_shape(role: School, count: 1)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_or_ambiguous_queries_do_not_read_storage(query: \"?pageSize=1&pageSize=2\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_or_ambiguous_queries_do_not_read_storage(query: \"?pageSize=%201\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_or_ambiguous_queries_do_not_read_storage(query: \"?pageSize=2147483648\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Unconfigured_dependencies_are_not_an_empty_success(variant: \"pagination\", reason: \"CONFIGURATION_LIST_UNAVAILABLE\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_or_ambiguous_queries_do_not_read_storage(query: \"?pageSize=-1\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Page_size_defaults_and_caps_are_explicit(query: \"?pageSize=0\", count: 2)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Stage_list_enforces_participation_and_resource_shape(role: Workgroup, count: 2)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Page_size_defaults_and_caps_are_explicit(query: \"\", count: 2)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_enabled_configuration_fails_startup(field: \"MaximumPageSize\", value: \"1\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_or_ambiguous_queries_do_not_read_storage(query: \"?orderBy=name&orderBy=name%20desc\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_enabled_configuration_fails_startup(field: \"TokenKeyBase64\", value: \"secret-sentinel\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Unexpected_storage_failure_is_sanitized",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Collection_permission_does_not_grant_any_rows",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_or_ambiguous_queries_do_not_read_storage(query: \"?pageSize=\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Authorization_precedes_invalid_query(variant: \"school\", status: 403)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_or_ambiguous_queries_do_not_read_storage(query: \"?pageToken=invalid-secret-sentinel\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_or_ambiguous_queries_do_not_read_storage(query: \"?pageToken=&pageToken=x\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Authorization_precedes_invalid_query(variant: \"inactive\", status: 403)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Token_never_bypasses_current_context(variant: \"query\", expected: 400)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Authorization_precedes_invalid_query(variant: \"outage\", status: 503)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Application_reauthorizes_after_http_filter",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Filter_and_order_reach_existing_application",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Page_size_defaults_and_caps_are_explicit(query: \"?pageSize=999\", count: 3)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_or_ambiguous_queries_do_not_read_storage(query: \"?filter=&filter=x\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Product_lists_preserve_resources_and_resize_next_page",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_or_ambiguous_queries_do_not_read_storage(query: \"?pageSize=1.5\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Authorization_precedes_invalid_query(variant: \"other-period\", status: 403)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_enabled_configuration_fails_startup(field: \"DefaultPageSize\", value: \"0\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_enabled_configuration_fails_startup(field: \"Mode\", value: \"Other\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Token_never_bypasses_current_context(variant: \"scope\", expected: 400)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Authorization_precedes_invalid_query(variant: \"none\", status: 403)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Token_never_bypasses_current_context(variant: \"revoked\", expected: 403)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Missing_identity_stops_before_repository",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Authorization_precedes_invalid_query(variant: \"read-only\", status: 403)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_or_ambiguous_queries_do_not_read_storage(query: \"?filter=actor%3Dspoof\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Token_never_bypasses_current_context(variant: \"collection\", expected: 400)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Unconfigured_dependencies_are_not_an_empty_success(variant: \"storage\", reason: \"PERSISTENCE_UNAVAILABLE\")",
+          "outcome": "Failed"
+        }
+      ]
+    },
+    "reason": "40件因未接合產品清單路由／啟動配置驗證而失敗；既有無token401一件通過。"
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "api_green": {
+    "command": "dotnet test src/verification/Verification.slnx --no-build --nologo --logger trx;LogFileName=api.trx --results-directory /tmp/verification-wi07-0011-all",
+    "exit_code": 0,
+    "counters": {
+      "total": 469,
+      "executed": 469,
+      "passed": 469,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_enabled_configuration_fails_startup(field: \"Mode\", value: \"Other\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Stage_list_enforces_participation_and_resource_shape(role: Workgroup, count: 2)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_or_ambiguous_queries_do_not_read_storage(query: \"?pageSize=2147483648\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_or_ambiguous_queries_do_not_read_storage(query: \"?pageToken=&pageToken=x\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_or_ambiguous_queries_do_not_read_storage(query: \"?pageSize=%201\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Authorization_precedes_invalid_query(variant: \"none\", status: 403)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Authorization_precedes_invalid_query(variant: \"outage\", status: 503)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Filter_and_order_reach_existing_application",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_enabled_configuration_fails_startup(field: \"TokenKeyBase64\", value: \"\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_or_ambiguous_queries_do_not_read_storage(query: \"?pageSize=1&pageSize=2\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_enabled_configuration_fails_startup(field: \"TokenKeyBase64\", value: \"secret-sentinel\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_or_ambiguous_queries_do_not_read_storage(query: \"?filter=actor%3Dspoof\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_or_ambiguous_queries_do_not_read_storage(query: \"?pageSize=\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Stage_list_enforces_participation_and_resource_shape(role: School, count: 1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Page_size_defaults_and_caps_are_explicit(query: \"\", count: 2)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_or_ambiguous_queries_do_not_read_storage(query: \"?pageToken=invalid-secret-sentinel\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Unconfigured_dependencies_are_not_an_empty_success(variant: \"storage\", reason: \"PERSISTENCE_UNAVAILABLE\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Authorization_precedes_invalid_query(variant: \"inactive\", status: 403)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Collection_permission_does_not_grant_any_rows",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Token_never_bypasses_current_context(variant: \"scope\", expected: 400)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_or_ambiguous_queries_do_not_read_storage(query: \"?orderBy=name&orderBy=name%20desc\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Authorization_precedes_invalid_query(variant: \"other-period\", status: 403)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Authorization_precedes_invalid_query(variant: \"read-only\", status: 403)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Product_lists_preserve_resources_and_resize_next_page",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Unexpected_storage_failure_is_sanitized",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Application_reauthorizes_after_http_filter",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Token_never_bypasses_current_context(variant: \"revoked\", expected: 403)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Authorization_precedes_invalid_query(variant: \"school\", status: 403)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Page_size_defaults_and_caps_are_explicit(query: \"?pageSize=0\", count: 2)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_enabled_configuration_fails_startup(field: \"TokenKeyBase64\", value: \"AQ==\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_or_ambiguous_queries_do_not_read_storage(query: \"?filter=&filter=x\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Unconfigured_dependencies_are_not_an_empty_success(variant: \"pagination\", reason: \"CONFIGURATION_LIST_UNAVAILABLE\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_or_ambiguous_queries_do_not_read_storage(query: \"?orderBy=unknown\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Token_never_bypasses_current_context(variant: \"query\", expected: 400)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Missing_identity_stops_before_repository",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Token_never_bypasses_current_context(variant: \"collection\", expected: 400)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Page_size_defaults_and_caps_are_explicit(query: \"?pageSize=999\", count: 3)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_enabled_configuration_fails_startup(field: \"TokenLifetimeSeconds\", value: \"0\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_enabled_configuration_fails_startup(field: \"MaximumPageSize\", value: \"1\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_or_ambiguous_queries_do_not_read_storage(query: \"?pageSize=-1\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_or_ambiguous_queries_do_not_read_storage(query: \"?pageSize=1.5\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.ConfigurationListApiTests.Invalid_enabled_configuration_fails_startup(field: \"DefaultPageSize\", value: \"0\")",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "sql_green": {
+    "command": "python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0011-sql",
+    "exit_code": 0,
+    "counters": {
+      "total": 155,
+      "executed": 155,
+      "passed": 155,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigurationListHttpTests.Saved_token_does_not_bypass_scope_changes(variant: \"revoked\", status: 403)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigurationListHttpTests.Restart_with_shared_key_continues_token_but_replacement_key_invalidates_it(replaceKey: True, status: 400)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigurationListHttpTests.Http_lists_use_real_scoped_sql_and_same_resources_as_get_without_writes",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigurationListHttpTests.Saved_token_does_not_bypass_scope_changes(variant: \"scope\", status: 400)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigurationListHttpTests.School_gets_only_first_stage_and_cannot_list_management_configs",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigurationListHttpTests.Restart_with_shared_key_continues_token_but_replacement_key_invalidates_it(replaceKey: False, status: 200)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ConfigurationListHttpTests.Saved_token_does_not_bypass_scope_changes(variant: \"cross-period\", status: 403)",
+        "outcome": "Passed"
+      }
+    ],
+    "scope": "Real ASP.NET HTTP -> synthetic JWT/session -> parent authorization filter -> Application current grant scope -> configured AES token -> DI SqlConfigurationListRepository -> dedicated SQL read transaction.",
+    "assertions": [
+      "HTTP List entries match existing Get resource output, including omitted unknown metadata.",
+      "Actual SQL filtering/pagination returns only granted rows; query does not write configs or audit.",
+      "Restart with same shared configured key continues saved token; replacement key rejects it.",
+      "Current scope change rejects old token; revoked or cross-period capabilities return403.",
+      "School receives granted First only and cannot list management configs.",
+      "Real IsolatedSql DI repository is resolved, with no production database access."
+    ]
+  },
+  "openapi": {
+    "command": "/tmp/verification-contract-venv/bin/python src/verification/tools/validate_contract.py",
+    "exit_code": 0,
+    "result": {
+      "status": "PASS",
+      "scope": "OPENAPI_DOCUMENT_ONLY",
+      "documents": [
+        {
+          "document": "first-stage-read.openapi.json",
+          "operations": [
+            "ListSchoolVerifications",
+            "GetSchoolVerification",
+            "ListReportChecks",
+            "GetReportCheck"
+          ]
+        },
+        {
+          "document": "report-config-close.openapi.json",
+          "operations": [
+            "CloseReportConfig",
+            "GetReportConfig",
+            "CreateReportConfig",
+            "ListReportConfigs"
+          ]
+        },
+        {
+          "document": "stage.openapi.json",
+          "operations": [
+            "CreateVerificationStage",
+            "ListVerificationStages",
+            "GetVerificationStage"
+          ]
+        }
+      ],
+      "business_acceptance": "NOT_RUN"
+    },
+    "sources": [
+      "https://google.aip.dev/132",
+      "https://google.aip.dev/158"
+    ],
+    "checked_at": "2026-11-18"
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "SchemaMigration": 4,
+      "SchoolVerification": 0,
+      "ReportCheck": 0,
+      "CheckResponseHistory": 0,
+      "AuditEvent": 0,
+      "IdempotencyRecord": 0,
+      "VerificationStage": 0,
+      "ReportConfig": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      }
+    ]
+  },
+  "limitations": [
+    "產品清單HTTP／DI／OpenAPI已接合並通過隔離SQL；JWT、session與授權來源是替身，正式接合仍未驗收。",
+    "分頁須明確配置頁量、期限與32-byte共用金鑰；重啟保留金鑰可續頁，替換金鑰會使既有token失效；正式祕密儲存／輪替程序未驗收。",
+    "每頁仍讀入目前所有已授權設定；沒有正式效能／跨頁固定快照保證，不可由個人分頁累加全校分母。",
+    "依本地契約逐筆讀權過濾清單，與AIP-132同一可見集合原則差異保留，不宣稱完整符合。",
+    "40項有效RED後通過；未登入401在RED已通過，追加金鑰長度一項與7項HTTP-SQL未個別RED。",
+    "全校適用集合、校級進度讀取、核章失效／管理者一併解鎖仍待完成。",
+    "正式業務驗收與獨立複核NOT_RUN；WI-07維持PARTIAL。"
+  ],
+  "formal_identity_acceptance": "NOT_RUN",
+  "formal_catalog_acceptance": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_writes": false,
+  "push_performed": false
+}

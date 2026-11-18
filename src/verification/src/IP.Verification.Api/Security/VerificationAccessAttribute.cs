@@ -22,6 +22,7 @@ public sealed class VerificationAccessAttribute(VerificationOperation operation)
         }
         string Route(string key) => context.RouteData.Values.TryGetValue(key, out var value) ? value?.ToString() ?? "" : "";
         var name = operation is VerificationOperation.CreateReportConfig or VerificationOperation.CreateVerificationStage
+            or VerificationOperation.ListReportConfigs or VerificationOperation.ListVerificationStages
             ? $"verificationPeriods/{Route("period")}"
             : operation is VerificationOperation.CloseReportConfig or VerificationOperation.ReadReportConfig
             ? $"verificationPeriods/{Route("period")}/reportConfigs/{Route("config")}"

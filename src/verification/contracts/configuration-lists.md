@@ -1,6 +1,6 @@
 # 期程與表冊設定清單候選
 
-WI-07-0010 完成 Application 用例、共同授權判斷與隔離 SQL 讀取。**尚無 List HTTP 路由、DI 設定或清單 OpenAPI**；既有 Create/Get/Close 入口不變。依據為[API 契約](../../../external/as-is-candidates/verification/review/03-api-contract.md)，正式來源、業務驗收及獨立複核仍為 NOT_RUN。
+WI-07-0010 完成 Application 用例、共同授權判斷與隔離 SQL 讀取；WI-07-0011 接上產品 HTTP、DI 與清單 OpenAPI。既有 Create/Get/Close 入口不變。依據為[API 契約](../../../external/as-is-candidates/verification/review/03-api-contract.md)，正式來源、業務驗收及獨立複核仍為 NOT_RUN。
 
 ## 集合權限與可讀資料
 
@@ -23,7 +23,7 @@ WI-07-0010 完成 Application 用例、共同授權判斷與隔離 SQL 讀取。
 
 依 [AIP-158](https://google.aip.dev/158) 使用不透明的 nextPageToken；末頁回空字串。token 以 AES-256-GCM 加密及驗證完整性，綁定操作者、集合、期別、正規化篩選／排序與目前有效可讀名稱集合，包含續頁位置與到期時間。pageSize 可以在續頁時調整。每頁重新驗權；權限範圍變動、跨人／跨期／跨集合／改查詢、到期或竄改均拒絕舊 token；集合能力撤銷直接拒絕存取。token 本身不授予權限。
 
-部署必須提供共同 256-bit 金鑰，程式沒有內建金鑰。金鑰持久保存、輪替與頁面設定的正式配置仍待 HTTP/DI 接合；不得把測試隨機金鑰用作正式環境策略。以上官方指引查閱於 2026-11-18。
+部署必須提供共同 256-bit 金鑰，程式沒有內建金鑰。已接上明確的金鑰與頁面設定；金鑰由部署外部保存，服務重啟不自動產生新金鑰。替換金鑰會使所有既有 token 失效，呼叫者須重新開始查詢；本版沒有多金鑰寬限期。正式保存方式、輪替程序及部署值尚未驗收，不得把測試隨機金鑰用作正式環境策略。以上官方指引查閱於 2026-11-18。
 
 ## 讀取一致性與限制
 
@@ -35,4 +35,25 @@ SQL Repository 先驗證 parent 及完整可讀名稱，僅以參數化 JSON 名
 
 35 項用例先以未實作形成有效 RED，再驗證集合權限、跨期隔離、排序、篩選、大小、續頁及失效。另加入 7 項真實 codec 測試與 6 項隔離 SQL 案例；後兩組沒有個別 RED。完整回歸結果與逐案證據見 [WI-07-0010](../../../external/as-is-candidates/verification/implementation-evidence/WI-07-0010.json)。
 
-SQL 測試使用專用容器的合成設定與權限來源，驗證精確讀取、唯讀前後資料及稽核不變、實際加密 token 與權限變更；不代表清單產品 HTTP、正式 IdentityServer 或正式授權來源已驗收。schema 維持 v4。
+SQL 測試使用專用容器的合成設定與權限來源，驗證精確讀取、唯讀前後資料及稽核不變、實際加密 token 與權限變更；這是 WI-07-0010 的 Application／SQL 證據，不代表正式 IdentityServer 或正式授權來源已驗收。schema 維持 v4。
+
+## HTTP 與配置（WI-07-0011）
+
+- GET `/v1/verificationPeriods/{period}/stages` 回 `{verificationStages: [...], nextPageToken: "..."}`。
+- GET `/v1/verificationPeriods/{period}/reportConfigs` 回 `{reportConfigs: [...], nextPageToken: "..."}`。
+
+每筆沿用既有 Get 資源格式及實際 metadata；未知值省略，不補造建立時間、順序或全校完成數。兩者都不接受 body；parent 只取路由，query 為 pageSize、pageToken、filter、orderBy。這四項重複出現時拒絕；pageSize 必須是 int32 整數表示，不能為空字串或帶空白。其餘三項可空白／空字串，但仍受上述解析規則限制。未知 query 依既有入口慣例忽略，actor、parent 或可讀範圍不能由 query 覆寫。
+
+身分檢查與 MVC 集合授權在 query 解析前執行；Application 再取得目前授權快照，防止兩次檢查間撤權仍讀取資料。全部回應 no-store。未登入 401，無集合權限 403，無效 query/token 400；來源或儲存不可用 503，未預期例外安全回 500。錯誤格式沿用 ErrorInfo 與中文 LocalizedMessage，不洩漏金鑰、query 或 SQL 內容。
+
+| 設定（環境變數以雙底線取代冒號） | 條件 |
+|---|---|
+| VerificationLists:Mode | 預設 Unconfigured；啟用須明確設 Enabled |
+| VerificationLists:DefaultPageSize | 啟用時必填正整數；既有專案提案 50 |
+| VerificationLists:MaximumPageSize | 啟用時必填，不小於預設值；既有專案提案 200 |
+| VerificationLists:TokenLifetimeSeconds | 啟用時必填正整數秒；無內建期限 |
+| VerificationLists:TokenKeyBase64 | 啟用時必填，Base64 解碼為 32-byte 隨機祕密；不可提交帳密或金鑰 |
+
+Unconfigured 允許其他 API 啟動，清單經集合驗權後回 503 / CONFIGURATION_LIST_UNAVAILABLE。Enabled 欄位不合法則啟動失敗，驗證錯誤不輸出設定內容。儲存使用既有 VerificationPersistence 的 Unconfigured／IsolatedSql 模式；未配置時清單回 PERSISTENCE_UNAVAILABLE，不偽裝空成功。沒有正式 DB 模式，也不自動 migration。
+
+[階段 OpenAPI](stage.openapi.json) 與[設定 OpenAPI](report-config-close.openapi.json) 各新增 List。40 項缺入口／啟動驗證的有效 RED 後通過；未登入一項在 RED 已通過，另補錯誤金鑰長度檢查。7 項產品 HTTP→真實隔離 SQL 案例涵蓋與 Get 資源相符、分頁篩選、共用金鑰重啟續頁／換鑰失效、撤權／跨期及學校僅 First；這七項沒有個別 RED。證據見 [WI-07-0011](../../../external/as-is-candidates/verification/implementation-evidence/WI-07-0011.json)。JWT、session 與授權來源為合成替身，正式接合、業務驗收及獨立複核仍 NOT_RUN。

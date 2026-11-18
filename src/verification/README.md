@@ -21,7 +21,8 @@ dotnet run --project src/verification/src/IP.Verification.Api --no-build --urls 
 ## 目前提供的行為
 
 - GET `/_health/live`回200及`{"status":"alive"}`，只代表程序存活，不代表資料庫、身分服務或業務已就緒。
-- 除明確匿名的liveness外，預設要求有效身分。未驗證的請求（含未知路由）回401；已驗證的未映射路由回404、NOT_FOUND及ROUTE_NOT_FOUND。已提供下列Create、Get及Close入口，其餘未實作路由仍回404。
+- 除明確匿名的liveness外，預設要求有效身分。未驗證的請求（含未知路由）回401；已驗證的未映射路由回404、NOT_FOUND及ROUTE_NOT_FOUND。已提供下列Create、Get、List及Close入口，其餘未實作路由仍回404。
+- GET `/v1/verificationPeriods/{period}/stages` 與 `/v1/verificationPeriods/{period}/reportConfigs` 提供目前可讀設定的分頁清單，需明確配置分頁政策與共用金鑰；詳見[清單入口與配置](contracts/configuration-lists.md)。
 - POST `/v1/verificationPeriods/{period}/stages`以必填query verificationStageId及明確帶時區的openTime／closeTime建立初始階段；GET `/v1/verificationPeriods/{period}/stages/{stage}`依參與權限讀取。詳見[期程入口](contracts/initial-stage.md)，既有期程不覆寫或重開。
 - POST `/v1/verificationPeriods/{period}/reportConfigs`建立目錄查核後的設定；body為report／section／displayOrder，query可提供reportConfigId與requestId；詳見[建立入口](contracts/create-report-config-api.md)。預設目錄未配置時拒絕。
 - GET `/v1/verificationPeriods/{period}/reportConfigs/{config}`取得目前設定及etag，要求獨立讀取能力，詳見[設定查詢](contracts/get-report-config.md)。
@@ -36,6 +37,6 @@ dotnet run --project src/verification/src/IP.Verification.Api --no-build --urls 
 
 首批四個第一階段查詢的 [OpenAPI 候選與審查界線](contracts/README.md)、[後續HTTP案例](contracts/first-read-test-plan.md) 已可閱讀；尚未映射業務路由。Contracts專案提供精確的資源名稱解析，拒絕其他路徑與不合法ID，解析成功不代表通過授權。文件檢查命令見契約README。
 
-Close API已有明確IsolatedSql配置與實際Repository接合；沒有正式DB模式、自動migration、內建帳密、SMTP、檔案儲存或登入端點。設定Create／Get已提供；[初始期程Create／Get用例](contracts/initial-stage.md)已完成HTTP與隔離SQL接合／升版驗證；正式目錄adapter仍未提供。[設定List用例與隔離SQL](contracts/configuration-lists.md)已提供精確集合／逐筆讀權、篩選排序及加密分頁；List HTTP／DI與OpenAPI仍待接合。適用集合及學校回報API仍待完成。Infrastructure已有僅可連專用容器的[schema migration與SQL測試](contracts/persistence.md)，SQL測試須另執行，不能以一般API測試通過代替。WI-05已完成身分消費端與[資源授權判斷](contracts/resource-authorization.md)的合成驗證；正式授權adapter尚未接合，預設拒絕取得資源，真實IdentityServer接合仍待完成；WI-06已建立隔離候選schema與[回報Repository一致交易](contracts/response-persistence.md)，仍待完整業務命令及API接合；之後依[切片](../../external/as-is-candidates/verification/migration/slices.md)實作。主機、parser及身分測試不代表檢核功能完成。
+Close API已有明確IsolatedSql配置與實際Repository接合；沒有正式DB模式、自動migration、內建帳密、SMTP、檔案儲存或登入端點。設定Create／Get已提供；[初始期程Create／Get用例](contracts/initial-stage.md)已完成HTTP與隔離SQL接合／升版驗證；正式目錄adapter仍未提供。[設定List用例與隔離SQL](contracts/configuration-lists.md)已提供精確集合／逐筆讀權、篩選排序及加密分頁；List HTTP／DI與OpenAPI已接合，正式授權來源及部署配置仍待驗收。適用集合及學校回報API仍待完成。Infrastructure已有僅可連專用容器的[schema migration與SQL測試](contracts/persistence.md)，SQL測試須另執行，不能以一般API測試通過代替。WI-05已完成身分消費端與[資源授權判斷](contracts/resource-authorization.md)的合成驗證；正式授權adapter尚未接合，預設拒絕取得資源，真實IdentityServer接合仍待完成；WI-06已建立隔離候選schema與[回報Repository一致交易](contracts/response-persistence.md)，仍待完整業務命令及API接合；之後依[切片](../../external/as-is-candidates/verification/migration/slices.md)實作。主機、parser及身分測試不代表檢核功能完成。
 
 來源依據：既有[API契約](../../external/as-is-candidates/verification/review/03-api-contract.md)、[Google AIP-193](https://google.aip.dev/193)、[ASP.NET整合測試](https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-10.0)與[錯誤處理](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/error-handling?view=aspnetcore-10.0)，查閱日期2026-11-18。本輪採用上述錯誤子集及測試主機，沒有宣稱Google認證或正式接合。
