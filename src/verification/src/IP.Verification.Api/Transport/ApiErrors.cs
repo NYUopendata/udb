@@ -77,6 +77,10 @@ internal static class ApiErrors
         "Signature submission has already ended this school operation.", "本校已完成核章上傳並結束作業。");
     public static ApiErrorEnvelope UnlockUnavailable() => Create(503, "UNAVAILABLE", "UNLOCK_UNAVAILABLE",
         "School unlock creation is not available.", "學校解鎖服務目前無法使用。");
+    public static ApiErrorEnvelope UnlockReadUnavailable() => Create(503, "UNAVAILABLE", "UNLOCK_READ_UNAVAILABLE",
+        "School unlock reads are not available.", "學校解鎖查詢服務目前無法使用。");
+    public static ApiErrorEnvelope UnlockDataUnavailable() => Create(503, "UNAVAILABLE", "UNLOCK_DATA_UNAVAILABLE",
+        "The current school unlock facts cannot be verified.", "暫時無法確認學校目前的解鎖資料。");
     public static ApiErrorEnvelope UnlockNotSigned() => Create(400, "FAILED_PRECONDITION", "UNLOCK_NOT_SIGNED",
         "Only a currently signed school can be unlocked.", "只有目前已完成核章的學校才能解除鎖定。");
     public static ApiErrorEnvelope SignatureFilesUnavailable() => Create(503, "UNAVAILABLE", "SIGNATURE_FILES_UNAVAILABLE",

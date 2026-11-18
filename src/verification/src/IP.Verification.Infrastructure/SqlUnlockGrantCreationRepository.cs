@@ -134,7 +134,8 @@ public sealed class SqlUnlockGrantCreationRepository(IsolatedSqlDatabase databas
                 grantVersion = (byte[])(await version.ExecuteScalarAsync(cancellationToken))!;
             }
             var response = new UnlockGrantSnapshot(grantName, request.Scope, request.ReportCheck, request.Reason,
-                SqlReportConfigRepository.ETag(grantVersion), now, snapshot.FirstStage.CloseTime, actor);
+                UnlockGrantRepresentationVersion.Compute(SqlReportConfigRepository.ETag(grantVersion),
+                    snapshot.FirstStage.ETag, "ACTIVE"), now, snapshot.FirstStage.CloseTime, actor);
             using (var audit = Command(c, t, school, """
                 INSERT verification.AuditEvent(AuditId,ActorIssuer,ActorSubject,LegacyUserKey,Operation,ResourceName,
                     BeforeVersion,AfterVersion,Reason,RequestId,OccurredAtUtc)
