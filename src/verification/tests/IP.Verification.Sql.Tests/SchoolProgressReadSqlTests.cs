@@ -1,3 +1,14 @@
+using System.IdentityModel.Tokens.Jwt;
+using System.Net;
+using System.Security.Claims;
+using System.Security.Cryptography;
+using System.Text.Json;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.IdentityModel.Tokens;
 using IP.Verification.Application;
 using IP.Verification.Application.Authorization;
 using IP.Verification.Application.Persistence;
@@ -201,6 +212,67 @@ public sealed class SchoolProgressReadSqlTests
     {
         var db = new IsolatedSqlDatabase(Environment.GetEnvironmentVariable("VERIFICATION_SQL_CONNECTION") ?? "", "wrong-machine"); using var cancel = new CancellationTokenSource(); cancel.Cancel();
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => new SqlSchoolProgressReadRepository(db, new UnconfiguredSignatureEvidenceVerifier()).ReadAsync("verificationPeriods/p115/schoolVerifications/s01", cancel.Token));
+    }
+
+    [Theory]
+    [InlineData(0, null, "NOT_STARTED")]
+    [InlineData(4, null, "IN_PROGRESS")]
+    [InlineData(10, null, "IN_PROGRESS")]
+    [InlineData(10, 11L, "COMPLETED")]
+    public async Task Product_http_reads_real_sql_school_snapshot_without_mutations(int completed, long? submitted, string progress)
+    {
+        await using var f = await Fixture.Create(10, completed, submitted); var before = await f.FactsText();
+        await using var host = new ProgressHost(f.Grants, f.Verifier); using var client = host.CreateClient();
+        client.DefaultRequestHeaders.Authorization = new("Bearer", host.Token());
+        using var response = await client.GetAsync("/v1/" + f.Name);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode); Assert.True(response.Headers.CacheControl?.NoStore);
+        using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync()); var data = json.RootElement;
+        Assert.Equal(f.Name, data.GetProperty("name").GetString()); Assert.Equal(10, data.GetProperty("totalCount").GetInt32());
+        Assert.Equal(completed, data.GetProperty("completedCount").GetInt32()); Assert.Equal(progress, data.GetProperty("progressState").GetString());
+        Assert.Equal("11", data.GetProperty("signatureRequirementRevision").GetString()); Assert.Equal(before, await f.FactsText()); Assert.Equal(0, await f.Audits());
+        using var scope = host.Services.CreateScope(); Assert.IsType<SqlSchoolProgressReadRepository>(scope.ServiceProvider.GetRequiredService<ISchoolProgressReadRepository>());
+    }
+    [Theory]
+    [InlineData(0, false, false, 200)]
+    [InlineData(2, false, false, 503)]
+    [InlineData(2, true, true, 503)]
+    public async Task Product_http_never_treats_unknown_signature_as_valid_submission(int total, bool configureVerifier, bool removeEvidence, int status)
+    {
+        await using var f = await Fixture.Create(total, total, total == 0 ? null : 11);
+        if (removeEvidence) await f.Execute("UPDATE verification.SchoolVerification SET CurrentSignatureEvidenceId=NULL WHERE PeriodId=@p");
+        await using var host = new ProgressHost(f.Grants, configureVerifier ? f.Verifier : null); using var client = host.CreateClient();
+        client.DefaultRequestHeaders.Authorization = new("Bearer", host.Token()); using var response = await client.GetAsync("/v1/" + f.Name);
+        Assert.Equal(status, (int)response.StatusCode); using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        if (status == 200) Assert.Equal("NOT_REQUIRED", json.RootElement.GetProperty("progressState").GetString());
+        else Assert.Contains(json.RootElement.GetProperty("error").GetProperty("details").EnumerateArray(), x => x.GetProperty("@type").GetString() == "type.googleapis.com/google.rpc.ErrorInfo" && x.GetProperty("reason").GetString() == "SCHOOL_PROGRESS_DATA_UNAVAILABLE");
+        Assert.Equal(0, await f.Audits());
+    }
+    private sealed class ProgressHost(Grants grants, ISignatureEvidenceVerifier? verifier) : WebApplicationFactory<Program>
+    {
+        private readonly RSA key = RSA.Create(2048);
+        protected override void ConfigureWebHost(IWebHostBuilder builder)
+        {
+            builder.ConfigureAppConfiguration((_, c) => c.AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["Identity:Profile"] = "Udb", ["Identity:Issuer"] = "https://identity.example.invalid", ["Identity:Audience"] = "progress-sql",
+                ["Identity:PublicKeyPem"] = key.ExportSubjectPublicKeyInfoPem(), ["Identity:SessionEndpoint"] = "https://identity.example.invalid/auth/api/v1/auth/session",
+                ["VerificationPersistence:Mode"] = "IsolatedSql", ["VerificationPersistence:ConnectionString"] = Environment.GetEnvironmentVariable("VERIFICATION_SQL_CONNECTION"),
+                ["VerificationPersistence:ExpectedMachine"] = Environment.GetEnvironmentVariable("VERIFICATION_SQL_MACHINE"), ["VerificationPersistence:IdempotencyRetentionSeconds"] = "300",
+                ["VerificationProgress:Mode"] = "Enabled", ["VerificationProgress:MaximumSnapshotAgeSeconds"] = "60"
+            }));
+            builder.ConfigureServices(s =>
+            {
+                s.RemoveAll<IAccessGrantSource>(); s.AddSingleton<IAccessGrantSource>(grants);
+                if (verifier is not null) { s.RemoveAll<ISignatureEvidenceVerifier>(); s.AddSingleton(verifier); }
+                s.AddHttpClient("IdentitySession").ConfigurePrimaryHttpMessageHandler(() => new Session());
+            });
+        }
+        public string Token() => new JwtSecurityTokenHandler().WriteToken(new JwtSecurityToken("https://identity.example.invalid", "progress-sql",
+            [new Claim("sub", "11111111-1111-1111-1111-111111111111"), new Claim("auth_ver", "22222222-2222-2222-2222-222222222222"), new Claim("user_key", "http-user")],
+            DateTime.UtcNow.AddMinutes(-1), DateTime.UtcNow.AddMinutes(5), new SigningCredentials(new RsaSecurityKey(key), SecurityAlgorithms.RsaSha256)));
+        protected override void Dispose(bool disposing) { base.Dispose(disposing); if (disposing) key.Dispose(); }
+        private sealed class Session : HttpMessageHandler
+        { protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken token) => Task.FromResult(new HttpResponseMessage(HttpStatusCode.NoContent)); }
     }
 
     private sealed class Verifier : ISignatureEvidenceVerifier

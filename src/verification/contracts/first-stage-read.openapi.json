@@ -2,8 +2,8 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Verification first-stage read contract (candidate)",
-    "version": "0.1.0",
-    "description": "WI-04 candidate only. These four operations are not implemented or accepted. Deferred wire vocabularies, filter bindings and consistency thresholds prevent promotion."
+    "version": "0.2.0",
+    "description": "Candidate contract. GetSchoolVerification is implemented with explicit freshness configuration and guarded isolated SQL; formal providers and acceptance remain pending. Other three operations are not yet implemented."
   },
   "security": [
     {
@@ -104,7 +104,8 @@
             }
           }
         },
-        "x-authorization": "Validate IdentityServer token and active session, then actor capability and school/period/report scope before resource existence. Never infer permission from name syntax."
+        "x-authorization": "Validate IdentityServer token and active session, then actor capability and school/period/report scope before resource existence. Never infer permission from name syntax.",
+        "x-implementation-status": "NOT_IMPLEMENTED"
       }
     },
     "/v1/verificationPeriods/{period}/schoolVerifications/{school}": {
@@ -128,6 +129,17 @@
                   "$ref": "#/components/schemas/SchoolVerification"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "description": "No caching of school progress or authorization-dependent errors.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
             }
           },
           "400": {
@@ -136,6 +148,17 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "description": "No caching of school progress or authorization-dependent errors.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
                 }
               }
             }
@@ -148,6 +171,17 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "description": "No caching of school progress or authorization-dependent errors.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
             }
           },
           "403": {
@@ -156,6 +190,17 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "description": "No caching of school progress or authorization-dependent errors.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
                 }
               }
             }
@@ -168,6 +213,17 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "description": "No caching of school progress or authorization-dependent errors.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
             }
           },
           "500": {
@@ -178,20 +234,44 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "description": "No caching of school progress or authorization-dependent errors.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
             }
           },
           "503": {
-            "description": "UNAVAILABLE",
+            "description": "UNAVAILABLE: ACCESS_SOURCE_UNAVAILABLE, SCHOOL_PROGRESS_UNAVAILABLE, PERSISTENCE_UNAVAILABLE or SCHOOL_PROGRESS_DATA_UNAVAILABLE. No successful resource or zero counts are returned.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "description": "No caching of school progress or authorization-dependent errors.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
             }
           }
         },
-        "x-authorization": "Validate IdentityServer token and active session, then actor capability and school/period/report scope before resource existence. Never infer permission from name syntax."
+        "x-authorization": "Validate IdentityServer token and active session, then actor capability and school/period/report scope before resource existence. Never infer permission from name syntax.",
+        "description": "Returns the aggregate resource after current school-level authorization. Missing or untrusted facts and stale snapshots return 503 without counts. No write permissions are implied. Requires explicit VerificationProgress configuration.",
+        "x-implementation-status": "IMPLEMENTED_CANDIDATE"
       }
     },
     "/v1/verificationPeriods/{period}/schoolVerifications/{school}/reportChecks": {
@@ -290,7 +370,8 @@
             }
           }
         },
-        "x-authorization": "Validate IdentityServer token and active session, then actor capability and school/period/report scope before resource existence. Never infer permission from name syntax."
+        "x-authorization": "Validate IdentityServer token and active session, then actor capability and school/period/report scope before resource existence. Never infer permission from name syntax.",
+        "x-implementation-status": "NOT_IMPLEMENTED"
       }
     },
     "/v1/verificationPeriods/{period}/schoolVerifications/{school}/reportChecks/{check}": {
@@ -380,7 +461,8 @@
             }
           }
         },
-        "x-authorization": "Validate IdentityServer token and active session, then actor capability and school/period/report scope before resource existence. Never infer permission from name syntax."
+        "x-authorization": "Validate IdentityServer token and active session, then actor capability and school/period/report scope before resource existence. Never infer permission from name syntax.",
+        "x-implementation-status": "NOT_IMPLEMENTED"
       }
     }
   },
@@ -481,15 +563,19 @@
             "readOnly": true,
             "type": "array",
             "items": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "GetSchoolVerification"
+              ]
             },
             "uniqueItems": true,
-            "description": "Server-derived hints; never a replacement for authorization."
+            "description": "Currently only the implemented, authorized Get hint is returned. Not an exhaustive future workflow capability list and never a replacement for authorization."
           },
           "school": {
             "readOnly": true,
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "SchoolId reference key from the authorized school-period resource. This candidate does not resolve or validate an external school master record, display name, statistical code or master API URI."
           },
           "totalCount": {
             "readOnly": true,
@@ -512,11 +598,19 @@
           "signatureState": {
             "readOnly": true,
             "type": "string",
-            "description": "Candidate wire vocabulary requires signature contract review."
+            "description": "Verified aggregate signature state at snapshotTime. Unknown evidence is a 503 error, not an enum value in a successful resource.",
+            "enum": [
+              "NOT_APPLICABLE",
+              "AWAITING_CHECKS",
+              "AWAITING_SIGNATURE",
+              "SUBMITTED"
+            ]
           },
           "signatureRequirementRevision": {
             "readOnly": true,
-            "type": "string"
+            "type": "string",
+            "pattern": "^[1-9][0-9]*$",
+            "description": "Int64 requirement version serialized as a decimal string without precision loss; opaque to clients."
           },
           "progressState": {
             "readOnly": true,
@@ -524,15 +618,24 @@
             "enum": [
               "NOT_STARTED",
               "IN_PROGRESS",
-              "COMPLETED"
-            ]
+              "COMPLETED",
+              "NOT_REQUIRED"
+            ],
+            "description": "Red, yellow and green map to the first three values. NOT_REQUIRED has no color or signature obligation."
           },
           "statusReasons": {
             "readOnly": true,
             "type": "array",
             "items": {
-              "type": "string"
-            }
+              "type": "string",
+              "enum": [
+                "PENDING_CHECKS",
+                "AWAITING_SIGNATURE",
+                "PERIOD_NOT_OPEN",
+                "PERIOD_ENDED_INCOMPLETE"
+              ]
+            },
+            "uniqueItems": true
           },
           "snapshotTime": {
             "readOnly": true,
@@ -542,19 +645,43 @@
           "freshness": {
             "readOnly": true,
             "type": "string",
-            "description": "Candidate vocabulary and delay threshold pending K09."
+            "description": "Snapshot passed the explicitly configured maximum age when read completed. Does not establish the formal X09 threshold or guarantee latest data at response delivery.",
+            "enum": [
+              "WITHIN_CONFIGURED_LIMIT"
+            ]
+          },
+          "requiresSignature": {
+            "readOnly": true,
+            "type": "boolean",
+            "description": "False only for an explicitly complete zero-applicability set."
+          },
+          "periodState": {
+            "readOnly": true,
+            "type": "string",
+            "enum": [
+              "NOT_OPEN",
+              "OPEN",
+              "ENDED"
+            ],
+            "description": "Half-open period state at snapshotTime; not current write authorization."
           }
         },
         "required": [
           "name",
+          "etag",
+          "allowedActions",
           "school",
           "totalCount",
           "completedCount",
           "pendingCount",
           "signatureState",
           "signatureRequirementRevision",
-          "allowedActions",
-          "etag"
+          "progressState",
+          "statusReasons",
+          "snapshotTime",
+          "freshness",
+          "requiresSignature",
+          "periodState"
         ]
       },
       "ReportCheck": {

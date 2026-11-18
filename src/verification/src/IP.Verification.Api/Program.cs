@@ -9,6 +9,7 @@ builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.W
 builder.Services.AddVerificationIdentity();
 builder.Services.AddVerificationPersistence();
 builder.Services.AddConfigurationLists();
+builder.Services.AddSchoolProgress();
 builder.Services.AddControllers().ConfigureApiBehaviorOptions(options =>
 {
     options.InvalidModelStateResponseFactory = _ => new BadRequestObjectResult(ApiErrors.InvalidRequest());

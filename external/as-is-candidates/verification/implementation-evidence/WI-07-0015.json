@@ -1,0 +1,524 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-07-0015",
+  "recorded_at": "2026-11-18T02:44:55.757976+00:00",
+  "evidence_level": "PRODUCT_HTTP_PIPELINE_AND_GUARDED_ISOLATED_SQL_WITH_SYNTHETIC_EXTERNAL_PROVIDERS",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/README.md",
+      "sha256": "acfe1798fb32658e574d64b05e2dbe42944c05760e7179b245301dc1773dcad6"
+    },
+    {
+      "path": "src/verification/contracts/README.md",
+      "sha256": "6a2b8d489ebee7f74f7b4aae2c8d9ca4db88b4fa48474272b93183d521f9b340"
+    },
+    {
+      "path": "src/verification/contracts/school-progress-http.md",
+      "sha256": "cdf8c6b96f1582d88dad1d766d3a9a9262ecc656e277743c6d9181a89850bb18"
+    },
+    {
+      "path": "src/verification/contracts/first-stage-read.openapi.json",
+      "sha256": "314095e7c49546f3da471d71e9ef0ada52f5034907cbb068ad5200ee632d08a9"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Program.cs",
+      "sha256": "355f22e2963403f71cc0a9db94673cf7c0bfdcb997544aee2a6cb998d355df72"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/PersistenceRegistration.cs",
+      "sha256": "68d0a10db05921bc0f0fd45d38df4805efbb69313772c50390220263573e75c3"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/SchoolProgressRegistration.cs",
+      "sha256": "3ea7d8d4ee71494ece3d673db2370284f6d44b8d57e2fc68d716c5eeda225c29"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Controllers/SchoolVerificationsController.cs",
+      "sha256": "22210d9864f1e26342f5a78ad842ba7ec1f531acf09324198d5e711f57f4bd0b"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Transport/ApiErrors.cs",
+      "sha256": "1432747acfc9d27842dfd2d0d688e1ce3ed9c65460a87f27c47471e988cdd5a1"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressApiTests.cs",
+      "sha256": "4ae9a63a0902980f4b2a1f0a03df2e45a32b34daa2935f07725444d35795d3ec"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressReadSqlTests.cs",
+      "sha256": "4999ea98bbafd5cf6ad86704a2823d0942354dabff98e10c091db34052b99259"
+    }
+  ],
+  "document_checks": {
+    "bound_specification_hashes": 8,
+    "plan_dependencies_unchanged": true,
+    "local_markdown_links": 29,
+    "schema_v1_to_v5_hashes_unchanged": true,
+    "openapi_documents": "PASS_DOCUMENT_ONLY",
+    "result": "PASS"
+  },
+  "reference_sources": [
+    {
+      "url": "https://google.aip.dev/131",
+      "scope": "GET resource response without extra response envelope",
+      "accessed_on": "2026-11-18"
+    },
+    {
+      "url": "https://google.aip.dev/140",
+      "scope": "field naming conventions",
+      "accessed_on": "2026-11-18"
+    },
+    {
+      "url": "https://google.aip.dev/193",
+      "scope": "standard errors and permission before existence",
+      "accessed_on": "2026-11-18"
+    }
+  ],
+  "red": {
+    "command": "dotnet test src/verification/Verification.slnx --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi07-0015-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 550,
+      "executed": 550,
+      "passed": 519,
+      "failed": 31,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Authorization_precedes_existence_and_storage(variant: \"none\", status: 403)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Get_returns_full_school_resource_without_personal_report_details(completed: 4, submitted: null, progress: \"IN_PROGRESS\", signature: \"AWAITING_CHECKS\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Authorization_precedes_existence_and_storage(variant: \"other-period\", status: 403)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Invalid_resource_name_is_rejected_before_lookup",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Each_role_requires_exact_explicit_school_progress_grant(role: SystemAdministrator)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Invalid_enabled_policy_refuses_startup(field: \"MaximumSnapshotAgeSeconds\", value: \"-1\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Invalid_enabled_policy_refuses_startup(field: \"MaximumSnapshotAgeSeconds\", value: \"0\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Unknown_or_stale_facts_are_unavailable_without_counts(variant: \"future\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Each_role_requires_exact_explicit_school_progress_grant(role: School)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Authorized_absence_is_not_unknown_evidence",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Revoke_between_http_filter_and_application_stops_read",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Period_reason_preserves_unfinished_facts(before: True, period: \"NOT_OPEN\", reason: \"PERIOD_NOT_OPEN\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Unknown_or_stale_facts_are_unavailable_without_counts(variant: \"incomplete\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Individual_read_grants_do_not_limit_school_counts",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Get_returns_full_school_resource_without_personal_report_details(completed: 10, submitted: null, progress: \"IN_PROGRESS\", signature: \"AWAITING_SIGNATURE\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Missing_configuration_is_not_success(variant: \"storage\", reason: \"PERSISTENCE_UNAVAILABLE\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Missing_identity_stops_before_source_and_repository",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Period_reason_preserves_unfinished_facts(before: False, period: \"ENDED\", reason: \"PERIOD_ENDED_INCOMPLETE\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Missing_configuration_is_not_success(variant: \"policy\", reason: \"SCHOOL_PROGRESS_UNAVAILABLE\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Unknown_or_stale_facts_are_unavailable_without_counts(variant: \"old\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Safe_storage_failure_hides_sql_details",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Authorization_precedes_existence_and_storage(variant: \"inactive\", status: 403)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Each_role_requires_exact_explicit_school_progress_grant(role: DataProvider)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Authorization_precedes_existence_and_storage(variant: \"outage\", status: 503)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Zero_applicability_is_not_a_color_and_has_no_signature_requirement",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Invalid_enabled_policy_refuses_startup(field: \"Mode\", value: \"Other\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Get_returns_full_school_resource_without_personal_report_details(completed: 10, submitted: 11, progress: \"COMPLETED\", signature: \"SUBMITTED\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Authorization_precedes_existence_and_storage(variant: \"other-school\", status: 403)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Authorization_precedes_existence_and_storage(variant: \"report-only\", status: 403)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Unknown_or_stale_facts_are_unavailable_without_counts(variant: \"signature\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Each_role_requires_exact_explicit_school_progress_grant(role: Workgroup)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Get_returns_full_school_resource_without_personal_report_details(completed: 0, submitted: null, progress: \"NOT_STARTED\", signature: \"AWAITING_CHECKS\")",
+        "outcome": "Failed"
+      }
+    ],
+    "reason": "31項因缺產品路由或配置驗證失敗；未登入案例與既有518項通過。初次缺StageSnapshot.CreateTime參數的編譯失敗不算有效RED。"
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "api_green": {
+    "command": "dotnet test src/verification/Verification.slnx --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi07-0015-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 550,
+      "executed": 550,
+      "passed": 550,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Zero_applicability_is_not_a_color_and_has_no_signature_requirement",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Unknown_or_stale_facts_are_unavailable_without_counts(variant: \"old\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Get_returns_full_school_resource_without_personal_report_details(completed: 4, submitted: null, progress: \"IN_PROGRESS\", signature: \"AWAITING_CHECKS\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Invalid_enabled_policy_refuses_startup(field: \"MaximumSnapshotAgeSeconds\", value: \"0\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Revoke_between_http_filter_and_application_stops_read",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Authorization_precedes_existence_and_storage(variant: \"outage\", status: 503)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Unknown_or_stale_facts_are_unavailable_without_counts(variant: \"incomplete\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Missing_identity_stops_before_source_and_repository",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Get_returns_full_school_resource_without_personal_report_details(completed: 10, submitted: null, progress: \"IN_PROGRESS\", signature: \"AWAITING_SIGNATURE\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Each_role_requires_exact_explicit_school_progress_grant(role: Workgroup)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Missing_configuration_is_not_success(variant: \"policy\", reason: \"SCHOOL_PROGRESS_UNAVAILABLE\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Get_returns_full_school_resource_without_personal_report_details(completed: 0, submitted: null, progress: \"NOT_STARTED\", signature: \"AWAITING_CHECKS\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Authorized_absence_is_not_unknown_evidence",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Unknown_or_stale_facts_are_unavailable_without_counts(variant: \"future\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Authorization_precedes_existence_and_storage(variant: \"report-only\", status: 403)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Each_role_requires_exact_explicit_school_progress_grant(role: School)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Each_role_requires_exact_explicit_school_progress_grant(role: SystemAdministrator)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Each_role_requires_exact_explicit_school_progress_grant(role: DataProvider)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Authorization_precedes_existence_and_storage(variant: \"inactive\", status: 403)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Authorization_precedes_existence_and_storage(variant: \"other-school\", status: 403)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Invalid_enabled_policy_refuses_startup(field: \"MaximumSnapshotAgeSeconds\", value: \"-1\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Individual_read_grants_do_not_limit_school_counts",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Period_reason_preserves_unfinished_facts(before: False, period: \"ENDED\", reason: \"PERIOD_ENDED_INCOMPLETE\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Authorization_precedes_existence_and_storage(variant: \"none\", status: 403)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Safe_storage_failure_hides_sql_details",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Invalid_enabled_policy_refuses_startup(field: \"Mode\", value: \"Other\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Unknown_or_stale_facts_are_unavailable_without_counts(variant: \"signature\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Get_returns_full_school_resource_without_personal_report_details(completed: 10, submitted: 11, progress: \"COMPLETED\", signature: \"SUBMITTED\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Period_reason_preserves_unfinished_facts(before: True, period: \"NOT_OPEN\", reason: \"PERIOD_NOT_OPEN\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Authorization_precedes_existence_and_storage(variant: \"other-period\", status: 403)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Invalid_resource_name_is_rejected_before_lookup",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.SchoolProgressApiTests.Missing_configuration_is_not_success(variant: \"storage\", reason: \"PERSISTENCE_UNAVAILABLE\")",
+        "outcome": "Passed"
+      }
+    ],
+    "assertions": [
+      "Four-color matrix and explicit zero-applicability transmit exact counts and signature states, without individual report details.",
+      "Route and verified actor override spoofed query fields; aggregate denominator ignores three individual grants.",
+      "Each role needs explicit school-level access; missing, inactive, cross-scope, report-only and revoked grants stop storage reads.",
+      "Known absence is404; unknown/incomplete/stale/future snapshots are503 with no counts.",
+      "Unconfigured policy/storage and unsafe dependency exceptions use safe error envelopes with no-store.",
+      "Explicit positive freshness configuration is required when enabled; invalid enabled options fail startup."
+    ]
+  },
+  "sql_green": {
+    "command": "python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0015-sql",
+    "exit_code": 0,
+    "counters": {
+      "total": 214,
+      "executed": 214,
+      "passed": 214,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Product_http_reads_real_sql_school_snapshot_without_mutations(completed: 10, submitted: null, progress: \"IN_PROGRESS\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Product_http_reads_real_sql_school_snapshot_without_mutations(completed: 0, submitted: null, progress: \"NOT_STARTED\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Product_http_never_treats_unknown_signature_as_valid_submission(total: 0, configureVerifier: False, removeEvidence: False, status: 200)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Product_http_never_treats_unknown_signature_as_valid_submission(total: 2, configureVerifier: True, removeEvidence: True, status: 503)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Product_http_reads_real_sql_school_snapshot_without_mutations(completed: 4, submitted: null, progress: \"IN_PROGRESS\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Product_http_reads_real_sql_school_snapshot_without_mutations(completed: 10, submitted: 11, progress: \"COMPLETED\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Product_http_never_treats_unknown_signature_as_valid_submission(total: 2, configureVerifier: False, removeEvidence: False, status: 503)",
+        "outcome": "Passed"
+      }
+    ],
+    "scope": "Actual product HTTP to registered SqlSchoolProgressReadRepository and guarded container; synthetic identity/session/grants/signature verifier.",
+    "assertions": [
+      "Four school matrix responses use actual SQL facts through production DI registration, without changing school/check state or adding audits.",
+      "Known zero-applicability succeeds without signature verifier; nonzero sets with default unconfigured verifier or missing current evidence return503."
+    ]
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "AuditEvent": 0,
+      "CheckResponseHistory": 0,
+      "IdempotencyRecord": 0,
+      "ReportCheck": 0,
+      "ReportConfig": 0,
+      "SchemaMigration": 5,
+      "SchoolApplicabilityMember": 0,
+      "SchoolApplicabilityRevision": 0,
+      "SchoolSignatureEvidence": 0,
+      "SchoolVerification": 0,
+      "VerificationStage": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      },
+      {
+        "version": 5,
+        "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+        "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+      }
+    ]
+  },
+  "limitations": [
+    "產品Get已接合HTTP與隔離SQL；其他三個首批讀取操作及全校清單尚未實作。",
+    "身分token/session、授權、資料與核章verifier為合成；正式IdentityServer、授權adapter與核章檔案來源未驗收。",
+    "school輸出目前校期SchoolId參照鍵；沒有假造外部主檔URI、名稱或統計代碼；正式主檔映射待adapter。",
+    "allowedActions只提示已實作及驗權的Get，不是完整作業命令權限清單；不得據此寫入。",
+    "進度時效必須明確配置；測試60秒不是X09正式門檻，WITHIN_CONFIGURED_LIMIT不保證回應時資料仍最新。",
+    "未配置核章verifier或觀測不足時非零集合回503；沒有以資料列直接證明實際檔案有效。",
+    "未預期SQL例外走安全500；實際斷線、逾時分類及復原的503整合驗證尚未完成，不能以合成Unavailable替代。",
+    "31項一般HTTP有有效RED，未登入案例在RED已過；追加7項SQL HTTP案例無個別RED。初次測試編譯缺StageSnapshot.CreateTime參數，補null後才取得有效RED。",
+    "業務驗收、正式新鮮度驗收及獨立複核NOT_RUN；WI-07保持PARTIAL。"
+  ],
+  "formal_identity_and_school_master": "NOT_RUN",
+  "formal_file_verification": "NOT_RUN",
+  "actual_sql_outage_recovery": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_writes": false,
+  "push_performed": false
+}

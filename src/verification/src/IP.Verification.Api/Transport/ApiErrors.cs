@@ -40,6 +40,12 @@ internal static class ApiErrors
     public static ApiErrorEnvelope ConfigurationListUnavailable() => Create(503, "UNAVAILABLE", "CONFIGURATION_LIST_UNAVAILABLE",
         "Configuration lists are not available.", "設定清單服務目前無法使用。");
 
+    public static ApiErrorEnvelope SchoolProgressUnavailable() => Create(503, "UNAVAILABLE", "SCHOOL_PROGRESS_UNAVAILABLE",
+        "School progress is not available.", "學校檢核進度服務目前無法使用。");
+
+    public static ApiErrorEnvelope SchoolProgressDataUnavailable() => Create(503, "UNAVAILABLE", "SCHOOL_PROGRESS_DATA_UNAVAILABLE",
+        "School progress cannot be verified. Retry later.", "暫時無法確認學校檢核進度，請稍後再試。");
+
     public static ApiErrorEnvelope ConfigExists() => Create(409, "ALREADY_EXISTS", "REPORT_CONFIG_EXISTS",
         "The report configuration already exists.", "此期別的表冊設定已存在。");
     public static ApiErrorEnvelope CatalogNotFound() => Create(404, "NOT_FOUND", "CATALOG_REFERENCE_NOT_FOUND",
