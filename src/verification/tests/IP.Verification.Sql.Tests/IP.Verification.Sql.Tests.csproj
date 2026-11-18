@@ -14,6 +14,7 @@
     <ProjectReference Include="../../src/IP.Verification.Infrastructure/IP.Verification.Infrastructure.csproj" />
     <ProjectReference Include="../../src/IP.Verification.Api/IP.Verification.Api.csproj" />
     <ProjectReference Include="../IP.Verification.ProcessHarness/IP.Verification.ProcessHarness.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../IP.Verification.HttpProcessHarness/IP.Verification.HttpProcessHarness.csproj" ReferenceOutputAssembly="false" />
     <Using Include="Xunit" />
   </ItemGroup>
   <Target Name="CopyVerificationProcessHarness" AfterTargets="Build">
@@ -21,5 +22,11 @@
       <ProcessHarnessFiles Include="$(MSBuildThisFileDirectory)../IP.Verification.ProcessHarness/bin/$(Configuration)/$(TargetFramework)/**" />
     </ItemGroup>
     <Copy SourceFiles="@(ProcessHarnessFiles)" DestinationFiles="@(ProcessHarnessFiles->'$(OutDir)process-harness/%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyVerificationHttpProcessHarness" AfterTargets="Build">
+    <ItemGroup>
+      <HttpProcessHarnessFiles Include="$(MSBuildThisFileDirectory)../IP.Verification.HttpProcessHarness/bin/$(Configuration)/$(TargetFramework)/**" />
+    </ItemGroup>
+    <Copy SourceFiles="@(HttpProcessHarnessFiles)" DestinationFiles="@(HttpProcessHarnessFiles->'$(OutDir)http-process-harness/%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
   </Target>
 </Project>

@@ -2,7 +2,7 @@
   "schema_version": "verification.goal-state.v1",
   "state_revision": 46,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T11:22:10.090129+00:00",
+  "updated_at": "2026-11-18T11:34:18.653259+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -508,14 +508,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-09-0010",
+    "active_round_id": "WI-09-0011",
     "active_work_item_id": "WI-09",
-    "next_work_item_id": "WI-09",
+    "next_work_item_id": "WI-10",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "VERIFY_BATCH_HTTP_HOST_PROCESS_RECOVERY",
-      "target": "WI-09",
-      "description": "接續WI-09的實際HTTP host跨程序中斷恢復驗證及剩餘驗收對照；目前完成受理／Get／List／持久host隔離整合，正式身分解析與授權來源、核章後整合及獨立驗收仍待，不可把PARTIAL標成ACCEPTED。"
+      "kind": "PREPARE_SIGNATURE_DOWNLOAD_GATE_AND_SNAPSHOT",
+      "target": "WI-10",
+      "description": "依實際依賴政策接續WI-10：先對照既有legacy輸出與規格，交付不依賴正式樣本的全校核章下載門檻及版本快照契約／隔離實作；Q06版面／範圍、X04獨立正式樣本與一致版本來源仍為其對應下載驗收門檻。WI-09保留PARTIAL，正式來源、核章後整合與獨立驗收未結案。"
     }
   },
   "authorization": {
@@ -1303,7 +1303,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-09-0007.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-09-0008.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-09-0009.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-09-0010.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-09-0010.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-09-0011.json"
         ],
         "review_refs": []
       },
@@ -1329,7 +1330,8 @@
         "WI-09-0007",
         "WI-09-0008",
         "WI-09-0009",
-        "WI-09-0010"
+        "WI-09-0010",
+        "WI-09-0011"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -21907,7 +21909,7 @@
       "kind": "IMPLEMENTATION",
       "work_item_id": "WI-09",
       "started_at": "2026-11-18T11:06:20.742222+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-18T11:24:22.516948+00:00",
       "start_head": "fff287fac0dda1476d756dd2aa7ce0fb198c3b7c",
       "work_outcome": "COMPLETED",
       "summary": "完成批次受理HTTP與有界持久帳本探索host：明示啟用與目前主體resolver、重新驗權、逐筆原子提交、終態不重做、未知Running保留。同程序host停止／重建、9成功1失敗與失敗筆補做等隔離驗證通過；一般1776／SQL833，WI-09保持PARTIAL。",
@@ -22222,8 +22224,8 @@
           "src/verification/tests/IP.Verification.Api.Tests/BatchAdmissionApiTests.cs",
           "src/verification/tests/IP.Verification.Sql.Tests/BatchHostSqlTests.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "e2b522112f37ca2b6fb4cba3315c5b5c858b5f43",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/state.json",
@@ -22312,12 +22314,408 @@
           "sha256": "b92dc564d738841c48195987028db30e21782fb28c05f872e33fa4255d3eb0cd"
         }
       ]
+    },
+    {
+      "round_id": "WI-09-0011",
+      "kind": "IMPLEMENTATION_VERIFICATION",
+      "work_item_id": "WI-09",
+      "started_at": "2026-11-18T11:24:22.516948+00:00",
+      "finished_at": null,
+      "start_head": "e2b522112f37ca2b6fb4cba3315c5b5c858b5f43",
+      "work_outcome": "COMPLETED",
+      "summary": "完成產品Program＋Kestrel HTTP host跨程序kill／恢復：25子程序、9刻意kill、0清理kill全部退出；受理未知HTTP回應、未提交回滾、成功後撤回保留與目前權限／期限／主體重映射、雙HTTP程序一次提交。新增13 SQL案例，一般1776／SQL846通過，產品與schema未改。WI-09保持PARTIAL，接續WI-10不受影響子項。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-08"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-09-0010.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-09-0007.json"
+        ],
+        "allowed_actions": [
+          "以隔離測試入口啟動實際產品HTTP host、真實SQL與合成身分來源；只kill測試自行建立的PID",
+          "驗證HTTP受理、輪詢、重送與host重啟，不變更正式登入或核章政策"
+        ],
+        "blocked_actions": [
+          "禁止現行DB寫入、push及範圍外legacy排程",
+          "合成身分／grant不能取代正式來源與獨立驗收",
+          "不把測試暫停點等同任意COMMIT確認封包丟失"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "e2b522112f37ca2b6fb4cba3315c5b5c858b5f43"
+        },
+        {
+          "id": "documents-and-specification",
+          "status": "PASS",
+          "details": {
+            "status": "PASS",
+            "bound_specification_hashes": 8,
+            "local_markdown_links": 10,
+            "work_item_ids_dependencies_unchanged": true,
+            "existing_openapi_document_checks": {
+              "status": "PASS",
+              "scope": "OPENAPI_DOCUMENT_ONLY",
+              "documents": [
+                {
+                  "document": "batch-operation.openapi.json",
+                  "operations": [
+                    "GetOperation",
+                    "DeleteOperation",
+                    "ListOperations",
+                    "CancelOperation",
+                    "WaitOperation",
+                    "BatchRespondReportChecks"
+                  ]
+                },
+                {
+                  "document": "check-response-history.openapi.json",
+                  "operations": [
+                    "GetCheckResponse",
+                    "ListCheckResponses"
+                  ]
+                },
+                {
+                  "document": "first-stage-read.openapi.json",
+                  "operations": [
+                    "ListSchoolVerifications",
+                    "GetSchoolVerification",
+                    "ListReportChecks",
+                    "GetReportCheck"
+                  ]
+                },
+                {
+                  "document": "initial-school-assignment.openapi.json",
+                  "operations": [
+                    "InitializeSchoolVerifications"
+                  ]
+                },
+                {
+                  "document": "report-check-commands.openapi.json",
+                  "operations": [
+                    "RespondReportCheck",
+                    "WithdrawReportCheck"
+                  ]
+                },
+                {
+                  "document": "report-config-close.openapi.json",
+                  "operations": [
+                    "CloseReportConfig",
+                    "GetReportConfig",
+                    "UpdateReportConfig",
+                    "CreateReportConfig",
+                    "ListReportConfigs"
+                  ]
+                },
+                {
+                  "document": "stage.openapi.json",
+                  "operations": [
+                    "CreateVerificationStage",
+                    "ListVerificationStages",
+                    "GetVerificationStage"
+                  ]
+                }
+              ],
+              "business_acceptance": "NOT_RUN"
+            },
+            "schema_v1_to_v9_hashes_unchanged": true,
+            "product_sources_unchanged": true,
+            "copied_host_and_product_assemblies_match_build": true,
+            "remaining_harness_process_count": 0
+          }
+        },
+        {
+          "id": "http-process-harness-red",
+          "status": "EXPECTED_FAILURE",
+          "exit_code": 1,
+          "details": {
+            "total": 846,
+            "executed": 846,
+            "passed": 835,
+            "failed": 11,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "both-builds",
+          "status": "PASS",
+          "details": [
+            {
+              "command": "dotnet build src/verification/Verification.slnx --nologo",
+              "exit_code": 0,
+              "warnings": 0,
+              "errors": 0
+            },
+            {
+              "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+              "exit_code": 0,
+              "warnings": 0,
+              "errors": 0
+            }
+          ]
+        },
+        {
+          "id": "general-regression",
+          "status": "PASS",
+          "details": {
+            "total": 1776,
+            "executed": 1776,
+            "passed": 1776,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "http-process-sql-and-regression",
+          "status": "PASS",
+          "details": {
+            "total": 846,
+            "executed": 846,
+            "passed": 846,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "process-lifecycle-and-binaries",
+          "status": "PASS",
+          "details": {
+            "http_processes": 25,
+            "http_deliberate_kills": 9,
+            "previous_processes": 20,
+            "previous_deliberate_kills": 8,
+            "cleanup_kills": 0,
+            "remaining": 0,
+            "assemblies": [
+              {
+                "assembly": "IP.Verification.HttpProcessHarness",
+                "built_path": "src/verification/tests/IP.Verification.HttpProcessHarness/bin/Debug/net10.0/IP.Verification.HttpProcessHarness.dll",
+                "copied_path": "src/verification/tests/IP.Verification.Sql.Tests/bin/Debug/net10.0/http-process-harness/IP.Verification.HttpProcessHarness.dll",
+                "sha256": "fde87a7e77c8a3bd09dba935e137e466155abac3ca45f23dc30d54cf9e2cb47f",
+                "copied_matches_built": true
+              },
+              {
+                "assembly": "IP.Verification.Api",
+                "built_path": "src/verification/tests/IP.Verification.HttpProcessHarness/bin/Debug/net10.0/IP.Verification.Api.dll",
+                "copied_path": "src/verification/tests/IP.Verification.Sql.Tests/bin/Debug/net10.0/http-process-harness/IP.Verification.Api.dll",
+                "sha256": "d0a19652a4e46f8bea2f6c7586897a8a8a7cdadec459786d30ed1547e7a866c4",
+                "copied_matches_built": true
+              },
+              {
+                "assembly": "IP.Verification.Application",
+                "built_path": "src/verification/tests/IP.Verification.HttpProcessHarness/bin/Debug/net10.0/IP.Verification.Application.dll",
+                "copied_path": "src/verification/tests/IP.Verification.Sql.Tests/bin/Debug/net10.0/http-process-harness/IP.Verification.Application.dll",
+                "sha256": "b4bcfb335e64e53ebdfd924ad635d9fb9b7db6ab264eeaef9f5e2efdbd28cc48",
+                "copied_matches_built": true
+              },
+              {
+                "assembly": "IP.Verification.Infrastructure",
+                "built_path": "src/verification/tests/IP.Verification.HttpProcessHarness/bin/Debug/net10.0/IP.Verification.Infrastructure.dll",
+                "copied_path": "src/verification/tests/IP.Verification.Sql.Tests/bin/Debug/net10.0/http-process-harness/IP.Verification.Infrastructure.dll",
+                "sha256": "ba4af80f21a156e7f6ada19353c081c8fa77cc0692f37221040875e7fefd2cdb",
+                "copied_matches_built": true
+              },
+              {
+                "assembly": "IP.Verification.Contracts",
+                "built_path": "src/verification/tests/IP.Verification.HttpProcessHarness/bin/Debug/net10.0/IP.Verification.Contracts.dll",
+                "copied_path": "src/verification/tests/IP.Verification.Sql.Tests/bin/Debug/net10.0/http-process-harness/IP.Verification.Contracts.dll",
+                "sha256": "1f617cde997b08ed247cc511ca2f1b534dd45ee58988201eb3c92416b3cbab0f",
+                "copied_matches_built": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "container-cleanup-and-v9-unchanged",
+          "status": "PASS",
+          "details": {
+            "database": "VerificationMigration",
+            "table_counts": {
+              "AuditEvent": 0,
+              "BatchRespondItem": 0,
+              "BatchRespondOperation": 0,
+              "CheckResponseHistory": 0,
+              "IdempotencyRecord": 0,
+              "PeriodSchoolRoster": 0,
+              "PeriodSchoolRosterMember": 0,
+              "PeriodSchoolRosterRevision": 0,
+              "ReportCheck": 0,
+              "ReportConfig": 0,
+              "SchemaMigration": 9,
+              "SchoolApplicabilityMember": 0,
+              "SchoolApplicabilityRevision": 0,
+              "SchoolSignatureEvidence": 0,
+              "SchoolVerification": 0,
+              "VerificationStage": 0
+            },
+            "temporary_fault_trigger_count": 0,
+            "migrations": [
+              {
+                "version": 1,
+                "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+                "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+              },
+              {
+                "version": 2,
+                "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+                "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+              },
+              {
+                "version": 3,
+                "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+                "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+              },
+              {
+                "version": 4,
+                "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+                "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+              },
+              {
+                "version": 5,
+                "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+                "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+              },
+              {
+                "version": 6,
+                "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+                "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+              },
+              {
+                "version": 7,
+                "script_sha256": "E6E066BC86C013C9FF0205733B381CC34A9AF5FBA9D537B18056F09A5992CFCB",
+                "schema_sha256": "9337E5FA8B9DEDDB20EFA64FA484E8943D987A2E4ABBE04FB93D494571356390"
+              },
+              {
+                "version": 8,
+                "script_sha256": "F55EE80067ACBA43E48B709ECF6E7054101BC4D2CD74CDDDB6EAAD8EB1BD902A",
+                "schema_sha256": "2044DA4D64D7237035B0BD1CE0B6CA786DCAB504140E7AFDBD929E90B2149CB0"
+              },
+              {
+                "version": 9,
+                "script_sha256": "33F37E5A2C1C39C07C6869453B17D7801ED1BB19E000887DE3680E7A64A1D9F8",
+                "schema_sha256": "3C62243DF072CA6C5D54D0FD553D066D98EE5902A2DAFB9B0180182DFF8BB66A"
+              }
+            ]
+          }
+        },
+        {
+          "id": "formal-independent-acceptance",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-09-0011",
+        "expected_parent": "e2b522112f37ca2b6fb4cba3315c5b5c858b5f43",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-09-0011.json",
+          "src/verification/contracts/batch-http-process-recovery.md",
+          "src/verification/contracts/batch-execution-host.md",
+          "src/verification/tests/IP.Verification.HttpProcessHarness/IP.Verification.HttpProcessHarness.csproj",
+          "src/verification/tests/IP.Verification.HttpProcessHarness/Program.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj",
+          "src/verification/tests/IP.Verification.Sql.Tests/BatchHttpProcessRecoveryTests.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-09-0011.json",
+        "src/verification/contracts/batch-http-process-recovery.md",
+        "src/verification/contracts/batch-execution-host.md",
+        "src/verification/tests/IP.Verification.HttpProcessHarness/IP.Verification.HttpProcessHarness.csproj",
+        "src/verification/tests/IP.Verification.HttpProcessHarness/Program.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj",
+        "src/verification/tests/IP.Verification.Sql.Tests/BatchHttpProcessRecoveryTests.cs"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "work_finished_at": "2026-11-18T11:34:18.653259+00:00",
+      "remaining_work": [
+        "本輪新增測試專用HTTP host executable，在獨立OS程序啟動未修改的產品Program與Kestrel loopback動態埠，父測試使用一般HttpClient經TCP呼叫；不是另一套Controller或執行邏輯。",
+        "13新SQL案例的RED為harness尚未啟動產品host，11失敗、2範圍防護已通過；既有833 SQL案例通過。不宣稱產品功能先前出錯。",
+        "JWT為父測試一次性RSA簽署，子程序只接收公開金鑰；session、current actor resolver與grant仍為synthetic，不能取代正式IdentityServer或授權來源。",
+        "受理已提交但未回HTTP時以resolver暫回Unavailable控制執行；真實程序kill使HTTP請求失敗，新host恢復後原requestId回同Operation。不是任意網路COMMIT確認封包丟失。",
+        "逐筆提交後暫停由test wrapper設在真實runner已提交釋放交易後；未提交邊界dirty read只觀察暫態，恢復靠正常完整帳本與SQL鎖確認。",
+        "撤回使用真實單筆repository，在兩次程序間執行；本輪未宣稱撤回也經該HTTP host入口。該入口已由WI-08一般／SQL證據獨立驗證。",
+        "本輪25 HTTP子程序、9刻意kill、0清理kill均退出；前輪20直接Application程序／8kill回歸也完成。沒有正式發布或現行資料庫存取。",
+        "核章後完整整合、正式來源、實際業務驗收與獨立複核仍NOT_RUN；WI-09保持PARTIAL。依已裁定依賴政策，可消費已驗成果接續WI-10不受影響的門檻／快照工作，不能自行補猜版面或正式樣本。"
+      ],
+      "next_action": "依實際依賴政策接續WI-10：先對照既有legacy輸出與規格，交付不依賴正式樣本的全校核章下載門檻及版本快照契約／隔離實作；Q06版面／範圍、X04獨立正式樣本與一致版本來源仍為其對應下載驗收門檻。WI-09保留PARTIAL，正式來源、核章後整合與獨立驗收未結案。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-09-0011.json",
+          "sha256": "15669c07d326c07b6f2db3210de6e2278f377078e5e0f8dedc3a1cf9dafbf532"
+        },
+        {
+          "path": "src/verification/contracts/batch-execution-host.md",
+          "sha256": "1e9c645ad487937db339ba4b58718d40d59487165855c11ef2865a92427390fc"
+        },
+        {
+          "path": "src/verification/contracts/batch-http-process-recovery.md",
+          "sha256": "f5ec9e9f846f2ffbe17095bdf97519fae7c97d8fed6b65580a5cbfe1d66c5093"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.HttpProcessHarness/IP.Verification.HttpProcessHarness.csproj",
+          "sha256": "41330955f3a1a229eae77ba7ab28f8198e00c2e1ef7cfac3335fe267c1abec02"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.HttpProcessHarness/Program.cs",
+          "sha256": "dc92edda0807a369f8c3af7f6bcd664897e56e491ca3a53d0759266fd6423dfe"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchHttpProcessRecoveryTests.cs",
+          "sha256": "9302ac900b714353d9f4e379484c80d67f4058a739bb9bfdb3faacf8c5415f4a"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj",
+          "sha256": "9fe956d74f4b739256237b6db5975883eac131808319b511615ab97153fdb2cb"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "fff287fac0dda1476d756dd2aa7ce0fb198c3b7c",
+    "sha": "e2b522112f37ca2b6fb4cba3315c5b5c858b5f43",
     "kind": "round",
-    "round_id": "WI-09-0009"
+    "round_id": "WI-09-0010"
   },
   "completion": {
     "goal_complete": false,
@@ -22339,19 +22737,19 @@
     "migration_database": "VerificationMigration",
     "username": "verification_migration",
     "credentials_file": "/home/cys/.local/state/udb/verification-migration/credentials.json",
-    "observed_at": "2026-11-18T11:22:10.090129+00:00",
+    "observed_at": "2026-11-18T11:34:18.653259+00:00",
     "verification_ref": "external/as-is-candidates/verification/local-db/checks.json",
     "reference_schema_status": "MODEL_SNAPSHOT_29_TABLES_2_VIEWS",
     "migration_domain_schema_status": "CANDIDATE_V9_APPLIED_16_TABLES",
-    "data_origin": "Synthetic SQL/HTTP/host fixtures cleaned; fifteen business tables empty, nine migration records retained. Process recovery regression cleaned. No current/legacy data copied.",
+    "data_origin": "Synthetic HTTP-process and prior SQL fixtures cleaned; fifteen business tables empty, nine migration records retained. All25 HTTP and20 previous Application children exited. No current/legacy data copied.",
     "production_database_accessed": false,
     "catalog_reference_database": "VerificationLegacyCatalog",
     "catalog_reference_schema_status": "MODEL_COLUMNS_PK_PLUS_28_LIVE_UNIQUE_CONSTRAINTS",
     "catalog_verification_ref": "external/as-is-candidates/verification/local-db/catalog-checks.json",
-    "design_boundary": "Schema v9 unchanged. Product admission/Get/List HTTP and durable host lifecycle verified against isolated SQL and synthetic identity/current actor/access. Host OS kill, formal sources, post-upload integration and independent acceptance pending.",
+    "design_boundary": "Schema v9 and product sources unchanged. Actual Kestrel product HTTP host OS kill/restart verified with synthetic identity/current actor/access. Formal sources, packet-level COMMIT loss, post-upload integration and independent acceptance pending.",
     "migration_domain_schema_version": 9,
     "migration_domain_schema_sha256": "3C62243DF072CA6C5D54D0FD553D066D98EE5902A2DAFB9B0180182DFF8BB66A",
-    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-09-0010.json"
+    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-09-0011.json"
   },
   "pending_specification_updates": [
     {

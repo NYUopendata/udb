@@ -38,7 +38,9 @@ resolver 不能保存或重播 bearer／auth_ver，不能把舊 LegacyUserKey �
 
 一般 HTTP 測試使用 synthetic 身分與替身來源。SQL 測試使用實際產品 Program／DI／HTTP／Application／guarded SQL，身分解析與 grant 仍為 synthetic：涵蓋受理、重送、第 4 筆儲存失敗後 9 成功 1 失敗、失敗筆另批補做、兩 host 競爭、持久 Running、損毀候選及有界掃描。
 
-host 恢復測試在實際首筆提交後暫停 runner 回傳，停止並釋放 WebApplicationFactory，再建立新 host；中間執行真實撤回，並改變逐筆／校期權限、期程或主體映射。這是同測試程序內的 host 生命週期恢復，**不是 HTTP host 的 OS kill**。先前 [子程序恢復](batch-process-recovery.md) 證據仍獨立保留；不宣稱已完成網路 COMMIT ack 丟失故障注入。
+WI-09-0010 的 host 恢復測試在實際首筆提交後暫停 runner 回傳，停止並釋放 WebApplicationFactory，再建立新 host；中間執行真實撤回，並改變逐筆／校期權限、期程或主體映射。這是同測試程序內的 host 生命週期恢復，**不是 HTTP host 的 OS kill**。先前 [子程序恢復](batch-process-recovery.md) 證據仍獨立保留；不宣稱已完成網路 COMMIT ack 丟失故障注入。
+
+WI-09-0011 另以獨立子程序與真實 Kestrel loopback HTTP 驗證 OS kill／重啟，涵蓋受理已提交但尚無 HTTP 回應、未提交逐筆寫入與部分／最終提交等邊界；詳見 [HTTP host 跨程序恢復](batch-http-process-recovery.md)。前輪同程序證據的範圍不變。
 
 正式 IdentityServer／actor resolver／授權來源、核章後完整整合、實際業務驗收與獨立複核仍 NOT_RUN。WI-09 保持 PARTIAL，不以隔離測試取代正式驗收。schema v9 不變，現行資料庫未存取。
 
