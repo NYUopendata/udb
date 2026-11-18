@@ -25,44 +25,51 @@ public sealed partial class SqlSignatureUploadJournal(IsolatedSqlDatabase databa
             await using var c = await database.OpenAsync(cancellationToken);
             await using var t = (SqlTransaction)await c.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken);
             using (var setup = new SqlCommand("SET XACT_ABORT ON", c, t)) await setup.ExecuteNonQueryAsync(cancellationToken);
-            // Match the root-before-journal lock order of school mutations. No school fact is updated.
-            using (var exists = new SqlCommand("SELECT 1 FROM verification.SchoolVerification WITH(HOLDLOCK) WHERE PeriodId=@period AND SchoolId=@school", c, t))
-            {
-                Scope(exists, school);
-                if (await exists.ExecuteScalarAsync(cancellationToken) is null) return new SignatureUploadPrepareResult(SignatureUploadPrepareStatus.SchoolNotFound);
-            }
-            var stored = await Load(c, t, request.AttemptId, true, cancellationToken);
-            if (stored is not null)
-            {
-                if (!Matches(stored, actor, school)) return new SignatureUploadPrepareResult(SignatureUploadPrepareStatus.Conflict);
-                var recovered = Decode(stored, request.AttemptId);
-                var prior = Plan(recovered);
-                if (JsonSerializer.Serialize(prior, Json) != JsonSerializer.Serialize(request, Json))
-                    return new SignatureUploadPrepareResult(SignatureUploadPrepareStatus.Conflict);
-                return new SignatureUploadPrepareResult(SignatureUploadPrepareStatus.Existing, recovered);
-            }
-            DateTimeOffset now;
-            using (var clock = new SqlCommand("SELECT SYSUTCDATETIME()", c, t))
-                now = new(DateTime.SpecifyKind((DateTime)(await clock.ExecuteScalarAsync(cancellationToken))!, DateTimeKind.Utc));
-            var attempt = new PreparedSignatureUpload(1, request.AttemptId, request.SchoolName, request.RequirementRevision,
-                request.SummaryEtag, actor, now, request.Files.Select(x => new ReservedSignatureFile(Guid.NewGuid(), x)).ToArray());
-            var json = JsonSerializer.Serialize(attempt, Json);
-            using (var insert = new SqlCommand("""
-                INSERT verification.SignatureUploadAttempt(AttemptId,PeriodId,SchoolId,FormatVersion,ActorIssuer,ActorSubject,LegacyUserKey,
-                    RequirementRevision,FileCount,TotalBytes,PayloadHash,ManifestJson,CreatedAtUtc)
-                VALUES(@id,@period,@school,1,@issuer,@subject,@user,@revision,@count,@bytes,@hash,@json,@now)
-                """, c, t))
-            {
-                Scope(insert, school); Put(insert, "@id", SqlDbType.UniqueIdentifier, attempt.AttemptId);
-                Put(insert, "@issuer", SqlDbType.NVarChar, actor.Issuer, -1); Put(insert, "@subject", SqlDbType.UniqueIdentifier, actor.Subject);
-                Put(insert, "@user", SqlDbType.NVarChar, actor.LegacyUserKey, -1); Put(insert, "@revision", SqlDbType.BigInt, request.RequirementRevision);
-                Put(insert, "@count", SqlDbType.Int, request.Files.Count); Put(insert, "@bytes", SqlDbType.Int, request.Files.Sum(x => x.SizeBytes));
-                Put(insert, "@hash", SqlDbType.Binary, Digest(json), 32); Put(insert, "@json", SqlDbType.NVarChar, json, -1);
-                Put(insert, "@now", SqlDbType.DateTime2, now.UtcDateTime); await insert.ExecuteNonQueryAsync(cancellationToken);
-            }
+            var result = await PrepareWithinTransactionAsync(c, t, actor, request, school, cancellationToken);
             await t.CommitAsync(cancellationToken);
-            return new SignatureUploadPrepareResult(SignatureUploadPrepareStatus.Created, attempt);
+            return result;
         }, cancellationToken);
+    }
+
+    internal static async Task<SignatureUploadPrepareResult> PrepareWithinTransactionAsync(SqlConnection c, SqlTransaction t,
+        VerificationActor actor, SignatureUploadPlan request, VerificationTarget school, CancellationToken cancellationToken)
+    {
+        // Match the root-before-journal lock order of school mutations. No school fact is updated.
+        using (var exists = new SqlCommand("SELECT 1 FROM verification.SchoolVerification WITH(HOLDLOCK) WHERE PeriodId=@period AND SchoolId=@school", c, t))
+        {
+            Scope(exists, school);
+            if (await exists.ExecuteScalarAsync(cancellationToken) is null) return new SignatureUploadPrepareResult(SignatureUploadPrepareStatus.SchoolNotFound);
+        }
+        var stored = await Load(c, t, request.AttemptId, true, cancellationToken);
+        if (stored is not null)
+        {
+            if (!Matches(stored, actor, school)) return new SignatureUploadPrepareResult(SignatureUploadPrepareStatus.Conflict);
+            var recovered = Decode(stored, request.AttemptId);
+            var prior = Plan(recovered);
+            if (JsonSerializer.Serialize(prior, Json) != JsonSerializer.Serialize(request, Json))
+                return new SignatureUploadPrepareResult(SignatureUploadPrepareStatus.Conflict);
+            return new SignatureUploadPrepareResult(SignatureUploadPrepareStatus.Existing, recovered);
+        }
+        DateTimeOffset now;
+        using (var clock = new SqlCommand("SELECT SYSUTCDATETIME()", c, t))
+            now = new(DateTime.SpecifyKind((DateTime)(await clock.ExecuteScalarAsync(cancellationToken))!, DateTimeKind.Utc));
+        var attempt = new PreparedSignatureUpload(1, request.AttemptId, request.SchoolName, request.RequirementRevision,
+            request.SummaryEtag, actor, now, request.Files.Select(x => new ReservedSignatureFile(Guid.NewGuid(), x)).ToArray());
+        var json = JsonSerializer.Serialize(attempt, Json);
+        using (var insert = new SqlCommand("""
+            INSERT verification.SignatureUploadAttempt(AttemptId,PeriodId,SchoolId,FormatVersion,ActorIssuer,ActorSubject,LegacyUserKey,
+                RequirementRevision,FileCount,TotalBytes,PayloadHash,ManifestJson,CreatedAtUtc)
+            VALUES(@id,@period,@school,1,@issuer,@subject,@user,@revision,@count,@bytes,@hash,@json,@now)
+            """, c, t))
+        {
+            Scope(insert, school); Put(insert, "@id", SqlDbType.UniqueIdentifier, attempt.AttemptId);
+            Put(insert, "@issuer", SqlDbType.NVarChar, actor.Issuer, -1); Put(insert, "@subject", SqlDbType.UniqueIdentifier, actor.Subject);
+            Put(insert, "@user", SqlDbType.NVarChar, actor.LegacyUserKey, -1); Put(insert, "@revision", SqlDbType.BigInt, request.RequirementRevision);
+            Put(insert, "@count", SqlDbType.Int, request.Files.Count); Put(insert, "@bytes", SqlDbType.Int, request.Files.Sum(x => x.SizeBytes));
+            Put(insert, "@hash", SqlDbType.Binary, Digest(json), 32); Put(insert, "@json", SqlDbType.NVarChar, json, -1);
+            Put(insert, "@now", SqlDbType.DateTime2, now.UtcDateTime); await insert.ExecuteNonQueryAsync(cancellationToken);
+        }
+        return new SignatureUploadPrepareResult(SignatureUploadPrepareStatus.Created, attempt);
     }
 
     public async Task<PreparedSignatureUpload?> FindAsync(VerificationActor actor, string schoolName, Guid attemptId, CancellationToken cancellationToken)

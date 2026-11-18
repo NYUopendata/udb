@@ -1,0 +1,366 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-11-0007",
+  "recorded_at": "2026-11-18T14:50:29.704303+00:00",
+  "evidence_level": "INTERNAL_REQUEST_BINDING_REAL_ISOLATED_SQL_AND_PARTIAL_FILE_RECOVERY",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/signature-request-binding.md",
+      "sha256": "a2f76c007dc7bc3f9423e79c0af6865771bdcb2dcb9b036be6e04ee74a20f36b"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Persistence/SignatureUploadRequests.cs",
+      "sha256": "59c55af4d58b8c94f6e9066a259f65864a9fe77c6f012f9a5e29002ef9f9eeef"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureUploadRequestJournal.cs",
+      "sha256": "ad18a1ff0d1579cfa87b89f2c676498dd2c4f520c694f552ad77611cfa4becf2"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureUploadJournal.cs",
+      "sha256": "7b36af6d0a74c564c6dd2ee8cd587fa3caacdeffad7ca9b938c9a71af07c3d19"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.RequestBinding.cs",
+      "sha256": "48be3756deecd6a76fae101fba6795b763156a2a259d7de1d74accf7d698bd6a"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+      "sha256": "8559e1b534b6edf94b0aa51eaea87c27aecf732940dc928c37a0402d3dbefea2"
+    },
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0007/SignatureUploadJournalTests.RequestBinding.cs",
+      "sha256": "f5452a051c9f5b38168c1f981315a017350682c1fcf5ac9a27b32300c993330e"
+    },
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0007/README.md",
+      "sha256": "808c2ee8c5d1d3f9ffcbbe94a5223e3f05325953f972b523a156e0d380f9bc58"
+    }
+  ],
+  "behavior_red": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 python3 /tmp/verification-wi11-0007-filtered-sql.py --results-directory /tmp/verification-wi11-0007-red",
+    "runner_source": "# Retain the repository's container/target/credential guards; only narrow the test selection.\nimport importlib.util,subprocess\nfrom pathlib import Path\np=Path('src/verification/tools/run_sql_tests.py').resolve()\nspec=importlib.util.spec_from_file_location('guarded_sql_runner',p);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)\nrun=subprocess.run\ndef filtered(args,**kwargs):\n if args[:2]==['dotnet','test']:args=args+['--filter','FullyQualifiedName~SignatureUploadJournalTests.RequestBinding_']\n return run(args,**kwargs)\nm.subprocess.run=filtered\nraise SystemExit(m.main())\n",
+    "baseline": "Request journal stub always returns Conflict; all six cases fail on behavior assertions after successful compilation.",
+    "exit_code": 1,
+    "counters": {
+      "total": 6,
+      "executed": 6,
+      "passed": 0,
+      "failed": 6,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.SignatureUploadJournalTests.RequestBinding_scope_includes_issuer_subject_school_and_absent_id_does_not_promise_replay",
+        "outcome": "Failed",
+        "error": "Assert.All() Failure: 6 out of 6 items in the collection did not pass.\n[0]: Item:  SignatureUploadPrepareResult { Status = Conflict, Attempt =  }\n     Error: Assert.Equal() Failure: Values differ\n            Expected: Created\n            Actual:   Conflict\n[1]: Item:  SignatureUploadPrepareResult { Status = Conflict, Attempt =  }\n     Error: Assert.Equal() Failure: Values differ\n            Expected: Created\n            Actual:   Conflict\n[2]: Item:  SignatureUploadPrepareResult { Status = Conflict, Attempt =  }\n     Error: Assert.Equal() Failure: Values differ\n            Expected: Created\n            Actual:   Conflict\n[3]: Item:  SignatureUploadPrepareResult { Status = Conflict, Attempt =  }\n     Error: Assert.Equal() Failure: Values differ\n            Expected: Created\n            Actual:   Conflict\n[4]: Item:  SignatureUploadPrepareResult { Status = Conflict, Attempt =  }\n     Error: Assert.Equal() Failure: Values differ\n            Expected: Created\n            Actual:   Conflict\n[5]: Item:  SignatureUploadPrepareResult { Status = Conflict, Attempt =  }\n     Error: Assert.Equal() Failure: Values differ\n            Expected: Created\n            Actual:   Conflict"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SignatureUploadJournalTests.RequestBinding_concurrent_requests_and_partial_file_retry_recover_one_committed_manifest",
+        "outcome": "Failed",
+        "error": "Assert.Single() Failure: The collection did not contain any matching items\nExpected:   (predicate expression)\nCollection: [SignatureUploadPrepareResult { Status = Conflict, Attempt =  }, SignatureUploadPrepareResult { Status = Conflict, Attempt =  }]"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SignatureUploadJournalTests.RequestBinding_invalid_id_and_missing_school_leave_no_reservation",
+        "outcome": "Failed",
+        "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.ArgumentException)"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SignatureUploadJournalTests.RequestBinding_changed_semantic_payload_cannot_replace_the_reserved_group",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   Conflict"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SignatureUploadJournalTests.RequestBinding_expired_but_retained_mapping_still_resumes_and_corrupt_receipt_cannot_create_another_group",
+        "outcome": "Failed",
+        "error": "Assert.Equal() Failure: Values differ\nExpected: Created\nActual:   Conflict"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SignatureUploadJournalTests.RequestBinding_insert_failure_rolls_back_both_binding_and_manifest_then_retry_succeeds",
+        "outcome": "Failed",
+        "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(Microsoft.Data.SqlClient.SqlException)"
+      }
+    ]
+  },
+  "focused_green": {
+    "exit_code": 0,
+    "counters": {
+      "total": 6,
+      "executed": 6,
+      "passed": 6,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.SignatureUploadJournalTests.RequestBinding_invalid_id_and_missing_school_leave_no_reservation",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SignatureUploadJournalTests.RequestBinding_scope_includes_issuer_subject_school_and_absent_id_does_not_promise_replay",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SignatureUploadJournalTests.RequestBinding_changed_semantic_payload_cannot_replace_the_reserved_group",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SignatureUploadJournalTests.RequestBinding_insert_failure_rolls_back_both_binding_and_manifest_then_retry_succeeds",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SignatureUploadJournalTests.RequestBinding_expired_but_retained_mapping_still_resumes_and_corrupt_receipt_cannot_create_another_group",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SignatureUploadJournalTests.RequestBinding_concurrent_requests_and_partial_file_retry_recover_one_committed_manifest",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ]
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "general_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --no-build --nologo --logger \"trx;LogFileName=api.trx\" --results-directory /tmp/verification-wi11-0007-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 1914,
+      "executed": 1914,
+      "passed": 1914,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "case_set_unchanged": true
+  },
+  "sql_green": {
+    "command": "VERIFICATION_HTTP_PROCESS_EVIDENCE_DIR=/tmp/verification-wi11-0007-http-process-green VERIFICATION_PROCESS_EVIDENCE_DIR=/tmp/verification-wi11-0007-process-green DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi11-0007-sql-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 915,
+      "executed": 915,
+      "passed": 915,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.SignatureUploadJournalTests.RequestBinding_invalid_id_and_missing_school_leave_no_reservation",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SignatureUploadJournalTests.RequestBinding_insert_failure_rolls_back_both_binding_and_manifest_then_retry_succeeds",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SignatureUploadJournalTests.RequestBinding_changed_semantic_payload_cannot_replace_the_reserved_group",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SignatureUploadJournalTests.RequestBinding_expired_but_retained_mapping_still_resumes_and_corrupt_receipt_cannot_create_another_group",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SignatureUploadJournalTests.RequestBinding_scope_includes_issuer_subject_school_and_absent_id_does_not_promise_replay",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SignatureUploadJournalTests.RequestBinding_concurrent_requests_and_partial_file_retry_recover_one_committed_manifest",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ],
+    "previous_case_set_unchanged": true,
+    "existing_fixture_changes": "Scoped binding cleanup added to shared private fixture; all original tests and assertions unchanged."
+  },
+  "process_regression": {
+    "http_records": 25,
+    "http_deliberate_kills": 9,
+    "application_records": 20,
+    "application_deliberate_kills": 8,
+    "cleanup_kills": 0,
+    "remaining_processes": 0,
+    "scope": "Existing batch regression, not new signature kill evidence."
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "AuditEvent": 0,
+      "BatchRespondItem": 0,
+      "BatchRespondOperation": 0,
+      "CheckResponseHistory": 0,
+      "IdempotencyRecord": 0,
+      "PeriodSchoolRoster": 0,
+      "PeriodSchoolRosterMember": 0,
+      "PeriodSchoolRosterRevision": 0,
+      "ReportCheck": 0,
+      "ReportConfig": 0,
+      "SchemaMigration": 11,
+      "SchoolApplicabilityMember": 0,
+      "SchoolApplicabilityRevision": 0,
+      "SchoolSignatureEvidence": 0,
+      "SchoolVerification": 0,
+      "SignatureSubmission": 0,
+      "SignatureUploadAttempt": 0,
+      "VerificationStage": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      },
+      {
+        "version": 5,
+        "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+        "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+      },
+      {
+        "version": 6,
+        "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+        "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+      },
+      {
+        "version": 7,
+        "script_sha256": "E6E066BC86C013C9FF0205733B381CC34A9AF5FBA9D537B18056F09A5992CFCB",
+        "schema_sha256": "9337E5FA8B9DEDDB20EFA64FA484E8943D987A2E4ABBE04FB93D494571356390"
+      },
+      {
+        "version": 8,
+        "script_sha256": "F55EE80067ACBA43E48B709ECF6E7054101BC4D2CD74CDDDB6EAAD8EB1BD902A",
+        "schema_sha256": "2044DA4D64D7237035B0BD1CE0B6CA786DCAB504140E7AFDBD929E90B2149CB0"
+      },
+      {
+        "version": 9,
+        "script_sha256": "33F37E5A2C1C39C07C6869453B17D7801ED1BB19E000887DE3680E7A64A1D9F8",
+        "schema_sha256": "3C62243DF072CA6C5D54D0FD553D066D98EE5902A2DAFB9B0180182DFF8BB66A"
+      },
+      {
+        "version": 10,
+        "script_sha256": "300F1AEA274C4E1A115049BDF27C9352BBC0B6E7479677D62E5B09DA9CF18F2F",
+        "schema_sha256": "E891828E230687E950EB4A4835E26C326B90BD5A2D0CE8EA5952067E5B22789C"
+      },
+      {
+        "version": 11,
+        "script_sha256": "2E40E1F786B5EF25169A2DD8F5CCD54A92A76E02BD6E7DA8C00FE6935767D86A",
+        "schema_sha256": "B9EF0E592C9243F248FD23A606F42CA32CD960F5CF38CD9D513FB2234B7F8F87"
+      }
+    ]
+  },
+  "test_problem_archive": {
+    "status": "PASS",
+    "original_files": 3,
+    "issues": 13,
+    "methods": 9,
+    "patches": 2,
+    "source_commit": "2f7b9e012f521818b744ea7e19c3ca339f7b61e3",
+    "verification_scope": "archive integrity and reconstruction; not historical test execution"
+  },
+  "new_test_development_issue": {
+    "kind": "CS0111_DUPLICATE_PARTIAL_CLASS_HELPER",
+    "not_product_behavior_red": true,
+    "source": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0007/SignatureUploadJournalTests.RequestBinding.cs",
+    "sha256": "f5452a051c9f5b38168c1f981315a017350682c1fcf5ac9a27b32300c993330e",
+    "diagnosis": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0007/README.md",
+    "correction": "Rename only new helper Request(Fixture) and its calls to BindingRequest; all test cases/assertions preserved."
+  },
+  "documents": {
+    "specification_hashes": 9,
+    "local_links": 6,
+    "specification_changed": false
+  },
+  "limitations": [
+    "Internal request-to-attempt reservation only; full upload application, DI and HTTP not delivered in this round. Binding is not a successful submission receipt.",
+    "Caller must authorize current UploadSignature permission and derive metadata from owned actual bytes; this persistence port does not replace authorization/eligibility checks.",
+    "Configured minimum guarantee duration is required. Retained expired mappings are reused; no cleanup/retention policy or fixed24hour default is introduced. Future cleanup must reconcile attempts/files/receipts.",
+    "Real guarded container SQL and private local files with synthetic identities/data; no formal IdentityServer/storage evidence or new signature process-kill/HTTP lost-response validation.",
+    "Historical read permission/retention, post-upload WI12 policy, formal AC03/09/23 and independent review remain incomplete; WI11 PARTIAL."
+  ],
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_database_accessed": false,
+  "container_database_accessed": true,
+  "push_performed": false
+}
