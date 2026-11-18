@@ -1,0 +1,435 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-07-0032",
+  "recorded_at": "2026-11-18T06:03:31.833246+00:00",
+  "evidence_level": "ISOLATED_SQL_UPDATE_ATOMICITY_AND_TIME_PROJECTION_WITH_SYNTHETIC_ACTOR_PLUS_EXISTING_HTTP_REGRESSION",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/report-config-update.md",
+      "sha256": "44338508fa39075680b3914b8c10c4305240a9665fb7e669331740c8dd10260a"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Persistence/ReportConfiguration.cs",
+      "sha256": "ea876fd178771b2cc52d81195e3ee817adfc1e1f5dd2c744ad2e39b199897ac2"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportConfigUpdateRepository.cs",
+      "sha256": "393d97d51bafb33470eb15bdb04641c6c77cf8610b3cc0493036882f4bb40530"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportConfigRepository.cs",
+      "sha256": "e24b3fccb4ed490e2cff9353fdd85664df00e0a01211fd8f907369dd4089cbd6"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportConfigCreationRepository.cs",
+      "sha256": "afed23ef43716822c4a0a42dfe0f2db797edc5125365c2d4bc0fc4aaa63288fa"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlConfigurationListRepository.cs",
+      "sha256": "c94efea080a6fe46d3ae73f47e6ff3257ef9e331be9dd398fed3d050f0927e69"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportCheckReadRepository.cs",
+      "sha256": "c8a6aba9a50084a1e86348f5ddb54d6c7b1fc2de9259d437b163dc436cc2e771"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Controllers/ReportConfigsController.cs",
+      "sha256": "c14cf48c5c13947b62c596846f42fbb3d5a4e513f65e9b4bb68b115def5e217b"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigUpdateSqlTests.cs",
+      "sha256": "c71d4f8dee94fac3b2bd8d30ecafb021947406caf9670852df4f0b9b4a272b48"
+    }
+  ],
+  "document_checks": {
+    "result": "PASS",
+    "bound_specification_hashes": 8,
+    "local_markdown_links": 6,
+    "work_items_and_dependencies_unchanged": true,
+    "schema_v1_to_v7_unchanged": true,
+    "openapi_document_validation": "PASS_DOCUMENT_ONLY"
+  },
+  "sql_red": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0032-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 467,
+      "executed": 467,
+      "passed": 432,
+      "failed": 35,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "reason": "34 new cases fail from Update repository NotImplementedException; one fails from missing persisted Create update time; existing432 pass."
+  },
+  "intermediate_failure": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0032-sql-green",
+    "exit_code": 1,
+    "counters": {
+      "total": 467,
+      "executed": 467,
+      "passed": 466,
+      "failed": 1,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "failed_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Mutation_or_audit_fault_rolls_back_version_time_and_audit_then_retry_succeeds(fault: \"audit\")",
+        "outcome": "Failed",
+        "error": "Microsoft.Data.SqlClient.SqlException : Incorrect syntax near the keyword 'TRIGGER'."
+      }
+    ],
+    "resolution": "Only bind used SQL parameters in fixture so CREATE TRIGGER remains standalone DDL; then rerun the full SQL suite. Added an observed post-UPDATE cancellation test."
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "api_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --no-build --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi07-0032-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 1067,
+      "executed": 1067,
+      "passed": 1067,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "scope": "Existing Application and HTTP regression; no new PATCH endpoint."
+  },
+  "sql_green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0032-sql-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 468,
+      "executed": 468,
+      "passed": 468,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Immutable_assertions_are_checked_under_lock_even_without_a_mutation(report: \"r1\", stage: \"second\", order: null)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Immutable_assertions_are_checked_under_lock_even_without_a_mutation(report: \"r1\", stage: \"second\", order: 17)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Update_changes_only_order_time_version_with_actor_audit_and_consistent_reads(stage: \"second\", closed: True, known: False)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Concurrent_same_version_writers_have_one_commit_and_one_conflict(sameValue: True)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Invalid_or_cancelled_request_is_rejected_before_opening_wrong_machine(variant: \"issuer\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Invalid_or_cancelled_request_is_rejected_before_opening_wrong_machine(variant: \"etag\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Update_changes_only_order_time_version_with_actor_audit_and_consistent_reads(stage: \"second\", closed: True, known: True)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Update_changes_only_order_time_version_with_actor_audit_and_consistent_reads(stage: \"first\", closed: False, known: False)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Invalid_or_cancelled_request_is_rejected_before_opening_wrong_machine(variant: \"name\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Noop_preserves_entire_config_version_time_and_audit(known: True, order: 5)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Mutation_or_audit_fault_rolls_back_version_time_and_audit_then_retry_succeeds(fault: \"update\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Immutable_assertions_are_checked_under_lock_even_without_a_mutation(report: \"r2\", stage: \"first\", order: 17)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Update_changes_only_order_time_version_with_actor_audit_and_consistent_reads(stage: \"second\", closed: False, known: False)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Invalid_or_cancelled_request_is_rejected_before_opening_wrong_machine(variant: \"user\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Missing_target_does_not_adopt_same_config_from_another_period(period: False)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Update_changes_only_order_time_version_with_actor_audit_and_consistent_reads(stage: \"first\", closed: True, known: True)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Cancel_or_timeout_while_waiting_for_stage_has_no_write_and_can_recover(timeout: False)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Update_changes_only_order_time_version_with_actor_audit_and_consistent_reads(stage: \"second\", closed: False, known: True)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Mutation_or_audit_fault_rolls_back_version_time_and_audit_then_retry_succeeds(fault: \"audit\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Update_changes_only_order_time_version_with_actor_audit_and_consistent_reads(stage: \"first\", closed: True, known: False)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Concurrent_same_version_writers_have_one_commit_and_one_conflict(sameValue: False)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Invalid_or_cancelled_request_is_rejected_before_opening_wrong_machine(variant: \"subject\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Create_update_close_and_reads_share_true_times_while_replays_remain_historical",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Immutable_assertions_are_checked_under_lock_even_without_a_mutation(report: \"r2\", stage: \"first\", order: null)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Invalid_or_cancelled_request_is_rejected_before_opening_wrong_machine(variant: \"report\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Update_changes_only_order_time_version_with_actor_audit_and_consistent_reads(stage: \"first\", closed: False, known: True)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Stale_etag_is_rejected_even_for_noop_or_equal_value(order: 8)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Stale_etag_is_rejected_even_for_noop_or_equal_value(order: null)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Noop_preserves_entire_config_version_time_and_audit(known: True, order: null)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Stale_etag_is_rejected_even_for_noop_or_equal_value(order: 7)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Noop_preserves_entire_config_version_time_and_audit(known: False, order: null)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Cancellation_after_observed_uncommitted_update_rolls_back_time_version_and_audit",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Invalid_or_cancelled_request_is_rejected_before_opening_wrong_machine(variant: \"stage\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Cancel_or_timeout_while_waiting_for_stage_has_no_write_and_can_recover(timeout: True)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Invalid_or_cancelled_request_is_rejected_before_opening_wrong_machine(variant: \"cancel\")",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.ReportConfigUpdateSqlTests.Missing_target_does_not_adopt_same_config_from_another_period(period: True)",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ],
+    "assertions": [
+      "Update in first/second and OPEN/CLOSED configurations, known/unknown creation metadata, past operation window changes only order/version/update time; preserves other periods and school response/membership/signature facts.",
+      "Audit stores actual actor issuer/subject/legacy user, canonical resource, before/after rowversions, JSON old/new order and the same server UTC instant.",
+      "Null or equal-value no-op preserves complete config/version/time/audit; stale ETag rejected even for no-op; immutable mismatch rejects under the same lock.",
+      "Same-version concurrent writers, even proposing equal new values, yield exactly one update/audit and one conflict.",
+      "Update constraint or audit trigger faults preserve old version/time/audit; original valid request succeeds after fault removal.",
+      "Stage lock cancellation and command timeout classify correctly, leave no writes and allow recovery.",
+      "Observe the uncommitted order through test-only READUNCOMMITTED while audit is blocked, then cancel and verify full rollback and retry.",
+      "Create/update/close and Get/List/DTO agree on persisted times; first-stage check reader agrees with setting snapshot; config conflict reads include current time.",
+      "Create and Close replays remain historical after subsequent updates; old receipt JSON omitting nullable UpdateTime remains readable.",
+      "Invalid payload/actor and pre-entry cancellation rejected before wrong-machine guard would open."
+    ]
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "AuditEvent": 0,
+      "CheckResponseHistory": 0,
+      "IdempotencyRecord": 0,
+      "PeriodSchoolRoster": 0,
+      "PeriodSchoolRosterMember": 0,
+      "PeriodSchoolRosterRevision": 0,
+      "ReportCheck": 0,
+      "ReportConfig": 0,
+      "SchemaMigration": 7,
+      "SchoolApplicabilityMember": 0,
+      "SchoolApplicabilityRevision": 0,
+      "SchoolSignatureEvidence": 0,
+      "SchoolVerification": 0,
+      "VerificationStage": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      },
+      {
+        "version": 5,
+        "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+        "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+      },
+      {
+        "version": 6,
+        "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+        "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+      },
+      {
+        "version": 7,
+        "script_sha256": "E6E066BC86C013C9FF0205733B381CC34A9AF5FBA9D537B18056F09A5992CFCB",
+        "schema_sha256": "9337E5FA8B9DEDDB20EFA64FA484E8943D987A2E4ABBE04FB93D494571356390"
+      }
+    ]
+  },
+  "limitations": [
+    "本輪完成Update SQL Repository及Create／Close／Get／List／內部設定reader與DTO的更新時間投影；Update Repository尚未註冊DI，PATCH入口仍未實作。",
+    "35項新案例在未實作Update且未接時間投影時有效RED；後續補充1項觀察未提交更新後取消的故障情境，最終新增36項。SQL468與一般1067全過，兩建置零警告錯誤。",
+    "第一次實作後SQL466過／1失敗：新fixture為CREATE TRIGGER加入無用參數導致DDL語法錯誤，未執行預定稽核故障。改為只綁定實際使用參數後重跑全套通過；更新故障以CHECK注入，稽核故障用INSERT trigger。",
+    "無變更仍檢查版本與immutable斷言，保留完整列與稽核；第一／二階段、已Close／到期／未知建立來源均可調整排序但不改作業狀態。",
+    "同交易保存排序、SQL UTC更新時點、rowversion及實際actor與排序前後值稽核；未知提交結果必須重新Get對帳，不自動重送或增加requestId/upsert。",
+    "已測stage鎖等待取消／SQL逾時與資料已UPDATE但稽核阻塞時取消的整體回復；死結與斷線分類沿用既有規則，未在本輪主動終止資料庫或連線來模擬。",
+    "Create／Close回執保持原始時間與版本，舊JSON缺UpdateTime仍可讀；DTO只有未知更新時間時才沿用既有ClosedAt/CreateTime，不回填未知資料。",
+    "本輪授權邊界沿用0030 Application驗證；SQL直接用合成actor，並非IdentityServer正式接合或PATCH端對端驗收。",
+    "正式身分／授權來源、PATCH入口、獨立複核與業務驗收NOT_RUN；WI-07維持PARTIAL。未讀寫現行DB、未push。"
+  ],
+  "report_config_update_sql_transaction": "PASS_ISOLATED_SQL",
+  "report_config_update_time_projection": "PASS_ISOLATED_SQL_AND_DTO",
+  "report_config_update_http": "NOT_RUN",
+  "formal_identityserver_and_sources": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_writes": false,
+  "push_performed": false
+}

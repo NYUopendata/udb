@@ -1,6 +1,6 @@
 # 表冊顯示設定更新用例
 
-狀態：WI-07-0031 candidate。已完成 UpdateReportConfig Application、管理能力及原子儲存契約；本輪新增 schema v7 與隔離容器升版驗證。Update SQL 交易、時間讀寫投影及 HTTP PATCH 入口仍待實作。對應 [03 API 契約](../../../external/as-is-candidates/verification/review/03-api-contract.md) 的 ReportConfig 更新；學校檢核結果、適用集合及期程變更仍是不同操作。
+狀態：WI-07-0032 candidate。已完成 UpdateReportConfig Application、管理能力、schema v7及SQL更新交易與時間讀寫投影；HTTP PATCH與DI接合仍待實作。對應 [03 API 契約](../../../external/as-is-candidates/verification/review/03-api-contract.md) 的 ReportConfig 更新；學校檢核結果、適用集合及期程變更仍是不同操作。
 
 ## 輸入與更新語意
 
@@ -34,7 +34,7 @@ ReportConfigUpdateWrite只帶canonical name、ETag、可選的新displayOrder、
 3. 確有變更才更新displayOrder、真實updateTime及版本，與伺服器actor／變更前後版本及排序值的稽核同交易提交。
 4. 保留report、section、state、Close時間與建立metadata；不增減學校分母、不改檢核結果、不使核章或解鎖自動成立。
 
-顯示排序本身不是作業開關；Application不以First／Second、OPEN／CLOSED或作業截止推定狀態變更，不引入重開或期程修改政策。這些Repository要求尚待真實SQL驗證，不以測試替身回傳成功當作交易已實作。
+顯示排序本身不是作業開關；Application不以First／Second、OPEN／CLOSED或作業截止推定狀態變更，不引入重開或期程修改政策。這些Repository要求已以隔離SQL及合成資料驗證，尚未接合PATCH產品入口或正式來源。
 
 應用程式將Updated／Unchanged映為成功，NotFound／VersionConflict保留獨立結果，immutable衝突映為InvalidRequest。成功資源必須同名、具合法綁定／state／ETag，符合要求的新值或相等斷言；不完整或錯誤Repository結果視為程式錯誤，不回假成功。
 
@@ -48,10 +48,16 @@ ReportConfigUpdateWrite只帶canonical name、ETag、可選的新displayOrder、
 
 本輪以真正隔離SQL驗證非空v6升v7、各ALTER步驟故障的全交易回滾／重試、重複Apply不變，以及非空RevertEmpty拒絕。對舊未知列修改排序不需填假建立metadata；全int32範圍仍可使用。直接SQL測試僅驗證schema可表達性，不能作為Update用例、精確授權、樂觀鎖或稽核提交驗收。
 
-後續Create、Close、Update及所有設定Get／List／內部reader須一致持久化與投影真實updateTime；不能永遠用ClosedAt或CreateTime當作最後更新時間，也不能在讀取時使用現在時間補值。Update Repository仍須完成同交易ETag／immutable檢查、無變更保留版本與時間、變更與稽核一起提交，以及並行衝突與故障回復測試，再接PATCH／DI與OpenAPI。本輪沒有產品Update寫入入口，現有讀寫仍沿用原行為；UpdatedAtUtc暫為新增但未被Repository使用的欄位。
+Create、Close及Update以同一交易取得的SQL UTC時點寫入UpdatedAtUtc；Create的建立時間與更新時間相同，Close同時保存ClosedAtUtc，後續排序更新保留建立／Close時間。Get、List、Create重複設定回傳及檢核Get／List共用的設定reader讀取同一欄位。DTO優先使用UpdateTime；舊資料未保存時才沿用既有Close／Create時間，兩者也未知時省略，不以現在時間補值。
+
+Update使用Serializable交易，按stage→config順序鎖定；交易外只定位immutable階段，交易內重新驗證綁定與ETag，再檢查report／section斷言。無變更時不UPDATE、不新增稽核、不推進時間或版本。實際變更只寫DisplayOrder與UpdatedAtUtc；稽核保存實際actor、變更前後版本、JSON排序前後值及伺服器追蹤UUID，同交易提交。沒有新增requestId重試回執或upsert。
+
+取消與SQL逾時／死結／連線失敗按既有可用性邊界回報；完整性或程式錯誤維持錯誤，不自動重送。已知成功不因晚到取消宣稱回滾；提交結果不明仍須用Get及ETag對帳。隔離測試另外觀察已更新但尚未提交的列，再於稽核阻塞時取消，驗證版本、時間與稽核一起回復。此髒讀只用於測試觀察，不用於產品查詢。
+
+Create／Close的冪等回執保持原始版本與時間；後續更新不覆寫回執。新增nullable快照欄位保留舊JSON相容性：缺少UpdateTime的舊回執仍可讀取，不捏造原始更新時間。本輪Update Repository尚未註冊到產品DI，也沒有PATCH路由；下一輪須完成HTTP遮罩binding、精確授權、錯誤映射及入口驗證。
 
 ## 證據與限制
 
 [WI-07-0030](../../../external/as-is-candidates/verification/implementation-evidence/WI-07-0030.json)記錄70項新增用例的有效RED與後續驗證：精確能力、三種管理角色／學校拒絕、遮罩省略／空／全量、顯式0與int32邊界、immutable斷言、輸出欄位忽略、非法path及ETag、儲存結果映射、取消與錯誤分類。0030輪的SQL suite僅作既有功能回歸，未驗證Update SQL或HTTP。
 
-[WI-07-0031](../../../external/as-is-candidates/verification/implementation-evidence/WI-07-0031.json) 保存schema v7的有效RED、升版／回復案例與全套回歸結果。正式身分／授權來源、Update SQL交易與HTTP更新、獨立複核及業務驗收仍NOT_RUN，WI-07維持PARTIAL。
+[WI-07-0031](../../../external/as-is-candidates/verification/implementation-evidence/WI-07-0031.json) 保存schema v7的有效RED、升版／回復案例與全套回歸結果。[WI-07-0032](../../../external/as-is-candidates/verification/implementation-evidence/WI-07-0032.json) 記錄SQL交易、完整時間投影、並行衝突與故障回復證據。正式身分／授權來源、PATCH更新入口、獨立複核及業務驗收仍NOT_RUN，WI-07維持PARTIAL。

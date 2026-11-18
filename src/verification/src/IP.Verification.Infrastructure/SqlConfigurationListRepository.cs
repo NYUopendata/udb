@@ -17,12 +17,12 @@ public sealed class SqlConfigurationListRepository(IsolatedSqlDatabase database)
                 Etag((byte[])reader[3]), reader.IsDBNull(4) ? null : Utc(reader.GetDateTime(4))), cancellationToken);
     public Task<IReadOnlyList<ReportConfigSnapshot>> ReadConfigsAsync(string parent, IReadOnlyList<string> names, CancellationToken cancellationToken)
         => Read(parent, names, false, """
-            SELECT c.ConfigId,c.ReportId,c.Stage,c.State,c.Version,c.ClosedAtUtc,c.DisplayOrder,c.CreatedAtUtc
+            SELECT c.ConfigId,c.ReportId,c.Stage,c.State,c.Version,c.ClosedAtUtc,c.DisplayOrder,c.CreatedAtUtc,c.UpdatedAtUtc
             FROM verification.ReportConfig c
             WHERE c.PeriodId=@period AND c.ConfigId IN (SELECT value COLLATE Latin1_General_100_BIN2 FROM OPENJSON(@ids))
             """, reader => new ReportConfigSnapshot(parent + "/reportConfigs/" + reader.GetString(0), reader.GetString(1), reader.GetString(2), reader.GetString(3),
                 Etag((byte[])reader[4]), reader.IsDBNull(5) ? null : Utc(reader.GetDateTime(5)), reader.IsDBNull(6) ? null : reader.GetInt32(6),
-                reader.IsDBNull(7) ? null : Utc(reader.GetDateTime(7))), cancellationToken);
+                reader.IsDBNull(7) ? null : Utc(reader.GetDateTime(7)), reader.IsDBNull(8) ? null : Utc(reader.GetDateTime(8))), cancellationToken);
 
     private async Task<IReadOnlyList<T>> Read<T>(string parent, IReadOnlyList<string> names, bool stages, string sql,
         Func<SqlDataReader, T> map, CancellationToken cancellationToken)

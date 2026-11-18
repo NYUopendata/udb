@@ -60,7 +60,7 @@ public sealed class SqlReportCheckReadRepository(IsolatedSqlDatabase database) :
     }
     internal static async Task<Dictionary<string, ReportConfigSnapshot>> Configs(SqlConnection c, SqlTransaction t, string period, CancellationToken token)
     {
-        using var cmd = new SqlCommand("SELECT ConfigId,ReportId,State,Version,ClosedAtUtc,DisplayOrder,CreatedAtUtc FROM verification.ReportConfig WHERE PeriodId=@period AND Stage='first'", c, t);
+        using var cmd = new SqlCommand("SELECT ConfigId,ReportId,State,Version,ClosedAtUtc,DisplayOrder,CreatedAtUtc,UpdatedAtUtc FROM verification.ReportConfig WHERE PeriodId=@period AND Stage='first'", c, t);
         cmd.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = period;
         var rows = new Dictionary<string, ReportConfigSnapshot>(StringComparer.Ordinal);
         await using var r = await cmd.ExecuteReaderAsync(token);
@@ -69,7 +69,7 @@ public sealed class SqlReportCheckReadRepository(IsolatedSqlDatabase database) :
             var report = r.GetString(1);
             rows.Add(report, new("verificationPeriods/" + period + "/reportConfigs/" + r.GetString(0), report, "first", r.GetString(2),
                 ETag((byte[])r[3]), r.IsDBNull(4) ? null : Utc(r.GetDateTime(4)), r.IsDBNull(5) ? null : r.GetInt32(5),
-                r.IsDBNull(6) ? null : Utc(r.GetDateTime(6))));
+                r.IsDBNull(6) ? null : Utc(r.GetDateTime(6)), r.IsDBNull(7) ? null : Utc(r.GetDateTime(7))));
         }
         return rows;
     }

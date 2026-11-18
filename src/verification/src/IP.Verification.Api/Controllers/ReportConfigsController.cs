@@ -97,7 +97,7 @@ public sealed record ReportConfigResource(string Name, string Report, string Sec
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] DateTimeOffset? CreateTime)
 {
     public static ReportConfigResource From(ReportConfigSnapshot value) => new(value.Name, "reports/" + value.ReportId,
-        value.Stage, value.State, value.ETag, value.ClosedAt ?? value.CreateTime, value.DisplayOrder, value.CreateTime);
+        value.Stage, value.State, value.ETag, value.UpdateTime ?? value.ClosedAt ?? value.CreateTime, value.DisplayOrder, value.CreateTime);
 }
 
 public sealed record CreateReportConfigBody([Required] string? Report, [Required] string? Section, [Required] int? DisplayOrder);

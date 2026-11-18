@@ -86,7 +86,7 @@ public sealed class SqlReportConfigRepository : IReportConfigRepository
         if (current.ETag != request.ETag) return new(ConfigCloseStatus.VersionConflict);
         if (current.State == "CLOSED") return new(ConfigCloseStatus.AlreadyClosed);
         byte[] after;
-        using (var update = new SqlCommand("UPDATE verification.ReportConfig SET State='CLOSED',ClosedAtUtc=@now OUTPUT INSERTED.Version WHERE PeriodId=@period AND ConfigId=@config AND Version=@before", connection, transaction))
+        using (var update = new SqlCommand("UPDATE verification.ReportConfig SET State='CLOSED',ClosedAtUtc=@now,UpdatedAtUtc=@now OUTPUT INSERTED.Version WHERE PeriodId=@period AND ConfigId=@config AND Version=@before", connection, transaction))
         {
             update.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = name.Period;
             update.Parameters.Add("@config", SqlDbType.VarChar, 63).Value = name.Config;
@@ -94,7 +94,7 @@ public sealed class SqlReportConfigRepository : IReportConfigRepository
             update.Parameters.Add("@now", SqlDbType.DateTime2).Value = now;
             after = await update.ExecuteScalarAsync(cancellationToken) as byte[] ?? throw new InvalidOperationException("Report configuration changed during persistence.");
         }
-        var response = new ClosedReportConfig(current with { State = "CLOSED", ETag = ETag(after), ClosedAt = new DateTimeOffset(now) }, actor, request.Reason);
+        var response = new ClosedReportConfig(current with { State = "CLOSED", ETag = ETag(after), ClosedAt = new DateTimeOffset(now), UpdateTime = new DateTimeOffset(now) }, actor, request.Reason);
         using (var audit = new SqlCommand("""
             INSERT verification.AuditEvent(AuditId,ActorIssuer,ActorSubject,LegacyUserKey,Operation,ResourceName,BeforeVersion,AfterVersion,Reason,RequestId,OccurredAtUtc)
                 VALUES(@audit,@issuer,@subject,@user,'CloseReportConfig',@name,@before,@after,@reason,@request,@now)
@@ -134,7 +134,7 @@ public sealed class SqlReportConfigRepository : IReportConfigRepository
     }
 
     private static byte[] Digest(string[] values) => SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(values));
-    private static byte[] ParseETag(string value)
+    internal static byte[] ParseETag(string value)
     {
         if (value is null || value.Length != 14 || value[0] != '"' || value[^1] != '"') throw new ArgumentException("A valid configuration version is required.");
         Span<byte> bytes = stackalloc byte[8];
@@ -149,9 +149,9 @@ public sealed class SqlReportConfigRepository : IReportConfigRepository
         return value!;
     }
 
-    private static async Task<ReportConfigSnapshot?> Read(SqlConnection c, SqlTransaction? t, ReportConfigName name, bool write, CancellationToken token)
+    internal static async Task<ReportConfigSnapshot?> Read(SqlConnection c, SqlTransaction? t, ReportConfigName name, bool write, CancellationToken token)
     {
-        using var command = new SqlCommand("SELECT ReportId,Stage,State,Version,ClosedAtUtc,DisplayOrder,CreatedAtUtc FROM verification.ReportConfig "
+        using var command = new SqlCommand("SELECT ReportId,Stage,State,Version,ClosedAtUtc,DisplayOrder,CreatedAtUtc,UpdatedAtUtc FROM verification.ReportConfig "
             + (write ? "WITH(XLOCK,HOLDLOCK) " : "") + "WHERE PeriodId=@period AND ConfigId=@config", c, t);
         command.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = name.Period;
         command.Parameters.Add("@config", SqlDbType.VarChar, 63).Value = name.Config;
@@ -160,7 +160,8 @@ public sealed class SqlReportConfigRepository : IReportConfigRepository
         return new(name.Name, reader.GetString(0), reader.GetString(1), reader.GetString(2), ETag((byte[])reader[3]),
             reader.IsDBNull(4) ? null : new DateTimeOffset(DateTime.SpecifyKind(reader.GetDateTime(4), DateTimeKind.Utc)),
             reader.IsDBNull(5) ? null : reader.GetInt32(5),
-            reader.IsDBNull(6) ? null : new DateTimeOffset(DateTime.SpecifyKind(reader.GetDateTime(6), DateTimeKind.Utc)));
+            reader.IsDBNull(6) ? null : new DateTimeOffset(DateTime.SpecifyKind(reader.GetDateTime(6), DateTimeKind.Utc)),
+            reader.IsDBNull(7) ? null : new DateTimeOffset(DateTime.SpecifyKind(reader.GetDateTime(7), DateTimeKind.Utc)));
     }
-    private static string ETag(byte[] bytes) => "\"" + Convert.ToBase64String(bytes) + "\"";
+    internal static string ETag(byte[] bytes) => "\"" + Convert.ToBase64String(bytes) + "\"";
 }

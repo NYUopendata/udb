@@ -56,7 +56,7 @@ public sealed class SqlReportConfigCreationRepository : IReportConfigCreationRep
             if (await stage.ExecuteScalarAsync(cancellationToken) is not DateTime value) return new(ConfigCreateStatus.StageMissing);
             close = value;
         }
-        using (var existing = new SqlCommand("SELECT TOP(1) ConfigId,ReportId,Stage,State,Version,ClosedAtUtc,DisplayOrder,CreatedAtUtc FROM verification.ReportConfig WITH(UPDLOCK,HOLDLOCK) WHERE PeriodId=@period AND (ConfigId=@config OR (Stage=@stage AND ReportId=@report)) ORDER BY CASE WHEN ConfigId=@config THEN 0 ELSE 1 END", c, t))
+        using (var existing = new SqlCommand("SELECT TOP(1) ConfigId,ReportId,Stage,State,Version,ClosedAtUtc,DisplayOrder,CreatedAtUtc,UpdatedAtUtc FROM verification.ReportConfig WITH(UPDLOCK,HOLDLOCK) WHERE PeriodId=@period AND (ConfigId=@config OR (Stage=@stage AND ReportId=@report)) ORDER BY CASE WHEN ConfigId=@config THEN 0 ELSE 1 END", c, t))
         {
             Bind(existing, name!, request);
             await using var reader = await existing.ExecuteReaderAsync(cancellationToken);
@@ -65,7 +65,8 @@ public sealed class SqlReportConfigCreationRepository : IReportConfigCreationRep
                     reader.GetString(1), reader.GetString(2), reader.GetString(3), "\"" + Convert.ToBase64String((byte[])reader[4]) + "\"",
                     reader.IsDBNull(5) ? null : new DateTimeOffset(DateTime.SpecifyKind(reader.GetDateTime(5), DateTimeKind.Utc)),
                     reader.IsDBNull(6) ? null : reader.GetInt32(6),
-                    reader.IsDBNull(7) ? null : new DateTimeOffset(DateTime.SpecifyKind(reader.GetDateTime(7), DateTimeKind.Utc))));
+                    reader.IsDBNull(7) ? null : new DateTimeOffset(DateTime.SpecifyKind(reader.GetDateTime(7), DateTimeKind.Utc)),
+                    reader.IsDBNull(8) ? null : new DateTimeOffset(DateTime.SpecifyKind(reader.GetDateTime(8), DateTimeKind.Utc))));
         }
         if (request.Section == "first")
         {
@@ -80,8 +81,8 @@ public sealed class SqlReportConfigCreationRepository : IReportConfigCreationRep
         if (now >= close) return new(ConfigCreateStatus.PeriodClosed);
         byte[] version;
         using (var insert = new SqlCommand("""
-            INSERT verification.ReportConfig(PeriodId,ConfigId,ReportId,Stage,DisplayOrder,CreatedAtUtc,CatalogRevision)
-            OUTPUT INSERTED.Version VALUES(@period,@config,@report,@stage,@order,@now,@catalog)
+            INSERT verification.ReportConfig(PeriodId,ConfigId,ReportId,Stage,DisplayOrder,CreatedAtUtc,CatalogRevision,UpdatedAtUtc)
+            OUTPUT INSERTED.Version VALUES(@period,@config,@report,@stage,@order,@now,@catalog,@now)
             """, c, t))
         {
             Bind(insert, name!, request); insert.Parameters.Add("@order", SqlDbType.Int).Value = request.DisplayOrder;
@@ -90,7 +91,7 @@ public sealed class SqlReportConfigCreationRepository : IReportConfigCreationRep
             version = (byte[])(await insert.ExecuteScalarAsync(cancellationToken))!;
         }
         var response = new ReportConfigSnapshot(request.Name, request.ReportId, request.Section, "OPEN",
-            "\"" + Convert.ToBase64String(version) + "\"", null, request.DisplayOrder, new DateTimeOffset(now));
+            "\"" + Convert.ToBase64String(version) + "\"", null, request.DisplayOrder, new DateTimeOffset(now), new DateTimeOffset(now));
         var trace = request.RequestId ?? Guid.NewGuid();
         using (var audit = new SqlCommand("""
             INSERT verification.AuditEvent(AuditId,ActorIssuer,ActorSubject,LegacyUserKey,Operation,ResourceName,BeforeVersion,AfterVersion,Reason,RequestId,OccurredAtUtc)
