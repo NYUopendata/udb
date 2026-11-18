@@ -1,0 +1,229 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-11-0002",
+  "recorded_at": "2026-11-18T13:24:56.009586+00:00",
+  "evidence_level": "REAL_ISOLATED_LOCAL_FILESYSTEM_PROVIDER",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/signature-file-storage.md",
+      "sha256": "d09a9f7b8ebe1ed78a6fe8424a9bccb6293fa611c7887e3b57b74e60c9e3ec79"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Persistence/SignatureFileStorage.cs",
+      "sha256": "260842b3073571a2634d7099465b544fea5d7931a02fe673279d28cb3aac3b6b"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/LocalSignatureFileStore.cs",
+      "sha256": "fe371f6448e90b1553a36494c21a3f18ea020096207ecae51c8a0965529ae112"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/LocalSignatureFileStoreTests.cs",
+      "sha256": "be4583e3f849cb67e153526b7645110f79298069cbf45c40252acb5ff281e777"
+    },
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0002/LocalSignatureFileStoreTests.cs",
+      "sha256": "b47f379dc38ef37ed79c45b520eea6ba44d3cec47e16789630d84b037cf103de"
+    },
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0002/README.md",
+      "sha256": "891642b09ef67220fd0ccd9b92ede1dab89ee557ff09d4c61d3a9ba22b5c42e7"
+    }
+  ],
+  "initial_compilation": {
+    "status": "FAIL_CORRECTED",
+    "valid_red": false,
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --nologo --filter FullyQualifiedName~LocalSignatureFileStoreTests --logger \"trx;LogFileName=api.trx\" --results-directory /tmp/verification-wi11-0002-red",
+    "exit_code": 1,
+    "diagnostic": "xUnit2031: Assert.Single should use its predicate overload instead of pre-filtering with Where.",
+    "source_archive": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0002/LocalSignatureFileStoreTests.cs",
+    "source_sha256": "b47f379dc38ef37ed79c45b520eea6ba44d3cec47e16789630d84b037cf103de",
+    "source_provenance": "Uncommitted new test at parent d005c0ae7110d8f53757b049d7231abfaa98026e",
+    "fix": "Same assertion semantics using Assert.Single(results, predicate). Final source also adds independently fixed SHA-256 fixture expectation.",
+    "included_in_compile_items": false
+  },
+  "behavior_red": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --nologo --filter FullyQualifiedName~LocalSignatureFileStoreTests --logger \"trx;LogFileName=api.trx\" --results-directory /tmp/verification-wi11-0002-behavior-red",
+    "exit_code": 1,
+    "baseline_source": "using IP.Verification.Application.Persistence;\nusing System.Security.Cryptography;\n\nnamespace IP.Verification.Infrastructure;\n\npublic sealed class LocalSignatureFileStore : ISignatureFileStore\n{\n    private readonly string rootDirectory;\n    public LocalSignatureFileStore(string rootDirectory)\n    { this.rootDirectory = rootDirectory; Directory.CreateDirectory(rootDirectory); }\n\n    public async Task<StoredSignatureFile> SaveAsync(Guid id, ReadOnlyMemory<byte> content, CancellationToken cancellationToken)\n    {\n        var bytes = content.ToArray();\n        await File.WriteAllBytesAsync(Path.Combine(rootDirectory, id.ToString(\"N\") + \".blob\"), bytes, cancellationToken);\n        return new(id, bytes.Length, Convert.ToHexString(SHA256.HashData(bytes)));\n    }\n\n    public async Task<byte[]?> ReadAsync(StoredSignatureFile expected, CancellationToken cancellationToken)\n    {\n        var path = Path.Combine(rootDirectory, expected.Id.ToString(\"N\") + \".blob\");\n        return File.Exists(path) ? await File.ReadAllBytesAsync(path, cancellationToken) : null;\n    }\n}\n",
+    "counters": {
+      "total": 9,
+      "executed": 9,
+      "passed": 3,
+      "failed": 6,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "cases": [
+      {
+        "name": "IP.Verification.Api.Tests.LocalSignatureFileStoreTests.Symbolic_link_cannot_redirect_a_receipt_to_another_file",
+        "outcome": "Failed",
+        "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IP.Verification.Application.Persistence.SignatureFileIntegrityException)"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.LocalSignatureFileStoreTests.Changed_length_or_same_length_corruption_is_rejected_and_not_repaired_by_retry(sameLength: False)",
+        "outcome": "Failed",
+        "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IP.Verification.Application.Persistence.SignatureFileIntegrityException)"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.LocalSignatureFileStoreTests.Changed_length_or_same_length_corruption_is_rejected_and_not_repaired_by_retry(sameLength: True)",
+        "outcome": "Failed",
+        "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IP.Verification.Application.Persistence.SignatureFileIntegrityException)"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.LocalSignatureFileStoreTests.New_instance_reads_saved_bytes_and_identical_retry_preserves_receipt",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.LocalSignatureFileStoreTests.Missing_file_is_not_a_valid_receipt",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.LocalSignatureFileStoreTests.Failed_publication_cleans_only_its_temporary_file",
+        "outcome": "Failed",
+        "error": "Assert.ThrowsAny() Failure: Exception type was not compatible\nExpected: typeof(System.IO.IOException)\nActual:   typeof(System.UnauthorizedAccessException)\n---- System.UnauthorizedAccessException : Access to the path '/tmp/verification-files-8e54b271feba4de58789e8b702bb2d69/c58281aabdf84e2985279247c32d842b.blob' is denied.\n-------- System.IO.IOException : Permission denied"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.LocalSignatureFileStoreTests.Concurrent_different_content_has_one_winner_and_never_overwrites_it",
+        "outcome": "Failed",
+        "error": "Assert.Single() Failure: The collection contained 2 matching items\nExpected:      (predicate expression)\nCollection:    [Tuple (StoredSignatureFile { Id = 2c9bf31a-3542-4d63-b132-378c11acd495, SizeBytes = 2, Sha256 = A12871FEE210FB8619291EAEA194581CBD2531E4B23759D225F6806923F63222 }, [1, 2]), Tuple (StoredSignatureFile { Id = 2c9bf31a-3542-4d63-b132-378c11acd495, SizeBytes = 2, Sha256 = 0CE3940BEBF2B22A5D2108ECF0C368A0541C7E3C45703F8540921B4EAFC82947 }, [3, 4])]\nMatch indices: 0, 1"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.LocalSignatureFileStoreTests.Conflicting_retry_cannot_replace_saved_evidence",
+        "outcome": "Failed",
+        "error": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IP.Verification.Application.Persistence.SignatureFileConflictException)"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.LocalSignatureFileStoreTests.Already_cancelled_save_does_not_publish_content",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ],
+    "interpretation": "Executable overwrite/read-without-integrity baseline; conflict, concurrent winner, corrupt length/hash, link refusal and publication error contract fail. Not the initial compilation failure."
+  },
+  "build": {
+    "command": "dotnet build src/verification/Verification.slnx --nologo",
+    "exit_code": 0,
+    "warnings": 0,
+    "errors": 0
+  },
+  "green": {
+    "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --no-build --nologo --logger \"trx;LogFileName=api.trx\" --results-directory /tmp/verification-wi11-0002-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 1903,
+      "executed": 1903,
+      "passed": 1903,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.LocalSignatureFileStoreTests.Symbolic_link_cannot_redirect_a_receipt_to_another_file",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.LocalSignatureFileStoreTests.Changed_length_or_same_length_corruption_is_rejected_and_not_repaired_by_retry(sameLength: True)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.LocalSignatureFileStoreTests.Already_cancelled_save_does_not_publish_content",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.LocalSignatureFileStoreTests.Concurrent_different_content_has_one_winner_and_never_overwrites_it",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.LocalSignatureFileStoreTests.Conflicting_retry_cannot_replace_saved_evidence",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.LocalSignatureFileStoreTests.Missing_file_is_not_a_valid_receipt",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.LocalSignatureFileStoreTests.Changed_length_or_same_length_corruption_is_rejected_and_not_repaired_by_retry(sameLength: False)",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.LocalSignatureFileStoreTests.Failed_publication_cleans_only_its_temporary_file",
+        "outcome": "Passed",
+        "error": ""
+      },
+      {
+        "name": "IP.Verification.Api.Tests.LocalSignatureFileStoreTests.New_instance_reads_saved_bytes_and_identical_retry_preserves_receipt",
+        "outcome": "Passed",
+        "error": ""
+      }
+    ],
+    "previous_case_set_unchanged": true
+  },
+  "sql_regression": {
+    "status": "NOT_RUN_THIS_ROUND",
+    "reused_ref": "external/as-is-candidates/verification/implementation-evidence/WI-10-0009.json",
+    "previous_passed": 878,
+    "reason": "No schema, SQL repository or HTTP registration changed. New provider is tested through real local filesystem IO; prior SQL evidence does not exercise it."
+  },
+  "cleanup": {
+    "fixture_directories_remaining": 0,
+    "existing_problem_archive": {
+      "status": "PASS",
+      "original_files": 3,
+      "issues": 13,
+      "methods": 9,
+      "patches": 2,
+      "source_commit": "2f7b9e012f521818b744ea7e19c3ca339f7b61e3",
+      "verification_scope": "archive integrity and reconstruction; not historical test execution"
+    },
+    "new_development_diagnostic_archive_verified": true
+  },
+  "documents": {
+    "specification_hashes": 9,
+    "local_links": 3,
+    "specification_changed": false
+  },
+  "limitations": [
+    "Internal single-file provider only; no production registration, HTTP upload, group commit, metadata transaction or school lock is added.",
+    "Application must bind server-generated ids to a durable attempt journal; retry after uncertain response reuses identity/content. That journal and group compensation remain to be implemented.",
+    "Real temporary local filesystem was exercised; a new provider instance is not an OS/process restart or power-loss durability test.",
+    "Private operator-controlled storage root is required; same-OS-identity malicious path replacement and production filesystem/backup guarantees are not proven.",
+    "Temporary cleanup failure carries an opaque id but its durable repair journal integration and process-crash orphan recovery are not tested or implemented.",
+    "Historical read authorization/retention remain pending Q05; X05 formal storage acceptance, AC03/09/23 and independent review NOT_RUN.",
+    "Default evidence verifier remains unconfigured; adding a file provider does not authorize a school or turn its progress green."
+  ],
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_database_accessed": false,
+  "container_database_accessed": false,
+  "push_performed": false
+}

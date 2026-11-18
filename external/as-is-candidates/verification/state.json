@@ -2,7 +2,7 @@
   "schema_version": "verification.goal-state.v1",
   "state_revision": 46,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T13:15:57.728215+00:00",
+  "updated_at": "2026-11-18T13:24:56.009586+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -538,14 +538,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-11-0001",
+    "active_round_id": "WI-11-0002",
     "active_work_item_id": "WI-11",
     "next_work_item_id": "WI-11",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "IMPLEMENT_SIGNATURE_STORAGE_BOUNDARY",
+      "kind": "IMPLEMENT_SIGNATURE_UPLOAD_JOURNAL_AND_GROUP_COORDINATION",
       "target": "WI-11",
-      "description": "接續WI-11整組不可變檔案保存、讀回校驗與故障補償；消費已確認5檔／4194394 bytes及WI-10全校快照門檻。先完成隔離儲存及重送對帳，不新增格式白名單；Q05歷史保留／讀權與X05正式儲存驗收仍保留待辦。"
+      "description": "接續WI-11上傳嘗試日誌與整組保存協調：在寫檔前持久綁定伺服器識別／內容manifest，第二檔失敗不提交有效核章；不確定提交先對帳，再決定暫存／未提交物件清理。沿用WI-10全校快照與Q05限制，歷史保留／讀權及X05正式驗收仍待補。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -1431,7 +1431,8 @@
       "acceptance": {
         "status": "PARTIAL",
         "evidence_refs": [
-          "external/as-is-candidates/verification/implementation-evidence/WI-11-0001.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0001.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0002.json"
         ],
         "review_refs": []
       },
@@ -1447,7 +1448,8 @@
         ]
       },
       "round_ids": [
-        "WI-11-0001"
+        "WI-11-0001",
+        "WI-11-0002"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -25252,7 +25254,7 @@
       "kind": "IMPLEMENTATION",
       "work_item_id": "WI-11",
       "started_at": "2026-11-18T13:12:44.968770+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-18T13:18:42.381813+00:00",
       "start_head": "2080eb42994f712b36fc3f162c1bc3a1aeda780c",
       "work_outcome": "COMPLETED",
       "summary": "依使用者指示回填legacy核章限制：最多5檔，每檔與整組4194394 bytes，無格式白名單；實作內容長度驗證並拒絕空證據，修正整組漏算。有效RED與一般回歸通過；未接上HTTP／儲存／鎖定。",
@@ -25381,8 +25383,8 @@
           "src/verification/src/IP.Verification.Application/SignatureUploadLimits.cs",
           "src/verification/tests/IP.Verification.Api.Tests/SignatureUploadLimitsTests.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "d005c0ae7110d8f53757b049d7231abfaa98026e",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/state.json",
@@ -25446,12 +25448,222 @@
           "sha256": "8906534656891367e9031495081b1f16bc0221a948405edcd949c6a8a6415de5"
         }
       ]
+    },
+    {
+      "round_id": "WI-11-0002",
+      "kind": "IMPLEMENTATION",
+      "work_item_id": "WI-11",
+      "started_at": "2026-11-18T13:18:42.381813+00:00",
+      "finished_at": null,
+      "start_head": "d005c0ae7110d8f53757b049d7231abfaa98026e",
+      "work_outcome": "COMPLETED",
+      "summary": "完成不可變單檔儲存介面與隔離本機供應者：實際讀回校驗、相同內容重送、不同內容衝突、損毀／缺檔拒絕與暫存清理。行為RED與一般回歸通過；保留首次編譯診斷原碼。整組提交／DB鎖定尚未實作。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-10"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-10-0009.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0001.json"
+        ],
+        "allowed_actions": [
+          "以已確認大小限制建立內部單檔儲存原語，供後續整組協調消費；在暫存目錄進行真實檔案IO驗證"
+        ],
+        "blocked_actions": [
+          "未核定歷史讀權／保留政策；不註冊正式供應者、不把本機測試當X05正式儲存驗收"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "d005c0ae7110d8f53757b049d7231abfaa98026e"
+        },
+        {
+          "id": "initial-compilation-diagnostic",
+          "status": "FAIL_CORRECTED",
+          "details": {
+            "status": "FAIL_CORRECTED",
+            "valid_red": false,
+            "command": "DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet test src/verification/Verification.slnx --nologo --filter FullyQualifiedName~LocalSignatureFileStoreTests --logger \"trx;LogFileName=api.trx\" --results-directory /tmp/verification-wi11-0002-red",
+            "exit_code": 1,
+            "diagnostic": "xUnit2031: Assert.Single should use its predicate overload instead of pre-filtering with Where.",
+            "source_archive": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0002/LocalSignatureFileStoreTests.cs",
+            "source_sha256": "b47f379dc38ef37ed79c45b520eea6ba44d3cec47e16789630d84b037cf103de",
+            "source_provenance": "Uncommitted new test at parent d005c0ae7110d8f53757b049d7231abfaa98026e",
+            "fix": "Same assertion semantics using Assert.Single(results, predicate). Final source also adds independently fixed SHA-256 fixture expectation.",
+            "included_in_compile_items": false
+          }
+        },
+        {
+          "id": "filesystem-behavior-red",
+          "status": "EXPECTED_FAILURE",
+          "details": {
+            "total": 9,
+            "executed": 9,
+            "passed": 3,
+            "failed": 6,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "general-build",
+          "status": "PASS",
+          "details": {
+            "command": "dotnet build src/verification/Verification.slnx --nologo",
+            "exit_code": 0,
+            "warnings": 0,
+            "errors": 0
+          }
+        },
+        {
+          "id": "general-regression-and-real-filesystem",
+          "status": "PASS",
+          "details": {
+            "total": 1903,
+            "executed": 1903,
+            "passed": 1903,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "specification-links-and-preserved-test-sources",
+          "status": "PASS",
+          "details": {
+            "specification_hashes": 9,
+            "local_links": 3,
+            "specification_changed": false
+          }
+        },
+        {
+          "id": "sql-regression",
+          "status": "NOT_RUN",
+          "details": {
+            "status": "NOT_RUN_THIS_ROUND",
+            "reused_ref": "external/as-is-candidates/verification/implementation-evidence/WI-10-0009.json",
+            "previous_passed": 878,
+            "reason": "No schema, SQL repository or HTTP registration changed. New provider is tested through real local filesystem IO; prior SQL evidence does not exercise it."
+          }
+        },
+        {
+          "id": "formal-storage-group-lock-independent-acceptance",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-11-0002",
+        "expected_parent": "d005c0ae7110d8f53757b049d7231abfaa98026e",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0002.json",
+          "src/verification/contracts/signature-file-storage.md",
+          "src/verification/src/IP.Verification.Application/Persistence/SignatureFileStorage.cs",
+          "src/verification/src/IP.Verification.Infrastructure/LocalSignatureFileStore.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/LocalSignatureFileStoreTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0002/LocalSignatureFileStoreTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0002/README.md"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-11-0002.json",
+        "src/verification/contracts/signature-file-storage.md",
+        "src/verification/src/IP.Verification.Application/Persistence/SignatureFileStorage.cs",
+        "src/verification/src/IP.Verification.Infrastructure/LocalSignatureFileStore.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/LocalSignatureFileStoreTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0002/LocalSignatureFileStoreTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0002/README.md"
+      ],
+      "previous_goal_turn_classification": "PROGRESS_AUTHORITATIVE_STATE_CHANGED",
+      "pending_clarifications": [
+        {
+          "id": "Q05-UPLOAD-FORMAT-AND-LIMITS",
+          "status": "RESOLVED_BY_USER_AND_LEGACY",
+          "answer": "舊有程式有，去查看，跟舊有的一樣",
+          "source": "call_be4fa1eda77b4edfb5aa29a7f05a78b2 item 0",
+          "evidence_ref": "external/as-is-candidates/verification/review/decisions-signature-upload.md"
+        },
+        {
+          "id": "Q05-RETENTION-AND-READ-SCOPE",
+          "status": "ASKED_AWAITING_REPLY",
+          "question": "核章歷史檔保留期限，以及可下載角色與各角色學校範圍為何？",
+          "blocks": "歷史讀取與保留處置；不阻擋數量／容量驗證及隔離儲存協調。"
+        }
+      ],
+      "work_finished_at": "2026-11-18T13:24:56.009586+00:00",
+      "remaining_work": [
+        "Internal single-file provider only; no production registration, HTTP upload, group commit, metadata transaction or school lock is added.",
+        "Application must bind server-generated ids to a durable attempt journal; retry after uncertain response reuses identity/content. That journal and group compensation remain to be implemented.",
+        "Real temporary local filesystem was exercised; a new provider instance is not an OS/process restart or power-loss durability test.",
+        "Private operator-controlled storage root is required; same-OS-identity malicious path replacement and production filesystem/backup guarantees are not proven.",
+        "Temporary cleanup failure carries an opaque id but its durable repair journal integration and process-crash orphan recovery are not tested or implemented.",
+        "Historical read authorization/retention remain pending Q05; X05 formal storage acceptance, AC03/09/23 and independent review NOT_RUN.",
+        "Default evidence verifier remains unconfigured; adding a file provider does not authorize a school or turn its progress green."
+      ],
+      "next_action": "接續WI-11上傳嘗試日誌與整組保存協調：在寫檔前持久綁定伺服器識別／內容manifest，第二檔失敗不提交有效核章；不確定提交先對帳，再決定暫存／未提交物件清理。沿用WI-10全校快照與Q05限制，歷史保留／讀權及X05正式驗收仍待補。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-11-0002.json",
+          "sha256": "9eb3e74c74e1a5edd08141dd3e9301a0ff9c0e36a2a4b3dcf647e4c2b2453d43"
+        },
+        {
+          "path": "src/verification/contracts/signature-file-storage.md",
+          "sha256": "d09a9f7b8ebe1ed78a6fe8424a9bccb6293fa611c7887e3b57b74e60c9e3ec79"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/Persistence/SignatureFileStorage.cs",
+          "sha256": "260842b3073571a2634d7099465b544fea5d7931a02fe673279d28cb3aac3b6b"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/LocalSignatureFileStore.cs",
+          "sha256": "fe371f6448e90b1553a36494c21a3f18ea020096207ecae51c8a0965529ae112"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/LocalSignatureFileStoreTests.cs",
+          "sha256": "be4583e3f849cb67e153526b7645110f79298069cbf45c40252acb5ff281e777"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0002/LocalSignatureFileStoreTests.cs",
+          "sha256": "b47f379dc38ef37ed79c45b520eea6ba44d3cec47e16789630d84b037cf103de"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0002/README.md",
+          "sha256": "891642b09ef67220fd0ccd9b92ede1dab89ee557ff09d4c61d3a9ba22b5c42e7"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "2080eb42994f712b36fc3f162c1bc3a1aeda780c",
+    "sha": "d005c0ae7110d8f53757b049d7231abfaa98026e",
     "kind": "round",
-    "round_id": "WI-10-0009"
+    "round_id": "WI-11-0001"
   },
   "completion": {
     "goal_complete": false,
