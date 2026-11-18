@@ -78,6 +78,16 @@ internal static class PersistenceRegistration
             return options.Mode == "Unconfigured" ? new UnconfiguredReportCheckReadRepository()
                 : new SqlReportCheckReadRepository(new(options.ConnectionString, options.ExpectedMachine));
         });
+        services.TryAddScoped<IReportGroupOrderingSource, UnconfiguredReportGroupOrderingSource>();
+        services.TryAddScoped<IReportCheckListRepository>(provider =>
+        {
+            var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
+            var progress = provider.GetRequiredService<IOptions<SchoolProgressOptions>>().Value;
+            return options.Mode == "Unconfigured" || progress.Mode == "Unconfigured" ? new UnconfiguredReportCheckListRepository()
+                : new SqlReportCheckListRepository(new(options.ConnectionString, options.ExpectedMachine),
+                    provider.GetRequiredService<IReportGroupOrderingSource>(),
+                    new(TimeSpan.FromSeconds(progress.MaximumSnapshotAgeSeconds)), provider.GetRequiredService<TimeProvider>());
+        });
         services.TryAddScoped<IInitialSchoolAssignmentRepository>(provider =>
         {
             var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
@@ -151,5 +161,11 @@ internal sealed class UnconfiguredInitialSchoolAssignmentRepository : IInitialSc
 internal sealed class UnconfiguredReportCheckReadRepository : IReportCheckReadRepository
 {
     public Task<ReportCheckReadSnapshot?> ReadAsync(string name, CancellationToken cancellationToken)
+        => throw new VerificationPersistenceUnavailableException();
+}
+
+internal sealed class UnconfiguredReportCheckListRepository : IReportCheckListRepository
+{
+    public Task<ReportCheckListSnapshot?> ReadAsync(string parent, IReadOnlyList<string> names, CancellationToken cancellationToken)
         => throw new VerificationPersistenceUnavailableException();
 }

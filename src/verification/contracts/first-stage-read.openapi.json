@@ -2,8 +2,8 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Verification first-stage read contract (candidate)",
-    "version": "0.4.0",
-    "description": "Candidate contract. GetSchoolVerification, ListSchoolVerifications and GetReportCheck are implemented with explicit freshness/pagination configuration and guarded isolated SQL. Formal providers and acceptance remain pending. ListReportChecks is not yet implemented."
+    "version": "0.5.0",
+    "description": "Candidate contract. Get/ListSchoolVerifications and Get/ListReportChecks use explicit freshness/pagination configuration and guarded isolated SQL. Identity, access and catalog providers and formal acceptance remain pending."
   },
   "security": [
     {
@@ -343,16 +343,16 @@
             "$ref": "#/components/parameters/school"
           },
           {
-            "$ref": "#/components/parameters/pageSize"
+            "$ref": "#/components/parameters/checkListPageSize"
           },
           {
             "$ref": "#/components/parameters/pageToken"
           },
           {
-            "$ref": "#/components/parameters/filter"
+            "$ref": "#/components/parameters/checkListFilter"
           },
           {
-            "$ref": "#/components/parameters/orderBy"
+            "$ref": "#/components/parameters/checkListOrderBy"
           }
         ],
         "responses": {
@@ -364,14 +364,34 @@
                   "$ref": "#/components/schemas/ListReportChecksResponse"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
             }
           },
           "400": {
-            "description": "INVALID_ARGUMENT",
+            "description": "REQUEST_INVALID: malformed, duplicate or unknown query; invalid canonical parent; invalid/expired cursor or changed actor/scope/query/current membership/ordering.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
                 }
               }
             }
@@ -384,6 +404,16 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
             }
           },
           "403": {
@@ -394,14 +424,34 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
             }
           },
           "404": {
-            "description": "NOT_FOUND",
+            "description": "RESOURCE_NOT_FOUND: authorized, known physical school-period absence only. Unknown current membership is503, not404.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
                 }
               }
             }
@@ -414,21 +464,47 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
             }
           },
           "503": {
-            "description": "UNAVAILABLE",
+            "description": "IDENTITY_UNAVAILABLE, ACCESS_SOURCE_UNAVAILABLE, REPORT_CHECK_UNAVAILABLE, PERSISTENCE_UNAVAILABLE or REPORT_CHECK_DATA_UNAVAILABLE; no partial rows or inferred empty collection.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
             }
           }
         },
-        "x-authorization": "Validate IdentityServer token and active session, then actor capability and school/period/report scope before resource existence. Never infer permission from name syntax.",
-        "x-implementation-status": "NOT_IMPLEMENTED"
+        "x-authorization": "Validate IdentityServer token and active session; require exact school-period ListReportChecks capability and intersect same-school same-period ReadReportCheck grants. Reauthorize after repository lookup including known absence. Token is not authorization. Personal scope follows project policy, differing from AIP-132 general same-collection guidance.",
+        "x-implementation-status": "IMPLEMENTED_CANDIDATE",
+        "description": "List the current authorized first-stage report checks for the canonical school parent. Only pageSize, pageToken, filter and orderBy query fields are accepted; duplicate or unknown fields return400 after authorization. No body binding. Requires VerificationProgress and VerificationLists Enabled with explicit positive policy/key values. Complete current membership is validated independently of personal read scope before filtering/paging. Each page rereads current facts; no fixed historical snapshot across pages. Group order comes from a versioned server catalog and report order from captured ReportConfig.displayOrder; unknown sources return503. Known empty applicability or empty authorized intersection returns an empty list only with complete source evidence.",
+        "x-reference-sources": [
+          "https://google.aip.dev/132",
+          "https://google.aip.dev/158"
+        ],
+        "x-reference-access-date": "2026-11-18"
       }
     },
     "/v1/verificationPeriods/{period}/schoolVerifications/{school}/reportChecks/{check}": {
@@ -701,6 +777,34 @@
           "type": "string"
         },
         "description": "Default statisticalCode,name. Allowed: statisticalCode; statisticalCode,name; statisticalCode desc; statisticalCode desc,name; name; name desc. Statistical codes are ordinal strings with stable name tie-break. Duplicate query values or unknown orders are 400."
+      },
+      "checkListPageSize": {
+        "name": "pageSize",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "format": "int32",
+          "minimum": 0
+        },
+        "description": "Optional nonnegative int32; absent or 0 selects explicitly configured VerificationLists.DefaultPageSize. Values above configured MaximumPageSize are clamped. Negative, empty, malformed or duplicate query values return 400. No hardcoded default or maximum is provided by this candidate."
+      },
+      "checkListFilter": {
+        "name": "filter",
+        "in": "query",
+        "schema": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "description": "Optional equality clauses joined by uppercase AND on section (first only), state (PENDING, COMPLETED, RECHECK_REQUIRED), reportConfig (canonical full name). Duplicate fields, unknown operators/fields or invalid values return400. A valid other-period reportConfig reference yields no matches without expanding parent."
+      },
+      "checkListOrderBy": {
+        "name": "orderBy",
+        "in": "query",
+        "schema": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "description": "Default groupOrder,reportOrder,name. Also allows name and name desc. Group order is from a versioned catalog; report order is the target configuration displayOrder. Canonical name breaks equal group/report order ties. Unknown order returns400."
       }
     },
     "schemas": {
@@ -951,11 +1055,12 @@
           },
           "nextPageToken": {
             "type": "string",
-            "description": "Opaque; absent or empty means end. An empty collection alone does not mean end."
+            "description": "Opaque URL-safe token; empty string means end. Binds actor, parent, normalized query, current individual read scope, complete membership and effective ordering version; pageSize may change. Fixed expiry does not slide. Data/response changes with stable membership/order appear as current facts on continuation."
           }
         },
         "required": [
-          "reportChecks"
+          "reportChecks",
+          "nextPageToken"
         ]
       },
       "Error": {
