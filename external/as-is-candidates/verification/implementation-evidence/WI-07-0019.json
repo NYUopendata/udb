@@ -1,0 +1,496 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-07-0019",
+  "recorded_at": "2026-11-18T03:25:59.885882+00:00",
+  "evidence_level": "ACTUAL_ISOLATED_SQL_LIST_AND_APPLICATION_WITH_SYNTHETIC_ROSTER_ACCESS_SIGNATURE_SOURCE",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/README.md",
+      "sha256": "b57757289607d580f3e0f8eb979f6187fe6833b742578a3260742f15798a5e55"
+    },
+    {
+      "path": "src/verification/contracts/school-progress-list.md",
+      "sha256": "ce87030ba7b699a37b49ffea5cc700e168c2148e895e6742bcf50fad4a04f448"
+    },
+    {
+      "path": "src/verification/contracts/school-progress-list-sql.md",
+      "sha256": "d2f32e357f9d3a8d14a8cf38f0a59fc4eb260d91678a356ce9f6fae072024128"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolProgressReadRepository.cs",
+      "sha256": "41af752a545991faff931f0e94216a728a9f642f0e08df662c7930bd636a4628"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolProgressReadRepository.List.cs",
+      "sha256": "01c6fa0c7783c49c9b7982677a5f834bf569d4d671ed4a4efcbe4237242860a0"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressListSqlTests.cs",
+      "sha256": "8039e070c84c0f18b78fd23f2a2dad4de96bc7e584ea9d72b24ea87b75102d1b"
+    }
+  ],
+  "document_checks": {
+    "bound_specification_hashes": 8,
+    "plan_dependencies_unchanged": true,
+    "local_markdown_links": 37,
+    "schema_v1_to_v6_hashes_unchanged": true,
+    "result": "PASS"
+  },
+  "red": {
+    "command": "python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0019-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 269,
+      "executed": 269,
+      "passed": 241,
+      "failed": 28,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Other_period_and_second_stage_do_not_enter_first_stage_list",
+        "outcome": "Failed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.A_visible_school_with_unknown_evidence_prevents_the_entire_application_page(variant: \"source-rejects\")",
+        "outcome": "Failed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Current_read_scope_is_intersected_with_complete_roster_without_reading_hidden_school_progress",
+        "outcome": "Failed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Real_sql_timeout_releases_pool_and_recovers_without_partial_snapshot",
+        "outcome": "Failed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.A_visible_school_with_unknown_evidence_prevents_the_entire_application_page(variant: \"signature\")",
+        "outcome": "Failed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Established_empty_roster_or_empty_authorized_intersection_is_a_known_empty_page(schools: 5)",
+        "outcome": "Failed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.All_sql_facts_are_captured_before_external_verification_and_locks_and_connection_are_released",
+        "outcome": "Failed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Unknown_or_invalid_complete_roster_is_never_an_empty_or_partial_success(variant: \"missing-first\")",
+        "outcome": "Failed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Unknown_or_invalid_complete_roster_is_never_an_empty_or_partial_success(variant: \"missing-root\")",
+        "outcome": "Failed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Unknown_or_invalid_complete_roster_is_never_an_empty_or_partial_success(variant: \"blank-code\")",
+        "outcome": "Failed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Malformed_or_cross_scope_repository_input_is_rejected_before_sql(variant: \"check\")",
+        "outcome": "Failed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Complete_sql_roster_includes_unstarted_and_zero_applicability_with_same_get_facts_and_etags",
+        "outcome": "Failed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Malformed_or_cross_scope_repository_input_is_rejected_before_sql(variant: \"cross-period\")",
+        "outcome": "Failed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Unknown_or_invalid_complete_roster_is_never_an_empty_or_partial_success(variant: \"missing-member\")",
+        "outcome": "Failed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Unknown_or_invalid_complete_roster_is_never_an_empty_or_partial_success(variant: \"wrong-count\")",
+        "outcome": "Failed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Roster_revision_changes_for_metadata_but_not_progress_and_invalidates_encrypted_cursor",
+        "outcome": "Failed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Cancellation_during_external_verification_stops_remaining_schools",
+        "outcome": "Failed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Cancellation_of_blocked_list_remains_cancellation_then_reader_recovers",
+        "outcome": "Failed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.One_hundred_fifty_school_fixture_is_complete_with_consistent_counts_and_observation",
+        "outcome": "Failed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Concurrent_atomic_roster_and_school_changes_never_mix_versions",
+        "outcome": "Failed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Unknown_or_invalid_complete_roster_is_never_an_empty_or_partial_success(variant: \"blank-source\")",
+        "outcome": "Failed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Unknown_or_invalid_complete_roster_is_never_an_empty_or_partial_success(variant: \"future-time\")",
+        "outcome": "Failed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Application_reauthorizes_after_real_sql_snapshot_and_denies_mid_read_revocation",
+        "outcome": "Failed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Established_empty_roster_or_empty_authorized_intersection_is_a_known_empty_page(schools: 0)",
+        "outcome": "Failed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Unknown_or_invalid_complete_roster_is_never_an_empty_or_partial_success(variant: \"unknown-revision\")",
+        "outcome": "Failed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.External_sql_exception_is_not_reclassified_as_repository_unavailability",
+        "outcome": "Failed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.A_visible_school_with_unknown_evidence_prevents_the_entire_application_page(variant: \"manifest\")",
+        "outcome": "Failed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Malformed_or_cross_scope_repository_input_is_rejected_before_sql(variant: \"parent\")",
+        "outcome": "Failed",
+        "output": ""
+      }
+    ],
+    "reason": "28項新案例因缺List實作NotImplementedException失敗，既有241項PASS。"
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "api_regression": {
+    "command": "dotnet test src/verification/Verification.slnx --no-build --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi07-0019-api",
+    "exit_code": 0,
+    "counters": {
+      "total": 602,
+      "executed": 602,
+      "passed": 602,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": []
+  },
+  "sql_green": {
+    "command": "python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0019-green",
+    "exit_code": 0,
+    "counters": {
+      "total": 269,
+      "executed": 269,
+      "passed": 269,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Established_empty_roster_or_empty_authorized_intersection_is_a_known_empty_page(schools: 5)",
+        "outcome": "Passed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Established_empty_roster_or_empty_authorized_intersection_is_a_known_empty_page(schools: 0)",
+        "outcome": "Passed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Unknown_or_invalid_complete_roster_is_never_an_empty_or_partial_success(variant: \"future-time\")",
+        "outcome": "Passed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.External_sql_exception_is_not_reclassified_as_repository_unavailability",
+        "outcome": "Passed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Unknown_or_invalid_complete_roster_is_never_an_empty_or_partial_success(variant: \"blank-source\")",
+        "outcome": "Passed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Current_read_scope_is_intersected_with_complete_roster_without_reading_hidden_school_progress",
+        "outcome": "Passed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Real_sql_timeout_releases_pool_and_recovers_without_partial_snapshot",
+        "outcome": "Passed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Unknown_or_invalid_complete_roster_is_never_an_empty_or_partial_success(variant: \"missing-first\")",
+        "outcome": "Passed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.A_visible_school_with_unknown_evidence_prevents_the_entire_application_page(variant: \"source-rejects\")",
+        "outcome": "Passed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Cancellation_of_blocked_list_remains_cancellation_then_reader_recovers",
+        "outcome": "Passed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Cancellation_during_external_verification_stops_remaining_schools",
+        "outcome": "Passed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.One_hundred_fifty_school_fixture_is_complete_with_consistent_counts_and_observation",
+        "outcome": "Passed",
+        "output": "150-school isolated SQL read elapsed milliseconds: 129; synthetic immediate verifier; not an X09 acceptance threshold."
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Unknown_or_invalid_complete_roster_is_never_an_empty_or_partial_success(variant: \"wrong-count\")",
+        "outcome": "Passed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.A_visible_school_with_unknown_evidence_prevents_the_entire_application_page(variant: \"manifest\")",
+        "outcome": "Passed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.A_visible_school_with_unknown_evidence_prevents_the_entire_application_page(variant: \"signature\")",
+        "outcome": "Passed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Malformed_or_cross_scope_repository_input_is_rejected_before_sql(variant: \"cross-period\")",
+        "outcome": "Passed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Other_period_and_second_stage_do_not_enter_first_stage_list",
+        "outcome": "Passed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Concurrent_atomic_roster_and_school_changes_never_mix_versions",
+        "outcome": "Passed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.All_sql_facts_are_captured_before_external_verification_and_locks_and_connection_are_released",
+        "outcome": "Passed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Malformed_or_cross_scope_repository_input_is_rejected_before_sql(variant: \"parent\")",
+        "outcome": "Passed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Unknown_or_invalid_complete_roster_is_never_an_empty_or_partial_success(variant: \"missing-root\")",
+        "outcome": "Passed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Malformed_or_cross_scope_repository_input_is_rejected_before_sql(variant: \"check\")",
+        "outcome": "Passed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Unknown_or_invalid_complete_roster_is_never_an_empty_or_partial_success(variant: \"blank-code\")",
+        "outcome": "Passed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Unknown_or_invalid_complete_roster_is_never_an_empty_or_partial_success(variant: \"unknown-revision\")",
+        "outcome": "Passed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Application_reauthorizes_after_real_sql_snapshot_and_denies_mid_read_revocation",
+        "outcome": "Passed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Unknown_or_invalid_complete_roster_is_never_an_empty_or_partial_success(variant: \"missing-member\")",
+        "outcome": "Passed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Complete_sql_roster_includes_unstarted_and_zero_applicability_with_same_get_facts_and_etags",
+        "outcome": "Passed",
+        "output": ""
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Roster_revision_changes_for_metadata_but_not_progress_and_invalidates_encrypted_cursor",
+        "outcome": "Passed",
+        "output": ""
+      }
+    ],
+    "assertions": [
+      "Complete roster includes unstarted and explicit zero-applicability schools; Get and List facts/etags match, same observation time and First stage across rows.",
+      "Full roster integrity is checked before access intersection; unknown, missing member, wrong count, future time, blank source/code and missing First are unavailable.",
+      "Known empty roster and empty authorized intersection succeed; hidden progress is not read or externally verified; foreign period/Second excluded.",
+      "AES cursor integrates actual SQL roster digest; progress changes allow continuation while roster metadata changes invalidate it.",
+      "All school captures precede external verification; updating every school in the first verifier callback does not mix new versions into remaining rows. Same single-connection pool is available in the callback.",
+      "Concurrent atomic roster/member-scope and school requirement changes return either complete old or complete new versions.",
+      "Two real blocked-roster SQL timeouts release resources and recover; blocked cancellation and verifier cancellation stop without partial results.",
+      "Actual SQL timeout -2 inside external verifier remains its own exception rather than Repository persistence classification.",
+      "Application denies after mid-read collection revocation.",
+      "150 unique school snapshots share one observation; 30 NotStarted, 60 InProgress, 30 Completed, 30 NoChecksRequired; 120 synthetic evidence verifications."
+    ]
+  },
+  "isolated_150_school_observation": {
+    "school_count": 150,
+    "elapsed_milliseconds": 129,
+    "external_verifier": "immediate synthetic",
+    "formal_latency_threshold": null,
+    "formal_performance_acceptance": "NOT_RUN"
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "AuditEvent": 0,
+      "CheckResponseHistory": 0,
+      "IdempotencyRecord": 0,
+      "PeriodSchoolRoster": 0,
+      "PeriodSchoolRosterMember": 0,
+      "PeriodSchoolRosterRevision": 0,
+      "ReportCheck": 0,
+      "ReportConfig": 0,
+      "SchemaMigration": 6,
+      "SchoolApplicabilityMember": 0,
+      "SchoolApplicabilityRevision": 0,
+      "SchoolSignatureEvidence": 0,
+      "SchoolVerification": 0,
+      "VerificationStage": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      },
+      {
+        "version": 5,
+        "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+        "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+      },
+      {
+        "version": 6,
+        "script_sha256": "7CDAC94C77EA38FB46F6205267358FD8AF5EE4B79DB9C8F129EB52EFC41F2FD4",
+        "schema_sha256": "3EA19370D241F69F4C373F0DC5EBB28E05BFB537DFB0F9B2464E24EC19F4EFC4"
+      }
+    ]
+  },
+  "limitations": [
+    "提供SQL List Reader及Application接合；HTTP／DI清單尚未提供或驗證，沒有把既有Get HTTP回歸當成List HTTP驗收。",
+    "schema v6名單／學校／回報資料、授權與核章來源均合成；正式名單Writer、來源權威、學校映射及實際核章檔案未提供。",
+    "Reader確認目前已保存全名單的筆數、代碼、來源字串及時間，不能獨自證明上游無漏校或來源權威。",
+    "First期程缺失的空名單也不可用；有First且名單完整為零或讀權交集為零才是已知空。",
+    "校級完整性／核章驗證與Get共用，任何可見校資料未知由Application拒絕整頁；隱藏校僅驗名單，不讀進度或確認檔案。",
+    "150校單次本機讀取量測含即時合成verifier；不含正式外部延遲、多用戶負載或正式X09門檻，不作效能驗收。",
+    "一次讀取在Serializable中保留期程、名單及校級鎖，逐校共用查詢有交易往返成本；正式多用戶鎖競爭仍待量測。",
+    "28項新測試初始因NotImplementedException有效RED；外部SQL例外與連線釋放案例在GREEN前加強為實際-2逾時及同單連線池驗證，未另執行個別RED。初次實作編譯缺using已修正，不計為有效RED。",
+    "真正名單根鎖阻塞／SQL命令逾時與取消已驗；未注入正式網路斷線、死結或高severity故障。",
+    "資料查詢及核章確認完成後Application仍檢查快照年齡與重新驗權；各頁重讀，不承諾跨頁固定歷史快照。",
+    "正式IdentityServer、主檔／授權／核章來源、新鮮度驗收與獨立複核NOT_RUN；WI-07保持PARTIAL。"
+  ],
+  "new_list_http_verification": "NOT_RUN",
+  "formal_roster_and_school_master": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_writes": false,
+  "push_performed": false
+}

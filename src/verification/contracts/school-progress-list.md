@@ -1,6 +1,6 @@
 # 全校進度清單用例
 
-WI-07-0017 提供 ListSchoolVerifications 的 Application 用例及來源契約；後續 [schema v6](period-school-roster.md) 已提供候選名單持久化；SQL List Reader、HTTP／DI 尚未接合。單校 [Get](school-progress-http.md) 已提供；本輪把其進度投影抽成同一內部函式供 Get／List 共用，沒有複製計數或核章規則。
+WI-07-0017 提供 ListSchoolVerifications 的 Application 用例及來源契約；後續 [schema v6](period-school-roster.md) 已提供候選名單持久化；後續 [SQL List Reader](school-progress-list-sql.md) 已提供同交易名單與校級快照；HTTP／DI 尚未接合。單校 [Get](school-progress-http.md) 已提供；本輪把其進度投影抽成同一內部函式供 Get／List 共用，沒有複製計數或核章規則。
 
 ## 完整學校集合與完整表冊集合
 
@@ -14,7 +14,7 @@ WI-07-0017 提供 ListSchoolVerifications 的 Application 用例及來源契約�
 
 來源 null、學校資料 null、筆數不符、重複、跨期／越權、缺統計代碼、未來／過期時間皆為 DataUnavailable。各校必須有相同觀測時間及相同 First 期程版本／內容；每校另以 Get 的規則驗證完整表冊、資料／回報版本與核章事實。明確證明的零筆授權名單可回空成功；來源未建立不能補成零筆。
 
-型別、字串版本與筆數檢查不能獨自證明原始來源沒有漏學校；建立名單、正式主檔對照及一致 SQL 交易仍是後續必要交付。目前沒有從學校鍵推造統計代碼、校名或正式主檔 URI。
+型別、字串版本與筆數檢查不能獨自證明原始來源沒有漏學校；一致 SQL 交易已有後續隔離驗證；正式名單建立、來源權威及主檔對照仍是必要交付。目前沒有從學校鍵推造統計代碼、校名或正式主檔 URI。
 
 ## 集合與逐校讀權
 
@@ -44,7 +44,7 @@ WI-07-0017 提供 ListSchoolVerifications 的 Application 用例及來源契約�
 
 每次讀取須給一致且完整的當前名單／各校快照，投影後再查權限及快照年齡。各頁重新讀取；名單版本／排序鍵改變會拒絕 cursor，進度變更可出現在下一頁。因此不宣稱跨頁固定歷史快照。若使用 state 篩選，已翻過位置的學校在稍後轉入該狀態，使用者須重新查詢才能看到，不以續讀保證全時段無遺漏。
 
-目前會驗證全部授權範圍的學校資料後再篩選／分頁。任一校資料不完整，整次回 DataUnavailable，沒有悄悄略過該校、回部分成功或輸出假綠。UI 保存最後成功畫面及失聯提示仍待後續。這個策略及多校來源讀取成本尚待隔離 SQL 負載量測，不能以合成測試宣稱已達即時要求。
+目前會驗證全部授權範圍的學校資料後再篩選／分頁。任一校資料不完整，整次回 DataUnavailable，沒有悄悄略過該校、回部分成功或輸出假綠。UI 保存最後成功畫面及失聯提示仍待後續。後續 SQL 已量測單次150校合成讀取；正式多用戶負載與外部來源延遲仍未驗證，不能據此宣稱已達即時要求。
 
 | 結果 | 語意 |
 |---|---|
@@ -60,4 +60,4 @@ WI-07-0017 提供 ListSchoolVerifications 的 Application 用例及來源契約�
 
 50 項初始案例先因缺 List 實作失敗；發現同期期程版本亦須一致後，另加混合期程版本案例，先失敗再修正。追加一般進度更新後可續讀新值的案例沒有個別 RED。測試涵蓋排序／重設頁大小、所有進度／零適用、與 Get 相同投影、集合及逐校權限、來源缺漏、cursor 跨操作者／範圍／查詢／名單、撤權及取消。
 
-詳見 [WI-07-0017](../../../external/as-is-candidates/verification/implementation-evidence/WI-07-0017.json)。本輪清單來源、授權及時鐘為合成，沒有新的 SQL 清單或 HTTP 清單驗證。既有 SQL／HTTP 回歸不能替代這些未實作入口。後續名單候選結構與 legacy 來源查核見 [schema v6](period-school-roster.md)；下一步實作同一交易的 List Reader、HTTP 與部署配置；正式主檔、來源、核章、新鮮度及獨立複核仍是驗收門檻。
+詳見 [WI-07-0017](../../../external/as-is-candidates/verification/implementation-evidence/WI-07-0017.json)。WI-07-0017 當時清單來源、授權及時鐘為合成；後續 WI-07-0019 已提供真正隔離 SQL 清單驗證，授權及核章來源仍為合成，HTTP 清單未提供。後續名單候選結構與 legacy 來源查核見 [schema v6](period-school-roster.md)；同一交易的 [List Reader](school-progress-list-sql.md) 已提供，下一步接合 HTTP 與部署配置；正式主檔、來源、核章、新鮮度及獨立複核仍是驗收門檻。
