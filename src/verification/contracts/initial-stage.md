@@ -1,6 +1,6 @@
 # WI-07 初始階段期程用例
 
-候選實作：WI-07-0007／0008。依[階段資源與參與權限](../../../external/as-is-candidates/verification/review/03-api-contract.md)、[固定期程規則](period-and-close.md)及[明確操作能力](resource-authorization.md)。已完成 Application Create／Get、資源名稱及 Stage SQL Repository；尚無產品 HTTP 路由與 DI 接合，不能宣稱已能透過 API 建立期程。
+候選實作：WI-07-0007–0009。依[階段資源與參與權限](../../../external/as-is-candidates/verification/review/03-api-contract.md)、[固定期程規則](period-and-close.md)及[明確操作能力](resource-authorization.md)。已完成 Application Create／Get、資源名稱、Stage SQL Repository、HTTP 與隔離 SQL DI 接合；正式目錄及身分／權限來源尚未驗收。
 
 ## 來源查證與設計依據
 
@@ -23,7 +23,7 @@
 
 時間已是 `DateTimeOffset` 確定時間點；比較採瞬間且送儲存前轉 UTC，openTime 必須早於 closeTime。不同 offset 表示同一瞬間仍屬相等，不能構成有效期間。包含開放、不包含截止的寫入准入沿用既有 `PeriodWritePolicy`。本輪不從現在時間推算、補齊或重排 First／Second，也沒有新增兩階段不得重疊或固定長度的業務限制。
 
-後續 HTTP 必須另外拒絕無時區、無效或缺漏時間，不能靠系統當地時區補值；本輪 typed Application 測試不涵蓋字串解析。`CreateTime` 可為 null 以保留既有未知資料；不自行回填假的建立時間。公開日期、發布準備、階段完成投影及修改已有時間都不是此用例的交付。
+HTTP 已拒絕無時區、無效或缺漏時間，不能靠系統當地時區補值；字串解析另有 HTTP 案例，不以 typed Application 案例代替。`CreateTime` 可為 null 以保留既有未知資料；不自行回填假的建立時間。公開日期、發布準備、階段完成投影及修改已有時間都不是此用例的交付。
 
 ## 授權與資訊揭露
 
@@ -43,7 +43,7 @@
 5. FindReplay 只能回 Replayed／RequestIdReused；成功快照須與請求 name、時間一致。Get 快照須同名、時間有序且有 etag，來源違反契約時不能包裝為成功。
 6. 正式目錄驗證與 SQL commit 並非跨來源原子交易；版本新鮮度、撤權一致性仍須正式接合驗證。
 
-Application 現在可區分成功、拒絕、來源／儲存不可用、不合法輸入、目錄不存在／不合資格、重複階段、requestId 重用；未預期來源錯誤與取消向外傳遞，不偽裝成空成功。正式 HTTP 錯誤映射在入口輪補齊。
+Application 現在可區分成功、拒絕、來源／儲存不可用、不合法輸入、目錄不存在／不合資格、重複階段、requestId 重用；未預期來源錯誤與取消向外傳遞，不偽裝成空成功。HTTP 已依下方對照輸出標準錯誤。
 
 ## 驗證及後續
 
@@ -55,4 +55,24 @@ SQL 使用 Serializable 交易及同一期 `verification-stage-create` applock�
 
 版本4只增添階段 CreatedAtUtc／CatalogRevision 及成對約束。`StageMigrationTests` 驗證既有日期、rowversion、表冊狀態／metadata及版本1–3紀錄保持；未知建立歷史留 null。DDL故障回滾新欄位／版本4紀錄後可重試，重複套用不重寫紀錄。
 
-接續 HTTP Create／Get、嚴格時間解析與 OpenAPI。既有期程更新／重開、適用集合及核章失效／管理者一併解鎖仍分別待處理。正式來源、實際業務驗收及獨立複核皆 NOT_RUN，WI-07 維持 PARTIAL。
+HTTP 與[OpenAPI 文件](stage.openapi.json)已接合，接續設定清單、授權清單與全校進度。既有期程更新／重開、適用集合及核章失效／管理者一併解鎖仍分別待處理。正式來源、實際業務驗收及獨立複核皆 NOT_RUN，WI-07 維持 PARTIAL。
+
+
+## WI-07-0009 HTTP 與時間契約
+
+| 操作 | 路由／query／body | 成功 |
+|---|---|---|
+| CreateVerificationStage | POST `/v1/verificationPeriods/{period}/stages`；query必填verificationStageId=first或second、可選requestId；body為openTime／closeTime資源欄位 | 200直接回VerificationStage，成功重送回原資源 |
+| GetVerificationStage | GET `/v1/verificationPeriods/{period}/stages/{stage}` | 200回目前資源與etag；需要獨立ReadVerificationStage能力 |
+
+建立權精確綁parent；讀取精確綁stage name。JWT／session及MVC授權先於body解析，Application再查目前能力，避免過filter後已撤權仍寫入。query ID不得空值、重複或含空白；requestId須36字元UUIDv4，不採用body內requestId。actor來自伺服器已驗證feature；name、audience、requiresSignature、createTime等額外body欄位忽略，不可覆寫輸出或稽核。
+
+時間接受 `YYYY-MM-DDTHH:mm:ss[.1至7位小數]Z` 或帶 `±HH:mm` offset，T/Z大寫；offset介於-14:00至+14:00，日期及轉換UTC須落於0001–9999有效範圍。拒絕不存在日期、24時、閏秒60、無時區、周圍空白及超過7位小數；不四捨五入或截斷截止時刻。這是配合既有datetime2(7)的明示候選限制，尚未支援完整protobuf Timestamp的奈秒精度。輸出統一UTC Z，保留儲存精度並省略無用小數0。
+
+資源固定First為SCHOOL／requiresSignature=true，Second為INTERNAL／false；createTime與updateTime只有真實metadata已知才回傳。此只新增子集的updateTime等於createTime；不能由此推定完成、開放或發布狀態。scheduledPublicationTime、state／publicationReadiness及既有期程更新仍是後續交付，沒有默認日期。
+
+錯誤：格式／順序／requestId重用400 INVALID_ARGUMENT；期別不合資格400 FAILED_PRECONDITION；身分401；拒絕403；資源或期別目錄不存在404；具讀權的既有階段409 ALREADY_EXISTS／STAGE_EXISTS；來源未設定或已知故障503；未預期SQL失敗安全500。回應no-store，錯誤含ErrorInfo、zh-TW訊息，500提供追蹤識別、不輸出SQL內文。
+
+DI沿用[隔離儲存設定](close-api.md)，不自動套用migration；IPeriodCatalog預設未設定，IStageRepository在Unconfigured模式拒絕。測試用目錄／授權替身不能成為正式放行設定。`StageHttpTests`從空期別開始，以產品HTTP建立First／Second→讀取→建立表冊→Close，不直接插入階段；另驗證無權／跨期／撤權零寫入、School僅讀First、並行重送與目錄故障、重複階段依讀權回403／409、嚴格時間零寫入、真正收據故障500／全回滾／原請求重試。JWT使用合成RSA，session與目錄／grant為替身，SQL是真正授權隔離容器。這是實際HTTP入口驗證，仍不是正式IdentityServer或業務驗收。
+
+來源查閱2026-11-18：[Google AIP-133](https://google.aip.dev/133)支持collection POST、資源body及回傳資源；[AIP-142](https://google.aip.dev/142)區分確定時間點與期間並建議time命名；[AIP-155](https://google.aip.dev/155)支持獨立requestId及成功重送。採用上述表達方式與明示時間子集，不宣稱完整Google AIP相容認證。

@@ -21,10 +21,12 @@ public sealed class VerificationAccessAttribute(VerificationOperation operation)
             return;
         }
         string Route(string key) => context.RouteData.Values.TryGetValue(key, out var value) ? value?.ToString() ?? "" : "";
-        var name = operation == VerificationOperation.CreateReportConfig
+        var name = operation is VerificationOperation.CreateReportConfig or VerificationOperation.CreateVerificationStage
             ? $"verificationPeriods/{Route("period")}"
             : operation is VerificationOperation.CloseReportConfig or VerificationOperation.ReadReportConfig
             ? $"verificationPeriods/{Route("period")}/reportConfigs/{Route("config")}"
+            : operation == VerificationOperation.ReadVerificationStage
+            ? $"verificationPeriods/{Route("period")}/stages/{Route("stage")}"
             : operation == VerificationOperation.RespondInternalCheck
             ? $"verificationPeriods/{Route("period")}/stages/second/internalChecks/{Route("check")}"
             : $"verificationPeriods/{Route("period")}/schoolVerifications/{Route("school")}";

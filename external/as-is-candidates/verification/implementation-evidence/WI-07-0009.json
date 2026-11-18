@@ -1,0 +1,731 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-07-0009",
+  "recorded_at": "2026-11-18T01:38:11.948370+00:00",
+  "evidence_level": "PRODUCT_HTTP_APPLICATION_ISOLATED_SQL_WITH_SYNTHETIC_IDENTITY_AND_CATALOG",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/initial-stage.md",
+      "sha256": "c4fd6e5201c3d43b01c55fae2c54de65c5d0428087dc5d814e15d8ce207b128a"
+    },
+    {
+      "path": "src/verification/contracts/stage.openapi.json",
+      "sha256": "9c49a3f38ff877451bd1af2e8973e2567613d1f9e075aec1bf2afc82b147b62e"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Controllers/StagesController.cs",
+      "sha256": "f63242058af18bb89786c22d208114e99c513c6a3fabb59dc621a5cd40fec948"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Transport/StageTimestamp.cs",
+      "sha256": "bf68e4e1c31aabd71f415d4483c82bc09cf9edd41f19e36f1a7cf5c5f9a8515b"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Transport/ApiErrors.cs",
+      "sha256": "0762b913268b87cc5706162d9a8ce2d94f6c4f43e9454a380e32d6af26a63519"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/PersistenceRegistration.cs",
+      "sha256": "6c529d764376b06d2159399b7cad8df468ffe3a2177b1729a3a2841bd339a452"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/Security/VerificationAccessAttribute.cs",
+      "sha256": "255b185f2a9d3f4c0c38d3d78fa1205f2c1adfda68fa5f2bc987ce204d2c4c10"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/StageApiTests.cs",
+      "sha256": "0d9312be42bce6e0467a2615e56427a91fafbb8bffbeb0dbe37bc64984d81ada"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/StageHttpTests.cs",
+      "sha256": "fb1502b0c91e3494e55099874e947e7f97c478759697fd9d384c65da492a5433"
+    },
+    {
+      "path": "src/verification/README.md",
+      "sha256": "b63848e96aaed1075ef83023fb91e67d4e69811e6950492e18f19036500d5ae1"
+    }
+  ],
+  "document_checks": {
+    "bound_specification_hashes": 8,
+    "plan_dependencies_unchanged": true,
+    "local_markdown_links": 21,
+    "schema_v4_and_migration_hashes_unchanged": true,
+    "result": "PASS"
+  },
+  "red": {
+    "command": "dotnet test src/verification/Verification.slnx --nologo --filter FullyQualifiedName~StageApiTests",
+    "exit_code": 1,
+    "results": {
+      "counters": {
+        "total": 52,
+        "executed": 52,
+        "passed": 1,
+        "failed": 51,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "cases": [
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Required_fields_and_strict_time_order_are_validated(body: \"{\\\"openTime\\\":null,\\\"closeTime\\\":\\\"2027-02-01T00:0\"···)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Request_id_reuse_is_standard_invalid_argument",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Fixed_stage_id_is_required_and_query_ids_are_unambiguous(query: \"stageId=first&requestId=%2011111111-1111-4111-8111\"···)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Fixed_stage_id_is_required_and_query_ids_are_unambiguous(query: \"stageId=first&requestId=11111111-1111-4111-8111-11\"···)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Existing_stage_is_disclosed_only_with_read_capability(readable: True, status: 409, reason: \"STAGE_EXISTS\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Missing_zone_invalid_date_or_unrepresentable_precision_is_rejected(open: \"2027-01-01T00:00:00\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Unconfigured_catalog_rejects_create",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Authorized_missing_get_is_404",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Catalog_errors_leave_repository_without_creation(variant: \"unavailable\", status: 503, reason: \"CATALOG_UNAVAILABLE\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Unconfigured_storage_rejects_create",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Fixed_stage_id_is_required_and_query_ids_are_unambiguous(query: \"stageId=\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Required_fields_and_strict_time_order_are_validated(body: \"{bad-json\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Authorization_precedes_body_validation_and_dependencies(variant: \"school\", status: 403)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Missing_zone_invalid_date_or_unrepresentable_precision_is_rejected(open: \" 2027-01-01T00:00:00Z\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Missing_zone_invalid_date_or_unrepresentable_precision_is_rejected(open: \"2027-01-01T00:00:00+0800\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Fixed_stage_id_is_required_and_query_ids_are_unambiguous(query: \"stageId=First\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Fixed_stage_id_is_required_and_query_ids_are_unambiguous(query: \"stageId=first&requestId=\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Required_fields_and_strict_time_order_are_validated(body: \"{\\\"openTime\\\":\\\"2027-01-01T00:00:00Z\\\"}\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Catalog_errors_leave_repository_without_creation(variant: \"inactive\", status: 400, reason: \"CATALOG_NOT_ELIGIBLE\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Fixed_stage_id_is_required_and_query_ids_are_unambiguous(query: \"\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Fixed_stage_id_is_required_and_query_ids_are_unambiguous(query: \"stageId=first&stageId=second\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Missing_zone_invalid_date_or_unrepresentable_precision_is_rejected(open: \"2027-01-01 00:00:00Z\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Authorization_precedes_body_validation_and_dependencies(variant: \"config-create\", status: 403)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Missing_zone_invalid_date_or_unrepresentable_precision_is_rejected(open: \"2027-01-01T00:00:00.12345678Z\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Missing_zone_invalid_date_or_unrepresentable_precision_is_rejected(open: \"2027-01-01\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Missing_zone_invalid_date_or_unrepresentable_precision_is_rejected(open: \"2027-01-01T00:00:00.Z\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Supported_explicit_instants_are_preserved_without_rounding(open: \"2027-01-01T00:00:00.1234567Z\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Required_fields_and_strict_time_order_are_validated(body: \"{}\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Supported_explicit_instants_are_preserved_without_rounding(open: \"2027-01-01T00:00:00Z\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Catalog_errors_leave_repository_without_creation(variant: \"missing\", status: 404, reason: \"CATALOG_REFERENCE_NOT_FOUND\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Fixed_stage_id_is_required_and_query_ids_are_unambiguous(query: \"stageId=first&requestId=00000000-0000-0000-0000-00\"···)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Missing_zone_invalid_date_or_unrepresentable_precision_is_rejected(open: \"2027-01-01T24:00:00Z\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Missing_zone_invalid_date_or_unrepresentable_precision_is_rejected(open: \"2027-01-01T00:00Z\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Get_observes_participation_and_does_not_invent_unknown_creation_metadata(role: School, stage: \"second\", status: 403)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Missing_identity_stops_before_repository",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Required_fields_and_strict_time_order_are_validated(body: \"{\\\"openTime\\\":\\\"2027-01-01T08:00:00+08:00\\\",\\\"clos\"···)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Authorization_precedes_body_validation_and_dependencies(variant: \"other-period\", status: 403)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Create_uses_route_query_and_trusted_actor_and_returns_fixed_stage_policy(stage: \"second\", audience: \"INTERNAL\", signature: False)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Get_observes_participation_and_does_not_invent_unknown_creation_metadata(role: Workgroup, stage: \"second\", status: 200)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Unexpected_sql_error_is_safe",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Missing_zone_invalid_date_or_unrepresentable_precision_is_rejected(open: \"2027-02-30T00:00:00Z\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Authorization_precedes_body_validation_and_dependencies(variant: \"none\", status: 403)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Authorization_precedes_body_validation_and_dependencies(variant: \"source-failure\", status: 503)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Get_observes_participation_and_does_not_invent_unknown_creation_metadata(role: School, stage: \"first\", status: 200)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Fixed_stage_id_is_required_and_query_ids_are_unambiguous(query: \"stageId=third\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Supported_explicit_instants_are_preserved_without_rounding(open: \"2026-12-31T19:00:00-05:00\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Create_uses_route_query_and_trusted_actor_and_returns_fixed_stage_policy(stage: \"first\", audience: \"SCHOOL\", signature: True)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Missing_zone_invalid_date_or_unrepresentable_precision_is_rejected(open: \"2027-01-01T00:00:00Z\\n\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Missing_zone_invalid_date_or_unrepresentable_precision_is_rejected(open: \"2027-01-01T00:00:00+25:00\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Required_fields_and_strict_time_order_are_validated(body: \"{\\\"openTime\\\":1,\\\"closeTime\\\":\\\"2027-02-01T00:00:0\"···)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Existing_stage_is_disclosed_only_with_read_capability(readable: False, status: 403, reason: \"ACCESS_DENIED\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IP.Verification.Api.Tests.StageApiTests.Missing_zone_invalid_date_or_unrepresentable_precision_is_rejected(open: \"2027-01-01T00:00:60Z\")",
+          "outcome": "Failed"
+        }
+      ]
+    },
+    "reason": "51件因缺產品Stage路由失敗；未帶token既有401一件通過。初稿query stageId在接合時依resource命名改為verificationStageId，均不曾對外發布。"
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "api_green": {
+    "command": "dotnet test src/verification/Verification.slnx --no-build --nologo",
+    "exit_code": 0,
+    "counters": {
+      "total": 385,
+      "executed": 385,
+      "passed": 385,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Fixed_stage_id_is_required_and_query_ids_are_unambiguous(query: \"verificationStageId=\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Missing_zone_invalid_date_or_unrepresentable_precision_is_rejected(open: \" 2027-01-01T00:00:00Z\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Supported_explicit_instants_are_preserved_without_rounding(open: \"2026-12-31T19:00:00-05:00\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Authorization_precedes_body_validation_and_dependencies(variant: \"source-failure\", status: 503)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Fixed_stage_id_is_required_and_query_ids_are_unambiguous(query: \"verificationStageId=First\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Missing_identity_stops_before_repository",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Missing_zone_invalid_date_or_unrepresentable_precision_is_rejected(open: \"2027-01-01\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Get_observes_participation_and_does_not_invent_unknown_creation_metadata(role: School, stage: \"second\", status: 403)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Missing_zone_invalid_date_or_unrepresentable_precision_is_rejected(open: \"2027-01-01T00:00:00\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Create_uses_route_query_and_trusted_actor_and_returns_fixed_stage_policy(stage: \"first\", audience: \"SCHOOL\", signature: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Fixed_stage_id_is_required_and_query_ids_are_unambiguous(query: \"verificationStageId=first&requestId=00000000-0000-\"···)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Fixed_stage_id_is_required_and_query_ids_are_unambiguous(query: \"verificationStageId=third\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Fixed_stage_id_is_required_and_query_ids_are_unambiguous(query: \"\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Unconfigured_storage_rejects_create",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Unconfigured_catalog_rejects_create",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Missing_zone_invalid_date_or_unrepresentable_precision_is_rejected(open: \"2027-01-01T24:00:00Z\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Create_uses_route_query_and_trusted_actor_and_returns_fixed_stage_policy(stage: \"second\", audience: \"INTERNAL\", signature: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Required_fields_and_strict_time_order_are_validated(body: \"{\\\"openTime\\\":1,\\\"closeTime\\\":\\\"2027-02-01T00:00:0\"···)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Missing_zone_invalid_date_or_unrepresentable_precision_is_rejected(open: \"2027-01-01 00:00:00Z\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Fixed_stage_id_is_required_and_query_ids_are_unambiguous(query: \"verificationStageId=first&requestId=11111111-1111-\"···)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Fixed_stage_id_is_required_and_query_ids_are_unambiguous(query: \"verificationStageId=first&requestId=%2011111111-11\"···)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Missing_zone_invalid_date_or_unrepresentable_precision_is_rejected(open: \"2027-01-01T00:00Z\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Supported_explicit_instants_are_preserved_without_rounding(open: \"2027-01-01T00:00:00.1234567Z\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Existing_stage_is_disclosed_only_with_read_capability(readable: True, status: 409, reason: \"STAGE_EXISTS\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Missing_zone_invalid_date_or_unrepresentable_precision_is_rejected(open: \"2027-01-01T00:00:60Z\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Missing_zone_invalid_date_or_unrepresentable_precision_is_rejected(open: \"2027-01-01T00:00:00.12345678Z\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Missing_zone_invalid_date_or_unrepresentable_precision_is_rejected(open: \"2027-02-30T00:00:00Z\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Fixed_stage_id_is_required_and_query_ids_are_unambiguous(query: \"verificationStageId=first&verificationStageId=seco\"···)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Authorization_precedes_body_validation_and_dependencies(variant: \"school\", status: 403)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Missing_zone_invalid_date_or_unrepresentable_precision_is_rejected(open: \"2027-01-01T00:00:00+0800\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Catalog_errors_leave_repository_without_creation(variant: \"unavailable\", status: 503, reason: \"CATALOG_UNAVAILABLE\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Authorized_missing_get_is_404",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Required_fields_and_strict_time_order_are_validated(body: \"{\\\"openTime\\\":null,\\\"closeTime\\\":\\\"2027-02-01T00:0\"···)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Missing_zone_invalid_date_or_unrepresentable_precision_is_rejected(open: \"2027-01-01T00:00:00+25:00\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Get_observes_participation_and_does_not_invent_unknown_creation_metadata(role: Workgroup, stage: \"second\", status: 200)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Required_fields_and_strict_time_order_are_validated(body: \"{\\\"openTime\\\":\\\"2027-01-01T08:00:00+08:00\\\",\\\"clos\"···)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Authorization_precedes_body_validation_and_dependencies(variant: \"other-period\", status: 403)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Missing_zone_invalid_date_or_unrepresentable_precision_is_rejected(open: \"2027-01-01T00:00:00.Z\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Get_observes_participation_and_does_not_invent_unknown_creation_metadata(role: School, stage: \"first\", status: 200)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Missing_zone_invalid_date_or_unrepresentable_precision_is_rejected(open: \"2027-01-01T00:00:00Z\\n\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Catalog_errors_leave_repository_without_creation(variant: \"inactive\", status: 400, reason: \"CATALOG_NOT_ELIGIBLE\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Required_fields_and_strict_time_order_are_validated(body: \"{}\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Required_fields_and_strict_time_order_are_validated(body: \"{\\\"openTime\\\":\\\"2027-01-01T00:00:00Z\\\"}\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Request_id_reuse_is_standard_invalid_argument",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Fixed_stage_id_is_required_and_query_ids_are_unambiguous(query: \"verificationStageId=first&requestId=\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Authorization_precedes_body_validation_and_dependencies(variant: \"none\", status: 403)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Unexpected_sql_error_is_safe",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Authorization_precedes_body_validation_and_dependencies(variant: \"config-create\", status: 403)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Existing_stage_is_disclosed_only_with_read_capability(readable: False, status: 403, reason: \"ACCESS_DENIED\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Supported_explicit_instants_are_preserved_without_rounding(open: \"2027-01-01T00:00:00Z\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Catalog_errors_leave_repository_without_creation(variant: \"missing\", status: 404, reason: \"CATALOG_REFERENCE_NOT_FOUND\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Api.Tests.StageApiTests.Required_fields_and_strict_time_order_are_validated(body: \"{bad-json\")",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "sql_green": {
+    "command": "python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0009-sql",
+    "exit_code": 0,
+    "counters": {
+      "total": 142,
+      "executed": 142,
+      "passed": 142,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.StageHttpTests.Duplicate_fixed_stage_never_overwrites_and_conflict_requires_read(read: True, expected: 409)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageHttpTests.Http_initial_stage_then_report_creation_get_and_close_work_without_seeded_stage(stage: \"first\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageHttpTests.Unauthorized_http_create_leaves_real_sql_empty(variant: \"cross-period\", status: 403)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageHttpTests.Invalid_time_never_writes_sql(variant: \"zone\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageHttpTests.Invalid_time_never_writes_sql(variant: \"precision\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageHttpTests.Catalog_outage_on_new_create_does_not_write_and_authorized_missing_get_is_404",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageHttpTests.Invalid_time_never_writes_sql(variant: \"order\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageHttpTests.Receipt_sql_fault_is_safe_500_and_rolls_back_before_original_request_retry",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageHttpTests.Unauthorized_http_create_leaves_real_sql_empty(variant: \"revoked\", status: 403)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageHttpTests.Unauthorized_http_create_leaves_real_sql_empty(variant: \"school\", status: 403)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageHttpTests.School_can_read_only_granted_first_stage_without_mutation(stage: \"second\", status: 403)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageHttpTests.Duplicate_fixed_stage_never_overwrites_and_conflict_requires_read(read: False, expected: 403)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageHttpTests.School_can_read_only_granted_first_stage_without_mutation(stage: \"first\", status: 200)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageHttpTests.Http_initial_stage_then_report_creation_get_and_close_work_without_seeded_stage(stage: \"second\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageHttpTests.Unauthorized_http_create_leaves_real_sql_empty(variant: \"no-token\", status: 401)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageHttpTests.Unauthorized_http_create_leaves_real_sql_empty(variant: \"none\", status: 403)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageHttpTests.Concurrent_http_retry_returns_original_resource_during_catalog_outage_and_changed_policy_is_rejected",
+        "outcome": "Passed"
+      }
+    ],
+    "scope": "Product HTTP -> synthetic JWT/session -> MVC parent or stage filter -> Application reauthorization -> catalog -> DI SqlStageRepository -> real dedicated SQL transaction.",
+    "assertions": [
+      "Starting with no fixture stage, First/Second HTTP Create -> Get -> ReportConfig Create -> Close succeeds.",
+      "Actor and period revision are persisted from trusted server inputs; extra body actor/name/signature policy is not trusted.",
+      "School/no grant/cross-period/current revocation/no token leave SQL empty; catalog not queried.",
+      "Concurrent same request returns identical original resource; replay during catalog outage works; changed policy rejects requestId reuse.",
+      "Actual receipt SQL fault returns safe500, rolls back stage/audit/receipt, and original request retries.",
+      "Existing stage is not overwritten and returns403/409 depending on read grant.",
+      "School can read granted First only; invalid time/precision/order does not write; catalog outage503 and authorized missingGet404."
+    ]
+  },
+  "openapi": {
+    "command": "/tmp/verification-contract-venv/bin/python src/verification/tools/validate_contract.py",
+    "exit_code": 0,
+    "result": {
+      "status": "PASS",
+      "scope": "OPENAPI_DOCUMENT_ONLY",
+      "documents": [
+        {
+          "document": "first-stage-read.openapi.json",
+          "operations": [
+            "ListSchoolVerifications",
+            "GetSchoolVerification",
+            "ListReportChecks",
+            "GetReportCheck"
+          ]
+        },
+        {
+          "document": "report-config-close.openapi.json",
+          "operations": [
+            "CloseReportConfig",
+            "GetReportConfig",
+            "CreateReportConfig"
+          ]
+        },
+        {
+          "document": "stage.openapi.json",
+          "operations": [
+            "CreateVerificationStage",
+            "GetVerificationStage"
+          ]
+        }
+      ],
+      "business_acceptance": "NOT_RUN"
+    },
+    "sources": [
+      "https://google.aip.dev/133",
+      "https://google.aip.dev/142",
+      "https://google.aip.dev/155"
+    ],
+    "checked_at": "2026-11-18"
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "SchemaMigration": 4,
+      "SchoolVerification": 0,
+      "ReportCheck": 0,
+      "CheckResponseHistory": 0,
+      "AuditEvent": 0,
+      "IdempotencyRecord": 0,
+      "VerificationStage": 0,
+      "ReportConfig": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      }
+    ]
+  },
+  "limitations": [
+    "產品Stage Create/Get已經WebApplicationFactory真實ASP.NET pipeline與隔離SQL驗證；JWT為合成RSA，session／grant／period catalog為替身，不能當正式IdentityServer或業務驗收。",
+    "預設period catalog／授權來源未配置會拒絕；正式期別ID／revision與來源新鮮度仍待接合。",
+    "時間採明示RFC3339子集與datetime2(7)精度，未支援protobuf完整奈秒；超出精度拒絕而不截斷或補時區。",
+    "51項缺路由有效RED後通過；無token既有401一項先已PASS；17項HTTP-SQL新增案例沒有個別RED。",
+    "本輪初始Create/Get不提供既有期程更新／重開、公開日期及完成／發布投影；不由初始建立推定已驗收這些行為。",
+    "設定List／個人授權清單／全校進度、適用集合及核章失效／管理者一併解鎖仍待完成。",
+    "正式業務驗收與獨立複核NOT_RUN；WI-07維持PARTIAL。"
+  ],
+  "formal_identity_acceptance": "NOT_RUN",
+  "formal_catalog_acceptance": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_writes": false,
+  "push_performed": false
+}

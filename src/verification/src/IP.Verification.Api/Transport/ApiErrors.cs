@@ -45,6 +45,8 @@ internal static class ApiErrors
         "The verification catalog is not available.", "暫時無法查核期別與表冊目錄。");
     public static ApiErrorEnvelope CatalogIneligible() => Create(400, "FAILED_PRECONDITION", "CATALOG_NOT_ELIGIBLE",
         "The period or report is not eligible for this stage.", "指定期別或表冊目前不適用此階段。");
+    public static ApiErrorEnvelope StageExists() => Create(409, "ALREADY_EXISTS", "STAGE_EXISTS",
+        "The stage policy already exists.", "此期別的階段期程已存在。");
     public static ApiErrorEnvelope StageMissing() => Create(400, "FAILED_PRECONDITION", "STAGE_NOT_CONFIGURED",
         "The stage policy must be configured first.", "此階段尚未設定作業期程。");
     public static ApiErrorEnvelope PeriodClosed() => Create(400, "FAILED_PRECONDITION", "PERIOD_CLOSED",

@@ -44,6 +44,15 @@ internal static class PersistenceRegistration
                 : new SqlReportConfigCreationRepository(new(options.ConnectionString, options.ExpectedMachine),
                     TimeSpan.FromSeconds(options.IdempotencyRetentionSeconds));
         });
+        services.TryAddScoped<IStageRepository>(provider =>
+        {
+            var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
+            return options.Mode == "Unconfigured" ? new UnconfiguredStageRepository()
+                : new SqlStageRepository(new(options.ConnectionString, options.ExpectedMachine),
+                    TimeSpan.FromSeconds(options.IdempotencyRetentionSeconds));
+        });
+        services.TryAddScoped<IPeriodCatalog, UnconfiguredPeriodCatalog>();
+        services.AddScoped<StageConfigurationService>();
         services.TryAddScoped<IConfigurationCatalog, UnconfiguredConfigurationCatalog>();
         services.AddScoped<ReportConfigCreationService>();
         services.AddScoped<ReportConfigurationService>();
@@ -64,5 +73,15 @@ internal sealed class UnconfiguredReportConfigCreationRepository : IReportConfig
     public Task<ConfigCreateResult?> FindReplayAsync(VerificationActor actor, ReportConfigCreationWrite request, CancellationToken cancellationToken)
         => throw new VerificationPersistenceUnavailableException();
     public Task<ConfigCreateResult> CreateAsync(VerificationActor actor, ReportConfigCreationWrite request, string catalogRevision, CancellationToken cancellationToken)
+        => throw new VerificationPersistenceUnavailableException();
+}
+
+internal sealed class UnconfiguredStageRepository : IStageRepository
+{
+    public Task<StageSnapshot?> ReadAsync(string name, CancellationToken cancellationToken)
+        => throw new VerificationPersistenceUnavailableException();
+    public Task<StageCreateResult?> FindReplayAsync(VerificationActor actor, StageCreationWrite request, CancellationToken cancellationToken)
+        => throw new VerificationPersistenceUnavailableException();
+    public Task<StageCreateResult> CreateAsync(VerificationActor actor, StageCreationWrite request, string catalogRevision, CancellationToken cancellationToken)
         => throw new VerificationPersistenceUnavailableException();
 }
