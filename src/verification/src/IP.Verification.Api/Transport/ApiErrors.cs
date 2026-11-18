@@ -51,6 +51,11 @@ internal static class ApiErrors
     public static ApiErrorEnvelope ReportCheckDataUnavailable() => Create(503, "UNAVAILABLE", "REPORT_CHECK_DATA_UNAVAILABLE",
         "Current report check data cannot be verified. Retry later.", "暫時無法確認目前表冊檢核資料，請稍後再試。");
 
+    public static ApiErrorEnvelope CheckResponseHistoryUnavailable() => Create(503, "UNAVAILABLE", "CHECK_RESPONSE_HISTORY_UNAVAILABLE",
+        "Check response history reads are not available.", "表冊回報歷史查詢服務目前無法使用。");
+    public static ApiErrorEnvelope CheckResponseHistoryDataUnavailable() => Create(503, "UNAVAILABLE", "CHECK_RESPONSE_HISTORY_DATA_UNAVAILABLE",
+        "Check response history cannot be verified. Retry later.", "暫時無法確認表冊回報歷史資料，請稍後再試。");
+
     public static ApiErrorEnvelope ConfigExists() => Create(409, "ALREADY_EXISTS", "REPORT_CONFIG_EXISTS",
         "The report configuration already exists.", "此期別的表冊設定已存在。");
     public static ApiErrorEnvelope CatalogNotFound() => Create(404, "NOT_FOUND", "CATALOG_REFERENCE_NOT_FOUND",

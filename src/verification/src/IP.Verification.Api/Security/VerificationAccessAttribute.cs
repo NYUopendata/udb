@@ -32,7 +32,7 @@ public sealed class VerificationAccessAttribute(VerificationOperation operation)
             : operation == VerificationOperation.RespondInternalCheck
             ? $"verificationPeriods/{Route("period")}/stages/second/internalChecks/{Route("check")}"
             : $"verificationPeriods/{Route("period")}/schoolVerifications/{Route("school")}";
-        if (operation is VerificationOperation.ReadReportCheck or VerificationOperation.RespondReportCheck or VerificationOperation.WithdrawReportCheck)
+        if (operation is VerificationOperation.ReadReportCheck or VerificationOperation.ReadCheckResponseHistory or VerificationOperation.RespondReportCheck or VerificationOperation.WithdrawReportCheck)
             name += $"/reportChecks/{Route("check")}";
         if (!VerificationTarget.TryParse(name, out var target) || !target!.Supports(operation))
         {

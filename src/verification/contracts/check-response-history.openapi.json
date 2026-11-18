@@ -1,0 +1,609 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Verification immutable response history candidate",
+    "version": "0.1.0",
+    "description": "Product HTTP/DI with guarded isolated SQL. Requires explicit VerificationProgress freshness and VerificationLists policy. Formal IdentityServer/access adapter, legacy history reconciliation and acceptance pending; document validation is not full AIP certification."
+  },
+  "security": [
+    {
+      "IdentityServerBearer": []
+    }
+  ],
+  "paths": {
+    "/v1/verificationPeriods/{period}/schoolVerifications/{school}/reportChecks/{check}/responses/{response}": {
+      "get": {
+        "operationId": "GetCheckResponse",
+        "summary": "Read one immutable first-stage response",
+        "description": "Requires ReadCheckResponseHistory on the exact ReportCheck parent; no query overrides. Original actor remains historical, not the current reader. Does not require current completion/applicability.",
+        "parameters": [
+          {
+            "name": "period",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
+              "maxLength": 63
+            }
+          },
+          {
+            "name": "school",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
+              "maxLength": 63
+            }
+          },
+          {
+            "name": "check",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
+              "maxLength": 63
+            }
+          },
+          {
+            "name": "response",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,18}$",
+              "description": "Canonical positive Int64 decimal revision <=9223372036854775807; no leading zeros."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The immutable resource itself.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive read results and errors are not stored.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_ARGUMENT / REQUEST_INVALID; invalid canonical name, query or continuation token.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive read results and errors are not stored.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED / IDENTITY_REQUIRED; valid IdentityServer identity and session required.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive read results and errors are not stored.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              },
+              "WWW-Authenticate": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "Bearer"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "PERMISSION_DENIED / ACCESS_DENIED; current exact parent history capability required, before existence disclosure.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive read results and errors are not stored.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND / RESOURCE_NOT_FOUND; known parent or requested response absent after authorization.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive read results and errors are not stored.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UNAVAILABLE: IDENTITY_UNAVAILABLE, ACCESS_SOURCE_UNAVAILABLE, CHECK_RESPONSE_HISTORY_UNAVAILABLE, PERSISTENCE_UNAVAILABLE or CHECK_RESPONSE_HISTORY_DATA_UNAVAILABLE. Unknown history is not an empty success.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive read results and errors are not stored.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL / INTERNAL_ERROR; safe request identifier, no dependency details.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive read results and errors are not stored.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/verificationPeriods/{period}/schoolVerifications/{school}/reportChecks/{check}/responses": {
+      "get": {
+        "operationId": "ListCheckResponses",
+        "summary": "Read a bounded page of immutable responses",
+        "description": "Uses the same exact parent history capability as Get. First page fixes the upper history revision; later appends appear in a fresh listing. Rejects unknown/repeated query parameters. Missing expected immutable rows is unavailable, not end of collection.",
+        "parameters": [
+          {
+            "name": "period",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
+              "maxLength": 63
+            }
+          },
+          {
+            "name": "school",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
+              "maxLength": 63
+            }
+          },
+          {
+            "name": "check",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
+              "maxLength": 63
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0,
+              "default": 0
+            },
+            "description": "0 or omitted uses explicit runtime default; larger values clamp to runtime maximum. Negative or overflowing values rejected."
+          },
+          {
+            "name": "pageToken",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 4096
+            },
+            "description": "Opaque authenticated token. Bound to actor, exact parent, order and original expiry; only pageSize may change. Each request reauthorizes."
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Only empty or whitespace is supported. Current-state and account-status filtering are not history semantics."
+          },
+          {
+            "name": "orderBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "",
+                "responseRevision",
+                "responseRevision desc"
+              ],
+              "default": "responseRevision desc"
+            },
+            "description": "Numeric ordering, latest first by default; normalized whitespace accepted."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Page of responses; empty nextPageToken means end.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive read results and errors are not stored.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListCheckResponsesResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_ARGUMENT / REQUEST_INVALID; invalid canonical name, query or continuation token.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive read results and errors are not stored.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED / IDENTITY_REQUIRED; valid IdentityServer identity and session required.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive read results and errors are not stored.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              },
+              "WWW-Authenticate": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "Bearer"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "PERMISSION_DENIED / ACCESS_DENIED; current exact parent history capability required, before existence disclosure.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive read results and errors are not stored.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND / RESOURCE_NOT_FOUND; known parent or requested response absent after authorization.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive read results and errors are not stored.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UNAVAILABLE: IDENTITY_UNAVAILABLE, ACCESS_SOURCE_UNAVAILABLE, CHECK_RESPONSE_HISTORY_UNAVAILABLE, PERSISTENCE_UNAVAILABLE or CHECK_RESPONSE_HISTORY_DATA_UNAVAILABLE. Unknown history is not an empty success.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive read results and errors are not stored.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL / INTERNAL_ERROR; safe request identifier, no dependency details.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive read results and errors are not stored.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "IdentityServerBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Existing IdentityServer. Exact issuer/audience/active-session configuration is a WI-05 integration dependency."
+      }
+    },
+    "schemas": {
+      "CheckResponse": {
+        "type": "object",
+        "required": [
+          "name",
+          "comment",
+          "dataRevision",
+          "responseRevision",
+          "actor",
+          "createTime"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^verificationPeriods/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?/schoolVerifications/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?/reportChecks/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?/responses/[1-9][0-9]{0,18}$",
+            "readOnly": true
+          },
+          "comment": {
+            "type": "string",
+            "description": "Exact historical text, including empty/whitespace/Unicode. Not truncated to current command input limit.",
+            "readOnly": true
+          },
+          "dataRevision": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Opaque original data version, not the current source revision.",
+            "readOnly": true
+          },
+          "responseRevision": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "description": "Positive Int64 decimal string <=9223372036854775807. Preserves JavaScript precision.",
+            "readOnly": true
+          },
+          "actor": {
+            "$ref": "#/components/schemas/CheckResponseActor"
+          },
+          "createTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Original successful response timestamp, RFC3339 with timezone.",
+            "readOnly": true
+          }
+        }
+      },
+      "CheckResponseActor": {
+        "type": "object",
+        "readOnly": true,
+        "required": [
+          "issuer",
+          "subject",
+          "legacyUserKey"
+        ],
+        "properties": {
+          "issuer": {
+            "type": "string",
+            "minLength": 1,
+            "readOnly": true
+          },
+          "subject": {
+            "type": "string",
+            "format": "uuid",
+            "readOnly": true,
+            "description": "Original nonempty verified subject UUID."
+          },
+          "legacyUserKey": {
+            "type": "string",
+            "minLength": 1,
+            "readOnly": true
+          }
+        },
+        "description": "Immutable original actor. This read does not look up or require the original account to remain active."
+      },
+      "ListCheckResponsesResponse": {
+        "type": "object",
+        "required": [
+          "responses",
+          "nextPageToken"
+        ],
+        "properties": {
+          "responses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CheckResponse"
+            }
+          },
+          "nextPageToken": {
+            "type": "string"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer"
+              },
+              "status": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "@type": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "@type"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "code",
+              "status",
+              "message",
+              "details"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      }
+    }
+  }
+}

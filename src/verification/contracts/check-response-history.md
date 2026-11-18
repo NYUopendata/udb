@@ -1,6 +1,6 @@
 # 不可變回報歷史查詢
 
-WI-08-0007，依[API 資源與 Get／List 契約](../../../external/as-is-candidates/verification/review/03-api-contract.md)、[核章前回報交易](pre-upload-command-persistence.md)與[原生進度](native-submission-progress.md)。本輪完成 Application 用例與有界 Repository 契約；後續 WI-08-0008 已接合[隔離 SQL Reader](check-response-history-sql.md)，產品 HTTP／DI 尚待完成。
+WI-08-0007，依[API 資源與 Get／List 契約](../../../external/as-is-candidates/verification/review/03-api-contract.md)、[核章前回報交易](pre-upload-command-persistence.md)與[原生進度](native-submission-progress.md)。本輪完成 Application 用例與有界 Repository 契約；後續 WI-08-0008 已接合[隔離 SQL Reader](check-response-history-sql.md)，WI-08-0009 另已接合[產品 HTTP／DI](check-response-history-http.md)。
 
 ## 資源與責任
 
@@ -48,6 +48,6 @@ token 沿用既有 AES-GCM codec，內含用途版本、actor 三元識別、par
 
 [本輪證據](../../../external/as-is-candidates/verification/implementation-evidence/WI-08-0007.json)記錄有效 RED、一般回歸、SQL 回歸與限制。新用例驗證使用合成授權及歷史 repository、真實 token codec；SQL 回歸只證明既有功能未退步，不能當新歷史 SQL 入口驗證。
 
-[WI-08-0008 SQL 接合](check-response-history-sql.md)另有真實回報／撤回歷史、分頁、交易競爭及恢復證據；上段測試替身說明保留為 WI-08-0007 的驗證界線。下一輪接合 Get／List HTTP／DI／OpenAPI，驗證實際資料流程與安全錯誤。正式 IdentityServer／授權 adapter、legacy 歷史對帳、獨立複核與完整業務驗收仍 NOT_RUN；WI-08 保持 PARTIAL。
+[WI-08-0008 SQL 接合](check-response-history-sql.md)另有真實回報／撤回歷史、分頁、交易競爭及恢復證據；上段測試替身說明保留為 WI-08-0007 的驗證界線。[WI-08-0009 HTTP／DI／OpenAPI](check-response-history-http.md)另記產品入口與真正 SQL 流程證據。正式 IdentityServer／授權 adapter、legacy 歷史對帳、獨立複核與完整業務驗收仍 NOT_RUN；WI-08 保持 PARTIAL。
 
 設計查閱（2026-11-18）：[AIP-122 資源名稱](https://google.aip.dev/122)、[AIP-131 Get](https://google.aip.dev/131)、[AIP-132 List](https://google.aip.dev/132)、[AIP-158 分頁](https://google.aip.dev/158)。歷史能力、排序、版本上限與連續序號為本專案的設計，不是 Google 指定的業務規則；本輪不是全量 AIP 合規驗收。

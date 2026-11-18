@@ -84,6 +84,12 @@ internal static class PersistenceRegistration
             return options.Mode == "Unconfigured" ? new UnconfiguredReportCheckReadRepository()
                 : new SqlReportCheckReadRepository(new(options.ConnectionString, options.ExpectedMachine));
         });
+        services.TryAddScoped<ICheckResponseReadRepository>(provider =>
+        {
+            var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
+            return options.Mode == "Unconfigured" ? new UnconfiguredCheckResponseReadRepository()
+                : new SqlCheckResponseReadRepository(new(options.ConnectionString, options.ExpectedMachine));
+        });
         services.TryAddScoped<IPreUploadCheckRepository>(provider =>
         {
             var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
@@ -194,5 +200,11 @@ internal sealed class UnconfiguredReportConfigUpdateRepository : IReportConfigUp
 internal sealed class UnconfiguredPreUploadCheckRepository : IPreUploadCheckRepository
 {
     public Task<PreUploadCheckWriteResult> ExecuteAsync(VerificationActor actor, PreUploadCheckWrite request, CancellationToken cancellationToken = default)
+        => throw new VerificationPersistenceUnavailableException();
+}
+
+internal sealed class UnconfiguredCheckResponseReadRepository : ICheckResponseReadRepository
+{
+    public Task<CheckResponseReadSnapshot?> ReadAsync(string parent, CheckResponseWindow window, CancellationToken cancellationToken)
         => throw new VerificationPersistenceUnavailableException();
 }
