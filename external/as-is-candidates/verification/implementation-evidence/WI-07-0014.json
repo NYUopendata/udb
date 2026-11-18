@@ -1,0 +1,429 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-07-0014",
+  "recorded_at": "2026-11-18T02:35:58.919672+00:00",
+  "evidence_level": "ACTUAL_ISOLATED_SQL_READER_WITH_SYNTHETIC_SIGNATURE_AND_ACCESS_PROVIDERS",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/school-progress-sql.md",
+      "sha256": "39673bc2a3bd5752af59e76c55c99ec37c70d193284c1407024e0509258c69c3"
+    },
+    {
+      "path": "src/verification/contracts/school-progress-read.md",
+      "sha256": "85b0803bd067a7cac741d8625452979b3dd296377515a12de341fdeedd089d60"
+    },
+    {
+      "path": "src/verification/README.md",
+      "sha256": "fddbdd89e70f4d8089600bb12259cb095545648414e01873b7ee4210848510af"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Application/Persistence/SignatureEvidenceVerification.cs",
+      "sha256": "50f5ecd9abbfd92d43cb67ad62cda2612e1eada5fba43522cb9ddd79d4713973"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolProgressReadRepository.cs",
+      "sha256": "1b4f3be87a7b7d133bf9fdf5d7d2726d09985cfc90efc074a1cbde9813387297"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressReadSqlTests.cs",
+      "sha256": "ba6c1cb5bc726ada46dd582fb260a292b010a6b7d56e83fecfd195d5f0f601a6"
+    }
+  ],
+  "document_checks": {
+    "bound_specification_hashes": 8,
+    "plan_dependencies_unchanged": true,
+    "local_markdown_links": 31,
+    "schema_v1_to_v5_hashes_unchanged": true,
+    "openapi_documents": "PASS_DOCUMENT_ONLY",
+    "result": "PASS"
+  },
+  "red": {
+    "command": "python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0014-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 206,
+      "executed": 206,
+      "passed": 178,
+      "failed": 28,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Incomplete_or_invalid_evidence_does_not_become_zero_or_green(variant: \"manifest-blank-source\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Unverified_or_unconfigured_signature_source_cannot_turn_green(unconfigured: False)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Incomplete_or_invalid_evidence_does_not_become_zero_or_green(variant: \"missing-first-config\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Incomplete_or_invalid_evidence_does_not_become_zero_or_green(variant: \"manifest-unknown\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Invalid_resource_is_rejected_before_opening_database(name: \"verificationPeriods/p115/stages/second/internalChe\"···)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Removed_check_is_not_in_current_denominator_but_history_remains",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Aggregate_etag_changes_when_config_or_evidence_changes_without_school_version_change",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Invalid_resource_is_rejected_before_opening_database(name: \"verificationPeriods/p115\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Invalid_resource_is_rejected_before_opening_database(name: \"verificationPeriods/p115/schoolVerifications/s01/r\"···)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Cancellation_precedes_database_open",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Incomplete_or_invalid_evidence_does_not_become_zero_or_green(variant: \"signature-blank-source\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Incomplete_or_invalid_evidence_does_not_become_zero_or_green(variant: \"partial-members\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Incomplete_or_invalid_evidence_does_not_become_zero_or_green(variant: \"signature-future-time\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Incomplete_or_invalid_evidence_does_not_become_zero_or_green(variant: \"signature-wrong-revision\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.School_progress_includes_ten_checks_despite_only_three_individual_read_grants",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Sql_snapshot_and_application_project_full_school_matrix(completed: 10, submitted: 11, expected: Completed)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Explicit_zero_manifest_is_no_checks_without_signature_confirmation",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.External_evidence_confirmation_occurs_after_sql_locks_are_released",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Incomplete_or_invalid_evidence_does_not_become_zero_or_green(variant: \"signature-unknown\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Unverified_or_unconfigured_signature_source_cannot_turn_green(unconfigured: True)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Sql_snapshot_and_application_project_full_school_matrix(completed: 4, submitted: null, expected: InProgress)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Completed_response_for_old_data_revision_requires_recheck",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Sql_snapshot_and_application_project_full_school_matrix(completed: 0, submitted: null, expected: NotStarted)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Concurrent_atomic_writer_and_reader_never_mix_school_response_and_signature_revisions",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Sql_snapshot_and_application_project_full_school_matrix(completed: 10, submitted: null, expected: InProgress)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Closed_config_and_expired_period_do_not_shrink_denominator_or_complete_pending_items",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Same_school_in_other_period_does_not_leak_into_snapshot",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Incomplete_or_invalid_evidence_does_not_become_zero_or_green(variant: \"manifest-future-time\")",
+        "outcome": "Failed"
+      }
+    ],
+    "reason": "28項新案例因Reader尚未實作的NotImplementedException失敗；既有178項通過。"
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "api_regression": {
+    "command": "dotnet test src/verification/Verification.slnx --no-build --nologo --logger 'trx;LogFileName=api.trx' --results-directory /tmp/verification-wi07-0014-api",
+    "exit_code": 0,
+    "counters": {
+      "total": 518,
+      "executed": 518,
+      "passed": 518,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": []
+  },
+  "sql_green": {
+    "command": "python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0014-green-final",
+    "exit_code": 0,
+    "counters": {
+      "total": 207,
+      "executed": 207,
+      "passed": 207,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Aggregate_etag_changes_when_config_or_evidence_changes_without_school_version_change",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Incomplete_or_invalid_evidence_does_not_become_zero_or_green(variant: \"signature-wrong-revision\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Invalid_resource_is_rejected_before_opening_database(name: \"verificationPeriods/p115/stages/second/internalChe\"···)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Cancellation_precedes_database_open",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Sql_snapshot_and_application_project_full_school_matrix(completed: 4, submitted: null, expected: InProgress)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Incomplete_or_invalid_evidence_does_not_become_zero_or_green(variant: \"signature-blank-source\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Unverified_or_unconfigured_signature_source_cannot_turn_green(unconfigured: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Same_school_in_other_period_does_not_leak_into_snapshot",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Incomplete_or_invalid_evidence_does_not_become_zero_or_green(variant: \"manifest-future-time\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Incomplete_or_invalid_evidence_does_not_become_zero_or_green(variant: \"manifest-unknown\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Incomplete_or_invalid_evidence_does_not_become_zero_or_green(variant: \"missing-first-config\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Sql_snapshot_and_application_project_full_school_matrix(completed: 0, submitted: null, expected: NotStarted)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Completed_response_for_old_data_revision_requires_recheck",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.External_evidence_confirmation_occurs_after_sql_locks_are_released",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Removed_check_is_not_in_current_denominator_but_history_remains",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Concurrent_atomic_writer_and_reader_never_mix_school_response_and_signature_revisions",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Sql_snapshot_and_application_project_full_school_matrix(completed: 10, submitted: null, expected: InProgress)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Invalid_resource_is_rejected_before_opening_database(name: \"verificationPeriods/p115/schoolVerifications/s01/r\"···)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Incomplete_or_invalid_evidence_does_not_become_zero_or_green(variant: \"partial-members\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Existing_response_writer_and_progress_reader_preserve_revision_consistency_and_reject_stale_signature_evidence",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Unverified_or_unconfigured_signature_source_cannot_turn_green(unconfigured: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Invalid_resource_is_rejected_before_opening_database(name: \"verificationPeriods/p115\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Closed_config_and_expired_period_do_not_shrink_denominator_or_complete_pending_items",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Explicit_zero_manifest_is_no_checks_without_signature_confirmation",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Incomplete_or_invalid_evidence_does_not_become_zero_or_green(variant: \"signature-unknown\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.School_progress_includes_ten_checks_despite_only_three_individual_read_grants",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Incomplete_or_invalid_evidence_does_not_become_zero_or_green(variant: \"manifest-blank-source\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Incomplete_or_invalid_evidence_does_not_become_zero_or_green(variant: \"signature-future-time\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.SchoolProgressReadSqlTests.Sql_snapshot_and_application_project_full_school_matrix(completed: 10, submitted: 11, expected: Completed)",
+        "outcome": "Passed"
+      }
+    ],
+    "scope": "Real guarded SQL Server school aggregate reader and existing Application; synthetic grants and signature verification.",
+    "assertions": [
+      "Full current school set produces the four color cases regardless of individual check grants; an explicit zero set needs no signature.",
+      "Unknown/incomplete/current-version-mismatched/future/blank-source evidence refuses output; old response data revision requires recheck.",
+      "Removed memberships retain old check/response history; Close and expiration do not shrink denominator or complete records.",
+      "Period isolation, aggregate ETag changes without school rowversion, invalid resource and cancellation are checked.",
+      "Concurrent atomic fixture updates never mix school/response/signature revisions; external verification occurs after SQL locks are released.",
+      "Existing Respond Repository and Reader run concurrently; root and response counts remain consistent, and the old signature observation is rejected after root revision advances."
+    ]
+  },
+  "intermediate_failure": {
+    "phase": "additional_test_compile",
+    "error": "CS8604 at Assert.All nullable collection",
+    "resolution": "Use the explicitly required nonnull Facts.Reports assertion; final SQL build and all tests pass."
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "AuditEvent": 0,
+      "CheckResponseHistory": 0,
+      "IdempotencyRecord": 0,
+      "ReportCheck": 0,
+      "ReportConfig": 0,
+      "SchemaMigration": 5,
+      "SchoolApplicabilityMember": 0,
+      "SchoolApplicabilityRevision": 0,
+      "SchoolSignatureEvidence": 0,
+      "SchoolVerification": 0,
+      "VerificationStage": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      },
+      {
+        "version": 5,
+        "script_sha256": "361CE656A13E73A81AC851A1B6E87118405DF73F1B26C8FAF8D46FFBF713D801",
+        "schema_sha256": "0CA70F705792261EB1E3CAE6A11C6088C999788BE066B07CBDEC8B1E6C9FDE01"
+      }
+    ]
+  },
+  "limitations": [
+    "候選SQL Reader已接合Application，尚無校級進度HTTP／DI及全校清單。",
+    "SQL使用真正專用容器，但校期資料、權限與核章verifier為合成；不能證明正式IdentityServer、來源或實際檔案可靠性。",
+    "未配置verifier回false；非零集合缺可信核章觀測仍為DataUnavailable，不假定未提交或顯示假綠。",
+    "既有Respond Repository增加校期要求版本後，舊核章觀測不再適用；後續寫入命令必須整合核章證據、適用集合及鎖定守衛，目前不可直接公開為學校回報API。",
+    "快照為SQL觀測時點的一致結果；外部核章確認不持SQL鎖，Application在其後檢查年齡。未保證回應時最新或跨請求快照。",
+    "SQL會鎖定該期First設定範圍；正式多校負載、時鐘同步及X09新鮮度門檻尚待驗證／核定，測試一分鐘不是產品預設。",
+    "28項新案例有缺實作RED；追加既有Respond並行回歸無個別RED。中途測試nullable編譯錯誤已修復，最終build/test全過。",
+    "正式入口、實際核章、業務驗收與獨立複核NOT_RUN；WI-07保持PARTIAL。"
+  ],
+  "new_progress_http_verification": "NOT_RUN",
+  "formal_file_verification": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_writes": false,
+  "push_performed": false
+}

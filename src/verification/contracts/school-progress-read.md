@@ -1,6 +1,6 @@
 # 校級進度可信讀取用例
 
-WI-07-0012 接合 [SchoolProgress 純投影](school-progress.md) 與既有校級讀權。這是 Application 契約與用例，尚未提供 SQL Repository、產品 HTTP／DI 或全校清單。既有[首批讀取 OpenAPI](first-stage-read.openapi.json)仍是未接合候選，不能以本輪測試宣稱正式入口已完成。
+WI-07-0012 接合 [SchoolProgress 純投影](school-progress.md) 與既有校級讀權。此段記錄 Application 契約與用例；WI-07-0014 已補上 [SQL Repository](school-progress-sql.md)，產品 HTTP／DI 與全校清單仍待接合。既有[首批讀取 OpenAPI](first-stage-read.openapi.json)仍是未接合候選，不能以本輪測試宣稱正式入口已完成。
 
 ## 讀取責任與權限
 
@@ -60,3 +60,5 @@ WI-07-0012 接合 [SchoolProgress 純投影](school-progress.md) 與既有校級
 詳見 [WI-07-0012](../../../external/as-is-candidates/verification/implementation-evidence/WI-07-0012.json)。以上使用合成 Repository／授權／時鐘，只證明 Application 對該契約的處理；沒有本輪新 SQL 讀取驗證、產品 HTTP、正式 IdentityServer、正式新鮮度門檻或獨立複核。WI-07 保持 PARTIAL。
 
 WI-07-0013 後續：[schema v5](progress-snapshot-persistence.md)已提供版本化適用集合及核章觀測證據結構，舊未知列保留null；以上v4缺口保留作查證歷程。下一步為完整交易讀取與並行驗證，尚不能由新增欄位直接宣稱進度API或附件驗收完成。
+
+WI-07-0014 後續：完整 SQL 交易讀取、有效資料／回報版本及可信核章確認介面已實作，詳見 [SQL 讀取界線](school-progress-sql.md)。前述 v4 缺口與 WI-07-0012 測試限制為原輪查證歷程；正式檔案來源、產品 HTTP 及新鮮度驗收仍未完成。
