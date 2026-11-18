@@ -28,7 +28,7 @@ status: proposed / pending-review；L4操作與L5 HTTP表達分列。依 M10 使
 3. 涉及修改的操作驗證當前狀態及etag；回報另驗dataRevision；核章另驗summaryEtag及signatureRequirementRevision。重送成功請求先按冪等紀錄辨識，不因原etag已過期而重做或誤判，但每次仍先驗權。
 4. 主資料、回報歷史、核章要求、稽核與持久通知意圖需一致提交；不可出現主資料已更新但回應稱未處理、無法追查的狀態。外部檔案及郵件另有補償與狀態查詢。
 5. 原始資料由外部資料單位處理。本API不接受學校直接PATCH來源數字，也不將問題備註設為「未完成」。
-6. 解鎖有效至第一階段作業期程結束；成功再次上傳仍立即結束並鎖定。學校修改命令必須在執行時檢查期程，不能只靠到期清理排程；到期尚未完成者保留未完成原因，不清掉已完成表冊。
+6. 解鎖當下原核章立即失效，未修改也須重新核章；期限跟隨合法調整後的第一階段作業期程結束時間；不提供提前重新鎖定。成功再次上傳仍立即結束並鎖定。學校修改命令必須在執行時檢查期程，不能只靠到期清理排程；到期尚未完成者保留未完成原因，不清掉已完成表冊。
 7. 第一階段總表取得／下載及核章上傳都驗證有適用表冊且全校全部完成；零適用免核章，不以空集合建立核章義務。第二階段不建立學校核章要求；校方不能存取內部檢核入口。檢核完成與實際發布是不同邊界，本API不因完成或到期自動發布。
 8. 依BR15核章前允許撤回，保留歷史、撤回稽核與版本；已上傳後不能藉撤回自行解鎖。依BR16批次逐筆提交，單筆失敗不回滾其他成功項；此規則不擴大到核章多檔提交或來源異動事件。
 
@@ -48,8 +48,8 @@ status: proposed / pending-review；L4操作與L5 HTTP表達分列。依 M10 使
 | InternalCheck：I | `reportConfig, target, dataRevision, state, completedBy, completeTime, comment, etag`；均輸出；target的粒度待X08確認 | 系統依第二階段內部任務建置；Complete操作記錄內部人員自己的檢核，不要求核章；不開放校方 |
 | CheckResponse：C/responses/{response} | `comment, dataRevision, responseRevision, actor, createTime`；代表一次成功回報的不可變歷史 | Respond產生；Get/List唯讀。currentResponse只是目前有效歷史的參照 |
 | VerificationSummary：S/summary | singleton；`school, period, signatureRequirementRevision, entries, etag, generatedTime`；entries含第一階段表冊、資料／回報版本及問題備註 | 全校負責表冊全部完成才可取得及下載；etag對內容快照，generatedTime不應讓相同內容每次失效 |
-| SignatureSubmission：S/signatureSubmissions/{submission} | `signatureRequirementRevision`必填且immutable；`summaryEtag`必填input-only；`files`必填整組；`actor, createTime, state`輸出；state為CURRENT或SUPERSEDED | 成功Create就是完成核章上傳並鎖定；歷史唯讀；因來源／回報改變，伺服器將舊核章標過期 |
-| UnlockGrant：S/unlockGrants/{grant} | `scope`為REPORT_CHECK或SCHOOL_PERIOD；前者必填`reportCheck`；`reason`必填；`expireTime`由第一階段期程結束時間推導並輸出；`state, actor, createTime, etag`輸出 | 管理者Create，不能自行給超期期限；再次上傳結束後失效；撤銷仍為提案。期程調整時既有grant是否跟隨另待Q03 |
+| SignatureSubmission：S/signatureSubmissions/{submission} | `signatureRequirementRevision`必填且immutable；`summaryEtag`必填input-only；`files`必填整組；`actor, createTime, state`輸出；state為CURRENT或SUPERSEDED | 成功Create就是完成核章上傳並鎖定；歷史唯讀；因解鎖或來源／回報改變，伺服器將舊核章標過期 |
+| UnlockGrant：S/unlockGrants/{grant} | `scope`為REPORT_CHECK或SCHOOL_PERIOD；前者必填`reportCheck`；`reason`必填；`expireTime`由第一階段期程結束時間推導並輸出；`state, actor, createTime, etag`輸出 | 管理者Create，立即使原核章失效；不能自行給期限，expireTime跟隨合法期程調整；再次上傳結束後失效；不提供提前重新鎖定／撤銷，見[Q03裁定](decisions-admin-unlock.md) |
 | SourceChange：P/sourceChanges/{change} | `sourceSystem, sourceBatchId, affectedChecks[]`必填；每筆含reportCheck、previousDataRevision、dataRevision；`appliedTime, state`輸出 | 可信供數主體Create；成功時異動配對已套用；Get/List限管理及可信來源 |
 | Reminder：S/reminders/{reminder} | `notificationType`可選，候選預設ALL_OUTSTANDING；`reason, outstandingChecks, recipientSnapshot, state, attempts, acceptedTime, lastError`輸出 | 管理者Create；建立時持久化通知意圖，state=QUEUED或SKIPPED；後續DISPATCHING/ACCEPTED/FAILED/UNKNOWN |
 | ReportPackage：P/reportPackages/{package} | `school`或管理者跨校範圍、`format, dataRevision, createTime, checksum, availability`；均輸出 | 外部產檔服務提供；Verification驗權及下載；X04未確認前不可聲稱期別包已可用 |
@@ -75,12 +75,13 @@ status: proposed / pending-review；L4操作與L5 HTTP表達分列。依 M10 使
 | CompleteInternalCheck | name=I、etag、dataRevision、comment、requestId → InternalCheck | 內部檢核能力、第二階段可操作及當前版本；寫入內部結果與稽核；全部內部任務完成時結束準備公開，不產生學校核章要求 |
 | CreateSignatureSubmission | parent=S、signatureSubmission、requestId → SignatureSubmission | 有適用表冊且全部完成、當前summaryEtag／要求版本及檔案符合；整組持久保存後立即結束並鎖定；不得只成功一檔就標整組成功 |
 | DownloadSignatureSubmission | name、attachmentId → 已授權檔案bytes | 權限及保留政策適用歷史檔；不存在回NOT_FOUND，metadata存在但實體不可讀回可追蹤失敗；不改鎖定 |
-| CreateUnlockGrant | parent=S、unlockGrant、requestId → UnlockGrant | 管理能力、原因、合法範圍、當前schoolVerificationEtag（請求參數）；期程未結束；有效至期程結束；未修改核章效力仍待Q03，不任意裁定 |
-| RevokeUnlockGrant | name、etag、reason、requestId → UnlockGrant | 管理能力；收回後續修改許可；已修改仍欠新核章，不能因撤銷而恢復舊檔效力 |
+| CreateUnlockGrant | parent=S、unlockGrant、requestId → UnlockGrant | 管理能力、原因、合法範圍、當前schoolVerificationEtag（請求參數）；期程未結束；當下原核章立即失效並產生新要求，保留表冊完成；期限跟隨合法調整後的期程結束時間 |
 | CreateSourceChange | parent=P、sourceChange、requestId → SourceChange | 可信來源；配對均屬P且版本鏈連續；sourceSystem+sourceBatchId唯一；同批不同內容拒絕；成功時精準重開與核章失效已提交 |
 | CreateReminder | parent=S、通知類型、requestId → Reminder | 管理能力；從同一進度計算未完成原因；收件人解析按Q07，不接受任意收件地址；持久入列成功不代表寄送成功 |
 | DownloadReportPackage | name → 檔案bytes | 校級包只允許對應校／具跨校能力者；完整跨校包需獨立能力；授權與資料版本先核對 |
 | PreviewReportCheck | name、dataRevision → PreviewReportCheckResponse | 取得對應版本的表冊內容及統計說明參照；報表資料shape與說明缺漏回應待X04；不得任意轉發客戶端URL |
+
+Q03已確認不提供RevokeUnlockGrant、刪除解鎖紀錄或管理者提前重新鎖定；再次上傳成功及期程截止仍依共同規則停止修改。期程調整的操作資格／重開政策仍由Q01另行界定。
 
 管理者代校填寫已由M14禁止；核章前撤回已由M16允許，透過Withdraw明確狀態轉移，不能用通用DELETE刪歷史。學校刪除已提交核章或直接撤回不得繞過M06鎖定。M17核定部分成功的批次完成，不包含批次撤回。
 
@@ -122,7 +123,6 @@ CreateReportConfig 明確對應本期表冊建立；First／Second 不能因畫�
 | List/Get/CreateSignatureSubmission | GET/POST `/v1/{parent=verificationPeriods/*/schoolVerifications/*}/signatureSubmissions`；GET `/v1/{name=verificationPeriods/*/schoolVerifications/*/signatureSubmissions/*}` | POST body=SignatureSubmission；requestId為query |
 | DownloadSignatureSubmission | GET `/v1/{name=verificationPeriods/*/schoolVerifications/*/signatureSubmissions/*}:download` | query=attachmentId；成功body為二進位media，失敗為JSON error |
 | List/Get/CreateUnlockGrant | GET/POST `/v1/{parent=verificationPeriods/*/schoolVerifications/*}/unlockGrants`；GET `/v1/{name=verificationPeriods/*/schoolVerifications/*/unlockGrants/*}` | POST body=UnlockGrant；query=requestId,schoolVerificationEtag |
-| RevokeUnlockGrant | POST `/v1/{name=verificationPeriods/*/schoolVerifications/*/unlockGrants/*}:revoke` | body={etag,reason,requestId} |
 | List/Get/CreateSourceChange | GET/POST `/v1/{parent=verificationPeriods/*}/sourceChanges`；GET `/v1/{name=verificationPeriods/*/sourceChanges/*}` | POST body=SourceChange；requestId為query；限可信來源／管理者 |
 | List/Get/CreateReminder | GET/POST `/v1/{parent=verificationPeriods/*/schoolVerifications/*}/reminders`；GET `/v1/{name=verificationPeriods/*/schoolVerifications/*/reminders/*}` | POST body=Reminder可輸入欄位；requestId為query |
 | List/GetReportPackage | GET `/v1/{parent=verificationPeriods/*}/reportPackages`；GET `/v1/{name=verificationPeriods/*/reportPackages/*}` | List共通query |

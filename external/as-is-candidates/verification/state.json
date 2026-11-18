@@ -2,7 +2,7 @@
   "schema_version": "verification.goal-state.v1",
   "state_revision": 46,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T15:37:47.028098+00:00",
+  "updated_at": "2026-11-18T15:52:50.116391+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -17,11 +17,11 @@
     "inputs": [
       {
         "path": "external/as-is-candidates/verification/work-items/items.json",
-        "sha256": "a16f2cd98894ccb83d904629dfe6a63d87d1cc3323e9d3090e97ce567e6bbdb8"
+        "sha256": "418c2e220ca1a49a51007c1d3ca5b22e98fd5f6b954c2246671dfef0f4556ac7"
       },
       {
         "path": "external/as-is-candidates/verification/work-items/work-items.md",
-        "sha256": "63670ace7d620b543fe3467ee2079ba91057843c09d8dbaf29a25b92b0ce9e79"
+        "sha256": "13ec0dbca6c9e9a1aa5d511dcc189ca90a00e7cf3317c81b3e0b251ad0e5d08c"
       },
       {
         "path": "external/as-is-candidates/verification/work-items/goal-runbook.md",
@@ -29,19 +29,19 @@
       },
       {
         "path": "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
-        "sha256": "7cddad2c7369201ec31c530139b39a411a608b6b03ef50ecf8d3cf4d7b682eed"
+        "sha256": "cbfced4a94f822e3d0c85d31172c52b48643f706704fce6fb1e5b863d3d56898"
       },
       {
         "path": "external/as-is-candidates/verification/review/03-api-contract.md",
-        "sha256": "2912f2fafac072463e4b2261cd69dec19dd575df065617a14508537b021cdab8"
+        "sha256": "677893435514f644214b549753d66963dcaaba1f008d315980bbdd519f50d88e"
       },
       {
         "path": "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
-        "sha256": "c4a31ed61c399a7629dc2841a60c56c401b2a3dc07230405809779c1fe6889b8"
+        "sha256": "009ed3158fb361d0ec26aacc466e3dc9d84bc005b5b15adf0c550252a795eddb"
       },
       {
         "path": "external/as-is-candidates/verification/review/05-review-decisions.md",
-        "sha256": "8715bcff670cb178f8651db001baaf48e0236c5bcc625157d52b73904095b41d"
+        "sha256": "629551aaa3e9eee04d16e99dfab4779ace5508592803c52b9935f34f6af8afe2"
       },
       {
         "path": "external/as-is-candidates/verification/review/06-ui-and-progress.md",
@@ -50,6 +50,10 @@
       {
         "path": "external/as-is-candidates/verification/review/decisions-signature-upload.md",
         "sha256": "8c48d68dea52d06de53677729aedbe13cd52bbf31d88d2b2cd2fb8c2decdadeb"
+      },
+      {
+        "path": "external/as-is-candidates/verification/review/decisions-admin-unlock.md",
+        "sha256": "ead8e9cad25bde4aae35185688e09d8be50f00e442f484170957e391afeecd6e"
       }
     ],
     "change_history": [
@@ -458,6 +462,161 @@
         "affected_items": [
           "WI-11"
         ]
+      },
+      {
+        "round_id": "WI-12-0001",
+        "recorded_at": "2026-11-18T15:49:17.334120+00:00",
+        "path": "external/as-is-candidates/verification/work-items/items.json",
+        "previous_sha256": "a16f2cd98894ccb83d904629dfe6a63d87d1cc3323e9d3090e97ce567e6bbdb8",
+        "sha256": "418c2e220ca1a49a51007c1d3ca5b22e98fd5f6b954c2246671dfef0f4556ac7",
+        "user_statements": [
+          "解鎖時立即失效，必須重新核章",
+          "跟隨新的期程結束時間",
+          "不提供此操作；重新上傳核章或期程結束才鎖定"
+        ],
+        "reason": "Q03明示裁定：立即核章失效、期限跟隨、不提供提前重新鎖定；移除撤銷提案。",
+        "impact": "保留M01-M20、BR/AC/WI識別及依賴；變更BR08/10、AC04/05/16及WI12相應驗收內容，不是自動重置hash。",
+        "affected_items": [
+          "WI-07",
+          "WI-11",
+          "WI-12",
+          "WI-13",
+          "WI-18",
+          "WI-19",
+          "WI-20"
+        ]
+      },
+      {
+        "round_id": "WI-12-0001",
+        "recorded_at": "2026-11-18T15:49:17.334120+00:00",
+        "path": "external/as-is-candidates/verification/work-items/work-items.md",
+        "previous_sha256": "63670ace7d620b543fe3467ee2079ba91057843c09d8dbaf29a25b92b0ce9e79",
+        "sha256": "13ec0dbca6c9e9a1aa5d511dcc189ca90a00e7cf3317c81b3e0b251ad0e5d08c",
+        "user_statements": [
+          "解鎖時立即失效，必須重新核章",
+          "跟隨新的期程結束時間",
+          "不提供此操作；重新上傳核章或期程結束才鎖定"
+        ],
+        "reason": "Q03明示裁定：立即核章失效、期限跟隨、不提供提前重新鎖定；移除撤銷提案。",
+        "impact": "保留M01-M20、BR/AC/WI識別及依賴；變更BR08/10、AC04/05/16及WI12相應驗收內容，不是自動重置hash。",
+        "affected_items": [
+          "WI-07",
+          "WI-11",
+          "WI-12",
+          "WI-13",
+          "WI-18",
+          "WI-19",
+          "WI-20"
+        ]
+      },
+      {
+        "round_id": "WI-12-0001",
+        "recorded_at": "2026-11-18T15:49:17.334120+00:00",
+        "path": "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+        "previous_sha256": "7cddad2c7369201ec31c530139b39a411a608b6b03ef50ecf8d3cf4d7b682eed",
+        "sha256": "cbfced4a94f822e3d0c85d31172c52b48643f706704fce6fb1e5b863d3d56898",
+        "user_statements": [
+          "解鎖時立即失效，必須重新核章",
+          "跟隨新的期程結束時間",
+          "不提供此操作；重新上傳核章或期程結束才鎖定"
+        ],
+        "reason": "Q03明示裁定：立即核章失效、期限跟隨、不提供提前重新鎖定；移除撤銷提案。",
+        "impact": "保留M01-M20、BR/AC/WI識別及依賴；變更BR08/10、AC04/05/16及WI12相應驗收內容，不是自動重置hash。",
+        "affected_items": [
+          "WI-07",
+          "WI-11",
+          "WI-12",
+          "WI-13",
+          "WI-18",
+          "WI-19",
+          "WI-20"
+        ]
+      },
+      {
+        "round_id": "WI-12-0001",
+        "recorded_at": "2026-11-18T15:49:17.334120+00:00",
+        "path": "external/as-is-candidates/verification/review/03-api-contract.md",
+        "previous_sha256": "2912f2fafac072463e4b2261cd69dec19dd575df065617a14508537b021cdab8",
+        "sha256": "677893435514f644214b549753d66963dcaaba1f008d315980bbdd519f50d88e",
+        "user_statements": [
+          "解鎖時立即失效，必須重新核章",
+          "跟隨新的期程結束時間",
+          "不提供此操作；重新上傳核章或期程結束才鎖定"
+        ],
+        "reason": "Q03明示裁定：立即核章失效、期限跟隨、不提供提前重新鎖定；移除撤銷提案。",
+        "impact": "保留M01-M20、BR/AC/WI識別及依賴；變更BR08/10、AC04/05/16及WI12相應驗收內容，不是自動重置hash。",
+        "affected_items": [
+          "WI-07",
+          "WI-11",
+          "WI-12",
+          "WI-13",
+          "WI-18",
+          "WI-19",
+          "WI-20"
+        ]
+      },
+      {
+        "round_id": "WI-12-0001",
+        "recorded_at": "2026-11-18T15:49:17.334120+00:00",
+        "path": "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
+        "previous_sha256": "c4a31ed61c399a7629dc2841a60c56c401b2a3dc07230405809779c1fe6889b8",
+        "sha256": "009ed3158fb361d0ec26aacc466e3dc9d84bc005b5b15adf0c550252a795eddb",
+        "user_statements": [
+          "解鎖時立即失效，必須重新核章",
+          "跟隨新的期程結束時間",
+          "不提供此操作；重新上傳核章或期程結束才鎖定"
+        ],
+        "reason": "Q03明示裁定：立即核章失效、期限跟隨、不提供提前重新鎖定；移除撤銷提案。",
+        "impact": "保留M01-M20、BR/AC/WI識別及依賴；變更BR08/10、AC04/05/16及WI12相應驗收內容，不是自動重置hash。",
+        "affected_items": [
+          "WI-07",
+          "WI-11",
+          "WI-12",
+          "WI-13",
+          "WI-18",
+          "WI-19",
+          "WI-20"
+        ]
+      },
+      {
+        "round_id": "WI-12-0001",
+        "recorded_at": "2026-11-18T15:49:17.334120+00:00",
+        "path": "external/as-is-candidates/verification/review/05-review-decisions.md",
+        "previous_sha256": "8715bcff670cb178f8651db001baaf48e0236c5bcc625157d52b73904095b41d",
+        "sha256": "629551aaa3e9eee04d16e99dfab4779ace5508592803c52b9935f34f6af8afe2",
+        "user_statements": [
+          "解鎖時立即失效，必須重新核章",
+          "跟隨新的期程結束時間",
+          "不提供此操作；重新上傳核章或期程結束才鎖定"
+        ],
+        "reason": "Q03明示裁定：立即核章失效、期限跟隨、不提供提前重新鎖定；移除撤銷提案。",
+        "impact": "保留M01-M20、BR/AC/WI識別及依賴；變更BR08/10、AC04/05/16及WI12相應驗收內容，不是自動重置hash。",
+        "affected_items": [
+          "WI-07",
+          "WI-11",
+          "WI-12",
+          "WI-13",
+          "WI-18",
+          "WI-19",
+          "WI-20"
+        ]
+      },
+      {
+        "round_id": "WI-12-0001",
+        "recorded_at": "2026-11-18T15:49:17.334120+00:00",
+        "path": "external/as-is-candidates/verification/review/decisions-admin-unlock.md",
+        "previous_sha256": null,
+        "sha256": "ead8e9cad25bde4aae35185688e09d8be50f00e442f484170957e391afeecd6e",
+        "user_statements": [
+          "解鎖時立即失效，必須重新核章",
+          "跟隨新的期程結束時間",
+          "不提供此操作；重新上傳核章或期程結束才鎖定"
+        ],
+        "reason": "新增Q03裁定來源為規格雜湊輸入；原問題的澄清與正式答案分開保存。",
+        "impact": "Q03已決；Q01期程調整資格及重開不擴張。",
+        "affected_items": [
+          "WI-12"
+        ]
       }
     ]
   },
@@ -538,14 +697,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-11-0010",
-    "active_work_item_id": "WI-11",
-    "next_work_item_id": "WI-11",
+    "active_round_id": "WI-12-0001",
+    "active_work_item_id": "WI-12",
+    "next_work_item_id": "WI-12",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "ASSESS_ADMIN_UNLOCK_DEPENDENCIES_AND_CONFIRMED_SCOPE",
+      "kind": "IMPLEMENT_ADMIN_UNLOCK_CREATION_TRANSACTION_AND_API",
       "target": "WI-12",
-      "description": "按依賴接續WI-12，先核對管理者解鎖既有規格、legacy與Q03裁定狀態，界定單表／整校、期程截止與重新核章的可實作子成果；若解鎖未修改之舊核章效力、提前撤銷或期程變動仍未裁定，只完成不依賴答案的契約／資料邊界並提出具體缺口。WI11歷史讀權與保留裁定、正式儲存／身分、獨立複核維持待辦，不宣告驗收完成。"
+      "description": "WI-12實作管理者建立解鎖的垂直切片：精準校期／單表管理驗權、etag與requestId、解鎖紀錄＋新核章要求＋失效觀測＋稽核原子提交，讀取進度立即由綠轉黃；保留HasSubmittedSignature歷史與已完成表冊。期限依當前First期程，不實作Revoke/Delete或提前重新鎖定。再接核章後單筆／批次修改及再次上傳消耗解鎖；Q03不再重問。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -1472,20 +1631,27 @@
     },
     {
       "id": "WI-12",
-      "execution_status": "NOT_STARTED",
+      "execution_status": "IN_PROGRESS",
       "acceptance": {
-        "status": "NOT_RUN",
-        "evidence_refs": [],
+        "status": "PARTIAL",
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-12-0001.json"
+        ],
         "review_refs": []
       },
       "entry_gates": {
-        "status": "NOT_ASSESSED",
+        "status": "AVAILABLE_SUBDELIVERABLE_ONLY",
         "source_refs": [
           "Q03"
         ],
-        "evidence_refs": []
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/decisions-admin-unlock.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0010.json"
+        ]
       },
-      "round_ids": [],
+      "round_ids": [
+        "WI-12-0001"
+      ],
       "completion_round_id": null,
       "last_error": null
     },
@@ -28074,7 +28240,7 @@
       "kind": "IMPLEMENTATION",
       "work_item_id": "WI-11",
       "started_at": "2026-11-18T15:29:11.755064+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-18T15:44:07.621291+00:00",
       "start_head": "19a1a0dbd7cea786d64c0ceb4c34a206932a0e69",
       "work_outcome": "COMPLETED",
       "summary": "新增三個實際Kestrel核章驗證情境：第一檔存好後強制中斷、SQL完成但回應未送出時強制中斷，重啟後同requestId恢復原清單／原回執且只完成一次；已知長度及chunked上限、legacy五檔精確容量亦通過。保留測試工具設定、編譯及傳輸預期錯誤的完整原碼。產品與schema未變更。",
@@ -28287,8 +28453,8 @@
           "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0010/README.md",
           "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0010/SignatureUploadHarness.before-options-fix.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "f23f4184fa1f5419b1e97d9d9dd2af0a1375a37c",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/state.json",
@@ -28369,12 +28535,214 @@
           "sha256": "ded1bf09f8609da8e7229da28a1ace92c0cf5baeb8f693d776b7f223bd5b19ab"
         }
       ]
+    },
+    {
+      "round_id": "WI-12-0001",
+      "kind": "PREPARATION",
+      "work_item_id": "WI-12",
+      "started_at": "2026-11-18T15:44:07.621291+00:00",
+      "finished_at": null,
+      "start_head": "f23f4184fa1f5419b1e97d9d9dd2af0a1375a37c",
+      "work_outcome": "COMPLETED",
+      "summary": "Q03三項裁定已回填BR08/10、AC04/05/16、API與WI12計畫：解鎖立即使原核章失效、期限跟隨合法期程、不提供提前重新鎖定，移除撤銷API提案。完成12個來源檔的接合分析及具體驗證計畫；未冒稱已實作解鎖。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-11"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0010.json"
+        ],
+        "allowed_actions": [
+          "回填明示業務裁定、設計解鎖與重新核章的交易及測試邊界"
+        ],
+        "blocked_actions": [
+          "正式身分／儲存與獨立驗收；不改現行資料庫或正式發布"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "f23f4184fa1f5419b1e97d9d9dd2af0a1375a37c"
+        },
+        {
+          "id": "decision-source-specification-hashes-links-and-plan-parity",
+          "status": "PASS",
+          "details": {
+            "work_items": 23,
+            "scenario_outlines": 45,
+            "rules": 18,
+            "acceptance_cases": 32,
+            "ids_and_dependencies_unchanged": true,
+            "other_work_items_unchanged": true,
+            "wi12_plan_and_markdown_match": true,
+            "revoke_operation_and_route_removed": true,
+            "specification_hashes": 10,
+            "local_links": 45
+          }
+        },
+        {
+          "id": "existing-code-integration-source-observation",
+          "status": "PASS",
+          "details": {
+            "source_files": 12,
+            "production_unchanged": true
+          }
+        },
+        {
+          "id": "both-builds-and-existing-regression",
+          "status": "PASS",
+          "details": {
+            "general": {
+              "total": 1914,
+              "executed": 1914,
+              "passed": 1914,
+              "failed": 0,
+              "error": 0,
+              "timeout": 0,
+              "aborted": 0,
+              "inconclusive": 0,
+              "passedButRunAborted": 0,
+              "notRunnable": 0,
+              "notExecuted": 0,
+              "disconnected": 0,
+              "warning": 0,
+              "completed": 0,
+              "inProgress": 0,
+              "pending": 0
+            },
+            "sql": {
+              "total": 934,
+              "executed": 934,
+              "passed": 934,
+              "failed": 0,
+              "error": 0,
+              "timeout": 0,
+              "aborted": 0,
+              "inconclusive": 0,
+              "passedButRunAborted": 0,
+              "notRunnable": 0,
+              "notExecuted": 0,
+              "disconnected": 0,
+              "warning": 0,
+              "completed": 0,
+              "inProgress": 0,
+              "pending": 0
+            }
+          }
+        },
+        {
+          "id": "container-and-process-cleanup",
+          "status": "PASS",
+          "details": {
+            "http_records": 30,
+            "application_records": 20,
+            "cleanup_kills": 0,
+            "remaining_processes": 0
+          }
+        },
+        {
+          "id": "unlock-implementation-business-acceptance-independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-12-0001",
+        "expected_parent": "f23f4184fa1f5419b1e97d9d9dd2af0a1375a37c",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-12-0001.json",
+          "external/as-is-candidates/verification/review/decisions-admin-unlock.md",
+          "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+          "external/as-is-candidates/verification/review/03-api-contract.md",
+          "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
+          "external/as-is-candidates/verification/review/05-review-decisions.md",
+          "external/as-is-candidates/verification/work-items/items.json",
+          "external/as-is-candidates/verification/work-items/work-items.md",
+          "src/verification/contracts/admin-unlock-preparation.md"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-12-0001.json",
+        "external/as-is-candidates/verification/review/decisions-admin-unlock.md",
+        "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+        "external/as-is-candidates/verification/review/03-api-contract.md",
+        "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
+        "external/as-is-candidates/verification/review/05-review-decisions.md",
+        "external/as-is-candidates/verification/work-items/items.json",
+        "external/as-is-candidates/verification/work-items/work-items.md",
+        "src/verification/contracts/admin-unlock-preparation.md"
+      ],
+      "previous_goal_turn_classification": "PROGRESS_AUTHORITATIVE_STATE_CHANGED",
+      "pending_clarifications": [],
+      "confirmed_decisions": [
+        {
+          "id": "Q03",
+          "status": "RESOLVED_BY_USER",
+          "answers": [
+            "解鎖時立即失效，必須重新核章",
+            "跟隨新的期程結束時間",
+            "不提供此操作；重新上傳核章或期程結束才鎖定"
+          ],
+          "evidence_ref": "external/as-is-candidates/verification/review/decisions-admin-unlock.md"
+        }
+      ],
+      "work_finished_at": "2026-11-18T15:52:50.116391+00:00",
+      "remaining_work": [
+        "Q03 three business decisions confirmed and backfilled; no implementation of UnlockGrant, post-upload mutation or resubmission delivered in this documentation round.",
+        "Regression remains 1914 general / 934 SQL, same case set; passing existing tests is not evidence that new unlock acceptance passes. AC04/05/16/18 and independent review NOT_RUN.",
+        "Period-change authorization/reopening remains Q01; no additional permission or production database access inferred. Formal IdentityServer/storage and WI11 history access/retention remain separate pending work."
+      ],
+      "next_action": "WI-12實作管理者建立解鎖的垂直切片：精準校期／單表管理驗權、etag與requestId、解鎖紀錄＋新核章要求＋失效觀測＋稽核原子提交，讀取進度立即由綠轉黃；保留HasSubmittedSignature歷史與已完成表冊。期限依當前First期程，不實作Revoke/Delete或提前重新鎖定。再接核章後單筆／批次修改及再次上傳消耗解鎖；Q03不再重問。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-12-0001.json",
+          "sha256": "91910d52b7c3b44d71752bd868794f7db3cbac3e4af121b85e1e6b1599d0fec9"
+        },
+        {
+          "path": "external/as-is-candidates/verification/review/decisions-admin-unlock.md",
+          "sha256": "ead8e9cad25bde4aae35185688e09d8be50f00e442f484170957e391afeecd6e"
+        },
+        {
+          "path": "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+          "sha256": "cbfced4a94f822e3d0c85d31172c52b48643f706704fce6fb1e5b863d3d56898"
+        },
+        {
+          "path": "external/as-is-candidates/verification/review/03-api-contract.md",
+          "sha256": "677893435514f644214b549753d66963dcaaba1f008d315980bbdd519f50d88e"
+        },
+        {
+          "path": "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
+          "sha256": "009ed3158fb361d0ec26aacc466e3dc9d84bc005b5b15adf0c550252a795eddb"
+        },
+        {
+          "path": "external/as-is-candidates/verification/review/05-review-decisions.md",
+          "sha256": "629551aaa3e9eee04d16e99dfab4779ace5508592803c52b9935f34f6af8afe2"
+        },
+        {
+          "path": "external/as-is-candidates/verification/work-items/items.json",
+          "sha256": "418c2e220ca1a49a51007c1d3ca5b22e98fd5f6b954c2246671dfef0f4556ac7"
+        },
+        {
+          "path": "external/as-is-candidates/verification/work-items/work-items.md",
+          "sha256": "13ec0dbca6c9e9a1aa5d511dcc189ca90a00e7cf3317c81b3e0b251ad0e5d08c"
+        },
+        {
+          "path": "src/verification/contracts/admin-unlock-preparation.md",
+          "sha256": "2e4c39af36cb04a3a309013c1a10f6414b74ad6adb36a0f1388a26c37054a58c"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "19a1a0dbd7cea786d64c0ceb4c34a206932a0e69",
+    "sha": "f23f4184fa1f5419b1e97d9d9dd2af0a1375a37c",
     "kind": "round",
-    "round_id": "WI-11-0009"
+    "round_id": "WI-11-0010"
   },
   "completion": {
     "goal_complete": false,
@@ -28396,19 +28764,19 @@
     "migration_database": "VerificationMigration",
     "username": "verification_migration",
     "credentials_file": "/home/cys/.local/state/udb/verification-migration/credentials.json",
-    "observed_at": "2026-11-18T15:37:47.028098+00:00",
+    "observed_at": "2026-11-18T15:52:50.116391+00:00",
     "verification_ref": "external/as-is-candidates/verification/local-db/checks.json",
     "reference_schema_status": "MODEL_SNAPSHOT_29_TABLES_2_VIEWS",
     "migration_domain_schema_status": "CANDIDATE_V11_APPLIED_18_TABLES",
-    "data_origin": "Real Kestrel upload/restart fixtures cleaned; seventeen business tables empty, eleven migration records retained; all50 regression child processes exited.",
+    "data_origin": "Existing regression fixtures cleaned; seventeen business tables empty, eleven migration records retained; all50 child processes exited.",
     "production_database_accessed": false,
     "catalog_reference_database": "VerificationLegacyCatalog",
     "catalog_reference_schema_status": "MODEL_COLUMNS_PK_PLUS_28_LIVE_UNIQUE_CONSTRAINTS",
     "catalog_verification_ref": "external/as-is-candidates/verification/local-db/catalog-checks.json",
-    "design_boundary": "v11 unchanged. Two signature process interruptions recovered via original requestId through real loopback HTTP. Formal identity/storage, history read policy and independent acceptance remain pending.",
+    "design_boundary": "No schema or product change in WI12 decision/preparation round; all new unlock behavior remains to implement and verify.",
     "migration_domain_schema_version": 11,
     "migration_domain_schema_sha256": "B9EF0E592C9243F248FD23A606F42CA32CD960F5CF38CD9D513FB2234B7F8F87",
-    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-11-0010.json"
+    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-12-0001.json"
   },
   "pending_specification_updates": [
     {
@@ -28452,6 +28820,19 @@
       "status": "BACKFILLED",
       "applied_round": "WI-11-0001",
       "evidence_ref": "external/as-is-candidates/verification/review/decisions-signature-upload.md"
+    },
+    {
+      "id": "Q03-ADMIN-UNLOCK-20261118",
+      "source": "call_019a938078b2480ba48e268aa6ed99e9 items0/2; call_8c462477486f4587914c4b988751a985 item0",
+      "confirmed_texts": [
+        "解鎖時立即失效，必須重新核章",
+        "跟隨新的期程結束時間",
+        "不提供此操作；重新上傳核章或期程結束才鎖定"
+      ],
+      "scope": "解鎖當下原核章失效；期限跟隨合法期程；不提供提前重新鎖定。",
+      "status": "BACKFILLED",
+      "applied_round": "WI-12-0001",
+      "evidence_ref": "external/as-is-candidates/verification/review/decisions-admin-unlock.md"
     }
   ]
 }

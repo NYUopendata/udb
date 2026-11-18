@@ -46,9 +46,9 @@ status: candidate；本稿不建立正式新表、不修改舊DB。既有 [20個
 | CheckResponseHistory | check＋responseRevision；comment、dataRevision、actor、時間、來源舊鍵 | 歷史不可被目前帳號停用刪除；修改新增版本，不覆蓋前次稽核 |
 | WithdrawalEvent | check、被撤回的response參照、操作者、時間、前後版本 | 原回報保留；目前有效參照解除，狀態回PENDING；撤回事件、進度／總表版本與稽核同交易；重送不重複扣數 |
 | BatchOperation／ItemOutcome | operation識別、主體、parent、請求摘要；operation＋原始index唯一；每筆輸入及處理狀態／Status | 每筆成功與回報／稽核／逐筆結果同交易；單筆失敗不回滾其他成功；作業故障仍可對帳已提交項目，不盲目重做 |
-| SignatureRequirement | school＋period＋requirementRevision；所依據表冊資料／回報版本集合 | 任一受影響表的變更使該校舊核章不再滿足目前義務；不改其他表完成狀態 |
+| SignatureRequirement | school＋period＋requirementRevision；所依據表冊資料／回報版本集合 | 解鎖當下或任一受影響表的變更使該校舊核章不再滿足目前義務；不改其他表完成狀態 |
 | SignatureSubmission | school＋period＋requirementRevision的有效提交唯一；快照、檔案集合、actor | 全組檔案、metadata、要求完成、鎖定必須一致；舊檔不能關聯到新要求充數 |
-| UnlockGrant | grant ID、school、period、First、範圍、原因、授與者、對應期程與期限、撤銷／消耗事實 | 有效至作業期程結束；成功再次上傳則結束並鎖定；不代校回報、不跨期；未修改核章效力與期程調整Q03 |
+| UnlockGrant | grant ID、school、period、First、範圍、原因、授與者、對應期程、建立時核章要求與消耗事實 | 解鎖立即使原核章失效，未修改仍須重核章；期限跟隨合法期程調整；成功再次上傳則結束並鎖定；不提供提前重新鎖定，不代校回報、不跨期 |
 | SourceChangeReceipt | sourceSystem＋sourceBatchId唯一；配對逐筆前後版本及套用結果 | 不接受同批不同內容；亂序不得覆蓋較新版本；依可信順序而非字串大小比較 |
 | Reminder／Attempt | 請求識別、內容與收件快照、每次派送時間／結果 | QUEUED不算ACCEPTED；傳送後失聯可為UNKNOWN，重試須考量重複信 |
 | AuditEvent | 實際subject、舊USER_KEY（若有）、操作、資源、前後版本、原因、request追蹤及時間 | 與核心成功操作同交易；避免將token、全文檔案或其他秘密寫入 |
@@ -71,7 +71,7 @@ status: candidate；本稿不建立正式新表、不修改舊DB。既有 [20個
 | 撤回已檢核 | 撤回事件、目前有效回報解除、PENDING狀態、進度／總表版本與稽核一致提交 | 舊回報、備註及實體證據不刪；撤回與上傳並行要決定先後，舊總表不能通過新狀態 |
 | 核章上傳 | 提交紀錄、全部檔案metadata、要求滿足、鎖定與稽核 | bytes先安全暫存及確認可用；核心提交失敗後清理孤兒；成功回應後不得找不到檔。不得宣稱檔案系統受DB交易回滾 |
 | 供數異動 | 批次收據、精準配對狀態、受影響校要求版本、稽核 | 資料可見與事件發布邊界由供數契約保證；事件重送不重開第二輪；失敗不得出現部分配對被默默略過 |
-| 解鎖／撤銷 | grant與稽核、相關版本 | 與回報／再次核章並行時版本判斷一致 |
+| 解鎖 | 解鎖紀錄、新核章要求、舊核章失效事實、校期版本與稽核／冪等回應 | 原檔案與回報歷史保留；與回報／再次核章並行時版本判斷一致；成功再次上傳與舊解鎖消耗同交易 |
 | 催辦 | Reminder、收件／內容快照、待派送意圖、稽核 | DB回滾不寄；SMTP接受後斷線不能宣稱絕對不重寄；保留UNKNOWN並按Q07處理 |
 
 源資料異動識別本身不在Verification內重算；消費端須驗證批次可信與版本鏈，不能把隨機變化的檔名／時間戳直接當實際內容異動。
@@ -85,8 +85,8 @@ status: candidate；本稿不建立正式新表、不修改舊DB。既有 [20個
 | AC01 | 同校A/B有某表讀權，A回報含問題備註；B讀取，另一無權限校帳號直接取name | 同校同一完成結果、actor=A；備註保留；跨校403且零寫入 | E1/E3、BR01/02；NOT_RUN |
 | AC02 | 150校同表已完成；獨立供數證據只列甲乙；事件重送 | 僅甲乙該表待重驗，其餘148校、甲乙其他表及其他期不變；重送不多一輪 | E11/E12、BR03/04；SQL原型部分PASS、API NOT_RUN |
 | AC03 | 核章後一般學校以回報、批次、直接附件／狀態輸入嘗試修改 | 全部拒絕核心修改；output-only輸入被忽略也不能繞過狀態；無檔案刪除解鎖路徑 | E13、BR05；NOT_RUN |
-| AC04 | 管理者分別給單表與整期grant；學校實際修改，再核章 | 範圍正確，舊核章過期，新總表及上傳後才結束並回預設鎖定 | E14/E15、BR06–08；原型部分PASS、API NOT_RUN |
-| AC05 | 解鎖但未修改、提前撤銷或變更既有期程 | 未修改核章效力及期程變更政策仍待Q03；一般解鎖至期程結束已確認並另列AC16 | 部分BLOCKED_ON_DECISION，未執行 |
+| AC04 | 管理者分別給單表與整期grant；學校實際修改，再核章 | 範圍正確，解鎖當下舊核章立即過期、表冊完成不變，新總表及上傳後才結束並回預設鎖定 | E14/E15、BR06–08；原型部分PASS、API NOT_RUN |
+| AC05 | 解鎖但未修改；合法延長／縮短期程；嘗試提前重新鎖定 | 解鎖當下原核章立即失效，全部表冊已完成者由綠轉黃且仍須新總表／核章上傳；期限跟隨新期程；不提供提前重新鎖定，舊核章不自動恢復 | [Q03已確認](decisions-admin-unlock.md)、BR08/10/17；NOT_RUN |
 | AC06 | A/B讀同etag後同時回報；核章與來源異動交錯 | 一個舊etag寫入ABORTED；不得覆蓋；來源先到則舊總表上傳拒絕，上傳先成功則隨後過期 | E2/E7/E10、K04/K05；NOT_RUN |
 | AC07 | 同requestId同payload重送、不同payload重送、不同主體重送、保存期限外重送 | 保存內同請求不重做；不同內容INVALID_ARGUMENT；主體不共用結果；期限外仍守業務唯一性 | K04、AIP-155；NOT_RUN |
 | AC08 | 合法同校批次混入無表冊權限／舊etag／第N筆儲存失敗；另測整體無parent權限或重複目標 | 前者逐筆失敗且該筆零寫入，其他有效項目成功保留；後者受理前整體拒絕、全部零寫入。逐筆錯誤不洩漏無權限資訊 | M17、E2/E10、F05；NOT_RUN |
@@ -97,7 +97,7 @@ status: candidate；本稿不建立正式新表、不修改舊DB。既有 [20個
 | AC13 | 下載學校包、AllReports、歷史核章，錯誤期別或越權name | 權限、期別、版本、checksum及實際內容一致；錯誤不回路徑與其他校資訊 | E9、Q06/X04；NOT_RUN |
 | AC14 | 新增及更新兩輪，在核心與LOG之間注入失敗 | 真正新寫入路徑原子回滾、可重試；legacy行為獨立記錄，不以原型SQL代替 | E10、T12/T13；NOT_RUN |
 | AC15 | 欄位、etag、期別鎖定等錯誤；缺token／錯audience／無權限不存在資源 | error.code/status/details與03一致；ErrorInfo可機讀；IdentityServer實例測試通過 | X02、AIP-193；NOT_RUN |
-| AC16 | 管理者於作業期間解鎖，分別在截止前／截止時後修改；期間內重新核章上傳後再用舊grant修改 | expireTime對應作業期程結束；截止時後拒絕寫入且零異動；重新上傳即結束，舊grant不能繼續修改；精確時間邊界以契約時間設定驗證 | M11、BR10；NOT_RUN |
+| AC16 | 管理者於作業期間解鎖，分別在截止前／截止時後修改；期間內重新核章上傳後再用舊grant修改 | expireTime對應合法調整後的作業期程結束；截止時後拒絕寫入且零異動；重新上傳即結束，舊grant不能繼續修改；精確時間邊界以契約時間設定驗證 | M11、BR10；NOT_RUN |
 | AC17 | 第一階段全校10表，A可見3表已完成，但另7表有1表未完成；A直接呼叫核章總表下載 | 拒絕下載且不能上傳完成核章；第10表完成後才允許下載；第二階段尚未完成不混入此門檻；一般資料包不自動套用核章門檻 | M13、BR12；NOT_RUN |
 | AC18 | 管理者對校方ReportCheck直接Respond或BatchRespond，即使先建立解鎖 | 不允許代校回報、零寫入；管理者解鎖成功仍須由有權校方執行 | M14、BR13；NOT_RUN |
 | AC19 | 學校請求Second內部清單／Complete；內部人員完成自己被指派的第二階段任務 | 校方PERMISSION_DENIED；內部完成保留實際actor，不建立核章要求；全部內部任務完成後READY_FOR_PUBLICATION | M15、BR14；NOT_RUN，任務粒度待X08 |
