@@ -1,0 +1,365 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-07-0008",
+  "recorded_at": "2026-11-18T01:28:23.268602+00:00",
+  "evidence_level": "APPLICATION_WITH_REAL_ISOLATED_SQL_SYNTHETIC_GRANT_AND_CATALOG",
+  "framework": "net10.0",
+  "source_hashes": [
+    {
+      "path": "src/verification/contracts/initial-stage.md",
+      "sha256": "dd3e807718fd324e7fdc492d6fbf02135109ac779a9c6e526e459092432e66df"
+    },
+    {
+      "path": "src/verification/contracts/persistence.md",
+      "sha256": "7de998e38a43dbea77505bd065d92d7393f833d753af70266f6f4313aa868ac7"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlStageRepository.cs",
+      "sha256": "af3e6882fd6a23aee25362c94ea1ef7acbac1e5b5b58f3d0a378a5adda0b1798"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/Migrations/004-stage-creation-metadata.sql",
+      "sha256": "e990d28c8912e4bee78a5887f9d1f12aa0654bd5cd2631cfe4203c785a01bc78"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+      "sha256": "b5904db6ef4edab0014e875fd6cdbe414e8bd145953a642c7932f0ed603ca98b"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/StageRepositoryTests.cs",
+      "sha256": "b972f11c9a8108675e94f299499c828b1be28e08b911a2ace8b4d478b0019b98"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/StageMigrationTests.cs",
+      "sha256": "44cccc1b1f071edbff793d46e5d7ad4aeb0cc376b78bf554df06b9d35a9f527c"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+      "sha256": "d2a2c023f0d86251cd001425216eccc9ec200f5f868da4e4e979f3959db85e28"
+    },
+    {
+      "path": "src/verification/README.md",
+      "sha256": "e03a9f01a1a727fd429fb5441292c55464ae3f3832e161b4b3b11bee1b31f69b"
+    }
+  ],
+  "document_checks": {
+    "bound_specification_hashes": 8,
+    "plan_dependencies_unchanged": true,
+    "local_markdown_links": 24,
+    "v1_v2_v3_migration_hashes_preserved": true,
+    "result": "PASS"
+  },
+  "initial_red_failure": {
+    "command": "python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0008-red",
+    "exit_code": 1,
+    "stub_failures": 15,
+    "test_ddl_helper_failures": 2,
+    "cause": "Fixture Execute對不含參數的CREATE TRIGGER仍綁@p，SQL解析失敗；不是產品預期RED。",
+    "correction": "沿用既有Fixture模式，僅SQL實際包含@p時才綁定。"
+  },
+  "red": {
+    "command": "python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0008-valid-red",
+    "exit_code": 1,
+    "counters": {
+      "total": 120,
+      "executed": 120,
+      "passed": 103,
+      "failed": 17,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Other_subject_or_issuer_never_receives_original_receipt",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Invalid_repository_input_never_writes(field: \"revision\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Two_stages_and_another_period_keep_separate_policies_and_receipts",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Expired_receipt_and_omitted_request_id_never_recreate_or_reopen_existing_stage",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Authorized_missing_stage_has_no_default_dates",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Sql_failure_rolls_back_stage_and_audit_then_original_request_retries(table: \"AuditEvent\", receipt: False, code: 51020)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Same_parent_request_id_cannot_create_another_stage_even_concurrently",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Invalid_repository_input_never_writes(field: \"window\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Invalid_repository_input_never_writes(field: \"stage\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Concurrent_different_requests_cannot_overwrite_the_same_fixed_stage",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Invalid_repository_input_never_writes(field: \"identity\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Equivalent_offsets_replay_but_changed_policy_is_request_id_reuse",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Application_creates_and_reads_stage_with_actual_actor_revision_and_no_school_changes(stage: \"second\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Historical_receipt_works_during_catalog_outage_but_current_revocation_denies",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Sql_failure_rolls_back_stage_and_audit_then_original_request_retries(table: \"IdempotencyRecord\", receipt: True, code: 51021)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Application_creates_and_reads_stage_with_actual_actor_revision_and_no_school_changes(stage: \"first\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Concurrent_same_request_commits_once_and_replays_original_resource",
+        "outcome": "Failed"
+      }
+    ],
+    "reason": "17個Stage用例在可建置stub下因NotImplementedException或其預期結果斷言失敗；既有103項PASS。"
+  },
+  "builds": [
+    {
+      "command": "dotnet build src/verification/Verification.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "application_regression": {
+    "command": "dotnet test src/verification/Verification.slnx --no-build --nologo",
+    "exit_code": 0,
+    "counters": {
+      "total": 333,
+      "executed": 333,
+      "passed": 333,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    }
+  },
+  "sql_green": {
+    "command": "python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-wi07-0008-sql",
+    "exit_code": 0,
+    "counters": {
+      "total": 125,
+      "executed": 125,
+      "passed": 125,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "new_cases": [
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Other_subject_or_issuer_never_receives_original_receipt",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageMigrationTests.V3_upgrade_preserves_stage_dates_versions_and_migration_history_with_failure_retry(injectFailure: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Application_creates_and_reads_stage_with_actual_actor_revision_and_no_school_changes(stage: \"second\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageMigrationTests.Partial_or_blank_stage_creation_metadata_is_rejected(variant: \"missing-revision\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Invalid_repository_input_never_writes(field: \"window\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageMigrationTests.Partial_or_blank_stage_creation_metadata_is_rejected(variant: \"missing-time\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageMigrationTests.Partial_or_blank_stage_creation_metadata_is_rejected(variant: \"blank-revision\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Invalid_repository_input_never_writes(field: \"identity\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Two_stages_and_another_period_keep_separate_policies_and_receipts",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Invalid_repository_input_never_writes(field: \"revision\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Application_creates_and_reads_stage_with_actual_actor_revision_and_no_school_changes(stage: \"first\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Concurrent_different_requests_cannot_overwrite_the_same_fixed_stage",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Equivalent_offsets_replay_but_changed_policy_is_request_id_reuse",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageMigrationTests.V3_upgrade_preserves_stage_dates_versions_and_migration_history_with_failure_retry(injectFailure: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Sql_failure_rolls_back_stage_and_audit_then_original_request_retries(table: \"AuditEvent\", receipt: False, code: 51020)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Historical_receipt_works_during_catalog_outage_but_current_revocation_denies",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Concurrent_same_request_commits_once_and_replays_original_resource",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Sql_failure_rolls_back_stage_and_audit_then_original_request_retries(table: \"IdempotencyRecord\", receipt: True, code: 51021)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Same_parent_request_id_cannot_create_another_stage_even_concurrently",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Invalid_repository_input_never_writes(field: \"stage\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Authorized_missing_stage_has_no_default_dates",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IP.Verification.Sql.Tests.StageRepositoryTests.Expired_receipt_and_omitted_request_id_never_recreate_or_reopen_existing_stage",
+        "outcome": "Passed"
+      }
+    ],
+    "scope": "Stage Application -> trusted test grant/catalog -> SqlStageRepository -> dedicated SQL Server transaction; current service HTTP routes regression only.",
+    "assertions": [
+      "First/Second creation/Get persists explicit instants, server creation time, source revision and actual actor; does not create school completion.",
+      "After initial stage creation, existing ReportConfig creation works using same UUID with a distinct operation receipt.",
+      "Concurrent same request has one stage/audit/receipt and one replay; conflicting new requests never overwrite.",
+      "Same parent requestId across different stages is rejected; other periods and requestIds are isolated.",
+      "Equivalent offsets replay; changed timestamp is rejected; other subject/issuer never receives original receipt.",
+      "Current authorization precedes historical receipt even during catalog outage.",
+      "Audit/receipt faults roll back stage and all side effects, original request retries.",
+      "Expired receipt or no UUID cannot extend/reopen an existing expired policy.",
+      "v3 -> v4 preserves original stage dates/rowversions/configs/migration records; unknown creation history remains null.",
+      "v4 DDL fault leaves no new columns/version; retry succeeds, reapply preserves latest record; partial metadata violates DB constraints."
+    ]
+  },
+  "database_after_tests": {
+    "database": "VerificationMigration",
+    "table_counts": {
+      "SchemaMigration": 4,
+      "SchoolVerification": 0,
+      "ReportCheck": 0,
+      "CheckResponseHistory": 0,
+      "AuditEvent": 0,
+      "IdempotencyRecord": 0,
+      "VerificationStage": 0,
+      "ReportConfig": 0
+    },
+    "temporary_fault_trigger_count": 0,
+    "migrations": [
+      {
+        "version": 1,
+        "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+        "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+      },
+      {
+        "version": 2,
+        "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+        "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+      },
+      {
+        "version": 3,
+        "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+        "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+      },
+      {
+        "version": 4,
+        "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+        "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+      }
+    ]
+  },
+  "limitations": [
+    "Stage SQL與Application已接合；尚無Stage HTTP入口、DI或OpenAPI，不能宣稱正式入口已可建立期程。",
+    "Stage測試使用合成grant與period catalog；正式Identity／session／權限、期別映射、目錄revision與新鮮度仍待接合。",
+    "授權／目錄查驗與SQL commit並非分散式原子交易，正式撤權一致性仍待驗證。",
+    "第一次RED有15個產品stub失敗、2個測試DDL執行器錯誤；修正測試只在SQL需要時綁參數後，17個有效RED。新增5件migration案例沒有個別RED。",
+    "既有期程更新／重開、公開排程、適用集合與核章失效／管理者一併解鎖、設定List／全校進度仍待完成。",
+    "正式業務驗收與獨立複核NOT_RUN，WI-07維持PARTIAL。"
+  ],
+  "stage_http_acceptance": "NOT_RUN",
+  "formal_identity_acceptance": "NOT_RUN",
+  "formal_catalog_acceptance": "NOT_RUN",
+  "business_acceptance": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "current_legacy_database_writes": false,
+  "push_performed": false
+}

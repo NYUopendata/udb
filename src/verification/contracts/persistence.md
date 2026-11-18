@@ -6,8 +6,8 @@ WI-06-0001：依[資料責任及約束](../../../external/as-is-candidates/verif
 
 | 表 | 鍵與責任 | 本輪約束 |
 |---|---|---|
-| SchemaMigration | Version；migration腳本及實際schema雜湊、套用時間 | 承認依序版本1／2及相符腳本雜湊，以最新紀錄比對現況結構；拒絕未知schema或自動接管 |
-| VerificationStage | period＋first/second | 固定UTC開放／截止，開放必須早於截止；rowversion |
+| SchemaMigration | Version；migration腳本及實際schema雜湊、套用時間 | 承認依序版本1–4及相符腳本雜湊，以最新紀錄比對現況結構；拒絕未知schema或自動接管 |
+| VerificationStage | period＋first/second | 固定UTC開放／截止，開放必須早於截止；rowversion；版本4保存成對建立時間／來源revision，既有未知值留null |
 | ReportConfig | period＋config；period＋stage＋report唯一 | FK指向同一期階段；OPEN／CLOSED與關閉時間一致；rowversion |
 | SchoolVerification | period＋school | 核章要求revision為正整數；rowversion保存校期版本 |
 | ReportCheck | period＋school＋check；另以period＋school＋report唯一 | 第一階段有效作業；PENDING／COMPLETED與目前回報參照一致；rowversion |
@@ -56,11 +56,11 @@ dotnet build src/verification/Verification.Sql.slnx --nologo
 python3 src/verification/tools/run_sql_tests.py --results-directory /tmp/verification-sql-results
 ```
 
-SQL測試使用獨立solution與真實專用SQL Server，沒有skip或in-memory替代；缺環境會失敗，不能算PASS。一般API solution不包含SQL tests，因此只跑一般dotnet test不代表已跑SQL驗證。此輪未把migration註冊到API啟動，API也未提供表冊資料寫入入口。
+SQL測試使用獨立solution與真實專用SQL Server，沒有skip或in-memory替代；缺環境會失敗，不能算PASS。一般API solution不包含SQL tests，因此只跑一般dotnet test不代表已跑SQL驗證。migration不註冊到API啟動；目前API僅有設定Create／Get／Close，階段及學校回報HTTP入口仍待接合。
 
 SQL案例包括防止錯誤target、machine不符拒絕、重複套用、空schema回退再套用、兩個並行migration、結構漂移與復原、非空拒絕回退、唯一報表／外鍵／有效狀態／JSON約束，以及建立ReportCheck時注入DDL失敗後整體回滾再重試。DDL故障trigger只在本容器本DB短暫存在，finally移除；中斷恢復須先核對並清除本次具名測試trigger，不能盲目重建環境。
 
-合成constraint資料於測試交易回滾；非空回退案例只清除自己以隨機fixture鍵新增的那一列。目前測試結束核對八表存在、七張業務表皆0筆、SchemaMigration兩筆、暫時故障trigger為0。不清除其他資料、不重置容器。
+合成constraint資料於測試交易回滾；非空回退案例只清除自己以隨機fixture鍵新增的那一列。目前測試結束核對八表存在、七張業務表皆0筆、SchemaMigration四筆、暫時故障trigger為0。不清除其他資料、不重置容器。
 
 本文件的migration證據涵蓋.NET實際SQL路徑與schema測試。後續[Repository證據](response-persistence.md)已涵蓋回報／歷史／校期版本／稽核／冪等同交易、兩次更新、同etag競爭及中途故障重試；完整HTTP、期程／核章並行、正式授權與獨立複核仍未完成。只能支持AC06／07／14的骨幹子斷言，WI-06維持PARTIAL。
 
@@ -69,3 +69,8 @@ SQL案例包括防止錯誤target、machine不符拒絕、重複套用、空sche
 ## WI-07-0002 前進升版
 
 版本1腳本保持原始bytes與hash；版本2僅增加VerificationStage／ReportConfig，保留所有既有完成、歷史及版本1紀錄。缺期程的舊校期不會自動獲得開放期間，回報會拒絕ConfigurationMissing。升版前先核對現況與版本1結構hash，成功後新增版本2紀錄；失敗回滾新DDL，原資料不變。最新版本後重複套用不重寫歷史紀錄。詳見[期程與Close](period-and-close.md)。
+
+
+## WI-07-0008 階段建立 metadata
+
+版本3已保存ReportConfig的DisplayOrder／CreatedAtUtc／CatalogRevision；版本4新增VerificationStage的CreatedAtUtc／CatalogRevision及成對非空、revision非空字串約束（Application另拒絕全空白）。前3版腳本不改，既有階段未知建立歷史不回填；不改既有時間或rowversion。版本3升版與注入ALTER_TABLE失敗／回滾／重試均有實際SQL證據，原紀錄與表冊狀態保留。最新schema仍是八表，見[初始期程交易及驗證](initial-stage.md)。正式核章、授權來源與部署驗收尚未完成。

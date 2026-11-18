@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 43,
+  "state_revision": 44,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T01:19:00.589402+00:00",
+  "updated_at": "2026-11-18T01:28:23.268602+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -508,14 +508,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-07-0007",
+    "active_round_id": "WI-07-0008",
     "active_work_item_id": "WI-07",
     "next_work_item_id": "WI-07",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "IMPLEMENT_INITIAL_STAGE_PERSISTENCE",
+      "kind": "IMPLEMENT_INITIAL_STAGE_HTTP",
       "target": "WI-07",
-      "description": "續WI-07：實作初始固定階段insert-only SQL Repository與Get，保存actor／可信期別revision／成功收據同交易；驗證並行建立、原請求重送、已存在不得覆寫、末段故障回滾及重試。再接HTTP Create/Get、嚴格帶時區時間與OpenAPI。適用集合及核章／管理者解鎖交易與正式驗收仍待完成。"
+      "description": "續WI-07：接合初始Stage Create/Get HTTP與隔離SQL DI，採固定first/second ID及帶時區的嚴格時間輸入，補標準錯誤／OpenAPI與真實HTTP-SQL完整流程及拒絕零寫入。之後設定List／全校進度與適用集合、核章失效／管理者一併解鎖仍待完成。"
     }
   },
   "authorization": {
@@ -1142,7 +1142,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0006.json",
           "src/verification/contracts/create-report-config-api.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0007.json",
-          "src/verification/contracts/initial-stage.md"
+          "src/verification/contracts/initial-stage.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0008.json"
         ],
         "review_refs": []
       },
@@ -1165,7 +1166,8 @@
         "WI-07-0004",
         "WI-07-0005",
         "WI-07-0006",
-        "WI-07-0007"
+        "WI-07-0007",
+        "WI-07-0008"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -7634,7 +7636,7 @@
       "kind": "IMPLEMENTATION",
       "work_item_id": "WI-07",
       "started_at": "2026-11-18T01:12:00.507483+00:00",
-      "finished_at": null,
+      "finished_at": "2026-11-18T01:20:53.548324+00:00",
       "start_head": "ca11c4c9e0c44b6c9ef7392ceef24a6d6616f93d",
       "work_outcome": "COMPLETED",
       "summary": "完成初始First/Second期程Create/Get應用層、可信期別來源邊界與精確授權，保留insert-only及重送契約；61個新增用例、333項一般與103項隔離SQL回歸通過。Stage HTTP/SQL尚未接合。",
@@ -7825,8 +7827,8 @@
           "src/verification/tests/IP.Verification.Api.Tests/StageConfigurationTests.cs",
           "src/verification/README.md"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "b80eaeb4f67b32c0ccd6cdbc96ae5ba6fffcb78e",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/state.json",
@@ -7900,12 +7902,276 @@
           "sha256": "58f76c479acdaf0e40eca2e549898a3c05a8f12625a97a3b4e07623079f3fb48"
         }
       ]
+    },
+    {
+      "round_id": "WI-07-0008",
+      "kind": "IMPLEMENTATION",
+      "work_item_id": "WI-07",
+      "started_at": "2026-11-18T01:20:53.548324+00:00",
+      "finished_at": null,
+      "start_head": "b80eaeb4f67b32c0ccd6cdbc96ae5ba6fffcb78e",
+      "work_outcome": "COMPLETED",
+      "summary": "完成初始階段insert-only SQL/Get與schema v4，17項Stage儲存與5項升版／約束案例通過；333項一般與125項隔離SQL PASS。HTTP與正式驗收未完成。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-05",
+          "WI-06"
+        ],
+        "evidence_refs": [
+          "src/verification/contracts/initial-stage.md",
+          "src/verification/contracts/persistence.md"
+        ],
+        "allowed_actions": [
+          "授權隔離DB內Stage儲存與前進升版測試"
+        ],
+        "blocked_actions": [
+          "現行DB寫入、push",
+          "既有期程覆寫／重開",
+          "冒稱正式來源或HTTP完成"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "b80eaeb4f67b32c0ccd6cdbc96ae5ba6fffcb78e"
+        },
+        {
+          "id": "document-checks",
+          "status": "PASS",
+          "details": {
+            "bound_specification_hashes": 8,
+            "plan_dependencies_unchanged": true,
+            "local_markdown_links": 24,
+            "v1_v2_v3_migration_hashes_preserved": true,
+            "result": "PASS"
+          }
+        },
+        {
+          "id": "stage-sql-red",
+          "status": "EXPECTED_FAILURE",
+          "exit_code": 1,
+          "details": {
+            "total": 120,
+            "executed": 120,
+            "passed": 103,
+            "failed": 17,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "both-builds",
+          "status": "PASS",
+          "details": [
+            {
+              "command": "dotnet build src/verification/Verification.slnx --nologo",
+              "exit_code": 0,
+              "warnings": 0,
+              "errors": 0
+            },
+            {
+              "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+              "exit_code": 0,
+              "warnings": 0,
+              "errors": 0
+            }
+          ]
+        },
+        {
+          "id": "application-api-regression",
+          "status": "PASS",
+          "exit_code": 0,
+          "details": {
+            "total": 333,
+            "executed": 333,
+            "passed": 333,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "stage-sql-migration-and-regression",
+          "status": "PASS",
+          "exit_code": 0,
+          "details": {
+            "total": 125,
+            "executed": 125,
+            "passed": 125,
+            "failed": 0,
+            "error": 0,
+            "timeout": 0,
+            "aborted": 0,
+            "inconclusive": 0,
+            "passedButRunAborted": 0,
+            "notRunnable": 0,
+            "notExecuted": 0,
+            "disconnected": 0,
+            "warning": 0,
+            "completed": 0,
+            "inProgress": 0,
+            "pending": 0
+          }
+        },
+        {
+          "id": "database-cleanup",
+          "status": "PASS",
+          "details": {
+            "database": "VerificationMigration",
+            "table_counts": {
+              "SchemaMigration": 4,
+              "SchoolVerification": 0,
+              "ReportCheck": 0,
+              "CheckResponseHistory": 0,
+              "AuditEvent": 0,
+              "IdempotencyRecord": 0,
+              "VerificationStage": 0,
+              "ReportConfig": 0
+            },
+            "temporary_fault_trigger_count": 0,
+            "migrations": [
+              {
+                "version": 1,
+                "script_sha256": "D013912274C60970074C3422B9075F165892E958AE9D203B78E0184A3830E88F",
+                "schema_sha256": "B06A2331225DEDC13F1A9184A75D138FC9052F3D62C69B6FD24E3BC6F6E6F42B"
+              },
+              {
+                "version": 2,
+                "script_sha256": "5DE25B23934E9D3068005C9352738C0E3836927C865ED2B2F428E665B928D4E1",
+                "schema_sha256": "BCEBFC46D79FABCB494C6EF1D3439EC83D1E01FFD523C6AC445AB624646AAF88"
+              },
+              {
+                "version": 3,
+                "script_sha256": "BBB46AE6161CAD78C221B71EBA9375D7FB459586278398D4EEF6B4B4F50E25AE",
+                "schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5"
+              },
+              {
+                "version": 4,
+                "script_sha256": "E990D28C8912E4BEE78A5887F9D1F12AA0654BD5CD2631CFE4203C785A01BC78",
+                "schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658"
+              }
+            ]
+          }
+        },
+        {
+          "id": "stage-http-formal-acceptance-independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-07-0008",
+        "expected_parent": "b80eaeb4f67b32c0ccd6cdbc96ae5ba6fffcb78e",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0008.json",
+          "src/verification/contracts/initial-stage.md",
+          "src/verification/contracts/persistence.md",
+          "src/verification/src/IP.Verification.Infrastructure/SqlStageRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/Migrations/004-stage-creation-metadata.sql",
+          "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/StageRepositoryTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/StageMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+          "src/verification/README.md"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-07-0008.json",
+        "src/verification/contracts/initial-stage.md",
+        "src/verification/contracts/persistence.md",
+        "src/verification/src/IP.Verification.Infrastructure/SqlStageRepository.cs",
+        "src/verification/src/IP.Verification.Infrastructure/Migrations/004-stage-creation-metadata.sql",
+        "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/StageRepositoryTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/StageMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+        "src/verification/README.md"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "Stage SQL與Application已接合；尚無Stage HTTP入口、DI或OpenAPI，不能宣稱正式入口已可建立期程。",
+        "Stage測試使用合成grant與period catalog；正式Identity／session／權限、期別映射、目錄revision與新鮮度仍待接合。",
+        "授權／目錄查驗與SQL commit並非分散式原子交易，正式撤權一致性仍待驗證。",
+        "第一次RED有15個產品stub失敗、2個測試DDL執行器錯誤；修正測試只在SQL需要時綁參數後，17個有效RED。新增5件migration案例沒有個別RED。",
+        "既有期程更新／重開、公開排程、適用集合與核章失效／管理者一併解鎖、設定List／全校進度仍待完成。",
+        "正式業務驗收與獨立複核NOT_RUN，WI-07維持PARTIAL。"
+      ],
+      "next_action": "續WI-07：接合初始Stage Create/Get HTTP與隔離SQL DI，採固定first/second ID及帶時區的嚴格時間輸入，補標準錯誤／OpenAPI與真實HTTP-SQL完整流程及拒絕零寫入。之後設定List／全校進度與適用集合、核章失效／管理者一併解鎖仍待完成。",
+      "work_finished_at": "2026-11-18T01:28:23.268602+00:00",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-07-0008.json",
+          "sha256": "cad3b3cbf0efa7b139a54569eb08e275cb7c99bdf8d9d4eef777d6034e8bd735"
+        },
+        {
+          "path": "src/verification/README.md",
+          "sha256": "e03a9f01a1a727fd429fb5441292c55464ae3f3832e161b4b3b11bee1b31f69b"
+        },
+        {
+          "path": "src/verification/contracts/initial-stage.md",
+          "sha256": "dd3e807718fd324e7fdc492d6fbf02135109ac779a9c6e526e459092432e66df"
+        },
+        {
+          "path": "src/verification/contracts/persistence.md",
+          "sha256": "7de998e38a43dbea77505bd065d92d7393f833d753af70266f6f4313aa868ac7"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/Migrations/004-stage-creation-metadata.sql",
+          "sha256": "e990d28c8912e4bee78a5887f9d1f12aa0654bd5cd2631cfe4203c785a01bc78"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+          "sha256": "b5904db6ef4edab0014e875fd6cdbe414e8bd145953a642c7932f0ed603ca98b"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlStageRepository.cs",
+          "sha256": "af3e6882fd6a23aee25362c94ea1ef7acbac1e5b5b58f3d0a378a5adda0b1798"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+          "sha256": "d2a2c023f0d86251cd001425216eccc9ec200f5f868da4e4e979f3959db85e28"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/StageMigrationTests.cs",
+          "sha256": "44cccc1b1f071edbff793d46e5d7ad4aeb0cc376b78bf554df06b9d35a9f527c"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/StageRepositoryTests.cs",
+          "sha256": "b972f11c9a8108675e94f299499c828b1be28e08b911a2ace8b4d478b0019b98"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "ca11c4c9e0c44b6c9ef7392ceef24a6d6616f93d",
+    "sha": "b80eaeb4f67b32c0ccd6cdbc96ae5ba6fffcb78e",
     "kind": "round",
-    "round_id": "WI-07-0006"
+    "round_id": "WI-07-0007"
   },
   "completion": {
     "goal_complete": false,
@@ -7927,19 +8193,19 @@
     "migration_database": "VerificationMigration",
     "username": "verification_migration",
     "credentials_file": "/home/cys/.local/state/udb/verification-migration/credentials.json",
-    "observed_at": "2026-11-18T01:04:56.824320+00:00",
+    "observed_at": "2026-11-18T01:28:23.268602+00:00",
     "verification_ref": "external/as-is-candidates/verification/local-db/checks.json",
     "reference_schema_status": "MODEL_SNAPSHOT_29_TABLES_2_VIEWS",
-    "migration_domain_schema_status": "CANDIDATE_V3_APPLIED_8_TABLES",
-    "data_origin": "Synthetic tests cleaned; seven domain tables empty and three migration records retained. No current/legacy DB data copied.",
+    "migration_domain_schema_status": "CANDIDATE_V4_APPLIED_8_TABLES",
+    "data_origin": "Synthetic tests cleaned; seven domain tables empty and four migration records retained. No current/legacy DB data copied.",
     "production_database_accessed": false,
     "catalog_reference_database": "VerificationLegacyCatalog",
     "catalog_reference_schema_status": "MODEL_COLUMNS_PK_PLUS_28_LIVE_UNIQUE_CONSTRAINTS",
     "catalog_verification_ref": "external/as-is-candidates/verification/local-db/catalog-checks.json",
-    "design_boundary": "Legacy references remain characterization only; VerificationMigration has candidate foundation, explicit stage/report configuration and v3 creation metadata. Formal deployment and acceptance remain pending.",
-    "migration_domain_schema_version": 3,
-    "migration_domain_schema_sha256": "1CB199D5738183C9594141047BF0817AE48DF0F59F734D8CE375A245B19CC7A5",
-    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-07-0006.json"
+    "design_boundary": "Legacy references remain characterization only; VerificationMigration has candidate foundation, stage/report configuration and v3/v4 creation metadata. Formal deployment and acceptance remain pending.",
+    "migration_domain_schema_version": 4,
+    "migration_domain_schema_sha256": "6970271B75F53FB4B1904251961DF3BAF7E3B36004AF40828189DFE5BCF54658",
+    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-07-0008.json"
   },
   "pending_specification_updates": [
     {

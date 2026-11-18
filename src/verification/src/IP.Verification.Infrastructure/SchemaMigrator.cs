@@ -7,7 +7,7 @@ namespace IP.Verification.Infrastructure;
 
 public sealed class SchemaMigrator(IsolatedSqlDatabase database)
 {
-    private static readonly string[] Scripts = [ReadScript("001-first-stage.sql"), ReadScript("002-period-and-config.sql"), ReadScript("003-config-creation-metadata.sql")];
+    private static readonly string[] Scripts = [ReadScript("001-first-stage.sql"), ReadScript("002-period-and-config.sql"), ReadScript("003-config-creation-metadata.sql"), ReadScript("004-stage-creation-metadata.sql")];
     private static readonly string[] BusinessTables = ["SchoolVerification", "ReportCheck", "CheckResponseHistory", "AuditEvent", "IdempotencyRecord", "ReportConfig", "VerificationStage"];
 
     public async Task ApplyAsync(CancellationToken cancellationToken = default)

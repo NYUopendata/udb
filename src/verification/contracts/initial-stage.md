@@ -1,6 +1,6 @@
 # WI-07 初始階段期程用例
 
-候選實作：WI-07-0007。依[階段資源與參與權限](../../../external/as-is-candidates/verification/review/03-api-contract.md)、[固定期程規則](period-and-close.md)及[明確操作能力](resource-authorization.md)。本輪只有 Application Create／Get、資源名稱與儲存介面；尚無產品 HTTP 路由、DI 接合或 Stage SQL Repository，不能用本輪測試宣稱已能透過 API 建立期程。
+候選實作：WI-07-0007／0008。依[階段資源與參與權限](../../../external/as-is-candidates/verification/review/03-api-contract.md)、[固定期程規則](period-and-close.md)及[明確操作能力](resource-authorization.md)。已完成 Application Create／Get、資源名稱及 Stage SQL Repository；尚無產品 HTTP 路由與 DI 接合，不能宣稱已能透過 API 建立期程。
 
 ## 來源查證與設計依據
 
@@ -34,7 +34,7 @@
 
 ## 儲存與重送契約
 
-`IStageRepository` 提供 Read、FindReplay、insert-only Create。SQL 接合輪必須實證下列條件，本輪不把介面或替身當成交易保證：
+`IStageRepository` 提供 Read、FindReplay、insert-only Create。WI-07-0008 的 `SqlStageRepository` 已在授權隔離容器實作及驗證下列儲存行為；正式外部來源仍須另驗：
 
 1. 同一期固定階段只能一筆；並行建立序列化後重查成功收據及重複鍵，已存在時不覆寫時間或重開。
 2. 階段、實際 actor 稽核、可信 catalog revision 與成功收據同一交易；末段失敗全部回滾，不動表冊、學校、檢核或核章。
@@ -49,4 +49,10 @@ Application 現在可區分成功、拒絕、來源／儲存不可用、不合�
 
 `StageConfigurationTests` 直接使用應用層與合成 grant／catalog／repository，涵蓋兩階段、確定時間、錯誤區間、跨期／操作授權、School 責任、來源故障、撤權重送、重複建立讀權、錯誤快照、取消及精確 name。它證明呼叫順序與分支結果；測試中的 Writes 是 repository 方法呼叫次數，並非真正 SQL 寫入數。
 
-接續完成 insert-only SQL、稽核及收據交易，驗證並行、故障回滾與原請求重試，再接 HTTP Create／Get、嚴格時間解析與 OpenAPI。既有期程更新／重開、適用集合及核章失效／管理者一併解鎖仍分別待處理。正式來源、實際業務驗收及獨立複核皆 NOT_RUN，WI-07 維持 PARTIAL。
+`StageRepositoryTests` 已用實際 SQL 驗證兩階段建立／讀取、實際 actor／revision、建立後可建立表冊設定且同 requestId 不跨操作混用、兩階段／跨期隔離、並行相同請求只提交一次、不同請求不覆寫、同 parent/requestId 跨階段拒絕、等價 offset 重送、內容改變拒絕、目錄故障歷史重送及目前撤權拒絕、逾期收據／無requestId不得延長既有已截止期程、不同主體不取得原收據。稽核及收據兩個故障點驗證 stage／audit／receipt 全回滾，再以原請求成功重試。
+
+SQL 使用 Serializable 交易及同一期 `verification-stage-create` applock；再持有固定階段的更新／範圍鎖至稽核及收據提交。取得所需鎖後取 SQL UTC 作建立與保存期限，不採客戶端時鐘。讀取是單一 row 快照；其他表沒有初始完成或核章寫入。
+
+版本4只增添階段 CreatedAtUtc／CatalogRevision 及成對約束。`StageMigrationTests` 驗證既有日期、rowversion、表冊狀態／metadata及版本1–3紀錄保持；未知建立歷史留 null。DDL故障回滾新欄位／版本4紀錄後可重試，重複套用不重寫紀錄。
+
+接續 HTTP Create／Get、嚴格時間解析與 OpenAPI。既有期程更新／重開、適用集合及核章失效／管理者一併解鎖仍分別待處理。正式來源、實際業務驗收及獨立複核皆 NOT_RUN，WI-07 維持 PARTIAL。
