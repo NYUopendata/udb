@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-15-0007",
+  "recorded_at": "2026-11-18T23:46:19.961932+00:00",
+  "evidence_level": "ISOLATED_SKIPPED_REMINDER_HTTP_SLICE",
+  "source_hashes": [
+    {
+      "path": "external/as-is-candidates/verification/work-items/items.json",
+      "sha256": "2817474fa648f2bce370913829ada623047986a23267de9bc30e089b5d145f7f"
+    }
+  ],
+  "delivered": [
+    "將已實作的 Skipped-only CreateReminder 接到 POST HTTP 路由及隔離 SQL runtime；只允許空 JSON 物件與 UUIDv4 requestId",
+    "無待辦學校回傳 Skipped 資源；相同 requestId 重送取得同一筆紀錄；學校角色不得建立；尚有待辦時回報政策待定且不入列",
+    "文件標明 Q07 收件與派送政策未定，HTTP 路由不寄信"
+  ],
+  "verification": {
+    "previous_commit_reconciliation": "PASS_f0880686d97919e9d838e989d76f5ef4036909f1",
+    "effective_red": "PASS_3_HTTP_SCENARIOS_INITIALLY_FAILED_WITH_405_BEFORE_ROUTE_ADDED",
+    "general_solution_build": {
+      "command": "dotnet build src/verification/Verification.slnx --nologo -v:q",
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0
+    },
+    "isolated_sql_solution_build": {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo -v:q",
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0
+    },
+    "full_general_regression": {
+      "command": "dotnet test src/verification/Verification.slnx --no-restore --logger 'console;verbosity=quiet'",
+      "status": "PASS",
+      "passed": 1865,
+      "failed": 0
+    },
+    "focused_isolated_sql_journal": {
+      "command": "dotnet test src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj --no-restore --filter FullyQualifiedName~ReminderRequestJournalSqlTests",
+      "status": "PASS",
+      "passed": 2,
+      "failed": 0,
+      "database": "local-isolated-container"
+    },
+    "full_isolated_sql_regression": "NOT_RUN_SQL_IMPLEMENTATION_UNCHANGED_FOCUSED_JOURNAL_PASS_ONLY",
+    "formal_identity_and_delivery_acceptance": "NOT_RUN",
+    "independent_review": "NOT_RUN"
+  },
+  "limits": [
+    "HTTP 測試使用合成 Identity 與記憶體進度／journal；聚焦 SQL 測試驗證既有 Skipped journal，未構成端到端正式接合驗收。",
+    "Q07 收件人、節流、重試及 X05 郵件 sink 尚未核定或取得，因此待辦不入列、不寄送。",
+    "正式資料庫唯讀且本輪未觸及；正式 IdentityServer 權限映射與獨立複核未完成。"
+  ],
+  "current_database_accessed": false,
+  "container_database_accessed": true,
+  "push_performed": false
+}

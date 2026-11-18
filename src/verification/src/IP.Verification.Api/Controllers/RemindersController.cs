@@ -12,6 +12,36 @@ namespace IP.Verification.Api.Controllers;
 [ApiController]
 public sealed class RemindersController(ReminderRuntime runtime) : ControllerBase
 {
+    [HttpPost("/v1/verificationPeriods/{period}/schoolVerifications/{school}/reminders")]
+    [VerificationAccess(VerificationOperation.CreateReminder)]
+    public async Task<IActionResult> Create(string period, string school, [FromBody] JsonElement body,
+        CancellationToken cancellationToken)
+    {
+        if (Request.Query.Keys.Any(key => key != "requestId") || !Single("requestId", out var text)
+            || text is null || text.Length != 36 || !Guid.TryParseExact(text, "D", out var requestId)
+            || body.ValueKind != JsonValueKind.Object || body.EnumerateObject().Any())
+            return BadRequest(ApiErrors.InvalidRequest());
+        if (runtime.Creates is null) return StatusCode(503, ApiErrors.ReminderCreateUnavailable());
+        var actor = HttpContext.Features.Get<VerificationActor>()
+            ?? throw new InvalidOperationException("Missing verified actor.");
+        var result = await runtime.Creates.CreateAsync(actor,
+            new($"verificationPeriods/{period}/schoolVerifications/{school}", requestId), cancellationToken);
+        return result.Outcome switch
+        {
+            ReminderCreateOutcome.Skipped => Ok(ReminderResource.From(result.Resource!)),
+            ReminderCreateOutcome.PendingPolicy => StatusCode(503, ApiErrors.ReminderPolicyPending()),
+            ReminderCreateOutcome.InvalidRequest => BadRequest(ApiErrors.InvalidRequest()),
+            ReminderCreateOutcome.Denied => StatusCode(403, ApiErrors.PermissionDenied()),
+            ReminderCreateOutcome.AccessUnavailable => StatusCode(503, ApiErrors.AccessUnavailable()),
+            ReminderCreateOutcome.NotFound => NotFound(ApiErrors.ResourceNotFound()),
+            ReminderCreateOutcome.DataUnavailable => StatusCode(503, ApiErrors.SchoolProgressDataUnavailable()),
+            ReminderCreateOutcome.VersionConflict => StatusCode(409, ApiErrors.VersionConflict()),
+            ReminderCreateOutcome.RequestIdReused => BadRequest(ApiErrors.RequestIdReused()),
+            ReminderCreateOutcome.PersistenceUnavailable => StatusCode(503, ApiErrors.PersistenceUnavailable()),
+            _ => throw new InvalidOperationException("Unknown reminder create result.")
+        };
+    }
+
     [HttpGet("/v1/verificationPeriods/{period}/schoolVerifications/{school}/reminders")]
     [VerificationAccess(VerificationOperation.ReadReminder)]
     public async Task<IActionResult> List(string period, string school, CancellationToken cancellationToken)
@@ -86,6 +116,12 @@ public sealed record ReminderResource(string Name, string RequestId, string Prog
     string CreateTime, JsonElement? RecipientSnapshot, JsonElement? ContentSnapshot,
     IReadOnlyList<ReminderAttemptResource> Attempts)
 {
+    public static ReminderResource From(ReminderRequestReceipt receipt) => new(
+        receipt.SchoolName + "/reminders/" + receipt.ReminderId.ToString("N"),
+        receipt.RequestId.ToString("D"), receipt.ProgressETag,
+        receipt.RequirementRevision.ToString(CultureInfo.InvariantCulture), receipt.Reason, 0,
+        "SKIPPED", StageTimestamp.Format(receipt.CreatedAt), null, null, []);
+
     public static ReminderResource From(ReminderStatusView view) => new(view.Name, view.RequestId.ToString("D"),
         view.ProgressETag, view.RequirementRevision.ToString(System.Globalization.CultureInfo.InvariantCulture),
         view.Reason, view.OutstandingCheckCount, view.Status, StageTimestamp.Format(view.CreatedAt),

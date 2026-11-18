@@ -83,6 +83,10 @@ internal static class ApiErrors
         "The current school unlock facts cannot be verified.", "暫時無法確認學校目前的解鎖資料。");
     public static ApiErrorEnvelope ReminderReadUnavailable() => Create(503, "UNAVAILABLE", "REMINDER_READ_UNAVAILABLE",
         "Reminder reads are not available.", "催辦查詢服務目前無法使用。");
+    public static ApiErrorEnvelope ReminderCreateUnavailable() => Create(503, "UNAVAILABLE", "REMINDER_CREATE_UNAVAILABLE",
+        "Reminder creation is not available.", "催辦建立服務目前無法使用。");
+    public static ApiErrorEnvelope ReminderPolicyPending() => Create(503, "UNAVAILABLE", "REMINDER_POLICY_PENDING",
+        "Outstanding reminders await an approved recipient and delivery policy.", "待辦催辦仍待核定收件與派送政策。");
     public static ApiErrorEnvelope ReminderDataUnavailable() => Create(503, "UNAVAILABLE", "REMINDER_DATA_UNAVAILABLE",
         "The reminder request and attempts cannot be verified.", "暫時無法確認催辦與派送紀錄。");
     public static ApiErrorEnvelope UnlockNotSigned() => Create(400, "FAILED_PRECONDITION", "UNLOCK_NOT_SIGNED",

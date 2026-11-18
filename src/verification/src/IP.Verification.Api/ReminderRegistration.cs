@@ -6,7 +6,8 @@ using Microsoft.Extensions.Options;
 
 namespace IP.Verification.Api;
 
-public sealed record ReminderRuntime(ReminderStatusReadService? Reads, ReminderListService? Lists = null);
+public sealed record ReminderRuntime(ReminderStatusReadService? Reads, ReminderListService? Lists = null,
+    ReminderCreateService? Creates = null);
 
 internal static class ReminderRegistration
 {
@@ -23,7 +24,12 @@ internal static class ReminderRegistration
                 new SqlReminderListRepository(database), new AesPageTokenCodec(Convert.FromBase64String(lists.TokenKeyBase64)),
                 new ConfigurationListPolicy(lists.DefaultPageSize, lists.MaximumPageSize,
                     TimeSpan.FromSeconds(lists.TokenLifetimeSeconds)), provider.GetRequiredService<TimeProvider>()) : null;
-            return new(new(authorizer, new SqlReminderStatusRepository(database)), list);
+            var progress = provider.GetRequiredService<IOptions<SchoolProgressOptions>>().Value;
+            ReminderCreateService? create = progress.Mode == "Enabled" ? new(authorizer,
+                provider.GetRequiredService<ISchoolProgressReadRepository>(), new SqlReminderRequestJournal(database),
+                new SchoolProgressReadPolicy(TimeSpan.FromSeconds(progress.MaximumSnapshotAgeSeconds)),
+                provider.GetRequiredService<TimeProvider>()) : null;
+            return new(new(authorizer, new SqlReminderStatusRepository(database)), list, create);
         });
         return services;
     }
