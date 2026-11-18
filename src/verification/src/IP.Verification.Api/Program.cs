@@ -10,6 +10,7 @@ builder.Services.AddVerificationIdentity();
 builder.Services.AddVerificationPersistence();
 builder.Services.AddConfigurationLists();
 builder.Services.AddSchoolProgress();
+builder.Services.AddBatchOperations();
 builder.Services.AddInitialSchoolAssignments();
 builder.Services.AddControllers().ConfigureApiBehaviorOptions(options =>
 {

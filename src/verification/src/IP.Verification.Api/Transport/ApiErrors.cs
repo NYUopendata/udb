@@ -56,6 +56,19 @@ internal static class ApiErrors
     public static ApiErrorEnvelope CheckResponseHistoryDataUnavailable() => Create(503, "UNAVAILABLE", "CHECK_RESPONSE_HISTORY_DATA_UNAVAILABLE",
         "Check response history cannot be verified. Retry later.", "暫時無法確認表冊回報歷史資料，請稍後再試。");
 
+    public static ApiErrorEnvelope BatchOperationDataUnavailable() => Create(503, "UNAVAILABLE", "BATCH_OPERATION_DATA_UNAVAILABLE",
+        "The batch operation journal cannot be verified.", "暫時無法確認批次作業紀錄。");
+    public static ApiErrorEnvelope MethodUnimplemented() => Create(501, "UNIMPLEMENTED", "METHOD_UNIMPLEMENTED",
+        "This operation method is not implemented.", "此作業方法目前尚未提供。");
+    public static ApiErrorEnvelope BatchItemStorageRolledBack() => Create(500, "INTERNAL", "BATCH_ITEM_STORAGE_ROLLED_BACK",
+        "The item could not be stored; its transaction was rolled back.", "此筆儲存失敗，其交易已確認回滾。");
+    public static ApiErrorEnvelope BatchOperationFailed() => Create(500, "INTERNAL", "BATCH_OPERATION_FAILED",
+        "The batch operation stopped. Confirmed item results are retained.", "批次作業已停止，已確認的逐筆結果仍保留。");
+    public static ApiErrorEnvelope BatchOperationUnavailable() => Create(503, "UNAVAILABLE", "BATCH_OPERATION_UNAVAILABLE",
+        "The batch operation could not finish. Confirmed item results are retained.", "批次作業無法繼續完成，已確認的逐筆結果仍保留。");
+    public static ApiErrorEnvelope BatchOperationCorrupt() => Create(500, "DATA_LOSS", "BATCH_OPERATION_JOURNAL_CORRUPT",
+        "The batch operation stopped because its journal could not be verified.", "批次作業因紀錄無法驗證而停止。");
+
     public static ApiErrorEnvelope ConfigExists() => Create(409, "ALREADY_EXISTS", "REPORT_CONFIG_EXISTS",
         "The report configuration already exists.", "此期別的表冊設定已存在。");
     public static ApiErrorEnvelope CatalogNotFound() => Create(404, "NOT_FOUND", "CATALOG_REFERENCE_NOT_FOUND",

@@ -9,6 +9,12 @@
     <ProjectReference Include="../IP.Verification.Application/IP.Verification.Application.csproj" />
     <ProjectReference Include="../IP.Verification.Infrastructure/IP.Verification.Infrastructure.csproj" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.13" />
+    <PackageReference Include="Google.LongRunning" Version="3.5.0" />
+    <PackageReference Include="Google.Api.CommonProtos" Version="2.17.0" GeneratePathProperty="true" />
+    <PackageReference Include="Grpc.Tools" Version="2.85.0" PrivateAssets="all" />
     <ProjectReference Include="../IP.Verification.Contracts/IP.Verification.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Protobuf Include="Transport/batch_operation.proto" GrpcServices="None" AdditionalImportDirs="$(PkgGoogle_Api_CommonProtos)/content/protos" />
   </ItemGroup>
 </Project>

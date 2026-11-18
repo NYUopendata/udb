@@ -1,0 +1,51 @@
+syntax = "proto3";
+package udb.verification.v1;
+option csharp_namespace = "IP.Verification.Api.Transport.Protobuf";
+import "google/rpc/status.proto";
+import "google/protobuf/timestamp.proto";
+
+// Service-specific Any payloads. google.longrunning.Operation is imported from
+// the official package, never redefined here. This file adds no gRPC endpoint.
+message BatchRespondReportChecksMetadata {
+  string parent = 1;
+  int32 total_count = 2;
+  int32 succeeded_count = 3;
+  int32 failed_count = 4;
+  int32 pending_count = 5;
+  repeated BatchRespondItem items = 6;
+  map<int32, google.rpc.Status> failed_requests = 7;
+  google.protobuf.Timestamp create_time = 8;
+  google.protobuf.Timestamp complete_time = 9;
+}
+message BatchRespondItem {
+  int32 index = 1;
+  string name = 2;
+  enum State {
+    STATE_UNSPECIFIED = 0;
+    PENDING = 1;
+    RUNNING = 2;
+    SUCCEEDED = 3;
+    FAILED = 4;
+  }
+  State state = 3;
+}
+message BatchRespondReportChecksResponse {
+  repeated BatchRespondSuccess successful_results = 1;
+}
+message BatchRespondSuccess {
+  int32 index = 1;
+  ReportCheck report_check = 2;
+}
+// Transport projection of the existing ReportCheck JSON resource. Commands and
+// current resource reads retain their existing controller/DTO implementation.
+message ReportCheck {
+  string name = 1;
+  string report_config = 2;
+  string section = 3;
+  string data_revision = 4;
+  int64 response_revision = 5;
+  string state = 6;
+  string etag = 7;
+  repeated string allowed_actions = 8;
+  optional string current_response = 9;
+}
