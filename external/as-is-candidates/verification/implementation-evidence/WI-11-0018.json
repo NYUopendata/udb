@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-11-0018",
+  "recorded_at": "2026-11-18T23:00:29.479914+00:00",
+  "evidence_level": "ISOLATED_INTERNAL_SIGNATURE_HISTORY_READ_AND_CONTENT_INTEGRITY",
+  "source_hashes": [
+    {
+      "path": "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+      "sha256": "98ccc5a4aee5d6b19cc8bc90af2b6712546047dcaf8bc7f0de557c1bb8ca505f"
+    },
+    {
+      "path": "external/as-is-candidates/verification/review/historical-signature-access-audit.md",
+      "sha256": "972ec218c4f887bc751b386cd664cd59d500e83c52730a6ea39686ffd29c2086"
+    },
+    {
+      "path": "external/as-is-candidates/verification/work-items/items.json",
+      "sha256": "2817474fa648f2bce370913829ada623047986a23267de9bc30e089b5d145f7f"
+    }
+  ],
+  "delivered": [
+    "建立不接入 HTTP/DI 的內部歷史提交讀取埠與隔離 SQL 實作，交叉核對提交、核章證據與不可變上傳清單",
+    "內部附件讀取由可信儲存摘要取得 bytes，驗證大小與 SHA-256；缺檔、損壞與資料不一致不交付 bytes",
+    "單檔刪除紀錄一旦持久化，即使實體清理尚未完成，也只提供摘要及已刪除狀態；讀檔期間刪除會在交付前重新檢查",
+    "目前指標與歷史提交狀態分離；重傳後舊提交仍可作歷史摘要，內容可讀權留待業務裁定"
+  ],
+  "verification": {
+    "previous_commit_reconciliation": "PASS_ea1892350b2e788ebe84590d0d3a49ba0af52fda",
+    "effective_red": "NOT_RUN_new_internal_port_added_with_implementation",
+    "sql_solution_build": {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo -v:q",
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0
+    },
+    "focused_sql_regression": {
+      "command": "dotnet test src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj --filter FullyQualifiedName~Internal_history_",
+      "status": "PASS",
+      "passed": 4,
+      "failed": 0
+    },
+    "general_regression": {
+      "command": "dotnet test src/verification/Verification.slnx --no-restore --logger console;verbosity=quiet",
+      "status": "PASS",
+      "passed": 1935,
+      "failed": 0
+    },
+    "full_isolated_sql_regression": {
+      "command": "dotnet test src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj --no-restore --logger console;verbosity=quiet",
+      "status": "PASS",
+      "passed": 990,
+      "failed": 0,
+      "database": "isolated container VerificationMigration"
+    },
+    "formal_identity_storage_and_business_acceptance": "NOT_RUN",
+    "independent_review": "NOT_RUN"
+  },
+  "limits": [
+    "內部埠未註冊為可供學校或其他角色呼叫的 API，沒有授予歷史附件讀取權。",
+    "尚未實作 List/Get/DownloadSignatureSubmission 對外契約、保留期限或正式儲存清理政策。",
+    "本輪未取得有效 RED，不能把綠燈測試解讀為 test-first 證據。",
+    "正式儲存與 IdentityServer 驗收、獨立複核 NOT_RUN；WI-11 保持 PARTIAL。"
+  ],
+  "current_database_accessed": false,
+  "container_database_accessed": true,
+  "push_performed": false
+}
