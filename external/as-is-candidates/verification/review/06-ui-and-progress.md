@@ -70,7 +70,7 @@ M18 補充原文：「黃色；核章上傳完成才轉綠（沿用 legacy 口�
 | UI-L06 | [_QaOpenDataStatFormPreview.cshtml](/home/cys/core/projects/udb/slnOpenInfo/Areas/Backend/Views/Verification/QaOpenDataStatForm/_QaOpenDataStatFormPreview.cshtml:8) 有列印、校名年度、表冊、確認狀態、備註與資料來源 | 參考核章總表及列印操作，依新期程／版本／全校完成門檻控制 |
 | UI-L07 | [Form Controller](/home/cys/core/projects/udb/slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatFormController.cs:194) 的 Commit 新增空備註已檢核；Close 逐筆把表冊設定 CHECK_STATUS 改為 Finished | 空備註批次是快速完成的舊能力依據；Close 是管理設定關閉，不是學校核章完成 |
 
-「作業完成」管理能力已列入遷移範圍；已確認可在尚有學校未完成時提前關閉，未完成仍保留未完成。重開／期程調整與適用集合增減仍追Q01，不從提前Close推導重開授權。UI 名稱相同不能混淆三種狀態：表冊設定關閉、學校上傳結束、Second 內部作業結束。
+「作業完成」管理能力已列入遷移範圍；已確認可在尚有學校未完成時提前關閉，未完成仍保留未完成。重開／期程調整仍追Q01，不從提前Close推導重開授權。作業中適用集合增減已依[裁定](decisions-applicability-changes.md)允許：管理者確認並一併解鎖受影響學校；保留其他表冊完成、更新分母與核章義務。UI 名稱相同不能混淆三種狀態：表冊設定關閉、學校上傳結束、Second 內部作業結束。
 
 ## 追溯及驗收
 

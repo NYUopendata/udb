@@ -1,9 +1,9 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "Verification report configuration Close candidate",
-    "version": "0.1.0",
-    "description": "WI-07 implemented Close route; candidate isolated environment only. Does not claim Create, Get, List or production IdentityServer acceptance."
+    "title": "Verification report configuration Get and Close candidate",
+    "version": "0.2.0",
+    "description": "WI-07 implemented Get and Close routes; isolated environment only. Create, List, production IdentityServer and catalog acceptance remain pending."
   },
   "security": [
     {
@@ -52,7 +52,17 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ReportConfig"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ReportConfig"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "updateTime"
+                      ]
+                    }
+                  ]
                 }
               }
             }
@@ -129,6 +139,105 @@
           }
         }
       }
+    },
+    "/v1/verificationPeriods/{period}/reportConfigs/{config}": {
+      "get": {
+        "operationId": "GetReportConfig",
+        "summary": "Get the current configuration and opaque etag with independent read capability.",
+        "x-google-resource-name": "verificationPeriods/{period}/reportConfigs/{config}",
+        "parameters": [
+          {
+            "name": "period",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+            }
+          },
+          {
+            "name": "config",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current ReportConfig subset; unknown updateTime is omitted for OPEN schema-v2 rows.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportConfig"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid resource name.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid identity/session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No effective read capability for this exact resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Authorized target does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected persistence or service failure with safe tracking identifier.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Identity, permission source or persistence is not available.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -175,8 +284,7 @@
           "report",
           "section",
           "state",
-          "etag",
-          "updateTime"
+          "etag"
         ],
         "properties": {
           "name": {
@@ -213,10 +321,11 @@
           "updateTime": {
             "type": "string",
             "format": "date-time",
-            "readOnly": true
+            "readOnly": true,
+            "description": "Close SQL UTC time when known. Omitted for OPEN schema-v2 rows, which have no saved creation/update time."
           }
         },
-        "description": "Current Close resource subset. displayOrder and full catalog/settings methods are not supplied by this slice."
+        "description": "Current Get and Close resource subset; no fabricated displayOrder or catalog metadata."
       },
       "Error": {
         "type": "object",

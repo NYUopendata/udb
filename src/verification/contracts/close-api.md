@@ -1,6 +1,6 @@
 # WI-07 Close API 接合
 
-本輪提供 `POST /v1/verificationPeriods/{period}/reportConfigs/{config}:close`，以既有 IdentityServer JWT／session 管線、MVC 資源授權、Application 重驗權及實際 Close Repository 執行。不是替測試另造的 probe 路由。新入口只開放已授權的 Close，設定建立、Get／List、修改期程及重開仍未實作。
+本輪提供 `POST /v1/verificationPeriods/{period}/reportConfigs/{config}:close`，以既有 IdentityServer JWT／session 管線、MVC 資源授權、Application 重驗權及實際 Close Repository 執行。不是替測試另造的 probe 路由。本文件保留WI-07-0003的Close證據；WI-07-0004另補[Get設定與etag](get-report-config.md)，設定建立／List、修改期程及重開仍未實作。
 
 [OpenAPI 候選契約](report-config-close.openapi.json)依 [AIP-136](https://google.aip.dev/136)使用 POST custom method 並回傳資源，依 [AIP-154](https://google.aip.dev/154)要求etag，依 [AIP-193](https://google.aip.dev/193)回傳標準錯誤。官方文件查閱日2026-11-18；沒有宣稱完整AIP lint、正式provider或業務驗收通過。
 
@@ -45,7 +45,7 @@ IsolatedSql沿用固定loopback、VerificationMigration、開發帳號與開啟�
 
 舊 `QaOpenDataStatFormController.BeforeAddorUpdate` 從ACTIVE=Y的SYS_B_PERIOD及ACTIVE=Y、DISPLAY_ON_OPENDATA屬Current／Test的SBR_REPORT_DISPLAY產生選項（來源hash及定位見本輪evidence）。這是舊UI查詢證據，不能直接當新服務已取得目錄介接、有效期程或權限。
 
-新服務已有明確ReportId與stage欄位，但尚無正式期別／報表目錄adapter。下一輪需實作可信目錄查核及Create用例，拒絕任意表冊識別；不能把測試fixture直接開成管理建立API。期程調整、集合增減與重開仍依未決Q01，不在Close入口擴張。
+新服務已有明確ReportId與stage欄位，但尚無正式期別／報表目錄adapter。下一輪需實作可信目錄查核及Create用例，拒絕任意表冊識別；不能把測試fixture直接開成管理建立API。期程調整與重開仍依未決Q01；集合增減的業務規則已另行裁定並連結於Get文件，尚未實作，不在Close入口擴張。
 
 ## 驗證範圍
 

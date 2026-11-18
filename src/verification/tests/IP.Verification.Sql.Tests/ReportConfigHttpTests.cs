@@ -19,6 +19,51 @@ namespace IP.Verification.Sql.Tests;
 
 public sealed class ReportConfigHttpTests
 {
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Get_then_close_uses_server_version_and_reads_current_closed_state(bool secondStage)
+    {
+        await using var f = await Fixture.Create();
+        var name = secondStage ? f.Second : f.Name; f.Source.Resource = name; f.Source.AllowRead = true;
+        var original = await f.Configs.ReadAsync(name); var schoolRows = await f.BusinessRows();
+        using var get = await f.Client.GetAsync("/v1/" + name);
+        Assert.Equal(HttpStatusCode.OK, get.StatusCode); Assert.True(get.Headers.CacheControl?.NoStore);
+        var open = await Json(get);
+        Assert.Equal("OPEN", open.GetProperty("state").GetString()); Assert.False(open.TryGetProperty("updateTime", out _));
+        Assert.Equal(original!.ETag, open.GetProperty("etag").GetString());
+        Assert.Equal(original, await f.Configs.ReadAsync(name));
+        Assert.Equal(0, await f.CloseAudits()); Assert.Equal(0, await f.CloseReceipts());
+        using var close = await f.Client.PostAsJsonAsync("/v1/" + name + ":close",
+            new CloseBody(open.GetProperty("etag").GetString()!, "使用GET版本", Guid.NewGuid()));
+        Assert.Equal(HttpStatusCode.OK, close.StatusCode);
+        using var after = await f.Client.GetAsync("/v1/" + name);
+        Assert.Equal(HttpStatusCode.OK, after.StatusCode);
+        Assert.Equal(await close.Content.ReadAsStringAsync(), await after.Content.ReadAsStringAsync());
+        Assert.NotEqual(original.ETag, (await Json(after)).GetProperty("etag").GetString());
+        Assert.Equal(schoolRows, await f.BusinessRows()); Assert.Equal(1, await f.CloseAudits()); Assert.Equal(1, await f.CloseReceipts());
+    }
+
+    [Theory]
+    [InlineData("close-only", 403)]
+    [InlineData("other-period", 403)]
+    [InlineData("revoked", 403)]
+    [InlineData("missing", 404)]
+    public async Task Get_denial_or_absence_leaves_real_sql_unchanged(string variant, int expected)
+    {
+        await using var f = await Fixture.Create(); var original = await f.Configs.ReadAsync(f.Name); var schools = await f.BusinessRows();
+        f.Source.AllowRead = variant != "close-only";
+        if (variant == "other-period") f.Source.Resource = f.Name.Replace(f.Period, "other");
+        if (variant == "revoked") f.Source.RevokeAfterFirstLookup = true;
+        var target = f.Name;
+        if (variant == "missing") { target = f.Name.Replace("/c1", "/missing"); f.Source.Resource = target; }
+        using var response = await f.Client.GetAsync("/v1/" + target);
+        Assert.Equal(expected, (int)response.StatusCode);
+        await AssertReason(response, expected == 404 ? "RESOURCE_NOT_FOUND" : "ACCESS_DENIED");
+        Assert.Equal(original, await f.Configs.ReadAsync(f.Name)); Assert.Equal(schools, await f.BusinessRows());
+        Assert.Equal(0, await f.CloseAudits()); Assert.Equal(0, await f.CloseReceipts());
+    }
+
     [Fact]
     public async Task Real_close_http_preserves_school_results_and_serializes_first_and_second_resource_outputs()
     {
@@ -125,13 +170,16 @@ public sealed class ReportConfigHttpTests
         public string Resource = "";
         public BusinessRole Role = BusinessRole.SystemAdministrator;
         public bool Granted = true;
+        public bool AllowRead;
         public bool RevokeAfterFirstLookup;
         private int calls;
         public Task<AccessSnapshot?> ReadAsync(VerificationActor actor, CancellationToken cancellationToken)
         {
             var count = Interlocked.Increment(ref calls);
             return Task.FromResult<AccessSnapshot?>(new(actor, true, ["s01"], Granted && (!RevokeAfterFirstLookup || count == 1)
-                ? [new(Role, VerificationOperation.CloseReportConfig, Resource, true)] : []));
+                ? AllowRead
+                    ? [new(Role, VerificationOperation.CloseReportConfig, Resource, true), new(Role, VerificationOperation.ReadReportConfig, Resource, true)]
+                    : [new(Role, VerificationOperation.CloseReportConfig, Resource, true)] : []));
         }
     }
 

@@ -5,7 +5,7 @@ public enum BusinessRole { School, DataProvider, Workgroup, SystemAdministrator 
 public enum VerificationOperation
 {
     ReadSchoolProgress, ReadReportCheck, RespondReportCheck, WithdrawReportCheck,
-    DownloadSignatureSummary, UploadSignature, RespondInternalCheck, CloseReportConfig
+    DownloadSignatureSummary, UploadSignature, RespondInternalCheck, CloseReportConfig, ReadReportConfig
 }
 public enum AccessStatus { Allowed, Denied, Unavailable }
 

@@ -34,7 +34,7 @@ public sealed record VerificationTarget
         VerificationOperation.ReadReportCheck or VerificationOperation.RespondReportCheck or VerificationOperation.WithdrawReportCheck
             => Kind == VerificationTargetKind.ReportCheck,
         VerificationOperation.RespondInternalCheck => Kind == VerificationTargetKind.InternalCheck,
-        VerificationOperation.CloseReportConfig => Kind == VerificationTargetKind.ReportConfig,
+        VerificationOperation.CloseReportConfig or VerificationOperation.ReadReportConfig => Kind == VerificationTargetKind.ReportConfig,
         _ => false
     };
 }

@@ -16,6 +16,20 @@ public sealed class VerificationPersistenceUnavailableException : Exception
 
 public sealed class ReportConfigurationService(ResourceAuthorizer authorizer, IReportConfigRepository repository)
 {
+    public async Task<ConfigurationCommandResult> GetAsync(VerificationActor actor, string name,
+        CancellationToken cancellationToken = default)
+    {
+        if (!VerificationTarget.TryParse(name, out var target) || !target!.Supports(VerificationOperation.ReadReportConfig))
+            return new(ConfigurationCommandStatus.InvalidRequest);
+        var access = await authorizer.AuthorizeAsync(actor, VerificationOperation.ReadReportConfig, target, cancellationToken);
+        if (access.Status != AccessStatus.Allowed)
+            return new(access.Status == AccessStatus.Unavailable ? ConfigurationCommandStatus.AccessUnavailable : ConfigurationCommandStatus.Denied);
+        ReportConfigSnapshot? resource;
+        try { resource = await repository.ReadAsync(target.Name, cancellationToken); }
+        catch (VerificationPersistenceUnavailableException) { return new(ConfigurationCommandStatus.PersistenceUnavailable); }
+        return resource is null ? new(ConfigurationCommandStatus.NotFound) : new(ConfigurationCommandStatus.Success, resource);
+    }
+
     public async Task<ConfigurationCommandResult> CloseAsync(VerificationActor actor, CloseReportConfig request,
         CancellationToken cancellationToken = default)
     {

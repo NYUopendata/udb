@@ -14,6 +14,7 @@ WI-05-0002 實作 [BR01／09／13／14](../../../external/as-is-candidates/verif
 
 | 操作 | 精確資源 | 附加限制 |
 |---|---|---|
+| ReadReportConfig | 精確ReportConfig name | 獨立讀取能力且不是School；不由Close能力推導，詳見[設定Get](get-report-config.md) |
 | CloseReportConfig | 精確ReportConfig name | 明確管理操作grant且不是School；角色名稱本身不授權，詳見[Close API](close-api.md) |
 | ReadSchoolProgress | 校期SchoolVerification | 明確讀取grant；School指派另須唯一且同校對照 |
 | ReadReportCheck | 校期ReportCheck | 明確讀取grant；School指派另須唯一且同校對照 |
@@ -25,7 +26,7 @@ WI-05-0002 實作 [BR01／09／13／14](../../../external/as-is-candidates/verif
 
 多重角色不能相互拼湊權限。例如School讀權與管理者Respond權不能組成School Respond權；只有完整且有效的同一指派才可能放行。同一有效學校對照與指派重複可去重，不任選相異學校。資料來源如何核定實際兼任角色與能力仍由正式mapping處理，本輪不建立帳號、授與角色或自行推定兼任人員。
 
-WI-07-0003已接合Close設定管理入口；建立／讀取設定、解鎖、通知、變更通知、清單授權集合及其他操作仍待實作。解鎖不產生代填權的不變式已由First角色限制保留，實際解鎖前後的完整流程仍待WI-12。批次後續須於受理時檢查parent，執行各筆時再調用授權及業務檢查，不能以其中一筆的成功代替整批。
+WI-07-0003已接合Close設定管理入口；WI-07-0004補獨立設定Get；建立設定、解鎖、通知、變更通知、清單授權集合及其他操作仍待實作。解鎖不產生代填權的不變式已由First角色限制保留，實際解鎖前後的完整流程仍待WI-12。批次後續須於受理時檢查parent，執行各筆時再調用授權及業務檢查，不能以其中一筆的成功代替整批。
 
 ## HTTP攔截與錯誤
 
