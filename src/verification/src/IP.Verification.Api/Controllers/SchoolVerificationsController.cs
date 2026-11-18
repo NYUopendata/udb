@@ -12,6 +12,38 @@ namespace IP.Verification.Api.Controllers;
 [ApiController]
 public sealed class SchoolVerificationsController(SchoolProgressRuntime runtime) : ControllerBase
 {
+    [HttpGet("/v1/verificationPeriods/{period}/schoolVerifications")]
+    [VerificationAccess(VerificationOperation.ListSchoolVerifications)]
+    public async Task<IActionResult> List(string period, CancellationToken cancellationToken)
+    {
+        if (!Single("pageSize", out var sizeText) || !Single("pageToken", out var token)
+            || !Single("filter", out var filter) || !Single("orderBy", out var order)) return BadRequest(ApiErrors.InvalidRequest());
+        var size = 0;
+        if (sizeText is not null && !int.TryParse(sizeText, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out size))
+            return BadRequest(ApiErrors.InvalidRequest());
+        if (runtime.ListService is null) return StatusCode(503, ApiErrors.SchoolProgressUnavailable());
+        var actor = HttpContext.Features.Get<VerificationActor>() ?? throw new InvalidOperationException("Missing verified actor.");
+        var page = await runtime.ListService.ListAsync(actor,
+            new($"verificationPeriods/{period}", size, token ?? "", filter ?? "", order ?? ""), cancellationToken);
+        return page.Outcome switch
+        {
+            SchoolProgressListOutcome.Success => Ok(new ListSchoolVerificationsResponse(page.Schools.Select(SchoolVerificationResource.From).ToArray(), page.NextPageToken)),
+            SchoolProgressListOutcome.InvalidRequest => BadRequest(ApiErrors.InvalidRequest()),
+            SchoolProgressListOutcome.Denied => StatusCode(403, ApiErrors.PermissionDenied()),
+            SchoolProgressListOutcome.AccessUnavailable => StatusCode(503, ApiErrors.AccessUnavailable()),
+            SchoolProgressListOutcome.PersistenceUnavailable => StatusCode(503, ApiErrors.PersistenceUnavailable()),
+            SchoolProgressListOutcome.DataUnavailable => StatusCode(503, ApiErrors.SchoolProgressDataUnavailable()),
+            _ => throw new InvalidOperationException("Unknown school progress list result.")
+        };
+    }
+    private bool Single(string name, out string? value)
+    {
+        value = null;
+        if (!Request.Query.TryGetValue(name, out var values)) return true;
+        if (values.Count != 1) return false;
+        value = values[0] ?? ""; return true;
+    }
+
     [HttpGet("/v1/verificationPeriods/{period}/schoolVerifications/{school}")]
     [VerificationAccess(VerificationOperation.ReadSchoolProgress)]
     public async Task<IActionResult> Get(string period, string school, CancellationToken cancellationToken)
@@ -54,3 +86,5 @@ public sealed record SchoolVerificationResource(string Name, string School, stri
     }
     private static InvalidOperationException Invalid() => new("Invalid successful school progress projection.");
 }
+
+public sealed record ListSchoolVerificationsResponse(IReadOnlyList<SchoolVerificationResource> SchoolVerifications, string NextPageToken);

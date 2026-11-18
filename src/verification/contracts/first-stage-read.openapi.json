@@ -2,8 +2,8 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Verification first-stage read contract (candidate)",
-    "version": "0.2.0",
-    "description": "Candidate contract. GetSchoolVerification is implemented with explicit freshness configuration and guarded isolated SQL; formal providers and acceptance remain pending. Other three operations are not yet implemented."
+    "version": "0.3.0",
+    "description": "Candidate contract. GetSchoolVerification and ListSchoolVerifications are implemented with explicit freshness/pagination configuration and guarded isolated SQL. Formal providers and acceptance remain pending. ReportCheck read operations are not yet implemented."
   },
   "security": [
     {
@@ -20,16 +20,16 @@
             "$ref": "#/components/parameters/period"
           },
           {
-            "$ref": "#/components/parameters/pageSize"
+            "$ref": "#/components/parameters/schoolListPageSize"
           },
           {
             "$ref": "#/components/parameters/pageToken"
           },
           {
-            "$ref": "#/components/parameters/filter"
+            "$ref": "#/components/parameters/schoolListFilter"
           },
           {
-            "$ref": "#/components/parameters/orderBy"
+            "$ref": "#/components/parameters/schoolListOrderBy"
           }
         ],
         "responses": {
@@ -39,6 +39,17 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ListSchoolVerificationsResponse"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "description": "No caching of school progress or authorization-dependent errors.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
                 }
               }
             }
@@ -51,6 +62,17 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "description": "No caching of school progress or authorization-dependent errors.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
             }
           },
           "401": {
@@ -59,6 +81,17 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "description": "No caching of school progress or authorization-dependent errors.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
                 }
               }
             }
@@ -71,14 +104,15 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
-            }
-          },
-          "404": {
-            "description": "NOT_FOUND",
-            "content": {
-              "application/json": {
+            },
+            "headers": {
+              "Cache-Control": {
+                "description": "No caching of school progress or authorization-dependent errors.",
                 "schema": {
-                  "$ref": "#/components/schemas/Error"
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
                 }
               }
             }
@@ -91,21 +125,44 @@
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "description": "No caching of school progress or authorization-dependent errors.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
             }
           },
           "503": {
-            "description": "UNAVAILABLE",
+            "description": "UNAVAILABLE: IDENTITY_UNAVAILABLE, ACCESS_SOURCE_UNAVAILABLE, SCHOOL_PROGRESS_UNAVAILABLE, PERSISTENCE_UNAVAILABLE or SCHOOL_PROGRESS_DATA_UNAVAILABLE. Unknown parent/roster is not proof of absence; no partial successful rows or zero counts are returned.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "description": "No caching of school progress or authorization-dependent errors.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "no-store"
+                  ]
+                }
+              }
             }
           }
         },
-        "x-authorization": "Validate IdentityServer token and active session, then actor capability and school/period/report scope before resource existence. Never infer permission from name syntax.",
-        "x-implementation-status": "NOT_IMPLEMENTED"
+        "x-authorization": "Current period ListSchoolVerifications capability and independent per-school ReadSchoolProgress grants. School role is constrained to its uniquely mapped school. Rechecked before reading and after projection; cursor conveys no authorization. This scoped collection follows the project policy and differs from AIP-132 guidance that successful callers see the same collection.",
+        "x-implementation-status": "IMPLEMENTED_CANDIDATE",
+        "description": "Returns the complete currently authorized school scope, including unstarted and explicitly zero-applicability schools, filtered/paged after consistent progress validation. Requires both VerificationProgress and VerificationLists Enabled with explicit policy/key values. Unknown evidence is 503, never an empty success. Each page rereads current facts and reauthorizes; no fixed historical snapshot across pages."
       }
     },
     "/v1/verificationPeriods/{period}/schoolVerifications/{school}": {
@@ -542,6 +599,32 @@
           "type": "string"
         },
         "description": "Only documented allowed fields; stable name tie-breaker; unknown field/direction is 400."
+      },
+      "schoolListPageSize": {
+        "name": "pageSize",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "format": "int32",
+          "minimum": 0
+        },
+        "description": "Optional nonnegative int32; absent or 0 selects explicitly configured VerificationLists.DefaultPageSize. Values above configured MaximumPageSize are clamped. Negative, empty, malformed or duplicate query values return 400. No hardcoded default or maximum is provided by this candidate."
+      },
+      "schoolListFilter": {
+        "name": "filter",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        },
+        "description": "Optional equality and AND clauses on school (SchoolId) and state (NOT_STARTED, IN_PROGRESS, COMPLETED, NOT_REQUIRED) only. Unknown operators/fields, duplicate fields or duplicate query values are 400."
+      },
+      "schoolListOrderBy": {
+        "name": "orderBy",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        },
+        "description": "Default statisticalCode,name. Allowed: statisticalCode; statisticalCode,name; statisticalCode desc; statisticalCode desc,name; name; name desc. Statistical codes are ordinal strings with stable name tie-break. Duplicate query values or unknown orders are 400."
       }
     },
     "schemas": {
@@ -755,11 +838,12 @@
           },
           "nextPageToken": {
             "type": "string",
-            "description": "Opaque; absent or empty means end. An empty collection alone does not mean end."
+            "description": "Opaque protected cursor. Empty string indicates end. Bound to actor, parent, normalized query, current school scope and roster metadata; changing pageSize is allowed. Current data is read per page; changed roster invalidates cursor."
           }
         },
         "required": [
-          "schoolVerifications"
+          "schoolVerifications",
+          "nextPageToken"
         ]
       },
       "ListReportChecksResponse": {

@@ -1,6 +1,7 @@
 using IP.Verification.Application;
 using IP.Verification.Application.Authorization;
 using IP.Verification.Application.Persistence;
+using IP.Verification.Infrastructure;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
 
@@ -12,7 +13,7 @@ internal sealed class SchoolProgressOptions
     public int MaximumSnapshotAgeSeconds { get; set; }
     public bool IsValid() => Mode == "Unconfigured" || Mode == "Enabled" && MaximumSnapshotAgeSeconds > 0;
 }
-public sealed record SchoolProgressRuntime(SchoolProgressReadService? Service);
+public sealed record SchoolProgressRuntime(SchoolProgressReadService? Service, SchoolProgressListService? ListService = null);
 internal static class SchoolProgressRegistration
 {
     public static IServiceCollection AddSchoolProgress(this IServiceCollection services)
@@ -24,8 +25,15 @@ internal static class SchoolProgressRegistration
         {
             var o = provider.GetRequiredService<IOptions<SchoolProgressOptions>>().Value;
             if (o.Mode == "Unconfigured") return new(null);
-            return new(new(provider.GetRequiredService<ResourceAuthorizer>(), provider.GetRequiredService<ISchoolProgressReadRepository>(),
-                new(TimeSpan.FromSeconds(o.MaximumSnapshotAgeSeconds)), provider.GetRequiredService<TimeProvider>()));
+            var authorizer = provider.GetRequiredService<ResourceAuthorizer>();
+            var clock = provider.GetRequiredService<TimeProvider>();
+            var freshness = new SchoolProgressReadPolicy(TimeSpan.FromSeconds(o.MaximumSnapshotAgeSeconds));
+            var pagination = provider.GetRequiredService<IOptions<ConfigurationListOptions>>().Value;
+            SchoolProgressListService? list = pagination.Mode == "Unconfigured" ? null : new(authorizer,
+                provider.GetRequiredService<ISchoolProgressListRepository>(),
+                new AesPageTokenCodec(Convert.FromBase64String(pagination.TokenKeyBase64)),
+                new(pagination.DefaultPageSize, pagination.MaximumPageSize, TimeSpan.FromSeconds(pagination.TokenLifetimeSeconds)), freshness, clock);
+            return new(new(authorizer, provider.GetRequiredService<ISchoolProgressReadRepository>(), freshness, clock), list);
         });
         return services;
     }

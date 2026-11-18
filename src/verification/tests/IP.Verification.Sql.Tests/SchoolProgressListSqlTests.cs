@@ -11,7 +11,7 @@ using Xunit.Abstractions;
 
 namespace IP.Verification.Sql.Tests;
 
-public sealed class SchoolProgressListSqlTests(ITestOutputHelper output)
+public sealed partial class SchoolProgressListSqlTests(ITestOutputHelper output)
 {
     [Fact]
     public async Task Complete_sql_roster_includes_unstarted_and_zero_applicability_with_same_get_facts_and_etags()

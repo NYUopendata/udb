@@ -65,6 +65,13 @@ internal static class PersistenceRegistration
                 : new SqlSchoolProgressReadRepository(new(options.ConnectionString, options.ExpectedMachine),
                     provider.GetRequiredService<ISignatureEvidenceVerifier>());
         });
+        services.TryAddScoped<ISchoolProgressListRepository>(provider =>
+        {
+            var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
+            return options.Mode == "Unconfigured" ? new UnconfiguredSchoolProgressListRepository()
+                : new SqlSchoolProgressReadRepository(new(options.ConnectionString, options.ExpectedMachine),
+                    provider.GetRequiredService<ISignatureEvidenceVerifier>());
+        });
         services.TryAddScoped<IPeriodCatalog, UnconfiguredPeriodCatalog>();
         services.AddScoped<StageConfigurationService>();
         services.TryAddScoped<IConfigurationCatalog, UnconfiguredConfigurationCatalog>();
@@ -111,5 +118,11 @@ internal sealed class UnconfiguredConfigurationListRepository : IConfigurationLi
 internal sealed class UnconfiguredSchoolProgressReadRepository : ISchoolProgressReadRepository
 {
     public Task<SchoolProgressReadSnapshot?> ReadAsync(string schoolName, CancellationToken cancellationToken)
+        => throw new VerificationPersistenceUnavailableException();
+}
+
+internal sealed class UnconfiguredSchoolProgressListRepository : ISchoolProgressListRepository
+{
+    public Task<SchoolProgressListSnapshot?> ReadAsync(string parent, IReadOnlyList<string> readableSchoolNames, CancellationToken cancellationToken)
         => throw new VerificationPersistenceUnavailableException();
 }
