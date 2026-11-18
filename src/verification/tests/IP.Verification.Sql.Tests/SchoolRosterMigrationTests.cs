@@ -8,7 +8,7 @@ namespace IP.Verification.Sql.Tests;
 public sealed class SchoolRosterMigrationTests
 {
     private static IsolatedSqlDatabase Database() => new(Environment.GetEnvironmentVariable("VERIFICATION_SQL_CONNECTION") ?? "", Environment.GetEnvironmentVariable("VERIFICATION_SQL_MACHINE") ?? "");
-    private static async Task Ready(SqlConnection c) => Assert.Equal(7, await Scalar(c, "SELECT MAX(Version) FROM verification.SchemaMigration"));
+    private static async Task Ready(SqlConnection c) => Assert.Equal(8, await Scalar(c, "SELECT MAX(Version) FROM verification.SchemaMigration"));
 
     [Theory]
     [InlineData("none")]
@@ -32,7 +32,7 @@ public sealed class SchoolRosterMigrationTests
         }
         await Execute(c, ProgressSeed);
         async Task<string> Snapshot() => string.Join("\n",
-            await Scalar(c, "SELECT * FROM verification.SchoolVerification ORDER BY PeriodId,SchoolId FOR JSON PATH,INCLUDE_NULL_VALUES"),
+            await Scalar(c, "SELECT PeriodId,SchoolId,RequirementRevision,Version,CurrentApplicabilityRevision,CurrentSignatureEvidenceId FROM verification.SchoolVerification ORDER BY PeriodId,SchoolId FOR JSON PATH,INCLUDE_NULL_VALUES"),
             await Scalar(c, "SELECT * FROM verification.ReportCheck FOR JSON PATH,INCLUDE_NULL_VALUES"),
             await Scalar(c, "SELECT * FROM verification.CheckResponseHistory FOR JSON PATH,INCLUDE_NULL_VALUES"),
             await Scalar(c, "SELECT * FROM verification.SchoolApplicabilityRevision FOR JSON PATH"),

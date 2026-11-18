@@ -69,7 +69,7 @@ public sealed class ConfigUpdateMigrationTests
                 finally { await Execute(c, "DROP TRIGGER verification_wi07_v7_fault ON DATABASE"); }
             }
             await migrator.ApplyAsync();
-            Assert.Equal(7, await Scalar(c, "SELECT MAX(Version) FROM verification.SchemaMigration"));
+            Assert.Equal(8, await Scalar(c, "SELECT MAX(Version) FROM verification.SchemaMigration"));
             Assert.Equal(before, await Snapshot(c));
             Assert.Equal(4, await Scalar(c, "SELECT COUNT(*) FROM verification.ReportConfig WHERE UpdatedAtUtc IS NULL"));
             Assert.NotEqual(oldConstraint, await Constraint(c));
@@ -140,8 +140,9 @@ public sealed class ConfigUpdateMigrationTests
         var text = new StringBuilder();
         text.AppendLine(await Json(c, "SELECT PeriodId,ConfigId,ReportId,Stage,State,ClosedAtUtc,Version,DisplayOrder,CreatedAtUtc,CatalogRevision FROM verification.ReportConfig ORDER BY PeriodId,ConfigId FOR JSON PATH,INCLUDE_NULL_VALUES"));
         text.AppendLine(await Json(c, "SELECT * FROM verification.SchemaMigration WHERE Version<=6 ORDER BY Version FOR JSON PATH"));
+        text.AppendLine(await Json(c, "SELECT PeriodId,SchoolId,RequirementRevision,Version,CurrentApplicabilityRevision,CurrentSignatureEvidenceId FROM verification.SchoolVerification ORDER BY PeriodId,SchoolId FOR JSON PATH,INCLUDE_NULL_VALUES"));
         // Fixed table names and stable primary-key order. Consume all FOR JSON chunks.
-        string[] tables = ["VerificationStage", "SchoolVerification", "ReportCheck", "CheckResponseHistory", "SchoolApplicabilityRevision", "SchoolApplicabilityMember", "SchoolSignatureEvidence", "PeriodSchoolRoster", "PeriodSchoolRosterRevision", "PeriodSchoolRosterMember"];
+        string[] tables = ["VerificationStage", "ReportCheck", "CheckResponseHistory", "SchoolApplicabilityRevision", "SchoolApplicabilityMember", "SchoolSignatureEvidence", "PeriodSchoolRoster", "PeriodSchoolRosterRevision", "PeriodSchoolRosterMember"];
         foreach (var table in tables) text.AppendLine(await Json(c, $"SELECT * FROM verification.[{table}] ORDER BY 1,2 FOR JSON PATH,INCLUDE_NULL_VALUES"));
         foreach (var table in new[] { "AuditEvent", "IdempotencyRecord" }) text.AppendLine(await Json(c, $"SELECT * FROM verification.[{table}] ORDER BY 1 FOR JSON PATH,INCLUDE_NULL_VALUES"));
         return text.ToString();

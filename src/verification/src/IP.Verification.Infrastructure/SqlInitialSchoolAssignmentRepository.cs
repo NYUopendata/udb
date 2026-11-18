@@ -94,8 +94,8 @@ public sealed class SqlInitialSchoolAssignmentRepository : IInitialSchoolAssignm
             }));
             byte[] version;
             using (var insert = Command(c, t, parent.Period, """
-                INSERT verification.SchoolVerification(PeriodId,SchoolId,RequirementRevision)
-                    SELECT @period,SchoolId,1 FROM OPENJSON(@schools) WITH(SchoolId varchar(63));
+                INSERT verification.SchoolVerification(PeriodId,SchoolId,RequirementRevision,HasSubmittedSignature)
+                    SELECT @period,SchoolId,1,0 FROM OPENJSON(@schools) WITH(SchoolId varchar(63));
                 INSERT verification.ReportCheck(PeriodId,SchoolId,CheckId,ReportId,DataRevision,ResponseRevision,State)
                     SELECT @period,s.SchoolId,r.ReportId,r.ReportId,r.DataRevision,0,'PENDING'
                     FROM OPENJSON(@schools) WITH(SchoolId varchar(63),Reports nvarchar(max) AS JSON) s

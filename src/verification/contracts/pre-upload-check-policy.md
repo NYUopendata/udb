@@ -49,4 +49,4 @@ WI-08-0001；消費 WI-07 的 First 設定、完整適用集合與表冊目前�
 
 [本輪證據](../../../external/as-is-candidates/verification/implementation-evidence/WI-08-0001.json) 記錄有效 RED、建置、純規則案例與既有回歸測試。一般測試的通過不代表新命令已接合 HTTP／SQL；SQL 回歸僅驗既有功能未受共用投影修改影響。
 
-下一步：建立可明確區分「已證明從未提交」與「未知歷史」的校期寫入事實及隔離 SQL 升版測試；接著在交易中接合本規則、Withdraw 歷史／稽核、冪等、失敗回復與授權命令，最後接 HTTP。不得用現有進度證據直接填 false，或將低階 PersistResponseAsync 暴露為完整用例。真實上傳競爭、解鎖與來源異動各留對應 WI；正式身分來源、獨立複核與業務驗收仍未執行。
+WI-08-0002 已新增[校期核章歷史事實與 schema v8](signature-write-facts.md)，舊列保持未知、新初始化明確未曾提交。下一步在交易中接合本規則、Withdraw 歷史／稽核、冪等、失敗回復與授權命令，最後接 HTTP。不得用現有進度證據直接填 false，或將低階 PersistResponseAsync 暴露為完整用例。真實上傳競爭、解鎖與來源異動各留對應 WI；正式身分來源、獨立複核與業務驗收仍未執行。
