@@ -165,7 +165,7 @@ public sealed partial class PreUploadCheckCommandTests
             Assert.Equal(10, await s.F.Scalar("SELECT MAX(Version) FROM verification.SchemaMigration")); Assert.Equal(before, await s.F.Facts());
         }
         finally { await s.F.Execute("DROP TRIGGER IF EXISTS verification_wi11_submission_ddl_fault ON DATABASE"); await new SchemaMigrator(s.F.Db).ApplyAsync(); }
-        Assert.Equal(14, await s.F.Scalar("SELECT MAX(Version) FROM verification.SchemaMigration"));
+        Assert.Equal(15, await s.F.Scalar("SELECT MAX(Version) FROM verification.SchemaMigration"));
         Assert.Equal(prior, await s.F.Scalar("SELECT CONCAT(ScriptHash,SchemaHash) FROM verification.SchemaMigration WHERE Version=10"));
         Assert.Equal(before, await s.F.Facts()); Assert.Equal(1, await s.F.Count("SignatureUploadAttempt")); Assert.Equal(0, await s.F.Count("SignatureSubmission"));
     }

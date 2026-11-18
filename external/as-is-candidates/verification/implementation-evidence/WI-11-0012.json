@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-11-0012",
+  "recorded_at": "2026-11-18T21:19:10.999408+00:00",
+  "evidence_level": "ISOLATED_SQL_AND_HTTP_SIGNATURE_REPLACEMENT",
+  "source_hashes": [
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/Migrations/015-signature-replacement.sql",
+      "sha256": "37d3b8ef9ffcf0011dd3e7998f5e2b3eee549093e28e5874fd8f58a6fb84dedd"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+      "sha256": "8cb5716ecc375c3a00d5220c08ad18a1f855dc1fc8e438ccae9e5ea930ac166a"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionRepository.cs",
+      "sha256": "99628acda9544bc74099694c6a699317f3a0424774789d629f5df937b3491c96"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Reseal.cs",
+      "sha256": "47b165022935df15300df056b79cccd2dfbf3abb39c88f1fc376270611ee5f1b"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadApplication.cs",
+      "sha256": "82cdebc51e6eef9829d9ff5520d8f5dba1b4f6ce32275e103122ee66803f6e52"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadHttp.cs",
+      "sha256": "d55712f9f7c30235452a72da7b6d005a8c12a0d5e8bbb0c5d423d934729f564e"
+    }
+  ],
+  "source_archive": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0012/README.md",
+  "delivered": [
+    "Forward migration 015 removes the requirement-revision unique constraint while retaining unique AttemptId and immutable submission receipts",
+    "Authorized complete-group reupload within the open period replaces SchoolVerification.CurrentSignatureEvidenceId without an unlock grant",
+    "Repeated same attempt still returns its original receipt; prior groups remain historical and the current group determines progress"
+  ],
+  "verification": {
+    "sql_build": {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo",
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0
+    },
+    "focused_reupload": {
+      "command": "dotnet test IP.Verification.Sql.Tests --filter FullyQualifiedName~PreUploadCheckCommandTests.Reupload",
+      "status": "PASS",
+      "passed": 5
+    },
+    "first_full_sql": {
+      "status": "FAIL",
+      "passed": 975,
+      "failed": 2,
+      "cause": "Two obsolete expectations: PostUploadPolicyRequired after deadline instead of PeriodClosed; second request without requestId rejected instead of replacement",
+      "source_log": "/tmp/verification-wi11-0012-sql.log",
+      "preserved_test_sources": true
+    },
+    "focused_corrected_cases": {
+      "status": "PASS",
+      "passed": 2
+    },
+    "final_full_sql": {
+      "command": "dotnet test src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj --no-build",
+      "status": "PASS",
+      "passed": 977,
+      "failed": 0,
+      "skipped": 0,
+      "duration": "4m10s",
+      "environment": "isolated container SQL Server, VerificationMigration",
+      "source_log": "/tmp/verification-wi11-0012-sql-after.log"
+    },
+    "general_regression": {
+      "command": "dotnet test src/verification/Verification.slnx --no-restore",
+      "status": "PASS",
+      "passed": 1932,
+      "failed": 0,
+      "skipped": 0
+    },
+    "git_diff_check": "PASS",
+    "test_source_archive": "PASS_BY_SHA256",
+    "formal_identity_storage_and_business_acceptance": "NOT_RUN",
+    "independent_review": "NOT_RUN"
+  },
+  "limits": [
+    "PreUploadCheckPolicy and SQL mutation still lock check edits after submission; this is a later slice",
+    "No single-attachment delete API or invalidation transaction yet; progress after deletion not implemented",
+    "Physical file retention/cleanup policy and formal storage acceptance unresolved",
+    "Schema 015 applied only to isolated container; current database was not written"
+  ],
+  "current_database_accessed": false,
+  "container_database_accessed": true,
+  "push_performed": false
+}

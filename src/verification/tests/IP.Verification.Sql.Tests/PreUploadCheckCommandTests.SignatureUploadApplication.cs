@@ -11,7 +11,7 @@ namespace IP.Verification.Sql.Tests;
 public sealed partial class PreUploadCheckCommandTests
 {
     [Fact]
-    public async Task UploadApplication_success_locks_once_and_lost_response_replay_ignores_later_deadline_but_requires_current_access()
+    public async Task UploadApplication_replay_ignores_later_deadline_but_new_upload_requires_open_period_and_current_access()
     {
         await using var u = await UploadAppFixture.Create(); var request = await u.Request();
         var result = await u.Service().UploadAsync(u.F.Actor, request);
@@ -25,7 +25,7 @@ public sealed partial class PreUploadCheckCommandTests
         Assert.Equal(result.Receipt, replay.Receipt); Assert.Equal(JsonSerializer.Serialize(result.Files), JsonSerializer.Serialize(replay.Files));
         Assert.Equal(before, await u.F.Facts());
         Assert.Equal(SignatureUploadOutcome.RequestIdReused, (await u.Service().UploadAsync(u.F.Actor, request with { SummaryEtag = "changed" })).Outcome);
-        Assert.Equal(SignatureUploadOutcome.PostUploadPolicyRequired, (await u.Service().UploadAsync(u.F.Actor, request with { RequestId = Guid.NewGuid() })).Outcome);
+        Assert.Equal(SignatureUploadOutcome.PeriodClosed, (await u.Service().UploadAsync(u.F.Actor, request with { RequestId = Guid.NewGuid() })).Outcome);
         u.Access.Active = false;
         Assert.Equal(SignatureUploadOutcome.Denied, (await u.Service().UploadAsync(u.F.Actor, request)).Outcome);
         Assert.Equal(before, await u.F.Facts()); Assert.Equal(1, await u.F.Count("SignatureUploadAttempt"));

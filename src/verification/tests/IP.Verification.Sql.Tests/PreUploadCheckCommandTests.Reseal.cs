@@ -10,7 +10,7 @@ namespace IP.Verification.Sql.Tests;
 public sealed partial class PreUploadCheckCommandTests
 {
     [Fact]
-    public async Task Reupload_http_returns_new_submission_and_locks_school()
+    public async Task Reupload_http_returns_each_new_submission_with_current_progress()
     {
         await using var u = await UploadAppFixture.Create();
         await using var host = UploadHttpHost(u); using var client = host.Client();
@@ -29,21 +29,26 @@ public sealed partial class PreUploadCheckCommandTests
         Assert.NotEqual(first.GetProperty("name").GetString(), second.GetProperty("name").GetString());
         Assert.Equal("COMPLETED", (await HistoryHttp(client, school)).GetProperty("progressState").GetString());
         Assert.NotNull(await u.F.Scalar("SELECT ConsumedSubmissionId FROM verification.UnlockGrant WHERE PeriodId=@p"));
-        var before = await u.F.Facts();
-        await UploadHttpPost(client, u, UploadHttpBody(await u.Request()).ToJsonString(), Guid.NewGuid(), 400, "SIGNATURE_LOCKED");
-        Assert.Equal(before, await u.F.Facts());
+        var thirdRequest = await u.Request();
+        var third = await UploadHttpPost(client, u, UploadHttpBody(thirdRequest).ToJsonString(), thirdRequest.RequestId);
+        Assert.NotEqual(second.GetProperty("name").GetString(), third.GetProperty("name").GetString());
+        Assert.Equal(3, await u.F.Count("SignatureSubmission"));
+        Assert.Equal("COMPLETED", (await HistoryHttp(client, school)).GetProperty("progressState").GetString());
     }
 
     [Fact]
-    public async Task Reupload_without_current_unlock_does_not_create_a_second_submission()
+    public async Task Reupload_without_current_unlock_replaces_current_group_and_keeps_history()
     {
         await using var s = await SignatureFixture.Create();
         Assert.Equal(SignatureSubmissionCommitStatus.Committed, (await s.Repo().CommitAsync(s.F.Actor, s.Request)).Status);
-        await s.RefreshManifest(); var before = await s.F.Facts();
-        Assert.Equal(SignatureSubmissionCommitStatus.PostUploadPolicyRequired,
-            (await s.Repo().CommitAsync(s.F.Actor, s.Request)).Status);
-        Assert.Equal(before, await s.F.Facts());
-        Assert.Equal(1, await s.F.Count("SignatureSubmission"));
+        var first = await s.F.Scalar("SELECT CurrentSignatureEvidenceId FROM verification.SchoolVerification WHERE PeriodId=@p AND SchoolId='s1'");
+        await s.RefreshManifest();
+        var second = await s.Repo().CommitAsync(s.F.Actor, s.Request);
+        Assert.Equal(SignatureSubmissionCommitStatus.Committed, second.Status);
+        Assert.Equal(2, await s.F.Count("SignatureSubmission"));
+        Assert.NotEqual(first, await s.F.Scalar("SELECT CurrentSignatureEvidenceId FROM verification.SchoolVerification WHERE PeriodId=@p AND SchoolId='s1'"));
+        Assert.Equal(SchoolProgressState.Completed,
+            SchoolProgress.Evaluate((await NativeProgress(s).ReadAsync(SummaryParent(s.F), default))!.Facts).State);
     }
 
     [Theory]

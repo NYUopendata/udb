@@ -60,7 +60,9 @@ public sealed partial class PreUploadCheckCommandTests
         Assert.Equal("9223372036854775807", result.GetProperty("signatureRequirementRevision").GetString());
         Assert.Equal(4_194_394, result.GetProperty("files").EnumerateArray().Sum(x => x.GetProperty("sizeBytes").GetInt32()));
         Assert.Equal(5, Directory.GetFiles(u.Root, "*.blob").Length);
-        await UploadHttpPost(client, u, body, null, 400, "SIGNATURE_LOCKED"); Assert.Equal(1, await u.F.Count("SignatureUploadAttempt"));
+        var replacement = await UploadHttpPost(client, u, body, null);
+        Assert.NotEqual(result.GetProperty("name").GetString(), replacement.GetProperty("name").GetString());
+        Assert.Equal(2, await u.F.Count("SignatureUploadAttempt")); Assert.Equal(2, await u.F.Count("SignatureSubmission"));
     }
 
     [Fact]
