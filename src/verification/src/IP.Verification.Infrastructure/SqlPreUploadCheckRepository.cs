@@ -81,17 +81,19 @@ public sealed class SqlPreUploadCheckRepository : IPreUploadCheckRepository
         }
         var grant = root.HasSubmitted is true && root.CurrentEvidence is { } currentEvidence
             ? await ActiveGrant(c, t, resource, root.Requirement, currentEvidence, ct) : null;
+        var sourceReceipt = root.HasSubmitted is true && root.CurrentEvidence is { } sourceEvidence
+            ? await SqlSourceChangeRecheckAuthorization.FindAsync(c, t, resource, root.Requirement, sourceEvidence, ct) : null;
         var now = await Now(c, t, ct);
         var snapshot = new ReportCheckReadSnapshot(check, stage, config, applicability, response, now);
         var submission = root.HasSubmitted is { } submitted
             ? new SchoolSubmissionHistory($"verificationPeriods/{resource.Period}/schoolVerifications/{resource.School}",
-                root.Requirement, submitted, grant is not null) : null;
+                root.Requirement, submitted, grant is not null || sourceReceipt is not null) : null;
         var decision = PreUploadReportCheckPolicy.Evaluate(command, snapshot, submission);
         if (decision.Outcome != PreUploadCheckOutcome.Ready) return new(Map(decision.Outcome));
         var change = decision.Transition!;
         var before = ParseETag(command.ETag);
         var auditId = Guid.NewGuid();
-        Guid? newEvidence = grant is null ? null : Guid.NewGuid();
+        Guid? newEvidence = grant is null && sourceReceipt is null ? null : Guid.NewGuid();
         if (newEvidence is { } evidenceId)
         {
             using var pending = Command(c, t, resource, """
@@ -103,7 +105,9 @@ public sealed class SqlPreUploadCheckRepository : IPreUploadCheckRepository
             Put(pending, "@requirement", SqlDbType.BigInt, change.RequirementRevision);
             Put(pending, "@now", SqlDbType.DateTime2, now.UtcDateTime);
             Put(pending, "@source", SqlDbType.NVarChar,
-                "native-unlock-check-v1:" + grant!.Value.ToString("N") + ":" + auditId.ToString("N"), -1);
+                grant is { } activeGrant
+                    ? "native-unlock-check-v1:" + activeGrant.ToString("N") + ":" + auditId.ToString("N")
+                    : "native-source-check-v1:" + sourceReceipt!.Value.ToString("N") + ":" + auditId.ToString("N"), -1);
             await pending.ExecuteNonQueryAsync(ct);
         }
         if (command.Operation == PreUploadCheckOperation.Respond)
@@ -125,8 +129,8 @@ public sealed class SqlPreUploadCheckRepository : IPreUploadCheckRepository
             SET RequirementRevision=@requirement,
                 CurrentSignatureEvidenceId=COALESCE(@newEvidence,CurrentSignatureEvidenceId)
             WHERE PeriodId=@period AND SchoolId=@school AND RequirementRevision=@oldRequirement
-              AND ((HasSubmittedSignature=0 AND @grant IS NULL) OR
-                   (HasSubmittedSignature=1 AND @grant IS NOT NULL));
+              AND ((HasSubmittedSignature=0 AND @grant IS NULL AND @sourceReceipt IS NULL) OR
+                   (HasSubmittedSignature=1 AND (@grant IS NOT NULL OR @sourceReceipt IS NOT NULL)));
             IF @@ROWCOUNT<>1 THROW 51033,'School changed during command',1;
             SELECT Version FROM verification.ReportCheck WHERE PeriodId=@period AND SchoolId=@school AND CheckId=@check;
             """))
@@ -135,6 +139,7 @@ public sealed class SqlPreUploadCheckRepository : IPreUploadCheckRepository
             Put(update, "@state", SqlDbType.VarChar, change.State, 16); Put(update, "@before", SqlDbType.Binary, before, 8);
             Put(update, "@requirement", SqlDbType.BigInt, change.RequirementRevision); Put(update, "@oldRequirement", SqlDbType.BigInt, root.Requirement);
             Put(update, "@grant", SqlDbType.UniqueIdentifier, (object?)grant ?? DBNull.Value);
+            Put(update, "@sourceReceipt", SqlDbType.UniqueIdentifier, (object?)sourceReceipt ?? DBNull.Value);
             Put(update, "@newEvidence", SqlDbType.UniqueIdentifier, (object?)newEvidence ?? DBNull.Value);
             after = (byte[])(await update.ExecuteScalarAsync(ct))!;
         }

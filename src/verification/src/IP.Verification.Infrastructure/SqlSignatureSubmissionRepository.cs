@@ -85,14 +85,15 @@ public sealed class SqlSignatureSubmissionRepository : ISignatureSubmissionRepos
         }
         // Imported/unknown history is never silently adopted as native upload permission.
         if (submitted is null) return new(SignatureSubmissionCommitStatus.DataUnavailable);
-        Guid? grant = null;
+        Guid? grant = null; Guid? sourceReceipt = null;
         if (submitted.Value)
         {
             if (priorEvidence is null) return new(SignatureSubmissionCommitStatus.DataUnavailable);
             using (var history = Command(c, t, target, "SELECT COUNT(*) FROM verification.SignatureSubmission WHERE PeriodId=@period AND SchoolId=@school"))
                 if ((int)(await history.ExecuteScalarAsync(ct))! == 0) return new(SignatureSubmissionCommitStatus.DataUnavailable);
             grant = await SqlPreUploadCheckRepository.ActiveGrant(c, t, school!, snapshot.RequirementRevision, priorEvidence.Value, ct);
-            if (grant is null) return new(SignatureSubmissionCommitStatus.PostUploadPolicyRequired);
+            sourceReceipt = await SqlSourceChangeRecheckAuthorization.FindAsync(c, t, school!, snapshot.RequirementRevision, priorEvidence.Value, ct);
+            if (grant is null && sourceReceipt is null) return new(SignatureSubmissionCommitStatus.PostUploadPolicyRequired);
         }
         else
         {
@@ -138,8 +139,9 @@ public sealed class SqlSignatureSubmissionRepository : ISignatureSubmissionRepos
         using (var update = Command(c, t, target, """
             UPDATE verification.SchoolVerification SET HasSubmittedSignature=1,CurrentSignatureEvidenceId=@id
             WHERE PeriodId=@period AND SchoolId=@school AND Version=@before AND RequirementRevision=@revision
-              AND ((@grant IS NULL AND HasSubmittedSignature=0) OR
-                   (@grant IS NOT NULL AND HasSubmittedSignature=1 AND CurrentSignatureEvidenceId=@priorEvidence));
+              AND ((@grant IS NULL AND @sourceReceipt IS NULL AND HasSubmittedSignature=0) OR
+                   ((@grant IS NOT NULL OR @sourceReceipt IS NOT NULL) AND HasSubmittedSignature=1
+                    AND CurrentSignatureEvidenceId=@priorEvidence));
             IF @@ROWCOUNT<>1 THROW 51048,'School changed during signature submission',1;
             SELECT Version FROM verification.SchoolVerification WHERE PeriodId=@period AND SchoolId=@school;
             """))
@@ -147,6 +149,7 @@ public sealed class SqlSignatureSubmissionRepository : ISignatureSubmissionRepos
             Put(update, "@id", SqlDbType.UniqueIdentifier, id); Put(update, "@before", SqlDbType.Binary, before, 8);
             Put(update, "@revision", SqlDbType.BigInt, attempt.RequirementRevision);
             Put(update, "@grant", SqlDbType.UniqueIdentifier, (object?)grant ?? DBNull.Value);
+            Put(update, "@sourceReceipt", SqlDbType.UniqueIdentifier, (object?)sourceReceipt ?? DBNull.Value);
             Put(update, "@priorEvidence", SqlDbType.UniqueIdentifier, (object?)priorEvidence ?? DBNull.Value);
             after = (byte[])(await update.ExecuteScalarAsync(ct))!;
         }

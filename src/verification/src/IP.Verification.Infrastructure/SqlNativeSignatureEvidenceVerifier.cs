@@ -28,6 +28,8 @@ public sealed class SqlNativeSignatureEvidenceVerifier : ISignatureEvidenceVerif
         if (observation.SubmittedRequirementRevision is null && observation.SubmissionReference is null)
             return observation.SourceRevision.StartsWith("native-source-change-v1:", StringComparison.Ordinal)
                 ? await VerifySourceChangeAsync(observation, school, cancellationToken)
+                : observation.SourceRevision.StartsWith("native-source-check-v1:", StringComparison.Ordinal)
+                ? await VerifySourceCheckAsync(observation, school, cancellationToken)
                 : observation.SourceRevision.StartsWith("native-unlock-check-v1:", StringComparison.Ordinal)
                 ? await VerifyUnlockedCheckAsync(observation, school, cancellationToken)
                 : await VerifyUnlockAsync(observation, school, cancellationToken);
@@ -88,6 +90,24 @@ public sealed class SqlNativeSignatureEvidenceVerifier : ISignatureEvidenceVerif
     }
     private sealed record Header(SignatureEvidenceObservation Observation, Guid Attempt, int Format, long Requirement,
         string SummaryEtag, byte[] Hash, VerificationActor Actor, DateTimeOffset CreatedAt);
+
+    private async Task<bool> VerifySourceCheckAsync(SignatureEvidenceObservation observation,
+        VerificationTarget school, CancellationToken cancellationToken)
+    {
+        using var budget = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        budget.CancelAfter(dependencyTimeout);
+        try
+        {
+            await using var c = await database.OpenAsync(budget.Token);
+            await using var t = (SqlTransaction)await c.BeginTransactionAsync(IsolationLevel.Serializable, budget.Token);
+            return await SqlSourceChangeRecheckAuthorization.VerifyPendingAsync(c, t, observation, school, null, budget.Token) is not null;
+        }
+        catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested) { return false; }
+        catch (SqlException) when (budget.IsCancellationRequested)
+        { cancellationToken.ThrowIfCancellationRequested(); return false; }
+        catch (SqlException e) when (e.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20))
+        { cancellationToken.ThrowIfCancellationRequested(); return false; }
+    }
 
     private async Task<bool> VerifySourceChangeAsync(SignatureEvidenceObservation observation,
         VerificationTarget school, CancellationToken cancellationToken)
