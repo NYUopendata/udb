@@ -160,21 +160,26 @@ public sealed partial class InitialSchoolAssignmentTests
         var f = new Fixture(); var reports = new List<InitialReportAssignment> { Report() }; var schools = new List<InitialSchoolAssignment> { School() with { Reports = reports } };
         f.Source.Plan = Plan() with { ExpectedSchoolCount = 1, Schools = schools };
         f.Access.ActorMutation = a => { if (f.Access.Calls == 2) { reports.Clear(); schools.Clear(); } return a; };
-        Assert.Equal(InitialSchoolAssignmentOutcome.Success, (await f.Service.InitializeAsync(Actor, Request)).Outcome);
-        Assert.Single(f.Repository.Write!.Plan.Schools); Assert.Single(f.Repository.Write.Plan.Schools[0].Reports);
-        Assert.Throws<NotSupportedException>(() => ((IList<InitialSchoolAssignment>)f.Repository.Write.Plan.Schools).Clear());
+        var result = await f.Service.InitializeAsync(Actor, Request);
+        var write = f.Repository.Write ?? throw new InvalidOperationException("The assignment write was not captured.");
+        var mutation = Record.Exception(() => ((IList<InitialSchoolAssignment>)write.Plan.Schools).Clear());
+        Assert.Equal(InitialSchoolAssignmentOutcome.Success, result.Outcome);
+        Assert.Single(write.Plan.Schools); Assert.Single(write.Plan.Schools[0].Reports);
+        Assert.IsType<NotSupportedException>(mutation);
     }
 
-    [Fact]
-    public async Task Historical_receipt_skips_unavailable_current_source_but_still_requires_current_access()
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task Historical_receipt_skips_current_source_only_with_current_access(bool hasCurrentAccess)
     {
         var f = new Fixture(); f.Repository.Replay = new(InitialSchoolAssignmentStatus.Replayed, Summary());
         f.Source.Error = new InitialSchoolAssignmentSourceUnavailableException();
-        Assert.Equal(InitialSchoolAssignmentOutcome.Success, (await f.Service.InitializeAsync(Actor, Request)).Outcome);
+        if (!hasCurrentAccess) f.Access.Grants = [];
+        var result = await f.Service.InitializeAsync(Actor, Request);
+        Assert.Equal(hasCurrentAccess ? InitialSchoolAssignmentOutcome.Success : InitialSchoolAssignmentOutcome.Denied, result.Outcome);
         Assert.Equal(0, f.Source.Calls); Assert.Equal(0, f.Repository.Writes);
-        f.Access.Grants = [];
-        Assert.Equal(InitialSchoolAssignmentOutcome.Denied, (await f.Service.InitializeAsync(Actor, Request)).Outcome);
-        Assert.Equal(1, f.Repository.Reads);
+        Assert.Equal(hasCurrentAccess ? 1 : 0, f.Repository.Reads);
     }
 
     [Theory]
@@ -252,11 +257,17 @@ public sealed partial class InitialSchoolAssignmentTests
     }
 
     [Fact]
-    public async Task Unconfigured_source_fails_closed_and_policy_has_no_implicit_age()
+    public async Task Unconfigured_source_fails_closed()
     {
         await Assert.ThrowsAsync<InitialSchoolAssignmentSourceUnavailableException>(() => new UnconfiguredInitialSchoolAssignmentSource().ReadAsync(Parent, default));
-        Assert.Throws<ArgumentOutOfRangeException>(() => new InitialSchoolAssignmentPolicy(TimeSpan.Zero));
-        Assert.Throws<ArgumentOutOfRangeException>(() => new InitialSchoolAssignmentPolicy(TimeSpan.FromSeconds(-1)));
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    public void Policy_has_no_implicit_age(int seconds)
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => new InitialSchoolAssignmentPolicy(TimeSpan.FromSeconds(seconds)));
     }
 
     [Theory]

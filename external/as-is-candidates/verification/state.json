@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 106,
+  "state_revision": 107,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T03:14:23.001328+00:00",
+  "updated_at": "2026-11-19T03:19:23.656254+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1029,14 +1029,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-18-0017",
+    "active_round_id": "WI-18-0018",
     "active_work_item_id": "WI-18",
     "next_work_item_id": "WI-07",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "REPAIR_BUSINESS_SCENARIO_TEST_PURPOSE",
       "target": "WI-18",
-      "description": "從已封存原碼選下一個高風險 API 案例，按業務判準清理剩餘 CTR002／CTR005，保留正式接合與獨立複核缺口。"
+      "description": "優先整理剩餘高風險 API 案例；依原碼封存與業務判準處理 CTR002／CTR005，維持正式接合及獨立複核缺口。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2561,7 +2561,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0014/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0015/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0016/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-18-0017/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0017/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0018/README.md"
         ],
         "review_refs": []
       },
@@ -2595,12 +2596,13 @@
         "WI-18-0014",
         "WI-18-0015",
         "WI-18-0016",
-        "WI-18-0017"
+        "WI-18-0017",
+        "WI-18-0018"
       ],
       "completion_round_id": null,
       "last_error": {
         "category": "CTR002_CTR005_AND_CSR_ENFORCEMENT_PENDING",
-        "message": "回報歷史 API 測試三筆 CTR002 已清除；API 測試仍有 34 筆診斷，SQL 測試 472 筆為前輪基線；正式 analyzer 接入、E／AC 與獨立複核仍缺。",
+        "message": "初始學校指派測試三筆 CTR002 已清除；API 測試仍有 31 筆診斷，SQL 測試 472 筆為前輪基線；正式 analyzer 接入、E／AC 與獨立複核仍缺。",
         "blocks_entire_goal": false
       }
     },
@@ -40097,8 +40099,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0017/probe-logs.tar.gz",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "4d63faa7f627022a97053ef234dfa98952ef96cf",
+        "reconciliation_status": "MATCHED"
       },
       "deliverable_paths": [
         "src/verification/tests/IP.Verification.Api.Tests/CheckResponseApiTests.cs",
@@ -40130,12 +40132,129 @@
           "sha256": "6e61c7d40b17b6c69c2c76b181a8c75c568be4ea06b20b38e9d0237b7c1a69f6"
         }
       ]
+    },
+    {
+      "round_id": "WI-18-0018",
+      "kind": "CTR002_INITIAL_SCHOOL_ASSIGNMENT_SCENARIOS",
+      "work_item_id": "WI-18",
+      "started_at": "2026-11-19T03:19:23.656254+00:00",
+      "finished_at": "2026-11-19T03:19:23.656254+00:00",
+      "start_head": "4d63faa7f627022a97053ef234dfa98952ef96cf",
+      "work_outcome": "COMPLETED",
+      "summary": "保留來源清單快照、歷史收據當前授權與未設定來源期限判準；目標檔三筆 CTR002 降至零，原始碼封存不變。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06",
+          "WI-18"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0004.json",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/manifest.json"
+        ],
+        "allowed_actions": [
+          "修正已封存的初始適用學校指派測試案例",
+          "焦點與完整 API 回歸、原版 CTR 診斷"
+        ],
+        "blocked_actions": [
+          "把剩餘 CTR 錯誤標為通過",
+          "把合成清單當成正式學校適用表冊驗收",
+          "WI-18 正式 API 放行"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "4d63faa7f627022a97053ef234dfa98952ef96cf"
+        },
+        {
+          "id": "original-source-archive",
+          "status": "PASS",
+          "source_files": 1,
+          "sha256": "3764b806925386ce4a9d2776fd87774ce92139fe70b1ac7ecc0c29b6ac26318c"
+        },
+        {
+          "id": "ctr-target-file",
+          "status": "PASS",
+          "before": 3,
+          "after": 0,
+          "version": "research original analyzer baseline"
+        },
+        {
+          "id": "api-test-analyzer-build",
+          "status": "FAIL",
+          "remaining": 31,
+          "classification": "PRE_EXISTING_CTR002_CTR005_DIAGNOSTICS"
+        },
+        {
+          "id": "focused-initial-school-assignment",
+          "status": "PASS",
+          "count_interpretation": "EXECUTION_SCOPE_ONLY_NOT_QUALITY"
+        },
+        {
+          "id": "general-suite",
+          "status": "PASS",
+          "mode": "DOTNET_USE_POLLING_FILE_WATCHER=1",
+          "count_interpretation": "EXECUTION_SCOPE_ONLY_NOT_QUALITY"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI18-FORMAL-01",
+        "WI18-PERF-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-18-0018",
+        "expected_parent": "4d63faa7f627022a97053ef234dfa98952ef96cf",
+        "allowed_paths": [
+          "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0018/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0018/probe-logs.tar.gz",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0018/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0018/probe-logs.tar.gz",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "測試數量只作執行範圍對帳，不用於品質或完成率評價；CSR 效能議題另由既有工作處理。",
+      "work_finished_at": "2026-11-19T03:19:23.656254+00:00",
+      "remaining_work": [
+        "API 測試 CTR002 26、CTR005 5 筆逐案分類與修正",
+        "SQL 測試 CTR002 392、CTR005 80 筆逐案分類與修正",
+        "正式 CSR／CTR 套件接入與產品診斷",
+        "WI-18 正式 E／AC 驗收與獨立複核"
+      ],
+      "next_action": "選取下一個高風險 API 測試檔，依原始碼封存與業務判準整理 CTR 診斷。",
+      "artifact_hashes": [
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs",
+          "sha256": "d08f1a2cadf33ab6669e9903e45c3db0c825f871db1d0af89f11c70e207132d5"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0018/README.md",
+          "sha256": "2883e58d40a9b30e64fc289eef39082e961175de62e0201d871c73fa0cd98f5f"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0018/probe-logs.tar.gz",
+          "sha256": "c4ace8bff5003efed1e75dab753a1169d770882f5e207f1bace36b832fc5b6a3"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "b2ad4f1f723c74ff71b3ff3d668138d20bf803c8",
+    "sha": "4d63faa7f627022a97053ef234dfa98952ef96cf",
     "kind": "round",
-    "round_id": "WI-18-0016"
+    "round_id": "WI-18-0017"
   },
   "completion": {
     "goal_complete": false,
