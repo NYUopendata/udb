@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 150,
+  "state_revision": 151,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T09:35:11.106480+00:00",
+  "updated_at": "2026-11-19T09:37:37.167420+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0022",
+    "active_round_id": "WI-06-0023",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "COMPLETE_MINIMAL_HISTORY_AND_SIGNATURE_SCHEMA",
       "target": "WI-06",
-      "description": "實作.NET固定隔離庫連線/版本守衛，用服務帳號驗真實登入及歷史DML拒絕，再接FORM完整交易。"
+      "description": "用新.NET連線實作FORM設定完整交易，整合serial、rowversion、稽核與冪等後接HTTP；補執行期結構漂移守衛。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2256,7 +2256,13 @@
           "external/as-is-candidates/verification/local-db/legacy-consolidated-access.sql",
           "external/as-is-candidates/verification/local-db/legacy-consolidated-access.py",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0022/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0022/checks.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0022/checks.json",
+          "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedSqlDatabase.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedSqlDatabaseTests.cs",
+          "src/verification/tools/run_consolidated_sql_tests.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0023/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0023/analyzer.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0023/analyzer-scope.csproj"
         ],
         "review_refs": []
       },
@@ -2297,7 +2303,8 @@
         "WI-06-0019",
         "WI-06-0020",
         "WI-06-0021",
-        "WI-06-0022"
+        "WI-06-0022",
+        "WI-06-0023"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -46491,8 +46498,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0022/checks.json",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "d0eff45913e4b6032d567f02d82438ea98e7a430",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -46522,12 +46529,125 @@
         "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
       ],
       "next_action": "實作.NET固定隔離庫連線/版本守衛，用服務帳號驗真實登入及歷史DML拒絕，再接FORM完整交易。"
+    },
+    {
+      "round_id": "WI-06-0023",
+      "kind": "DOTNET_CONSOLIDATED_DATABASE_GUARD",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T09:37:37.167420+00:00",
+      "finished_at": "2026-11-19T09:37:37.167420+00:00",
+      "start_head": "d0eff45913e4b6032d567f02d82438ea98e7a430",
+      "work_outcome": "COMPLETED",
+      "summary": "新增.NET固定隔離庫身份/版本守衛及可重跑工具，真實服務登入、歷史UPDATE拒絕與錯誤庫建構拒絕通過；新增檔案CSR/CTR範圍掃描無診斷。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0021",
+          "WI-06-0022"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/local-db/legacy-consolidated.py"
+        ],
+        "allowed_actions": [
+          "固定隔離庫.NET服務登入與SQL權限測試"
+        ],
+        "blocked_actions": [
+          "現行庫寫入",
+          "正式HTTP驗收宣稱"
+        ]
+      },
+      "verification": [
+        {
+          "id": "prior-commit-spec-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "solution-build",
+          "status": "PASS"
+        },
+        {
+          "id": "consolidated-dotnet-login-and-history-denial",
+          "status": "PASS"
+        },
+        {
+          "id": "new-files-csr-ctr",
+          "status": "PASS",
+          "scope": "獨立編譯新增2個C#檔，非全專案"
+        },
+        {
+          "id": "http",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedSqlDatabase.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedSqlDatabaseTests.cs",
+        "src/verification/tools/run_consolidated_sql_tests.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0023/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0023/analyzer.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0023/analyzer-scope.csproj",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0023",
+        "expected_parent": "d0eff45913e4b6032d567f02d82438ea98e7a430",
+        "allowed_paths": [
+          "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedSqlDatabase.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedSqlDatabaseTests.cs",
+          "src/verification/tools/run_consolidated_sql_tests.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0023/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0023/analyzer.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0023/analyzer-scope.csproj",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "artifact_hashes": [
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedSqlDatabase.cs",
+          "sha256": "d4706d63c01984e3cdf65a91bf4959e9629356fac9465b506c32f628aadd48d0"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedSqlDatabaseTests.cs",
+          "sha256": "25396caa0fb673312cad8668c72a2d31496b81fbf1261b8aec8721b9e9366f52"
+        },
+        {
+          "path": "src/verification/tools/run_consolidated_sql_tests.py",
+          "sha256": "c293b64152e34634ad9aa9bb9d563b958c08e3957814438580dbb7a290dd7027"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0023/README.md",
+          "sha256": "45ec88c6f4a2d770db52762e0e40b4e90f48c07d8e3e09cc976bef57f0676754"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0023/analyzer.log",
+          "sha256": "0e3719fe9f21d8f88b7c33de4dbbe07bd851d0521393b87e2ed54d54c99d041d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0023/analyzer-scope.csproj",
+          "sha256": "9a5cbda0c088d530f2389490ceeb1c4f247ea13bc8d9db68d02f9b6d4f565374"
+        }
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "將所有新API FORM mutation接到既有serial加1與rowversion並行更新規則，驗HTTP與稽核/冪等",
+        "回報歷史、核章檔墓碑、稽核與冪等的舊表增強schema及帶資料升版/回退",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "去除v5原型FK與純ID Binding，接現行HTTP Repository",
+        "RESULT_LOG append-only權限、舊清理影響及serial分配驗證",
+        "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
+      ],
+      "next_action": "用新.NET連線實作FORM設定完整交易，整合serial、rowversion、稽核與冪等後接HTTP；補執行期結構漂移守衛。"
     }
   ],
   "last_verified_commit": {
-    "sha": "7989257da8ecbeb7b22584797dcc34c5a1c51ed3",
+    "sha": "d0eff45913e4b6032d567f02d82438ea98e7a430",
     "kind": "round",
-    "round_id": "WI-06-0021"
+    "round_id": "WI-06-0022"
   },
   "completion": {
     "goal_complete": false,
