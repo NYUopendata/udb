@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 80,
+  "state_revision": 81,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T00:01:04.358251+00:00",
+  "updated_at": "2026-11-19T00:05:10.539305+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -978,14 +978,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-18-0001",
-    "active_work_item_id": "WI-18",
+    "active_round_id": "WI-08-0012",
+    "active_work_item_id": "WI-08",
     "next_work_item_id": "WI-07",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "RETURN_TO_API_GAPS",
-      "target": "WI-13/WI-07",
-      "description": "回到尚可自行完成的 WI-13／WI-07 API 缺口，優先補真正寫入或查詢入口；WI-18 正式放行待前置完成。"
+      "kind": "RETURN_TO_API_GAP_AUDIT",
+      "target": "WI-07/WI-08/WI-13",
+      "description": "檢查 WI-07／WI-08 現有 API 與已確認需求的具體缺口；WI-13 CreateSourceChange 需可信來源 Q02/X03，不能開公共入口。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2046,7 +2046,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-08-0008.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-08-0009.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-08-0010.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-08-0011.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-08-0011.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-08-0012.json"
         ],
         "review_refs": []
       },
@@ -2074,7 +2075,8 @@
         "WI-08-0008",
         "WI-08-0009",
         "WI-08-0010",
-        "WI-08-0011"
+        "WI-08-0011",
+        "WI-08-0012"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -36038,8 +36040,8 @@
           "external/as-is-candidates/verification/state.json",
           "external/as-is-candidates/verification/implementation-evidence/wi18-isolated-key-scenarios.md"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "6767c7312750ae0d1d38030692e59b5c2a933310",
+        "reconciliation_status": "MATCHED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/implementation-evidence/WI-18-0001.json",
@@ -36064,12 +36066,138 @@
           "sha256": "f93e228b7e3ec3f28d21f7ad754124061ce97b70813054ec11a98c260740ea89"
         }
       ]
+    },
+    {
+      "round_id": "WI-08-0012",
+      "kind": "TEST_QUALITY",
+      "work_item_id": "WI-08",
+      "started_at": "2026-11-19T00:05:10.539305+00:00",
+      "finished_at": "2026-11-19T00:05:10.539305+00:00",
+      "start_head": "6767c7312750ae0d1d38030692e59b5c2a933310",
+      "work_outcome": "COMPLETED",
+      "summary": "回報命令三組矩陣 44 列收斂為 19 個關鍵失敗模式，完整原碼與 25 列取捨保存；一般 1844 例通過。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-07"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-08-0011.json",
+          "external/as-is-candidates/verification/review/02-requirements-and-flow.md"
+        ],
+        "allowed_actions": [
+          "WI-08 回報命令測試情境化",
+          "一般回歸"
+        ],
+        "blocked_actions": [
+          "宣稱移除列全部仍逐項覆蓋",
+          "正式驗收與獨立複核"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "6767c7312750ae0d1d38030692e59b5c2a933310"
+        },
+        {
+          "id": "original-source-preservation",
+          "status": "PASS",
+          "sha256": "34c34182848f9118f74f41d12574240357405d09dab34826f162ba2e0744a6a8"
+        },
+        {
+          "id": "effective-red",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "general-build",
+          "status": "PASS",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "id": "isolated-sql-build",
+          "status": "PASS",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "id": "focused-report-check-command",
+          "status": "PASS",
+          "passed": 49
+        },
+        {
+          "id": "full-general",
+          "status": "PASS",
+          "passed": 1844
+        },
+        {
+          "id": "full-isolated-sql",
+          "status": "NOT_RUN",
+          "reason": "SQL sources unchanged"
+        },
+        {
+          "id": "formal-business-acceptance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-08-0012",
+        "expected_parent": "6767c7312750ae0d1d38030692e59b5c2a933310",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-08-0012.json",
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-08-0012/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-08-0012/ReportCheckCommandTests.before-scenarios.cs.txt",
+          "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandTests.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-08-0012.json",
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-08-0012/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-08-0012/ReportCheckCommandTests.before-scenarios.cs.txt",
+        "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandTests.cs"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "一般測試數量太多；以業務情境與關鍵案例為主並保留問題測試原始碼。",
+      "work_finished_at": "2026-11-19T00:05:10.539305+00:00",
+      "remaining_work": [
+        "其餘重複矩陣仍需按獨立失敗模式審查，不能只追求計數下降",
+        "WI-08 正式驗收、獨立複核及相關 API 實際接合仍未結案"
+      ],
+      "next_action": "檢查 WI-07／WI-08 現有 API 與已確認需求的具體缺口；WI-13 CreateSourceChange 需可信來源 Q02/X03，不能開公共入口。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-08-0012.json",
+          "sha256": "d155b4b7b0e1c476b6093ae0aad182916d9e60ac420d9dd4bc45ae7af9735107"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-08-0012/README.md",
+          "sha256": "efa5c3ed7c84e1c8be13dc92d02eb7ea4193c45c9b3a13cf9cfeb6268735ead6"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-08-0012/ReportCheckCommandTests.before-scenarios.cs.txt",
+          "sha256": "34c34182848f9118f74f41d12574240357405d09dab34826f162ba2e0744a6a8"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandTests.cs",
+          "sha256": "cdc86640193f339e976b4fad83bcf86cf29b7ca0b615a5347e220be587a5366f"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "e0eeaa208f6a64aba9c68f078d8ad8f3bc24377f",
+    "sha": "6767c7312750ae0d1d38030692e59b5c2a933310",
     "kind": "round",
-    "round_id": "WI-17-0001"
+    "round_id": "WI-18-0001"
   },
   "completion": {
     "goal_complete": false,

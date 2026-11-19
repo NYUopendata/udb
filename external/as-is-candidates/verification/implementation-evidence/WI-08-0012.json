@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-08-0012",
+  "recorded_at": "2026-11-19T00:05:10.539305+00:00",
+  "evidence_level": "SCENARIO_FIRST_REPORT_CHECK_COMMAND_TEST_REFINEMENT",
+  "source_hashes": [
+    {
+      "path": "external/as-is-candidates/verification/work-items/items.json",
+      "sha256": "2817474fa648f2bce370913829ada623047986a23267de9bc30e089b5d145f7f"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandTests.cs",
+      "original_commit": "6767c7312750ae0d1d38030692e59b5c2a933310",
+      "sha256": "34c34182848f9118f74f41d12574240357405d09dab34826f162ba2e0744a6a8"
+    }
+  ],
+  "delivered": [
+    "將回報命令的授權、輸入及持久成功封裝三組近似排列由 44 列收斂為 19 項關鍵失敗模式",
+    "修改前 229 行完整原碼及 25 個移除參數逐列保存，不動產品程式、交易與授權規則",
+    "保留各 Repository status 明確映射、撤回與重送等不同結果測試"
+  ],
+  "verification": {
+    "previous_commit_reconciliation": "PASS_6767c7312750ae0d1d38030692e59b5c2a933310",
+    "source_archive_byte_identity": "PASS_34c34182848f9118f74f41d12574240357405d09dab34826f162ba2e0744a6a8",
+    "effective_red": "NOT_RUN_TEST_REFINEMENT_WITHOUT_PRODUCT_CHANGE",
+    "focused_general_regression": {
+      "command": "dotnet test src/verification/tests/IP.Verification.Api.Tests/IP.Verification.Api.Tests.csproj --no-restore --filter FullyQualifiedName~ReportCheckCommandTests",
+      "status": "PASS",
+      "passed": 49,
+      "failed": 0,
+      "baseline_expanded": 74
+    },
+    "general_solution_build": {
+      "command": "dotnet build src/verification/Verification.slnx --nologo -v:q",
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0
+    },
+    "isolated_sql_solution_build": {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo -v:q",
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0
+    },
+    "full_general_regression": {
+      "command": "dotnet test src/verification/Verification.slnx --no-restore --logger 'console;verbosity=quiet'",
+      "status": "PASS",
+      "passed": 1844,
+      "failed": 0,
+      "baseline_expanded": 1869
+    },
+    "full_isolated_sql_regression": "NOT_RUN_SQL_PRODUCT_AND_TEST_SOURCES_UNCHANGED",
+    "formal_business_acceptance": "NOT_RUN",
+    "independent_review": "NOT_RUN"
+  },
+  "limits": [
+    "移除的 25 個欄位及角色排列不再由這三個方法個別執行；綠燈不證明逐欄位覆蓋等價。",
+    "WI-08 產品正式身分／資料接合與獨立複核尚未完成；未更動 WI-13 可信供數入口阻擋。"
+  ],
+  "current_database_accessed": false,
+  "container_database_accessed": false,
+  "push_performed": false
+}

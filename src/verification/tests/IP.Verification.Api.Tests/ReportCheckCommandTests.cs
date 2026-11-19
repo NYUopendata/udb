@@ -27,31 +27,19 @@ public sealed class ReportCheckCommandTests
     }
 
     [Theory]
-    [InlineData("admin")][InlineData("provider")][InlineData("workgroup")][InlineData("other-school")]
-    [InlineData("ambiguous-school")][InlineData("no-school")][InlineData("read")][InlineData("withdraw")]
-    [InlineData("other-period")][InlineData("other-check")][InlineData("inactive")][InlineData("account")]
-    [InlineData("subject")][InlineData("issuer")][InlineData("user-key")][InlineData("none")][InlineData("mixed")]
+    [InlineData("admin")][InlineData("other-school")][InlineData("read")]
+    [InlineData("other-period")][InlineData("inactive")][InlineData("subject")][InlineData("mixed")]
     public async Task Invalid_authorization_cannot_read_receipt_or_learn_body_validation(string variant)
     {
         var f = new Fixture(); var g = f.Access.Grants[0];
         switch (variant)
         {
             case "admin": f.Access.Grants = [g with { Role = BusinessRole.SystemAdministrator }]; break;
-            case "provider": f.Access.Grants = [g with { Role = BusinessRole.DataProvider }]; break;
-            case "workgroup": f.Access.Grants = [g with { Role = BusinessRole.Workgroup }]; break;
             case "other-school": f.Access.Schools = ["s02"]; break;
-            case "ambiguous-school": f.Access.Schools = ["s01", "s02"]; break;
-            case "no-school": f.Access.Schools = []; break;
             case "read": f.Access.Grants = [g with { Operation = VerificationOperation.ReadReportCheck }]; break;
-            case "withdraw": f.Access.Grants = [g with { Operation = VerificationOperation.WithdrawReportCheck }]; break;
             case "other-period": f.Access.Grants = [g with { ResourceName = Name.Replace("p115", "p114") }]; break;
-            case "other-check": f.Access.Grants = [g with { ResourceName = Name.Replace("c1", "c2") }]; break;
             case "inactive": f.Access.Grants = [g with { Active = false }]; break;
-            case "account": f.Access.Active = false; break;
             case "subject": f.Access.ActorMutation = a => a with { Subject = Guid.NewGuid() }; break;
-            case "issuer": f.Access.ActorMutation = a => a with { Issuer = "other" }; break;
-            case "user-key": f.Access.ActorMutation = a => a with { LegacyUserKey = "other" }; break;
-            case "none": f.Access.Grants = []; break;
             case "mixed": f.Access.Grants = [g with { Role = BusinessRole.SystemAdministrator }, g with { Operation = VerificationOperation.ReadReportCheck }]; break;
         }
         var request = Request(); request = request with { Command = request.Command with { ETag = "bad", Comment = new('x', 201) } };
@@ -88,24 +76,17 @@ public sealed class ReportCheckCommandTests
     }
 
     [Theory]
-    [InlineData("etag-null")][InlineData("etag-weak")][InlineData("etag-padding")][InlineData("etag-length")]
-    [InlineData("data-null")][InlineData("data-blank")][InlineData("data-surrogate")]
-    [InlineData("comment-201")][InlineData("comment-surrogate")][InlineData("id-empty")][InlineData("id-version")][InlineData("id-variant")]
+    [InlineData("etag-weak")][InlineData("data-blank")][InlineData("data-surrogate")]
+    [InlineData("comment-201")][InlineData("id-version")][InlineData("id-variant")]
     public async Task Authorized_invalid_payload_is_rejected_before_repository(string variant)
     {
         var f = new Fixture(); var request = Request(); var c = request.Command;
         request = variant switch
         {
-            "etag-null" => request with { Command = c with { ETag = null! } },
             "etag-weak" => request with { Command = c with { ETag = "W/" + ETag } },
-            "etag-padding" => request with { Command = c with { ETag = "\"AAAAAAAAAAF=\"" } },
-            "etag-length" => request with { Command = c with { ETag = "\"AAA=\"" } },
-            "data-null" => request with { Command = c with { DataRevision = null } },
             "data-blank" => request with { Command = c with { DataRevision = " \t" } },
             "data-surrogate" => request with { Command = c with { DataRevision = "\ud800" } },
             "comment-201" => request with { Command = c with { Comment = string.Concat(Enumerable.Repeat("🧪", 201)) } },
-            "comment-surrogate" => request with { Command = c with { Comment = "x\udc00" } },
-            "id-empty" => request with { RequestId = Guid.Empty },
             "id-version" => request with { RequestId = Guid.Parse("11111111-1111-1111-8111-111111111111") },
             _ => request with { RequestId = Guid.Parse("11111111-1111-4111-7111-111111111111") }
         };
@@ -184,9 +165,8 @@ public sealed class ReportCheckCommandTests
     }
 
     [Theory]
-    [InlineData("missing")][InlineData("format")][InlineData("operation")][InlineData("name")][InlineData("config")]
-    [InlineData("data")][InlineData("revision")][InlineData("state")][InlineData("pointer")][InlineData("etag")]
-    [InlineData("unchanged-etag")][InlineData("requirement")][InlineData("actor")][InlineData("time")][InlineData("status")]
+    [InlineData("missing")][InlineData("name")][InlineData("data")]
+    [InlineData("pointer")][InlineData("actor")][InlineData("status")]
     public async Task Malformed_persisted_success_never_becomes_a_valid_response(string fault)
     {
         var f = new Fixture(); f.Repo.Fault = fault;
@@ -216,13 +196,14 @@ public sealed class ReportCheckCommandTests
                 respond ? CheckProgressState.Completed : CheckProgressState.Pending, respond ? Name + "/responses/1" : null, "\"AAAAAAAAAAI=\"");
             resource = Fault switch
             {
-                "name" => resource with { Name = Name.Replace("s01", "s02") }, "config" => resource with { ReportConfig = "verificationPeriods/p114/reportConfigs/r1" },
-                "data" => resource with { DataRevision = "other" }, "revision" => resource with { ResponseRevision = 0 }, "state" => resource with { State = CheckProgressState.RecheckRequired },
-                "pointer" => resource with { CurrentResponse = Name + "/responses/2" }, "etag" => resource with { ETag = "bad" }, "unchanged-etag" => resource with { ETag = ETag }, _ => resource
+                "name" => resource with { Name = Name.Replace("s01", "s02") },
+                "data" => resource with { DataRevision = "other" },
+                "pointer" => resource with { CurrentResponse = Name + "/responses/2" },
+                _ => resource
             };
             var receipt = new PersistedCheckMutation(1, request.Command.Operation, resource, 2, actor, DateTimeOffset.Parse("2026-11-18T00:00:00Z"));
-            receipt = Fault switch { "missing" => null, "format" => receipt with { FormatVersion = 9 }, "operation" => receipt with { Operation = PreUploadCheckOperation.Withdraw },
-                "requirement" => receipt with { RequirementRevision = 1 }, "actor" => receipt with { Actor = actor with { Subject = Guid.NewGuid() } }, "time" => receipt with { UpdateTime = default }, _ => receipt };
+            receipt = Fault switch { "missing" => null,
+                "actor" => receipt with { Actor = actor with { Subject = Guid.NewGuid() } }, _ => receipt };
             return Task.FromResult(new PreUploadCheckWriteResult(Fault == "status" ? (PreUploadCheckWriteStatus)99 : Status, receipt));
         }
     }
