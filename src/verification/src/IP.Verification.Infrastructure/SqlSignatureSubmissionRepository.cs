@@ -127,12 +127,16 @@ public sealed class SqlSignatureSubmissionRepository : ISignatureSubmissionRepos
         var hash = candidateHash!;
         var fileFailure = await VerifyFiles(attempt, ct);
         if (fileFailure is not null) return new(fileFailure.Value);
-        var accepted = work.UploadSignature(target.Name, attempt.RequirementRevision, attempt.Files.Count, attempt.Files.Count, await Now(c, t, ct));
+        var id = Guid.NewGuid();
+        var attachments = new List<SignatureAttachmentState>();
+        foreach (var item in attempt.Files) attachments.Add(new(item.Id, false));
+        var accepted = work.UploadSignature(target.Name, new SignatureGroupState(id, attempt.RequirementRevision, attachments),
+            attempt.Files.Count, await Now(c, t, ct));
         if (accepted != SignatureDecision.Submitted) return new(SignatureFailure(accepted) ?? SignatureSubmissionCommitStatus.DataUnavailable);
         var schoolState = work.ObserveSchool(target.Name);
         var acceptedRevision = schoolState.SubmittedRequirementRevision
             ?? throw new InvalidOperationException("Aggregate accepted upload without a submitted requirement.");
-        var id = Guid.NewGuid(); var name = target.Name + "/signatureSubmissions/" + id.ToString("N");
+        var name = target.Name + "/signatureSubmissions/" + id.ToString("N");
         var now = await Now(c, t, ct); var source = "native-signature-v1:" + Convert.ToHexString(hash);
         using (var evidence = Command(c, t, target, """
             INSERT verification.SchoolSignatureEvidence(PeriodId,SchoolId,EvidenceId,ObservedRequirementRevision,

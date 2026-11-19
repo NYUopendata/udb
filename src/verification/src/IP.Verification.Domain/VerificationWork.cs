@@ -3,7 +3,7 @@ namespace IP.Verification.Domain;
 internal enum CheckAction { Respond, Withdraw }
 public enum CheckDecision { Applied, VersionConflict, DataRevisionConflict, NotOpen, Closed, ReportClosed, NotCompleted, RevisionExhausted }
 public sealed record CheckState(string Id, string? Version, string DataRevision, long ResponseRevision, long? CurrentResponseRevision, bool Completed, bool ReportClosed, string? ReportId = null, bool Applicable = true);
-public sealed record SchoolState(string Id, long RequirementRevision, bool HasSignatureHistory, IReadOnlyList<CheckState> Checks, int? ExpectedCheckCount = null, long? SubmittedRequirementRevision = null, long? ApplicabilityRevision = null, bool CompleteHistory = false);
+public sealed record SchoolState(string Id, long RequirementRevision, bool HasSignatureHistory, IReadOnlyList<CheckState> Checks, int? ExpectedCheckCount = null, long? SubmittedRequirementRevision = null, long? ApplicabilityRevision = null, bool CompleteHistory = false, SignatureGroupState? SignatureGroup = null);
 public sealed record CheckChange(CheckState Check, long RequirementRevision, bool InvalidateSignature, string? Comment);
 public sealed record CheckResult(CheckDecision Decision, CheckChange? Change = null);
 
@@ -61,12 +61,28 @@ public sealed class VerificationWork
         return LoadedSchool(school).MatchesRequirement(requirement) ? SignatureDecision.Ready : SignatureDecision.RevisionConflict;
     }
     public SignatureDecision UploadSignature(string school, long requirement, int requiredFiles, int verifiedFiles, DateTimeOffset now)
+        => UploadSignatureCore(school, requirement, requiredFiles, verifiedFiles, now, null);
+    public SignatureDecision UploadSignature(string school, SignatureGroupState group, int verifiedFiles, DateTimeOffset now)
+    {
+        var restored = new SignatureGroup(group);
+        if (restored.HasDeleted) return SignatureDecision.FilesIncomplete;
+        return UploadSignatureCore(school, group.RequirementRevision, restored.Count, verifiedFiles, now, restored);
+    }
+    private SignatureDecision UploadSignatureCore(string school, long requirement, int requiredFiles, int verifiedFiles, DateTimeOffset now, SignatureGroup? group)
     {
         var eligible = InspectSignatureUpload(school, requirement, now);
         if (eligible != SignatureDecision.Ready) return eligible;
         if (requiredFiles <= 0 || verifiedFiles != requiredFiles) return SignatureDecision.FilesIncomplete;
-        LoadedSchool(school).AcceptSignature();
+        LoadedSchool(school).AcceptSignature(group);
         return SignatureDecision.Submitted;
+    }
+    public SignatureDeletionDecision DeleteSignatureAttachment(string school, Guid submission, Guid attachment, DateTimeOffset now)
+    {
+        var time = LoadedWindow().At(now);
+        if (time == CheckDecision.NotOpen) return SignatureDeletionDecision.NotOpen;
+        if (time == CheckDecision.Closed) return SignatureDeletionDecision.Closed;
+        if (stage != VerificationStage.First) return SignatureDeletionDecision.NotCurrent;
+        return LoadedSchool(school).DeleteSignatureAttachment(submission, attachment);
     }
     public ApplicabilityResult ChangeApplicability(string school, IReadOnlyList<DesiredReport> desired, DateTimeOffset now)
         => LoadedSchool(school).ChangeApplicability(desired, LoadedWindow(), now);

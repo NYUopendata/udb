@@ -8,6 +8,7 @@ internal sealed class SchoolVerification
     private readonly bool completeHistory;
     private readonly Dictionary<string, ReportCheck> checks = new(StringComparer.Ordinal);
     private readonly SignatureRequirement signature;
+    private SignatureGroup? signatureGroup;
     internal SchoolVerification(SchoolState state)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(state.Id);
@@ -18,6 +19,14 @@ internal sealed class SchoolVerification
         completeHistory = state.CompleteHistory;
         id = state.Id;
         signature = new(state.RequirementRevision, state.HasSignatureHistory, state.SubmittedRequirementRevision);
+        if (state.SignatureGroup is { } group)
+        {
+            if (!state.HasSignatureHistory || group.RequirementRevision > state.RequirementRevision)
+                throw new ArgumentException("Signature group is inconsistent with school history.");
+            signatureGroup = new(group);
+            if (signatureGroup.HasDeleted && state.SubmittedRequirementRevision is not null)
+                throw new ArgumentException("Deleted group cannot be submitted.");
+        }
         foreach (var check in state.Checks)
             if (!checks.TryAdd(check.Id, new ReportCheck(check))) throw new ArgumentException("Duplicate loaded check.");
     }
@@ -80,9 +89,21 @@ internal sealed class SchoolVerification
     private bool IsApplicable(ReportCheck check) => check.Snapshot.Applicable;
     private bool IsCompleted(ReportCheck check) => check.Snapshot.Completed;
     internal bool MatchesRequirement(long revision) => signature.Revision == revision;
-    internal void AcceptSignature() => signature.Accept();
+    internal void AcceptSignature(SignatureGroup? group)
+    {
+        signature.Accept();
+        signatureGroup = group;
+    }
+    internal SignatureDeletionDecision DeleteSignatureAttachment(Guid submission, Guid attachment)
+    {
+        if (signatureGroup is null || signatureGroup.RequirementRevision != signature.Revision)
+            return SignatureDeletionDecision.NotCurrent;
+        var result = signatureGroup.Delete(submission, attachment);
+        if (result == SignatureDeletionDecision.Deleted) signature.InvalidateEvidence();
+        return result;
+    }
     internal SchoolState Snapshot() => new(id, signature.Revision, signature.HasHistory,
-        Array.AsReadOnly(checks.Values.Select(CheckSnapshot).ToArray()), expectedCheckCount, signature.SubmittedRevision, applicabilityRevision, completeHistory);
+        Array.AsReadOnly(checks.Values.Select(CheckSnapshot).ToArray()), expectedCheckCount, signature.SubmittedRevision, applicabilityRevision, completeHistory, signatureGroup?.Snapshot());
     private CheckState CheckSnapshot(ReportCheck check) => check.Snapshot;
 }
 
@@ -107,6 +128,11 @@ internal sealed class SignatureRequirement
         SubmittedRevision = Revision;
         HasHistory = true;
         RequiresFreshEvidence = false;
+    }
+    internal void InvalidateEvidence()
+    {
+        RequiresFreshEvidence = HasHistory;
+        SubmittedRevision = null;
     }
     internal void Invalidate()
     {

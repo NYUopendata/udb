@@ -1,0 +1,7 @@
+Test run for /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Api.Tests/bin/Debug/net10.0/IP.Verification.Api.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.41]     IP.Verification.Api.Tests.VerificationWorkSignatureDeletionTests.At_the_deadline_the_current_signature_and_content_intent_remain_unchanged [FAIL]
+[xUnit.net 00:00:00.42]     IP.Verification.Api.Tests.VerificationWorkSignatureDeletionTests.Deleting_from_an_old_group_does_not_invalidate_the_current_submission [FAIL]
+[xUnit.net 00:00:00.42]     IP.Verification.Api.Tests.VerificationWorkSignatureDeletionTests.Deleting_a_required_attachment_invalidates_submission_without_changing_check_requirements [FAIL]
+
+Failed!  - Failed:     3, Passed:     0, Skipped:     0, Total:     3, Duration: 27 ms - IP.Verification.Api.Tests.dll (net10.0)

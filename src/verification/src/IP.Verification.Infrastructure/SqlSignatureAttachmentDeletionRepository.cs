@@ -1,3 +1,4 @@
+using IP.Verification.Domain;
 using System.Data;
 using System.Security.Cryptography;
 using System.Text.Json;
@@ -135,15 +136,38 @@ public sealed class SqlSignatureAttachmentDeletionRepository : ISignatureAttachm
         if (manifest is null) return new(SignatureAttachmentDeletionStatus.DataUnavailable);
         var matches = manifest.Value.Attempt.Files.Where(x => x.Id == request.AttachmentId).ToArray();
         if (matches.Length != 1) return new(SignatureAttachmentDeletionStatus.NotFound);
+        var deletedFiles = new HashSet<Guid>();
+        using (var deleted = Command(c, t, target, "SELECT AttachmentId FROM verification.SignatureAttachmentDeletion WHERE PeriodId=@period AND SchoolId=@school AND SubmissionId=@submission"))
+        {
+            Put(deleted, "@submission", SqlDbType.UniqueIdentifier, request.SubmissionId);
+            await using var rows = await deleted.ExecuteReaderAsync(ct);
+            while (await rows.ReadAsync(ct)) deletedFiles.Add(rows.GetGuid(0));
+        }
+        var attachments = new List<SignatureAttachmentState>();
+        foreach (var item in manifest.Value.Attempt.Files) attachments.Add(new(item.Id, deletedFiles.Remove(item.Id)));
+        if (deletedFiles.Count != 0) return new(SignatureAttachmentDeletionStatus.DataUnavailable);
+        var group = new SignatureGroupState(request.SubmissionId, requirement, attachments);
+        VerificationWork work;
+        try
+        {
+            work = new(target.Period, stage.OpenTime, stage.CloseTime,
+                [new(target.Name, requirement, true, [], SubmittedRequirementRevision: current == request.SubmissionId ? requirement : null,
+                    SignatureGroup: group)]);
+        }
+        catch (ArgumentException) { return new(SignatureAttachmentDeletionStatus.DataUnavailable); }
+        var decision = work.DeleteSignatureAttachment(target.Name, request.SubmissionId, request.AttachmentId, now);
+        if (decision != SignatureDeletionDecision.Deleted) return new(DeletionStatus(decision));
+        var schoolState = work.ObserveSchool(target.Name);
         var file = matches[0];
         var deletion = Guid.NewGuid(); var pending = Guid.NewGuid();
         using (var evidence = Command(c, t, target, """
             INSERT verification.SchoolSignatureEvidence(PeriodId,SchoolId,EvidenceId,ObservedRequirementRevision,
                 SubmittedRequirementRevision,SubmissionReference,VerifiedAtUtc,SourceRevision)
-            VALUES(@period,@school,@pending,@revision,NULL,NULL,@now,@source)
+            VALUES(@period,@school,@pending,@revision,@submitted,NULL,@now,@source)
             """))
         {
-            Put(evidence, "@pending", SqlDbType.UniqueIdentifier, pending); Put(evidence, "@revision", SqlDbType.BigInt, requirement);
+            Put(evidence, "@pending", SqlDbType.UniqueIdentifier, pending); Put(evidence, "@revision", SqlDbType.BigInt, schoolState.RequirementRevision);
+            Put(evidence, "@submitted", SqlDbType.BigInt, (object?)schoolState.SubmittedRequirementRevision ?? DBNull.Value);
             Put(evidence, "@now", SqlDbType.DateTime2, now.UtcDateTime);
             Put(evidence, "@source", SqlDbType.NVarChar, "native-signature-delete-v1:" + deletion.ToString("N"), -1);
             await evidence.ExecuteNonQueryAsync(ct);
@@ -211,6 +235,16 @@ public sealed class SqlSignatureAttachmentDeletionRepository : ISignatureAttachm
             new(deletion, target.Name, request.SubmissionId, request.AttachmentId, file.File.SizeBytes,
                 file.File.Sha256, actor, now, null));
     }
+
+    private SignatureAttachmentDeletionStatus DeletionStatus(SignatureDeletionDecision decision) => decision switch
+    {
+        SignatureDeletionDecision.NotOpen => SignatureAttachmentDeletionStatus.PeriodNotOpen,
+        SignatureDeletionDecision.Closed => SignatureAttachmentDeletionStatus.PeriodClosed,
+        SignatureDeletionDecision.NotCurrent => SignatureAttachmentDeletionStatus.NotCurrent,
+        SignatureDeletionDecision.NotFound => SignatureAttachmentDeletionStatus.NotFound,
+        SignatureDeletionDecision.AlreadyDeleted => SignatureAttachmentDeletionStatus.AlreadyDeleted,
+        _ => throw new InvalidOperationException("Unexpected signature deletion decision.")
+    };
 
     private async Task<SignatureAttachmentDeletionResult> CompleteContentDeletionAsync(
         SignatureAttachmentDeletionReceipt receipt, SignatureAttachmentDeletionStatus status, CancellationToken caller)
