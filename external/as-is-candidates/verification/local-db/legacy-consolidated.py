@@ -5,6 +5,7 @@ import hashlib
 import importlib
 import json
 import re
+from pathlib import Path
 import pymssql
 
 import catalog
@@ -59,6 +60,9 @@ def property_value(cursor,name):
 def verify_cursor(cursor,digest):
     if property_value(cursor,MARKER) != '1' or property_value(cursor,MARKER+'.inputs') != digest:
         raise RuntimeError('Unknown version or changed migration inputs')
+    audit_hash=property_value(cursor,MARKER+'.form-audit')
+    if audit_hash is not None and audit_hash != hashlib.sha256(Path(__file__).with_name('legacy-form-audit.sql').read_bytes()).hexdigest():
+        raise RuntimeError('FORM audit migration input drift')
     actual=fingerprint(cursor)
     if property_value(cursor,MARKER+'.schema') != actual:
         raise RuntimeError('Schema drift; refusing automatic repair')

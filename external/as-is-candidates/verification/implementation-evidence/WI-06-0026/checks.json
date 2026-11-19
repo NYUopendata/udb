@@ -1,0 +1,20 @@
+{
+  "upgrade": "APPLIED",
+  "replay": "ALREADY_APPLIED",
+  "verify": {
+    "status": "PASS",
+    "database": "VerificationLegacyConsolidated",
+    "version": 1,
+    "tables": 31,
+    "foreign_keys": 0,
+    "schema_sha256": "59d9ad4241e8244e4b9e9807c74b24a6c1e84a359c43e41e1d8c80de1a3d7f21",
+    "live_database": "NOT_ACCESSED",
+    "http_acceptance": "NOT_RUN"
+  },
+  "complete_actor_insert": "PASS",
+  "incomplete_actor_update": "REJECTED_SQL_547",
+  "probe_transaction": "ROLLED_BACK",
+  "build": "PASS",
+  "consolidated_dotnet_tests": "PASS",
+  "http": "NOT_RUN"
+}

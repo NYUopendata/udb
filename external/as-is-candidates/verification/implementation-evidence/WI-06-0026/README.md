@@ -1,0 +1,9 @@
+# FORM_LOG完整身分稽核的隔離升版
+
+沿用FORM_LOG新增ACTOR_ISSUER、ACTOR_SUBJECT、REQUEST_ID、CLOSE_REASON、BEFORE_VERSION、AFTER_VERSION、OCCURRED_AT_UTC。舊列全部NULL保留未知；新事件必須完整且前後版本不同，避免把舊user key誤當完整IdentityServer識別。REQUEST_ID作追蹤，沒有新增唯一限制，不能當成冪等回執。
+
+基底版本1維持相容；新增form-audit-1功能遷移標記記錄SQL雜湊。同一遷移鎖與交易內先驗現有結構，加入欄位/約束後更新結構指紋及功能標記，失敗全部回滾。verify另核對功能SQL雜湊，重跑ALREADY_APPLIED，無破壞式降版。基底建置後新環境須另執行legacy-form-audit-upgrade.py，尚未合併成統一bootstrap。
+
+已持久套用及重跑；rollback-only合成完整actor插入成功，把actor subject改NULL被SQL547拒絕；舊.NET Close/回滾情境與建置仍通過，結構31表0FK。角色原有INSERT可用，歷史UPDATE/DELETE禁止仍保留。現行庫未寫入。
+
+Close writer本輪尚未填新欄，HTTP及冪等未完成。下一步將可信VerificationActor、原因、requestId與前後rowversion一併寫入FORM_LOG，補不可變回執及同交易重送處理；WI-06 PARTIAL。
