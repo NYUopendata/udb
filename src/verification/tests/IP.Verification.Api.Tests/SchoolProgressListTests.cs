@@ -16,25 +16,32 @@ public sealed class SchoolProgressListTests
     private static SchoolProgressListEntry Entry(string id, string code, int total=10, int completed=0, long? signature=null)
         => new(Name(id),code,new(new(Name(id),11,total,Enumerable.Range(1,total).Select(i=>new ReportProgressFact(Name(id)+"/reportChecks/c"+i,"r"+i,11,i<=completed?CheckProgressState.Completed:CheckProgressState.Pending)).ToArray(),new(Name(id),11,signature)),"v11",Now,new(Parent+"/stages/first",Now.AddDays(-1),Now.AddDays(1),"stage-v1",null)));
     [Fact]
-    public async Task Full_roster_includes_unstarted_and_zero_schools_and_matches_get_projection()
+    public async Task Full_roster_includes_unstarted_and_zero_schools()
     {
         var f=new Fixture(); var result=await f.List(new(Parent,99)); Assert.Equal(SchoolProgressListOutcome.Success,result.Outcome);
         Assert.Equal(new[]{"s02","s01","s03","s04"},result.Schools.Select(x=>x.Name.Split('/')[3]));
         Assert.Equal(new[]{SchoolProgressState.InProgress,SchoolProgressState.NotStarted,SchoolProgressState.Completed,SchoolProgressState.NoChecksRequired},result.Schools.Select(x=>x.Progress.State));
-        foreach(var row in result.Schools)
-        {
-            var source=f.Repo.Snapshot!.Schools!.Single(x=>x.Name==row.Name).Snapshot;
-            var get=await new SchoolProgressReadService(new(f.Source),new SingleRepo(source),new(TimeSpan.FromMinutes(1)),f.Clock).GetAsync(Actor,row.Name);
-            Assert.Equal(get.Resource!.Progress,row.Progress); Assert.Equal(get.Resource.ETag,row.ETag); Assert.Equal(get.Resource.SnapshotTime,row.SnapshotTime);
-        }
         Assert.Empty(result.NextPageToken);
+    }
+    [Theory]
+    [InlineData("s01")][InlineData("s02")][InlineData("s03")][InlineData("s04")]
+    public async Task List_projection_matches_get_for_each_progress_state(string school)
+    {
+        var f=new Fixture();var result=await f.List(new(Parent,99));
+        var row=result.Schools.Single(x=>x.Name==Name(school));
+        var source=f.Repo.Snapshot!.Schools!.Single(x=>x.Name==row.Name).Snapshot;
+        var get=await new SchoolProgressReadService(new(f.Source),new SingleRepo(source),new(TimeSpan.FromMinutes(1)),f.Clock).GetAsync(Actor,row.Name);
+        Assert.Equal(SchoolProgressListOutcome.Success,result.Outcome);Assert.NotNull(get.Resource);
+        Assert.Equal(get.Resource.Progress,row.Progress);Assert.Equal(get.Resource.ETag,row.ETag);Assert.Equal(get.Resource.SnapshotTime,row.SnapshotTime);
     }
     [Fact]
     public async Task Stable_statistical_code_tie_break_and_page_resize_reach_end()
     {
-        var f=new Fixture();var first=await f.List(new(Parent,1));Assert.Equal(Name("s02"),Assert.Single(first.Schools).Name);Assert.NotEmpty(first.NextPageToken);
+        var f=new Fixture();var first=await f.List(new(Parent,1));
+        var next=await f.List(new(Parent,99,first.NextPageToken));
+        Assert.Equal(Name("s02"),Assert.Single(first.Schools).Name);Assert.NotEmpty(first.NextPageToken);
         Assert.DoesNotContain(Name("s02"),first.NextPageToken);
-        var next=await f.List(new(Parent,99,first.NextPageToken));Assert.Equal(new[]{Name("s01"),Name("s03"),Name("s04")},next.Schools.Select(x=>x.Name));Assert.Empty(next.NextPageToken);
+        Assert.Equal(new[]{Name("s01"),Name("s03"),Name("s04")},next.Schools.Select(x=>x.Name));Assert.Empty(next.NextPageToken);
         Assert.Equal(4,f.Source.Calls);
     }
     [Theory]

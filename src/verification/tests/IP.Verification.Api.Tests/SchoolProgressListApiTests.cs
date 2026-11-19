@@ -29,17 +29,32 @@ public sealed class SchoolProgressListApiTests
         Assert.DoesNotContain("reportChecks",body.ToString());Assert.DoesNotContain("actor",body.ToString());Assert.Equal(3,f.Source.Calls);Assert.Equal("legacy-user-1",f.Source.LastActor!.LegacyUserKey);Assert.Equal(Parent,f.Repo.LastParent);
     }
     [Fact]
-    public async Task Pagination_defaults_caps_resizes_and_does_not_trust_previous_authorization()
+    public async Task Pagination_defaults_caps_and_resizes_to_reach_end()
     {
-        await using var f=new Fixture();var a=await f.Get();Assert.Equal(2,a.GetProperty("schoolVerifications").GetArrayLength());var token=a.GetProperty("nextPageToken").GetString();Assert.False(string.IsNullOrEmpty(token));
-        var b=await f.Get("?pageSize=999&pageToken="+token);Assert.Equal(new[]{Name(3),Name(4),Name(5)},b.GetProperty("schoolVerifications").EnumerateArray().Select(x=>x.GetProperty("name").GetString()));Assert.Equal("",b.GetProperty("nextPageToken").GetString());
-        f.Source.Grants=[];await f.Get("?pageToken="+token,403,"ACCESS_DENIED");Assert.Equal(2,f.Repo.Reads);
+        await using var f=new Fixture();var a=await f.Get();var token=a.GetProperty("nextPageToken").GetString();
+        var b=await f.Get("?pageSize=999&pageToken="+token);
+        Assert.Equal(2,a.GetProperty("schoolVerifications").GetArrayLength());Assert.False(string.IsNullOrEmpty(token));
+        Assert.Equal(new[]{Name(3),Name(4),Name(5)},b.GetProperty("schoolVerifications").EnumerateArray().Select(x=>x.GetProperty("name").GetString()));Assert.Equal("",b.GetProperty("nextPageToken").GetString());
+        Assert.Equal(2,f.Repo.Reads);
     }
     [Fact]
-    public async Task Filter_order_and_no_matches_return_expected_complete_envelope()
+    public async Task Saved_cursor_does_not_authorize_after_grant_revocation()
     {
-        await using var f=new Fixture();var a=await f.Get("?filter="+Uri.EscapeDataString("state = \"IN_PROGRESS\"")+"&orderBy=name%20desc");Assert.Equal(new[]{Name(3),Name(2)},a.GetProperty("schoolVerifications").EnumerateArray().Select(x=>x.GetProperty("name").GetString()));
-        var b=await f.Get("?filter="+Uri.EscapeDataString("school = \"s01\" AND state = \"COMPLETED\""));Assert.Empty(b.GetProperty("schoolVerifications").EnumerateArray());Assert.Equal("",b.GetProperty("nextPageToken").GetString());
+        await using var f=new Fixture();var a=await f.Get();var token=a.GetProperty("nextPageToken").GetString();
+        f.Source.Grants=[];await f.Get("?pageToken="+token,403,"ACCESS_DENIED");
+        Assert.False(string.IsNullOrEmpty(token));Assert.Equal(1,f.Repo.Reads);
+    }
+    [Fact]
+    public async Task Filter_and_order_return_matching_schools()
+    {
+        await using var f=new Fixture();var a=await f.Get("?filter="+Uri.EscapeDataString("state = \"IN_PROGRESS\"")+"&orderBy=name%20desc");
+        Assert.Equal(new[]{Name(3),Name(2)},a.GetProperty("schoolVerifications").EnumerateArray().Select(x=>x.GetProperty("name").GetString()));
+    }
+    [Fact]
+    public async Task Filter_with_no_matches_returns_empty_page_and_no_cursor()
+    {
+        await using var f=new Fixture();var b=await f.Get("?filter="+Uri.EscapeDataString("school = \"s01\" AND state = \"COMPLETED\""));
+        Assert.Empty(b.GetProperty("schoolVerifications").EnumerateArray());Assert.Equal("",b.GetProperty("nextPageToken").GetString());
     }
     [Theory]
     [InlineData("?pageSize=-1")][InlineData("?pageSize=")][InlineData("?pageSize=2147483648")][InlineData("?pageSize=1.5")][InlineData("?pageSize=%201")]

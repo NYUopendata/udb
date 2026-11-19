@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 102,
+  "state_revision": 103,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T02:51:28.440474+00:00",
+  "updated_at": "2026-11-19T02:56:07.629723+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1029,14 +1029,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-18-0013",
+    "active_round_id": "WI-18-0014",
     "active_work_item_id": "WI-18",
     "next_work_item_id": "WI-07",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "REPAIR_BUSINESS_SCENARIO_TEST_PURPOSE",
       "target": "WI-18",
-      "description": "接續已封存的學校進度清單 API／服務關鍵案例，清理 CTR002／CTR005 並保留三色、零適用與核章規則；CSR 效能議題由既有 research 工作處理。"
+      "description": "從已封存原碼選取下一個 API 關鍵案例，優先處理進度更新、授權或通知狀態的 CTR 診斷；CSR 效能議題由既有 research 工作處理。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2555,7 +2555,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0010/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0011/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0012/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-18-0013/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0013/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0014/README.md"
         ],
         "review_refs": []
       },
@@ -2585,12 +2586,13 @@
         "WI-18-0010",
         "WI-18-0011",
         "WI-18-0012",
-        "WI-18-0013"
+        "WI-18-0013",
+        "WI-18-0014"
       ],
       "completion_round_id": null,
       "last_error": {
         "category": "CTR002_CTR005_AND_CSR_ENFORCEMENT_PENDING",
-        "message": "核章摘要讀取測試檔 5 筆 CTR002／CTR005 已清除；API 測試仍有 50 筆 CTR002／CTR005，SQL 測試仍有 472 筆基線診斷；正式 analyzer 接入、E／AC 與獨立複核仍缺。",
+        "message": "學校進度清單服務及 API 測試四筆 CTR002／CTR005 已清除；API 測試仍有 46 筆 CTR002／CTR005，SQL 測試仍有 472 筆基線診斷；正式 analyzer 接入、E／AC 與獨立複核仍缺。",
         "blocks_entire_goal": false
       }
     },
@@ -39600,8 +39602,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0013/probe-logs.tar.gz",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "88d88aec631751dcf5b7af84285a712e27862c01",
+        "reconciliation_status": "MATCHED"
       },
       "deliverable_paths": [
         "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs",
@@ -39633,12 +39635,138 @@
           "sha256": "c109c6aee99ffa917958df5ddbf7b3520466d8b74c5f146009114af57831f792"
         }
       ]
+    },
+    {
+      "round_id": "WI-18-0014",
+      "kind": "CTR002_CTR005_SCHOOL_PROGRESS_LIST_SCENARIOS",
+      "work_item_id": "WI-18",
+      "started_at": "2026-11-19T02:56:07.629723+00:00",
+      "finished_at": "2026-11-19T02:56:07.629723+00:00",
+      "start_head": "88d88aec631751dcf5b7af84285a712e27862c01",
+      "work_outcome": "COMPLETED",
+      "summary": "整理學校進度完整名冊、四校 List／Get 投影、換頁、撤權與零筆篩選案例；兩檔四筆 CTR 診斷降至零，原輸入與判準保留。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-07",
+          "WI-18"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0004.json",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/manifest.json"
+        ],
+        "allowed_actions": [
+          "修正已封存的學校進度清單服務與 API 測試案例",
+          "焦點回歸與原版 CTR 診斷重跑"
+        ],
+        "blocked_actions": [
+          "把剩餘 CTR 錯誤標為通過",
+          "把合成名冊與身分測試當成正式即時進度驗收",
+          "WI-18 正式 API 放行"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "88d88aec631751dcf5b7af84285a712e27862c01"
+        },
+        {
+          "id": "original-source-archive",
+          "status": "PASS",
+          "source_files": 2,
+          "sha256": [
+            "dcd876bcb0bb6c3828e02a0b819a8c2e1ef61d635f070a817aff26a47e6d4a8b",
+            "ef14995f10445a0e8dbba69ea74ddee1ced036e4a538b9a11d0746e32cd8cf90"
+          ]
+        },
+        {
+          "id": "ctr-target-files",
+          "status": "PASS",
+          "before": 4,
+          "after": 0,
+          "version": "research original analyzer baseline"
+        },
+        {
+          "id": "api-test-analyzer-build",
+          "status": "FAIL",
+          "remaining": 46,
+          "classification": "PRE_EXISTING_CTR002_CTR005_DIAGNOSTICS"
+        },
+        {
+          "id": "focused-school-progress-list-tests",
+          "status": "PASS",
+          "passed": 98
+        },
+        {
+          "id": "general-suite",
+          "status": "PASS",
+          "passed": 1833,
+          "mode": "DOTNET_USE_POLLING_FILE_WATCHER=1"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI18-FORMAL-01",
+        "WI18-PERF-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-18-0014",
+        "expected_parent": "88d88aec631751dcf5b7af84285a712e27862c01",
+        "allowed_paths": [
+          "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListTests.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListApiTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0014/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0014/probe-logs.tar.gz",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListTests.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListApiTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0014/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0014/probe-logs.tar.gz",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "測試保留原始碼，以業務情境與關鍵案例為主；CSR 效能議題交由既有 research 工作。",
+      "work_finished_at": "2026-11-19T02:56:07.629723+00:00",
+      "remaining_work": [
+        "API 測試 CTR002 40、CTR005 6 筆逐案分類與修正",
+        "SQL 測試 CTR002 392、CTR005 80 筆逐案分類與修正",
+        "正式 CSR／CTR 套件接入與產品診斷",
+        "WI-18 正式 E／AC 驗收與獨立複核"
+      ],
+      "next_action": "選取進度更新、授權或通知狀態高風險 API 測試檔，依封存原碼與規格整理 CTR 診斷。",
+      "artifact_hashes": [
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListTests.cs",
+          "sha256": "9ff17a1723c10b7f6792c85c0127c9c5172399fcf3a9001b9c8ad56ef590b31a"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListApiTests.cs",
+          "sha256": "d601c42b8fd83c4cfaa683e33b20d9d3fd372da83216c1556ffb591d211ce4c3"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0014/README.md",
+          "sha256": "2599be28aa3d7eb5707e9e247defd0a492262e367fc30c5098255b10b2886a55"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0014/probe-logs.tar.gz",
+          "sha256": "562968764b3b43bf22cc966bb33e08e3044e6a729e49bfb3c701511ada70f6fb"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "38691320c84df257da346c40bea905a0395000e4",
+    "sha": "88d88aec631751dcf5b7af84285a712e27862c01",
     "kind": "round",
-    "round_id": "WI-18-0012"
+    "round_id": "WI-18-0013"
   },
   "completion": {
     "goal_complete": false,
