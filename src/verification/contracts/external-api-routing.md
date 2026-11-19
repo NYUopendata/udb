@@ -24,6 +24,8 @@ k3s manifest 顯示 `account-private` namespace 內三個服務的 HTTPS Service
 
 `research/src/packages/csharp-analyzer/4.0.2` 提供 CSharpRule analyzer（CSR001～003）；`research/src/rules/csharp-test-rule` 提供測試規則 analyzer（CTR001～005）。目前 Verification 的 `.csproj`、`.props`、`.targets` 都沒有引用兩者。CSharpRule 4.0.2 已有發佈與回歸紀錄；CSharpTestRule 的 README 記載結構掃描、真實樣本驗收尚未完成。使用者已要求兩者套用於 Verification；後續須先保留真實程式與測試的原始診斷基線，辨識 static 職責、測試迴圈及同一方法中動作與斷言交錯造成的多重目的，再修正問題與接入建置。不能以關閉規則、降級嚴重度、純拆成更多測試或提高測試數量代替業務情境品質。
 
-本輪實作只加入 `NotificationApi` 設定驗證與集中路由：預設 Disabled，Configured 時要求容器注入 HTTPS 根 URI 和有界逾時；不放正式 domain、不呼叫 send。兩個 API 層關鍵測試驗證設定來源與預設停用。
+WI-15-0011 只加入 `NotificationApi` 設定驗證與集中路由：預設 Disabled，Configured 時要求容器注入 HTTPS 根 URI 和有界逾時；不放正式 domain、不呼叫 send。兩個 API 層關鍵測試驗證設定來源與預設停用。
+
+WI-15-0012 加入只會呼叫 `POST /api/v2/Mail/preview` 的 `NotificationV2PreviewClient`。請求符合 Notification v2 的 `OpenDataVerificationReminder` 型別、收件人、CC 與年度／學校／截止日／核章／表冊 payload；只有完整的 200 預覽回應才回成功，4xx 回拒絕，失聯、逾時及不完整回應回不可用。取消要求會往上傳遞。client 必須由獨立可信測試帳號的 credential source 提供 Bearer；預設來源不提供 credential，因此不會呼叫 Notification。不可轉送學校登入權杖。這是內容預覽的合成 HTTP 接合，沒有公開 API、沒有 send 方法，也沒有正式寄信或正式帳號連線。收件人政策、持久派送與隔離 sink 實測仍受 Q07 與環境門檻限制。
 
 靜態來源：`../ulist/src/web/ulist.web/Infrastructure/Route/API.Notice.cs` SHA-256 `5e91d64ee3e59cbde5a280bbdffb0e619179a08aaad0d91235625ed2f5d8ef9e`；`Infrastructure/API/AbstractAPIService.cs` SHA-256 `8cc804da3409a798a2dea1d89c97f1b25b4f16ca316d718b6b91e85c6ea31cc8`；`Configurations/Registry/ServiceCollectionExtension.cs` SHA-256 `efe7f542a891fe7d65e002d057873340ee851d2d8fb0e2ecf80d38dca335a1cf`；`/home/cys/core/operations/server/k3s/manifests/80-account-private.yaml` SHA-256 `cb9815f7acdffc76e9579ce3cce286ba6e6dae8699f35bb24e643a15e7a91a55`。未讀取 Secret、未呼叫正式寄信端或修改 k3s。

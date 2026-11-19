@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 122,
+  "state_revision": 123,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T05:43:30.086128+00:00",
+  "updated_at": "2026-11-19T05:57:28.859993+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1198,14 +1198,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-18-0019",
-    "active_work_item_id": "WI-18",
-    "next_work_item_id": "WI-18",
+    "active_round_id": "WI-15-0012",
+    "active_work_item_id": "WI-15",
+    "next_work_item_id": "WI-15",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "CONTINUE_API_ACCEPTANCE_PREPARATION",
-      "target": "WI-18",
-      "description": "等待 UI 技術落點回覆；其間優先處理可獨立推進的 API 正式接合資料與高風險代表情境，不以診斷筆數下降作為驗收結論。"
+      "kind": "CONTINUE_API_INTEGRATION_PREPARATION",
+      "target": "WI-15",
+      "description": "等待 UI 技術落點回覆；其間接續不依賴 Q07 的 API 正式接合準備與高風險代表情境。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2666,7 +2666,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-15-0008.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-15-0009.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-15-0010.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-15-0011.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0011.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0012/README.md"
         ],
         "review_refs": []
       },
@@ -2686,7 +2687,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-15-0008.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-15-0009.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-15-0010.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-15-0011.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0011.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0012/README.md"
         ]
       },
       "round_ids": [
@@ -2700,12 +2702,13 @@
         "WI-15-0008",
         "WI-15-0009",
         "WI-15-0010",
-        "WI-15-0011"
+        "WI-15-0011",
+        "WI-15-0012"
       ],
       "completion_round_id": null,
       "last_error": {
         "category": "Q07_TEST_SINK_AND_K3S_INTEGRATION_PENDING",
-        "message": "Notification route 設定與 EventBus 邊界已查證；Queued／派送者、測試帳號隔離 sink、k3s TLS／身分、Q07 及獨立複核仍未完成。",
+        "message": "Notification v2 preview 合成 HTTP 已接合；持久派送、Q07、測試帳號隔離 sink、正式 k3s TLS／身分及獨立複核仍未完成。",
         "blocks_entire_goal": false
       }
     },
@@ -42755,8 +42758,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0019/ctr-scan-logs.tar.gz",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "e92c3183ba745c6258f57994354ddd894544f582",
+        "reconciliation_status": "VERIFIED_PARENT_TRAILER_PATHS"
       },
       "deliverable_paths": [
         "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressListSqlTests.Http.cs",
@@ -42792,12 +42795,135 @@
           "sha256": "aff6fc5a45153fe90303a6b9b725861147570224e54165dce788a76458a66772"
         }
       ]
+    },
+    {
+      "round_id": "WI-15-0012",
+      "kind": "NOTIFICATION_V2_PREVIEW_TRANSPORT",
+      "work_item_id": "WI-15",
+      "started_at": "2026-11-19T05:57:28.859993+00:00",
+      "finished_at": "2026-11-19T05:57:28.859993+00:00",
+      "start_head": "e92c3183ba745c6258f57994354ddd894544f582",
+      "work_outcome": "COMPLETED",
+      "summary": "加入 Notification v2 預覽專用傳輸 client；容器注入根 URI、專用 credential 預設未配置，合成 HTTP 驗證路由、內容與失敗語意，沒有寄信。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-14",
+          "WI-15"
+        ],
+        "evidence_refs": [
+          "src/verification/contracts/external-api-routing.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0011.json"
+        ],
+        "allowed_actions": [
+          "合成 HTTP 預覽傳輸與契約驗證"
+        ],
+        "blocked_actions": [
+          "正式寄信",
+          "未裁定 Q07 的收件人及派送政策",
+          "以合成預覽宣稱正式服務驗收"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "e92c3183ba745c6258f57994354ddd894544f582"
+        },
+        {
+          "id": "specification-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "solution-build",
+          "status": "PASS",
+          "scope": "no restore; zero warnings and errors"
+        },
+        {
+          "id": "focused-synthetic-preview",
+          "status": "PASS",
+          "scope": "route/payload, missing credential, disconnection, provider rejection, invalid report"
+        },
+        {
+          "id": "default-api-suite",
+          "status": "ENVIRONMENT_FAIL",
+          "reason": "inotify max_user_instances=128; TRX first cause IOException"
+        },
+        {
+          "id": "api-suite-polling-file-watcher",
+          "status": "PASS",
+          "scope": "API project; isolation only"
+        },
+        {
+          "id": "formal-notification-identity-and-test-sink",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI15-Q07-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-15-0012",
+        "expected_parent": "e92c3183ba745c6258f57994354ddd894544f582",
+        "allowed_paths": [
+          "src/verification/src/IP.Verification.Api/External/NotificationApiRoutes.cs",
+          "src/verification/src/IP.Verification.Api/External/NotificationV2PreviewClient.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/NotificationV2PreviewClientTests.cs",
+          "src/verification/contracts/external-api-routing.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0012/README.md",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "src/verification/src/IP.Verification.Api/External/NotificationApiRoutes.cs",
+        "src/verification/src/IP.Verification.Api/External/NotificationV2PreviewClient.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/NotificationV2PreviewClientTests.cs",
+        "src/verification/contracts/external-api-routing.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-15-0012/README.md",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "寄信只使用測試帳號，不可正式寄信；外部 API base URI 由容器提供；核章歷史讀取與保留裁定已在 WI-11-0022 回填，不重做。",
+      "remaining_work": [
+        "Q07 收件與催辦政策、持久派送與測試帳號隔離 sink",
+        "正式 k3s TLS／Identity／Notification 端到端驗證",
+        "獨立複核與業務驗收"
+      ],
+      "next_action": "等待 UI 技術落點回覆；其間接續不依賴 Q07 的 API 正式接合準備與高風險代表情境。",
+      "artifact_hashes": [
+        {
+          "path": "src/verification/src/IP.Verification.Api/External/NotificationApiRoutes.cs",
+          "sha256": "0c9f06ddf813c8fb01d973c8bddb585a4896aae3d05f593455b9f9e087c4d713"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/External/NotificationV2PreviewClient.cs",
+          "sha256": "dc75be7de194540b923e7b3642d87c869f971cd1ffffdc02afb8eaf931423ee9"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/NotificationV2PreviewClientTests.cs",
+          "sha256": "3228d7d5c7c43d851f8635aee3cd60d5cb80c192c992de76723cf558499862a0"
+        },
+        {
+          "path": "src/verification/contracts/external-api-routing.md",
+          "sha256": "8ab03cb53213177e9bea64739f68d714d7cdd3f18f0e53be369cbc5e826432d0"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-15-0012/README.md",
+          "sha256": "c40af08cfcdca29ce38fcb2b686555bcb12c9c5a59256076a9734d05b8732b15"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "ae609d7600acb95eb4276bffd2e994aaadd09812",
+    "sha": "e92c3183ba745c6258f57994354ddd894544f582",
     "kind": "round",
-    "round_id": "WI-12-0010"
+    "round_id": "WI-18-0019"
   },
   "completion": {
     "goal_complete": false,

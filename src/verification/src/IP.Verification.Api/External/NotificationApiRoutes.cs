@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Options;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace IP.Verification.Api.External;
 
@@ -48,6 +49,8 @@ internal static class NotificationApiRegistration
             AllowAutoRedirect = false,
             UseCookies = false
         }).RemoveAllLoggers();
+        services.TryAddSingleton<INotificationBearerSource, UnconfiguredNotificationBearerSource>();
+        services.AddTransient<NotificationV2PreviewClient>();
         return services;
     }
 }
