@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 135,
+  "state_revision": 136,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T07:37:06.840327+00:00",
+  "updated_at": "2026-11-19T07:51:41.288326+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0007",
+    "active_round_id": "WI-06-0008",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "IMPLEMENT_LEGACY_RESULT_REPOSITORY",
+      "kind": "VERIFY_AND_COMPLETE_LEGACY_RESULT_REPOSITORY",
       "target": "WI-06",
-      "description": "以VerificationLegacyEnhanced實作實際RESULT API Repository；於同交易寫入舊RESULT、有效指標、歷史、學校要求版本、稽核與冪等，驗證成功、撤回與回滾。 正式資料庫維持唯讀。"
+      "description": "以隔離舊表庫補齊撤回、已完成結果替換與並行／故障回復情境；核對 public Repository 提交與讀回，再決定何時安全改接 API DI。 現行資料庫維持唯讀。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2208,7 +2208,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0004/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0005/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0006/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0007/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0007/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0008/README.md"
         ],
         "review_refs": []
       },
@@ -2234,12 +2235,13 @@
         "WI-06-0004",
         "WI-06-0005",
         "WI-06-0006",
-        "WI-06-0007"
+        "WI-06-0007",
+        "WI-06-0008"
       ],
       "completion_round_id": null,
       "last_error": {
-        "category": "LEGACY_FIRST_SCHEMA_REDESIGN_REQUIRED",
-        "message": "現有25表隔離原型與29張legacy範圍內表無同名沿用；須按使用者指定重做舊表主資料＋增強表的映射、交易與回退，再驗收正式持久化。",
+        "category": "LEGACY_FIRST_PERSISTENCE_INCOMPLETE",
+        "message": "隔離舊表Repository第一階段回報已實作並以回滾式SQL情境驗證；撤回、替換、public提交讀回、API DI及其他舊主表增強尚未完成。",
         "blocks_entire_goal": false
       }
     },
@@ -44686,8 +44688,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0007/README.md",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "026efb2b2008805f6d8618800cdf9019987f42cc",
+        "reconciliation_status": "PASS"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/local-db/legacy-enhanced-005.sql",
@@ -44721,12 +44723,165 @@
           "sha256": "44e2b8b0ccabae104980d303dbbb136822e13bccb69db0723feebf7509849d33"
         }
       ]
+    },
+    {
+      "round_id": "WI-06-0008",
+      "kind": "LEGACY_RESULT_REPOSITORY_FIRST_STAGE",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T07:51:41.288326+00:00",
+      "finished_at": "2026-11-19T07:51:41.288326+00:00",
+      "start_head": "026efb2b2008805f6d8618800cdf9019987f42cc",
+      "work_outcome": "COMPLETED",
+      "summary": "新增僅限固定可寫舊表庫的SQL連線守衛與第一階段IReportRepository回報實作；舊RESULT及側表同交易寫入，回滾式SQL情境核對長備註、冪等、提前Close和缺序號拒絕。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-01",
+          "WI-05",
+          "WI-06"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/read-only/snapshot.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0007/README.md",
+          "src/verification/src/IP.Verification.Application/Persistence/ReportPersistence.cs"
+        ],
+        "allowed_actions": [
+          "在固定本地可寫舊表庫實作第一階段RESULT Repository及回滾式合成SQL情境"
+        ],
+        "blocked_actions": [
+          "現行資料庫寫入、來源資料猜補及正式接合",
+          "未驗證撤回與替換前把原型API DI切到舊表Repository",
+          "把回滾式SQL測試標成正式API入口驗收"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "026efb2b2008805f6d8618800cdf9019987f42cc"
+        },
+        {
+          "id": "specification-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "normal-solution-build",
+          "status": "PASS",
+          "scope": "Verification.Sql.slnx 0 warning/error"
+        },
+        {
+          "id": "legacy-repository-focused-sql",
+          "status": "PASS",
+          "scope": "固定容器、同交易回滾情境：完整長備註與舊RESULT、缺序號無寫入、同RequestId重送、提前Close拒絕；數量不作質量指標"
+        },
+        {
+          "id": "legacy-sandbox-empty-and-drift",
+          "status": "PASS",
+          "scope": "舊29表空、2 View/28來源UK與v5指紋一致；無來源資料匯入"
+        },
+        {
+          "id": "new-product-csr",
+          "status": "TARGET_CLEAR_PROJECT_FAILED",
+          "scope": "新版CSharpRule opt-in，新檔0診斷；專案其他既存CSR診斷使整體退出碼1，原始日誌已封存"
+        },
+        {
+          "id": "new-test-ctr",
+          "status": "TARGET_CLEAR_PROJECT_FAILED",
+          "scope": "新版CSharpTestRule opt-in，首次CTR002已封存原碼並修正，新檔0診斷；既存CTR使整體退出碼1"
+        },
+        {
+          "id": "withdraw-replace-concurrent-public-commit",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "api-di-and-formal-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0008",
+        "expected_parent": "026efb2b2008805f6d8618800cdf9019987f42cc",
+        "allowed_paths": [
+          "src/verification/src/IP.Verification.Infrastructure/IP.Verification.Infrastructure.csproj",
+          "src/verification/src/IP.Verification.Infrastructure/LegacyEnhancedSqlDatabase.cs",
+          "src/verification/src/IP.Verification.Infrastructure/LegacySqlReportRepository.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacySqlReportRepositoryTests.cs",
+          "external/as-is-candidates/verification/local-db/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0008/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0008/analyzer-logs.tar.gz",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-06-0008/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-06-0008/LegacySqlReportRepositoryTests.before-ctr002.cs.txt",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "src/verification/src/IP.Verification.Infrastructure/IP.Verification.Infrastructure.csproj",
+        "src/verification/src/IP.Verification.Infrastructure/LegacyEnhancedSqlDatabase.cs",
+        "src/verification/src/IP.Verification.Infrastructure/LegacySqlReportRepository.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/LegacySqlReportRepositoryTests.cs",
+        "external/as-is-candidates/verification/local-db/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0008/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0008/analyzer-logs.tar.gz",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-06-0008/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-06-0008/LegacySqlReportRepositoryTests.before-ctr002.cs.txt",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "撤回、替換、並行與故障回復及public commit讀回",
+        "API DI、安全授權與SIGNATURE／NOTIFY／FILE舊表增強",
+        "帶資料升版、舊站並行、正式目標與獨立複核"
+      ],
+      "next_action": "以隔離舊表庫補齊撤回、已完成結果替換與並行／故障回復情境；核對 public Repository 提交與讀回，再決定何時安全改接 API DI。",
+      "artifact_hashes": [
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/IP.Verification.Infrastructure.csproj",
+          "sha256": "5c33a550509a16b17c4950be872c722a86239917e277a97589ec65826f5cb073"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/LegacyEnhancedSqlDatabase.cs",
+          "sha256": "3727bbe3f45298f7e2e3c08e46acf6c63f4a424de0f9b19d36a44daed81a664f"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/LegacySqlReportRepository.cs",
+          "sha256": "37eb2249135e0888ae42fdee791f1eeb77c00a83719f0a32163f8b1eebaccf28"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/LegacySqlReportRepositoryTests.cs",
+          "sha256": "0a53dc7f02e0c08d0c6860093acd011d1f8ff2b23e43e85047ea5d02febd852d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/README.md",
+          "sha256": "22690ae9283b2d56d182a92fc9de5d5f9c896c4577748f49fa8abe14e1bdca4e"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0008/README.md",
+          "sha256": "c8bfc09dd7a8d980e73979b615a4687545282d08428eb89a12653679e8ab7e69"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0008/analyzer-logs.tar.gz",
+          "sha256": "353c045f2fa2aa7243a14896b41e185b4e201fd091a00d5c7d1dd3b48408ce11"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-06-0008/README.md",
+          "sha256": "081aead818ab6db6c9fe89473fee5315eccf5c19b0e3df75512156ce932e404c"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-06-0008/LegacySqlReportRepositoryTests.before-ctr002.cs.txt",
+          "sha256": "60c29ce945075a1c177df32a395d87446340d9e92dc300d4f1a56a341569ef48"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "153b0d6006f544606d4f88954e21a4dd9fae21a9",
+    "sha": "026efb2b2008805f6d8618800cdf9019987f42cc",
     "kind": "round",
-    "round_id": "WI-06-0006"
+    "round_id": "WI-06-0007"
   },
   "completion": {
     "goal_complete": false,
@@ -44857,7 +45012,8 @@
       "status": "BACKFILLED_ANALYSIS_PENDING_IMPLEMENTATION",
       "source": "User statement in current goal continuation",
       "round_id": "WI-06-0003",
-      "evidence_ref": "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/README.md"
+      "evidence_ref": "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/README.md",
+      "implementation_status": "PARTIAL_RESULT_REPOSITORY"
     }
   ]
 }

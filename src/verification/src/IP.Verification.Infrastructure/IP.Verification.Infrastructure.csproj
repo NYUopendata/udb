@@ -9,5 +9,6 @@
     <PackageReference Include="Microsoft.Data.SqlClient" Version="5.2.2" />
     <ProjectReference Include="../IP.Verification.Application/IP.Verification.Application.csproj" />
     <EmbeddedResource Include="Migrations/*.sql" />
+    <InternalsVisibleTo Include="IP.Verification.Sql.Tests" />
   </ItemGroup>
 </Project>

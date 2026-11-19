@@ -66,6 +66,8 @@ RESULT 情境以合成列驗證完成、撤回後舊 RESULT 失效但歷史保�
 
 [第五版](legacy-enhanced-005.sql)在同一隔離庫增設 `StageWindow`、`SchoolState`、`AuditEvent`、`IdempotencyRecord`。期程窗口與提前關閉時間供寫入政策讀取；`SchoolState.RequirementRevision` 供第一階段學校核章版本檢查，第二階段修改不得使第一階段核章失效；稽核與冪等帳本須由後續 Repository 與舊 RESULT、有效指標及歷史列在**同一交易**寫入。此版沒有更動舊表欄位、PK 或來源 UK，也未接通 API。當前 `extend` 按序套用 v1～v5 並核對腳本及完整 schema 指紋；現行資料庫仍唯讀。
 
+WI-06-0008 新增 `LegacyEnhancedSqlDatabase` 與 `LegacySqlReportRepository`，僅連固定 loopback 的 `VerificationLegacyEnhanced`，開庫後再次檢查 SQL Server machine、資料庫可寫狀態及本庫 purpose marker。Repository 目前實作第一階段 `IReportRepository` 回報讀寫；舊 RESULT、有效指標、完整歷史、要求版本、稽核及冪等回執在單一 SQL 交易內處理，舊 `SEQ_RPT` 以原子更新配置。尚未替換 API DI、尚未完成撤回及其他舊表寫入，不能把隔離回滾測試當作正式入口驗收。
+
 ## 啟停與初始化
 
 前置：Docker、Python 3 及 [requirements.txt](requirements.txt)。從 repository 根目錄執行：
