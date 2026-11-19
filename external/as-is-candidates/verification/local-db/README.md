@@ -23,7 +23,7 @@
 | `VerificationLegacyReference` | 依已分析模型建立 29 張表及 2 個 View；開發帳號為 db_datareader 並有 VIEW DEFINITION，沒有寫入權限。 |
 | `VerificationLegacyCatalog` | 另建的舊結構對照庫：相同 29 表／2 View，加上現行唯讀擷取的 28 個 unique constraint；開發帳號唯讀。只供重現舊限制與差異，不是新 API 設計。 |
 | `VerificationMigration` | 後續新 API／遷移可寫入目標；開發帳號為此庫的 db_owner。尚未建立產品領域 schema，待相應契約與 WI 門檻通過後實作。 |
-| `VerificationLegacyEnhanced` | WI-06-0004 新增的獨立可寫舊表結構測試庫；WI-06-0005 已增設期別／FORM 映射表，後續繼續驗證交易。 |
+| `VerificationLegacyEnhanced` | 獨立可寫的舊表結構測試庫；已依序增設期別、表冊、學校、RESULT、期程與交易帳本側表。 |
 
 本輪未從現行資料庫匯入資料。參考庫是空的模型快照；必要的合成 fixture 或經核准的去識別化資料應另以可追溯輪次載入。開發帳號在本地參考庫的唯讀限制與現行 DB 的唯讀裁定是兩件事；不要調高現行 DB 權限來完成測試。
 
@@ -60,7 +60,11 @@ python3 external/as-is-candidates/verification/local-db/legacy-enhanced.py verif
 python3 external/as-is-candidates/verification/local-db/legacy-result-scenarios.py
 ```
 
-`extend` 現依序核對或套用 v1～v4；舊資料庫結構基底保持 29 張原表與 2 個 View。RESULT 情境以合成列驗證完成、撤回後舊 RESULT 失效但歷史保留，以及缺學校／跨校拒絕，全部在交易結束回滾。這不代表已實作新 API Repository、完成正式歷史資料歸屬、核章失效或跨系統原子操作。
+RESULT 情境以合成列驗證完成、撤回後舊 RESULT 失效但歷史保留，以及缺學校／跨校拒絕，全部在交易結束回滾。這不代表已實作新 API Repository、完成正式歷史資料歸屬、核章失效或跨系統原子操作。
+
+### API 寫入的期程與交易帳本（WI-06-0007）
+
+[第五版](legacy-enhanced-005.sql)在同一隔離庫增設 `StageWindow`、`SchoolState`、`AuditEvent`、`IdempotencyRecord`。期程窗口與提前關閉時間供寫入政策讀取；`SchoolState.RequirementRevision` 供第一階段學校核章版本檢查，第二階段修改不得使第一階段核章失效；稽核與冪等帳本須由後續 Repository 與舊 RESULT、有效指標及歷史列在**同一交易**寫入。此版沒有更動舊表欄位、PK 或來源 UK，也未接通 API。當前 `extend` 按序套用 v1～v5 並核對腳本及完整 schema 指紋；現行資料庫仍唯讀。
 
 ## 啟停與初始化
 

@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 134,
+  "state_revision": 135,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T07:28:34.441108+00:00",
+  "updated_at": "2026-11-19T07:37:06.840327+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0006",
+    "active_round_id": "WI-06-0007",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "IMPLEMENT_LEGACY_RESULT_REPOSITORY",
       "target": "WI-06",
-      "description": "以隔離舊表庫實作實際API Repository同交易寫入舊RESULT、有效指標、歷史、稽核與冪等，確認可信舊序號配置、授權、期程、etag及故障回復；不得把本輪SQL模擬當作API驗收。"
+      "description": "以VerificationLegacyEnhanced實作實際RESULT API Repository；於同交易寫入舊RESULT、有效指標、歷史、學校要求版本、稽核與冪等，驗證成功、撤回與回滾。 正式資料庫維持唯讀。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2207,7 +2207,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0004/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0005/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0006/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0006/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0007/README.md"
         ],
         "review_refs": []
       },
@@ -2232,7 +2233,8 @@
         "WI-06-0003",
         "WI-06-0004",
         "WI-06-0005",
-        "WI-06-0006"
+        "WI-06-0006",
+        "WI-06-0007"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -44547,8 +44549,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0006/README.md",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "153b0d6006f544606d4f88954e21a4dd9fae21a9",
+        "reconciliation_status": "PASS"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/local-db/legacy-enhanced.py",
@@ -44592,12 +44594,139 @@
           "sha256": "0fbbd3d18001d7729bc48e0e67f1db149f4693c4ce4556f76eb9eddde8bb0a66"
         }
       ]
+    },
+    {
+      "round_id": "WI-06-0007",
+      "kind": "LEGACY_WRITE_POLICY_AND_JOURNAL_SCHEMA",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T07:37:06.840327+00:00",
+      "finished_at": "2026-11-19T07:37:06.840327+00:00",
+      "start_head": "153b0d6006f544606d4f88954e21a4dd9fae21a9",
+      "work_outcome": "COMPLETED",
+      "summary": "在舊表主資料旁新增第一階段寫入所需期程窗口、學校要求版本、不可變稽核與冪等帳本；隔離庫升至v5並核對舊結構及合成情境。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-01",
+          "WI-06"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/read-only/snapshot.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0006/README.md",
+          "external/as-is-candidates/verification/review/04-data-and-acceptance.md"
+        ],
+        "allowed_actions": [
+          "在固定本地可寫舊表庫增加期程與交易側表，核對版本帳本和既有合成情境"
+        ],
+        "blocked_actions": [
+          "現行資料庫寫入與來源資料猜補",
+          "將SQL結構驗證當作實際API寫入驗收",
+          "未核定正式切換前接通正式資料庫"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "153b0d6006f544606d4f88954e21a4dd9fae21a9"
+        },
+        {
+          "id": "specification-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "extension-v5-apply",
+          "status": "PASS",
+          "scope": "固定可寫容器，v5腳本SHA-256 40a10703af34111025d83b459176fa3e08d5f4f1fe22019f0aeb80b19fc0bf30；schema hash 8540a3dfb75a43da9276a67d6fc3e5d5ec294f49cba5f210adb4544f587f7df1"
+        },
+        {
+          "id": "extension-repeat-and-drift",
+          "status": "PASS",
+          "scope": "ALREADY_APPLIED；舊29表、2 View、28來源UK一致"
+        },
+        {
+          "id": "binding-and-result-regression",
+          "status": "PASS",
+          "scope": "rollback-only 合成跨期、跨校、撤回情境"
+        },
+        {
+          "id": "normal-solution-build",
+          "status": "PASS",
+          "scope": "Verification.Sql.slnx，0 warning/error"
+        },
+        {
+          "id": "api-general-initial-run",
+          "status": "ENVIRONMENT_FAILED",
+          "scope": "主機inotify instance配額耗盡；未視為產品失敗或PASS"
+        },
+        {
+          "id": "api-general-polling-retry",
+          "status": "PASS",
+          "scope": "DOTNET_USE_POLLING_FILE_WATCHER=1；同一API測試專案無失敗，數量不作質量指標"
+        },
+        {
+          "id": "actual-api-repository-and-audit",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "data-bearing-migration-and-independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0007",
+        "expected_parent": "153b0d6006f544606d4f88954e21a4dd9fae21a9",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/local-db/legacy-enhanced-005.sql",
+          "external/as-is-candidates/verification/local-db/legacy-enhanced.py",
+          "external/as-is-candidates/verification/local-db/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0007/README.md",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/local-db/legacy-enhanced-005.sql",
+        "external/as-is-candidates/verification/local-db/legacy-enhanced.py",
+        "external/as-is-candidates/verification/local-db/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0007/README.md",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "NO_PROGRESS",
+      "remaining_work": [
+        "實際API Repository、可信舊序號、授權與期程、同交易與故障回復",
+        "SIGNATURE／NOTIFY／FILE舊表增強與API改接",
+        "帶資料升版、舊站並行、正式目標與獨立複核"
+      ],
+      "next_action": "以VerificationLegacyEnhanced實作實際RESULT API Repository；於同交易寫入舊RESULT、有效指標、歷史、學校要求版本、稽核與冪等，驗證成功、撤回與回滾。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-enhanced-005.sql",
+          "sha256": "40a10703af34111025d83b459176fa3e08d5f4f1fe22019f0aeb80b19fc0bf30"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-enhanced.py",
+          "sha256": "3bd884c2aead56554da3819b12083ef0c3b549e8f56a86694bf96ef1a9422ac3"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/README.md",
+          "sha256": "e54af589dc0f398b4c18ea8a5800baa040caef0d9c86da3a1e5d3e85458fd313"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0007/README.md",
+          "sha256": "44e2b8b0ccabae104980d303dbbb136822e13bccb69db0723feebf7509849d33"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "d28771ce9fad658b71d21a0aec8a616200aa911d",
+    "sha": "153b0d6006f544606d4f88954e21a4dd9fae21a9",
     "kind": "round",
-    "round_id": "WI-06-0005"
+    "round_id": "WI-06-0006"
   },
   "completion": {
     "goal_complete": false,

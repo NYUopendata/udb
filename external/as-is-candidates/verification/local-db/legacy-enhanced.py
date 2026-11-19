@@ -25,6 +25,7 @@ EXTENSION_SCRIPTS = {
     2: manage.HERE / "legacy-enhanced-002.sql",
     3: manage.HERE / "legacy-enhanced-003.sql",
     4: manage.HERE / "legacy-enhanced-004.sql",
+    5: manage.HERE / "legacy-enhanced-005.sql",
 }
 
 
@@ -225,12 +226,12 @@ def verify_extension():
             raise RuntimeError("Legacy sandbox marker missing or mismatched")
         base = inventory(cursor, model, snapshot, constraints)
         ledger = extension_ledger(cursor)
-        if ledger is None or [row[0] for row in ledger] != [1, 2, 3, 4]:
+        if ledger is None or [row[0] for row in ledger] != [1, 2, 3, 4, 5]:
             raise RuntimeError("Extension ledger is missing or unknown")
         if any(row[1] != script_hashes[row[0]] for row in ledger) \
                 or ledger[-1][2] != extension_fingerprint(cursor, strict=True):
             raise RuntimeError("Extension script or schema drift")
-    return {"status": "PASS", **base, "extension_version": 4,
+    return {"status": "PASS", **base, "extension_version": 5,
             "script_hashes": script_hashes, "extension_schema_hash": ledger[-1][2],
             "live_database": "NOT_ACCESSED", "formal_api_acceptance": "NOT_RUN"}
 
@@ -255,18 +256,18 @@ def extend():
             ledger = extension_ledger(cursor)
             if ledger is not None:
                 versions = [row[0] for row in ledger]
-                if versions not in ([1], [1, 2], [1, 2, 3], [1, 2, 3, 4]) \
+                if versions not in ([1], [1, 2], [1, 2, 3], [1, 2, 3, 4], [1, 2, 3, 4, 5]) \
                         or any(row[1] != script_hashes[row[0]] for row in ledger) \
                         or ledger[-1][2] != extension_fingerprint(cursor, strict=versions[-1] >= 2):
                     raise RuntimeError("Existing extension ledger or structure differs")
-                if versions[-1] == 4:
+                if versions[-1] == 5:
                     connection.commit()
-                    return {"status": "ALREADY_APPLIED", "extension_version": 4}
+                    return {"status": "ALREADY_APPLIED", "extension_version": 5}
             else:
                 cursor.execute("SELECT SCHEMA_ID('verification_ext')")
                 if cursor.fetchone()[0] is not None:
                     raise RuntimeError("Unversioned extension schema exists; refusing adoption")
-            for version in (1, 2, 3, 4):
+            for version in (1, 2, 3, 4, 5):
                 if ledger is not None and version <= ledger[-1][0]:
                     continue
                 batches = [part.strip() for part in re.split(
@@ -280,7 +281,7 @@ def extend():
         except Exception:
             connection.rollback()
             raise
-    return {"status": "APPLIED", "extension_version": 4,
+    return {"status": "APPLIED", "extension_version": 5,
             "script_hashes": script_hashes, "extension_schema_hash": schema_hash}
 
 
