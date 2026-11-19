@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 125,
+  "state_revision": 126,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T06:08:09.213020+00:00",
+  "updated_at": "2026-11-19T06:17:04.001983+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1198,14 +1198,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-14-0004",
-    "active_work_item_id": "WI-14",
-    "next_work_item_id": "WI-14",
+    "active_round_id": "WI-18-0020",
+    "active_work_item_id": "WI-18",
+    "next_work_item_id": "WI-18",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "WAIT_FOR_SECOND_STAGE_GRAIN_AND_CONTINUE_INDEPENDENT_API",
-      "target": "WI-14",
-      "description": "依第二階段任務粒度及對帳期別裁定，建立可信完整任務集合與獨立授權來源；其間續做不依賴裁定的API項目。"
+      "kind": "CONTINUE_API_ACCEPTANCE_PREPARATION",
+      "target": "WI-18",
+      "description": "挑選剩餘高風險CTR診斷並保留原始碼；並等待第二階段及催辦政策回覆以推進產品API。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2816,7 +2816,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0016/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0017/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0018/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-18-0019/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0019/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0020/README.md"
         ],
         "review_refs": []
       },
@@ -2852,12 +2853,13 @@
         "WI-18-0016",
         "WI-18-0017",
         "WI-18-0018",
-        "WI-18-0019"
+        "WI-18-0019",
+        "WI-18-0020"
       ],
       "completion_round_id": null,
       "last_error": {
         "category": "FORMAL_DEPENDENCIES_AND_ANALYZER_GATE_PENDING",
-        "message": "目標測試檔已整理並通過聚焦情境；全專案既存 CTR 診斷、正式 API/效能驗收及獨立複核尚未完成。",
+        "message": "批次執行目標測試CTR診斷歸零；其他API測試診斷、正式依賴入口、X09及獨立複核仍未完成。",
         "blocks_entire_goal": false
       }
     },
@@ -43145,8 +43147,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-14-0004.json",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "fb64a276f21a235543e0e5c5b74eb3711e49323c",
+        "reconciliation_status": "VERIFIED_PARENT_TRAILER_PATHS"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/read-only/second-stage-grain-profile.py",
@@ -43186,12 +43188,140 @@
           "sha256": "5057e9cfaf44a2cfbd86d4edda438af4d0f7b7953d33c81c12a71f3b1db61bde"
         }
       ]
+    },
+    {
+      "round_id": "WI-18-0020",
+      "kind": "BATCH_EXECUTION_TEST_SCENARIO_REVIEW",
+      "work_item_id": "WI-18",
+      "started_at": "2026-11-19T06:17:04.001983+00:00",
+      "finished_at": "2026-11-19T06:17:04.001983+00:00",
+      "start_head": "fb64a276f21a235543e0e5c5b74eb3711e49323c",
+      "work_outcome": "COMPLETED",
+      "summary": "封存批次執行測試完整原碼，保留同作業授權及取消順序，將依賴故障分成代表情境；目標檔CTR002歸零，整體analyzer gate仍未通過。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-09",
+          "WI-18"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0004/diagnostics.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0019/README.md"
+        ],
+        "allowed_actions": [
+          "整理已具備批次替身入口的代表性驗收測試",
+          "使用研究analyzer驗證目標測試結構"
+        ],
+        "blocked_actions": [
+          "以替身測試宣稱正式SQL／IdentityServer驗收",
+          "以診斷或測試筆數評價功能品質",
+          "跳過其他既存CTR診斷"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "fb64a276f21a235543e0e5c5b74eb3711e49323c"
+        },
+        {
+          "id": "specification-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "original-test-source-preserved",
+          "status": "PASS"
+        },
+        {
+          "id": "focused-batch-execution-scenarios",
+          "status": "PASS",
+          "scope": "same-operation identity and cancellation sequences, journal/runner faults"
+        },
+        {
+          "id": "normal-solution-build",
+          "status": "PASS",
+          "scope": "zero warnings/errors"
+        },
+        {
+          "id": "api-project-regression-polling",
+          "status": "PASS",
+          "scope": "test-host filesystem watcher polling; synthetic dependencies"
+        },
+        {
+          "id": "target-file-ctr-scan",
+          "status": "PASS",
+          "diagnostics": 0,
+          "scope": "BatchExecutionServiceTests.cs only"
+        },
+        {
+          "id": "whole-api-test-project-ctr-scan",
+          "status": "FAIL",
+          "reason": "28 distinct pre-existing diagnostic locations remain; exit 1"
+        },
+        {
+          "id": "formal-api-acceptance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI18-FORMAL-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-18-0020",
+        "expected_parent": "fb64a276f21a235543e0e5c5b74eb3711e49323c",
+        "allowed_paths": [
+          "src/verification/tests/IP.Verification.Api.Tests/BatchExecutionServiceTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0020/BatchExecutionServiceTests.before.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0020/ctr-scan-logs.tar.gz",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0020/README.md",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "src/verification/tests/IP.Verification.Api.Tests/BatchExecutionServiceTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0020/BatchExecutionServiceTests.before.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0020/ctr-scan-logs.tar.gz",
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0020/README.md",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "保存問題測試完整原碼；以業務情境與關鍵故障判準整理，不以測試數量評估品質；CSR超時另案處理。",
+      "remaining_work": [
+        "WI-18正式API入口、真實依賴與X09驗收",
+        "其他CTR診斷需按業務風險處理並接入正式analyzer gate",
+        "完整AC/E追溯與獨立複核"
+      ],
+      "next_action": "挑選剩餘高風險CTR診斷並保留原始碼；並等待第二階段及催辦政策回覆以推進產品API。",
+      "artifact_hashes": [
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/BatchExecutionServiceTests.cs",
+          "sha256": "d1f0a11eff3aa500eaebb88576bbecc4e917d216e8f20d7f397b3de62ff3ed43"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0020/BatchExecutionServiceTests.before.cs.txt",
+          "sha256": "fdd6249c8f2e49b236346342ae1aec22cd2485c6446eaa7256cf2293297ed11b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0020/ctr-scan-logs.tar.gz",
+          "sha256": "f1cf7473c07d7e220f1b3e1ccb387d78d5bf0d34d845281b3a2b7e35d62ac533"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0020/README.md",
+          "sha256": "a68585a66da5425cb485b55ed101987423919be0ec630b7a02cebfc637facc59"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "66df9f398d22754afc1cb894c7033e507f83a751",
+    "sha": "fb64a276f21a235543e0e5c5b74eb3711e49323c",
     "kind": "round",
-    "round_id": "WI-14-0003"
+    "round_id": "WI-14-0004"
   },
   "completion": {
     "goal_complete": false,

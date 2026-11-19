@@ -105,11 +105,14 @@ public sealed class BatchExecutionServiceTests
         var result=await Service(access,j,r).ExecuteAsync(Actor,Name,stop.Token);Assert.Equal(BatchExecutionOutcome.Finished,result.Outcome);Assert.Equal(1,result.Operation!.SucceededCount);
     }
     [Fact]
-    public async Task Different_subject_cannot_run_original_request_and_legacy_remapping_keeps_original_author()
+    public async Task Different_subject_is_denied_then_same_subject_remapping_keeps_original_author()
     {
         var j=new Journal();var r=new Runner(j);var service=Service(Source(),j,r);
-        Assert.Equal(BatchExecutionOutcome.Denied,(await service.ExecuteAsync(Actor with{Subject=Guid.NewGuid()},Name)).Outcome);Assert.Empty(r.Requests);
-        Assert.Equal(BatchExecutionOutcome.Finished,(await service.ExecuteAsync(Actor with{LegacyUserKey="new-mapping"},Name)).Outcome);
+        var denied=await service.ExecuteAsync(Actor with{Subject=Guid.NewGuid()},Name);
+        var requestsAfterDenial=r.Requests.Count;
+        var allowed=await service.ExecuteAsync(Actor with{LegacyUserKey="new-mapping"},Name);
+        Assert.Equal(BatchExecutionOutcome.Denied,denied.Outcome);Assert.Equal(0,requestsAfterDenial);
+        Assert.Equal(BatchExecutionOutcome.Finished,allowed.Outcome);
         Assert.Equal(Actor,j.Saved.Journal.Actor);Assert.All(j.Saved.Journal.Items,x=>Assert.Equal("new-mapping",x.Success!.Actor.LegacyUserKey));
     }
     [Fact]
@@ -156,18 +159,43 @@ public sealed class BatchExecutionServiceTests
         Assert.Equal(BatchExecutionOutcome.DataUnavailable,(await Service(Source(),j,r).ExecuteAsync(Actor,Name)).Outcome);Assert.Empty(r.Requests);
     }
     [Fact]
-    public async Task Cancellation_before_work_and_after_read_never_executes()
+    public async Task Cancellation_after_journal_read_and_repeated_cancelled_call_never_execute()
     {
         using var stop=new CancellationTokenSource();var access=Source();var j=new Journal{AfterRead=stop.Cancel};var r=new Runner(j);var service=Service(access,j,r);
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(()=>service.ExecuteAsync(Actor,Name,stop.Token));Assert.Empty(r.Requests);
-        var calls=access.Calls;await Assert.ThrowsAnyAsync<OperationCanceledException>(()=>service.ExecuteAsync(Actor,Name,stop.Token));Assert.Equal(calls,access.Calls);
+        var first=await Record.ExceptionAsync(()=>service.ExecuteAsync(Actor,Name,stop.Token));
+        var callsAfterFirst=access.Calls;
+        var second=await Record.ExceptionAsync(()=>service.ExecuteAsync(Actor,Name,stop.Token));
+        Assert.IsAssignableFrom<OperationCanceledException>(first);
+        Assert.IsAssignableFrom<OperationCanceledException>(second);
+        Assert.Empty(r.Requests);Assert.Equal(callsAfterFirst,access.Calls);
     }
     [Fact]
-    public async Task Dependency_outages_and_unexpected_execution_faults_do_not_become_rollback_or_retry()
+    public async Task Already_cancelled_batch_stops_before_authorization_or_journal_read()
     {
-        var access=Source();var j=new Journal{Fault=new VerificationPersistenceUnavailableException()};var r=new Runner(j);var service=Service(access,j,r);
-        Assert.Equal(BatchExecutionOutcome.PersistenceUnavailable,(await service.ExecuteAsync(Actor,Name)).Outcome);Assert.Empty(r.Requests);
-        j.Fault=null;r.Fault=new VerificationPersistenceUnavailableException();Assert.Equal(BatchExecutionOutcome.OutcomeUnknown,(await service.ExecuteAsync(Actor,Name)).Outcome);Assert.Single(r.Requests);
-        r.Fault=new InvalidOperationException("unexpected");await Assert.ThrowsAsync<InvalidOperationException>(()=>service.ExecuteAsync(Actor,Name));Assert.Equal(2,r.Requests.Count);
+        using var stop=new CancellationTokenSource();stop.Cancel();var access=Source();var j=new Journal();var r=new Runner(j);
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(()=>Service(access,j,r).ExecuteAsync(Actor,Name,stop.Token));
+        Assert.Equal(0,access.Calls);Assert.Equal(0,j.Reads);Assert.Empty(r.Requests);
+    }
+    [Fact]
+    public async Task Journal_outage_stops_before_any_item_attempt()
+    {
+        var j=new Journal{Fault=new VerificationPersistenceUnavailableException()};var r=new Runner(j);
+        var result=await Service(Source(),j,r).ExecuteAsync(Actor,Name);
+        Assert.Equal(BatchExecutionOutcome.PersistenceUnavailable,result.Outcome);Assert.Empty(r.Requests);
+    }
+    [Fact]
+    public async Task Runner_outage_is_unknown_and_does_not_retry_the_item()
+    {
+        var j=new Journal();var r=new Runner(j){Fault=new VerificationPersistenceUnavailableException()};
+        var result=await Service(Source(),j,r).ExecuteAsync(Actor,Name);
+        Assert.Equal(BatchExecutionOutcome.OutcomeUnknown,result.Outcome);Assert.Single(r.Requests);
+        Assert.Equal(BatchItemState.Pending,j.Saved.Journal.Items[0].State);
+    }
+    [Fact]
+    public async Task Unexpected_runner_fault_propagates_without_retry()
+    {
+        var j=new Journal();var r=new Runner(j){Fault=new InvalidOperationException("unexpected")};
+        await Assert.ThrowsAsync<InvalidOperationException>(()=>Service(Source(),j,r).ExecuteAsync(Actor,Name));
+        Assert.Single(r.Requests);
     }
 }
