@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 94,
+  "state_revision": 95,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T01:59:16.968761+00:00",
+  "updated_at": "2026-11-19T02:11:44.917359+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1029,14 +1029,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-18-0005",
+    "active_round_id": "WI-18-0006",
     "active_work_item_id": "WI-18",
     "next_work_item_id": "WI-07",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "ISOLATE_CSR_HOTSPOT_AND_APPLY_ANALYZERS",
+      "kind": "REPAIR_SCENARIO_TESTS_AND_WAIT_FOR_RULE_RELEASE",
       "target": "WI-18",
-      "description": "先在隔離副本量測 Infrastructure CSR 逾時，確認是否需研究專案修版，再分類修正既有診斷並接入正式建置。"
+      "description": "按業務情境修正 CTR 診斷，保留原始碼與前後對照；研究 CSharpRule 正式發版後再接入完整 CSR 建置。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2547,7 +2547,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0002.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0003.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0004.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-18-0005.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0005.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0006/README.md"
         ],
         "review_refs": []
       },
@@ -2569,12 +2570,13 @@
         "WI-18-0002",
         "WI-18-0003",
         "WI-18-0004",
-        "WI-18-0005"
+        "WI-18-0005",
+        "WI-18-0006"
       ],
       "completion_round_id": null,
       "last_error": {
-        "category": "CSR_INFRASTRUCTURE_TIMEOUT_AND_ANALYZERS_NOT_ENFORCED",
-        "message": "Infrastructure 載入 CSharpRule 後停在 Csc、45 秒受限重跑兩次未完成；研究 PS-010 是否同因未證實。CTR／CSR 修正與正式接入、E／AC 及獨立複核仍缺。",
+        "category": "CSR_READVALUE_RELEASE_AND_EXISTING_DIAGNOSTICS_PENDING",
+        "message": "隔離索引候選有顯著效能改善且研究 140 筆規則測試通過，但尚未正式發版；UDB CSR/CTR 既有診斷未修正，E／AC 正式入口與獨立複核仍缺。",
         "blocks_entire_goal": false
       }
     },
@@ -38647,8 +38649,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0005-probe-logs.tar.gz",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "5c474f851189e6685bb6c8983658664f58a26e59",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/implementation-evidence/WI-18-0005.md",
@@ -38674,12 +38676,139 @@
           "sha256": "6912c7e84e4d942b6ad47970cddd74208c4aabf686a9ec4e8e4aad55addee4ce"
         }
       ]
+    },
+    {
+      "round_id": "WI-18-0006",
+      "kind": "CSR_READVALUE_INDEXED_CANDIDATE_EVIDENCE",
+      "work_item_id": "WI-18",
+      "started_at": "2026-11-19T02:11:44.917359+00:00",
+      "finished_at": "2026-11-19T02:11:44.917359+00:00",
+      "start_head": "5c474f851189e6685bb6c8983658664f58a26e59",
+      "work_outcome": "COMPLETED",
+      "summary": "對照 research ReadValue 逾時 issue；隔離索引候選使 UDB Infrastructure 分析在 17.47 秒結束，Application/API 診斷維持一致，研究 140 筆規則測試通過；候選未發版。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-05",
+          "WI-07",
+          "WI-15"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0005.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0004.json"
+        ],
+        "allowed_actions": [
+          "研究議題對照",
+          "隔離暫存候選效能與診斷比較",
+          "原始碼不變的 UDB 回歸"
+        ],
+        "blocked_actions": [
+          "把暫存組件當正式發版",
+          "略過 CSR/CTR 正式建置門檻",
+          "WI-18 正式 API 放行"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "5c474f851189e6685bb6c8983658664f58a26e59"
+        },
+        {
+          "id": "research-unit-functional-integration",
+          "status": "PASS",
+          "passed": 140
+        },
+        {
+          "id": "udb-application-diagnostic-equivalence",
+          "status": "PASS",
+          "release_count": 11,
+          "candidate_count": 11
+        },
+        {
+          "id": "udb-api-diagnostic-equivalence-with-prior-release-output",
+          "status": "PASS",
+          "release_count": 15,
+          "candidate_count": 15
+        },
+        {
+          "id": "udb-infrastructure-release",
+          "status": "TIMEOUT",
+          "limit_seconds": 45
+        },
+        {
+          "id": "udb-infrastructure-indexed-candidate",
+          "status": "COMPLETED_WITH_DIAGNOSTIC_ERRORS",
+          "elapsed_seconds": 17.47,
+          "diagnostics": 113
+        },
+        {
+          "id": "udb-general-suite",
+          "status": "PASS",
+          "passed": 1806,
+          "mode": "DOTNET_USE_POLLING_FILE_WATCHER=1"
+        },
+        {
+          "id": "research-official-release",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI18-FORMAL-01",
+        "WI18-PERF-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-18-0006",
+        "expected_parent": "5c474f851189e6685bb6c8983658664f58a26e59",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0006/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0006/RuleEvaluator.ReadValue.indexed.patch",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0006/probe-logs.tar.gz",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0006/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0006/RuleEvaluator.ReadValue.indexed.patch",
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0006/probe-logs.tar.gz",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "research 有 ReadValue 建置逾時 issue；兩個 analyzer 都需要套用，問題測試保留原始碼。",
+      "work_finished_at": "2026-11-19T02:11:44.917359+00:00",
+      "remaining_work": [
+        "research 對隔離 patch 作語意與效能獨立驗證並正式發版",
+        "UDB 對新正式組件重跑完整 CSR 基線並修正診斷",
+        "依原始碼封存逐批整理 CTR001／002／005，正式接入測試建置",
+        "WI-18 的 E／AC 正式入口驗收與獨立複核"
+      ],
+      "next_action": "從已封存的 115 個原始測試檔挑選關鍵業務情境，先修正真實的 CTR001／CTR002／CTR005；追蹤 research 正式發版後再接入 CSharpRule，不引用暫存 DLL。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0006/README.md",
+          "sha256": "c4c7078ae062b05f873a14ee299b6362c3dc3c626a9122a43abdab6c5f6c72e0"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0006/RuleEvaluator.ReadValue.indexed.patch",
+          "sha256": "0b2475343edfd850d773dff1f9e3731560c238818786359b1a249d7acf90d703"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0006/probe-logs.tar.gz",
+          "sha256": "4518f1bcc396da85a6ad52640a0185842ff75a9f1a876d80b8bdd7f82794c27a"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "388981a84dd1430ea53ba3caeae7ef888e523972",
+    "sha": "5c474f851189e6685bb6c8983658664f58a26e59",
     "kind": "round",
-    "round_id": "WI-18-0004"
+    "round_id": "WI-18-0005"
   },
   "completion": {
     "goal_complete": false,

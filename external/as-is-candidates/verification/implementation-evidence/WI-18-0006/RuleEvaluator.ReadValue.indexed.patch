@@ -1,0 +1,62 @@
+--- a/src/rules/csharp-rule/Domain/Evaluation/RuleEvaluator.cs
++++ b/src/rules/csharp-rule/Domain/Evaluation/RuleEvaluator.cs
+@@ -1,6 +1,7 @@
+ using System;
+ using System.Collections.Generic;
+ using System.Linq;
++using System.Runtime.CompilerServices;
+ using CSharpRule.Contracts.Domain.Evidence;
+ using CSharpRule.Contracts.Domain.Evaluation;
+
+@@ -9,6 +10,7 @@
+ /// <summary>固定條款的純判定；按主體、操作及來源快照核對，保留未決條件。</summary>
+ public sealed class RuleEvaluator : IRuleEvaluator
+ {
++    private readonly ConditionalWeakTable<IReadOnlyList<FactEvidence>, ReadValueIndex> _readValueIndexes = new();
+     /// <inheritdoc />
+     public RuleAssessment EvaluateCallable(string subjectId, IReadOnlyList<FactEvidence> facts)
+         => Evaluate(subjectId, "CSR001", facts);
+@@ -139,12 +141,12 @@
+
+     private string? ReadValue(IReadOnlyList<FactEvidence> facts, string? operation, string key)
+     {
+-        var matches = facts.Where(f => f.OperationId == operation && f.FactId == key).ToArray();
+-        if (matches.Length == 0) return null;
++        var index = _readValueIndexes.GetValue(facts, source => new ReadValueIndex(source, SourceKey));
++        if (!index.Matches.TryGetValue((operation, key), out var matches)) return null;
+         foreach (var fact in matches)
+         {
+             if (string.IsNullOrWhiteSpace(fact.SourceRef) || fact.Revision.Length != 64 || fact.Revision.Any(c => !(c >= '0' && c <= '9' || c >= 'a' && c <= 'f'))) return null;
+-            if (facts.Any(other => SourceKey(other.SourceRef) == SourceKey(fact.SourceRef) && other.Revision != fact.Revision)) return null;
++            if (index.ConflictingSources.Contains(SourceKey(fact.SourceRef))) return null;
+         }
+         var values = matches.Select(f => f.ObservedValue).Distinct(StringComparer.Ordinal).ToArray();
+         if (values.Length != 1) return null;
+@@ -155,6 +157,27 @@
+         return value == "true" || value == "false" ? value : null;
+     }
+
++    private sealed class ReadValueIndex
++    {
++        public Dictionary<(string? Operation, string Key), FactEvidence[]> Matches { get; }
++        public HashSet<string> ConflictingSources { get; } = new(StringComparer.Ordinal);
++
++        public ReadValueIndex(IReadOnlyList<FactEvidence> facts, Func<string, string> sourceKey)
++        {
++            Matches = facts.GroupBy(f => (f.OperationId, f.FactId))
++                .ToDictionary(group => group.Key, group => group.ToArray());
++            var revisions = new Dictionary<string, string>(StringComparer.Ordinal);
++            foreach (var fact in facts)
++            {
++                var source = sourceKey(fact.SourceRef);
++                if (revisions.TryGetValue(source, out var prior) && prior != fact.Revision)
++                    ConflictingSources.Add(source);
++                else if (!revisions.ContainsKey(source))
++                    revisions.Add(source, fact.Revision);
++            }
++        }
++    }
++
+     private string SourceKey(string source)
+     {
+         if (source.StartsWith("options:", StringComparison.Ordinal)) return source;
