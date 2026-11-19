@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 93,
+  "state_revision": 94,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T01:49:50.844695+00:00",
+  "updated_at": "2026-11-19T01:59:16.968761+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1029,14 +1029,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-18-0004",
+    "active_round_id": "WI-18-0005",
     "active_work_item_id": "WI-18",
     "next_work_item_id": "WI-07",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "TRIAGE_AND_ENFORCE_ANALYZERS",
+      "kind": "ISOLATE_CSR_HOTSPOT_AND_APPLY_ANALYZERS",
       "target": "WI-18",
-      "description": "依封存原始碼分類並修正 CSR／CTR 診斷，完成可重現的兩個 analyzer 建置接入；不把本輪故意失敗的基線當通過。"
+      "description": "先在隔離副本量測 Infrastructure CSR 逾時，確認是否需研究專案修版，再分類修正既有診斷並接入正式建置。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2546,7 +2546,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0001.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0002.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0003.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-18-0004.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0004.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0005.md"
         ],
         "review_refs": []
       },
@@ -2567,12 +2568,13 @@
         "WI-18-0001",
         "WI-18-0002",
         "WI-18-0003",
-        "WI-18-0004"
+        "WI-18-0004",
+        "WI-18-0005"
       ],
       "completion_round_id": null,
       "last_error": {
-        "category": "ANALYZERS_NOT_YET_ENFORCED_AND_FORMAL_ACCEPTANCE_PENDING",
-        "message": "研究 analyzer 基線有 560 筆 CTR 與 26 筆已取得 CSR 診斷，原始碼已封存；Infrastructure CSR 掃描未完成，正式建置尚未接入 analyzer，E／AC 與獨立複核仍缺。",
+        "category": "CSR_INFRASTRUCTURE_TIMEOUT_AND_ANALYZERS_NOT_ENFORCED",
+        "message": "Infrastructure 載入 CSharpRule 後停在 Csc、45 秒受限重跑兩次未完成；研究 PS-010 是否同因未證實。CTR／CSR 修正與正式接入、E／AC 及獨立複核仍缺。",
         "blocks_entire_goal": false
       }
     },
@@ -37920,8 +37922,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0004.json",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "388981a84dd1430ea53ba3caeae7ef888e523972",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/implementation-evidence/WI-18-0004/README.md",
@@ -38558,12 +38560,126 @@
           "sha256": "d90e91c2fcf6407021b95b33d8ef0082c4a152c9994f297d00bcf425ec597f27"
         }
       ]
+    },
+    {
+      "round_id": "WI-18-0005",
+      "kind": "CSR_INFRASTRUCTURE_TIMEOUT_ISSUE_COMPARISON",
+      "work_item_id": "WI-18",
+      "started_at": "2026-11-19T01:59:16.968761+00:00",
+      "finished_at": "2026-11-19T01:59:16.968761+00:00",
+      "start_head": "388981a84dd1430ea53ba3caeae7ef888e523972",
+      "work_outcome": "COMPLETED",
+      "summary": "對照 research PS-010 議題與 Infrastructure CSR 掃描；確認延遲在載入 CSharpRule 的 Csc 工作，但尚未證實與互相遞迴收斂案例相同。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-18-0004"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0004.json"
+        ],
+        "allowed_actions": [
+          "受限建置效能對照",
+          "research issue 靜態比對"
+        ],
+        "blocked_actions": [
+          "將逾時當成規則通過",
+          "跳過分析器正式套用",
+          "WI-18 正式放行"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "388981a84dd1430ea53ba3caeae7ef888e523972"
+        },
+        {
+          "id": "normal-infrastructure-rebuild",
+          "status": "PASS",
+          "elapsed_seconds": 2.94,
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "id": "csr-probe",
+          "status": "TIMEOUT",
+          "limit_seconds": 45,
+          "attempts": 2
+        },
+        {
+          "id": "csr-diagnostic-probe",
+          "status": "TIMEOUT",
+          "limit_seconds": 20,
+          "observed_task": "Csc"
+        },
+        {
+          "id": "normal-solution-build",
+          "status": "PASS",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "id": "focused-route-tests",
+          "status": "PASS",
+          "passed": 2
+        },
+        {
+          "id": "general-suite-carryforward",
+          "status": "PASS",
+          "passed": 1806,
+          "reason": "source and dependencies unchanged since WI-18-0004, only evidence files added"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI18-FORMAL-01",
+        "WI18-PERF-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-18-0005",
+        "expected_parent": "388981a84dd1430ea53ba3caeae7ef888e523972",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0005.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0005-probe-logs.tar.gz",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0005.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0005-probe-logs.tar.gz",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "要求釐清 CSR 超過兩分鐘與 research 既有 issue 是否同樣狀況。",
+      "work_finished_at": "2026-11-19T01:59:16.968761+00:00",
+      "remaining_work": [
+        "在 research 隔離副本最小化重現、量測 CSharpRule 回呼與重複雜湊",
+        "研究專案修正並發版後於 Verification 重跑完整 CSR 基線",
+        "CTR／CSR 逐案修正、正式 analyzer 接入及 WI-18 驗收"
+      ],
+      "next_action": "建立 Infrastructure 的 CSharpRule 最小重現與 profiler 證據，優先查驗每筆 Emit 重算整檔 SHA-256 的熱點；不將 PS-010 視為已證根因。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0005.md",
+          "sha256": "80fef70f0c910f66bdbbe064b28670cc844974fb99972a1ffbe09fb4c1411328"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0005-probe-logs.tar.gz",
+          "sha256": "6912c7e84e4d942b6ad47970cddd74208c4aabf686a9ec4e8e4aad55addee4ce"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "383bdd4d0243d483c6958023ddb33dca535acc5f",
+    "sha": "388981a84dd1430ea53ba3caeae7ef888e523972",
     "kind": "round",
-    "round_id": "WI-15-0011"
+    "round_id": "WI-18-0004"
   },
   "completion": {
     "goal_complete": false,
