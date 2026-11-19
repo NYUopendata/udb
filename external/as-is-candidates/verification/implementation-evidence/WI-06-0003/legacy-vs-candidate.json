@@ -1,0 +1,318 @@
+{
+  "legacy_source": {
+    "snapshot_path": "external/as-is-candidates/verification/read-only/snapshot.json",
+    "sha256": "abe7997cb5e9a3b9105fea15d2d1a0842da92cbc81ac9d29f76f78c5f2603da0",
+    "captured_at": "2026-11-17T21:15:22.142041+00:00",
+    "database": null
+  },
+  "candidate_source": {
+    "inventory_path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/schema-inventory.json",
+    "sha256": "21d1b86c297e2a09f9001c9d2eb6e8a4ec8ebf40a756229a8cbd23e128514331",
+    "source_head": "aee950797655041d972bb3ed7d140bcdfe513124"
+  },
+  "physical_comparison": {
+    "legacy_tables_in_snapshot": 29,
+    "candidate_tables": 25,
+    "identical_table_names": []
+  },
+  "legacy_focus_tables": [
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_FORM",
+      "columns": 12,
+      "column_names": [
+        "RPT_SEQ",
+        "QA_OPENDATA_STAT_KEY",
+        "QA_OPENDATA_STAT_SERIAL_KEY",
+        "PERIOD_KEY",
+        "SECTION",
+        "FORM_KEY",
+        "CHECK_STATUS",
+        "COMMENT",
+        "ACTIVE",
+        "TRX_DATE",
+        "TRX_USER_KEY",
+        "TRX_USER_SERIAL_KEY"
+      ],
+      "unique_keys": [
+        {
+          "name": "PK_QA_OPENDATA_STAT_AUDIT_FORM",
+          "columns": [
+            "RPT_SEQ"
+          ]
+        },
+        {
+          "name": "UK_QA_OPENDATA_STAT_AUDIT_FORM",
+          "columns": [
+            "PERIOD_KEY",
+            "SECTION",
+            "FORM_KEY",
+            "CHECK_STATUS"
+          ]
+        }
+      ],
+      "estimated_rows": 886
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_RESULT",
+      "columns": 11,
+      "column_names": [
+        "RPT_SEQ",
+        "AUDIT_RESULT_KEY",
+        "AUDIT_RESULT_SERIAL_KEY",
+        "QA_OPENDATA_STAT_KEY",
+        "ERROR_ID",
+        "COMMENT",
+        "ACTIVE",
+        "TRX_DATE",
+        "TRX_USER_KEY",
+        "TRX_USER_SERIAL_KEY",
+        "UNIVERSITY_KEY"
+      ],
+      "unique_keys": [
+        {
+          "name": "PK_QA_OPENDATA_STAT_AUDIT_RESULT",
+          "columns": [
+            "RPT_SEQ"
+          ]
+        },
+        {
+          "name": "UK_QA_OPENDATA_STAT_AUDIT_RESULT",
+          "columns": [
+            "AUDIT_RESULT_KEY",
+            "AUDIT_RESULT_SERIAL_KEY",
+            "QA_OPENDATA_STAT_KEY",
+            "ERROR_ID"
+          ]
+        }
+      ],
+      "estimated_rows": 69230
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_SIGNATURE",
+      "columns": 13,
+      "column_names": [
+        "RPT_SEQ",
+        "AUDIT_SIGNATURE_KEY",
+        "AUDIT_SIGNATURE_SERIAL_KEY",
+        "PERIOD_KEY",
+        "UNIVERSITY_KEY",
+        "HAVE_FILE",
+        "COMMENT",
+        "ACTIVE",
+        "TRX_DATE",
+        "TRX_USER_KEY",
+        "TRX_USER_SERIAL_KEY",
+        "SECTION",
+        "ENTITY_STATUS"
+      ],
+      "unique_keys": [
+        {
+          "name": "PK_QA_OPENDATA_STAT_AUDIT_SIGNATURE",
+          "columns": [
+            "RPT_SEQ"
+          ]
+        },
+        {
+          "name": "UK_QA_OPENDATA_STAT_AUDIT_SIGNATURE",
+          "columns": [
+            "PERIOD_KEY",
+            "UNIVERSITY_KEY",
+            "SECTION"
+          ]
+        }
+      ],
+      "estimated_rows": 1251
+    },
+    {
+      "table": "QA_OPENDATA_STAT_AUDIT_NOTIFY",
+      "columns": 13,
+      "column_names": [
+        "RPT_SEQ",
+        "AUDIT_NOTIFY_KEY",
+        "AUDIT_NOTIFY_SERIAL_KEY",
+        "PERIOD_KEY",
+        "SECTION",
+        "UNIVERSTIY_KEY",
+        "ITEM_TYPE",
+        "NOTIFY_COUNT",
+        "COMMENT",
+        "ACTIVE",
+        "TRX_DATE",
+        "TRX_USER_KEY",
+        "TRX_USER_SERIAL_KEY"
+      ],
+      "unique_keys": [
+        {
+          "name": "PK_QA_OPENDATA_STAT_AUDIT_NOTIFY",
+          "columns": [
+            "RPT_SEQ"
+          ]
+        },
+        {
+          "name": "UK_QA_OPENDATA_STAT_AUDIT_NOTIFY",
+          "columns": [
+            "PERIOD_KEY",
+            "SECTION",
+            "UNIVERSTIY_KEY",
+            "ITEM_TYPE"
+          ]
+        }
+      ],
+      "estimated_rows": 264
+    },
+    {
+      "table": "SYS_B_FILE",
+      "columns": 12,
+      "column_names": [
+        "RPT_SEQ",
+        "FILE_KEY",
+        "FILE_SERIAL_KEY",
+        "DATA_KEY",
+        "FILE_ID",
+        "FILE_NAME",
+        "FILE_PATH",
+        "FILE_SIZE",
+        "ACTIVE",
+        "TRX_DATE",
+        "TRX_USER_KEY",
+        "TRX_USER_SERIAL_KEY"
+      ],
+      "unique_keys": [
+        {
+          "name": "PK_SYS_B_FILE",
+          "columns": [
+            "RPT_SEQ"
+          ]
+        },
+        {
+          "name": "UK_SYS_B_FILE",
+          "columns": [
+            "DATA_KEY",
+            "FILE_ID",
+            "FILE_NAME",
+            "FILE_PATH"
+          ]
+        }
+      ],
+      "estimated_rows": 1297
+    },
+    {
+      "table": "SYS_B_PERIOD",
+      "columns": 9,
+      "column_names": [
+        "PERIOD_KEY",
+        "PERIOD_SERIAL_KEY",
+        "YEAR",
+        "SEMESTER",
+        "ACTIVE",
+        "TRX_DATE",
+        "TRX_USER_KEY",
+        "TRX_USER_SERIAL_KEY",
+        "RPT_SEQ"
+      ],
+      "unique_keys": [
+        {
+          "name": "PK_SYS_B_PERIOD",
+          "columns": [
+            "RPT_SEQ"
+          ]
+        },
+        {
+          "name": "UK_SYS_B_PERIOD",
+          "columns": [
+            "PERIOD_KEY",
+            "PERIOD_SERIAL_KEY",
+            "YEAR",
+            "SEMESTER"
+          ]
+        }
+      ],
+      "estimated_rows": 35
+    },
+    {
+      "table": "SBRD_UNIVERSITY_MTL",
+      "columns": 16,
+      "column_names": [
+        "RPT_SEQ",
+        "UNIVERSITY_KEY",
+        "UNIVERSITY_SERIAL_KEY",
+        "STAT_UNIVERSITY_ID",
+        "EXTERNAL_UNIVERSITY_ID",
+        "UNIVERSITY_GROUP_KEY",
+        "UNIVERSITY_CHT_NAME",
+        "UNIVERSITY_ENG_NAME",
+        "BUILD_TYPE",
+        "UNIVERSITY_TYPE",
+        "UNIVERSITY_STATE",
+        "UNIVERSITY_VERSION",
+        "ACTIVE",
+        "TRX_DATE",
+        "TRX_USER_KEY",
+        "TRX_USER_SERIAL_KEY"
+      ],
+      "unique_keys": [
+        {
+          "name": "PK_SBRD_UNIVERSITY_MTL",
+          "columns": [
+            "RPT_SEQ"
+          ]
+        },
+        {
+          "name": "UK_SBRD_UNIVERSITY_MTL",
+          "columns": [
+            "UNIVERSITY_KEY"
+          ]
+        }
+      ],
+      "estimated_rows": 196
+    }
+  ],
+  "data_profiles_as_of_capture": {
+    "QA_OPENDATA_STAT_AUDIT_FORM/active_key_duplicates": [
+      {
+        "duplicate_groups": 2,
+        "excess_rows": 2
+      }
+    ],
+    "QA_OPENDATA_STAT_AUDIT_RESULT/active_key_duplicates": [
+      {
+        "duplicate_groups": 893,
+        "excess_rows": 2423
+      }
+    ],
+    "QA_OPENDATA_STAT_AUDIT_SIGNATURE/active_key_duplicates": [
+      {
+        "duplicate_groups": 0,
+        "excess_rows": 0
+      }
+    ],
+    "QA_OPENDATA_STAT_AUDIT_NOTIFY/active_key_duplicates": [
+      {
+        "duplicate_groups": 0,
+        "excess_rows": 0
+      }
+    ],
+    "active_results_missing_form": [
+      {
+        "row_count": 10
+      }
+    ],
+    "active_results_missing_school": [
+      {
+        "row_count": 2218
+      }
+    ],
+    "active_signature_claiming_file_without_metadata": [
+      {
+        "row_count": 9
+      }
+    ]
+  },
+  "scan_scope": "ReportVerification domain and service only; raw scanner has false positives, use known catalog table names for comparison",
+  "excluded_controllers": [
+    "QcTeacherExpertiseController",
+    "QcTExpertiseErrorController",
+    "QcPublishedController",
+    "QcPublishedErrorController"
+  ]
+}

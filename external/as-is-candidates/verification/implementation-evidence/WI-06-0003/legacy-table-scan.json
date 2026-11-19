@@ -1,0 +1,709 @@
+{
+  "tables_in_code": {
+    "NOTIFY": {
+      "references": [
+        {
+          "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditNotifyService.cs",
+          "line": 44,
+          "pattern": "raw_sql"
+        }
+      ],
+      "ref_count": 1,
+      "patterns": [
+        "raw_sql"
+      ],
+      "projects": [
+        "IP_Web.Service.ReportVerification"
+      ]
+    },
+    "QAFORM": {
+      "references": [
+        {
+          "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+          "line": 42,
+          "pattern": "raw_sql"
+        }
+      ],
+      "ref_count": 1,
+      "patterns": [
+        "raw_sql"
+      ],
+      "projects": [
+        "IP_Web.Service.ReportVerification"
+      ]
+    },
+    "QASIGNATURE": {
+      "references": [
+        {
+          "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+          "line": 45,
+          "pattern": "raw_sql"
+        }
+      ],
+      "ref_count": 1,
+      "patterns": [
+        "raw_sql"
+      ],
+      "projects": [
+        "IP_Web.Service.ReportVerification"
+      ]
+    },
+    "QA_OPENDATA_STAT_AUDIT_FORM": {
+      "references": [
+        {
+          "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditForm.cs",
+          "line": 15,
+          "pattern": "repository_generic"
+        },
+        {
+          "file": "IP_Web.Domain.ReportVerification/Interface/IQaOpenDataStatAuditForm.cs",
+          "line": 11,
+          "pattern": "repository_generic"
+        },
+        {
+          "file": "IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs",
+          "line": 19,
+          "pattern": "service_base"
+        },
+        {
+          "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+          "line": 42,
+          "pattern": "linq_from_in"
+        }
+      ],
+      "ref_count": 4,
+      "patterns": [
+        "linq_from_in",
+        "repository_generic",
+        "service_base"
+      ],
+      "projects": [
+        "IP_Web.Domain.ReportVerification",
+        "IP_Web.Service.ReportVerification"
+      ]
+    },
+    "QA_OPENDATA_STAT_AUDIT_FORM_LOG": {
+      "references": [
+        {
+          "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditForm.cs",
+          "line": 48,
+          "pattern": "repository_generic"
+        },
+        {
+          "file": "IP_Web.Domain.ReportVerification/Interface/IQaOpenDataStatAuditForm.cs",
+          "line": 15,
+          "pattern": "repository_generic"
+        }
+      ],
+      "ref_count": 2,
+      "patterns": [
+        "repository_generic"
+      ],
+      "projects": [
+        "IP_Web.Domain.ReportVerification"
+      ]
+    },
+    "QA_OPENDATA_STAT_AUDIT_NOTIFY": {
+      "references": [
+        {
+          "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditNotify.cs",
+          "line": 15,
+          "pattern": "repository_generic"
+        },
+        {
+          "file": "IP_Web.Domain.ReportVerification/Interface/IQaOpenDataStatAuditNotify.cs",
+          "line": 11,
+          "pattern": "repository_generic"
+        },
+        {
+          "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditNotifyService.cs",
+          "line": 44,
+          "pattern": "linq_from_in"
+        }
+      ],
+      "ref_count": 3,
+      "patterns": [
+        "linq_from_in",
+        "repository_generic"
+      ],
+      "projects": [
+        "IP_Web.Domain.ReportVerification",
+        "IP_Web.Service.ReportVerification"
+      ]
+    },
+    "QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG": {
+      "references": [
+        {
+          "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditNotify.cs",
+          "line": 36,
+          "pattern": "repository_generic"
+        },
+        {
+          "file": "IP_Web.Domain.ReportVerification/Interface/IQaOpenDataStatAuditNotify.cs",
+          "line": 15,
+          "pattern": "repository_generic"
+        }
+      ],
+      "ref_count": 2,
+      "patterns": [
+        "repository_generic"
+      ],
+      "projects": [
+        "IP_Web.Domain.ReportVerification"
+      ]
+    },
+    "QA_OPENDATA_STAT_AUDIT_RESULT": {
+      "references": [
+        {
+          "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditResult.cs",
+          "line": 15,
+          "pattern": "repository_generic"
+        },
+        {
+          "file": "IP_Web.Domain.ReportVerification/Interface/IQaOpenDataStatAuditResult.cs",
+          "line": 11,
+          "pattern": "repository_generic"
+        },
+        {
+          "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditResultService.cs",
+          "line": 20,
+          "pattern": "service_base"
+        },
+        {
+          "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditResultService.cs",
+          "line": 39,
+          "pattern": "linq_from_in"
+        }
+      ],
+      "ref_count": 4,
+      "patterns": [
+        "linq_from_in",
+        "repository_generic",
+        "service_base"
+      ],
+      "projects": [
+        "IP_Web.Domain.ReportVerification",
+        "IP_Web.Service.ReportVerification"
+      ]
+    },
+    "QA_OPENDATA_STAT_AUDIT_RESULT_LOG": {
+      "references": [
+        {
+          "file": "IP_Web.Domain.ReportVerification/QaOpenDataStatAuditResult.cs",
+          "line": 48,
+          "pattern": "repository_generic"
+        },
+        {
+          "file": "IP_Web.Domain.ReportVerification/Interface/IQaOpenDataStatAuditResult.cs",
+          "line": 15,
+          "pattern": "repository_generic"
+        }
+      ],
+      "ref_count": 2,
+      "patterns": [
+        "repository_generic"
+      ],
+      "projects": [
+        "IP_Web.Domain.ReportVerification"
+      ]
+    },
+    "QA_OPENDATA_STAT_AUDIT_SIGNATURE": {
+      "references": [
+        {
+          "file": "IP_Web.Domain.ReportVerification/QaOpendataStatAuditSignature.cs",
+          "line": 16,
+          "pattern": "repository_generic"
+        },
+        {
+          "file": "IP_Web.Domain.ReportVerification/Interface/IQaOpendataStatAuditSignature.cs",
+          "line": 12,
+          "pattern": "repository_generic"
+        },
+        {
+          "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+          "line": 19,
+          "pattern": "service_base"
+        },
+        {
+          "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+          "line": 45,
+          "pattern": "linq_from_in"
+        }
+      ],
+      "ref_count": 4,
+      "patterns": [
+        "linq_from_in",
+        "repository_generic",
+        "service_base"
+      ],
+      "projects": [
+        "IP_Web.Domain.ReportVerification",
+        "IP_Web.Service.ReportVerification"
+      ]
+    },
+    "QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG": {
+      "references": [
+        {
+          "file": "IP_Web.Domain.ReportVerification/QaOpendataStatAuditSignature.cs",
+          "line": 58,
+          "pattern": "repository_generic"
+        },
+        {
+          "file": "IP_Web.Domain.ReportVerification/Interface/IQaOpendataStatAuditSignature.cs",
+          "line": 17,
+          "pattern": "repository_generic"
+        }
+      ],
+      "ref_count": 2,
+      "patterns": [
+        "repository_generic"
+      ],
+      "projects": [
+        "IP_Web.Domain.ReportVerification"
+      ]
+    },
+    "QA_OPENDATA_STAT_FORM_CURRENT_STATUS": {
+      "references": [
+        {
+          "file": "IP_Web.Domain.ReportVerification/QaOpenDataCurrentStatus.cs",
+          "line": 15,
+          "pattern": "repository_generic"
+        },
+        {
+          "file": "IP_Web.Domain.ReportVerification/Interface/IQaOpenDataCurrentStatus.cs",
+          "line": 11,
+          "pattern": "repository_generic"
+        },
+        {
+          "file": "IP_Web.Service.ReportVerification/QaOpenDataCurrentStatusService.cs",
+          "line": 25,
+          "pattern": "service_base"
+        }
+      ],
+      "ref_count": 3,
+      "patterns": [
+        "repository_generic",
+        "service_base"
+      ],
+      "projects": [
+        "IP_Web.Domain.ReportVerification",
+        "IP_Web.Service.ReportVerification"
+      ]
+    },
+    "QCT": {
+      "references": [
+        {
+          "file": "IP_Web.Service.ReportVerification/QcTeacherExpertiseService.cs",
+          "line": 53,
+          "pattern": "raw_sql"
+        }
+      ],
+      "ref_count": 1,
+      "patterns": [
+        "raw_sql"
+      ],
+      "projects": [
+        "IP_Web.Service.ReportVerification"
+      ]
+    },
+    "QCTERROR": {
+      "references": [
+        {
+          "file": "IP_Web.Service.ReportVerification/QcTExpertiseErrorService.cs",
+          "line": 43,
+          "pattern": "raw_sql"
+        },
+        {
+          "file": "IP_Web.Service.ReportVerification/QcTExpertiseErrorService.cs",
+          "line": 75,
+          "pattern": "raw_sql"
+        }
+      ],
+      "ref_count": 2,
+      "patterns": [
+        "raw_sql"
+      ],
+      "projects": [
+        "IP_Web.Service.ReportVerification"
+      ]
+    },
+    "QCT_EXPERTISE_ERROR": {
+      "references": [
+        {
+          "file": "IP_Web.Domain.ReportVerification/QcTExpertiseError.cs",
+          "line": 15,
+          "pattern": "repository_generic"
+        },
+        {
+          "file": "IP_Web.Domain.ReportVerification/Interface/IQcTExpertiseError.cs",
+          "line": 11,
+          "pattern": "repository_generic"
+        },
+        {
+          "file": "IP_Web.Service.ReportVerification/QcTExpertiseErrorService.cs",
+          "line": 20,
+          "pattern": "service_base"
+        },
+        {
+          "file": "IP_Web.Service.ReportVerification/QcTExpertiseErrorService.cs",
+          "line": 43,
+          "pattern": "linq_from_in"
+        }
+      ],
+      "ref_count": 4,
+      "patterns": [
+        "linq_from_in",
+        "repository_generic",
+        "service_base"
+      ],
+      "projects": [
+        "IP_Web.Domain.ReportVerification",
+        "IP_Web.Service.ReportVerification"
+      ]
+    },
+    "QCT_EXPERTISE_ERROR_LOG": {
+      "references": [
+        {
+          "file": "IP_Web.Domain.ReportVerification/QcTExpertiseError.cs",
+          "line": 48,
+          "pattern": "repository_generic"
+        },
+        {
+          "file": "IP_Web.Domain.ReportVerification/Interface/IQcTExpertiseError.cs",
+          "line": 15,
+          "pattern": "repository_generic"
+        }
+      ],
+      "ref_count": 2,
+      "patterns": [
+        "repository_generic"
+      ],
+      "projects": [
+        "IP_Web.Domain.ReportVerification"
+      ]
+    },
+    "QC_TEACHER_EXPERTISE": {
+      "references": [
+        {
+          "file": "IP_Web.Domain.ReportVerification/QcTeacherExpertise.cs",
+          "line": 14,
+          "pattern": "repository_generic"
+        },
+        {
+          "file": "IP_Web.Domain.ReportVerification/Interface/IQcTeacherExpertise.cs",
+          "line": 11,
+          "pattern": "repository_generic"
+        },
+        {
+          "file": "IP_Web.Service.ReportVerification/QcTeacherExpertiseService.cs",
+          "line": 19,
+          "pattern": "service_base"
+        },
+        {
+          "file": "IP_Web.Service.ReportVerification/QcTeacherExpertiseService.cs",
+          "line": 53,
+          "pattern": "linq_from_in"
+        }
+      ],
+      "ref_count": 4,
+      "patterns": [
+        "linq_from_in",
+        "repository_generic",
+        "service_base"
+      ],
+      "projects": [
+        "IP_Web.Domain.ReportVerification",
+        "IP_Web.Service.ReportVerification"
+      ]
+    },
+    "QC_TEACHER_EXPERTISE_LOG": {
+      "references": [
+        {
+          "file": "IP_Web.Domain.ReportVerification/QcTeacherExpertise.cs",
+          "line": 47,
+          "pattern": "repository_generic"
+        },
+        {
+          "file": "IP_Web.Domain.ReportVerification/Interface/IQcTeacherExpertise.cs",
+          "line": 15,
+          "pattern": "repository_generic"
+        }
+      ],
+      "ref_count": 2,
+      "patterns": [
+        "repository_generic"
+      ],
+      "projects": [
+        "IP_Web.Domain.ReportVerification"
+      ]
+    },
+    "SBRD_UNIVERSITY_MTL": {
+      "references": [
+        {
+          "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditNotifyService.cs",
+          "line": 46,
+          "pattern": "linq_from_in"
+        },
+        {
+          "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+          "line": 47,
+          "pattern": "linq_from_in"
+        },
+        {
+          "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+          "line": 48,
+          "pattern": "linq_from_in"
+        }
+      ],
+      "ref_count": 3,
+      "patterns": [
+        "linq_from_in"
+      ],
+      "projects": [
+        "IP_Web.Service.ReportVerification"
+      ]
+    },
+    "SBR_IMPORT_ERROR": {
+      "references": [
+        {
+          "file": "IP_Web.Domain.ReportVerification/ReportImportError.cs",
+          "line": 15,
+          "pattern": "repository_generic"
+        },
+        {
+          "file": "IP_Web.Domain.ReportVerification/Interface/IReportImportError.cs",
+          "line": 11,
+          "pattern": "repository_generic"
+        },
+        {
+          "file": "IP_Web.Service.ReportVerification/ReportImportErrorService.cs",
+          "line": 11,
+          "pattern": "service_base"
+        }
+      ],
+      "ref_count": 3,
+      "patterns": [
+        "repository_generic",
+        "service_base"
+      ],
+      "projects": [
+        "IP_Web.Domain.ReportVerification",
+        "IP_Web.Service.ReportVerification"
+      ]
+    },
+    "SBR_IMPORT_ERROR_LOG": {
+      "references": [
+        {
+          "file": "IP_Web.Domain.ReportVerification/ReportImportError.cs",
+          "line": 48,
+          "pattern": "repository_generic"
+        },
+        {
+          "file": "IP_Web.Domain.ReportVerification/Interface/IReportImportError.cs",
+          "line": 16,
+          "pattern": "repository_generic"
+        }
+      ],
+      "ref_count": 2,
+      "patterns": [
+        "repository_generic"
+      ],
+      "projects": [
+        "IP_Web.Domain.ReportVerification"
+      ]
+    },
+    "SQCM_UNIVERSITY": {
+      "references": [
+        {
+          "file": "IP_Web.Service.ReportVerification/QcTeacherExpertiseService.cs",
+          "line": 57,
+          "pattern": "linq_from_in"
+        }
+      ],
+      "ref_count": 1,
+      "patterns": [
+        "linq_from_in"
+      ],
+      "projects": [
+        "IP_Web.Service.ReportVerification"
+      ]
+    },
+    "SSYS_COMBOBOX_LIST": {
+      "references": [
+        {
+          "file": "IP_Web.Service.ReportVerification/QcTExpertiseErrorService.cs",
+          "line": 44,
+          "pattern": "linq_from_in"
+        },
+        {
+          "file": "IP_Web.Service.ReportVerification/QcTExpertiseErrorService.cs",
+          "line": 45,
+          "pattern": "linq_from_in"
+        },
+        {
+          "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditResultService.cs",
+          "line": 40,
+          "pattern": "linq_from_in"
+        }
+      ],
+      "ref_count": 3,
+      "patterns": [
+        "linq_from_in"
+      ],
+      "projects": [
+        "IP_Web.Service.ReportVerification"
+      ]
+    },
+    "SWIP_ENTITY": {
+      "references": [
+        {
+          "file": "IP_Web.Service.ReportVerification/QcTeacherExpertiseService.cs",
+          "line": 58,
+          "pattern": "linq_from_in"
+        }
+      ],
+      "ref_count": 1,
+      "patterns": [
+        "linq_from_in"
+      ],
+      "projects": [
+        "IP_Web.Service.ReportVerification"
+      ]
+    },
+    "SYS_B_PERIOD": {
+      "references": [
+        {
+          "file": "IP_Web.Service.ReportVerification/QcTeacherExpertiseService.cs",
+          "line": 54,
+          "pattern": "linq_from_in"
+        },
+        {
+          "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditNotifyService.cs",
+          "line": 45,
+          "pattern": "linq_from_in"
+        },
+        {
+          "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+          "line": 43,
+          "pattern": "linq_from_in"
+        },
+        {
+          "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+          "line": 49,
+          "pattern": "linq_from_in"
+        }
+      ],
+      "ref_count": 4,
+      "patterns": [
+        "linq_from_in"
+      ],
+      "projects": [
+        "IP_Web.Service.ReportVerification"
+      ]
+    },
+    "SYS_B_TEACHER": {
+      "references": [
+        {
+          "file": "IP_Web.Service.ReportVerification/QcTeacherExpertiseService.cs",
+          "line": 56,
+          "pattern": "linq_from_in"
+        }
+      ],
+      "ref_count": 1,
+      "patterns": [
+        "linq_from_in"
+      ],
+      "projects": [
+        "IP_Web.Service.ReportVerification"
+      ]
+    },
+    "SYS_B_UNIVERSITY": {
+      "references": [
+        {
+          "file": "IP_Web.Service.ReportVerification/QcTeacherExpertiseService.cs",
+          "line": 55,
+          "pattern": "linq_from_in"
+        },
+        {
+          "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+          "line": 46,
+          "pattern": "linq_from_in"
+        }
+      ],
+      "ref_count": 2,
+      "patterns": [
+        "linq_from_in"
+      ],
+      "projects": [
+        "IP_Web.Service.ReportVerification"
+      ]
+    },
+    "SYS_B_USER": {
+      "references": [
+        {
+          "file": "IP_Web.Service.ReportVerification/QcTExpertiseErrorService.cs",
+          "line": 46,
+          "pattern": "linq_from_in"
+        },
+        {
+          "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditResultService.cs",
+          "line": 41,
+          "pattern": "linq_from_in"
+        }
+      ],
+      "ref_count": 2,
+      "patterns": [
+        "linq_from_in"
+      ],
+      "projects": [
+        "IP_Web.Service.ReportVerification"
+      ]
+    },
+    "UNIVERSITYLIST": {
+      "references": [
+        {
+          "file": "IP_Web.Service.ReportVerification/QaOpenDataStatAuditNotifyService.cs",
+          "line": 46,
+          "pattern": "raw_sql"
+        }
+      ],
+      "ref_count": 1,
+      "patterns": [
+        "raw_sql"
+      ],
+      "projects": [
+        "IP_Web.Service.ReportVerification"
+      ]
+    },
+    "UNIVERSITYMTL": {
+      "references": [
+        {
+          "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+          "line": 47,
+          "pattern": "raw_sql"
+        },
+        {
+          "file": "IP_Web.Service.ReportVerification/QaOpendataStatAuditSignatureService.cs",
+          "line": 48,
+          "pattern": "raw_sql"
+        }
+      ],
+      "ref_count": 2,
+      "patterns": [
+        "raw_sql"
+      ],
+      "projects": [
+        "IP_Web.Service.ReportVerification"
+      ]
+    }
+  },
+  "scan_metadata": {
+    "projects_scanned": [
+      "IP_Web.Domain.ReportVerification",
+      "IP_Web.Service.ReportVerification"
+    ],
+    "files_scanned": 48,
+    "tables_found": 30,
+    "timestamp": "2026-11-19T14:49:28"
+  }
+}

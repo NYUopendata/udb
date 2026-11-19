@@ -1,0 +1,139 @@
+{
+  "source_head": "aee950797655041d972bb3ed7d140bcdfe513124",
+  "database": "VerificationMigration (isolated container)",
+  "migration_scripts": [
+    {
+      "name": "001-first-stage.sql",
+      "sha256": "d013912274c60970074c3422b9075f165892e958ae9d203b78e0184a3830e88f"
+    },
+    {
+      "name": "002-period-and-config.sql",
+      "sha256": "5de25b23934e9d3068005c9352738c0e3836927c865ed2b2f428e665b928d4e1"
+    },
+    {
+      "name": "003-config-creation-metadata.sql",
+      "sha256": "bbb46ae6161cad78c221b71eba9375d7fb459586278398d4eef6b4b4f50e25ae"
+    },
+    {
+      "name": "004-stage-creation-metadata.sql",
+      "sha256": "e990d28c8912e4bee78a5887f9d1f12aa0654bd5cd2631cfe4203c785a01bc78"
+    },
+    {
+      "name": "005-school-progress-evidence.sql",
+      "sha256": "361ce656a13e73a81ac851a1b6e87118405df73f1b26c8faf8d46ffbf713d801"
+    },
+    {
+      "name": "006-period-school-roster.sql",
+      "sha256": "7cdac94c77ea38fb46f6205267358fd8af5ee4b79db9c8f129eb52efc41f2fd4"
+    },
+    {
+      "name": "007-config-update-metadata.sql",
+      "sha256": "e6e066bc86c013c9ff0205733b381cc34a9af5fba9d537b18056f09a5992cfcb"
+    },
+    {
+      "name": "008-school-submission-history.sql",
+      "sha256": "f55ee80067acba43e48b709ecf6e7054101bc4d2cd74cdddb6eaad8eb1bd902a"
+    },
+    {
+      "name": "009-batch-respond-journal.sql",
+      "sha256": "33f37e5a2c1c39c07c6869453b17d7801ed1bb19e000887de3680e7a64a1d9f8"
+    },
+    {
+      "name": "010-signature-upload-attempt.sql",
+      "sha256": "300f1aea274c4e1a115049bdf27c9352bbc0b6e7479677d62e5b09da9cf18f2f"
+    },
+    {
+      "name": "011-signature-submission.sql",
+      "sha256": "2e40e1f786b5ef25169a2dd8f5ccd54a92a76e02bd6e7da8c00fe6935767d86a"
+    },
+    {
+      "name": "012-unlock-grant.sql",
+      "sha256": "2d34a9ec82294b6c83d94f4b2a9e8b5063bd562eed49a088e89205c755269d32"
+    },
+    {
+      "name": "013-source-change-receipt.sql",
+      "sha256": "a5ec5c9c6668701fbfeb6bbd1d40915193206f03fa7d8f4263d273ccecd8736a"
+    },
+    {
+      "name": "014-reminder-journal.sql",
+      "sha256": "d8165ce2302f9b0b509bdbc3b41c8e62e4a2a5aaa08ee7ff003fec42cd87db44"
+    },
+    {
+      "name": "015-signature-replacement.sql",
+      "sha256": "37d3b8ef9ffcf0011dd3e7998f5e2b3eee549093e28e5874fd8f58a6fb84dedd"
+    },
+    {
+      "name": "016-signature-attachment-deletion.sql",
+      "sha256": "3ed329ec46b020104cc9b1a6a5e20380120880e92987eb760fc6b12d39d979d4"
+    },
+    {
+      "name": "017-reminder-provider-trace.sql",
+      "sha256": "22b3702b3fdfa25494612263bc4e397bbc403cfa382352b14e2f481acfe654fa"
+    },
+    {
+      "name": "018-school-applicability-change.sql",
+      "sha256": "6dbff813fa4372651dc613cbe7f0692435c4f4ef7090302d1a086736396e4a18"
+    }
+  ],
+  "ledger": {
+    "rows": 18,
+    "minimum_version": 1,
+    "maximum_version": 18
+  },
+  "table_count": 25,
+  "migration_tables": [
+    "AuditEvent",
+    "BatchRespondItem",
+    "BatchRespondOperation",
+    "CheckResponseHistory",
+    "IdempotencyRecord",
+    "PeriodSchoolRoster",
+    "PeriodSchoolRosterMember",
+    "PeriodSchoolRosterRevision",
+    "ReminderAttempt",
+    "ReminderRequest",
+    "ReportCheck",
+    "ReportConfig",
+    "SchemaMigration",
+    "SchoolApplicabilityChange",
+    "SchoolApplicabilityMember",
+    "SchoolApplicabilityRevision",
+    "SchoolSignatureEvidence",
+    "SchoolVerification",
+    "SignatureAttachmentDeletion",
+    "SignatureSubmission",
+    "SignatureUploadAttempt",
+    "SourceChangePair",
+    "SourceChangeReceipt",
+    "UnlockGrant",
+    "VerificationStage"
+  ],
+  "container_tables": [
+    "AuditEvent",
+    "BatchRespondItem",
+    "BatchRespondOperation",
+    "CheckResponseHistory",
+    "IdempotencyRecord",
+    "PeriodSchoolRoster",
+    "PeriodSchoolRosterMember",
+    "PeriodSchoolRosterRevision",
+    "ReminderAttempt",
+    "ReminderRequest",
+    "ReportCheck",
+    "ReportConfig",
+    "SchemaMigration",
+    "SchoolApplicabilityChange",
+    "SchoolApplicabilityMember",
+    "SchoolApplicabilityRevision",
+    "SchoolSignatureEvidence",
+    "SchoolVerification",
+    "SignatureAttachmentDeletion",
+    "SignatureSubmission",
+    "SignatureUploadAttempt",
+    "SourceChangePair",
+    "SourceChangeReceipt",
+    "UnlockGrant",
+    "VerificationStage"
+  ],
+  "match": true
+}

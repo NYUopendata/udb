@@ -1,15 +1,15 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 130,
+  "state_revision": 131,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T06:46:07.550702+00:00",
+  "updated_at": "2026-11-19T06:56:45.228789+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
   "specification": {
     "plan_path": "external/as-is-candidates/verification/work-items/items.json",
     "plan_status": "candidate/pending-review",
-    "decision_revision": "M01-M20+SIGNATURE-REPLACEMENT-20261119+PHYSICAL-DELETE-APPLICABILITY-READD-20261119+Q05-HISTORY-READ-RETENTION-20261119",
+    "decision_revision": "M01-M20+SIGNATURE-REPLACEMENT-20261119+PHYSICAL-DELETE-APPLICABILITY-READD-20261119+Q05-HISTORY-READ-RETENTION-20261119+LEGACY-TABLE-REUSE-20261119",
     "rules_count": 18,
     "acceptance_case_count": 32,
     "work_item_count": 23,
@@ -37,7 +37,7 @@
       },
       {
         "path": "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
-        "sha256": "06d42ed655a12c92790e5a4083a298b6fa6fc39ec7695f1c6b9b418f8cc24ba5"
+        "sha256": "a8e4daed60edc23d4acd289fbcd4d596d708feb88d61be0c0b9910419ed997df"
       },
       {
         "path": "external/as-is-candidates/verification/review/05-review-decisions.md",
@@ -1118,6 +1118,30 @@
           "WI-18",
           "WI-19"
         ]
+      },
+      {
+        "round_id": "WI-06-0003",
+        "recorded_at": "2026-11-19T06:56:45.228789+00:00",
+        "path": "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
+        "previous_sha256": "06d42ed655a12c92790e5a4083a298b6fa6fc39ec7695f1c6b9b418f8cc24ba5",
+        "sha256": "a8e4daed60edc23d4acd289fbcd4d596d708feb88d61be0c0b9910419ed997df",
+        "user_statement": "跟現在legacy表的結構差多少，我希望是沿用舊表，然後增加新表增強完善",
+        "reason": "將實體持久化方向改為legacy主表優先、增強表補足；現行25表隔離原型不能作正式schema驗收。",
+        "impact": "不更動M01-M20、18條BR、32項AC及work item依賴；WI-06與依賴持久化的正式驗收須重新證明舊表加增強表的交易與相容性。",
+        "affected_items": [
+          "WI-06",
+          "WI-07",
+          "WI-08",
+          "WI-09",
+          "WI-11",
+          "WI-12",
+          "WI-13",
+          "WI-14",
+          "WI-15",
+          "WI-17",
+          "WI-18",
+          "WI-21"
+        ]
       }
     ]
   },
@@ -1198,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-18-0024",
-    "active_work_item_id": "WI-18",
+    "active_round_id": "WI-06-0003",
+    "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "RECONCILE_SCHEMA_CONTRACT",
+      "kind": "DESIGN_LEGACY_FIRST_PERSISTENCE",
       "target": "WI-06",
-      "description": "對帳已提交18版migration及25張verification表，修正早期persistence.md的v6/14表描述，明確區分隔離新schema與現行唯讀資料庫。"
+      "description": "以容器可寫舊表結構＋增強表建立逐操作鍵映射與同交易方案；先核對FORM/RESULT/SIGNATURE/NOTIFY/FILE寫入、相容查詢及目前原型表的合併/退役。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -1890,6 +1914,44 @@
         "src/verification/contracts/effective-grant-source-audit.md",
         "external/as-is-candidates/verification/implementation-evidence/WI-05-0003/README.md"
       ]
+    },
+    {
+      "id": "WI06-LEGACY-TABLE-REUSE-01",
+      "status": "OPEN",
+      "affects": [
+        "WI-06",
+        "WI-07",
+        "WI-08",
+        "WI-09",
+        "WI-11",
+        "WI-12",
+        "WI-13",
+        "WI-14",
+        "WI-15",
+        "WI-17",
+        "WI-18",
+        "WI-21"
+      ],
+      "source_refs": [
+        "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/README.md"
+      ],
+      "category": "DESIGN_AND_ACCEPTANCE_GATE",
+      "can_investigate_autonomously": true,
+      "description": "目前隔離原型使用25張全新verification表，未沿用legacy主表；與使用者指定的舊表優先方向不符。",
+      "required_resolution": "在容器以legacy表＋增強表完成鍵映射、逐操作同交易與相容查詢及回退驗證；正式目標由DBA/業務獨立複核，現行DB保持唯讀直到另行放行。",
+      "owner_roles": [
+        "API開發",
+        "DBA",
+        "業務資料負責人",
+        "QA"
+      ],
+      "observed_rounds": [
+        "WI-06-0003"
+      ],
+      "evidence_refs": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/README.md"
+      ]
     }
   ],
   "work_items": [
@@ -2128,14 +2190,15 @@
     },
     {
       "id": "WI-06",
-      "execution_status": "BLOCKED",
+      "execution_status": "IN_PROGRESS",
       "acceptance": {
         "status": "PARTIAL",
         "evidence_refs": [
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0001.json",
           "src/verification/contracts/persistence.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0002.json",
-          "src/verification/contracts/response-persistence.md"
+          "src/verification/contracts/response-persistence.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/README.md"
         ],
         "review_refs": []
       },
@@ -2156,10 +2219,15 @@
       },
       "round_ids": [
         "WI-06-0001",
-        "WI-06-0002"
+        "WI-06-0002",
+        "WI-06-0003"
       ],
       "completion_round_id": null,
-      "last_error": "子成果已提交；完整命令接合與獨立複核待補，非全域開始阻擋。"
+      "last_error": {
+        "category": "LEGACY_FIRST_SCHEMA_REDESIGN_REQUIRED",
+        "message": "現有25表隔離原型與29張legacy範圍內表無同名沿用；須按使用者指定重做舊表主資料＋增強表的映射、交易與回退，再驗收正式持久化。",
+        "blocks_entire_goal": false
+      }
     },
     {
       "id": "WI-07",
@@ -43871,8 +43939,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0024/README.md",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "aee950797655041d972bb3ed7d140bcdfe513124",
+        "reconciliation_status": "MATCHED_PARENT_TRAILER_PATHS_AND_STATE"
       },
       "deliverable_paths": [
         "src/verification/Directory.Build.targets",
@@ -43942,12 +44010,162 @@
           "sha256": "0bb29f71955ea2bc74d4725ca4d559304b3fdba591fa0affef5e0fb76884ee02"
         }
       ]
+    },
+    {
+      "round_id": "WI-06-0003",
+      "kind": "LEGACY_FIRST_SCHEMA_GAP_ANALYSIS",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T06:56:45.228789+00:00",
+      "finished_at": "2026-11-19T06:56:45.228789+00:00",
+      "start_head": "aee950797655041d972bb3ed7d140bcdfe513124",
+      "work_outcome": "COMPLETED",
+      "summary": "比對現行唯讀legacy表與25表隔離原型，確認同名沿用為零；依使用者方向回填舊表優先與增強表補缺的資料責任、交易及驗收門檻。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-01",
+          "WI-06"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/read-only/snapshot.json",
+          "external/as-is-candidates/verification/schema/inventory.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/schema-inventory.json"
+        ],
+        "allowed_actions": [
+          "以既有現行唯讀metadata、legacy來源與隔離容器catalog做結構比較並更新候選規格"
+        ],
+        "blocked_actions": [
+          "在現行資料庫寫入或套DDL",
+          "以25表原型稱正式目標schema",
+          "自動修正舊資料異常或照搬舊缺陷"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "aee950797655041d972bb3ed7d140bcdfe513124"
+        },
+        {
+          "id": "specification-hashes-before-approved-change",
+          "status": "PASS"
+        },
+        {
+          "id": "legacy-snapshot-source",
+          "status": "PASS",
+          "scope": "2026-11-17現行DB唯讀metadata快照；本輪未重查live"
+        },
+        {
+          "id": "candidate-container-catalog",
+          "status": "PASS",
+          "scope": "18版migration、25表名稱與腳本一致，唯讀查詢"
+        },
+        {
+          "id": "legacy-candidate-physical-overlap",
+          "status": "PASS",
+          "scope": "29 legacy表與25候選表同名交集0"
+        },
+        {
+          "id": "skill-code-reference-scan",
+          "status": "PASS",
+          "scope": "erd-maintain限定ReportVerification Domain/Service，誤判別名已排除於結論"
+        },
+        {
+          "id": "document-links-and-schema-comparison",
+          "status": "PASS"
+        },
+        {
+          "id": "normal-solution-build",
+          "status": "PASS",
+          "scope": "Verification.Sql.slnx，0 warning/error"
+        },
+        {
+          "id": "api-project-regression-polling",
+          "status": "PASS",
+          "scope": "一般API方案無失敗，數量不作為品質指標"
+        },
+        {
+          "id": "legacy-first-transaction-implementation",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "formal-target-and-independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0003",
+        "expected_parent": "aee950797655041d972bb3ed7d140bcdfe513124",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
+          "src/verification/contracts/persistence.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/schema-inventory.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/legacy-table-scan.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/legacy-vs-candidate.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/verification-logs.tar.gz",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
+        "src/verification/contracts/persistence.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/schema-inventory.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/legacy-table-scan.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/legacy-vs-candidate.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/verification-logs.tar.gz",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "希望沿用legacy表，再增加新表增強完善；現行資料庫仍只讀，容器可作遷移驗證。",
+      "remaining_work": [
+        "逐操作legacy鍵映射與舊表＋增強表交易實作",
+        "容器完整寫入/故障/相容查詢與回退驗證",
+        "正式寫入目標與舊站並行政策、資料單位修正、DBA/業務獨立複核"
+      ],
+      "next_action": "在另一個可寫容器測試庫建立舊表結構與最小增強表，先實作FORM/RESULT/SIGNATURE/NOTIFY/FILE交易契約。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
+          "sha256": "a8e4daed60edc23d4acd289fbcd4d596d708feb88d61be0c0b9910419ed997df"
+        },
+        {
+          "path": "src/verification/contracts/persistence.md",
+          "sha256": "e280ff651e0edf50a4b878431c22a87e06e78b0fa52a088209fb449e7f904dc1"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/README.md",
+          "sha256": "f415c8818178ecd4ac28a49eb58043e922cd1b3a2097a70847605b33dcd328c0"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/schema-inventory.json",
+          "sha256": "21d1b86c297e2a09f9001c9d2eb6e8a4ec8ebf40a756229a8cbd23e128514331"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/legacy-table-scan.json",
+          "sha256": "4b65d8e972f937aee3a19c3101a45647eda4913349f75ae41943d52bc936a5c1"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/legacy-vs-candidate.json",
+          "sha256": "4c85f75acd4ce27530ca8e38e416cc76d089db41ba125999721696b5569c137e"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/verification-logs.tar.gz",
+          "sha256": "d2ca1d40b26e7b90e7a71cdf84124c056e4ff038f7f3ff4cb1f3f6bcd2fda3bc"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "7eb4014a9b65858a5492f133e238f9358d4607bc",
+    "sha": "aee950797655041d972bb3ed7d140bcdfe513124",
     "kind": "round",
-    "round_id": "WI-18-0023"
+    "round_id": "WI-18-0024"
   },
   "completion": {
     "goal_complete": false,
@@ -44072,6 +44290,13 @@
       "status": "BACKFILLED_PARTIAL_IMPLEMENTATION",
       "applied_round": "WI-11-0022",
       "evidence_ref": "external/as-is-candidates/verification/review/decisions-signature-replacement.md"
+    },
+    {
+      "id": "LEGACY-TABLE-REUSE-20261119",
+      "status": "BACKFILLED_ANALYSIS_PENDING_IMPLEMENTATION",
+      "source": "User statement in current goal continuation",
+      "round_id": "WI-06-0003",
+      "evidence_ref": "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/README.md"
     }
   ]
 }
