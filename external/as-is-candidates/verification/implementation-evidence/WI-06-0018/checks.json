@@ -1,0 +1,15 @@
+{
+  "command": "python3 external/as-is-candidates/verification/local-db/legacy-file-tombstone-probe.py",
+  "result": {
+    "status": "PASS",
+    "old_insert_compatible": true,
+    "pending_cleanup_survives_file_row_delete": true,
+    "completed_cleanup_keeps_digest_and_removes_locator": true,
+    "sandbox_restored": true,
+    "physical_content_delete": "NOT_RUN",
+    "http_acceptance": "NOT_RUN",
+    "live_database": "NOT_ACCESSED"
+  },
+  "build": "PASS",
+  "focused_guard_test": "PASS"
+}

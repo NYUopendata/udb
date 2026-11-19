@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 145,
+  "state_revision": 146,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T09:24:06.169831+00:00",
+  "updated_at": "2026-11-19T09:26:15.686101+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0017",
+    "active_round_id": "WI-06-0018",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "COMPLETE_MINIMAL_HISTORY_AND_SIGNATURE_SCHEMA",
       "target": "WI-06",
-      "description": "完成核章歷史/檔案墓碑的既有表增強候選，整合帶資料升版與FORM完整HTTP交易；RESULT歷史優先使用擴充LOG。"
+      "description": "整合核章提交組與目前有效組的既有表增強方案，再做帶資料升版與HTTP交易接線。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2237,7 +2237,11 @@
           "external/as-is-candidates/verification/local-db/legacy-result-log-candidate.sql",
           "external/as-is-candidates/verification/local-db/legacy-result-log-probe.py",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0017/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0017/checks.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0017/checks.json",
+          "external/as-is-candidates/verification/local-db/legacy-file-tombstone-candidate.sql",
+          "external/as-is-candidates/verification/local-db/legacy-file-tombstone-probe.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0018/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0018/checks.json"
         ],
         "review_refs": []
       },
@@ -2273,7 +2277,8 @@
         "WI-06-0014",
         "WI-06-0015",
         "WI-06-0016",
-        "WI-06-0017"
+        "WI-06-0017",
+        "WI-06-0018"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -45985,8 +45990,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0017/checks.json",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "391dc41a9d2ee5f40bf12cab365a824e68f33806",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -46015,12 +46020,108 @@
         "RESULT_LOG append-only權限、舊清理影響及serial分配驗證"
       ],
       "next_action": "完成核章歷史/檔案墓碑的既有表增強候選，整合帶資料升版與FORM完整HTTP交易；RESULT歷史優先使用擴充LOG。"
+    },
+    {
+      "round_id": "WI-06-0018",
+      "kind": "REUSE_FILE_LOG_DELETE_LIFECYCLE",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T09:26:15.686101+00:00",
+      "finished_at": "2026-11-19T09:26:15.686101+00:00",
+      "start_head": "391dc41a9d2ee5f40bf12cab365a824e68f33806",
+      "work_outcome": "COMPLETED",
+      "summary": "以既有FILE_LOG加欄保存核章檔摘要、待清理及完成紀錄；隔離驗證主列刪除後仍可追蹤清理，未操作實體內容。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0012",
+          "WI-06-0017"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/local-db/reference-schema.sql"
+        ],
+        "allowed_actions": [
+          "隔離庫rollback-only加欄驗證"
+        ],
+        "blocked_actions": [
+          "現行庫寫入",
+          "實體刪除驗收宣稱"
+        ]
+      },
+      "verification": [
+        {
+          "id": "prior-commit-and-spec-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "file-log-lifecycle-probe",
+          "status": "PASS"
+        },
+        {
+          "id": "build-and-focused-guard",
+          "status": "PASS"
+        },
+        {
+          "id": "physical-delete-http",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/local-db/legacy-file-tombstone-candidate.sql",
+        "external/as-is-candidates/verification/local-db/legacy-file-tombstone-probe.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0018/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0018/checks.json",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0018",
+        "expected_parent": "391dc41a9d2ee5f40bf12cab365a824e68f33806",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/local-db/legacy-file-tombstone-candidate.sql",
+          "external/as-is-candidates/verification/local-db/legacy-file-tombstone-probe.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0018/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0018/checks.json",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-file-tombstone-candidate.sql",
+          "sha256": "14b4dcbd1aab60b9f1298d59bf52b97ea58187308ea63685e286edf584a3e438"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-file-tombstone-probe.py",
+          "sha256": "08623e652c0c85f918cb4dac90eecb82ec4fa203b77e2f2c5b0d462dd279f8ce"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0018/README.md",
+          "sha256": "fd5c285627166bcbf9594fd3e7805c04021447b5c3d08e18e22cf6a72bcf5b2e"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0018/checks.json",
+          "sha256": "12d26b8c133627d1eccbd9fab1693824d1549a33f9cbb5b356d8eae581938bad"
+        }
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "將所有新API FORM mutation接到既有serial加1與rowversion並行更新規則，驗HTTP與稽核/冪等",
+        "回報歷史、核章檔墓碑、稽核與冪等的舊表增強schema及帶資料升版/回退",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "去除v5原型FK與純ID Binding，接現行HTTP Repository",
+        "RESULT_LOG append-only權限、舊清理影響及serial分配驗證",
+        "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
+      ],
+      "next_action": "整合核章提交組與目前有效組的既有表增強方案，再做帶資料升版與HTTP交易接線。"
     }
   ],
   "last_verified_commit": {
-    "sha": "f53722a040022ab454a4f9e7b151040c0cd085b2",
+    "sha": "391dc41a9d2ee5f40bf12cab365a824e68f33806",
     "kind": "round",
-    "round_id": "WI-06-0016"
+    "round_id": "WI-06-0017"
   },
   "completion": {
     "goal_complete": false,
