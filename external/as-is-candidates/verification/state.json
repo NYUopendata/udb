@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 115,
+  "state_revision": 116,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T04:36:04.954094+00:00",
+  "updated_at": "2026-11-19T04:42:04.695938+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1090,14 +1090,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-07-0042",
+    "active_round_id": "WI-07-0043",
     "active_work_item_id": "WI-07",
-    "next_work_item_id": "WI-07",
+    "next_work_item_id": "WI-11",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "INVESTIGATE_FORMAL_APPLICABILITY_SOURCE",
-      "target": "WI-07",
-      "description": "查證正式可信供數、授權與容器設定來源，建立不寫正式資料庫的適用集合來源 adapter 契約與接合；不猜未裁定的期程調整／重開。"
+      "kind": "VERIFY_SIGNATURE_REPLACEMENT",
+      "target": "WI-11",
+      "description": "續 WI-11：以隔離 SQL 核對截止前同校多次完整核章上傳、最新有效組切換及歷史保留；先建立關鍵業務情境，不以既有 PostUploadPolicyRequired 名稱推定行為。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2097,7 +2097,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0039/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0040/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0041/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-07-0042/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0042/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0043/README.md"
         ],
         "review_refs": []
       },
@@ -2155,12 +2156,13 @@
         "WI-07-0039",
         "WI-07-0040",
         "WI-07-0041",
-        "WI-07-0042"
+        "WI-07-0042",
+        "WI-07-0043"
       ],
       "completion_round_id": null,
       "last_error": {
-        "category": "APPLICABILITY_FORMAL_SOURCE_AND_REVIEW_PENDING",
-        "message": "管理 HTTP、隔離 SQL 交易與核章並行情境已驗證；正式可信供數、IdentityServer 部署、正式驗收及獨立複核尚未完成。",
+        "category": "FORMAL_SOURCE_AND_ACCEPTANCE_PENDING",
+        "message": "現行指定物件與產品註冊已查證；仍無可驗證完整校級集合及逐校逐表資料版本的正式來源、實際身分／授權接合與獨立驗收。",
         "blocks_entire_goal": false
       }
     },
@@ -41558,8 +41560,8 @@
           "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0042/PreUploadCheckCommandTests.ApplicabilityConcurrency.before-ctr005.cs.txt",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "fdb1005cf0e7a1cb363ef3d3610cf2750bcadefa",
+        "reconciliation_status": "MATCHED"
       },
       "deliverable_paths": [
         "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.ApplicabilityConcurrency.cs",
@@ -41600,12 +41602,142 @@
           "sha256": "e42c125586a7d55f1c6fe21a8942293f9d5cd6825192a6aa2b9f0c5175c648c0"
         }
       ]
+    },
+    {
+      "round_id": "WI-07-0043",
+      "kind": "APPLICABILITY_SOURCE_BOUNDARY_INVESTIGATION",
+      "work_item_id": "WI-07",
+      "started_at": "2026-11-19T04:42:04.695938+00:00",
+      "finished_at": "2026-11-19T04:42:04.695938+00:00",
+      "start_head": "fdb1005cf0e7a1cb363ef3d3610cf2750bcadefa",
+      "work_outcome": "COMPLETED",
+      "summary": "核對現行唯讀欄位、舊使用者可見 View、新來源介面及產品預設註冊，明列正式完整校級來源與逐校逐表版本的缺口；修正過期的重新加入／核章鎖定敘述。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-01",
+          "WI-05",
+          "WI-07",
+          "WI-13"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/read-only/snapshot.json",
+          "external/as-is-candidates/verification/read-only/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0042/README.md"
+        ],
+        "allowed_actions": [
+          "指定物件現行唯讀證據再判讀",
+          "來源 adapter 契約與文件一致性修正"
+        ],
+        "blocked_actions": [
+          "假定使用者可見 View 是完整校級集合",
+          "用 TRX_DATE 或學校版本代替逐表資料版本",
+          "正式資料庫寫入與 WI-07 正式驗收"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "fdb1005cf0e7a1cb363ef3d3610cf2750bcadefa"
+        },
+        {
+          "id": "specification-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "read-only-source-metadata-check",
+          "status": "PASS",
+          "scope": "NAMED_OBJECTS_ONLY"
+        },
+        {
+          "id": "document-links",
+          "status": "PASS"
+        },
+        {
+          "id": "product-code-or-sql-test",
+          "status": "NOT_RUN",
+          "reason": "DOCUMENT_EVIDENCE_SLICE"
+        },
+        {
+          "id": "formal-source-adapter",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "formal-business-acceptance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-07-0043",
+        "expected_parent": "fdb1005cf0e7a1cb363ef3d3610cf2750bcadefa",
+        "allowed_paths": [
+          "src/verification/contracts/school-applicability-source-boundary.md",
+          "src/verification/contracts/initial-school-assignment.md",
+          "src/verification/contracts/school-applicability-change-http.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0043/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0043/source-boundary-checks.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0043/verification-logs.tar.gz",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "src/verification/contracts/school-applicability-source-boundary.md",
+        "src/verification/contracts/initial-school-assignment.md",
+        "src/verification/contracts/school-applicability-change-http.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-07-0043/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-07-0043/source-boundary-checks.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-07-0043/verification-logs.tar.gz",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "舊行為只作依據；重新加入列未開始；正式資料庫唯讀；API 位置由容器注入。",
+      "work_finished_at": "2026-11-19T04:42:04.695938+00:00",
+      "remaining_work": [
+        "正式來源提供者、完整母體、逐校逐表版本及資料可見時點證據",
+        "IdentityServer 與資源授權來源正式接合",
+        "WI-07 的 X09、期程未決規則、業務驗收及獨立複核"
+      ],
+      "next_action": "續 WI-11：以隔離 SQL 核對截止前同校多次完整核章上傳、最新有效組切換及歷史保留；先建立關鍵業務情境，不以既有 PostUploadPolicyRequired 名稱推定行為。",
+      "artifact_hashes": [
+        {
+          "path": "src/verification/contracts/school-applicability-source-boundary.md",
+          "sha256": "0d30858114f4b31cefd4f35ca15113d92624faca8858cc8243dcc45666df9880"
+        },
+        {
+          "path": "src/verification/contracts/initial-school-assignment.md",
+          "sha256": "e4f311d75917cb7d0355fad1d69c968fa29a1cbac3580717a9edac604334b852"
+        },
+        {
+          "path": "src/verification/contracts/school-applicability-change-http.md",
+          "sha256": "aca401ad8241202f61a9307ec20eb5741ba608ffbdd0838f7eb2e5e71c02c8a5"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-07-0043/README.md",
+          "sha256": "9872a397efac3a072649cd855a5ce518e564205d38920a966886fc9dca6b3adb"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-07-0043/source-boundary-checks.json",
+          "sha256": "4243dcea2c520ea1f8718c0baa4074d2c52b62f4771532e5c6f178f7f0a0c53a"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-07-0043/verification-logs.tar.gz",
+          "sha256": "bb31fc6b90f212d0971c54d0918bb170246d7b75619c1a1cdb238b1634793c42"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "ae3bfaa08d1d8dcc04829e51061a948c3c47f576",
+    "sha": "fdb1005cf0e7a1cb363ef3d3610cf2750bcadefa",
     "kind": "round",
-    "round_id": "WI-07-0041"
+    "round_id": "WI-07-0042"
   },
   "completion": {
     "goal_complete": false,

@@ -1,6 +1,6 @@
 # 單校適用表冊異動 HTTP 候選契約
 
-WI-07-0041 接合已實作的單校異動 Application 與隔離 SQL 交易。路由依既有 Google AIP 風格的自訂方法表示資源動作：
+WI-07-0041 接合已實作的單校異動 Application 與隔離 SQL 交易；[正式供數接合界線](school-applicability-source-boundary.md)於 WI-07-0043 補明。路由依既有 Google AIP 風格的自訂方法表示資源動作：
 
 `POST /v1/verificationPeriods/{period}/schoolVerifications/{school}:changeApplicability`
 

@@ -10,7 +10,7 @@ WI-07-0021 提供 Application 用例、完整來源驗證及原子持久化契�
 
 初次建立不能覆蓋任何該期既有名單或校級事實，包括沒有目前名單指標的半成品。原子 Repository 須回 AlreadyInitialized，保留既有歷史。沒有 requestId 的重送也不能重新初始化。
 
-這個操作不取代[期程開始後的適用集合調整](../../../external/as-is-candidates/verification/review/decisions-applicability-changes.md)：增減時保留其他檢核、新增為未開始、移除留歷史不計分母，受影響舊核章失效；已鎖定者仍須管理者確認並一併解鎖至截止。重新加入舊表的完成復用、期程調整／重開未決部分沒有加入初次建立的預設行為。
+這個操作不取代[期程開始後的適用集合調整](../../../external/as-is-candidates/verification/review/decisions-applicability-changes.md)：增減時保留其他檢核、新增為未開始、移除留歷史不計分母，受影響舊核章失效；移除後重新加入的表冊也列為未開始，舊完成只保留歷史。已核章學校的集合調整仍須管理者確認；截止前學校可修改檢核並重傳核章，單次上傳不造成永久鎖定。期程調整／重開未決部分沒有加入初次建立的預設行為。
 
 ## 可信來源與完整性
 
