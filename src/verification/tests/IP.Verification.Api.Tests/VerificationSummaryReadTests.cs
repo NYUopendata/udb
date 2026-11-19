@@ -18,8 +18,12 @@ public sealed class VerificationSummaryReadTests
     [Fact]
     public async Task Nine_of_ten_complete_cannot_use_three_visible_completed_checks_as_school_denominator()
     {
-        var f=new Fixture();for(var i=1;i<=3;i++)f.Access.Grants=[..f.Access.Grants,new(BusinessRole.School,VerificationOperation.ReadReportCheck,School+"/reportChecks/c"+i,true)];f.Pending(9);
-        Assert.Equal(VerificationSummaryOutcome.ChecksIncomplete,(await f.Get()).Outcome);Assert.Null((await f.Get()).Resource);
+        var f=new Fixture();f.Access.Grants=[..f.Access.Grants,
+            new(BusinessRole.School,VerificationOperation.ReadReportCheck,School+"/reportChecks/c1",true),
+            new(BusinessRole.School,VerificationOperation.ReadReportCheck,School+"/reportChecks/c2",true),
+            new(BusinessRole.School,VerificationOperation.ReadReportCheck,School+"/reportChecks/c3",true)];
+        f.Pending(9);var result=await f.Get();
+        Assert.Equal(VerificationSummaryOutcome.ChecksIncomplete,result.Outcome);Assert.Null(result.Resource);
     }
     [Theory]
     [InlineData("withdraw")][InlineData("data-change")]
@@ -35,7 +39,7 @@ public sealed class VerificationSummaryReadTests
     [InlineData("requirement")][InlineData("membership")][InlineData("source")][InlineData("response")][InlineData("comment")][InlineData("data")][InlineData("period-policy")]
     public async Task Changed_semantic_snapshot_rejects_old_version_and_issues_new_version(string change)
     {
-        var f=new Fixture();var old=Success(await f.Get()).ETag;var s=f.Repo.Snapshot!;
+        var f=new Fixture();var original=await f.Get();var old=original.Resource?.ETag??"";var s=f.Repo.Snapshot!;
         if(change=="requirement")f.Repo.Snapshot=s with{RequirementRevision=18,Checks=s.Checks!.Select(x=>x with{Read=x.Read with{Check=x.Read.Check with{RequirementRevision=18}}}).ToArray()};
         if(change=="membership")f.Repo.Snapshot=s with{ApplicabilityRevision=4,Checks=s.Checks!.Select(x=>x with{Read=x.Read with{Applicability=x.Read.Applicability! with{Revision=4}}}).ToArray()};
         if(change=="source")f.Repo.Snapshot=s with{SourceRevision="new-source",Checks=s.Checks!.Select(x=>x with{Read=x.Read with{Applicability=x.Read.Applicability! with{SourceRevision="new-source"}}}).ToArray()};
@@ -43,13 +47,21 @@ public sealed class VerificationSummaryReadTests
         if(change=="comment")f.Row(0,x=>x with{Response=x.Response! with{Comment="修正後意見"}});
         if(change=="data")f.Row(0,x=>x with{Read=x.Read with{Check=x.Read.Check with{DataRevision="new"},CurrentResponse=x.Read.CurrentResponse! with{DataRevision="new"}},Response=x.Response! with{DataRevision="new"}});
         if(change=="period-policy"){var stage=s.FirstStage! with{ETag="next-stage",CloseTime=Now.AddDays(2)};f.Repo.Snapshot=s with{FirstStage=stage,Checks=s.Checks!.Select(x=>x with{Read=x.Read with{FirstStage=stage}}).ToArray()};}
-        Assert.Equal(VerificationSummaryOutcome.SummaryOutdated,(await f.Service.ReadForDownloadAsync(Actor,Name,old)).Outcome);Assert.NotEqual(old,Success(await f.Get()).ETag);
+        var download=await f.Service.ReadForDownloadAsync(Actor,Name,old);var updated=await f.Get();
+        Assert.Equal(VerificationSummaryOutcome.Success,original.Outcome);Assert.NotEmpty(old);
+        Assert.Equal(VerificationSummaryOutcome.SummaryOutdated,download.Outcome);
+        Assert.Equal(VerificationSummaryOutcome.Success,updated.Outcome);Assert.NotNull(updated.Resource);Assert.NotEqual(old,updated.Resource.ETag);
     }
     [Fact]
     public async Task Same_content_keeps_etag_across_observation_time_input_order_and_other_reader()
     {
-        var f=new Fixture();var a=Success(await f.Get());var s=f.Repo.Snapshot!;f.Clock.Value=Now.AddTicks(10);f.Repo.Snapshot=s with{SnapshotTime=Now.AddTicks(10),Checks=s.Checks!.Reverse().Select(x=>x with{Read=x.Read with{SnapshotTime=Now.AddTicks(10),Check=x.Read.Check with{ETag="different-row-version"}}}).ToArray()};
-        var b=Success(await f.Service.GetAsync(Actor with{LegacyUserKey="other-school-user"},Name));Assert.Equal(a.ETag,b.ETag);Assert.NotEqual(a.GeneratedTime,b.GeneratedTime);Assert.Equal(a.Entries,b.Entries);Assert.Equal(VerificationSummaryOutcome.Success,(await f.Service.ReadForDownloadAsync(Actor,Name,a.ETag)).Outcome);
+        var f=new Fixture();var original=await f.Get();var a=original.Resource!;var s=f.Repo.Snapshot!;f.Clock.Value=Now.AddTicks(10);f.Repo.Snapshot=s with{SnapshotTime=Now.AddTicks(10),Checks=s.Checks!.Reverse().Select(x=>x with{Read=x.Read with{SnapshotTime=Now.AddTicks(10),Check=x.Read.Check with{ETag="different-row-version"}}}).ToArray()};
+        var changed=await f.Service.GetAsync(Actor with{LegacyUserKey="other-school-user"},Name);var b=changed.Resource!;
+        var download=await f.Service.ReadForDownloadAsync(Actor,Name,a.ETag);
+        Assert.Equal(VerificationSummaryOutcome.Success,original.Outcome);Assert.NotNull(original.Resource);
+        Assert.Equal(VerificationSummaryOutcome.Success,changed.Outcome);Assert.NotNull(changed.Resource);
+        Assert.Equal(a.ETag,b.ETag);Assert.NotEqual(a.GeneratedTime,b.GeneratedTime);Assert.Equal(a.Entries,b.Entries);
+        Assert.Equal(VerificationSummaryOutcome.Success,download.Outcome);
     }
     [Theory]
     [InlineData("none")][InlineData("progress-only")][InlineData("individual-read")][InlineData("other-school")][InlineData("other-period")][InlineData("ambiguous")][InlineData("inactive")]
@@ -93,8 +105,11 @@ public sealed class VerificationSummaryReadTests
     public async Task Stale_or_future_snapshot_rejected_after_read(int ticks)
     {var f=new Fixture();f.Clock.Value=Now.AddTicks(-ticks);Assert.Equal(VerificationSummaryOutcome.DataUnavailable,(await f.Get()).Outcome);}
     [Fact]
-    public async Task Exact_freshness_boundary_accepted_but_slow_read_can_expire_it()
-    {var f=new Fixture();f.Clock.Value=Now.AddTicks(100);Assert.Equal(VerificationSummaryOutcome.Success,(await f.Get()).Outcome);f.Repo.After=()=>f.Clock.Value=Now.AddTicks(101);Assert.Equal(VerificationSummaryOutcome.DataUnavailable,(await f.Get()).Outcome);}
+    public async Task Exact_freshness_boundary_is_accepted()
+    {var f=new Fixture();f.Clock.Value=Now.AddTicks(100);Assert.Equal(VerificationSummaryOutcome.Success,(await f.Get()).Outcome);}
+    [Fact]
+    public async Task Snapshot_expiring_during_read_is_rejected()
+    {var f=new Fixture();f.Clock.Value=Now.AddTicks(100);f.Repo.After=()=>f.Clock.Value=Now.AddTicks(101);Assert.Equal(VerificationSummaryOutcome.DataUnavailable,(await f.Get()).Outcome);}
     [Theory]
     [InlineData("access",VerificationSummaryOutcome.AccessUnavailable)][InlineData("storage",VerificationSummaryOutcome.PersistenceUnavailable)][InlineData("absent",VerificationSummaryOutcome.NotFound)]
     public async Task Missing_dependency_and_known_absence_are_distinct(string fault,VerificationSummaryOutcome outcome)
