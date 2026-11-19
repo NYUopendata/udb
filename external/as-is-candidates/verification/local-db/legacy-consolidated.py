@@ -63,6 +63,9 @@ def verify_cursor(cursor,digest):
     audit_hash=property_value(cursor,MARKER+'.form-audit')
     if audit_hash is not None and audit_hash != hashlib.sha256(Path(__file__).with_name('legacy-form-audit.sql').read_bytes()).hexdigest():
         raise RuntimeError('FORM audit migration input drift')
+    config_hash=property_value(cursor,MARKER+'.form-config')
+    if config_hash is not None and config_hash != hashlib.sha256(Path(__file__).with_name('legacy-form-config.sql').read_bytes()).hexdigest():
+        raise RuntimeError('FORM configuration migration input drift')
     actual=fingerprint(cursor)
     if property_value(cursor,MARKER+'.schema') != actual:
         raise RuntimeError('Schema drift; refusing automatic repair')

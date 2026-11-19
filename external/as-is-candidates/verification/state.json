@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 165,
+  "state_revision": 166,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T10:24:55.278413+00:00",
+  "updated_at": "2026-11-19T10:29:48.643303+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0037",
+    "active_round_id": "WI-06-0038",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "COMPLETE_MINIMAL_HISTORY_AND_SIGNATURE_SCHEMA",
       "target": "WI-06",
-      "description": "落實FORM必要增強（客戶端資源ID、期別排序及時間／歷史快照）與migration，保留舊主鍵與UK，再實作建立交易；不新增純ID表。"
+      "description": "把FORM讀取、Close與LOG重播接到RESOURCE_ID／排序／時間，再實作Create交易；本輪schema尚不能代表API新欄位完成。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2365,7 +2365,17 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0037/build.log",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0037/sql.log",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0037/analyzer.log",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0037/analyzer-scope.csproj"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0037/analyzer-scope.csproj",
+          "external/as-is-candidates/verification/local-db/legacy-form-config.sql",
+          "external/as-is-candidates/verification/local-db/legacy-form-config-upgrade.py",
+          "external/as-is-candidates/verification/local-db/legacy-consolidated.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0038/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0038/checks.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0038/schema-probe.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0038/build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0038/sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0038/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0038/initial-probe.py.txt"
         ],
         "review_refs": []
       },
@@ -2421,7 +2431,8 @@
         "WI-06-0034",
         "WI-06-0035",
         "WI-06-0036",
-        "WI-06-0037"
+        "WI-06-0037",
+        "WI-06-0038"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -48487,8 +48498,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0037/analyzer-scope.csproj",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "22fd3c39cb0e2a19acbbaa03b8eae9e93e2f37b9",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -48534,12 +48545,175 @@
         "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
       ],
       "next_action": "落實FORM必要增強（客戶端資源ID、期別排序及時間／歷史快照）與migration，保留舊主鍵與UK，再實作建立交易；不新增純ID表。"
+    },
+    {
+      "round_id": "WI-06-0038",
+      "kind": "FORM_CONFIGURATION_FEATURE_MIGRATION",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T10:29:48.643303+00:00",
+      "finished_at": "2026-11-19T10:29:48.643303+00:00",
+      "start_head": "22fd3c39cb0e2a19acbbaa03b8eae9e93e2f37b9",
+      "work_outcome": "COMPLETED",
+      "summary": "隔離FORM／LOG增強資源ID、排序及時間；交易升版、失敗回滾、重複套用及UK/CHECK驗證通過，不增表／FK。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0037"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0037/README.md",
+          "external/as-is-candidates/verification/local-db/legacy-form-audit-upgrade.py"
+        ],
+        "allowed_actions": [
+          "固定隔離庫必要欄位feature升版及交易回滾探針"
+        ],
+        "blocked_actions": [
+          "現行庫寫入",
+          "宣稱63字元ID API已接線",
+          "自動破壞性降版"
+        ]
+      },
+      "verification": [
+        {
+          "id": "prior-commit-spec-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "feature-atomic-rollback",
+          "status": "PASS"
+        },
+        {
+          "id": "feature-apply-and-replay",
+          "status": "PASS"
+        },
+        {
+          "id": "legacy-name-and-unknown-times",
+          "status": "PASS"
+        },
+        {
+          "id": "resource63-uk-check",
+          "status": "PASS"
+        },
+        {
+          "id": "python-compile",
+          "status": "PASS"
+        },
+        {
+          "id": "solution-build",
+          "status": "PASS"
+        },
+        {
+          "id": "consolidated-regression-cleanup-schema-restored",
+          "status": "PASS"
+        },
+        {
+          "id": "initial-log-fixture",
+          "status": "FAIL",
+          "resolution": "保留原碼，補必填合成host欄位後PASS"
+        },
+        {
+          "id": "csharp-analyzers",
+          "status": "NOT_RUN",
+          "scope": "本輪未改C#；沿用WI-06-0037未變範圍"
+        },
+        {
+          "id": "new-columns-http-and-production-migration",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/local-db/legacy-form-config.sql",
+        "external/as-is-candidates/verification/local-db/legacy-form-config-upgrade.py",
+        "external/as-is-candidates/verification/local-db/legacy-consolidated.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0038/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0038/checks.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0038/schema-probe.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0038/build.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0038/sql.log",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0038/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0038/initial-probe.py.txt",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0038",
+        "expected_parent": "22fd3c39cb0e2a19acbbaa03b8eae9e93e2f37b9",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/local-db/legacy-form-config.sql",
+          "external/as-is-candidates/verification/local-db/legacy-form-config-upgrade.py",
+          "external/as-is-candidates/verification/local-db/legacy-consolidated.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0038/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0038/checks.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0038/schema-probe.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0038/build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0038/sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0038/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0038/initial-probe.py.txt",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-form-config.sql",
+          "sha256": "a5a06d1ad14563e08dba7ad98a7ea95d0178fa013ecbe505a5e0e5cde975d845"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-form-config-upgrade.py",
+          "sha256": "045411d003b2fc7ce3abd29eb567cca7ef94a5fb0d9e9fd66c9b9c264e95d69b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-consolidated.py",
+          "sha256": "70660294bbf2e34369a7169dfacbad6327f86c9e7e1c36008e1ec3f9c53640b8"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0038/README.md",
+          "sha256": "4f582f0a3e8a9ea1f7d3a99918550cfeacafa6355bdccced04f796ec81527fae"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0038/checks.json",
+          "sha256": "abbc3489b2f07c6fe7ce2a0e9c565121d02a4291392efbf6fad2573cd3daf64f"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0038/schema-probe.py",
+          "sha256": "a58901162629a743ea319efeaed348f356fb46dd6622106496ea0eefe970a3c5"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0038/build.log",
+          "sha256": "a3876f0d6645b8b685bb0afafa9750d82291403a00467c6add06c24e65ce45c4"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0038/sql.log",
+          "sha256": "235e586a2e63136e9685576dd00c3704cd0ce2ea59a01f166b35019a139f9ed9"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0038/README.md",
+          "sha256": "54f5ed9c9f8012073e37a958631b6b66435fe7ffb0bb85cec7917dfe18e8763d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0038/initial-probe.py.txt",
+          "sha256": "dc47fcd72b9068422e800ce52da811554e04af7451b4b642dc2a9e78a615cce2"
+        }
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "將所有新API FORM mutation接到既有serial加1與rowversion並行更新規則，驗HTTP與稽核/冪等",
+        "回報歷史、核章檔墓碑、稽核與冪等的舊表增強schema及帶資料升版/回退",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "去除v5原型FK與純ID Binding，接現行HTTP Repository",
+        "RESULT_LOG append-only權限、舊清理影響及serial分配驗證",
+        "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
+      ],
+      "next_action": "把FORM讀取、Close與LOG重播接到RESOURCE_ID／排序／時間，再實作Create交易；本輪schema尚不能代表API新欄位完成。"
     }
   ],
   "last_verified_commit": {
-    "sha": "85c070d8db0b85833d88a2906ee5054448f3b3c9",
+    "sha": "22fd3c39cb0e2a19acbbaa03b8eae9e93e2f37b9",
     "kind": "round",
-    "round_id": "WI-06-0036"
+    "round_id": "WI-06-0037"
   },
   "completion": {
     "goal_complete": false,
@@ -48576,7 +48750,19 @@
     "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-15-0002.json",
     "legacy_enhanced_schema_version": 5,
     "legacy_enhanced_schema_sha256": "8540a3dfb75a43da9276a67d6fc3e5d5ec294f49cba5f210adb4544f587f7df1",
-    "legacy_enhanced_v6_v7_prototype": "RETRACTED_EMPTY_LOCAL_SANDBOX"
+    "legacy_enhanced_v6_v7_prototype": "RETRACTED_EMPTY_LOCAL_SANDBOX",
+    "legacy_consolidated": {
+      "database": "VerificationLegacyConsolidated",
+      "base_version": 1,
+      "features": [
+        "form-audit-1",
+        "form-config-1"
+      ],
+      "schema_sha256": "91fd6674d80064f1ba5b14ce1e28534b963d4cf9245695e423af86959d8f6a75",
+      "evidence_ref": "external/as-is-candidates/verification/implementation-evidence/WI-06-0038/checks.json",
+      "observed_at": "2026-11-19T10:29:48.643303+00:00",
+      "production_database_accessed": false
+    }
   },
   "pending_specification_updates": [
     {

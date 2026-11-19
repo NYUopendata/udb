@@ -1,0 +1,37 @@
+{
+  "rollback": "PASS",
+  "legacy_name_and_unknown_times": "PASS",
+  "log_snapshot_columns": "PASS",
+  "resource63_and_defaults": "PASS",
+  "duplicate_uk": "PASS",
+  "invalid_identifier": "PASS",
+  "apply": {
+    "status": "APPLIED",
+    "feature": "form-config-1",
+    "live_database": "NOT_ACCESSED"
+  },
+  "reapply": {
+    "status": "ALREADY_APPLIED",
+    "feature": "form-config-1"
+  },
+  "before": {
+    "status": "PASS",
+    "database": "VerificationLegacyConsolidated",
+    "version": 1,
+    "tables": 31,
+    "foreign_keys": 0,
+    "schema_sha256": "59d9ad4241e8244e4b9e9807c74b24a6c1e84a359c43e41e1d8c80de1a3d7f21",
+    "live_database": "NOT_ACCESSED",
+    "http_acceptance": "NOT_RUN"
+  },
+  "after": {
+    "status": "PASS",
+    "database": "VerificationLegacyConsolidated",
+    "version": 1,
+    "tables": 31,
+    "foreign_keys": 0,
+    "schema_sha256": "91fd6674d80064f1ba5b14ce1e28534b963d4cf9245695e423af86959d8f6a75",
+    "live_database": "NOT_ACCESSED",
+    "http_acceptance": "NOT_RUN"
+  }
+}
