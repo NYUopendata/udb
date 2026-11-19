@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 112,
+  "state_revision": 113,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T03:59:03.947997+00:00",
+  "updated_at": "2026-11-19T04:17:25.888456+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1090,14 +1090,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-07-0039",
+    "active_round_id": "WI-07-0040",
     "active_work_item_id": "WI-07",
     "next_work_item_id": "WI-07",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "IMPLEMENT_APPLICABILITY_CHANGE_SQL_TRANSACTION",
+      "kind": "IMPLEMENT_APPLICABILITY_CHANGE_HTTP",
       "target": "WI-07",
-      "description": "以第18版異動來源紀錄、可信供數快照與集合轉換計畫實作隔離 SQL 單校交易；驗證新增、移除、重新加入、核章失效、歷史、稽核與重送。"
+      "description": "建立單校適用集合異動的 Google API 風格 HTTP 契約與 IdentityServer 管理入口；以隔離 SQL 驗證正式路由、授權、ETag、重送與錯誤映射，並補並行核章情境。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2094,7 +2094,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0036/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0037/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0038/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-07-0039/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0039/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0040/README.md"
         ],
         "review_refs": []
       },
@@ -2149,12 +2150,13 @@
         "WI-07-0036",
         "WI-07-0037",
         "WI-07-0038",
-        "WI-07-0039"
+        "WI-07-0039",
+        "WI-07-0040"
       ],
       "completion_round_id": null,
       "last_error": {
-        "category": "APPLICABILITY_CHANGE_SQL_WRITER_AND_API_PENDING",
-        "message": "第18版來源紀錄 schema 已交付；單校異動 SQL writer、HTTP 入口、正式接合與驗收尚未完成。",
+        "category": "APPLICABILITY_CHANGE_HTTP_AND_FORMAL_BINDING_PENDING",
+        "message": "隔離 SQL writer 與代表情境已完成；HTTP 管理入口、正式資料來源與身分接合、並行核章及正式驗收尚未完成。",
         "blocks_entire_goal": false
       }
     },
@@ -40977,8 +40979,8 @@
           "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0039/ApplicabilityChangeMigrationTests.before-ctr002.cs.txt",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "c51fa9ac5808692ff23c4a994cf5212c04cda90e",
+        "reconciliation_status": "MATCHED"
       },
       "deliverable_paths": [
         "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
@@ -41074,12 +41076,210 @@
           "sha256": "24584f15f5ee233aab9ae9b2a496cc54b56e36a1695e4749972bc9039c37b560"
         }
       ]
+    },
+    {
+      "round_id": "WI-07-0040",
+      "kind": "APPLICABILITY_CHANGE_ISOLATED_SQL_TRANSACTION",
+      "work_item_id": "WI-07",
+      "started_at": "2026-11-19T04:17:25.888456+00:00",
+      "finished_at": "2026-11-19T04:17:25.888456+00:00",
+      "start_head": "c51fa9ac5808692ff23c4a994cf5212c04cda90e",
+      "work_outcome": "COMPLETED",
+      "summary": "實作隔離 SQL 單校原子異動，涵蓋新增、移除後重新加入、核章失效、歷史保留、稽核、重送、無變動與故障回滾；正式 HTTP 尚未接合。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-07",
+          "WI-11",
+          "WI-12"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/decisions-applicability-changes.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0038/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0039/README.md"
+        ],
+        "allowed_actions": [
+          "隔離 SQL 單校交易與本地合成情境驗證",
+          "原生核章待重新上傳證據驗證與故障回滾"
+        ],
+        "blocked_actions": [
+          "正式資料庫寫入",
+          "宣稱正式供數、IdentityServer/HTTP 接合或驗收完成",
+          "WI-07 正式驗收或獨立複核"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "c51fa9ac5808692ff23c4a994cf5212c04cda90e"
+        },
+        {
+          "id": "effective-red",
+          "status": "PASS",
+          "observed_exit_code": 1,
+          "observed_error": "CS0246 SQL applicability repository missing in previous HEAD worktree"
+        },
+        {
+          "id": "isolated-sql-business-scenarios",
+          "status": "PASS",
+          "count_interpretation": "EXECUTION_SCOPE_ONLY_NOT_QUALITY"
+        },
+        {
+          "id": "related-sql-regression",
+          "status": "PASS",
+          "count_interpretation": "EXECUTION_SCOPE_ONLY_NOT_QUALITY"
+        },
+        {
+          "id": "api-project-build",
+          "status": "PASS"
+        },
+        {
+          "id": "api-regression",
+          "status": "PASS",
+          "count_interpretation": "EXECUTION_SCOPE_ONLY_NOT_QUALITY"
+        },
+        {
+          "id": "ctr-new-test-files",
+          "status": "PASS",
+          "diagnostics": 0
+        },
+        {
+          "id": "ctr-sql-project-build",
+          "status": "FAIL",
+          "classification": "PRE_EXISTING_CTR_DIAGNOSTICS"
+        },
+        {
+          "id": "formal-http-and-source-binding",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "concurrent-signature-upload",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "formal-business-acceptance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-07-0040",
+        "expected_parent": "c51fa9ac5808692ff23c4a994cf5212c04cda90e",
+        "allowed_paths": [
+          "src/verification/src/IP.Verification.Application/Persistence/SchoolApplicabilityChange.cs",
+          "src/verification/src/IP.Verification.Application/SchoolApplicabilityChangeService.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlNativeSignatureEvidenceVerifier.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlPreUploadCheckRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlSchoolApplicabilityChangeRepository.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.ApplicabilityChange.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.ApplicabilityChange.cs",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0040/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0040/verification-logs.tar.gz",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0040/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0040/InitialSchoolAssignmentSqlTests.ApplicabilityChange.before-clock-fix.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0040/PreUploadCheckCommandTests.ApplicabilityChange.before-clock-fix.cs.txt",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "src/verification/src/IP.Verification.Application/Persistence/SchoolApplicabilityChange.cs",
+        "src/verification/src/IP.Verification.Application/SchoolApplicabilityChangeService.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlNativeSignatureEvidenceVerifier.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlPreUploadCheckRepository.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlSchoolApplicabilityChangeRepository.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.ApplicabilityChange.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.ApplicabilityChange.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-07-0040/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-07-0040/verification-logs.tar.gz",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0040/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0040/InitialSchoolAssignmentSqlTests.ApplicabilityChange.before-clock-fix.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0040/PreUploadCheckCommandTests.ApplicabilityChange.before-clock-fix.cs.txt",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "重新加入表冊列未開始；截止前可修改與重傳核章；正式資料庫唯讀；測試數量不作為品質指標，問題測試原碼須保存。",
+      "work_finished_at": "2026-11-19T04:17:25.888456+00:00",
+      "remaining_work": [
+        "Google API 風格 HTTP 管理入口及正式資料來源／IdentityServer 接合",
+        "並行核章上傳與來源異動組合驗證",
+        "WI-07 正式驗收與獨立複核"
+      ],
+      "next_action": "建立單校適用集合異動的 Google API 風格 HTTP 契約與 IdentityServer 管理入口；以隔離 SQL 驗證正式路由、授權、ETag、重送與錯誤映射，並補並行核章情境。",
+      "artifact_hashes": [
+        {
+          "path": "src/verification/src/IP.Verification.Application/Persistence/SchoolApplicabilityChange.cs",
+          "sha256": "2c21a397da604aa645ce56ec04158d9a943512f85bf1c31e735ddc499737830d"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/SchoolApplicabilityChangeService.cs",
+          "sha256": "d2045a80c0c49ac24057989fa8256202cca40ecf21c667aad38506df6c413a97"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlNativeSignatureEvidenceVerifier.cs",
+          "sha256": "52bf9f4bd5a2dcd680e6ed42d8d95fe40c00e300b75f415e14faa7ffdd1bc87a"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlPreUploadCheckRepository.cs",
+          "sha256": "12bead02869e3a943a1acf5f5e1829472622a4ba40b8471c95e988f531f3e500"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolApplicabilityChangeRepository.cs",
+          "sha256": "72232f0c3976d318ee4b68759a81c5e629cb9fc0cebb8728c50ba2079655fa30"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.cs",
+          "sha256": "7604ed648c0fd0097d53cd48a72cfd669a1c2baf727608de53354f5b4e49dec9"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.ApplicabilityChange.cs",
+          "sha256": "9344cab066571b74975e784c09f593fbdbfb6646694d335de92d9ef6c6d88821"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+          "sha256": "5605d1de3c700b8e0504fd1597fae46592b9c3e3466c92772cca4631c218baa8"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.ApplicabilityChange.cs",
+          "sha256": "9f24c9cd2b9d4b3541bed5cdca6eb0b7e078ca204ef94caa5591e8c170145855"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-07-0040/README.md",
+          "sha256": "5c9b378c9c8fff27502a0c4390dea02836d15b8b57eec0372778dcbf4f55ab1d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-07-0040/verification-logs.tar.gz",
+          "sha256": "249ee45044228f5bbcad20132f3942024dbd366a45c4257db27584e9acfb94a1"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0040/README.md",
+          "sha256": "0d70ed92908d03df2c0ac9dbfb941349e1f27570860357d854c70c160e512321"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0040/InitialSchoolAssignmentSqlTests.ApplicabilityChange.before-clock-fix.cs.txt",
+          "sha256": "e67fe3e66b8f42858d193cd8a1574e9b75d1c06894047cac2f187d4747e2d106"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0040/PreUploadCheckCommandTests.ApplicabilityChange.before-clock-fix.cs.txt",
+          "sha256": "2bd21771e382bd3d70eabe7130bd8b9ff79398e84857194c0bb8b0af75da819e"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "e41001b8cc7ae0c655af1277e36bb689fda55404",
+    "sha": "c51fa9ac5808692ff23c4a994cf5212c04cda90e",
     "kind": "round",
-    "round_id": "WI-07-0038"
+    "round_id": "WI-07-0039"
   },
   "completion": {
     "goal_complete": false,

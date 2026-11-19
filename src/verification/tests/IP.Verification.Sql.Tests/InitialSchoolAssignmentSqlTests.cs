@@ -322,6 +322,7 @@ public sealed partial class InitialSchoolAssignmentSqlTests
         }
         public async ValueTask DisposeAsync() => await Execute("""
             SET XACT_ABORT ON; BEGIN TRANSACTION;
+            DELETE verification.SchoolApplicabilityChange WHERE PeriodId=@p;
             UPDATE verification.PeriodSchoolRoster SET CurrentRosterRevision=NULL WHERE PeriodId=@p;
             DELETE verification.PeriodSchoolRosterMember WHERE PeriodId=@p;
             DELETE verification.PeriodSchoolRosterRevision WHERE PeriodId=@p;

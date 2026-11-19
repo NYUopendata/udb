@@ -26,7 +26,9 @@ public sealed class SqlNativeSignatureEvidenceVerifier : ISignatureEvidenceVerif
             || !VerificationTarget.TryParse(observation.SchoolName, out var school) || school!.Kind != VerificationTargetKind.SchoolVerification)
             return false;
         if (observation.SubmittedRequirementRevision is null && observation.SubmissionReference is null)
-            return observation.SourceRevision.StartsWith("native-source-change-v1:", StringComparison.Ordinal)
+            return observation.SourceRevision.StartsWith("native-applicability-change-v1:", StringComparison.Ordinal)
+                ? await VerifyApplicabilityChangeAsync(observation, school, cancellationToken)
+                : observation.SourceRevision.StartsWith("native-source-change-v1:", StringComparison.Ordinal)
                 ? await VerifySourceChangeAsync(observation, school, cancellationToken)
                 : observation.SourceRevision.StartsWith("native-signature-delete-v1:", StringComparison.Ordinal)
                 ? await VerifyDeletedAttachmentAsync(observation, school, cancellationToken)
@@ -198,6 +200,25 @@ public sealed class SqlNativeSignatureEvidenceVerifier : ISignatureEvidenceVerif
         { cancellationToken.ThrowIfCancellationRequested(); return false; }
     }
 
+    private async Task<bool> VerifyApplicabilityChangeAsync(SignatureEvidenceObservation observation,
+        VerificationTarget school, CancellationToken cancellationToken)
+    {
+        using var budget = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        budget.CancelAfter(dependencyTimeout);
+        try
+        {
+            await using var c = await database.OpenAsync(budget.Token);
+            await using var t = (SqlTransaction)await c.BeginTransactionAsync(IsolationLevel.Serializable, budget.Token);
+            return await SqlSchoolApplicabilityChangeRepository.VerifyPendingWithinTransactionAsync(
+                c, t, observation, school, budget.Token);
+        }
+        catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested) { return false; }
+        catch (SqlException) when (budget.IsCancellationRequested)
+        { cancellationToken.ThrowIfCancellationRequested(); return false; }
+        catch (SqlException e) when (e.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20))
+        { cancellationToken.ThrowIfCancellationRequested(); return false; }
+    }
+
     internal static async Task<bool> VerifyPostUploadCheckWithinTransactionAsync(SqlConnection c, SqlTransaction t,
         SignatureEvidenceObservation observation, VerificationTarget school, CancellationToken ct)
     {
@@ -266,6 +287,7 @@ public sealed class SqlNativeSignatureEvidenceVerifier : ISignatureEvidenceVerif
                 || source.StartsWith("native-signature-delete-v1:", StringComparison.Ordinal)
                 || source.StartsWith("native-unlock", StringComparison.Ordinal)
                 || source.StartsWith("native-source", StringComparison.Ordinal)
+                || source.StartsWith("native-applicability-change-v1:", StringComparison.Ordinal)
             : old.GetInt64(1) == old.GetInt64(0)
                 && old.GetString(2) == school.Name + "/signatureSubmissions/" + prior.ToString("N")
                 && source.StartsWith("native-signature-v1:", StringComparison.Ordinal);

@@ -132,6 +132,8 @@ public sealed class SchoolApplicabilityChangeService(ResourceAuthorizer authoriz
             SchoolApplicabilityChangeStatus.ConfigurationChanged => SchoolApplicabilityChangeOutcome.ConfigurationChanged,
             SchoolApplicabilityChangeStatus.SourceExpired => SchoolApplicabilityChangeOutcome.SourceExpired,
             SchoolApplicabilityChangeStatus.DataUnavailable => SchoolApplicabilityChangeOutcome.DataUnavailable,
+            SchoolApplicabilityChangeStatus.Denied => SchoolApplicabilityChangeOutcome.Denied,
+            SchoolApplicabilityChangeStatus.AccessUnavailable => SchoolApplicabilityChangeOutcome.AccessUnavailable,
             _ => throw new InvalidOperationException("Unknown applicability change result.")
         });
     }

@@ -17,7 +17,8 @@ public sealed record SchoolApplicabilityChangeSnapshot(string SchoolName,
 public enum SchoolApplicabilityChangeStatus
 {
     Committed, Replayed, Unchanged, RequestIdReused, NotFound, VersionConflict,
-    PeriodNotOpen, PeriodClosed, ConfigurationChanged, SourceExpired, DataUnavailable
+    PeriodNotOpen, PeriodClosed, ConfigurationChanged, SourceExpired, DataUnavailable,
+    Denied, AccessUnavailable
 }
 
 public sealed record SchoolApplicabilityChangeResult(SchoolApplicabilityChangeStatus Status,

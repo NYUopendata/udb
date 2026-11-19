@@ -188,7 +188,7 @@ public sealed class SqlPreUploadCheckRepository : IPreUploadCheckRepository
     }
 
     private sealed record SchoolRoot(long Requirement, long? Applicability, bool? HasSubmitted, Guid? CurrentEvidence);
-    private static async Task<bool> TrustedCurrentEvidence(SqlConnection c, SqlTransaction t,
+    internal static async Task<bool> TrustedCurrentEvidence(SqlConnection c, SqlTransaction t,
         VerificationResourceName resource, long requirement, Guid evidenceId, CancellationToken ct)
     {
         SignatureEvidenceObservation? observation;
@@ -238,6 +238,9 @@ public sealed class SqlPreUploadCheckRepository : IPreUploadCheckRepository
                 c, t, observation, school!, null, ct) is not null;
         if (observation.SourceRevision.StartsWith("native-source-change-v1:", StringComparison.Ordinal))
             return await SqlNativeSignatureEvidenceVerifier.VerifySourceChangeWithinTransactionAsync(
+                c, t, observation, school!, ct);
+        if (observation.SourceRevision.StartsWith("native-applicability-change-v1:", StringComparison.Ordinal))
+            return await SqlSchoolApplicabilityChangeRepository.VerifyPendingWithinTransactionAsync(
                 c, t, observation, school!, ct);
         if (observation.SourceRevision.StartsWith("native-signature-delete-v1:", StringComparison.Ordinal)
             && Guid.TryParseExact(observation.SourceRevision["native-signature-delete-v1:".Length..], "N", out var deletion))

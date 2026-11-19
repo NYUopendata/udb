@@ -316,6 +316,7 @@ public sealed partial class PreUploadCheckCommandTests
         }
         public async Task<string> OtherFacts() => (string)(await Scalar("SELECT * FROM verification.ReportCheck WHERE PeriodId=@p AND (SchoolId<>'s1' OR CheckId<>'c1') ORDER BY SchoolId,CheckId FOR JSON PATH,INCLUDE_NULL_VALUES"))!;
         public async ValueTask DisposeAsync() => await Execute("""
+            DELETE verification.SchoolApplicabilityChange WHERE PeriodId=@p;
             UPDATE verification.SchoolVerification SET CurrentApplicabilityRevision=NULL,CurrentSignatureEvidenceId=NULL WHERE PeriodId=@p;
             DELETE verification.UnlockGrant WHERE PeriodId=@p;
             DELETE verification.SignatureAttachmentDeletion WHERE PeriodId=@p;
