@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 137,
+  "state_revision": 138,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T07:58:57.986678+00:00",
+  "updated_at": "2026-11-19T08:28:14.327473+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0009",
+    "active_round_id": "WI-06-0010",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "IMPLEMENT_LEGACY_FIRST_STAGE_API_PERSISTENCE",
+      "kind": "REDESIGN_LEGACY_EXTENSION_WITH_UK_AND_CONSOLIDATION",
       "target": "WI-06",
-      "description": "以現行HTTP命令使用的IPreUploadCheckRepository與IReportCheckReadRepository為目標，先補舊表＋側表的適用集合、核章提交歷史與可信讀取快照，再實作回報／撤回及一致DI；不得只切單一寫入端。 現行資料庫維持唯讀。"
+      "description": "以v5為基線，先證明PeriodBinding去留與舊FORM重複處理，再設計最小無FK、UDB命名側表並同步改實際API讀寫路徑；現行資料庫唯讀。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2210,7 +2210,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0006/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0007/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0008/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0009/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0009/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0010/README.md"
         ],
         "review_refs": []
       },
@@ -2238,7 +2239,8 @@
         "WI-06-0006",
         "WI-06-0007",
         "WI-06-0008",
-        "WI-06-0009"
+        "WI-06-0009",
+        "WI-06-0010"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -44978,8 +44980,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0009/analyzer-logs.tar.gz",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "93663b971984c8a317911694b4742346a3fe9da4",
+        "reconciliation_status": "PASS"
       },
       "deliverable_paths": [
         "src/verification/src/IP.Verification.Infrastructure/LegacySqlReportRepository.cs",
@@ -45023,12 +45025,152 @@
           "sha256": "39cc2bdafedf94f336715bd20f81a42a3f135b2dedeebb6738d67da06a7f3cc5"
         }
       ]
+    },
+    {
+      "round_id": "WI-06-0010",
+      "kind": "LEGACY_EXTENSION_SCHEMA_CONSOLIDATION_REVIEW",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T08:28:14.327473+00:00",
+      "finished_at": "2026-11-19T08:28:14.327473+00:00",
+      "start_head": "93663b971984c8a317911694b4742346a3fe9da4",
+      "work_outcome": "COMPLETED",
+      "summary": "依使用者UDB命名、UK取代FK及側表收斂要求，對照舊表與12張側表試作；現行庫聚合唯讀確認學校鍵可規範化、FORM邏輯鍵重複；回復未提交v6/v7，隔離庫恢復v5，產出HTML ERD與逐表必要性。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-01",
+          "WI-05",
+          "WI-06-0009"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/read-only/snapshot.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0009/api-entry-gap.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0010/schema-consolidation-review.md"
+        ],
+        "allowed_actions": [
+          "既有schema與容器唯讀盤點",
+          "隔離庫空試作安全回復",
+          "候選表收斂設計審查"
+        ],
+        "blocked_actions": [
+          "正式資料庫寫入",
+          "將12張試作表或FK升格為正式schema",
+          "宣稱現行HTTP Repository已接線"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "93663b971984c8a317911694b4742346a3fe9da4"
+        },
+        {
+          "id": "specification-hashes",
+          "status": "PASS",
+          "scope": "12個規格輸入SHA-256均相符"
+        },
+        {
+          "id": "current-database-aggregate-select",
+          "status": "PASS",
+          "scope": "只讀聚合：196學校鍵轉小寫無碰撞／符合API ID；35期別；886表冊物理列；未輸出逐校資料"
+        },
+        {
+          "id": "prototype-retraction",
+          "status": "PASS",
+          "scope": "空隔離庫v6/v7在單一交易回復至v5；schema hash等於v5 ledger"
+        },
+        {
+          "id": "legacy-extension-verify",
+          "status": "PASS",
+          "scope": "v5,29舊表,2 View,28來源UK,完整schema指紋"
+        },
+        {
+          "id": "legacy-binding-scenarios",
+          "status": "PASS",
+          "scope": "本地rollback-only舊表綁定與負向案例"
+        },
+        {
+          "id": "normal-solution-build",
+          "status": "PASS",
+          "scope": "Verification.Sql.slnx 0 warning/error"
+        },
+        {
+          "id": "focused-legacy-repository-test",
+          "status": "PASS",
+          "scope": "本地rollback-only測試；結果僅證明現有v5候選未被回復破壞，數量不是品質指標"
+        },
+        {
+          "id": "html-schema-cards",
+          "status": "PASS",
+          "scope": "目前39張表卡／歷史v7快照41張表卡；瀏覽器已開啟"
+        },
+        {
+          "id": "no-fk-udb-naming-and-consolidated-api",
+          "status": "NOT_RUN",
+          "scope": "v5仍有15條FK、PascalCase側表；未完成應用層改接與正式驗收"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0010",
+        "expected_parent": "93663b971984c8a317911694b4742346a3fe9da4",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0010/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0010/schema-consolidation-review.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0010/schema-report.html",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0010/schema-prototype-v7.html",
+          "external/as-is-candidates/verification/local-db/generate-schema-report.py",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0010/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0010/schema-consolidation-review.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0010/schema-report.html",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0010/schema-prototype-v7.html",
+        "external/as-is-candidates/verification/local-db/generate-schema-report.py",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "確認期別ID與RPT_SEQ可否去對照表；依FORM重複來源決定ReportBinding",
+        "以UDB大寫底線及無FK/UK加應用交易驗證重設側表、同步調整舊表Repository與測試",
+        "補適用集合、核章歷史、一致讀取及現行HTTP IPreUploadCheckRepository/DI",
+        "正式資料、帶資料升版及獨立複核仍未驗"
+      ],
+      "next_action": "以v5為基線，先證明PeriodBinding去留與舊FORM重複處理，再設計最小無FK、UDB命名側表並同步改實際API讀寫路徑；現行資料庫唯讀。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0010/README.md",
+          "sha256": "d6a424a5e03ee83fd22519eb1e3e8f26ec56b56408d48dbb5e106db763260eb2"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0010/schema-consolidation-review.md",
+          "sha256": "778cc2410e962fb12e04e7ae7133ae11bfaf2707962945c394c9a70dc260e4f4"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0010/schema-report.html",
+          "sha256": "0b6e48ef48532a13b0d127705bff63e0623b2472d85c4759fac01713b2ad1624"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0010/schema-prototype-v7.html",
+          "sha256": "6f818372c6ace2495dd8ed0c1ea5114fe829436aecdaa6c8632ed3bfb1aa6bc1"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/generate-schema-report.py",
+          "sha256": "3e8589279c91fb925141cd1c12d3535ab9a5fd5d446dbbef936da70d4ba7bb5d"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "7c27a9fb85ba7dda2a4cbc337561dbf78a2c75fb",
+    "sha": "93663b971984c8a317911694b4742346a3fe9da4",
     "kind": "round",
-    "round_id": "WI-06-0008"
+    "round_id": "WI-06-0009"
   },
   "completion": {
     "goal_complete": false,
@@ -45062,7 +45204,10 @@
     "design_boundary": "Isolated unlock deadline and manager non-impersonation boundaries; formal identity/data integration and independent acceptance not delivered.",
     "migration_domain_schema_version": 14,
     "migration_domain_schema_sha256": "8DD4B4430F975B3BBA514316AF58D53F4E6BC48662EE896BD57EDC9FAE4DC81B",
-    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-15-0002.json"
+    "migration_domain_verification_ref": "external/as-is-candidates/verification/implementation-evidence/WI-15-0002.json",
+    "legacy_enhanced_schema_version": 5,
+    "legacy_enhanced_schema_sha256": "8540a3dfb75a43da9276a67d6fc3e5d5ec294f49cba5f210adb4544f587f7df1",
+    "legacy_enhanced_v6_v7_prototype": "RETRACTED_EMPTY_LOCAL_SANDBOX"
   },
   "pending_specification_updates": [
     {
@@ -45161,6 +45306,18 @@
       "round_id": "WI-06-0003",
       "evidence_ref": "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/README.md",
       "implementation_status": "PARTIAL_LEGACY_RESULT_CORE_NOT_HTTP_COMMAND"
+    },
+    {
+      "id": "UDB-UK-SCHEMA-CONSOLIDATION-20261119",
+      "source": "User statements: 新表、新欄位使用UDB命名；不用外鍵、都使用UK；逐表質疑與收斂要求",
+      "confirmed_texts": [
+        "新表，新欄位使用UDB的命名方式",
+        "我不用外鍵, 都使用UK",
+        "有很多新增的表，只有4-6,7的欄位，確認是否有其必要性，質疑存在，沒有表就無法達成功能了嗎？是否需要收斂"
+      ],
+      "scope": "WI-06舊表+側表持久化與後續依賴schema",
+      "status": "EVIDENCE_CAPTURED_PENDING_SPEC_AND_IMPLEMENTATION",
+      "evidence_ref": "external/as-is-candidates/verification/implementation-evidence/WI-06-0010/README.md"
     }
   ]
 }
