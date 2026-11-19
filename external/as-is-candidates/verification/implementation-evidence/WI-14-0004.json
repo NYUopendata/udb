@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-14-0004",
+  "recorded_at": "2026-11-19T06:07:21Z",
+  "evidence_level": "LIVE_READ_ONLY_SECOND_STAGE_RESULT_GRAIN_NOT_TASK_ACCEPTANCE",
+  "baseline_commit": "66df9f398d22754afc1cb894c7033e507f83a751",
+  "source_hashes": [
+    {"path": "external/as-is-candidates/verification/read-only/second-stage-grain-profile.py", "sha256": "19d8895ca1e23442a48d43f27d6fd941f7860fcb7e1c7091e957fa11d38a2316"},
+    {"path": "external/as-is-candidates/verification/read-only/second-stage-grain-profile.json", "sha256": "7a1ad8cac8adca90d914d2a8d7f72081d19a301703a41e662b011c1fee02ec23"},
+    {"path": "external/as-is-candidates/verification/read-only/second-stage-grain-profile.md", "sha256": "3751e228e98b8de362231f93e5a3111a2a4c4ef3d1dd435c7509d5ab022c1969"},
+    {"path": "src/verification/contracts/second-stage-progress.md", "sha256": "debd7679780d1953bbe814740e391261a1be757983255b0c0763f990564c0438"}
+  ],
+  "live_read_only_capture": {
+    "database_identity": "IP_114_PRODUCTION",
+    "capture_path": "external/as-is-candidates/verification/read-only/second-stage-grain-profile.json",
+    "queries": 4,
+    "status": "CAPTURED",
+    "period_115_1_key": "0000221BCEF0",
+    "historical_result_period": "107/2",
+    "historical_active_results": 160,
+    "historical_nonempty_university_keys": 153,
+    "historical_missing_university_rows": 7,
+    "historical_duplicate_form_university_excess_rows": 6,
+    "writes_executed": 0,
+    "personal_rows_exported": 0
+  },
+  "verification": {
+    "python_compile": "PASS",
+    "period_and_result_aggregate_reconciliation": "PASS",
+    "verification_solution_build": "PASS_ZERO_WARNINGS_ZERO_ERRORS",
+    "focused_second_stage_progress_tests": "PASS",
+    "formal_second_stage_api": "NOT_RUN",
+    "independent_review": "NOT_RUN"
+  },
+  "limits": [
+    "Legacy period ACTIVE 全為Y，不能作為新目標期別的唯一判準。",
+    "舊結果中的校別和操作者分布不是已核定的內部任務粒度、作業小組指派或完成狀態。",
+    "已提出指定期別及任務粒度裁定；在答覆前不建立Second正式寫入與發布入口。"
+  ],
+  "current_database_accessed": true,
+  "current_database_writes_executed": 0,
+  "push_performed": false
+}

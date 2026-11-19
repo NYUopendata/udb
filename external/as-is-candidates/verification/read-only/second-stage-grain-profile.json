@@ -1,0 +1,191 @@
+{
+  "schema_version": "verification.second-stage-grain-profile.v1",
+  "captured_at": "2026-11-19T06:05:43.907159+00:00",
+  "source_kind": "LIVE_READ_ONLY",
+  "database_identity": "IP_114_PRODUCTION",
+  "status": "CAPTURED",
+  "profiles": {
+    "period_calendar": {
+      "status": "PASS",
+      "rows": [
+        {
+          "period_key": "0000000000A4",
+          "period_rows": 1,
+          "earliest_year": 100,
+          "latest_year": 100,
+          "earliest_semester": 1,
+          "latest_semester": 1,
+          "active_period_rows": 1
+        },
+        {
+          "period_key": "00001454D013",
+          "period_rows": 1,
+          "earliest_year": 107,
+          "latest_year": 107,
+          "earliest_semester": 2,
+          "latest_semester": 2,
+          "active_period_rows": 1
+        },
+        {
+          "period_key": "000015905D4C",
+          "period_rows": 1,
+          "earliest_year": 108,
+          "latest_year": 108,
+          "earliest_semester": 2,
+          "latest_semester": 2,
+          "active_period_rows": 1
+        },
+        {
+          "period_key": "0000171C190F",
+          "period_rows": 1,
+          "earliest_year": 109,
+          "latest_year": 109,
+          "earliest_semester": 1,
+          "latest_semester": 1,
+          "active_period_rows": 1
+        },
+        {
+          "period_key": "0000171C1910",
+          "period_rows": 1,
+          "earliest_year": 109,
+          "latest_year": 109,
+          "earliest_semester": 2,
+          "latest_semester": 2,
+          "active_period_rows": 1
+        },
+        {
+          "period_key": "000017625739",
+          "period_rows": 1,
+          "earliest_year": 110,
+          "latest_year": 110,
+          "earliest_semester": 1,
+          "latest_semester": 1,
+          "active_period_rows": 1
+        },
+        {
+          "period_key": "00001773C9EC",
+          "period_rows": 1,
+          "earliest_year": 111,
+          "latest_year": 111,
+          "earliest_semester": 1,
+          "latest_semester": 1,
+          "active_period_rows": 1
+        },
+        {
+          "period_key": "00001C8E798D",
+          "period_rows": 1,
+          "earliest_year": 112,
+          "latest_year": 112,
+          "earliest_semester": 0,
+          "latest_semester": 0,
+          "active_period_rows": 1
+        },
+        {
+          "period_key": "00001F02B421",
+          "period_rows": 1,
+          "earliest_year": 113,
+          "latest_year": 113,
+          "earliest_semester": 2,
+          "latest_semester": 2,
+          "active_period_rows": 1
+        },
+        {
+          "period_key": "00001F02B422",
+          "period_rows": 1,
+          "earliest_year": 113,
+          "latest_year": 113,
+          "earliest_semester": 0,
+          "latest_semester": 0,
+          "active_period_rows": 1
+        },
+        {
+          "period_key": "00002090C5F2",
+          "period_rows": 1,
+          "earliest_year": 114,
+          "latest_year": 114,
+          "earliest_semester": 1,
+          "latest_semester": 1,
+          "active_period_rows": 1
+        },
+        {
+          "period_key": "00002090C5F3",
+          "period_rows": 1,
+          "earliest_year": 114,
+          "latest_year": 114,
+          "earliest_semester": 2,
+          "latest_semester": 2,
+          "active_period_rows": 1
+        },
+        {
+          "period_key": "0000221BCEF0",
+          "period_rows": 1,
+          "earliest_year": 115,
+          "latest_year": 115,
+          "earliest_semester": 1,
+          "latest_semester": 1,
+          "active_period_rows": 1
+        }
+      ]
+    },
+    "second_result_grain": {
+      "status": "PASS",
+      "rows": [
+        {
+          "period_key": "00001454D013",
+          "active_result_rows": 160,
+          "forms_with_results": 1,
+          "distinct_university_keys": 153,
+          "missing_university_rows": 7,
+          "distinct_result_actors": 160
+        }
+      ]
+    },
+    "duplicate_form_university_groups": {
+      "status": "PASS",
+      "rows": [
+        {
+          "period_key": "00001454D013",
+          "duplicate_groups": 1,
+          "excess_rows": 6
+        }
+      ]
+    }
+  },
+  "query_audit": [
+    {
+      "label": "identity",
+      "statement_sha256": "02721714f86f0bb7027f5dc43f7019113b7e89f7f4a557bac19399c288f7f0d8",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "label": "period_calendar",
+      "statement_sha256": "a3020ea4c4a43c86716c0a2719627a9f5ffdc97ccd342e06ea7d920ff9f30ca1",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 13
+    },
+    {
+      "label": "second_result_grain",
+      "statement_sha256": "c24b6d3101f83d7096a188dad94d43f82ef49cb8e29f3215bdd4fdb85e4179a4",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "label": "duplicate_form_university_groups",
+      "statement_sha256": "9a09eecf718b5b1905a8761e54c9a3d7110a2c351e1c2a6745dcba6704e65c3d",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 1
+    }
+  ],
+  "writes_executed": 0,
+  "personal_rows_exported": 0,
+  "limitations": [
+    "Period labels and legacy result school keys do not nominate the migration period or define internal task grain.",
+    "Separate SELECT statements are not one transactionally consistent snapshot.",
+    "A result actor or school key does not prove workgroup assignment or publication authority."
+  ]
+}
