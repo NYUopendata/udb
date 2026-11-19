@@ -32,13 +32,20 @@ public sealed class ReportCheckListApiTests
         Assert.Equal(3,f.Source.Calls);Assert.Equal("legacy-user-1",f.Source.LastActor!.LegacyUserKey);
     }
     [Fact]
-    public async Task List_http_default_size_resize_filter_and_order_use_the_same_collection()
+    public async Task List_http_default_size_and_resized_next_page_use_the_same_collection()
     {
-        await using var f=new Fixture();var first=await f.Get();Assert.Equal(2,first.GetProperty("reportChecks").GetArrayLength());var token=first.GetProperty("nextPageToken").GetString();Assert.NotEmpty(token!);
-        var rest=await f.Get("?pageSize=999&pageToken="+token);Assert.Equal(Name(1),Assert.Single(rest.GetProperty("reportChecks").EnumerateArray()).GetProperty("name").GetString());Assert.Equal("",rest.GetProperty("nextPageToken").GetString());
+        await using var f=new Fixture();var first=await f.Get();var token=first.GetProperty("nextPageToken").GetString();
+        var rest=await f.Get("?pageSize=999&pageToken="+token);
+        Assert.Equal(2,first.GetProperty("reportChecks").GetArrayLength());Assert.NotEmpty(token!);
+        Assert.Equal(Name(1),Assert.Single(rest.GetProperty("reportChecks").EnumerateArray()).GetProperty("name").GetString());Assert.Equal("",rest.GetProperty("nextPageToken").GetString());
+    }
+    [Fact]
+    public async Task List_http_filter_and_order_use_the_same_collection()
+    {
+        await using var f=new Fixture();
         var filtered=await f.Get("?filter="+Uri.EscapeDataString("section = \"first\" AND state = \"PENDING\"")+"&orderBy=name%20desc");
-        Assert.Equal(Name(2),Assert.Single(filtered.GetProperty("reportChecks").EnumerateArray()).GetProperty("name").GetString());
         var empty=await f.Get("?filter="+Uri.EscapeDataString("reportConfig = \"verificationPeriods/other/reportConfigs/cfg1\""));Assert.Empty(empty.GetProperty("reportChecks").EnumerateArray());
+        Assert.Equal(Name(2),Assert.Single(filtered.GetProperty("reportChecks").EnumerateArray()).GetProperty("name").GetString());
     }
     [Theory]
     [InlineData("?pageSize=-1")][InlineData("?pageSize=")][InlineData("?pageSize=2147483648")][InlineData("?pageSize=1.5")][InlineData("?pageSize=%201")]
@@ -65,10 +72,15 @@ public sealed class ReportCheckListApiTests
         Assert.Equal(Name(1),Assert.Single((await f.Get()).GetProperty("reportChecks").EnumerateArray()).GetProperty("name").GetString());Assert.Equal(new[]{Name(1)},f.Repo.LastNames);
     }
     [Fact]
-    public async Task List_http_empty_read_scope_does_not_skip_full_membership_validation()
+    public async Task List_http_empty_read_scope_returns_no_rows()
     {
         await using var f=new Fixture();f.Source.Grants=[f.Source.Grants[0]];Assert.Empty((await f.Get()).GetProperty("reportChecks").EnumerateArray());Assert.Equal(1,f.Repo.Reads);
-        f.Repo.Fault="unknown";await f.Get(status:503,reason:"REPORT_CHECK_DATA_UNAVAILABLE");Assert.Equal(2,f.Repo.Reads);
+    }
+    [Fact]
+    public async Task List_http_empty_read_scope_still_validates_membership_metadata()
+    {
+        await using var f=new Fixture();f.Source.Grants=[f.Source.Grants[0]];f.Repo.Fault="unknown";
+        await f.Get(status:503,reason:"REPORT_CHECK_DATA_UNAVAILABLE");Assert.Equal(1,f.Repo.Reads);
     }
     [Theory]
     [InlineData("filter")][InlineData("scope")][InlineData("ordering")][InlineData("expired")]
@@ -98,18 +110,24 @@ public sealed class ReportCheckListApiTests
     public async Task List_http_unconfigured_dependencies_fail_closed(string missing,string reason)
     {await using var f=new Fixture(missing:missing);await f.Get(status:503,reason:reason);}
     [Fact]
-    public async Task List_http_invalid_parent_and_missing_identity_stop_before_sources()
+    public async Task List_http_invalid_parent_stops_before_sources()
     {
         await using var f=new Fixture();await f.Get(parent:Parent.Replace("p115","INVALID"),status:400,reason:"REQUEST_INVALID");Assert.Equal(0,f.Source.Calls);
-        f.Client.DefaultRequestHeaders.Authorization=null;await f.Get(status:401,reason:"IDENTITY_REQUIRED");Assert.Equal(0,f.Source.Calls);Assert.Equal(0,f.Repo.Reads);
+    }
+    [Fact]
+    public async Task List_http_missing_identity_stops_before_sources()
+    {
+        await using var f=new Fixture();f.Client.DefaultRequestHeaders.Authorization=null;
+        await f.Get(status:401,reason:"IDENTITY_REQUIRED");Assert.Equal(0,f.Source.Calls);Assert.Equal(0,f.Repo.Reads);
     }
     [Fact]
     public async Task List_http_cancellation_reaches_repository_and_same_client_recovers()
     {
-        await using var f=new Fixture();await f.Get();f.Repo.WaitForCancellation=true;using var cancel=new CancellationTokenSource();
+        await using var f=new Fixture();f.Repo.WaitForCancellation=true;using var cancel=new CancellationTokenSource();
         var read=f.Client.GetAsync("/v1/"+Parent+"/reportChecks",cancel.Token);await f.Repo.Entered.Task.WaitAsync(TimeSpan.FromSeconds(5));cancel.Cancel();
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(()=>read);await f.Repo.Finished.Task.WaitAsync(TimeSpan.FromSeconds(5));
-        f.Repo.WaitForCancellation=false;await f.Get();Assert.Equal(3,f.Repo.Reads);
+        var cancellation=await Record.ExceptionAsync(async()=>await read);await f.Repo.Finished.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        f.Repo.WaitForCancellation=false;var recovered=await f.Get();
+        Assert.IsAssignableFrom<OperationCanceledException>(cancellation);Assert.NotEmpty(recovered.GetProperty("reportChecks").EnumerateArray());Assert.Equal(2,f.Repo.Reads);
     }
 
     private sealed class Clock:TimeProvider {public DateTimeOffset Value=Now;public override DateTimeOffset GetUtcNow()=>Value;}
