@@ -108,10 +108,11 @@ public sealed partial class SignatureUploadJournalTests
     {
         await using var f = await Fixture.Create(); var before = await f.SchoolState();
         var ledger = (string)(await f.Scalar("SELECT * FROM verification.SchemaMigration WHERE Version<=9 ORDER BY Version FOR JSON PATH"))!;
+        Exception? migrationFailure = null; object? versionAfterFailure = null; string? schoolAfterFailure = null;
         // Isolated later-version tables are empty. Reconstruct the recorded v9 baseline for forward-upgrade verification.
         try
         {
-            await f.Execute("DROP TABLE verification.ReminderAttempt; DROP TABLE verification.ReminderRequest; DROP TABLE verification.SourceChangePair; DROP TABLE verification.SourceChangeReceipt; DROP TABLE verification.UnlockGrant; DROP TABLE verification.SignatureAttachmentDeletion; DROP TABLE verification.SignatureSubmission; DROP TABLE verification.SignatureUploadAttempt; DELETE verification.SchemaMigration WHERE Version>=10");
+            await f.Execute("DROP TABLE verification.SchoolApplicabilityChange; DROP TABLE verification.ReminderAttempt; DROP TABLE verification.ReminderRequest; DROP TABLE verification.SourceChangePair; DROP TABLE verification.SourceChangeReceipt; DROP TABLE verification.UnlockGrant; DROP TABLE verification.SignatureAttachmentDeletion; DROP TABLE verification.SignatureSubmission; DROP TABLE verification.SignatureUploadAttempt; DELETE verification.SchemaMigration WHERE Version>=10");
             await f.Execute("""
                 CREATE TRIGGER verification_wi11_ddl_fault ON DATABASE FOR CREATE_TABLE AS
                 BEGIN
@@ -120,19 +121,27 @@ public sealed partial class SignatureUploadJournalTests
                         THROW 51044,'Synthetic upload migration fault',1;
                 END
                 """);
-            Assert.Contains((await Assert.ThrowsAsync<SqlException>(() => new SchemaMigrator(f.Database).ApplyAsync())).Errors.Cast<SqlError>(), x => x.Number == 51044);
-            Assert.Equal(9, await f.Scalar("SELECT MAX(Version) FROM verification.SchemaMigration"));
-            Assert.Equal(before, await f.SchoolState());
+            migrationFailure = await Record.ExceptionAsync(() => new SchemaMigrator(f.Database).ApplyAsync());
+            versionAfterFailure = await f.Scalar("SELECT MAX(Version) FROM verification.SchemaMigration");
+            schoolAfterFailure = await f.SchoolState();
         }
         finally
         {
             await f.Execute("DROP TRIGGER IF EXISTS verification_wi11_ddl_fault ON DATABASE");
             await new SchemaMigrator(f.Database).ApplyAsync();
         }
-        Assert.Equal(18, await f.Scalar("SELECT MAX(Version) FROM verification.SchemaMigration"));
-        Assert.Equal(before, await f.SchoolState());
-        Assert.Equal(ledger, await f.Scalar("SELECT * FROM verification.SchemaMigration WHERE Version<=9 ORDER BY Version FOR JSON PATH"));
-        Assert.Equal(0, await f.Count());
+        var versionAfterRetry = await f.Scalar("SELECT MAX(Version) FROM verification.SchemaMigration");
+        var schoolAfterRetry = await f.SchoolState();
+        var ledgerAfterRetry = await f.Scalar("SELECT * FROM verification.SchemaMigration WHERE Version<=9 ORDER BY Version FOR JSON PATH");
+        var attemptsAfterRetry = await f.Count();
+
+        Assert.Contains(Assert.IsType<SqlException>(migrationFailure).Errors.Cast<SqlError>(), x => x.Number == 51044);
+        Assert.Equal(9, versionAfterFailure);
+        Assert.Equal(before, schoolAfterFailure);
+        Assert.Equal(18, versionAfterRetry);
+        Assert.Equal(before, schoolAfterRetry);
+        Assert.Equal(ledger, ledgerAfterRetry);
+        Assert.Equal(0, attemptsAfterRetry);
     }
 
     private sealed class Fixture : IAsyncDisposable

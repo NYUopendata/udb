@@ -1,0 +1,14 @@
+query: SELECT MAX(Version) AS MigrationVersion FROM verification.SchemaMigration; SELECT COUNT(*) AS SchoolRows FROM verification.SchoolVerification; SELECT COUNT(*) AS ApplicabilityChangeRows FROM verification.SchoolApplicabilityChange; SELECT COUNT(*) AS DdlFaultTriggers FROM sys.triggers WHERE name='verification_wi11_ddl_fault';
+exit: 0
+18
+
+(1 rows affected)
+0
+
+(1 rows affected)
+0
+
+(1 rows affected)
+0
+
+(1 rows affected)

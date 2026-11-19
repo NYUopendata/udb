@@ -9,7 +9,7 @@
     <Analyzer Include="$(VerificationAnalyzerEvidenceRoot)csr/Infrastructure.Analyzer.dll" />
     <Analyzer Include="$(VerificationAnalyzerEvidenceRoot)csr/Infrastructure.Analyzer.Roslyn.dll" />
   </ItemGroup>
-  <ItemGroup Condition="'$(VerificationAnalyzerKind)' == 'ctr' and '$(MSBuildProjectName)' == 'IP.Verification.Api.Tests'">
+  <ItemGroup Condition="'$(VerificationAnalyzerKind)' == 'ctr' and ('$(MSBuildProjectName)' == 'IP.Verification.Api.Tests' or '$(MSBuildProjectName)' == 'IP.Verification.Sql.Tests')">
     <Analyzer Include="$(VerificationAnalyzerEvidenceRoot)ctr/CSharpTestRule.Analyzers.dll" />
     <Analyzer Include="$(VerificationAnalyzerEvidenceRoot)ctr/CSharpTestRule.Contracts.dll" />
     <Analyzer Include="$(VerificationAnalyzerEvidenceRoot)ctr/Infrastructure.Analyzer.dll" />

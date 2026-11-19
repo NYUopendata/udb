@@ -1,4 +1,3 @@
-using System.Text;
 using IP.Verification.Application.Authorization;
 
 namespace IP.Verification.Application.Persistence;
@@ -44,7 +43,10 @@ public static class SignatureUploadPlanValidation
             size += file.SizeBytes;
         }
         if (size > SignatureUploadLimits.MaximumGroupBytes) throw new ArgumentException("Signature upload group is too large.");
-        return plan with { Files = files.Select(x => x with { Sha256 = x.Sha256.ToUpperInvariant() }).ToArray() };
+        var normalized = new SignatureUploadFilePlan[files.Length];
+        for (var i = 0; i < files.Length; i++)
+            normalized[i] = files[i] with { Sha256 = files[i].Sha256.ToUpperInvariant() };
+        return plan with { Files = normalized };
     }
 
     public static VerificationTarget ValidateScope(VerificationActor actor, string schoolName, Guid attemptId)
@@ -58,7 +60,13 @@ public static class SignatureUploadPlanValidation
     private static bool Text(string? value)
     {
         if (string.IsNullOrWhiteSpace(value)) return false;
-        try { _ = new UTF8Encoding(false, true).GetByteCount(value); return true; }
-        catch (EncoderFallbackException) { return false; }
+        for (var i = 0; i < value.Length; i++)
+        {
+            if (!char.IsSurrogate(value[i])) continue;
+            if (!char.IsHighSurrogate(value[i]) || i + 1 == value.Length || !char.IsLowSurrogate(value[i + 1]))
+                return false;
+            i++;
+        }
+        return true;
     }
 }

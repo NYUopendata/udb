@@ -122,10 +122,20 @@ public sealed class SignatureGroupStorageService
     private static string Hash(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes));
     private static StoredSignatureFile Receipt(ReservedSignatureFile file) => new(file.Id, file.File.SizeBytes, file.File.Sha256);
     private static bool Matches(PreparedSignatureUpload? a, VerificationActor actor, SignatureUploadPlan plan)
-        => a is not null && a.FormatVersion == 1 && a.AttemptId == plan.AttemptId && a.SchoolName == plan.SchoolName
-            && a.RequirementRevision == plan.RequirementRevision && a.SummaryEtag == plan.SummaryEtag
-            && a.Actor is not null && a.Actor.Issuer == actor.Issuer && a.Actor.Subject == actor.Subject
-            && !string.IsNullOrWhiteSpace(a.Actor.LegacyUserKey) && a.CreatedAt != default && a.CreatedAt.Offset == TimeSpan.Zero
-            && a.Files is not null && a.Files.Count == plan.Files.Count && a.Files.All(x => x is not null && x.Id != Guid.Empty && x.File is not null)
-            && a.Files.Select(x => x.Id).Distinct().Count() == a.Files.Count && a.Files.Select(x => x.File).SequenceEqual(plan.Files);
+    {
+        if (a is null || a.FormatVersion != 1 || a.AttemptId != plan.AttemptId || a.SchoolName != plan.SchoolName
+            || a.RequirementRevision != plan.RequirementRevision || a.SummaryEtag != plan.SummaryEtag
+            || a.Actor is null || a.Actor.Issuer != actor.Issuer || a.Actor.Subject != actor.Subject
+            || string.IsNullOrWhiteSpace(a.Actor.LegacyUserKey) || a.CreatedAt == default || a.CreatedAt.Offset != TimeSpan.Zero
+            || a.Files is null || a.Files.Count != plan.Files.Count) return false;
+
+        var ids = new HashSet<Guid>();
+        for (var i = 0; i < a.Files.Count; i++)
+        {
+            var file = a.Files[i];
+            if (file is null || file.Id == Guid.Empty || file.File is null || !ids.Add(file.Id)
+                || !EqualityComparer<SignatureUploadFilePlan>.Default.Equals(file.File, plan.Files[i])) return false;
+        }
+        return true;
+    }
 }
