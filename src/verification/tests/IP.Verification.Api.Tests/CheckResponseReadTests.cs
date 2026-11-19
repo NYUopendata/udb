@@ -48,7 +48,8 @@ public sealed class CheckResponseReadTests
     public async Task Each_role_requires_its_explicit_history_capability(BusinessRole role)
     {
         var f = new Fixture(); f.Access.Grants = [f.Access.Grants[0] with { Role = role }]; if (role != BusinessRole.School) f.Access.Schools = [];
-        Assert.Equal(CheckResponseReadOutcome.Success, (await f.Get()).Outcome); Assert.Equal(CheckResponseReadOutcome.Success, (await f.List()).Outcome);
+        var resource = await f.Get(); var page = await f.List();
+        Assert.Equal(CheckResponseReadOutcome.Success, resource.Outcome); Assert.Equal(CheckResponseReadOutcome.Success, page.Outcome);
     }
     [Theory]
     [InlineData("current-read")][InlineData("wrong-school")][InlineData("wrong-period")]
@@ -67,8 +68,9 @@ public sealed class CheckResponseReadTests
         if (fault == "ambiguous-school") f.Access.Schools = ["s01", "s02"];
         if (fault == "wrong-actor") f.Access.ActorMutation = a => a with { Subject = Original.Subject };
         f.Repo.Absent = true;
-        Assert.Equal(CheckResponseReadOutcome.Denied, (await f.Get()).Outcome);
-        Assert.Equal(CheckResponseReadOutcome.Denied, (await f.Service.ListAsync(Caller, new(Parent, -1, "bad", "bad", "bad"))).Outcome);
+        var resource = await f.Get(); var page = await f.Service.ListAsync(Caller, new(Parent, -1, "bad", "bad", "bad"));
+        Assert.Equal(CheckResponseReadOutcome.Denied, resource.Outcome);
+        Assert.Equal(CheckResponseReadOutcome.Denied, page.Outcome);
         Assert.Equal(0, f.Repo.Calls);
     }
     [Theory]
@@ -91,30 +93,33 @@ public sealed class CheckResponseReadTests
     public async Task Known_parent_absence_is_not_an_empty_history(bool list)
     { var f = new Fixture(); f.Repo.Absent = true; Assert.Equal(CheckResponseReadOutcome.NotFound, list ? (await f.List()).Outcome : (await f.Get()).Outcome); }
     [Fact]
-    public async Task Never_responded_parent_is_known_empty_and_future_revision_is_not_found()
+    public async Task Never_responded_parent_has_empty_history_and_no_first_response()
     {
         var f = new Fixture(); f.Repo.Rows = []; f.Repo.LastRevision = 0;
-        var page = await f.List(); Assert.Equal(CheckResponseReadOutcome.Success, page.Outcome); Assert.Empty(page.Responses); Assert.Empty(page.NextPageToken);
-        Assert.Equal(CheckResponseReadOutcome.NotFound, (await f.Get()).Outcome);
-        f.Repo.Rows = [Row(1)]; f.Repo.LastRevision = 1; Assert.Equal(CheckResponseReadOutcome.NotFound, (await f.Get(2)).Outcome);
+        var page = await f.List(); var missing = await f.Get();
+        Assert.Equal(CheckResponseReadOutcome.Success, page.Outcome); Assert.Empty(page.Responses); Assert.Empty(page.NextPageToken);
+        Assert.Equal(CheckResponseReadOutcome.NotFound, missing.Outcome);
+    }
+    [Fact]
+    public async Task Future_revision_is_not_found_when_earlier_history_exists()
+    {
+        var f = new Fixture(); f.Repo.Rows = [Row(1)]; f.Repo.LastRevision = 1;
+        Assert.Equal(CheckResponseReadOutcome.NotFound, (await f.Get(2)).Outcome);
     }
     [Theory]
     [InlineData("")][InlineData("responseRevision")][InlineData("responseRevision desc")]
     public async Task Bounded_pages_preserve_numeric_order_allow_size_changes_and_ignore_new_appends(string order)
     {
-        var f = new Fixture(); f.Repo.LastRevision = 12; f.Repo.Rows = Enumerable.Range(1,12).Select(x=>Row(x)).ToList();
-        var first = await f.List(size:2, order:order); Assert.Equal(CheckResponseReadOutcome.Success, first.Outcome);
-        Assert.Equal(2, f.Repo.LastWindow!.Limit); Assert.Equal(order != "responseRevision" ? new long[]{12,11} : [1,2], first.Responses.Select(x=>x.ResponseRevision));
-        Assert.NotEmpty(first.NextPageToken); Assert.DoesNotContain(Parent, first.NextPageToken);
-        f.Repo.Rows.Add(Row(13)); f.Repo.LastRevision = 13;
-        var all = first.Responses.ToList(); var token = first.NextPageToken; var calls = 0;
-        while (token.Length > 0)
-        {
-            var page = await f.List(size:3, token:token, order:order); Assert.Equal(CheckResponseReadOutcome.Success, page.Outcome);
-            Assert.Equal(12, f.Repo.LastWindow!.UpperRevision); Assert.True(page.Responses.Count<=3); all.AddRange(page.Responses); token = page.NextPageToken;
-            Assert.True(++calls < 10);
-        }
-        Assert.Equal(order == "responseRevision" ? Enumerable.Range(1,12).Select(x=>(long)x) : Enumerable.Range(1,12).Reverse().Select(x=>(long)x), all.Select(x=>x.ResponseRevision));
+        var f = new Fixture(); f.Repo.LastRevision = 5; f.Repo.Rows = Enumerable.Range(1,5).Select(x=>Row(x)).ToList();
+        var first = await f.List(size:2, order:order); var firstWindow = f.Repo.LastWindow;
+        f.Repo.Rows.Add(Row(6)); f.Repo.LastRevision = 6;
+        var second = await f.List(size:3, token:first.NextPageToken, order:order); var secondWindow = f.Repo.LastWindow;
+        var all = first.Responses.Concat(second.Responses).Select(x=>x.ResponseRevision);
+        Assert.Equal(CheckResponseReadOutcome.Success, first.Outcome); Assert.Equal(CheckResponseReadOutcome.Success, second.Outcome);
+        Assert.Equal(2, firstWindow!.Limit); Assert.Equal(3, secondWindow!.Limit); Assert.Equal(5, secondWindow.UpperRevision);
+        Assert.Equal(order != "responseRevision" ? new long[]{5,4} : [1,2], first.Responses.Select(x=>x.ResponseRevision));
+        Assert.NotEmpty(first.NextPageToken); Assert.DoesNotContain(Parent, first.NextPageToken); Assert.Empty(second.NextPageToken);
+        Assert.Equal(order == "responseRevision" ? Enumerable.Range(1,5).Select(x=>(long)x) : Enumerable.Range(1,5).Reverse().Select(x=>(long)x), all);
         Assert.Equal(Caller, f.Access.LastActor);
     }
     [Theory]
@@ -133,26 +138,38 @@ public sealed class CheckResponseReadTests
     [InlineData("actor")][InlineData("parent")][InlineData("expired")][InlineData("malformed")][InlineData("purpose")]
     public async Task Token_cannot_change_binding_or_continue_after_expiry(string change)
     {
-        var f = new Fixture(); var token = (await f.List(size:1)).NextPageToken; Assert.NotEmpty(token); var calls = f.Repo.Calls;
+        var f = new Fixture(); var issuedToken = (await f.List(size:1)).NextPageToken; var token = issuedToken; var calls = f.Repo.Calls;
         var actor = change == "actor" ? Caller with { Subject = Original.Subject } : Caller;
         var parent = change=="parent" ? Parent.Replace("r1","r2") : Parent;
         if (change=="parent") f.Access.Grants = [f.Access.Grants[0] with{ResourceName=parent}];
         if (change=="expired") f.Clock.Value=Now.AddMinutes(5);
         if (change is "malformed" or "purpose")
         {
-            Assert.True(f.Codec.TryUnprotect(token,out var text)); var json=System.Text.Json.Nodes.JsonNode.Parse(text!)!;
+            if (!f.Codec.TryUnprotect(token,out var text)) throw new InvalidOperationException("The fixture did not issue a readable token.");
+            var json=System.Text.Json.Nodes.JsonNode.Parse(text!)!;
             if(change=="purpose")json["Context"]="other-purpose";
             token=f.Codec.Protect(change=="malformed"?"{broken":json.ToJsonString());
         }
         var result=await f.Service.ListAsync(actor,new(parent,1,token));
-        Assert.Equal(CheckResponseReadOutcome.InvalidRequest,result.Outcome);Assert.Equal(calls,f.Repo.Calls);
+        Assert.NotEmpty(issuedToken); Assert.Equal(CheckResponseReadOutcome.InvalidRequest,result.Outcome);Assert.Equal(calls,f.Repo.Calls);
     }
     [Fact]
-    public async Task Token_reuse_needs_current_grant_and_expiry_is_not_extended_by_next_page()
+    public async Task Next_page_does_not_extend_original_token_expiry()
     {
-        var f=new Fixture();var first=await f.List(size:1);f.Clock.Value=Now.AddMinutes(4);var second=await f.List(size:1,token:first.NextPageToken);Assert.Equal(CheckResponseReadOutcome.Success,second.Outcome);
-        f.Clock.Value=Now.AddMinutes(5);Assert.Equal(CheckResponseReadOutcome.InvalidRequest,(await f.List(token:second.NextPageToken)).Outcome);
-        f.Access.Grants=[];Assert.Equal(CheckResponseReadOutcome.Denied,(await f.List(token:first.NextPageToken)).Outcome);
+        var f=new Fixture();var first=await f.List(size:1);f.Clock.Value=Now.AddMinutes(4);
+        var second=await f.List(size:1,token:first.NextPageToken);
+        f.Clock.Value=Now.AddMinutes(5);var expired=await f.List(token:second.NextPageToken);
+        Assert.Equal(CheckResponseReadOutcome.Success,first.Outcome); Assert.NotEmpty(first.NextPageToken);
+        Assert.Equal(CheckResponseReadOutcome.Success,second.Outcome); Assert.NotEmpty(second.NextPageToken);
+        Assert.Equal(CheckResponseReadOutcome.InvalidRequest,expired.Outcome);
+    }
+    [Fact]
+    public async Task Token_reuse_after_grant_revocation_is_denied_before_storage()
+    {
+        var f=new Fixture();var first=await f.List(size:1);var reads=f.Repo.Calls;
+        f.Access.Grants=[];var denied=await f.List(token:first.NextPageToken);
+        Assert.Equal(CheckResponseReadOutcome.Success,first.Outcome); Assert.NotEmpty(first.NextPageToken);
+        Assert.Equal(CheckResponseReadOutcome.Denied,denied.Outcome); Assert.Equal(reads,f.Repo.Calls);
     }
     [Theory]
     [InlineData("parent")][InlineData("missing-row")][InlineData("cross-row")]
@@ -172,8 +189,9 @@ public sealed class CheckResponseReadTests
                 _=>r
             }).ToArray()}
         };
-        Assert.Equal(CheckResponseReadOutcome.DataUnavailable,(await f.List()).Outcome);
-        Assert.Equal(CheckResponseReadOutcome.DataUnavailable,(await f.Get()).Outcome);
+        var page=await f.List();var resource=await f.Get();
+        Assert.Equal(CheckResponseReadOutcome.DataUnavailable,page.Outcome);
+        Assert.Equal(CheckResponseReadOutcome.DataUnavailable,resource.Outcome);
     }
     [Fact]
     public async Task Sequence_rollback_while_paging_is_not_successful_end_of_history()
@@ -182,10 +200,16 @@ public sealed class CheckResponseReadTests
         Assert.Equal(CheckResponseReadOutcome.DataUnavailable,(await f.List(token:token)).Outcome);
     }
     [Fact]
-    public async Task Get_int64_max_and_historical_text_are_not_limited_by_new_command_input_policy()
+    public async Task Get_int64_max_preserves_historical_text_beyond_current_input_limit()
     {
         var f=new Fixture();var row=Row(long.MaxValue) with{Comment=new string('字',250)};f.Repo.Rows=[row];f.Repo.LastRevision=long.MaxValue;
-        Assert.Equal(row,(await f.Get(long.MaxValue)).Resource);Assert.Equal(CheckResponseReadOutcome.DataUnavailable,(await f.List(size:2)).Outcome);
+        Assert.Equal(row,(await f.Get(long.MaxValue)).Resource);
+    }
+    [Fact]
+    public async Task List_rejects_incomplete_history_at_int64_max()
+    {
+        var f=new Fixture();f.Repo.Rows=[Row(long.MaxValue)];f.Repo.LastRevision=long.MaxValue;
+        Assert.Equal(CheckResponseReadOutcome.DataUnavailable,(await f.List(size:2)).Outcome);
     }
     [Theory]
     [InlineData("access")][InlineData("storage")][InlineData("after-access")]
@@ -193,7 +217,8 @@ public sealed class CheckResponseReadTests
     {
         var f=new Fixture();f.Access.Unavailable=fault=="access";f.Repo.Unavailable=fault=="storage";if(fault=="after-access")f.Repo.OnRead=()=>f.Access.Unavailable=true;
         var expected=fault=="storage"?CheckResponseReadOutcome.PersistenceUnavailable:CheckResponseReadOutcome.AccessUnavailable;
-        Assert.Equal(expected,(await f.Get()).Outcome);Assert.Equal(expected,(await f.List()).Outcome);
+        var resource=await f.Get();var page=await f.List();
+        Assert.Equal(expected,resource.Outcome);Assert.Equal(expected,page.Outcome);
     }
     [Theory]
     [InlineData(false)][InlineData(true)]
@@ -209,9 +234,13 @@ public sealed class CheckResponseReadTests
     [Fact]
     public async Task Invalid_resource_shapes_never_reach_authorization_or_storage()
     {
-        var f=new Fixture();Assert.Equal(CheckResponseReadOutcome.InvalidRequest,(await f.Service.GetAsync(Caller,Parent)).Outcome);
-        Assert.Equal(CheckResponseReadOutcome.InvalidRequest,(await f.Service.ListAsync(Caller,new(Name(1)))).Outcome);
-        Assert.Equal(CheckResponseReadOutcome.InvalidRequest,(await f.Service.ListAsync(Caller,null!)).Outcome);Assert.Equal(0,f.Access.Calls);Assert.Equal(0,f.Repo.Calls);
+        var f=new Fixture();var resource=await f.Service.GetAsync(Caller,Parent);
+        var responseParent=await f.Service.ListAsync(Caller,new(Name(1)));
+        var missingRequest=await f.Service.ListAsync(Caller,null!);
+        Assert.Equal(CheckResponseReadOutcome.InvalidRequest,resource.Outcome);
+        Assert.Equal(CheckResponseReadOutcome.InvalidRequest,responseParent.Outcome);
+        Assert.Equal(CheckResponseReadOutcome.InvalidRequest,missingRequest.Outcome);
+        Assert.Equal(0,f.Access.Calls);Assert.Equal(0,f.Repo.Calls);
     }
     private sealed class Fixture
     {
