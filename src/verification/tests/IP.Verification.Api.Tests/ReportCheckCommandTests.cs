@@ -49,13 +49,28 @@ public sealed class ReportCheckCommandTests
     [Theory]
     [InlineData(PreUploadCheckOperation.Respond)]
     [InlineData(PreUploadCheckOperation.Withdraw)]
-    public async Task Replay_still_needs_current_operation_permission(PreUploadCheckOperation op)
+    public async Task Replay_returns_the_original_receipt(PreUploadCheckOperation op)
     {
         var f = new Fixture(op); var request = Request(op);
         var first = await f.Service.ExecuteAsync(Actor, request); f.Repo.Status = PreUploadCheckWriteStatus.Replayed;
-        Assert.Equal(first, await f.Service.ExecuteAsync(Actor, request)); f.Access.Grants = [];
-        Assert.Equal(ReportCheckCommandOutcome.Denied, (await f.Service.ExecuteAsync(Actor, request)).Outcome);
-        Assert.Equal(3, f.Access.Calls); Assert.Equal(2, f.Repo.Calls);
+        var replay = await f.Service.ExecuteAsync(Actor, request);
+        Assert.Equal(ReportCheckCommandOutcome.Success, first.Outcome);
+        Assert.Equal(first, replay);
+        Assert.Equal(2, f.Access.Calls); Assert.Equal(2, f.Repo.Calls);
+    }
+
+    [Theory]
+    [InlineData(PreUploadCheckOperation.Respond)]
+    [InlineData(PreUploadCheckOperation.Withdraw)]
+    public async Task Revoked_permission_denies_replay_before_repository(PreUploadCheckOperation op)
+    {
+        var f = new Fixture(op); var request = Request(op);
+        var first = await f.Service.ExecuteAsync(Actor, request);
+        f.Repo.Status = PreUploadCheckWriteStatus.Replayed; f.Access.Grants = [];
+        var denied = await f.Service.ExecuteAsync(Actor, request);
+        Assert.Equal(ReportCheckCommandOutcome.Success, first.Outcome);
+        Assert.Equal(ReportCheckCommandOutcome.Denied, denied.Outcome);
+        Assert.Equal(2, f.Access.Calls); Assert.Equal(1, f.Repo.Calls);
     }
 
     [Theory]
@@ -94,23 +109,41 @@ public sealed class ReportCheckCommandTests
         Assert.Equal(1, f.Access.Calls); Assert.Equal(0, f.Repo.Calls);
     }
 
-    [Fact]
-    public async Task Optional_comment_is_empty_and_200_scalars_whitespace_and_opaque_revision_are_preserved()
+    [Theory]
+    [InlineData(null)][InlineData("")][InlineData("  \r\n")][InlineData("e\u0301")]
+    public async Task Optional_comment_and_opaque_revision_are_preserved(string? comment)
     {
-        foreach (var comment in new string?[] { null, "", "  \r\n", string.Concat(Enumerable.Repeat("🧪", 200)), "e\u0301" })
-        {
-            var f = new Fixture(); var request = Request(); request = request with { RequestId = null, Command = request.Command with { Comment = comment, DataRevision = " 原始版:🧪 " } };
-            Assert.Equal(ReportCheckCommandOutcome.Success, (await f.Service.ExecuteAsync(Actor, request)).Outcome);
-            Assert.Equal(comment ?? "", f.Repo.Request!.Command.Comment); Assert.Equal(" 原始版:🧪 ", f.Repo.Request.Command.DataRevision); Assert.Null(f.Repo.Request.RequestId);
-        }
+        var f = new Fixture(); var request = Request(); request = request with { RequestId = null, Command = request.Command with { Comment = comment, DataRevision = " 原始版:🧪 " } };
+        var result = await f.Service.ExecuteAsync(Actor, request);
+        Assert.Equal(ReportCheckCommandOutcome.Success, result.Outcome);
+        Assert.Equal(comment ?? "", f.Repo.Request!.Command.Comment); Assert.Equal(" 原始版:🧪 ", f.Repo.Request.Command.DataRevision); Assert.Null(f.Repo.Request.RequestId);
     }
 
     [Fact]
-    public async Task Withdraw_cannot_carry_response_content_or_reuse_respond_permission()
+    public async Task Two_hundred_unicode_scalars_in_comment_are_accepted()
+    {
+        var comment = string.Concat(Enumerable.Repeat("🧪", 200));
+        var f = new Fixture(); var request = Request(); request = request with { RequestId = null, Command = request.Command with { Comment = comment, DataRevision = " 原始版:🧪 " } };
+        var result = await f.Service.ExecuteAsync(Actor, request);
+        Assert.Equal(ReportCheckCommandOutcome.Success, result.Outcome);
+        Assert.Equal(comment, f.Repo.Request!.Command.Comment); Assert.Equal(" 原始版:🧪 ", f.Repo.Request.Command.DataRevision); Assert.Null(f.Repo.Request.RequestId);
+    }
+
+    [Theory]
+    [InlineData("comment")][InlineData("data-revision")]
+    public async Task Withdraw_cannot_carry_response_content(string field)
     {
         var f = new Fixture(PreUploadCheckOperation.Withdraw); var request = Request(PreUploadCheckOperation.Withdraw);
-        foreach (var command in new[] { request.Command with { Comment = "" }, request.Command with { DataRevision = "d1" } })
-            Assert.Equal(ReportCheckCommandOutcome.InvalidRequest, (await f.Service.ExecuteAsync(Actor, request with { Command = command })).Outcome);
+        var command = field == "comment" ? request.Command with { Comment = "" } : request.Command with { DataRevision = "d1" };
+        var result = await f.Service.ExecuteAsync(Actor, request with { Command = command });
+        Assert.Equal(ReportCheckCommandOutcome.InvalidRequest, result.Outcome);
+        Assert.Equal(0, f.Repo.Calls);
+    }
+
+    [Fact]
+    public async Task Respond_permission_does_not_authorize_withdraw()
+    {
+        var f = new Fixture(PreUploadCheckOperation.Withdraw); var request = Request(PreUploadCheckOperation.Withdraw);
         f.Access.Grants = [new(BusinessRole.School, VerificationOperation.RespondReportCheck, Name, true)];
         Assert.Equal(ReportCheckCommandOutcome.Denied, (await f.Service.ExecuteAsync(Actor, request)).Outcome); Assert.Equal(0, f.Repo.Calls);
     }
@@ -147,10 +180,17 @@ public sealed class ReportCheckCommandTests
     }
 
     [Fact]
-    public async Task Cancellation_before_or_during_authorization_prevents_repository_entry()
+    public async Task Cancellation_before_authorization_prevents_access_and_repository_entry()
     {
         var f = new Fixture(); using var stop = new CancellationTokenSource(); stop.Cancel();
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => f.Service.ExecuteAsync(Actor, Request(), stop.Token)); Assert.Equal(0, f.Access.Calls);
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => f.Service.ExecuteAsync(Actor, Request(), stop.Token));
+        Assert.Equal(0, f.Access.Calls); Assert.Equal(0, f.Repo.Calls);
+    }
+
+    [Fact]
+    public async Task Cancellation_during_authorization_prevents_repository_entry()
+    {
+        var f = new Fixture();
         using var during = new CancellationTokenSource(); var service = new ReportCheckCommandService(new(new CancelAccess(during)), f.Repo);
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => service.ExecuteAsync(Actor, Request(), during.Token)); Assert.Equal(0, f.Repo.Calls);
     }
