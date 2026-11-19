@@ -34,8 +34,7 @@ public sealed class LegacyConsolidatedReportConfigRepository : IReportConfigRepo
         ArgumentNullException.ThrowIfNull(request);
         var identifiers = new LegacyResourceIdentifier();
         if (!ReportConfigName.TryParse(request.Name, out var resource) ||
-            !identifiers.TryDecode(resource!.Period, out var period) ||
-            !identifiers.TryDecode(resource.Config, out var form)) return new(ConfigCloseStatus.NotFound);
+            !identifiers.TryDecode(resource!.Period, out var period)) return new(ConfigCloseStatus.NotFound);
         var before = ParseVersion(request.ETag);
         if (request.RequestId is Guid requested)
         {
@@ -53,12 +52,9 @@ public sealed class LegacyConsolidatedReportConfigRepository : IReportConfigRepo
             stage.Parameters.Add("@section", SqlDbType.NVarChar, 12).Value = binding.Stage == "first" ? "First" : "Second";
             if (await stage.ExecuteScalarAsync(cancellationToken) is not string) return new(ConfigCloseStatus.NotFound);
         }
-        using (var gate = new SqlCommand("SELECT QA_OPENDATA_STAT_KEY FROM dbo.QA_OPENDATA_STAT_AUDIT_FORM WITH(UPDLOCK,HOLDLOCK) WHERE QA_OPENDATA_STAT_KEY=@key AND PERIOD_KEY=@period", connection, transaction))
-        {
-            gate.Parameters.Add("@key", SqlDbType.NVarChar, 12).Value = form;
-            gate.Parameters.Add("@period", SqlDbType.NVarChar, 12).Value = period;
-            if (await gate.ExecuteScalarAsync(cancellationToken) is not string) return new(ConfigCloseStatus.NotFound);
-        }
+        var form = await new LegacyFormResourceReader().ResolveKeyAsync(connection, transaction,
+            period, resource.Config, true, cancellationToken);
+        if (form is null) return new(ConfigCloseStatus.NotFound);
         var current = await new LegacyFormResourceReader().ReadAsync(connection, transaction, request.Name, cancellationToken);
         if (current is null) return new(ConfigCloseStatus.NotFound);
         if (current.Stage != binding.Stage || current.ReportId != binding.ReportId) return new(ConfigCloseStatus.VersionConflict);

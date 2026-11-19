@@ -60,10 +60,11 @@ public sealed class LegacyConsolidatedResourceReadTests
         {
             using var seed = fixture.Command("""
                 INSERT dbo.QA_OPENDATA_STAT_AUDIT_FORM(QA_OPENDATA_STAT_KEY,QA_OPENDATA_STAT_SERIAL_KEY,
-                    PERIOD_KEY,SECTION,FORM_KEY,CHECK_STATUS,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY)
+                    PERIOD_KEY,SECTION,FORM_KEY,CHECK_STATUS,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY,RESOURCE_ID,CREATED_AT_UTC,UPDATED_AT_UTC)
                 OUTPUT INSERTED.ROW_VERSION
-                VALUES(@key,1,@catalog,N'First',@catalog,N'Processing',N'Y',N'2026/11/19 00:00:00',N'WI06',1)
+                VALUES(@key,1,@catalog,N'First',@catalog,N'Processing',N'Y',N'2026/11/19 00:00:00',N'WI06',1,@resource,NULL,NULL)
                 """);
+            seed.Parameters.Add("@resource", SqlDbType.VarChar, 63).Value = new LegacyResourceIdentifier().Encode(fixture.Key);
             seed.Parameters.Add("@catalog", SqlDbType.NVarChar, 12).Value = fixture.CatalogKey;
             fixture.Version = (byte[])(await seed.ExecuteScalarAsync())!;
             return fixture;

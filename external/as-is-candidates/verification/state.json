@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 166,
+  "state_revision": 167,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T10:29:48.643303+00:00",
+  "updated_at": "2026-11-19T10:34:06.716554+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0038",
+    "active_round_id": "WI-06-0039",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "COMPLETE_MINIMAL_HISTORY_AND_SIGNATURE_SCHEMA",
       "target": "WI-06",
-      "description": "把FORM讀取、Close與LOG重播接到RESOURCE_ID／排序／時間，再實作Create交易；本輪schema尚不能代表API新欄位完成。"
+      "description": "查核舊鍵序號分配，實作Create交易、catalogue同交易重驗及建立回執；其他更新／清單入口與正式身份仍待完成。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2375,7 +2375,24 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0038/build.log",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0038/sql.log",
           "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0038/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0038/initial-probe.py.txt"
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0038/initial-probe.py.txt",
+          "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedReportConfigRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/LegacyFormCloseReceiptReader.cs",
+          "src/verification/src/IP.Verification.Infrastructure/LegacyFormCloseWriter.cs",
+          "src/verification/src/IP.Verification.Infrastructure/LegacyFormConfigurationReader.cs",
+          "src/verification/src/IP.Verification.Infrastructure/LegacyFormResourceReader.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedConfigRepositoryTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedResourceReadTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0039/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0039/build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0039/sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0039/analyzer.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0039/analyzer-scope.csproj",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0039/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0039/LegacyConsolidatedConfigRepositoryTests.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0039/LegacyConsolidatedHttpTests.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0039/LegacyConsolidatedResourceReadTests.cs.txt"
         ],
         "review_refs": []
       },
@@ -2432,7 +2449,8 @@
         "WI-06-0035",
         "WI-06-0036",
         "WI-06-0037",
-        "WI-06-0038"
+        "WI-06-0038",
+        "WI-06-0039"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -48653,8 +48671,8 @@
           "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0038/initial-probe.py.txt",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "17d3b361a45696eaf56126e080e128b6f95450f1",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -48708,12 +48726,199 @@
         "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
       ],
       "next_action": "把FORM讀取、Close與LOG重播接到RESOURCE_ID／排序／時間，再實作Create交易；本輪schema尚不能代表API新欄位完成。"
+    },
+    {
+      "round_id": "WI-06-0039",
+      "kind": "FORM_RESOURCE_AND_SNAPSHOT_WIRING",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T10:34:06.716554+00:00",
+      "finished_at": "2026-11-19T10:34:06.716554+00:00",
+      "start_head": "17d3b361a45696eaf56126e080e128b6f95450f1",
+      "work_outcome": "COMPLETED",
+      "summary": "GET／Close改用RESOURCE_ID對應舊鍵，LOG保存排序與時間；63字元ID的Repository及HTTP並行／故障回歸通過，原碼保留。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0038"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/local-db/legacy-form-config.sql",
+          "src/verification/src/IP.Verification.Application/Persistence/ReportConfiguration.cs"
+        ],
+        "allowed_actions": [
+          "固定隔離庫FORM資源及快照讀寫接線"
+        ],
+        "blocked_actions": [
+          "現行庫寫入",
+          "宣稱POST建立已完成",
+          "未遷移其他入口前切換全域DI"
+        ]
+      },
+      "verification": [
+        {
+          "id": "prior-commit-spec-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "solution-build",
+          "status": "PASS"
+        },
+        {
+          "id": "resource63-historical-order-and-times",
+          "status": "PASS"
+        },
+        {
+          "id": "resource63-http-concurrency-and-fault-rollback",
+          "status": "PASS"
+        },
+        {
+          "id": "consolidated-regression-cleanup-schema-restored",
+          "status": "PASS"
+        },
+        {
+          "id": "changed-scope-csr-ctr",
+          "status": "PASS"
+        },
+        {
+          "id": "create-http-live-identity",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedReportConfigRepository.cs",
+        "src/verification/src/IP.Verification.Infrastructure/LegacyFormCloseReceiptReader.cs",
+        "src/verification/src/IP.Verification.Infrastructure/LegacyFormCloseWriter.cs",
+        "src/verification/src/IP.Verification.Infrastructure/LegacyFormConfigurationReader.cs",
+        "src/verification/src/IP.Verification.Infrastructure/LegacyFormResourceReader.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedConfigRepositoryTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedResourceReadTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0039/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0039/build.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0039/sql.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0039/analyzer.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0039/analyzer-scope.csproj",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0039/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0039/LegacyConsolidatedConfigRepositoryTests.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0039/LegacyConsolidatedHttpTests.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0039/LegacyConsolidatedResourceReadTests.cs.txt",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0039",
+        "expected_parent": "17d3b361a45696eaf56126e080e128b6f95450f1",
+        "allowed_paths": [
+          "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedReportConfigRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/LegacyFormCloseReceiptReader.cs",
+          "src/verification/src/IP.Verification.Infrastructure/LegacyFormCloseWriter.cs",
+          "src/verification/src/IP.Verification.Infrastructure/LegacyFormConfigurationReader.cs",
+          "src/verification/src/IP.Verification.Infrastructure/LegacyFormResourceReader.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedConfigRepositoryTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedResourceReadTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0039/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0039/build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0039/sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0039/analyzer.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0039/analyzer-scope.csproj",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0039/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0039/LegacyConsolidatedConfigRepositoryTests.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0039/LegacyConsolidatedHttpTests.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0039/LegacyConsolidatedResourceReadTests.cs.txt",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "artifact_hashes": [
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedReportConfigRepository.cs",
+          "sha256": "3ac5d823b7520df5b7b770084fbf92eaa5034f41db0132eb6eeacfa9cd3b0dca"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/LegacyFormCloseReceiptReader.cs",
+          "sha256": "773111c3ca07179ce55c127d47edee1f1ecd3674ba450ea2aa4b19305f9d751b"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/LegacyFormCloseWriter.cs",
+          "sha256": "d092f24d215a16ddca34b71a09542c238a78b6b04d97bdc1d0859e12b7041999"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/LegacyFormConfigurationReader.cs",
+          "sha256": "ff57267076ba2b25502af3ae7bf5619bb294ea43e10b82a136d10cebadadae29"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/LegacyFormResourceReader.cs",
+          "sha256": "a7a6665b79361b897c4d315fc14fc29635632317189e42fdbeab2831065e8a5d"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedConfigRepositoryTests.cs",
+          "sha256": "6235ccdcdb9a4dab7e8dabdedf120eaadf7c695a3c3175dd615c94f68e8cb072"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.cs",
+          "sha256": "76742dc29bb5849a1cbde52b7df92d00ed4f516cbc774a7dd22494651b1cf579"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedResourceReadTests.cs",
+          "sha256": "153cefa2ff4f4d824e9bc9d0e2cee4c7667f91cf1ad0a864259f40c3dec44ccb"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0039/README.md",
+          "sha256": "0315f0e05999cbd3a9297470333031790f4f763fc3e3062a530c4d0fedd2c434"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0039/build.log",
+          "sha256": "3f49132e02f0248dbcaa17d0c6069d458c5dca19359a0acbe7ddbb9353835dfb"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0039/sql.log",
+          "sha256": "235e586a2e63136e9685576dd00c3704cd0ce2ea59a01f166b35019a139f9ed9"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0039/analyzer.log",
+          "sha256": "f66505e77ea668aaf4fd7247caac9d465d79b16685bc946d6b1aed0378ab86c4"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0039/analyzer-scope.csproj",
+          "sha256": "710ff5386fd8b034fb652e00d302a8980bca10f027bd9477f8fe3b02efc061aa"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0039/README.md",
+          "sha256": "e1946452ec06105f4f5ede933a5c5672b5ff2d3018f2e2bbe2ea7e0b09818703"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0039/LegacyConsolidatedConfigRepositoryTests.cs.txt",
+          "sha256": "75f9846e7660c902864a16ab58371ffc9be3bc8a8c1a45e18076b67a37a21ecf"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0039/LegacyConsolidatedHttpTests.cs.txt",
+          "sha256": "dfcb5fb82cb5a4232b5c450e921ad5caaad2033d5cee577659c4a85208dab929"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0039/LegacyConsolidatedResourceReadTests.cs.txt",
+          "sha256": "3171472649a1dcd8d7f37f437fd05fea4672c6b52893c88b1bac15f64fac1892"
+        }
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "將所有新API FORM mutation接到既有serial加1與rowversion並行更新規則，驗HTTP與稽核/冪等",
+        "回報歷史、核章檔墓碑、稽核與冪等的舊表增強schema及帶資料升版/回退",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "去除v5原型FK與純ID Binding，接現行HTTP Repository",
+        "RESULT_LOG append-only權限、舊清理影響及serial分配驗證",
+        "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
+      ],
+      "next_action": "查核舊鍵序號分配，實作Create交易、catalogue同交易重驗及建立回執；其他更新／清單入口與正式身份仍待完成。"
     }
   ],
   "last_verified_commit": {
-    "sha": "22fd3c39cb0e2a19acbbaa03b8eae9e93e2f37b9",
+    "sha": "17d3b361a45696eaf56126e080e128b6f95450f1",
     "kind": "round",
-    "round_id": "WI-06-0037"
+    "round_id": "WI-06-0038"
   },
   "completion": {
     "goal_complete": false,

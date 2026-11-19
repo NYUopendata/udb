@@ -49,6 +49,8 @@ public sealed partial class LegacyConsolidatedHttpTests
     private async Task<string> Seed(LegacyConsolidatedSqlDatabase database, string catalog, string? reportKey = null)
     {
         var key = Guid.NewGuid().ToString("N")[..12];
+        var resourceId = reportKey is null ? new LegacyResourceIdentifier().Encode(key)
+            : "r" + Guid.NewGuid().ToString("N") + new string('a', 30);
         var report = reportKey ?? Environment.GetEnvironmentVariable("VERIFICATION_CONSOLIDATED_HTTP_REPORT") ?? throw new InvalidOperationException("HTTP catalog required.");
         await using var connection = await database.OpenAsync();
         using var seed = connection.CreateCommand();
@@ -60,16 +62,17 @@ public sealed partial class LegacyConsolidatedHttpTests
             INSERT dbo.QA_OPENDATA_STAT_AUDIT_STAGE_WINDOW(PERIOD_KEY,SECTION,OPEN_AT_UTC,CLOSE_AT_UTC)
                 VALUES(@catalog,N'First',DATEADD(day,-1,SYSUTCDATETIME()),DATEADD(day,1,SYSUTCDATETIME()));
             INSERT dbo.QA_OPENDATA_STAT_AUDIT_FORM(QA_OPENDATA_STAT_KEY,QA_OPENDATA_STAT_SERIAL_KEY,
-                PERIOD_KEY,SECTION,FORM_KEY,CHECK_STATUS,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY)
-                VALUES(@key,1,@catalog,N'First',@report,N'Processing',N'Y',N'2026/11/19 00:00:00',@catalog,7);
+                PERIOD_KEY,SECTION,FORM_KEY,CHECK_STATUS,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY,RESOURCE_ID)
+                VALUES(@key,1,@catalog,N'First',@report,N'Processing',N'Y',N'2026/11/19 00:00:00',@catalog,7,@resource);
             COMMIT;
             """;
+        seed.Parameters.Add("@resource", SqlDbType.VarChar, 63).Value = resourceId;
         seed.Parameters.Add("@key", SqlDbType.NVarChar, 12).Value = key;
         seed.Parameters.Add("@catalog", SqlDbType.NVarChar, 12).Value = catalog;
         seed.Parameters.Add("@report", SqlDbType.NVarChar, 12).Value = report;
         await seed.ExecuteNonQueryAsync();
         var identifiers = new LegacyResourceIdentifier();
-        return $"verificationPeriods/{identifiers.Encode(catalog)}/reportConfigs/{identifiers.Encode(key)}";
+        return $"verificationPeriods/{identifiers.Encode(catalog)}/reportConfigs/{resourceId}";
     }
 
     private sealed class Grants(string name) : IAccessGrantSource
