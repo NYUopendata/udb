@@ -1,4 +1,5 @@
 using System.Data;
+using IP.Verification.Application.Authorization;
 using IP.Verification.Infrastructure;
 using Microsoft.Data.SqlClient;
 
@@ -11,10 +12,11 @@ public sealed class LegacyConsolidatedFormCloseTests
     {
         await using var fixture = await CreateFixture();
         var serial = await new LegacyFormCloseWriter().CloseAsync(fixture.Connection, fixture.Transaction,
-            fixture.Key, fixture.Version, "WI06", 1);
+            fixture.Key, fixture.Version, new VerificationActor("fixture-issuer", Guid.Parse("11111111-1111-4111-8111-111111111111"), "WI06"), 1, "fixture-close", Guid.NewGuid());
         using var query = fixture.Command("""
             SELECT f.CHECK_STATUS,f.QA_OPENDATA_STAT_SERIAL_KEY,l.QA_OPENDATA_STAT_SERIAL_KEY,
-                f.CLOSED_AT_UTC,l.TRX_USER_KEY FROM dbo.QA_OPENDATA_STAT_AUDIT_FORM f
+                f.CLOSED_AT_UTC,l.TRX_USER_KEY,l.ACTOR_ISSUER,l.ACTOR_SUBJECT,l.CLOSE_REASON,
+                l.BEFORE_VERSION,l.AFTER_VERSION,f.ROW_VERSION,l.OCCURRED_AT_UTC FROM dbo.QA_OPENDATA_STAT_AUDIT_FORM f
             JOIN dbo.QA_OPENDATA_STAT_AUDIT_FORM_LOG l ON l.QA_OPENDATA_STAT_KEY=f.QA_OPENDATA_STAT_KEY
             WHERE f.QA_OPENDATA_STAT_KEY=@key
             """);
@@ -27,6 +29,12 @@ public sealed class LegacyConsolidatedFormCloseTests
         Assert.Equal(2, reader.GetInt32(2));
         Assert.False(reader.IsDBNull(3));
         Assert.Equal("WI06", reader.GetString(4));
+        Assert.Equal("fixture-issuer", reader.GetString(5));
+        Assert.Equal(Guid.Parse("11111111-1111-4111-8111-111111111111"), reader.GetGuid(6));
+        Assert.Equal("fixture-close", reader.GetString(7));
+        Assert.Equal(fixture.Version, (byte[])reader[8]);
+        Assert.Equal((byte[])reader[10], (byte[])reader[9]);
+        Assert.Equal(reader.GetDateTime(3), reader.GetDateTime(11));
     }
 
     [Fact]
@@ -34,8 +42,8 @@ public sealed class LegacyConsolidatedFormCloseTests
     {
         await using var fixture = await CreateFixture();
         var writer = new LegacyFormCloseWriter();
-        await writer.CloseAsync(fixture.Connection, fixture.Transaction, fixture.Key, fixture.Version, "WI06", 1);
-        var replay = await writer.CloseAsync(fixture.Connection, fixture.Transaction, fixture.Key, fixture.Version, "WI06", 1);
+        await writer.CloseAsync(fixture.Connection, fixture.Transaction, fixture.Key, fixture.Version, new VerificationActor("fixture-issuer", Guid.Parse("11111111-1111-4111-8111-111111111111"), "WI06"), 1, "fixture-close", Guid.NewGuid());
+        var replay = await writer.CloseAsync(fixture.Connection, fixture.Transaction, fixture.Key, fixture.Version, new VerificationActor("fixture-issuer", Guid.Parse("11111111-1111-4111-8111-111111111111"), "WI06"), 1, "fixture-close", Guid.NewGuid());
         using var query = fixture.Command("SELECT COUNT(*) FROM dbo.QA_OPENDATA_STAT_AUDIT_FORM_LOG WHERE QA_OPENDATA_STAT_KEY=@key");
         var count = await query.ExecuteScalarAsync();
         Assert.Null(replay);

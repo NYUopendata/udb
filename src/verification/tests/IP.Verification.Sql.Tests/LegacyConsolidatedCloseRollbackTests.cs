@@ -1,4 +1,5 @@
 using System.Data;
+using IP.Verification.Application.Authorization;
 using IP.Verification.Infrastructure;
 using Microsoft.Data.SqlClient;
 
@@ -49,7 +50,7 @@ public sealed class LegacyConsolidatedCloseRollbackTests
     private async Task<(int?, int)> CloseThenFail(SqlConnection connection, string key, byte[] version)
     {
         await using var transaction = (SqlTransaction)await connection.BeginTransactionAsync(IsolationLevel.Serializable);
-        var serial = await new LegacyFormCloseWriter().CloseAsync(connection, transaction, key, version, "WI06", 1);
+        var serial = await new LegacyFormCloseWriter().CloseAsync(connection, transaction, key, version, new VerificationActor("fixture-issuer", Guid.Parse("11111111-1111-4111-8111-111111111111"), "WI06"), 1, "fixture-close", Guid.NewGuid());
         try
         {
             using var failure = new SqlCommand("THROW 51099, 'Injected failure after FORM and legacy audit writes', 1", connection, transaction);

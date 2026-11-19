@@ -1,0 +1,7 @@
+# Close交易寫入完整actor與前後版本
+
+LegacyFormCloseWriter改收VerificationActor、原因及requestId，檢查必要身份、舊user鍵、issuer欄寬及非空識別；同一交易內寫入FORM狀態/serial/Close時間及完整FORM_LOG。LOG保存issuer、subject、request、原因、before/after rowversion及共用UTC時間，未另建audit表。主體來自可信呼叫端，不從任意body自行解析；外層授權仍未接合。
+
+既有聚焦測試改呼叫新介面，成功情境直接查SQL驗issuer/subject/原因、原rowversion、更新後rowversion及相同Close時間；舊版本不新增LOG，後續SQL故障仍完整回滾。原測試來源可由本輪parent 6b2e02a9取得，未刪情境或以數量推論品質。建置及本輪獨立CSR/CTR範圍通過；應用層actor型別引用已建置Application組件，範圍檔保留，不宣稱全專案掃描通過。
+
+requestId僅追蹤，尚無payload比對與不可變回執，不能當成冪等已完成。內部元件回null仍需外層分類錯誤，未註冊HTTP DI。下一步實作持久回執及重送對帳，再完成Repository與HTTP；WI-06 PARTIAL，現行庫未寫入。

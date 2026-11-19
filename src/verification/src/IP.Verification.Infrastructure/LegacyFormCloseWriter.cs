@@ -1,18 +1,24 @@
 using System.Data;
+using IP.Verification.Application.Authorization;
 using Microsoft.Data.SqlClient;
 
 namespace IP.Verification.Infrastructure;
 
 // Transaction primitive only. The application must authorize, enforce period policy,
-// and persist the IdentityServer audit/receipt before committing the same transaction.
+// and persist the idempotency receipt before committing the same transaction.
 internal sealed class LegacyFormCloseWriter
 {
     public async Task<int?> CloseAsync(SqlConnection connection, SqlTransaction transaction,
-        string formKey, byte[] expectedVersion, string legacyUserKey, int legacyUserSerial,
+        string formKey, byte[] expectedVersion, VerificationActor actor, int legacyUserSerial,
+        string reason, Guid requestId,
         CancellationToken cancellationToken = default)
     {
+        ArgumentNullException.ThrowIfNull(actor);
+        ArgumentNullException.ThrowIfNull(expectedVersion);
         if (string.IsNullOrWhiteSpace(formKey) || formKey.Length > 12 || expectedVersion.Length != 8 ||
-            string.IsNullOrWhiteSpace(legacyUserKey) || legacyUserKey.Length > 12 || legacyUserSerial < 1)
+            string.IsNullOrWhiteSpace(actor.LegacyUserKey) || actor.LegacyUserKey.Length > 12 || legacyUserSerial < 1 ||
+            string.IsNullOrWhiteSpace(actor.Issuer) || actor.Issuer.Length > 512 || actor.Subject == Guid.Empty ||
+            string.IsNullOrWhiteSpace(reason) || requestId == Guid.Empty)
             throw new ArgumentException("A complete FORM version and legacy audit identity are required.");
         using var command = new SqlCommand("""
             SET XACT_ABORT ON;
@@ -28,16 +34,22 @@ internal sealed class LegacyFormCloseWriter
             INSERT dbo.QA_OPENDATA_STAT_AUDIT_FORM_LOG
                 (QA_OPENDATA_STAT_KEY,QA_OPENDATA_STAT_SERIAL_KEY,PERIOD_KEY,SECTION,FORM_KEY,
                  CHECK_STATUS,COMMENT,ACTIVE,TRX_MODE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY,
-                 LOCAL_HOST_IP,LOCAL_HOST_NAME)
+                 LOCAL_HOST_IP,LOCAL_HOST_NAME,ACTOR_ISSUER,ACTOR_SUBJECT,REQUEST_ID,CLOSE_REASON,
+                 BEFORE_VERSION,AFTER_VERSION,OCCURRED_AT_UTC)
             SELECT QA_OPENDATA_STAT_KEY,QA_OPENDATA_STAT_SERIAL_KEY,PERIOD_KEY,SECTION,FORM_KEY,
-                CHECK_STATUS,COMMENT,ACTIVE,'Update',TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY,'',''
+                CHECK_STATUS,COMMENT,ACTIVE,'Update',TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY,'','',
+                @issuer,@subject,@request,@reason,@version,ROW_VERSION,@now
             FROM dbo.QA_OPENDATA_STAT_AUDIT_FORM WHERE QA_OPENDATA_STAT_KEY=@key;
             SELECT QA_OPENDATA_STAT_SERIAL_KEY FROM dbo.QA_OPENDATA_STAT_AUDIT_FORM WHERE QA_OPENDATA_STAT_KEY=@key;
             """, connection, transaction);
         command.Parameters.Add("@key", SqlDbType.NVarChar, 12).Value = formKey;
         command.Parameters.Add("@version", SqlDbType.Binary, 8).Value = expectedVersion;
-        command.Parameters.Add("@user", SqlDbType.NVarChar, 12).Value = legacyUserKey;
+        command.Parameters.Add("@user", SqlDbType.NVarChar, 12).Value = actor.LegacyUserKey;
         command.Parameters.Add("@userSerial", SqlDbType.Int).Value = legacyUserSerial;
+        command.Parameters.Add("@issuer", SqlDbType.NVarChar, 512).Value = actor.Issuer;
+        command.Parameters.Add("@subject", SqlDbType.UniqueIdentifier).Value = actor.Subject;
+        command.Parameters.Add("@request", SqlDbType.UniqueIdentifier).Value = requestId;
+        command.Parameters.Add("@reason", SqlDbType.NVarChar, -1).Value = reason;
         return await command.ExecuteScalarAsync(cancellationToken) is int serial ? serial : null;
     }
 }
