@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 138,
+  "state_revision": 139,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T08:28:14.327473+00:00",
+  "updated_at": "2026-11-19T08:42:08.873704+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0010",
+    "active_round_id": "WI-06-0011",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "REDESIGN_LEGACY_EXTENSION_WITH_UK_AND_CONSOLIDATION",
+      "kind": "LEGACY_FIRST_SCHEMA_COMPATIBILITY_PROOF",
       "target": "WI-06",
-      "description": "以v5為基線，先證明PeriodBinding去留與舊FORM重複處理，再設計最小無FK、UDB命名側表並同步改實際API讀寫路徑；現行資料庫唯讀。"
+      "description": "先以既有 DDL 與舊站讀寫證明可加欄範圍，再定最小新增表與相容升版；現行資料庫維持唯讀。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2211,7 +2211,9 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0007/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0008/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0009/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0010/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0010/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0011/legacy-gap-first.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0011/legacy-gap-first.html"
         ],
         "review_refs": []
       },
@@ -2240,7 +2242,8 @@
         "WI-06-0007",
         "WI-06-0008",
         "WI-06-0009",
-        "WI-06-0010"
+        "WI-06-0010",
+        "WI-06-0011"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -45124,8 +45127,8 @@
           "external/as-is-candidates/verification/local-db/generate-schema-report.py",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "dfb826789fdbbdaa0fb433490f1ffe7916d326d1",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/implementation-evidence/WI-06-0010/README.md",
@@ -45165,12 +45168,123 @@
           "sha256": "3e8589279c91fb925141cd1c12d3535ab9a5fd5d446dbbef936da70d4ba7bb5d"
         }
       ]
+    },
+    {
+      "round_id": "WI-06-0011",
+      "kind": "LEGACY_TABLE_FIRST_GAP_REVIEW",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T08:42:08.873704+00:00",
+      "finished_at": "2026-11-19T08:42:08.873704+00:00",
+      "start_head": "dfb826789fdbbdaa0fb433490f1ffe7916d326d1",
+      "work_outcome": "COMPLETED",
+      "summary": "逐張對照現有 PERIOD/FORM/RESULT/SIGNATURE/FILE/NOTIFY 與需求缺口，提出加欄優先及有業務粒度才增表的審查稿與易讀 HTML；列明 v5 十張側表去留及既有重複／NULL 資料限制。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-01",
+          "WI-05",
+          "WI-06-0010"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/read-only/snapshot.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0010/schema-consolidation-review.md"
+        ],
+        "allowed_actions": [
+          "舊表 DDL 與控制器唯讀分析",
+          "現行庫聚合唯讀查詢",
+          "文件與 HTML 審查稿"
+        ],
+        "blocked_actions": [
+          "正式資料庫 ALTER/寫入",
+          "將設計審查稿當成已核准 DDL",
+          "宣稱 HTTP Repository 已遷移"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "dfb826789fdbbdaa0fb433490f1ffe7916d326d1"
+        },
+        {
+          "id": "specification-hashes",
+          "status": "PASS",
+          "scope": "12 個規格輸入 SHA-256 均相符"
+        },
+        {
+          "id": "legacy-ddl-and-controller-read",
+          "status": "PASS",
+          "scope": "PERIOD/FORM/RESULT/SIGNATURE/FILE/NOTIFY 及舊上傳／刪檔程式"
+        },
+        {
+          "id": "current-database-aggregate-select",
+          "status": "PASS",
+          "scope": "唯讀聚合：SYS_B_FILE 1,297 筆皆匹配 SIGNATURE 鍵；未輸出附件或逐校資料"
+        },
+        {
+          "id": "html-structure",
+          "status": "PASS",
+          "scope": "Pandoc standalone、HTML parser、4 個決策對照表；xdg-open exit 0"
+        },
+        {
+          "id": "normal-solution-build",
+          "status": "PASS",
+          "scope": "Verification.Sql.slnx --no-restore -m:1；0 warning/error"
+        },
+        {
+          "id": "focused-guard-test",
+          "status": "PASS",
+          "scope": "LegacySqlReportRepositoryTests.Guard_rejects_a_reference_database_before_connecting；僅驗既有守衛，非新 schema 驗收"
+        },
+        {
+          "id": "new-schema-and-http-acceptance",
+          "status": "NOT_RUN",
+          "scope": "本輪僅舊表缺口設計審查，尚未建置新候選 DDL 或接線"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0011",
+        "expected_parent": "dfb826789fdbbdaa0fb433490f1ffe7916d326d1",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0011/legacy-gap-first.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0011/legacy-gap-first.html",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0011/legacy-gap-first.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0011/legacy-gap-first.html",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "核對 PERIOD/FORM/SIGNATURE/FILE 共用表舊站相容與確切加欄清單",
+        "處理 FORM 兩組既有業務鍵重複與 SIGNATURE 929 筆 SECTION NULL 的資料責任",
+        "將 v5 側表收斂為最小 UDB 命名／UK 無 FK schema 並接現行 HTTP",
+        "正式資料、帶資料升版及獨立複核仍未驗"
+      ],
+      "next_action": "先以既有 DDL 與舊站讀寫證明可加欄範圍，再定最小新增表與相容升版；現行資料庫維持唯讀。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0011/legacy-gap-first.md",
+          "sha256": "18273867ba869d3b93a1b9782ce64c087d0e18529527ff2c19e2f52e776477c7"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0011/legacy-gap-first.html",
+          "sha256": "d7610ce2e2abaa3344a4625d56898786d42a36d7d6551df6863bd84d6673e4ee"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "93663b971984c8a317911694b4742346a3fe9da4",
+    "sha": "dfb826789fdbbdaa0fb433490f1ffe7916d326d1",
     "kind": "round",
-    "round_id": "WI-06-0009"
+    "round_id": "WI-06-0010"
   },
   "completion": {
     "goal_complete": false,
@@ -45313,11 +45427,12 @@
       "confirmed_texts": [
         "新表，新欄位使用UDB的命名方式",
         "我不用外鍵, 都使用UK",
-        "有很多新增的表，只有4-6,7的欄位，確認是否有其必要性，質疑存在，沒有表就無法達成功能了嗎？是否需要收斂"
+        "有很多新增的表，只有4-6,7的欄位，確認是否有其必要性，質疑存在，沒有表就無法達成功能了嗎？是否需要收斂",
+        "從現有表找缺口；每張新表須說明必要性並優先評估在舊表加欄"
       ],
       "scope": "WI-06舊表+側表持久化與後續依賴schema",
       "status": "EVIDENCE_CAPTURED_PENDING_SPEC_AND_IMPLEMENTATION",
-      "evidence_ref": "external/as-is-candidates/verification/implementation-evidence/WI-06-0010/README.md"
+      "evidence_ref": "external/as-is-candidates/verification/implementation-evidence/WI-06-0011/legacy-gap-first.md"
     }
   ]
 }

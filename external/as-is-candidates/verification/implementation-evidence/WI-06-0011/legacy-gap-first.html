@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>資訊公開表冊檢核：舊表缺口與新表必要性</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+  </style>
+  <style>
+  :root{color-scheme:light}body{font:16px/1.65 system-ui,'Noto Sans CJK TC',sans-serif;color:#183047;background:#f5f8fb;max-width:1200px;margin:auto;padding:2rem}h1{font-size:2rem;color:#123c5a}h2{border-left:5px solid #2d79a3;padding-left:.7rem;margin-top:2.5rem}blockquote{background:#fff2d6;border-left:4px solid #d39016;padding:.6rem 1rem;margin:1rem 0}table{border-collapse:collapse;width:100%;background:#fff;margin:1rem 0 2rem}th,td{padding:.65rem;border:1px solid #d7e0e7;text-align:left;vertical-align:top}th{background:#e7f0f7;position:sticky;top:0}code{font:.88em ui-monospace,monospace;color:#214c6d;overflow-wrap:anywhere}nav#TOC{background:white;padding:1rem;border:1px solid #d7e0e7}a{color:#166899}p{max-width:95ch}strong{color:#143e5c}@media(max-width:760px){body{padding:1rem}table{display:block;overflow-x:auto}}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">資訊公開表冊檢核：舊表缺口與新表必要性</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#從既有表出發的檢核資料缺口審查稿">從既有表出發的檢核資料缺口（審查稿）</a>
+<ul>
+<li><a href="#一個例子為何需要學校-表冊資料">一個例子：為何需要「學校 × 表冊」資料</a></li>
+<li><a href="#先看結論每張新表到底做什麼">先看結論：每張新表到底做什麼</a></li>
+<li><a href="#既有主表逐張對照">既有主表逐張對照</a></li>
+<li><a href="#真正需要另有紀錄的資料粒度">真正需要另有紀錄的資料粒度</a></li>
+<li><a href="#對目前-v5-十張側表的處理">對目前 v5 十張側表的處理</a></li>
+<li><a href="#查證與停止線">查證與停止線</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="從既有表出發的檢核資料缺口審查稿">從既有表出發的檢核資料缺口（審查稿）</h1>
+<blockquote>
+<p>本稿先說明資料放在哪裡、缺什麼，以及能否在原表加欄。這是 WI-06 的設計審查，不是已核定 DDL，也不是正式資料庫變更。現行庫僅唯讀；新表／欄位若實作，採 UDB 大寫底線命名，表間以 UK 與同交易檢查維持關聯，不建立 FK。</p>
+</blockquote>
+<h2 id="一個例子為何需要學校-表冊資料">一個例子：為何需要「學校 × 表冊」資料</h2>
+<p>一期有 10 張表冊、150 校。既有 <code>QA_OPENDATA_STAT_AUDIT_FORM</code> 每張表冊一列，沒有 150 校各自的適用與檢核狀態。<code>QA_OPENDATA_STAT_AUDIT_RESULT</code> 只有回報後才有列，無法表示尚未開始或某校無需檢核。若資料提供者只更動甲、乙兩校的其中一張表冊，必須只讓這兩校該表重新檢核，其他 148 校以及甲、乙的其他表保持原狀。</p>
+<p>因此需要可查、可唯一約束的「期別＋學校＋表冊」目前狀態。<strong>優先考慮一張同時承擔適用集合成員與目前檢核狀態的表，不拆成 <code>SchoolBinding</code>、<code>CheckCurrent</code>、<code>ApplicabilityMember</code> 三張表。</strong>另一種作法是擴充 RESULT 並為所有適用學校預建未開始列；但 RESULT 目前是回報明細，已有大量重複及無學校鍵舊列，此作法會改變舊表語意與讀取行為，須先證明相容，現階段不列首選。來源資料異動與管理者改變適用集合是不同事件，兩者的版本及稽核仍須分辨。</p>
+<h2 id="先看結論每張新表到底做什麼">先看結論：每張新表到底做什麼</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>判斷</th>
+<th>資料歸屬</th>
+<th>例子</th>
+<th>為什麼這樣處理</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>沿用並評估加欄</strong></td>
+<td><code>SYS_B_PERIOD</code></td>
+<td>第一、二階段起訖及提早結束時間</td>
+<td>一期本來就在這張表；沒有理由先建只放期別 ID 與日期的側表。</td>
+</tr>
+<tr class="even">
+<td><strong>沿用並評估加欄</strong></td>
+<td><code>QA_OPENDATA_STAT_AUDIT_FORM</code></td>
+<td>某張表冊的資料版次、Close 與並行版次</td>
+<td>表冊設定本來就在這張表；先處理既有兩組重複，才談新的業務 UK。</td>
+</tr>
+<tr class="odd">
+<td><strong>沿用並評估加欄</strong></td>
+<td><code>QA_OPENDATA_STAT_AUDIT_RESULT</code></td>
+<td>學校一次檢核意見、完整備註、操作者與資料版次</td>
+<td>原表本來記回報；新寫入可依版次留下歷史，舊資料不能自動當新狀態。</td>
+</tr>
+<tr class="even">
+<td><strong>沿用並評估加欄</strong></td>
+<td><code>QA_OPENDATA_STAT_AUDIT_SIGNATURE</code> 與 <code>SYS_B_FILE</code></td>
+<td>當前核章組、上傳版次、檔案摘要、刪檔紀錄</td>
+<td>原表已有校期核章及附件關係；需先驗證舊站讀寫與單檔刪除語意。</td>
+</tr>
+<tr class="odd">
+<td><strong>候選新增一張</strong></td>
+<td>校 × 表冊的適用與目前狀態</td>
+<td>甲校第 3 表適用且未開始；乙校第 3 表已完成</td>
+<td>FORM 是每表一列；RESULT 只在回報時有列。這是現有表沒有的資料粒度，不是 ID 對照。</td>
+</tr>
+<tr class="even">
+<td><strong>條件性新增</strong></td>
+<td>稽核事件、重送回執、通知嘗試</td>
+<td>誰撤回、同一請求是否已處理、每次派送結果</td>
+<td>先找既有共用能力。只有缺少同等紀錄與保證時，才各建一張；不能預設全部都要。</td>
+</tr>
+</tbody>
+</table>
+<p>以上是資料歸屬建議，<strong>尚未核准任何新增表或 ALTER</strong>。候選表的欄位應直接描述業務事實，例如 <code>IS_APPLICABLE</code>、<code>CHECK_STATUS</code>、<code>DATA_REVISION</code>、<code>CURRENT_RESULT_RPT_SEQ</code>、<code>TRX_DATE</code>；若只有數個 ID、沒有獨立生命週期與業務資料，就不應獨立成表。新欄及新表名稱採 UDB 大寫底線；不建實體 FK，仍須用 UK、交易內查核與併發控制維持一致。</p>
+<h2 id="既有主表逐張對照">既有主表逐張對照</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>既有表與已知現況</th>
+<th>已確認功能缺口</th>
+<th>優先作法</th>
+<th>仍須證明的風險</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SYS_B_PERIOD</code>：期別鍵、學年學期、有效旗標；沒有 First／Second 開關窗</td>
+<td>第一階段學校、第二階段作業小組各有截止；管理者可提前結束；截止後保留未完成</td>
+<td><strong>優先評估加欄</strong>：兩階段開啟、截止及提前結束時間，並記版本。每張表冊的 Close 仍屬 FORM</td>
+<td>此表為共用期別主檔，須核對其他系統寫入及表責任；若不能擴充，才保留一張階段政策表。不能從學年學期推導時間</td>
+</tr>
+<tr class="even">
+<td><code>QA_OPENDATA_STAT_AUDIT_FORM</code>：<code>PERIOD_KEY</code>、<code>SECTION</code>、<code>FORM_KEY</code>、<code>CHECK_STATUS</code>；現行 886 列有 2 組有效 <code>(PERIOD_KEY,SECTION,FORM_KEY)</code> 重複</td>
+<td>表冊作業的精確 ID、資料版本、Close 時間與並行版本；同名歧義不能猜哪列正確</td>
+<td><strong>優先加欄</strong>保存新作業的版本／Close／資料來源；API 資源 ID 可直接採舊 <code>RPT_SEQ</code>。既有歧義列隔離審查，資料修正由資料單位提供；新寫入先查重，待舊重複處置後再評估業務 UK</td>
+<td>舊 UK 包含 <code>CHECK_STATUS</code>，不足以保證一個期別階段表冊只有一筆；不能在未清理既有資料前硬加新 UK，也不靠另一張全 ID 對照表掩蓋歧義</td>
+</tr>
+<tr class="odd">
+<td><code>QA_OPENDATA_STAT_AUDIT_RESULT</code>：表冊鍵、學校鍵、狀態、200 字備註及 <code>TRX_*</code>；現行 69,230 列皆 <code>ACTIVE=Y</code>，893 組表冊鍵＋學校鍵重複，2,208 列學校鍵為 NULL</td>
+<td>新回報要有精確 FORM 列、資料修訂、完整備註、實際 IdentityServer actor、回報版本；撤回須保留舊回報</td>
+<td><strong>優先評估加欄</strong>於新寫入列，逐次新增 RESULT 而非覆蓋內容；完整備註、精確 FORM <code>RPT_SEQ</code>、資料／回報版本、actor 與 request 追蹤可在原列保存。撤回時將目前列失效並以操作稽核記撤回；目前指標存下述「學校×表冊」表</td>
+<td>既有 69,230 列不能以 <code>ACTIVE=Y</code> 當新規則的目前完成，也不能替 NULL 學校猜歸屬；要核對舊站並行寫入、舊 <code>RESULT_LOG</code> 及撤回讀取，否則另設不可變歷史表</td>
+</tr>
+<tr class="even">
+<td><code>QA_OPENDATA_STAT_AUDIT_SIGNATURE</code>：期別、學校、<code>HAVE_FILE</code>；現行 1,251 列中 929 列 <code>SECTION</code> 為 NULL</td>
+<td>校期要求版本、目前適用集合版本、目前有效核章組及完成推導；零適用／未上傳學校也需要根狀態</td>
+<td><strong>優先評估加欄與初始化校期列</strong>，保存要求版本與目前核章組指標；舊 <code>HAVE_FILE</code> 只作舊顯示，不可當有效核章判準</td>
+<td>929 筆舊列沒有階段，不得自動當 First；須核對同校同期新 First 列與舊站查詢相容及歷史；若無法安全共存，才另建校期根狀態表</td>
+</tr>
+<tr class="odd">
+<td><code>SYS_B_FILE</code>：<code>DATA_KEY</code>、檔名、路徑、大小；現行 1,297 筆均能透過 <code>DATA_KEY</code> 對到核章鍵</td>
+<td>同校多次完整核章組、組版次、每檔摘要／必要性、單檔刪除內容後保留摘要與紀錄</td>
+<td><strong>先評估加通用欄位</strong>：檔案組版次、摘要、必要檔標示、內容刪除時間與儲存狀態；核章主檔指向目前組。舊檔仍保留歷史，未刪內容不清理</td>
+<td><code>SYS_B_FILE</code> 是共用表且 <code>FILE_PATH</code> 必填，舊刪除流程會刪實體檔與 FILE 列；若不能安全改成「只刪內容、保留摘要」，才需要專屬核章檔證據／提交表。外部檔案與 SQL 無跨系統原子交易，需待清理對帳</td>
+</tr>
+<tr class="even">
+<td><code>QA_OPENDATA_STAT_AUDIT_NOTIFY</code>：學校、期別、催辦類型與累計次數</td>
+<td>每次派送的 QUEUED／ACCEPTED／FAILED／UNKNOWN、測試帳號及重試對帳</td>
+<td><strong>需逐次紀錄</strong>；原表保留舊彙總。一張新通知嘗試明細表有必要，因原表現有 UK 是每校期類型一列，不能容納多次嘗試</td>
+<td><code>NOTIFY_COUNT</code> 不能冒充成功寄送數；先核對 k3s notification API 與測試環境，禁止正式寄信</td>
+</tr>
+<tr class="odd">
+<td><code>SBRD_UNIVERSITY_MTL</code>、<code>SYS_B_USER</code> 及既有 <code>*_LOG</code></td>
+<td>學校 UK 可識別學校；舊帳號鍵不能代表 IdentityServer 主體；LOG 是舊異動快照，未必等於新業務事件</td>
+<td><strong>沿用主表與舊 LOG</strong>；學校 API ID 可由唯一學校鍵規範化，不建 <code>SchoolBinding</code>。另需跨操作的實際 actor／request 稽核</td>
+<td>唯讀查證 196 個學校鍵轉小寫後無碰撞；未來新增鍵仍需驗證。不能因舊 LOG 存在就假設回報、核章、解鎖、刪檔全有完整事件</td>
+</tr>
+</tbody>
+</table>
+<h2 id="真正需要另有紀錄的資料粒度">真正需要另有紀錄的資料粒度</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>粒度／用途</th>
+<th>為何原表加欄不夠</th>
+<th>最少的新表方向</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>每校每表目前狀態與適用性</strong></td>
+<td>FORM 一列涵蓋多校；RESULT 在未回報、零適用時沒有列，且既有重複／NULL 學校不可直接重算</td>
+<td>一張 <code>QA_OPENDATA_STAT_AUDIT_SCHOOL_FORM</code> 候選，含期別、學校 UK、表冊唯一識別、<code>IS_APPLICABLE</code>、<code>CHECK_STATUS</code>、<code>DATA_REVISION</code>、<code>CURRENT_RESULT_RPT_SEQ</code>、世代與 <code>ROW_VERSION</code>。移除後重加建立新世代並回未開始；歷史由 RESULT 與稽核保留。物理 <code>RPT_SEQ</code> 可識別舊 FORM 列，惟業務 UK 須先處理既有重複</td>
+</tr>
+<tr class="even">
+<td><strong>跨操作稽核</strong></td>
+<td>FORM／RESULT／SIGNATURE／FILE 的 LOG 不共用 IdentityServer issuer／subject、requestId、前後版本</td>
+<td>一張共用 <code>QA_OPENDATA_STAT_AUDIT_EVENT</code> 候選；與成功的主表變更同 SQL 交易。不能存 token、檔案內容</td>
+</tr>
+<tr class="odd">
+<td><strong>API 重送回執</strong></td>
+<td>舊表沒有「同主體＋操作＋目標＋requestId」及 payload 摘要；回執有到期，與永久稽核生命週期不同</td>
+<td>一張共用 <code>QA_OPENDATA_STAT_AUDIT_REQUEST_RECEIPT</code> 候選；也可接既有等價共用服務，接通前不新增同功能的第二套</td>
+</tr>
+<tr class="even">
+<td><strong>通知逐次嘗試</strong></td>
+<td>NOTIFY 只有彙總，不能區分接受後失聯和真正失敗</td>
+<td>一張 <code>QA_OPENDATA_STAT_AUDIT_NOTIFY_ATTEMPT</code> 候選；待通知 WI 接線時實作</td>
+</tr>
+</tbody>
+</table>
+<p>核章提交組、批次部分成功、管理解鎖、外部來源異動等尚須逐操作盤點：若舊 SIGNATURE／FILE 加欄與 LOG 可完整保存組版次及單檔刪除紀錄，便不加對應新表；若無法滿足已確認的歷史、並行或失敗回復判準，才新增最小一張具明確資料粒度的表。<strong>不以「目前原型已建表」作為必要性理由。</strong></p>
+<h2 id="對目前-v5-十張側表的處理">對目前 v5 十張側表的處理</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>v5 側表</th>
+<th>新判斷</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SchemaMigration</code></td>
+<td>保留升版帳本；不是業務表。</td>
+</tr>
+<tr class="even">
+<td><code>SchoolBinding</code></td>
+<td>以既有學校 UK 取代；不再建全 ID 對照。</td>
+</tr>
+<tr class="odd">
+<td><code>PeriodBinding</code></td>
+<td>期別 API ID 候選用舊 <code>RPT_SEQ</code>；正式 <code>IPeriodCatalog</code> 目前仍未接合，先證明外部名稱及來源穩定性。</td>
+</tr>
+<tr class="even">
+<td><code>ReportBinding</code></td>
+<td>表冊 API ID 候選用舊 FORM <code>RPT_SEQ</code>；2 組有效重複另行對帳，不用對照表假裝唯一。</td>
+</tr>
+<tr class="odd">
+<td><code>CheckCurrent</code></td>
+<td>收斂為「每校每表」紀錄，與適用性合併，刪掉純為 FK 重複的欄位。</td>
+</tr>
+<tr class="even">
+<td><code>ResponseHistory</code></td>
+<td>先證明 RESULT 新列加欄與共用稽核能否保存完整歷史／撤回；符合才移除，不能直接刪。</td>
+</tr>
+<tr class="odd">
+<td><code>StageWindow</code></td>
+<td>優先評估在 <code>SYS_B_PERIOD</code> 加欄，視共用主檔責任與相容性決定。</td>
+</tr>
+<tr class="even">
+<td><code>SchoolState</code></td>
+<td>優先評估在 SIGNATURE 加欄，視 929 筆 <code>SECTION</code> NULL 的舊列及初始化相容性決定。</td>
+</tr>
+<tr class="odd">
+<td><code>AuditEvent</code>、<code>IdempotencyRecord</code></td>
+<td>功能粒度保留；改 UDB 命名並移除 FK，或接已存在等價共用基礎設施。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="查證與停止線">查證與停止線</h2>
+<ul>
+<li>舊表欄位與 UK：<code>Docs/ERD/IP_114_PRODUCTION/tables/</code>、<code>local-db/reference-schema.sql</code>、<code>read-only/snapshot.json</code>；FILE↔︎SIGNATURE 關係再以現行庫聚合 SELECT 確認 1,297／1,297 筆可匹配，沒有輸出檔名或逐校值。</li>
+<li><code>slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpendataStatAuditSignatureController.cs</code> 上傳後設 <code>HAVE_FILE=Y</code> 並寫 <code>SYS_B_FILE.DATA_KEY</code>；<code>System/SysFileController.cs</code> 刪檔時刪 FILE 列並可能設 <code>HAVE_FILE=N</code>。這是舊流程事實，不作新完成規則。</li>
+<li>在進行任何 ALTER／DROP 前，先對每個候選加欄核對舊站讀寫、nullable 舊列、UK 衝突、表責任與回退；資料修正由資料單位另行提供，不在遷移中猜補。正式資料庫仍唯讀；此稿沒有套用 DDL，全部正式 API 驗收仍未完成。</li>
+</ul>
+</body>
+</html>
