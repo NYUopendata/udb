@@ -1,0 +1,22 @@
+{
+  "red_old_sql": "Case/space-only comment update was silently ignored",
+  "green_v2": {
+    "status": "PASS",
+    "new_api_first_write_increments_serial": true,
+    "new_api_second_write_increments_serial": true,
+    "new_api_write_changes_rowversion": true,
+    "stale_version_rejected": true,
+    "old_writer_detected_even_without_serial_increment": true,
+    "no_op_does_not_increment": true,
+    "serial_overflow_rejected": true,
+    "sandbox_restored": true,
+    "live_database": "NOT_ACCESSED",
+    "http_api_acceptance": "NOT_RUN",
+    "null_noop_preserves_serial": true,
+    "exact_comment_preserved": true,
+    "exact_comment_changes_version": true
+  },
+  "build": "PASS",
+  "focused_guard_test": "PASS",
+  "http_acceptance": "NOT_RUN"
+}
