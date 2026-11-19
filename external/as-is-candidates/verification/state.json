@@ -1,15 +1,15 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 107,
+  "state_revision": 108,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T03:19:23.656254+00:00",
+  "updated_at": "2026-11-19T03:25:58.684776+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
   "specification": {
     "plan_path": "external/as-is-candidates/verification/work-items/items.json",
     "plan_status": "candidate/pending-review",
-    "decision_revision": "M01-M20+SIGNATURE-REPLACEMENT-20261119+PHYSICAL-DELETE",
+    "decision_revision": "M01-M20+SIGNATURE-REPLACEMENT-20261119+PHYSICAL-DELETE-APPLICABILITY-READD-20261119",
     "rules_count": 18,
     "acceptance_case_count": 32,
     "work_item_count": 23,
@@ -29,7 +29,7 @@
       },
       {
         "path": "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
-        "sha256": "353eac3bccd1c74902c16da920cd0f5bb807fbc69cbb205fc5b3b0c3e20ee9cc"
+        "sha256": "3a3ce5ce1d5daae748afafded64bc56180b0f9f55b5017ec8c987e78a38fb275"
       },
       {
         "path": "external/as-is-candidates/verification/review/03-api-contract.md",
@@ -41,7 +41,7 @@
       },
       {
         "path": "external/as-is-candidates/verification/review/05-review-decisions.md",
-        "sha256": "629551aaa3e9eee04d16e99dfab4779ace5508592803c52b9935f34f6af8afe2"
+        "sha256": "2f98b0e286c12d3cf89757d9ab42322f8cc5973e3dd56731e9b0b4d8b4778234"
       },
       {
         "path": "external/as-is-candidates/verification/review/06-ui-and-progress.md",
@@ -58,6 +58,10 @@
       {
         "path": "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
         "sha256": "98ccc5a4aee5d6b19cc8bc90af2b6712546047dcaf8bc7f0de557c1bb8ca505f"
+      },
+      {
+        "path": "external/as-is-candidates/verification/review/decisions-applicability-changes.md",
+        "sha256": "571b09efcf5a9c33b015a1494e726d1a3f42289524399a0ce48310c6fc070137"
       }
     ],
     "change_history": [
@@ -949,6 +953,63 @@
           "WI-19",
           "WI-21"
         ]
+      },
+      {
+        "round_id": "WI-07-0035",
+        "recorded_at": "2026-11-19T03:25:58.684776+00:00",
+        "path": "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+        "previous_sha256": "353eac3bccd1c74902c16da920cd0f5bb807fbc69cbb205fc5b3b0c3e20ee9cc",
+        "sha256": "3a3ce5ce1d5daae748afafded64bc56180b0f9f55b5017ec8c987e78a38fb275",
+        "user_statement": "重新列為未開始（建議）",
+        "reason": "回填移除後重新加入的業務裁定；先前未列入規格輸入的適用集合裁定文件一併納入雜湊追蹤。",
+        "impact": "WI-07適用集合換版與檢核重置、WI-10/11核章版本、WI-18驗收；不更動M01–M20、BR/AC編號或正式資料權限。",
+        "affected_items": [
+          "WI-07",
+          "WI-10",
+          "WI-11",
+          "WI-12",
+          "WI-18",
+          "WI-19",
+          "WI-20"
+        ]
+      },
+      {
+        "round_id": "WI-07-0035",
+        "recorded_at": "2026-11-19T03:25:58.684776+00:00",
+        "path": "external/as-is-candidates/verification/review/05-review-decisions.md",
+        "previous_sha256": "629551aaa3e9eee04d16e99dfab4779ace5508592803c52b9935f34f6af8afe2",
+        "sha256": "2f98b0e286c12d3cf89757d9ab42322f8cc5973e3dd56731e9b0b4d8b4778234",
+        "user_statement": "重新列為未開始（建議）",
+        "reason": "回填移除後重新加入的業務裁定；先前未列入規格輸入的適用集合裁定文件一併納入雜湊追蹤。",
+        "impact": "WI-07適用集合換版與檢核重置、WI-10/11核章版本、WI-18驗收；不更動M01–M20、BR/AC編號或正式資料權限。",
+        "affected_items": [
+          "WI-07",
+          "WI-10",
+          "WI-11",
+          "WI-12",
+          "WI-18",
+          "WI-19",
+          "WI-20"
+        ]
+      },
+      {
+        "round_id": "WI-07-0035",
+        "recorded_at": "2026-11-19T03:25:58.684776+00:00",
+        "path": "external/as-is-candidates/verification/review/decisions-applicability-changes.md",
+        "previous_sha256": "b370d8877cc4891421b4759b93d55ef749d71db5de1099844f509cbaf40f0abb",
+        "sha256": "571b09efcf5a9c33b015a1494e726d1a3f42289524399a0ce48310c6fc070137",
+        "user_statement": "重新列為未開始（建議）",
+        "reason": "回填移除後重新加入的業務裁定；先前未列入規格輸入的適用集合裁定文件一併納入雜湊追蹤。",
+        "impact": "WI-07適用集合換版與檢核重置、WI-10/11核章版本、WI-18驗收；不更動M01–M20、BR/AC編號或正式資料權限。",
+        "affected_items": [
+          "WI-07",
+          "WI-10",
+          "WI-11",
+          "WI-12",
+          "WI-18",
+          "WI-19",
+          "WI-20"
+        ]
       }
     ]
   },
@@ -1029,14 +1090,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-18-0018",
-    "active_work_item_id": "WI-18",
+    "active_round_id": "WI-07-0035",
+    "active_work_item_id": "WI-07",
     "next_work_item_id": "WI-07",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "REPAIR_BUSINESS_SCENARIO_TEST_PURPOSE",
-      "target": "WI-18",
-      "description": "優先整理剩餘高風險 API 案例；依原碼封存與業務判準處理 CTR002／CTR005，維持正式接合及獨立複核缺口。"
+      "kind": "IMPLEMENT_APPLICABILITY_CHANGE_API",
+      "target": "WI-07",
+      "description": "依重新加入列未開始裁定，先定義獨立管理命令與授權契約，再實作隔離 SQL 交易及四個代表情境；正式 DB 禁止寫入。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2028,7 +2089,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0031.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0032.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0033.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-07-0034.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0034.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0035/README.md"
         ],
         "review_refs": []
       },
@@ -2078,10 +2140,15 @@
         "WI-07-0031",
         "WI-07-0032",
         "WI-07-0033",
-        "WI-07-0034"
+        "WI-07-0034",
+        "WI-07-0035"
       ],
       "completion_round_id": null,
-      "last_error": null
+      "last_error": {
+        "category": "APPLICABILITY_CHANGE_API_NOT_IMPLEMENTED",
+        "message": "重新加入列未開始已裁定並回填規格；產品目前僅有初始適用集合第1版寫入，缺作業中集合調整管理命令、交易、隔離驗證與正式驗收。",
+        "blocks_entire_goal": false
+      }
     },
     {
       "id": "WI-08",
@@ -40216,8 +40283,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0018/probe-logs.tar.gz",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "82b115e5db83daee083e7b76bc230cbf45cb1326",
+        "reconciliation_status": "MATCHED"
       },
       "deliverable_paths": [
         "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs",
@@ -40249,12 +40316,137 @@
           "sha256": "c4ace8bff5003efed1e75dab753a1169d770882f5e207f1bace36b832fc5b6a3"
         }
       ]
+    },
+    {
+      "round_id": "WI-07-0035",
+      "kind": "APPLICABILITY_READD_DECISION_AND_PRODUCT_GAP",
+      "work_item_id": "WI-07",
+      "started_at": "2026-11-19T03:25:58.684776+00:00",
+      "finished_at": "2026-11-19T03:25:58.684776+00:00",
+      "start_head": "82b115e5db83daee083e7b76bc230cbf45cb1326",
+      "work_outcome": "COMPLETED",
+      "summary": "回填移除後重新加入表冊列未開始的裁定，修正較早上傳即鎖定說法，對照產品碼確認尚無後續適用集合版本寫入入口。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06",
+          "WI-07",
+          "WI-11"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/decisions-applicability-changes.md",
+          "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0033.json"
+        ],
+        "allowed_actions": [
+          "規格裁定回填與雜湊核對",
+          "現行產品碼靜態缺口查證"
+        ],
+        "blocked_actions": [
+          "把靜態查證當成 API 實作或驗收",
+          "正式資料庫寫入",
+          "替未決期程調整或重開政策補猜"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "82b115e5db83daee083e7b76bc230cbf45cb1326"
+        },
+        {
+          "id": "specification-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "source-code-static-inventory",
+          "status": "PASS",
+          "scope": "src/verification/src at starting HEAD"
+        },
+        {
+          "id": "formal-business-acceptance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "api-project-build",
+          "status": "PASS",
+          "command": "dotnet build --no-restore",
+          "scope": "API test project with product dependencies",
+          "count_interpretation": "NOT_QUALITY_INDICATOR"
+        },
+        {
+          "id": "api-project-regression",
+          "status": "PASS",
+          "command": "dotnet test --no-restore",
+          "scope": "existing API suite; document-only change",
+          "count_interpretation": "NOT_QUALITY_INDICATOR"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-07-0035",
+        "expected_parent": "82b115e5db83daee083e7b76bc230cbf45cb1326",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+          "external/as-is-candidates/verification/review/05-review-decisions.md",
+          "external/as-is-candidates/verification/review/decisions-applicability-changes.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0035/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0035/verification-logs.tar.gz",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+        "external/as-is-candidates/verification/review/05-review-decisions.md",
+        "external/as-is-candidates/verification/review/decisions-applicability-changes.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-07-0035/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-07-0035/verification-logs.tar.gz",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "移除後重新加入表冊，重新列為未開始；兩種方案均建立新集合版本且舊核章失效。",
+      "work_finished_at": "2026-11-19T03:25:58.684776+00:00",
+      "remaining_work": [
+        "獨立適用集合調整管理命令、授權、隔離 SQL 交易與代表情境",
+        "期程調整與重開政策仍未裁定",
+        "正式 IdentityServer／資料來源接合與獨立複核",
+        "WI-07 全部 E／AC 驗收"
+      ],
+      "next_action": "先實作 WI-07 獨立適用集合調整命令與單校交易邊界，驗證重新加入列未開始及舊核章失效。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+          "sha256": "3a3ce5ce1d5daae748afafded64bc56180b0f9f55b5017ec8c987e78a38fb275"
+        },
+        {
+          "path": "external/as-is-candidates/verification/review/05-review-decisions.md",
+          "sha256": "2f98b0e286c12d3cf89757d9ab42322f8cc5973e3dd56731e9b0b4d8b4778234"
+        },
+        {
+          "path": "external/as-is-candidates/verification/review/decisions-applicability-changes.md",
+          "sha256": "571b09efcf5a9c33b015a1494e726d1a3f42289524399a0ce48310c6fc070137"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-07-0035/README.md",
+          "sha256": "8b3aed574f2360f53316fc035fe300aa2f4093834c17af2c4ed67d66423fa26b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-07-0035/verification-logs.tar.gz",
+          "sha256": "bd136f45eb74e06d1be61d9c7de0afc22aa0ccde75d6592205f6bf808a40c142"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "4d63faa7f627022a97053ef234dfa98952ef96cf",
+    "sha": "82b115e5db83daee083e7b76bc230cbf45cb1326",
     "kind": "round",
-    "round_id": "WI-18-0017"
+    "round_id": "WI-18-0018"
   },
   "completion": {
     "goal_complete": false,
