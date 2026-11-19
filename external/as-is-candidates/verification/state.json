@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 133,
+  "state_revision": 134,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T07:16:43.952931+00:00",
+  "updated_at": "2026-11-19T07:28:34.441108+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0005",
+    "active_round_id": "WI-06-0006",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "IMPLEMENT_RESULT_LEGACY_EXTENSION",
+      "kind": "IMPLEMENT_LEGACY_RESULT_REPOSITORY",
       "target": "WI-06",
-      "description": "分析舊RESULT與FORM連結及學校鍵缺值，建立有效檢核狀態／歷史側表和同交易寫入契約；在隔離舊表庫以合成情境驗證，後續才改接API。"
+      "description": "以隔離舊表庫實作實際API Repository同交易寫入舊RESULT、有效指標、歷史、稽核與冪等，確認可信舊序號配置、授權、期程、etag及故障回復；不得把本輪SQL模擬當作API驗收。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -1949,12 +1949,14 @@
       "observed_rounds": [
         "WI-06-0003",
         "WI-06-0004",
-        "WI-06-0005"
+        "WI-06-0005",
+        "WI-06-0006"
       ],
       "evidence_refs": [
         "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/README.md",
         "external/as-is-candidates/verification/implementation-evidence/WI-06-0004/README.md",
-        "external/as-is-candidates/verification/implementation-evidence/WI-06-0005/README.md"
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0005/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0006/README.md"
       ]
     }
   ],
@@ -2204,7 +2206,8 @@
           "src/verification/contracts/response-persistence.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0004/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0005/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0005/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0006/README.md"
         ],
         "review_refs": []
       },
@@ -2228,7 +2231,8 @@
         "WI-06-0002",
         "WI-06-0003",
         "WI-06-0004",
-        "WI-06-0005"
+        "WI-06-0005",
+        "WI-06-0006"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -44401,8 +44405,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0005/README.md",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "d28771ce9fad658b71d21a0aec8a616200aa911d",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/local-db/legacy-enhanced.py",
@@ -44441,12 +44445,159 @@
           "sha256": "bc82c95b80a67ec0844f4c32efb8db53ad6643f54cce0fc9cb7b3cc2f9237c57"
         }
       ]
+    },
+    {
+      "round_id": "WI-06-0006",
+      "kind": "LEGACY_RESULT_CURRENT_AND_HISTORY_SCHEMA",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T07:28:34.441108+00:00",
+      "finished_at": "2026-11-19T07:28:34.441108+00:00",
+      "start_head": "d28771ce9fad658b71d21a0aec8a616200aa911d",
+      "work_outcome": "COMPLETED",
+      "summary": "在隔離舊表庫新增學校綁定、舊RESULT有效指標與不可變回報歷史；以來源歸屬約束拒絕缺學校及跨校舊列，合成情境驗證長備註及撤回後歷史保留。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-01",
+          "WI-06"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/read-only/snapshot.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0005/README.md",
+          "external/as-is-candidates/verification/review/04-data-and-acceptance.md"
+        ],
+        "allowed_actions": [
+          "在固定本地可寫舊表庫增加RESULT側表、舊表支援索引及rollback-only合成驗證"
+        ],
+        "blocked_actions": [
+          "現行資料庫寫入、來源異常猜補與正式資料修正",
+          "把SQL合成情境標成API或帶資料正式驗收",
+          "未核定舊站並行及正式部署位置前切換"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "d28771ce9fad658b71d21a0aec8a616200aa911d"
+        },
+        {
+          "id": "specification-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "legacy-snapshot-result-shape",
+          "status": "PASS",
+          "scope": "2026-11-17唯讀快照，RESULT學校可空及備註200字；本輪未重查live"
+        },
+        {
+          "id": "extension-v3-v4-apply",
+          "status": "PASS",
+          "scope": "受保護容器帳本v1-v4、腳本hash與最新schema hash 07a13ae6c4fd61dfb907c6a72f3c53401e254eabd450dba22f163af18fc72447"
+        },
+        {
+          "id": "extension-repeat-and-drift-check",
+          "status": "PASS",
+          "scope": "verify-extension及ALREADY_APPLIED；原29表/2 View/28來源UK仍一致"
+        },
+        {
+          "id": "result-business-scenarios",
+          "status": "PASS",
+          "scope": "完整長備註與舊結果連結、撤回保留歷史、跨校及NULL學校拒絕、合成列回滾"
+        },
+        {
+          "id": "period-form-binding-regression",
+          "status": "PASS"
+        },
+        {
+          "id": "normal-solution-build",
+          "status": "PASS",
+          "scope": "Verification.Sql.slnx 0 warning/error"
+        },
+        {
+          "id": "api-general-regression",
+          "status": "PASS",
+          "scope": "一般API方案無失敗；數量不作品質指標"
+        },
+        {
+          "id": "document-links-syntax-diff",
+          "status": "PASS"
+        },
+        {
+          "id": "actual-api-repository-and-audit",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "data-bearing-migration-and-formal-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0006",
+        "expected_parent": "d28771ce9fad658b71d21a0aec8a616200aa911d",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/local-db/legacy-enhanced.py",
+          "external/as-is-candidates/verification/local-db/legacy-enhanced-003.sql",
+          "external/as-is-candidates/verification/local-db/legacy-enhanced-004.sql",
+          "external/as-is-candidates/verification/local-db/legacy-result-scenarios.py",
+          "external/as-is-candidates/verification/local-db/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0006/README.md",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/local-db/legacy-enhanced.py",
+        "external/as-is-candidates/verification/local-db/legacy-enhanced-003.sql",
+        "external/as-is-candidates/verification/local-db/legacy-enhanced-004.sql",
+        "external/as-is-candidates/verification/local-db/legacy-result-scenarios.py",
+        "external/as-is-candidates/verification/local-db/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0006/README.md",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "實際API Repository、序號與稽核／冪等同交易和授權期程驗證",
+        "SIGNATURE／NOTIFY／FILE增強與API改接",
+        "帶資料升版、故障回復、舊站並行與正式目標獨立複核"
+      ],
+      "next_action": "以VerificationLegacyEnhanced實作實際RESULT API Repository，先驗證成功持久化、撤回與故障回滾，保留原型API契約。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-enhanced.py",
+          "sha256": "b8021c2062b49b03f1c87757a5c3ebeb1ee743254be3c644ec8a14849234e9ee"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-enhanced-003.sql",
+          "sha256": "dea469285bff5bcfdc874fdda563c5f1f7a49cd81c155b811172188274a3abdd"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-enhanced-004.sql",
+          "sha256": "54ac8006278f9990939086449228120ab9187765f982eddca12f8b09eb3c436b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-result-scenarios.py",
+          "sha256": "847235efaedc058f5845e748bac538180f73000510ecec0098581d28ff49df0e"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/README.md",
+          "sha256": "5f37e1124fb2bcbc09ab06732c1196446c7e53abbc1f34b4ba2f094bf316a06a"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0006/README.md",
+          "sha256": "0fbbd3d18001d7729bc48e0e67f1db149f4693c4ce4556f76eb9eddde8bb0a66"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "6822a94719b19e02d53d05fff37d7362fcc976b6",
+    "sha": "d28771ce9fad658b71d21a0aec8a616200aa911d",
     "kind": "round",
-    "round_id": "WI-06-0004"
+    "round_id": "WI-06-0005"
   },
   "completion": {
     "goal_complete": false,

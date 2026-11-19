@@ -48,7 +48,19 @@ python3 external/as-is-candidates/verification/local-db/legacy-enhanced.py verif
 python3 external/as-is-candidates/verification/local-db/legacy-enhanced.py verify-bindings
 ```
 
-`extend` 在單一交易與資料庫鎖下按順序套用兩版腳本，保存各版腳本及 schema 雜湊；重複執行會核對而不改寫。`verify-bindings` 使用合成列驗證舊列可查、跨期／跨階段及重複邏輯表冊拒絕、映射不可改指，最後回滾合成列。這**不是**正式部署 DDL：尚未處理 RESULT、SIGNATURE、NOTIFY、FILE，新 API 也尚未改用此庫；舊站並行寫入、來源資料映射、期程與稽核、實際回退仍待驗證及複核。
+WI-06-0005 當時的 `extend` 在單一交易與資料庫鎖下按順序套用前兩版腳本，保存各版腳本及 schema 雜湊；重複執行會核對而不改寫。`verify-bindings` 使用合成列驗證舊列可查、跨期／跨階段及重複邏輯表冊拒絕、映射不可改指，最後回滾合成列。這**不是**正式部署 DDL；新 API 尚未改用此庫，舊站並行寫入、來源資料映射、期程與稽核、實際回退仍待驗證及複核。
+
+### RESULT 歸屬與有效歷史（WI-06-0006）
+
+[第三版](legacy-enhanced-003.sql)新增校期學校映射、表冊目前有效指標及不可變回報歷史；舊 `QA_OPENDATA_STAT_AUDIT_RESULT` 繼續保存每次回報列，新增支援精確 school／form／ACTIVE 指標的索引。[第四版](legacy-enhanced-004.sql)在新增歷史時檢查舊 RESULT 必須屬於已綁定的學校與 FORM，且為 `已檢核`、有效列；缺學校鍵或跨校列不得映射成新完成事實。歷史可保存超過舊 `COMMENT` 200 字元的完整備註，合成情境沒有截短；舊欄位容不下時留 NULL，現行舊站的相容顯示須在切換前另行評估。
+
+```sh
+python3 external/as-is-candidates/verification/local-db/legacy-enhanced.py extend
+python3 external/as-is-candidates/verification/local-db/legacy-enhanced.py verify-extension
+python3 external/as-is-candidates/verification/local-db/legacy-result-scenarios.py
+```
+
+`extend` 現依序核對或套用 v1～v4；舊資料庫結構基底保持 29 張原表與 2 個 View。RESULT 情境以合成列驗證完成、撤回後舊 RESULT 失效但歷史保留，以及缺學校／跨校拒絕，全部在交易結束回滾。這不代表已實作新 API Repository、完成正式歷史資料歸屬、核章失效或跨系統原子操作。
 
 ## 啟停與初始化
 

@@ -23,6 +23,8 @@ PURPOSE = "legacy-enhanced-sandbox"
 EXTENSION_SCRIPTS = {
     1: manage.HERE / "legacy-enhanced-001.sql",
     2: manage.HERE / "legacy-enhanced-002.sql",
+    3: manage.HERE / "legacy-enhanced-003.sql",
+    4: manage.HERE / "legacy-enhanced-004.sql",
 }
 
 
@@ -161,7 +163,9 @@ def extension_fingerprint(cursor, *, strict=False):
         "JOIN sys.schemas s ON s.schema_id=t.schema_id "
         "JOIN sys.index_columns k ON k.object_id=i.object_id AND k.index_id=i.index_id "
         "JOIN sys.columns c ON c.object_id=k.object_id AND c.column_id=k.column_id "
-        "WHERE s.name='verification_ext' OR i.name IN ('UX_VE_LegacyPeriodScope','UX_VE_LegacyFormScope') "
+        "WHERE s.name='verification_ext' OR i.name IN "
+        "('UX_VE_LegacyPeriodScope','UX_VE_LegacyFormScope',"
+        "'UX_VE_LegacySchoolScope','UX_VE_LegacyResultScope') "
         "ORDER BY s.name,t.name,i.name,k.key_ordinal",
         "SELECT fk.name,OBJECT_SCHEMA_NAME(fk.parent_object_id),OBJECT_NAME(fk.parent_object_id),"
         "OBJECT_SCHEMA_NAME(fk.referenced_object_id),OBJECT_NAME(fk.referenced_object_id),"
@@ -186,7 +190,8 @@ def extension_fingerprint(cursor, *, strict=False):
             "FROM sys.indexes i JOIN sys.tables t ON t.object_id=i.object_id "
             "JOIN sys.schemas s ON s.schema_id=t.schema_id "
             "WHERE s.name='verification_ext' OR i.name IN "
-            "('UX_VE_LegacyPeriodScope','UX_VE_LegacyFormScope') "
+            "('UX_VE_LegacyPeriodScope','UX_VE_LegacyFormScope',"
+            "'UX_VE_LegacySchoolScope','UX_VE_LegacyResultScope') "
             "ORDER BY s.name,t.name,i.name",
             "SELECT name,is_disabled,is_not_trusted FROM sys.foreign_keys "
             "WHERE OBJECT_SCHEMA_NAME(parent_object_id)='verification_ext' ORDER BY name",
@@ -220,12 +225,12 @@ def verify_extension():
             raise RuntimeError("Legacy sandbox marker missing or mismatched")
         base = inventory(cursor, model, snapshot, constraints)
         ledger = extension_ledger(cursor)
-        if ledger is None or [row[0] for row in ledger] != [1, 2]:
+        if ledger is None or [row[0] for row in ledger] != [1, 2, 3, 4]:
             raise RuntimeError("Extension ledger is missing or unknown")
         if any(row[1] != script_hashes[row[0]] for row in ledger) \
                 or ledger[-1][2] != extension_fingerprint(cursor, strict=True):
             raise RuntimeError("Extension script or schema drift")
-    return {"status": "PASS", **base, "extension_version": 2,
+    return {"status": "PASS", **base, "extension_version": 4,
             "script_hashes": script_hashes, "extension_schema_hash": ledger[-1][2],
             "live_database": "NOT_ACCESSED", "formal_api_acceptance": "NOT_RUN"}
 
@@ -250,32 +255,32 @@ def extend():
             ledger = extension_ledger(cursor)
             if ledger is not None:
                 versions = [row[0] for row in ledger]
-                if versions not in ([1], [1, 2]) \
+                if versions not in ([1], [1, 2], [1, 2, 3], [1, 2, 3, 4]) \
                         or any(row[1] != script_hashes[row[0]] for row in ledger) \
-                        or ledger[-1][2] != extension_fingerprint(cursor, strict=versions[-1] == 2):
+                        or ledger[-1][2] != extension_fingerprint(cursor, strict=versions[-1] >= 2):
                     raise RuntimeError("Existing extension ledger or structure differs")
-                if versions[-1] == 2:
+                if versions[-1] == 4:
                     connection.commit()
-                    return {"status": "ALREADY_APPLIED", "extension_version": 2}
+                    return {"status": "ALREADY_APPLIED", "extension_version": 4}
             else:
                 cursor.execute("SELECT SCHEMA_ID('verification_ext')")
                 if cursor.fetchone()[0] is not None:
                     raise RuntimeError("Unversioned extension schema exists; refusing adoption")
-            for version in (1, 2):
+            for version in (1, 2, 3, 4):
                 if ledger is not None and version <= ledger[-1][0]:
                     continue
                 batches = [part.strip() for part in re.split(
                     r"(?im)^GO\s*$", EXTENSION_SCRIPTS[version].read_text()) if part.strip()]
                 for sql in batches:
                     cursor.execute(sql)
-                schema_hash = extension_fingerprint(cursor, strict=version == 2)
+                schema_hash = extension_fingerprint(cursor, strict=version >= 2)
                 cursor.execute("INSERT verification_ext.SchemaMigration(Version,ScriptHash,SchemaHash) "
                                "VALUES(%s,%s,%s)", (version, script_hashes[version], schema_hash))
             connection.commit()
         except Exception:
             connection.rollback()
             raise
-    return {"status": "APPLIED", "extension_version": 2,
+    return {"status": "APPLIED", "extension_version": 4,
             "script_hashes": script_hashes, "extension_schema_hash": schema_hash}
 
 
@@ -308,9 +313,9 @@ def binding_scenarios():
     def bind(cursor, form_seq, *, stage="first", form_period=period_key, config="c1", report="r1"):
         cursor.execute("""
             INSERT verification_ext.ReportBinding(PeriodId,ConfigId,ReportId,Stage,
-                LegacyFormSeq,LegacyPeriodKey,LegacySection)
-            VALUES('wi06-period',%s,%s,%s,%s,%s,'First')
-            """, (config, report, stage, form_seq, form_period))
+                LegacyFormSeq,LegacyPeriodKey,LegacySection,LegacyFormKey)
+            VALUES('wi06-period',%s,%s,%s,%s,%s,'First',%s)
+            """, (config, report, stage, form_seq, form_period, prefix))
 
     with closing(connect()) as connection:
         connection.autocommit(False)
