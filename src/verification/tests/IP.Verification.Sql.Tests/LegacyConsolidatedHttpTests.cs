@@ -6,6 +6,7 @@ using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text.Json;
 using IP.Verification.Application.Authorization;
+using IP.Verification.Application.Catalog;
 using IP.Verification.Application.Persistence;
 using IP.Verification.Infrastructure;
 using Microsoft.AspNetCore.Hosting;
@@ -75,16 +76,26 @@ public sealed partial class LegacyConsolidatedHttpTests
         return $"verificationPeriods/{identifiers.Encode(catalog)}/reportConfigs/{resourceId}";
     }
 
-    private sealed class Grants(string name) : IAccessGrantSource
+    private sealed class Grants(string name, string? createParent = null) : IAccessGrantSource
     {
         public bool Allowed { get; set; } = true;
-        public Task<AccessSnapshot?> ReadAsync(VerificationActor actor, CancellationToken cancellationToken) =>
-            Task.FromResult<AccessSnapshot?>(new(actor, true, [], Allowed ?
-                [new(BusinessRole.SystemAdministrator, VerificationOperation.ReadReportConfig, name, true),
-                 new(BusinessRole.SystemAdministrator, VerificationOperation.CloseReportConfig, name, true)] : []));
+        public Task<AccessSnapshot?> ReadAsync(VerificationActor actor, CancellationToken cancellationToken)
+        {
+            List<ResourceGrant> grants = [];
+            if (Allowed)
+            {
+                grants.Add(new(BusinessRole.SystemAdministrator, VerificationOperation.ReadReportConfig, name, true));
+                grants.Add(new(BusinessRole.SystemAdministrator, VerificationOperation.CloseReportConfig, name, true));
+                if (createParent is not null)
+                    grants.Add(new(BusinessRole.SystemAdministrator, VerificationOperation.CreateReportConfig, createParent, true));
+            }
+            return Task.FromResult<AccessSnapshot?>(new(actor, true, [], grants));
+        }
     }
 
-    private sealed class Host(Grants grants, IReportConfigRepository repository, string user) : WebApplicationFactory<Program>
+    private sealed record CreationAdapters(IReportConfigCreationRepository Repository, IConfigurationCatalog Catalog);
+
+    private sealed class Host(Grants grants, IReportConfigRepository repository, string user, CreationAdapters? creation = null) : WebApplicationFactory<Program>
     {
         private readonly RSA key = RSA.Create(2048);
         protected override void ConfigureWebHost(IWebHostBuilder builder)
@@ -108,6 +119,13 @@ public sealed partial class LegacyConsolidatedHttpTests
             services.AddSingleton<IAccessGrantSource>(grants);
             services.RemoveAll<IReportConfigRepository>();
             services.AddSingleton(repository);
+            if (creation is not null)
+            {
+                services.RemoveAll<IReportConfigCreationRepository>();
+                services.AddSingleton(creation.Repository);
+                services.RemoveAll<IConfigurationCatalog>();
+                services.AddSingleton(creation.Catalog);
+            }
             services.AddHttpClient("IdentitySession").ConfigurePrimaryHttpMessageHandler(() => new Session());
         }
         public string Token() => new JwtSecurityTokenHandler().WriteToken(new JwtSecurityToken(

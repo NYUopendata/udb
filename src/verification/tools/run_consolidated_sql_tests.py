@@ -22,7 +22,7 @@ def main():
         +';Encrypt=True;TrustServerCertificate=True;Connect Timeout=5')
     run='WI06_RUN_'+uuid.uuid4().hex
     catalog=uuid.uuid4().hex[:12]
-    guard_periods={name:uuid.uuid4().hex[:12] for name in ("CLOSED","EXPIRED","MISSING","RACE","MIXED")}
+    guard_periods={name:uuid.uuid4().hex[:12] for name in ("CLOSED","EXPIRED","MISSING","RACE","MIXED","HTTP_CREATE","HTTP_REVOKED","HTTP_FAULT")}
     creation_report=uuid.uuid4().hex[:12]
     http_report=uuid.uuid4().hex[:12]
     concurrent_report=uuid.uuid4().hex[:12]
