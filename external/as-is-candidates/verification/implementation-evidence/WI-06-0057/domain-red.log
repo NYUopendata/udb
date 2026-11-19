@@ -1,0 +1,8 @@
+Test run for /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Api.Tests/bin/Debug/net10.0/IP.Verification.Api.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.38]     IP.Verification.Api.Tests.VerificationWorkSignatureTests.Upload_finishing_at_the_deadline_does_not_mark_the_school_complete [FAIL]
+[xUnit.net 00:00:00.39]     IP.Verification.Api.Tests.VerificationWorkSignatureTests.Uploading_verified_complete_files_records_completion_at_the_current_requirement [FAIL]
+[xUnit.net 00:00:00.39]     IP.Verification.Api.Tests.VerificationWorkSignatureTests.A_completed_loaded_check_does_not_authorize_printing_for_an_incomplete_school_scope [FAIL]
+[xUnit.net 00:00:00.39]     IP.Verification.Api.Tests.VerificationWorkSignatureTests.Printing_eligibility_does_not_mark_the_school_as_having_submitted [FAIL]
+
+Failed!  - Failed:     4, Passed:     0, Skipped:     0, Total:     4, Duration: 21 ms - IP.Verification.Api.Tests.dll (net10.0)

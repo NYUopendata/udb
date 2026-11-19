@@ -21,7 +21,7 @@ public static class SourceChangePairValidation
         var assignments = new Dictionary<string, CurrentSourceCheck>(StringComparer.Ordinal);
         foreach (var check in current)
         {
-            if (check is null || !ValidCheck(check.Name, parent.Period, out _)
+            if (check is null || ParseCheck(check.Name, parent.Period) is null
                 || string.IsNullOrWhiteSpace(check.DataRevision)
                 || !assignments.TryAdd(check.Name, check)) return null;
         }
@@ -30,7 +30,8 @@ public static class SourceChangePairValidation
         var selected = new List<ValidatedSourceChangePair>(expectedPairCount);
         foreach (var change in changes)
         {
-            if (change is null || !ValidCheck(change.Name, parent.Period, out var resource)
+            var resource = ParseCheck(change?.Name, parent.Period);
+            if (change is null || resource is null
                 || !names.Add(change.Name) || !assignments.TryGetValue(change.Name, out var assignment)
                 || !assignment.IsFirstStage || !assignment.IsApplicable
                 || string.IsNullOrWhiteSpace(change.PreviousDataRevision)
@@ -44,10 +45,10 @@ public static class SourceChangePairValidation
         return selected.AsReadOnly();
     }
 
-    private static bool ValidCheck(string? name, string period, out VerificationResourceName? resource)
+    private static VerificationResourceName? ParseCheck(string? name, string period)
     {
-        resource = null;
-        return VerificationResourceName.TryParse(name, out resource)
-            && resource!.Period == period && resource.School is not null && resource.Check is not null;
+        return VerificationResourceName.TryParse(name, out var resource)
+            && resource!.Period == period && resource.School is not null && resource.Check is not null
+            ? resource : null;
     }
 }

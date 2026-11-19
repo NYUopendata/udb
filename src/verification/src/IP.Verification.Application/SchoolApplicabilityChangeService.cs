@@ -34,7 +34,8 @@ public sealed class SchoolApplicabilityChangeService(ResourceAuthorizer authoriz
             return new(access.Status == AccessStatus.Unavailable
                 ? SchoolApplicabilityChangeOutcome.AccessUnavailable : SchoolApplicabilityChangeOutcome.Denied);
 
-        if (!TryCopy(request, target.Period, out var safeRequest))
+        var safeRequest = CopyRequest(request, target.Period);
+        if (safeRequest is null)
             return new(SchoolApplicabilityChangeOutcome.InvalidRequest);
 
         SchoolApplicabilityChangeResult? replay;
@@ -89,21 +90,19 @@ public sealed class SchoolApplicabilityChangeService(ResourceAuthorizer authoriz
         return age >= TimeSpan.Zero && age <= sourcePolicy.MaximumSourceAge;
     }
 
-    private static bool TryCopy(ChangeSchoolApplicability request, string period,
-        out ChangeSchoolApplicability? copy)
+    private static ChangeSchoolApplicability? CopyRequest(ChangeSchoolApplicability request, string period)
     {
-        copy = null;
         if (string.IsNullOrWhiteSpace(request.Reason) || !ValidETag(request.SchoolVerificationEtag)
             || !ReportConfigCreationWrite.ValidRequestId(request.RequestId)
-            || request.DesiredReportConfigs is null) return false;
+            || request.DesiredReportConfigs is null) return null;
 
         var names = new HashSet<string>(StringComparer.Ordinal);
         foreach (var name in request.DesiredReportConfigs)
             if (!ReportConfigName.TryParse(name, out var config) || config!.Period != period
-                || !names.Add(config.Name)) return false;
+                || !names.Add(config.Name)) return null;
 
-        copy = request with { DesiredReportConfigs = Array.AsReadOnly(names.Order(StringComparer.Ordinal).ToArray()) };
-        return true;
+        return new(request.SchoolName, Array.AsReadOnly(names.Order(StringComparer.Ordinal).ToArray()),
+            request.SchoolVerificationEtag, request.Reason, request.RequestId);
     }
 
     private static SchoolApplicabilityChangeResponse Map(SchoolApplicabilityChangeResult result,

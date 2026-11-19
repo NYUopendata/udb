@@ -1,3 +1,4 @@
+using IP.Verification.Domain;
 using System.Buffers;
 using System.Globalization;
 using System.Security.Cryptography;
@@ -66,7 +67,6 @@ public sealed class VerificationSummaryReadService(ResourceAuthorizer authorizer
         var names = new HashSet<string>(StringComparer.Ordinal);
         var reports = new HashSet<string>(StringComparer.Ordinal);
         var entries = new List<VerificationSummaryEntry>();
-        var incomplete = false;
         foreach (var row in rows)
         {
             var read = row?.Read; var check = read?.Check; var app = read?.Applicability;
@@ -91,12 +91,14 @@ public sealed class VerificationSummaryReadService(ResourceAuthorizer authorizer
                 || !ValidText(response.Comment) || response.Actor is null || response.Actor.Subject == Guid.Empty
                 || string.IsNullOrWhiteSpace(response.Actor.Issuer) || string.IsNullOrWhiteSpace(response.Actor.LegacyUserKey))
                 return Unavailable();
-            if (projected.Resource!.State != CheckProgressState.Completed) incomplete = true;
-            else entries.Add(new(check.Name, projected.Resource.ReportConfig, check.ReportId, check.DataRevision, check.ResponseRevision, response!.Comment));
+            if (projected.Resource!.State == CheckProgressState.Completed) entries.Add(new(check.Name, projected.Resource.ReportConfig, check.ReportId, check.DataRevision, check.ResponseRevision, response!.Comment));
         }
         // Validate every row before classifying the school; corruption is not merely incomplete work.
-        if (rows.Length == 0) return new(VerificationSummaryOutcome.SignatureNotApplicable);
-        if (incomplete) return new(VerificationSummaryOutcome.ChecksIncomplete);
+        var work = new SignatureWorkRestoration().Restore(parent, snapshot, false);
+        var eligibility = work.PrepareSignature(parent.Name);
+        if (eligibility == SignatureDecision.NotApplicable) return new(VerificationSummaryOutcome.SignatureNotApplicable);
+        if (eligibility == SignatureDecision.ChecksIncomplete) return new(VerificationSummaryOutcome.ChecksIncomplete);
+        if (eligibility != SignatureDecision.Ready) return Unavailable();
         var ordered = entries.OrderBy(x => x.ReportCheck, StringComparer.Ordinal).ToArray();
         // Canonical content version, independent of observation time, reader and physical row etags.
         // Bind applicability and stage policy so a later changed requirement cannot reuse this snapshot.

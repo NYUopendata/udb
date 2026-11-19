@@ -13,7 +13,8 @@ public sealed class UnlockGrantReadService(ResourceAuthorizer authorizer, IUnloc
         CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        if (!TryName(name, out var parent, out _)) return new(UnlockGrantReadOutcome.InvalidRequest);
+        var parent = ParseParent(name);
+        if (parent is null) return new(UnlockGrantReadOutcome.InvalidRequest);
         var access = await authorizer.AuthorizeAsync(actor, VerificationOperation.ReadUnlockGrant, parent!, cancellationToken);
         if (access.Status != AccessStatus.Allowed) return new(AccessFailure(access.Status));
         UnlockGrantReadSnapshot? snapshot;
@@ -36,8 +37,10 @@ public sealed class UnlockGrantReadService(ResourceAuthorizer authorizer, IUnloc
             || parent!.Kind != VerificationTargetKind.SchoolVerification) return Fail(UnlockGrantReadOutcome.InvalidRequest);
         var access = await authorizer.AuthorizeAsync(actor, VerificationOperation.ListUnlockGrants, parent, cancellationToken);
         if (access.Status != AccessStatus.Allowed) return Fail(AccessFailure(access.Status));
+        var query = ParseQuery(request.Filter, request.OrderBy);
         if (request.PageSize < 0 || request.PageToken is null || request.Filter is null || request.OrderBy is null
-            || !TryQuery(request.Filter, request.OrderBy, out var state, out var order)) return Fail(UnlockGrantReadOutcome.InvalidRequest);
+            || query is null) return Fail(UnlockGrantReadOutcome.InvalidRequest);
+        var (state, order) = query.Value;
         var size = request.PageSize == 0 ? pagination.DefaultPageSize : Math.Min(request.PageSize, pagination.MaximumPageSize);
         var context = Hash(new { purpose = "UnlockGrantList/v1", actor.Issuer, actor.Subject, actor.LegacyUserKey,
             parent.Name, state, order, pagination.TokenLifetime });
@@ -48,7 +51,7 @@ public sealed class UnlockGrantReadService(ResourceAuthorizer authorizer, IUnloc
             try { cursor = JsonSerializer.Deserialize<Cursor>(content!); }
             catch (JsonException) { return Fail(UnlockGrantReadOutcome.InvalidRequest); }
             if (cursor is null || cursor.Version != 1 || cursor.Context != context || cursor.ExpiresAt <= clock.GetUtcNow()
-                || !TryName(cursor.After, out var afterParent, out _) || afterParent!.Name != parent.Name)
+                || ParseParent(cursor.After)?.Name != parent.Name)
                 return Fail(UnlockGrantReadOutcome.InvalidRequest);
         }
         UnlockGrantReadSnapshot? snapshot;
@@ -62,7 +65,7 @@ public sealed class UnlockGrantReadService(ResourceAuthorizer authorizer, IUnloc
         var now = clock.GetUtcNow();
         var revision = Hash(new { snapshot.FirstStage!.ETag, expired = now >= snapshot.FirstStage.CloseTime,
             snapshot.CurrentGrantId, rows = projected.Grants.OrderBy(x => x.Name, StringComparer.Ordinal)
-                .Select(x => new { x.Name, x.ETag, x.State }).ToArray() });
+                .Select(VersionRow).ToArray() });
         if (cursor is not null && (cursor.ExpiresAt <= now || cursor.Revision != revision
             || !projected.Grants.Any(x => x.Name == cursor.After))) return Fail(UnlockGrantReadOutcome.InvalidRequest);
         var selected = projected.Grants.Where(x => state is null || x.State == state)
@@ -86,7 +89,7 @@ public sealed class UnlockGrantReadService(ResourceAuthorizer authorizer, IUnloc
         var views = new List<UnlockGrantReadView>(); var names = new HashSet<string>(StringComparer.Ordinal);
         foreach (var fact in snapshot.Grants)
         {
-            if (fact is null || !TryName(fact.Name, out var school, out _) || school!.Name != parent.Name
+            if (fact is null || ParseParent(fact.Name)?.Name != parent.Name
                 || !names.Add(fact.Name) || string.IsNullOrWhiteSpace(fact.Reason) || string.IsNullOrWhiteSpace(fact.ETag)
                 || fact.CreateTime == default || fact.CreateTime > snapshot.SnapshotTime
                 || fact.Actor is null || fact.Actor.Subject == Guid.Empty || string.IsNullOrWhiteSpace(fact.Actor.Issuer)
@@ -110,25 +113,28 @@ public sealed class UnlockGrantReadService(ResourceAuthorizer authorizer, IUnloc
         return new(UnlockGrantReadOutcome.Success, views);
     }
 
-    private static bool TryName(string? name, out VerificationTarget? parent, out Guid id)
+    private sealed record GrantVersion(string Name, string ETag, string State);
+    private GrantVersion VersionRow(UnlockGrantReadView grant) => new(grant.Name, grant.ETag, grant.State);
+
+    private static VerificationTarget? ParseParent(string? name)
     {
-        parent = null; id = default;
         const string marker = "/unlockGrants/";
         var offset = name?.LastIndexOf(marker, StringComparison.Ordinal) ?? -1;
-        return offset > 0 && Guid.TryParseExact(name![(offset + marker.Length)..], "N", out id)
+        return offset > 0 && Guid.TryParseExact(name![(offset + marker.Length)..], "N", out var id)
             && id != Guid.Empty && name[(offset + marker.Length)..] == id.ToString("N")
-            && VerificationTarget.TryParse(name[..offset], out parent)
-            && parent!.Kind == VerificationTargetKind.SchoolVerification;
+            && VerificationTarget.TryParse(name[..offset], out var parent)
+            && parent!.Kind == VerificationTargetKind.SchoolVerification ? parent : null;
     }
-    private static bool TryQuery(string filter, string order, out string? state, out string canonicalOrder)
+    private static (string? State, string Order)? ParseQuery(string? filter, string? order)
     {
-        state = null; canonicalOrder = order.Trim();
-        if (filter.Length > 128 || order.Length > 64 || canonicalOrder is not ("" or "name" or "name desc")) return false;
+        if (filter is null || order is null) return null;
+        var canonicalOrder = order.Trim();
+        if (filter.Length > 128 || order.Length > 64 || canonicalOrder is not ("" or "name" or "name desc")) return null;
         if (canonicalOrder.Length == 0) canonicalOrder = "name";
-        if (filter.Length == 0) return true;
-        if (!filter.StartsWith("state=\"", StringComparison.Ordinal) || !filter.EndsWith('"')) return false;
-        state = filter[7..^1];
-        return state is "ACTIVE" or "EXPIRED" or "CONSUMED";
+        if (filter.Length == 0) return (null, canonicalOrder);
+        if (!filter.StartsWith("state=\"", StringComparison.Ordinal) || !filter.EndsWith('"')) return null;
+        var state = filter[7..^1];
+        return state is "ACTIVE" or "EXPIRED" or "CONSUMED" ? (state, canonicalOrder) : null;
     }
     private static UnlockGrantReadOutcome AccessFailure(AccessStatus status)
         => status == AccessStatus.Unavailable ? UnlockGrantReadOutcome.AccessUnavailable : UnlockGrantReadOutcome.Denied;

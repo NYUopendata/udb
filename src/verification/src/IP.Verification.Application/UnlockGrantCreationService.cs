@@ -56,7 +56,7 @@ public sealed class UnlockGrantCreationService(ResourceAuthorizer authorizer,
         if (string.IsNullOrWhiteSpace(value.Reason)
             || value.SchoolVerificationEtag is null || value.SchoolVerificationEtag.Length != 66
             || value.SchoolVerificationEtag[0] != '"' || value.SchoolVerificationEtag[^1] != '"'
-            || !value.SchoolVerificationEtag[1..^1].All(Uri.IsHexDigit)) return false;
+            || value.SchoolVerificationEtag.AsSpan(1, 64).IndexOfAnyExcept("0123456789ABCDEFabcdef") >= 0) return false;
         if (value.RequestId is Guid id)
         {
             var text = id.ToString("D");

@@ -70,6 +70,13 @@ public sealed class InitialSchoolAssignmentService(ResourceAuthorizer authorizer
         return age >= TimeSpan.Zero && age <= policy.MaximumSourceAge;
     }
 
+    private static long ExpectedReportCount(InitialSchoolAssignmentPlan plan)
+    {
+        long count = 0;
+        foreach (var school in plan.Schools) count = checked(count + school.Reports.Count);
+        return count;
+    }
+
     private static InitialSchoolAssignmentResponse Map(InitialSchoolAssignmentResult result,
         InitializeSchoolAssignments request, InitialSchoolAssignmentPlan? plan)
     {
@@ -83,7 +90,7 @@ public sealed class InitialSchoolAssignmentService(ResourceAuthorizer authorizer
                 throw new InvalidOperationException("Invalid initialization result.");
             // A concurrent replay is historical: never compare it with a newer source plan.
             if (result.Status == InitialSchoolAssignmentStatus.Committed && (plan is null
-                || r.SchoolCount != plan.ExpectedSchoolCount || r.ReportCheckCount != plan.Schools.Sum(s => (long)s.Reports.Count)
+                || r.SchoolCount != plan.ExpectedSchoolCount || r.ReportCheckCount != ExpectedReportCount(plan)
                 || r.SourceRevision != plan.SourceRevision || r.EstablishedAt < plan.ObservedAt))
                 throw new InvalidOperationException("Initialization result does not match the trusted plan.");
             return new(InitialSchoolAssignmentOutcome.Success, r);

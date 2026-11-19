@@ -3,14 +3,17 @@ namespace IP.Verification.Domain;
 internal sealed class SchoolVerification
 {
     private readonly string id;
+    private readonly int? expectedCheckCount;
     private readonly Dictionary<string, ReportCheck> checks = new(StringComparer.Ordinal);
     private readonly SignatureRequirement signature;
     internal SchoolVerification(SchoolState state)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(state.Id);
         ArgumentNullException.ThrowIfNull(state.Checks);
+        if (state.ExpectedCheckCount is < 0) throw new ArgumentOutOfRangeException(nameof(state));
+        expectedCheckCount = state.ExpectedCheckCount;
         id = state.Id;
-        signature = new(state.RequirementRevision, state.HasSignatureHistory);
+        signature = new(state.RequirementRevision, state.HasSignatureHistory, state.SubmittedRequirementRevision);
         foreach (var check in state.Checks)
             if (!checks.TryAdd(check.Id, new ReportCheck(check))) throw new ArgumentException("Duplicate loaded check.");
     }
@@ -24,27 +27,47 @@ internal sealed class SchoolVerification
         signature.Invalidate();
         return new(CheckDecision.Applied, new(check.Snapshot, signature.Revision, signature.RequiresFreshEvidence, comment));
     }
+    internal SignatureDecision PrepareSignature()
+    {
+        if (expectedCheckCount is null || expectedCheckCount != checks.Count) return SignatureDecision.IncompleteScope;
+        if (checks.Count == 0) return SignatureDecision.NotApplicable;
+        return checks.Values.All(IsCompleted) ? SignatureDecision.Ready : SignatureDecision.ChecksIncomplete;
+    }
+    private bool IsCompleted(ReportCheck check) => check.Snapshot.Completed;
+    internal bool MatchesRequirement(long revision) => signature.Revision == revision;
+    internal void AcceptSignature() => signature.Accept();
     internal SchoolState Snapshot() => new(id, signature.Revision, signature.HasHistory,
-        Array.AsReadOnly(checks.Values.Select(CheckSnapshot).ToArray()));
+        Array.AsReadOnly(checks.Values.Select(CheckSnapshot).ToArray()), expectedCheckCount, signature.SubmittedRevision);
     private CheckState CheckSnapshot(ReportCheck check) => check.Snapshot;
 }
 
 internal sealed class SignatureRequirement
 {
     internal long Revision { get; private set; }
-    internal bool HasHistory { get; }
+    internal bool HasHistory { get; private set; }
+    internal long? SubmittedRevision { get; private set; }
     internal bool RequiresFreshEvidence { get; private set; }
     internal bool CanAdvance => Revision < long.MaxValue;
-    internal SignatureRequirement(long revision, bool hasHistory)
+    internal SignatureRequirement(long revision, bool hasHistory, long? submittedRevision)
     {
         if (revision <= 0) throw new ArgumentOutOfRangeException(nameof(revision));
+        if (submittedRevision is { } submitted && (submitted <= 0 || submitted > revision || !hasHistory))
+            throw new ArgumentException("Invalid signature requirement history.");
         Revision = revision;
         HasHistory = hasHistory;
+        SubmittedRevision = submittedRevision;
+    }
+    internal void Accept()
+    {
+        SubmittedRevision = Revision;
+        HasHistory = true;
+        RequiresFreshEvidence = false;
     }
     internal void Invalidate()
     {
         Revision = checked(Revision + 1);
         RequiresFreshEvidence = HasHistory;
+        SubmittedRevision = null;
     }
 }
 

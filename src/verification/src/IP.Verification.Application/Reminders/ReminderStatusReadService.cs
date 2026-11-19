@@ -22,7 +22,9 @@ public sealed class ReminderStatusReadService(ResourceAuthorizer authorizer, IRe
         CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        if (!TryName(name, out var school, out var id)) return new(ReminderStatusReadOutcome.InvalidRequest);
+        var parsed = ParseName(name);
+        if (parsed is null) return new(ReminderStatusReadOutcome.InvalidRequest);
+        var (school, id) = parsed.Value;
         var access = await authorizer.AuthorizeAsync(actor, VerificationOperation.ReadReminder, school!, cancellationToken);
         if (access.Status != AccessStatus.Allowed) return AccessFailure(access.Status);
         ReminderStatusFact? fact;
@@ -91,14 +93,13 @@ public sealed class ReminderStatusReadService(ResourceAuthorizer authorizer, IRe
         catch (JsonException) { return false; }
     }
 
-    private static bool TryName(string? name, out VerificationTarget? school, out Guid id)
+    private static (VerificationTarget School, Guid Id)? ParseName(string? name)
     {
-        school = null; id = default;
         const string marker = "/reminders/";
         var offset = name?.LastIndexOf(marker, StringComparison.Ordinal) ?? -1;
-        return offset > 0 && Guid.TryParseExact(name![(offset + marker.Length)..], "N", out id)
+        return offset > 0 && Guid.TryParseExact(name![(offset + marker.Length)..], "N", out var id)
             && id != Guid.Empty && name[(offset + marker.Length)..] == id.ToString("N")
-            && VerificationTarget.TryParse(name[..offset], out school)
-            && school!.Kind == VerificationTargetKind.SchoolVerification;
+            && VerificationTarget.TryParse(name[..offset], out var school)
+            && school!.Kind == VerificationTargetKind.SchoolVerification ? (school, id) : null;
     }
 }

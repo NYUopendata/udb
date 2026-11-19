@@ -1,0 +1,8 @@
+import sys,os,subprocess
+sys.path.insert(0,'external/as-is-candidates/verification/local-db')
+import manage
+info=manage.guard(manage.inspect());manage.endpoint();secret=manage.credentials()
+def quote(v):return '"'+v.replace('"','""')+'"'
+connection='Server=127.0.0.1,14339;Database=VerificationMigration;User ID='+quote(secret['username'])+';Password='+quote(secret['password'])+';Encrypt=True;TrustServerCertificate=True;Connect Timeout=5;Application Name=VerificationSqlTests'
+env=dict(os.environ,VERIFICATION_SQL_CONNECTION=connection,VERIFICATION_SQL_MACHINE=info['Config']['Hostname'])
+sys.exit(subprocess.run(['dotnet','test','src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj','--no-build','--verbosity','quiet','--filter','FullyQualifiedName~PreUploadCheckCommandTests.Signature_commit_persists|FullyQualifiedName~PreUploadCheckCommandTests.Signature_late_audit_failure|FullyQualifiedName~PreUploadCheckCommandTests.Signature_audit_crossing_deadline|FullyQualifiedName~PreUploadCheckCommandTests.Signature_missing_file|FullyQualifiedName~PreUploadCheckCommandTests.Summary_sql_nine_of_ten|FullyQualifiedName~PreUploadCheckCommandTests.ProductSummaryDownload_http_renders|FullyQualifiedName~PreUploadCheckCommandTests.UploadHttp_second_file_failure|FullyQualifiedName~PreUploadCheckCommandTests.Signed_school_can_replace|FullyQualifiedName~PreUploadCheckCommandTests.Signed_school_can_edit_after_reupload|FullyQualifiedName~PreUploadCheckCommandTests.Unlock_list_pages|FullyQualifiedName~PreUploadCheckCommandTests.Unlock_get_reflects|FullyQualifiedName~PreUploadCheckCommandTests.Admin_unlock_http'],env=env).returncode)

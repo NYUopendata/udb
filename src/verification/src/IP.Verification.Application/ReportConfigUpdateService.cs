@@ -18,7 +18,8 @@ public sealed class ReportConfigUpdateService(ResourceAuthorizer authorizer, IRe
         cancellationToken.ThrowIfCancellationRequested();
         if (access.Status != AccessStatus.Allowed)
             return new(access.Status == AccessStatus.Unavailable ? ConfigUpdateOutcome.AccessUnavailable : ConfigUpdateOutcome.Denied);
-        if (!ValidETag(request.ETag) || !TryWrite(request, out var write)) return new(ConfigUpdateOutcome.InvalidRequest);
+        var write = CreateWrite(request);
+        if (!ValidETag(request.ETag) || write is null) return new(ConfigUpdateOutcome.InvalidRequest);
         ConfigUpdateResult result;
         try { result = await repository.UpdateAsync(access.Actor!, write!, cancellationToken); }
         catch (VerificationPersistenceUnavailableException)
@@ -35,13 +36,13 @@ public sealed class ReportConfigUpdateService(ResourceAuthorizer authorizer, IRe
         };
     }
 
-    private static bool TryWrite(UpdateReportConfig request, out ReportConfigUpdateWrite? write)
+    private static ReportConfigUpdateWrite? CreateWrite(UpdateReportConfig request)
     {
-        write = null;
         var paths = request.UpdateMask?.ToArray() ?? Infer(request);
         var wildcard = paths.Length == 1 && paths[0] == "*";
-        if (!wildcard && paths.Any(x => x is not ("displayOrder" or "report" or "section" or "name" or "state" or "etag" or "createTime" or "updateTime")))
-            return false;
+        if (!wildcard)
+            foreach (var path in paths)
+                if (path is not ("displayOrder" or "report" or "section" or "name" or "state" or "etag" or "createTime" or "updateTime")) return null;
         var display = wildcard || paths.Contains("displayOrder", StringComparer.Ordinal);
         var report = wildcard ? request.Report is not null : paths.Contains("report", StringComparer.Ordinal);
         var section = wildcard ? request.Section is not null : paths.Contains("section", StringComparer.Ordinal);
@@ -49,13 +50,12 @@ public sealed class ReportConfigUpdateService(ResourceAuthorizer authorizer, IRe
         if (report)
         {
             var parts = request.Report?.Split('/');
-            if (parts is not { Length: 2 } || parts[0] != "reports" || !ValidReportId(parts[1])) return false;
+            if (parts is not { Length: 2 } || parts[0] != "reports" || !ValidReportId(parts[1])) return null;
             reportId = parts[1];
         }
-        if (section && request.Section is not ("first" or "second")) return false;
+        if (section && request.Section is not ("first" or "second")) return null;
         // Selecting an absent scalar clears it to its protocol default; absent unselected fields preserve it.
-        write = new(request.Name, request.ETag, display ? request.DisplayOrder ?? 0 : null, reportId, section ? request.Section : null);
-        return true;
+        return new(request.Name, request.ETag, display ? request.DisplayOrder ?? 0 : null, reportId, section ? request.Section : null);
     }
     private static string[] Infer(UpdateReportConfig request)
     {

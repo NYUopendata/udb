@@ -1,3 +1,4 @@
+using IP.Verification.Domain;
 using System.Data;
 using System.Security.Cryptography;
 using System.Text.Json;
@@ -108,7 +109,9 @@ public sealed class SqlSignatureSubmissionRepository : ISignatureSubmissionRepos
             VerificationSummaryOutcome.SignatureNotApplicable => SignatureSubmissionCommitStatus.SignatureNotApplicable,
             _ => SignatureSubmissionCommitStatus.DataUnavailable
         });
-        var window = Window(snapshot.FirstStage!, snapshot.SnapshotTime);
+        var work = new SignatureWorkRestoration().Restore(target, snapshot, submitted.Value);
+        var requiredRevision = candidate?.RequirementRevision ?? inspection!.RequirementRevision;
+        var window = SignatureFailure(work.InspectSignatureUpload(target.Name, requiredRevision, snapshot.SnapshotTime));
         if (window is not null) return new(window.Value);
         if (summary.Resource!.SignatureRequirementRevision != (candidate?.RequirementRevision ?? inspection!.RequirementRevision)
             || summary.Resource.ETag != (candidate?.SummaryEtag ?? inspection!.SummaryEtag))
@@ -117,13 +120,18 @@ public sealed class SqlSignatureSubmissionRepository : ISignatureSubmissionRepos
         {
             var deniedInspection = await Access(actor, target, ct);
             if (deniedInspection is not null) return new(deniedInspection.Value);
-            window = Window(snapshot.FirstStage!, await Now(c, t, ct));
+            window = SignatureFailure(work.InspectSignatureUpload(target.Name, requiredRevision, await Now(c, t, ct)));
             return new(window ?? SignatureSubmissionCommitStatus.ReadyToStore);
         }
         var attempt = candidate ?? throw new InvalidOperationException("Final submission requires a prepared attempt.");
         var hash = candidateHash!;
         var fileFailure = await VerifyFiles(attempt, ct);
         if (fileFailure is not null) return new(fileFailure.Value);
+        var accepted = work.UploadSignature(target.Name, attempt.RequirementRevision, attempt.Files.Count, attempt.Files.Count, await Now(c, t, ct));
+        if (accepted != SignatureDecision.Submitted) return new(SignatureFailure(accepted) ?? SignatureSubmissionCommitStatus.DataUnavailable);
+        var schoolState = work.ObserveSchool(target.Name);
+        var acceptedRevision = schoolState.SubmittedRequirementRevision
+            ?? throw new InvalidOperationException("Aggregate accepted upload without a submitted requirement.");
         var id = Guid.NewGuid(); var name = target.Name + "/signatureSubmissions/" + id.ToString("N");
         var now = await Now(c, t, ct); var source = "native-signature-v1:" + Convert.ToHexString(hash);
         using (var evidence = Command(c, t, target, """
@@ -132,13 +140,13 @@ public sealed class SqlSignatureSubmissionRepository : ISignatureSubmissionRepos
             VALUES(@period,@school,@id,@revision,@revision,@name,@now,@source)
             """))
         {
-            Put(evidence, "@id", SqlDbType.UniqueIdentifier, id); Put(evidence, "@revision", SqlDbType.BigInt, attempt.RequirementRevision);
+            Put(evidence, "@id", SqlDbType.UniqueIdentifier, id); Put(evidence, "@revision", SqlDbType.BigInt, acceptedRevision);
             Put(evidence, "@name", SqlDbType.NVarChar, name, -1); Put(evidence, "@now", SqlDbType.DateTime2, now.UtcDateTime);
             Put(evidence, "@source", SqlDbType.NVarChar, source, -1); await evidence.ExecuteNonQueryAsync(ct);
         }
         byte[] after;
         using (var update = Command(c, t, target, """
-            UPDATE verification.SchoolVerification SET HasSubmittedSignature=1,CurrentSignatureEvidenceId=@id
+            UPDATE verification.SchoolVerification SET HasSubmittedSignature=@submitted,CurrentSignatureEvidenceId=@id
             WHERE PeriodId=@period AND SchoolId=@school AND Version=@before AND RequirementRevision=@revision
               AND ((HasSubmittedSignature=0) OR
                    (HasSubmittedSignature=1 AND CurrentSignatureEvidenceId=@priorEvidence));
@@ -146,12 +154,13 @@ public sealed class SqlSignatureSubmissionRepository : ISignatureSubmissionRepos
             SELECT Version FROM verification.SchoolVerification WHERE PeriodId=@period AND SchoolId=@school;
             """))
         {
+            Put(update, "@submitted", SqlDbType.Bit, schoolState.HasSignatureHistory);
             Put(update, "@id", SqlDbType.UniqueIdentifier, id); Put(update, "@before", SqlDbType.Binary, before, 8);
-            Put(update, "@revision", SqlDbType.BigInt, attempt.RequirementRevision);
+            Put(update, "@revision", SqlDbType.BigInt, acceptedRevision);
             Put(update, "@priorEvidence", SqlDbType.UniqueIdentifier, (object?)priorEvidence ?? DBNull.Value);
             after = (byte[])(await update.ExecuteScalarAsync(ct))!;
         }
-        var receipt = new SignatureSubmissionReceipt(name, attempt.AttemptId, attempt.RequirementRevision, attempt.SummaryEtag,
+        var receipt = new SignatureSubmissionReceipt(name, attempt.AttemptId, acceptedRevision, attempt.SummaryEtag,
             Convert.ToHexString(hash), actor, now, ETag(after));
         using (var save = Command(c, t, target, """
             INSERT verification.SignatureSubmission(PeriodId,SchoolId,SubmissionId,AttemptId,FormatVersion,RequirementRevision,
@@ -160,7 +169,7 @@ public sealed class SqlSignatureSubmissionRepository : ISignatureSubmissionRepos
             """))
         {
             Put(save, "@id", SqlDbType.UniqueIdentifier, id); Put(save, "@attempt", SqlDbType.UniqueIdentifier, attempt.AttemptId);
-            Put(save, "@revision", SqlDbType.BigInt, attempt.RequirementRevision); Put(save, "@summary", SqlDbType.NVarChar, attempt.SummaryEtag, -1);
+            Put(save, "@revision", SqlDbType.BigInt, acceptedRevision); Put(save, "@summary", SqlDbType.NVarChar, attempt.SummaryEtag, -1);
             Put(save, "@hash", SqlDbType.Binary, hash, 32); Identity(save, actor); Put(save, "@now", SqlDbType.DateTime2, now.UtcDateTime);
             Put(save, "@after", SqlDbType.Binary, after, 8); await save.ExecuteNonQueryAsync(ct);
         }
@@ -175,7 +184,7 @@ public sealed class SqlSignatureSubmissionRepository : ISignatureSubmissionRepos
             Put(consume, "@submission", SqlDbType.UniqueIdentifier, id);
             Put(consume, "@now", SqlDbType.DateTime2, now.UtcDateTime);
             Put(consume, "@grant", SqlDbType.UniqueIdentifier, activeGrant);
-            Put(consume, "@revision", SqlDbType.BigInt, attempt.RequirementRevision);
+            Put(consume, "@revision", SqlDbType.BigInt, acceptedRevision);
             await consume.ExecuteNonQueryAsync(ct);
         }
         using (var audit = new SqlCommand("""
@@ -189,12 +198,12 @@ public sealed class SqlSignatureSubmissionRepository : ISignatureSubmissionRepos
             Put(audit, "@after", SqlDbType.Binary, after, 8); Put(audit, "@attempt", SqlDbType.UniqueIdentifier, attempt.AttemptId);
             Put(audit, "@now", SqlDbType.DateTime2, now.UtcDateTime);
             Put(audit, "@reason", SqlDbType.NVarChar, JsonSerializer.Serialize(new { formatVersion = 1, submission = name,
-                attemptId = attempt.AttemptId, requirementRevision = attempt.RequirementRevision, manifestHash = receipt.ManifestHash }), -1);
+                attemptId = attempt.AttemptId, requirementRevision = acceptedRevision, manifestHash = receipt.ManifestHash }), -1);
             await audit.ExecuteNonQueryAsync(ct);
         }
         // Denial, late deadline, cancellation or any failed write disposes this uncommitted transaction.
         var denied = await Access(actor, target, ct); if (denied is not null) return new(denied.Value);
-        window = Window(snapshot.FirstStage!, await Now(c, t, ct)); if (window is not null) return new(window.Value);
+        window = SignatureFailure(work.InspectSignatureUpload(target.Name, requiredRevision, await Now(c, t, ct))); if (window is not null) return new(window.Value);
         await t.CommitAsync(ct);
         return new(SignatureSubmissionCommitStatus.Committed, receipt, true);
     }
@@ -258,8 +267,17 @@ public sealed class SqlSignatureSubmissionRepository : ISignatureSubmissionRepos
         return access.Status == AccessStatus.Allowed ? null : access.Status == AccessStatus.Unavailable
             ? SignatureSubmissionCommitStatus.AccessUnavailable : SignatureSubmissionCommitStatus.Denied;
     }
-    private static SignatureSubmissionCommitStatus? Window(StageSnapshot stage, DateTimeOffset now)
-        => now < stage.OpenTime ? SignatureSubmissionCommitStatus.PeriodNotOpen : now >= stage.CloseTime ? SignatureSubmissionCommitStatus.PeriodClosed : null;
+    private SignatureSubmissionCommitStatus? SignatureFailure(SignatureDecision decision) => decision switch
+    {
+        SignatureDecision.Ready => null,
+        SignatureDecision.NotOpen => SignatureSubmissionCommitStatus.PeriodNotOpen,
+        SignatureDecision.Closed => SignatureSubmissionCommitStatus.PeriodClosed,
+        SignatureDecision.RevisionConflict => SignatureSubmissionCommitStatus.SummaryOutdated,
+        SignatureDecision.NotApplicable => SignatureSubmissionCommitStatus.SignatureNotApplicable,
+        SignatureDecision.ChecksIncomplete => SignatureSubmissionCommitStatus.ChecksIncomplete,
+        SignatureDecision.FilesIncomplete => SignatureSubmissionCommitStatus.FilesUnavailable,
+        _ => SignatureSubmissionCommitStatus.DataUnavailable
+    };
     private static async Task<DateTimeOffset> Now(SqlConnection c, SqlTransaction t, CancellationToken ct)
     { using var cmd = new SqlCommand("SELECT SYSUTCDATETIME()", c, t); return Utc((DateTime)(await cmd.ExecuteScalarAsync(ct))!); }
     private static SqlCommand Command(SqlConnection c, SqlTransaction t, VerificationTarget school, string sql)

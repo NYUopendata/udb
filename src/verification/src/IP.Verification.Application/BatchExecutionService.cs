@@ -102,8 +102,9 @@ public sealed class BatchExecutionService(ResourceAuthorizer authorizer, IBatchR
             || !next.Request.Requests.SequenceEqual(old.Request.Requests) || next.Items.Count != old.Items.Count
             || next.Revision <= old.Revision || next.Items[request.Index].State is not (BatchItemState.Succeeded or BatchItemState.Failed)) return false;
         if (status == BatchItemExecutionStatus.AlreadyTerminal) return true; // Another fenced writer may have advanced other items.
+        for (var index = 0; index < next.Items.Count; index++)
+            if (index != request.Index && next.Items[index] != old.Items[index]) return false;
         return old.Revision != long.MaxValue && next.Revision == old.Revision + 1 && after.State != BatchOperationState.Failed
-            && (request.Rejection is null || next.Items[request.Index].Failure == request.Rejection)
-            && next.Items.Where(x => x.Index != request.Index).SequenceEqual(old.Items.Where(x => x.Index != request.Index));
+            && (request.Rejection is null || next.Items[request.Index].Failure == request.Rejection);
     }
 }
