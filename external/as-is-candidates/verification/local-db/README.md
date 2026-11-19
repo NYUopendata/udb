@@ -23,13 +23,13 @@
 | `VerificationLegacyReference` | 依已分析模型建立 29 張表及 2 個 View；開發帳號為 db_datareader 並有 VIEW DEFINITION，沒有寫入權限。 |
 | `VerificationLegacyCatalog` | 另建的舊結構對照庫：相同 29 表／2 View，加上現行唯讀擷取的 28 個 unique constraint；開發帳號唯讀。只供重現舊限制與差異，不是新 API 設計。 |
 | `VerificationMigration` | 後續新 API／遷移可寫入目標；開發帳號為此庫的 db_owner。尚未建立產品領域 schema，待相應契約與 WI 門檻通過後實作。 |
-| `VerificationLegacyEnhanced` | WI-06-0004 新增的獨立可寫舊表結構測試庫；目前只有空的 legacy 結構和來源 UK，供後續增強表與交易實驗。 |
+| `VerificationLegacyEnhanced` | WI-06-0004 新增的獨立可寫舊表結構測試庫；WI-06-0005 已增設期別／FORM 映射表，後續繼續驗證交易。 |
 
 本輪未從現行資料庫匯入資料。參考庫是空的模型快照；必要的合成 fixture 或經核准的去識別化資料應另以可追溯輪次載入。開發帳號在本地參考庫的唯讀限制與現行 DB 的唯讀裁定是兩件事；不要調高現行 DB 權限來完成測試。
 
 ## 舊表優先的獨立可寫測試庫（WI-06-0004）
 
-使用者指定舊表作主資料、以新增表補強後，`legacy-enhanced.py` 在**同一受保護容器內**建立固定名稱 `VerificationLegacyEnhanced`。它從已審查的 SSDL／View 模型與 2026-11-17 唯讀 snapshot 重建 29 張空表、2 個 View、28 個實際擷取的 unique constraint；此庫的開發帳號可寫。腳本先核對 snapshot 與模型雜湊，拒絕接管有任何使用者物件而沒有本工具標記的同名庫；重跑只核對結構，不刪表、不重置資料。此時尚**沒有**新規則的增強表或 API Repository，不能當成最終 schema。
+使用者指定舊表作主資料、以新增表補強後，`legacy-enhanced.py` 在**同一受保護容器內**建立固定名稱 `VerificationLegacyEnhanced`。它從已審查的 SSDL／View 模型與 2026-11-17 唯讀 snapshot 重建 29 張空表、2 個 View、28 個實際擷取的 unique constraint；此庫的開發帳號可寫。腳本先核對 snapshot 與模型雜湊，拒絕接管有任何使用者物件而沒有本工具標記的同名庫；重跑只核對結構，不刪表、不重置資料。這是 WI-06-0004 的基底；後續增強見下節，不能當成最終 schema。
 
 ```sh
 python3 external/as-is-candidates/verification/local-db/legacy-enhanced.py apply
@@ -37,6 +37,18 @@ python3 external/as-is-candidates/verification/local-db/legacy-enhanced.py verif
 ```
 
 `verify` 逐表核對欄位／collation／PK／UK，確認表皆空且開發帳號有本庫寫入角色；`VerificationLegacyReference`、`VerificationLegacyCatalog` 的唯讀權限及 `VerificationMigration` 原型庫不更動。不得把此庫當作現行資料庫還原：沒有現行資料、檔案、job、額外 module，也未驗證新 API 或同交易寫入。後續在這個庫建立最小增強表與合成交易情境；正式資料庫仍只讀。
+
+### 期別與表冊映射升版（WI-06-0005）
+
+第一份增強腳本 [`legacy-enhanced-001.sql`](legacy-enhanced-001.sql) 只用於此可寫測試庫：保留 `dbo.SYS_B_PERIOD` 與 `dbo.QA_OPENDATA_STAT_AUDIT_FORM` 為原資料列，在 `verification_ext` 新增 `PeriodBinding`、`ReportBinding` 及版本帳本。舊表只新增支援複合 FK 的唯一索引；新表以確切舊 `RPT_SEQ` 連結，限定同一期別／階段與新的邏輯表冊唯一性。[第二版](legacy-enhanced-002.sql) 禁止更新已建立的映射列，避免改指其他舊列。舊表的 `CHECK_STATUS` 仍是原欄位；此升版不把它重新定義為全部新狀態權威。
+
+```sh
+python3 external/as-is-candidates/verification/local-db/legacy-enhanced.py extend
+python3 external/as-is-candidates/verification/local-db/legacy-enhanced.py verify-extension
+python3 external/as-is-candidates/verification/local-db/legacy-enhanced.py verify-bindings
+```
+
+`extend` 在單一交易與資料庫鎖下按順序套用兩版腳本，保存各版腳本及 schema 雜湊；重複執行會核對而不改寫。`verify-bindings` 使用合成列驗證舊列可查、跨期／跨階段及重複邏輯表冊拒絕、映射不可改指，最後回滾合成列。這**不是**正式部署 DDL：尚未處理 RESULT、SIGNATURE、NOTIFY、FILE，新 API 也尚未改用此庫；舊站並行寫入、來源資料映射、期程與稽核、實際回退仍待驗證及複核。
 
 ## 啟停與初始化
 
