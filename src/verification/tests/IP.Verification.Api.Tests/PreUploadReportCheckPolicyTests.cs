@@ -20,7 +20,7 @@ public sealed class PreUploadReportCheckPolicyTests
     private static PreUploadCheckCommand Respond(string comment = "") => new(PreUploadCheckOperation.Respond, Name, ETag, Data, comment);
     private static PreUploadCheckCommand Withdraw => new(PreUploadCheckOperation.Withdraw, Name, ETag);
     private static PreUploadCheckDecision Evaluate(PreUploadCheckCommand command, ReportCheckReadSnapshot? snapshot,
-        SchoolSubmissionHistory? history = null) => PreUploadReportCheckPolicy.Evaluate(command, snapshot, history ?? History);
+        SchoolSubmissionHistory? history = null) => new CheckWorkRestoration().Execute(command, snapshot, history ?? History);
     private static void Rejected(PreUploadCheckOutcome expected, PreUploadCheckDecision result)
     { Assert.Equal(expected, result.Outcome); Assert.Null(result.Transition); }
 
@@ -148,7 +148,7 @@ public sealed class PreUploadReportCheckPolicyTests
         var h = variant switch { "missing" => null, "other-school" => History with { SchoolName = School.Replace("s01", "s02") },
             "other-period" => History with { SchoolName = School.Replace("p115", "p114") },
             "old-revision" => History with { RequirementRevision = 10 }, _ => History with { RequirementRevision = 12 } };
-        Rejected(PreUploadCheckOutcome.DataUnavailable, PreUploadReportCheckPolicy.Evaluate(Respond(), Snapshot(), h));
+        Rejected(PreUploadCheckOutcome.DataUnavailable, new CheckWorkRestoration().Execute(Respond(), Snapshot(), h));
     }
     [Theory]
     [InlineData(PreUploadCheckOperation.Respond)]

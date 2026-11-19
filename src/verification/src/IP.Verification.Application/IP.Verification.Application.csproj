@@ -6,6 +6,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="../IP.Verification.Domain/IP.Verification.Domain.csproj" />
     <ProjectReference Include="../IP.Verification.Contracts/IP.Verification.Contracts.csproj" />
   </ItemGroup>
 </Project>

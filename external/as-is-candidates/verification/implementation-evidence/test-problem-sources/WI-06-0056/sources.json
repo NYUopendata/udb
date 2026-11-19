@@ -1,0 +1,6 @@
+{
+  "path": "src/verification/tests/IP.Verification.Api.Tests/PreUploadReportCheckPolicyTests.cs",
+  "sha256": "989a6eb47d9deaa002d2b3bfd29c94b1ff638bdee5c2de4fc7250d13242d1c6b",
+  "commit": "11c87788ae776299dadd0c24c417b549c92286f2",
+  "change": "Existing assertions retained; execution target moves from static policy to aggregate mapping entry. Existing mixed-purpose cases are not newly endorsed."
+}

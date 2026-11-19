@@ -74,7 +74,7 @@ public sealed partial class ReportCheckListService(ResourceAuthorizer authorizer
                 || entry.Check.RequirementRevision != snapshot.RequirementRevision || entry.GroupOrder is null || entry.ReportOrder is null)
                 return Fail(ReportCheckListOutcome.DataUnavailable);
             VerificationTarget.TryParse(entry.Check.Name, out var target);
-            var projected = ReportCheckReadService.Project(target!, new(entry.Check, stage, entry.Config, app,
+            var projected = new ReportCheckSnapshotProjection().Project(target!, new(entry.Check, stage, entry.Config, app,
                 entry.CurrentResponse, snapshot.SnapshotTime), freshness, clock);
             if (projected.Outcome != ReportCheckReadOutcome.Success) return Fail(ReportCheckListOutcome.DataUnavailable);
             candidates.Add(new(new(entry.Check.Name, entry.GroupOrder.Value, entry.ReportOrder.Value), projected.Resource!));
@@ -82,7 +82,7 @@ public sealed partial class ReportCheckListService(ResourceAuthorizer authorizer
         var revision = Hash(new { membership.Revision, membership.SourceRevision,
             members = members.Order(StringComparer.Ordinal).ToArray(), snapshot.OrderingRevision,
             positions = candidates.OrderBy(x => x.Position.Name, StringComparer.Ordinal)
-                .Select(x => new { x.Position, x.View.ReportConfig }).ToArray() });
+                .Select(ProjectPosition).ToArray() });
         if (cursor is not null && (cursor.Revision != revision || !candidates.Any(x => x.Position == cursor.After)))
             return Fail(ReportCheckListOutcome.InvalidRequest);
         if (!Fresh(snapshot.SnapshotTime)) return Fail(ReportCheckListOutcome.DataUnavailable);
@@ -98,6 +98,7 @@ public sealed partial class ReportCheckListService(ResourceAuthorizer authorizer
             page[^1].Position, cursor?.ExpiresAt ?? clock.GetUtcNow().Add(pagination.TokenLifetime))));
         return new(ReportCheckListOutcome.Success, page.Select(x => x.View).ToArray(), next);
     }
+    private object ProjectPosition(Candidate candidate) => new { candidate.Position, candidate.View.ReportConfig };
     private bool Fresh(DateTimeOffset time) { var age = clock.GetUtcNow() - time; return age >= TimeSpan.Zero && age <= freshness.MaximumSnapshotAge; }
     private static ReportCheckListOutcome AccessFailure(AccessStatus status) => status == AccessStatus.Unavailable ? ReportCheckListOutcome.AccessUnavailable : ReportCheckListOutcome.Denied;
     private static ReportCheckListPage Fail(ReportCheckListOutcome outcome) => new(outcome, []);

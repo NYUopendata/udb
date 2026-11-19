@@ -78,7 +78,7 @@ public sealed class VerificationSummaryReadService(ResourceAuthorizer authorizer
                 || app.SchoolName != parent.Name || app.Revision != snapshot.ApplicabilityRevision || app.SourceRevision != snapshot.SourceRevision
                 || app.EstablishedAt != snapshot.EstablishedAt || !app.ContainsCheck || app.ExpectedCount != snapshot.ExpectedCount || app.ActualCount != rows.Length)
                 return Unavailable();
-            var projected = ReportCheckReadService.Project(target, read, maximumSnapshotAge, now);
+            var projected = new ReportCheckSnapshotProjection().Project(target, read, maximumSnapshotAge, now);
             if (projected.Outcome != ReportCheckReadOutcome.Success) return Unavailable();
             var response = row!.Response; var current = read.CurrentResponse;
             if (current is null)

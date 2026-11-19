@@ -95,12 +95,12 @@ public sealed class SqlPreUploadCheckRepository : IPreUploadCheckRepository
         var submission = root.HasSubmitted is { } submitted
             ? new SchoolSubmissionHistory($"verificationPeriods/{resource.Period}/schoolVerifications/{resource.School}",
                 root.Requirement, submitted, grant is not null || sourceReceipt is not null) : null;
-        var decision = PreUploadReportCheckPolicy.Evaluate(command, snapshot, submission);
+        var decision = new CheckWorkRestoration().Execute(command, snapshot, submission);
         if (decision.Outcome != PreUploadCheckOutcome.Ready) return new(Map(decision.Outcome));
         var change = decision.Transition!;
         var before = ParseETag(command.ETag);
         var auditId = Guid.NewGuid();
-        Guid? newEvidence = root.HasSubmitted is true ? Guid.NewGuid() : null;
+        Guid? newEvidence = change.InvalidateSignature ? Guid.NewGuid() : null;
         if (newEvidence is { } evidenceId)
         {
             using var pending = Command(c, t, resource, """
