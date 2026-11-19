@@ -9,7 +9,8 @@ using Microsoft.Data.SqlClient;
 
 namespace IP.Verification.Infrastructure;
 
-// First-stage response adapter for the guarded legacy-table sandbox. Authorization belongs to the caller.
+// Legacy-table response adapter for the guarded sandbox. The current HTTP command uses
+// IPreUploadCheckRepository; this compatibility adapter is not registered in API DI.
 public sealed class LegacySqlReportRepository : IReportRepository
 {
     private const string Operation = "RespondReportCheck";
@@ -116,6 +117,8 @@ public sealed class LegacySqlReportRepository : IReportRepository
             await expired.ExecuteNonQueryAsync(token);
         }
         var revision = checked(current.ResponseRevision + 1);
+        var localDate = new DateTimeOffset(now).ToOffset(TimeSpan.FromHours(8))
+            .ToString("yyyy/MM/dd HH:mm:ss", CultureInfo.InvariantCulture);
         if (current.State == "COMPLETED")
         {
             using var clear = Command(connection, transaction, resource, """
@@ -127,19 +130,20 @@ public sealed class LegacySqlReportRepository : IReportRepository
             if (await clear.ExecuteNonQueryAsync(token) != 1)
                 throw new InvalidOperationException("Current response changed during replacement.");
             using var old = new SqlCommand("""
-                UPDATE dbo.QA_OPENDATA_STAT_AUDIT_RESULT SET ACTIVE=N'N'
+                UPDATE dbo.QA_OPENDATA_STAT_AUDIT_RESULT
+                    SET ACTIVE=N'N',TRX_DATE=@date,TRX_USER_KEY=@user,TRX_USER_SERIAL_KEY=1
                 WHERE RPT_SEQ=@result AND QA_OPENDATA_STAT_KEY=@form AND UNIVERSITY_KEY=@schoolKey AND ACTIVE=N'Y'
                 """, connection, transaction);
             old.Parameters.Add("@result", SqlDbType.Int).Value = current.ResultSeq!.Value;
             old.Parameters.Add("@form", SqlDbType.NVarChar, 50).Value = current.FormKey;
             old.Parameters.Add("@schoolKey", SqlDbType.VarChar, 12).Value = current.SchoolKey;
+            old.Parameters.Add("@date", SqlDbType.NVarChar, 19).Value = localDate;
+            old.Parameters.Add("@user", SqlDbType.NVarChar, 12).Value = actor.LegacyUserKey;
             if (await old.ExecuteNonQueryAsync(token) != 1)
                 throw new InvalidOperationException("Legacy current RESULT is unavailable.");
         }
         var keyNumber = await AllocateLegacyKey(connection, transaction, token);
         var legacyKey = keyNumber.ToString("X12", CultureInfo.InvariantCulture);
-        var localDate = new DateTimeOffset(now).ToOffset(TimeSpan.FromHours(8))
-            .ToString("yyyy/MM/dd HH:mm:ss", CultureInfo.InvariantCulture);
         int resultSeq;
         using (var old = new SqlCommand("""
             INSERT dbo.QA_OPENDATA_STAT_AUDIT_RESULT(AUDIT_RESULT_KEY,AUDIT_RESULT_SERIAL_KEY,

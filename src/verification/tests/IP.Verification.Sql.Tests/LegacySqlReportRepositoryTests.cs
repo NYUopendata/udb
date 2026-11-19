@@ -97,6 +97,69 @@ public sealed class LegacySqlReportRepositoryTests
         Assert.Equal(0, auditCount);
     }
 
+    [Fact]
+    public async Task Revised_response_preserves_old_history_and_one_current_legacy_result()
+    {
+        await using var fixture = await Fixture.CreateAsync(seedSequence: true);
+        var first = await fixture.RespondAsync("初次回報");
+        var nextVersion = await fixture.CurrentETagAsync();
+        var second = await fixture.RespondAsync("修訂回報", etag: nextVersion);
+        var oldCount = await fixture.CountAsync("dbo.QA_OPENDATA_STAT_AUDIT_RESULT");
+        var activeCount = await fixture.CountActiveLegacyResultsAsync(true);
+        var inactiveCount = await fixture.CountActiveLegacyResultsAsync(false);
+        var historyCount = await fixture.CountAsync("verification_ext.ResponseHistory");
+        var current = await fixture.RowAsync("""
+            SELECT c.State,c.ResponseRevision,c.CurrentHistoryRevision,s.RequirementRevision,r.COMMENT,r.ACTIVE
+            FROM verification_ext.CheckCurrent c
+            JOIN verification_ext.SchoolState s ON s.PeriodId=c.PeriodId AND s.SchoolId=c.SchoolId
+            JOIN dbo.QA_OPENDATA_STAT_AUDIT_RESULT r ON r.RPT_SEQ=c.CurrentResultSeq
+            WHERE c.PeriodId=@period AND c.SchoolId=@school AND c.CheckId='r1'
+            """);
+        Assert.Equal(ResponseWriteStatus.Committed, first.Status);
+        Assert.Equal(ResponseWriteStatus.Committed, second.Status);
+        Assert.Equal(2, oldCount);
+        Assert.Equal(1, activeCount);
+        Assert.Equal(1, inactiveCount);
+        Assert.Equal(2, historyCount);
+        Assert.Equal("COMPLETED", current[0]);
+        Assert.Equal(2L, current[1]);
+        Assert.Equal(2L, current[2]);
+        Assert.Equal(3L, current[3]);
+        Assert.Equal("修訂回報", current[4]);
+        Assert.Equal("Y", current[5]);
+    }
+
+    [Fact]
+    public async Task Failed_revision_can_roll_back_to_the_previous_completed_result()
+    {
+        await using var fixture = await Fixture.CreateAsync(seedSequence: true);
+        await fixture.RespondAsync("原回報");
+        var nextVersion = await fixture.CurrentETagAsync();
+        fixture.SaveBeforeReplacement();
+        await fixture.RemoveSequenceAsync();
+        var error = await Record.ExceptionAsync(() => fixture.RespondAsync("新回報", etag: nextVersion));
+        fixture.RollbackReplacement();
+        var current = await fixture.RowAsync("""
+            SELECT c.State,c.ResponseRevision,s.RequirementRevision,r.COMMENT,r.ACTIVE
+            FROM verification_ext.CheckCurrent c
+            JOIN verification_ext.SchoolState s ON s.PeriodId=c.PeriodId AND s.SchoolId=c.SchoolId
+            JOIN dbo.QA_OPENDATA_STAT_AUDIT_RESULT r ON r.RPT_SEQ=c.CurrentResultSeq
+            WHERE c.PeriodId=@period AND c.SchoolId=@school AND c.CheckId='r1'
+            """);
+        var oldCount = await fixture.CountAsync("dbo.QA_OPENDATA_STAT_AUDIT_RESULT");
+        var historyCount = await fixture.CountAsync("verification_ext.ResponseHistory");
+        var auditCount = await fixture.CountAsync("verification_ext.AuditEvent");
+        Assert.IsType<InvalidOperationException>(error);
+        Assert.Equal("COMPLETED", current[0]);
+        Assert.Equal(1L, current[1]);
+        Assert.Equal(2L, current[2]);
+        Assert.Equal("原回報", current[3]);
+        Assert.Equal("Y", current[4]);
+        Assert.Equal(1, oldCount);
+        Assert.Equal(1, historyCount);
+        Assert.Equal(1, auditCount);
+    }
+
     private sealed class Fixture : IAsyncDisposable
     {
         private readonly SqlConnection connection;
@@ -202,11 +265,36 @@ public sealed class LegacySqlReportRepositoryTests
             }
         }
 
-        public Task<ResponseWriteResult> RespondAsync(string comment, Guid? requestId = null)
+        public Task<ResponseWriteResult> RespondAsync(string comment, Guid? requestId = null, string? etag = null)
         {
-            var request = new ResponseWrite(resource.Name, version, "data-v1", comment, requestId ?? Guid.NewGuid());
+            var currentVersion = etag ?? version;
+            var request = new ResponseWrite(resource.Name, currentVersion, "data-v1", comment, requestId ?? Guid.NewGuid());
             return repository.PersistWithinTransactionAsync(connection, transaction, resource, Actor, request,
-                Convert.FromBase64String(version[1..^1]), CancellationToken.None);
+                Convert.FromBase64String(currentVersion[1..^1]), CancellationToken.None);
+        }
+
+        public async Task<string> CurrentETagAsync()
+        {
+            var raw = (byte[])(await Scalar(connection, transaction, """
+                SELECT Version FROM verification_ext.CheckCurrent
+                WHERE PeriodId=@period AND SchoolId=@school AND CheckId='r1'
+                """, ("@period", Period), ("@school", School)))!;
+            return "\"" + Convert.ToBase64String(raw) + "\"";
+        }
+
+        public void SaveBeforeReplacement() => transaction.Save("before-replacement");
+
+        public void RollbackReplacement() => transaction.Rollback("before-replacement");
+
+        public Task RemoveSequenceAsync() => Execute(connection, transaction,
+            "DELETE dbo.SYS_SEQ WHERE ID='SEQ_RPT'");
+
+        public async Task<int> CountActiveLegacyResultsAsync(bool active)
+        {
+            using var command = new SqlCommand("SELECT COUNT(*) FROM dbo.QA_OPENDATA_STAT_AUDIT_RESULT WHERE ACTIVE=@active",
+                connection, transaction);
+            command.Parameters.Add("@active", SqlDbType.NVarChar, 1).Value = active ? "Y" : "N";
+            return (int)(await command.ExecuteScalarAsync())!;
         }
 
         public Task CloseWindowAsync() => Execute(connection, transaction, """

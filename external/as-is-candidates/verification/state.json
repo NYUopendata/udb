@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 136,
+  "state_revision": 137,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T07:51:41.288326+00:00",
+  "updated_at": "2026-11-19T07:58:57.986678+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0008",
+    "active_round_id": "WI-06-0009",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "VERIFY_AND_COMPLETE_LEGACY_RESULT_REPOSITORY",
+      "kind": "IMPLEMENT_LEGACY_FIRST_STAGE_API_PERSISTENCE",
       "target": "WI-06",
-      "description": "以隔離舊表庫補齊撤回、已完成結果替換與並行／故障回復情境；核對 public Repository 提交與讀回，再決定何時安全改接 API DI。 現行資料庫維持唯讀。"
+      "description": "以現行HTTP命令使用的IPreUploadCheckRepository與IReportCheckReadRepository為目標，先補舊表＋側表的適用集合、核章提交歷史與可信讀取快照，再實作回報／撤回及一致DI；不得只切單一寫入端。 現行資料庫維持唯讀。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2209,7 +2209,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0005/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0006/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0007/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0008/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0008/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0009/README.md"
         ],
         "review_refs": []
       },
@@ -2236,12 +2237,13 @@
         "WI-06-0005",
         "WI-06-0006",
         "WI-06-0007",
-        "WI-06-0008"
+        "WI-06-0008",
+        "WI-06-0009"
       ],
       "completion_round_id": null,
       "last_error": {
-        "category": "LEGACY_FIRST_PERSISTENCE_INCOMPLETE",
-        "message": "隔離舊表Repository第一階段回報已實作並以回滾式SQL情境驗證；撤回、替換、public提交讀回、API DI及其他舊主表增強尚未完成。",
+        "category": "ACTUAL_API_PERSISTENCE_PATH_NOT_MIGRATED",
+        "message": "現行HTTP檢核命令使用IPreUploadCheckRepository及一致讀取Repository；目前舊表IReportRepository僅為未接線候選。適用集合、核章歷史、撤回與整組DI尚未實作。",
         "blocks_entire_goal": false
       }
     },
@@ -44816,8 +44818,8 @@
           "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-06-0008/LegacySqlReportRepositoryTests.before-ctr002.cs.txt",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "7c27a9fb85ba7dda2a4cbc337561dbf78a2c75fb",
+        "reconciliation_status": "PASS"
       },
       "deliverable_paths": [
         "src/verification/src/IP.Verification.Infrastructure/IP.Verification.Infrastructure.csproj",
@@ -44876,12 +44878,157 @@
           "sha256": "60c29ce945075a1c177df32a395d87446340d9e92dc300d4f1a56a341569ef48"
         }
       ]
+    },
+    {
+      "round_id": "WI-06-0009",
+      "kind": "LEGACY_RESULT_REPLACEMENT_AND_API_ENTRY_RECONCILIATION",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T07:58:57.986678+00:00",
+      "finished_at": "2026-11-19T07:58:57.986678+00:00",
+      "start_head": "7c27a9fb85ba7dda2a4cbc337561dbf78a2c75fb",
+      "work_outcome": "COMPLETED",
+      "summary": "隔離SQL情境驗證再次回報僅一有效舊RESULT且歷史保留，以及缺序號後savepoint可恢復原完成；更新舊列TRX欄位，查明現行HTTP命令實際接IPreUploadCheckRepository。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-01",
+          "WI-05",
+          "WI-06"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0008/README.md",
+          "src/verification/src/IP.Verification.Api/PersistenceRegistration.cs",
+          "src/verification/src/IP.Verification.Application/ReportCheckCommandService.cs"
+        ],
+        "allowed_actions": [
+          "在固定舊表容器驗證替換與失敗回復並回填真正API接線差距"
+        ],
+        "blocked_actions": [
+          "現行資料庫寫入與正式資料修正",
+          "未補適用集合／核章歷史前將舊表候選只接單一API端點",
+          "以savepoint合成測試宣稱public提交或正式API驗收"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "7c27a9fb85ba7dda2a4cbc337561dbf78a2c75fb"
+        },
+        {
+          "id": "specification-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "normal-solution-build",
+          "status": "PASS",
+          "scope": "Verification.Sql.slnx 0 warning/error"
+        },
+        {
+          "id": "legacy-result-replacement",
+          "status": "PASS",
+          "scope": "固定可寫容器rollback-only：兩筆歷史、兩筆舊RESULT、僅一筆ACTIVE=Y、要求版本前進"
+        },
+        {
+          "id": "legacy-result-failure-recovery",
+          "status": "PASS",
+          "scope": "同一測試交易savepoint：缺SEQ_RPT時先前有效結果與歷史可恢復；非public提交後故障演練"
+        },
+        {
+          "id": "legacy-sandbox-empty-and-drift",
+          "status": "PASS",
+          "scope": "舊29表皆空、2 View/28來源UK與側表v5一致"
+        },
+        {
+          "id": "actual-api-entry-reconciliation",
+          "status": "PASS",
+          "scope": "ReportCheckCommandsController→ReportCheckCommandService→IPreUploadCheckRepository；現行IsolatedSql DI仍指向VerificationMigration原型庫"
+        },
+        {
+          "id": "new-product-csr",
+          "status": "TARGET_CLEAR_PROJECT_FAILED",
+          "scope": "新版CSR修改檔無診斷；專案既存診斷使整體退出碼1"
+        },
+        {
+          "id": "new-test-ctr",
+          "status": "TARGET_CLEAR_PROJECT_FAILED",
+          "scope": "新版CTR修改檔無診斷；專案既存診斷使整體退出碼1"
+        },
+        {
+          "id": "public-commit-and-actual-api-wiring",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "data-bearing-migration-and-independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0009",
+        "expected_parent": "7c27a9fb85ba7dda2a4cbc337561dbf78a2c75fb",
+        "allowed_paths": [
+          "src/verification/src/IP.Verification.Infrastructure/LegacySqlReportRepository.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacySqlReportRepositoryTests.cs",
+          "external/as-is-candidates/verification/local-db/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0009/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0009/api-entry-gap.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0009/analyzer-logs.tar.gz",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "src/verification/src/IP.Verification.Infrastructure/LegacySqlReportRepository.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/LegacySqlReportRepositoryTests.cs",
+        "external/as-is-candidates/verification/local-db/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0009/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0009/api-entry-gap.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0009/analyzer-logs.tar.gz",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "適用集合與核章歷史側表、一致讀取及現行IPreUploadCheckRepository回報／撤回",
+        "public提交讀回、並行與故障回復、完整DI接線",
+        "SIGNATURE／NOTIFY／FILE其餘舊表、帶資料升版、舊站並行、正式複核"
+      ],
+      "next_action": "以現行HTTP命令使用的IPreUploadCheckRepository與IReportCheckReadRepository為目標，先補舊表＋側表的適用集合、核章提交歷史與可信讀取快照，再實作回報／撤回及一致DI；不得只切單一寫入端。",
+      "artifact_hashes": [
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/LegacySqlReportRepository.cs",
+          "sha256": "59f19f72f18098e458db115e7a65a1dde2a09d938132029a8a353ca37b6fd4c2"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/LegacySqlReportRepositoryTests.cs",
+          "sha256": "2c868f11be0afaaad1057cd0d0ce9fdf2620c0bc5bf4de48701f53f673fb2085"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/README.md",
+          "sha256": "de1c313edd23ba551e527dd69bf014293be38eb995d01a427fe77435786a93c5"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0009/README.md",
+          "sha256": "0496ac3b8034d95bd46fd23aa69db5d7434ac8ba8a71306e0890e5394f858a32"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0009/api-entry-gap.md",
+          "sha256": "4c3ab0e11d0b7c032197291969c9dd147e6fcae94653fea5c822eb1c58502b10"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0009/analyzer-logs.tar.gz",
+          "sha256": "39cc2bdafedf94f336715bd20f81a42a3f135b2dedeebb6738d67da06a7f3cc5"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "026efb2b2008805f6d8618800cdf9019987f42cc",
+    "sha": "7c27a9fb85ba7dda2a4cbc337561dbf78a2c75fb",
     "kind": "round",
-    "round_id": "WI-06-0007"
+    "round_id": "WI-06-0008"
   },
   "completion": {
     "goal_complete": false,
@@ -45013,7 +45160,7 @@
       "source": "User statement in current goal continuation",
       "round_id": "WI-06-0003",
       "evidence_ref": "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/README.md",
-      "implementation_status": "PARTIAL_RESULT_REPOSITORY"
+      "implementation_status": "PARTIAL_LEGACY_RESULT_CORE_NOT_HTTP_COMMAND"
     }
   ]
 }
