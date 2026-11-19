@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 90,
+  "state_revision": 91,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T01:17:02.169401+00:00",
+  "updated_at": "2026-11-19T01:28:43.665546+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -2422,7 +2422,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-15-0006.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-15-0007.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-15-0008.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-15-0009.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0009.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0010.json"
         ],
         "review_refs": []
       },
@@ -2440,7 +2441,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-15-0005.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-15-0006.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-15-0008.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-15-0009.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0009.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0010.json"
         ]
       },
       "round_ids": [
@@ -2452,12 +2454,13 @@
         "WI-15-0006",
         "WI-15-0007",
         "WI-15-0008",
-        "WI-15-0009"
+        "WI-15-0009",
+        "WI-15-0010"
       ],
       "completion_round_id": null,
       "last_error": {
-        "category": "Q07_AND_X05_LIVE_INTEGRATION_PENDING",
-        "message": "Notification v2 追蹤欄位已用前向 SQL migration 與 GET/LIST 讀取對齊；Queued 寫入、實際派送、身分、隔離 sink、Q07 與獨立複核仍未完成。",
+        "category": "Q07_TEST_SINK_AND_K3S_INTEGRATION_PENDING",
+        "message": "已存在嘗試的結果可原子落盤，路由來源與容器注入原則已查證；Queued／開始嘗試、受控 typed client、測試帳號隔離 sink、k3s TLS/身分、Q07 及獨立複核仍未完成。",
         "blocks_entire_goal": false
       }
     },
@@ -37231,7 +37234,7 @@
         "WI15-X05"
       ],
       "commit_checkpoint": {
-        "phase": "PREPARED",
+        "phase": "RECONCILED",
         "trailer": "Verification-Round: WI-15-0009",
         "expected_parent": "2bc329ed50e2df718f7814075af8000860216d30",
         "allowed_paths": [
@@ -37267,8 +37270,8 @@
           "src/verification/tests/IP.Verification.Sql.Tests/SourceChangeReceiptMigrationTests.cs",
           "src/verification/tests/IP.Verification.Sql.Tests/SubmissionHistoryMigrationTests.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "b5f6c2d194732f3d4f3c2f8ecbec5f2d214ad377",
+        "reconciliation_status": "PASS"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/implementation-evidence/WI-15-0009.json",
@@ -37433,12 +37436,154 @@
           "sha256": "55c4eee62d14d06a84fb75f1d49b9574bcbfaaf5ed8c6aac953f5b9939d9b436"
         }
       ]
+    },
+    {
+      "round_id": "WI-15-0010",
+      "kind": "ATTEMPT_RESULT_JOURNAL_AND_EXTERNAL_ROUTING_BOUNDARY",
+      "work_item_id": "WI-15",
+      "started_at": "2026-11-19T01:28:43.665546+00:00",
+      "finished_at": "2026-11-19T01:28:43.665546+00:00",
+      "start_head": "b5f6c2d194732f3d4f3c2f8ecbec5f2d214ad377",
+      "work_outcome": "COMPLETED",
+      "summary": "將既有 DISPATCHING 催辦嘗試的 Accepted／Failed／Unknown 結果原子落盤，隔離 SQL 核心情境通過；核對 ulist.web 容器注入 API domain 與 k3s 靜態服務，正式寄信禁止。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-07",
+          "WI-11",
+          "WI-14"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0009.json",
+          "src/verification/contracts/external-api-routing.md"
+        ],
+        "allowed_actions": [
+          "既有嘗試結果持久化",
+          "外部 API 路由靜態查證",
+          "隔離 SQL 與合成測試"
+        ],
+        "blocked_actions": [
+          "正式寄信",
+          "未核定收件人派送",
+          "WI-15 正式驗收"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "b5f6c2d194732f3d4f3c2f8ecbec5f2d214ad377"
+        },
+        {
+          "id": "isolated-sql-result-scenarios",
+          "status": "PASS",
+          "passed": 2
+        },
+        {
+          "id": "sql-solution-build",
+          "status": "PASS",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "id": "general-suite-final",
+          "status": "PASS",
+          "passed": 1804,
+          "mode": "DOTNET_USE_POLLING_FILE_WATCHER=1",
+          "log_sha256": "5e70a4637e8c54b7c80b97fc7db5716186870f0b63c27c7201b2171742d5773e"
+        },
+        {
+          "id": "general-suite-initial",
+          "status": "FAIL",
+          "failed": 193,
+          "classification": "WEBAPPLICATIONFACTORY_STARTUP_FAILURE_ROOT_UNPROVEN"
+        },
+        {
+          "id": "k3s-live-identity-and-tls",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "isolated-test-account-send",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "formal-api-acceptance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI15-Q07",
+        "WI15-X05"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-15-0010",
+        "expected_parent": "b5f6c2d194732f3d4f3c2f8ecbec5f2d214ad377",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0010.json",
+          "external/as-is-candidates/verification/state.json",
+          "src/verification/contracts/external-api-routing.md",
+          "src/verification/contracts/reminder-intent-and-delivery.md",
+          "src/verification/src/IP.Verification.Application/Persistence/ReminderAttemptResults.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlReminderAttemptResultJournal.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/ReminderAttemptResultJournalSqlTests.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "src/verification/src/IP.Verification.Application/Persistence/ReminderAttemptResults.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlReminderAttemptResultJournal.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/ReminderAttemptResultJournalSqlTests.cs",
+        "src/verification/contracts/reminder-intent-and-delivery.md",
+        "src/verification/contracts/external-api-routing.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-15-0010.json",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "k3s 已有 API／Identity／Notification／Account；外部服務 API domain 由容器注入，參考 ulist.web API.* 路由與 AbstractAPIService 職責；寄信只能用測試帳號，不得正式寄信。",
+      "work_finished_at": "2026-11-19T01:28:43.665546+00:00",
+      "remaining_work": [
+        "Q07 收件人、副本、節流與重試政策核定",
+        "容器注入 route/typed client 與 k3s 網路、TLS、身分驗證",
+        "Queued／開始嘗試持久化和測試帳號隔離 sink 派送、故障恢復及獨立複核"
+      ],
+      "next_action": "依容器注入的 API domain 實作 typed Notification client，先完成不寄送的 preview／契約驗證；send 只在隔離 sink 與測試帳號邊界可證時執行。",
+      "artifact_hashes": [
+        {
+          "path": "src/verification/src/IP.Verification.Application/Persistence/ReminderAttemptResults.cs",
+          "sha256": "ae951c4d3f0cb36818d4fb867298581961016ec896caf8ecc857a5a4b9e15411"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlReminderAttemptResultJournal.cs",
+          "sha256": "ea9606fc9f334ec2768351ed50ffaa1e4935e4c0d4c11d5e7ec8c0b202588976"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/ReminderAttemptResultJournalSqlTests.cs",
+          "sha256": "342bc7cc54a1cc5fdb689579f7bdb0de310bf277f87bda6629d5a31285cc267b"
+        },
+        {
+          "path": "src/verification/contracts/reminder-intent-and-delivery.md",
+          "sha256": "93a5a426a68076bb98c265f6ae0ab468a657157b16651baa961b2dc0d39263a7"
+        },
+        {
+          "path": "src/verification/contracts/external-api-routing.md",
+          "sha256": "ee8d26d6356b26526693e2425e285223769ece41eed10adebb9f5b2962865931"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-15-0010.json",
+          "sha256": "4b50f82ff5db260a7eb342cddf47744532d6d3dd57ce81f845c817f66d03b72d"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "2bc329ed50e2df718f7814075af8000860216d30",
+    "sha": "b5f6c2d194732f3d4f3c2f8ecbec5f2d214ad377",
     "kind": "round",
-    "round_id": "WI-15-0008"
+    "round_id": "WI-15-0009"
   },
   "completion": {
     "goal_complete": false,

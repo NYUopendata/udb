@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-15-0010",
+  "recorded_at": "2026-11-19T01:28:12.190415+00:00",
+  "evidence_level": "ISOLATED_ATTEMPT_RESULT_PERSISTENCE_AND_STATIC_ROUTING_REVIEW_NOT_LIVE_SEND",
+  "baseline_commit": "b5f6c2d194732f3d4f3c2f8ecbec5f2d214ad377",
+  "delivered": [
+    "已存在 DISPATCHING 嘗試的結果可在隔離 SQL 中原子落盤；終結後不可覆寫，錯誤配對零寫入",
+    "兩條關鍵 SQL 情境：未知結果不被成功回應洗掉、完整收據只更新指定嘗試",
+    "查證 ulist.web 的 API.* 路由、typed HttpClient 與容器注入 BackendUri；契約要求所有外部服務 base URI 由容器設定給入",
+    "寄信驗證限定測試帳號和隔離 sink，不呼叫正式收件人或正式 SMTP"
+  ],
+  "artifacts": [
+    {
+      "path": "src/verification/src/IP.Verification.Application/Persistence/ReminderAttemptResults.cs",
+      "sha256": "ae951c4d3f0cb36818d4fb867298581961016ec896caf8ecc857a5a4b9e15411"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReminderAttemptResultJournal.cs",
+      "sha256": "ea9606fc9f334ec2768351ed50ffaa1e4935e4c0d4c11d5e7ec8c0b202588976"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReminderAttemptResultJournalSqlTests.cs",
+      "sha256": "342bc7cc54a1cc5fdb689579f7bdb0de310bf277f87bda6629d5a31285cc267b"
+    },
+    {
+      "path": "src/verification/contracts/reminder-intent-and-delivery.md",
+      "sha256": "93a5a426a68076bb98c265f6ae0ab468a657157b16651baa961b2dc0d39263a7"
+    },
+    {
+      "path": "src/verification/contracts/external-api-routing.md",
+      "sha256": "ee8d26d6356b26526693e2425e285223769ece41eed10adebb9f5b2962865931"
+    }
+  ],
+  "external_source": {
+    "ulist_commit": "9c9fcb4c7347366595790378aac1ec2e06d698ff",
+    "ulist_route_sha256": "5e91d64ee3e59cbde5a280bbdffb0e619179a08aaad0d91235625ed2f5d8ef9e",
+    "ulist_abstract_api_service_sha256": "8cc804da3409a798a2dea1d89c97f1b25b4f16ca316d718b6b91e85c6ea31cc8",
+    "k3s_manifest_sha256": "cb9815f7acdffc76e9579ce3cce286ba6e6dae8699f35bb24e643a15e7a91a55"
+  },
+  "verification": {
+    "isolated_sql_result_scenarios": "PASS_2_OF_2",
+    "sql_solution_build": "PASS_0_WARNINGS_0_ERRORS",
+    "general_suite_polling_mode": "PASS_1804_OF_1804",
+    "live_send": "NOT_RUN",
+    "k3s_identity_and_tls": "NOT_RUN",
+    "independent_review": "NOT_RUN"
+  },
+  "general_suite_initial_attempt": {
+    "status": "FAIL",
+    "failed": 193,
+    "passed": 1611,
+    "reason": "大量 WebApplicationFactory 啟動失敗；單一代表案例重跑通過，完整組件以 DOTNET_USE_POLLING_FILE_WATCHER=1 重跑通過；未宣稱根因已證實"
+  },
+  "general_suite_final_log": {
+    "local_path": "/tmp/verification-wi15-0010-general.log",
+    "sha256": "5e70a4637e8c54b7c80b97fc7db5716186870f0b63c27c7201b2171742d5773e"
+  },
+  "remaining_gates": [
+    "Q07 收件人／節流／重試規則",
+    "容器注入 API domain、實際 k3s 網路與 TLS／身分介接",
+    "Queued 建立與開始嘗試、受控 typed client、隔離 sink 測試帳號派送",
+    "正式 API 驗收與獨立複核"
+  ],
+  "current_database_accessed": false,
+  "container_database_accessed": true,
+  "provider_send_called": false,
+  "push_performed": false
+}

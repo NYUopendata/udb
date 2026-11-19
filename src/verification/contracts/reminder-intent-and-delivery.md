@@ -56,4 +56,12 @@
 前向 SQL migration 017 將 `ReminderAttempt.ProviderReceiptId` 從 256 擴至 Notification v2 Message-ID 契約的 320 字元，並增加可空的 `ProviderRequestId`、`ProviderTraceId`。既有欄位及 migration 014 的雜湊不重寫；既有嘗試資料保留。`GET/LIST reminders` 的 attempt 項目新增同名的 requestId／traceId 欄位，未知派送若已有 Message-ID，也會提供它供人工對帳。這些值是追蹤資訊，不能據此推定到信或閱讀。
 
 此輪只補可保存與可查結構，沒有建立 `Queued` 意圖或派送嘗試的正式寫入流程。資料庫隔離案例使用合成嘗試列，驗證 300 字元 Message-ID 與 traceId 可讀回；不代表實際 Notification 呼叫。Q07 和 X05 的實際介接門檻仍在。
+
+## 已存在嘗試的結果落盤（WI-15-0010）
+
+`SqlReminderAttemptResultJournal` 只接受已存在且 `DISPATCHING` 的 `Queued` 嘗試，在序列化 SQL 交易中鎖定請求與嘗試，將 Notification v2 判讀結果記為 `ACCEPTED`、`FAILED` 或 `UNKNOWN`，同時保存可取得的 Message-ID、requestId、traceId。錯誤的 reminder／attempt 配對不寫入；已終結的嘗試不可由後續回應覆寫。隔離 SQL 的兩條關鍵情境驗證未知結果不會被後來的成功回應洗成已接受，以及完整收據只更新指定嘗試。
+
+此 journal **不建立 `Queued`、不開始嘗試、不呼叫外部服務、不處理重試**；目前也未註冊成可由 HTTP 呼叫的服務。實際派送前仍需核定 Q07、建立收件／內容快照、確認 k3s 的身分與 TLS，並把發送前的 `DISPATCHING` 寫入與結果落盤串成可恢復流程。外部路由與 client 邊界見[外部 API 路由](external-api-routing.md)。
+
+寄信驗證只允許測試帳號與隔離 sink，不能正式寄信；未配置測試身分或測試收件白名單時不得呼叫 send。正式寄信是否及何時開放不屬於本輪授權。
 - 之後需核對正式授權映射，接入已核定收件政策下的待辦請求與派送器；使用隔離 sink 驗證，再交由業務與 QA 驗收。
