@@ -1,0 +1,8 @@
+# 測試佈置權限錯誤原碼
+
+來源：本輪尚未提交的 LegacyConsolidatedResourceReadTests.cs；基線 HEAD 為 5d5694c44534126110d59bebf4c0c517cfb56408. 原碼 SHA-256：cf9da6d6afce814bd079eee2002ba00ff839a0329f929389104b88b49667c608.
+
+受影響案例：Canonical_resource_reads_form_and_catalog_without_binding_tables、Orphan_catalog_reference_is_not_exposed_as_a_valid_resource。
+錯誤位於 CreateFixture：使用受限服務帳號 INSERT SYS_B_PERIOD 與 SBR_REPORT_DISPLAY；第二案例又試圖 DELETE 目錄。SQL 229 使案例在佈置階段失敗，未驗證業務斷言。這不是產品規則失敗，也不是放寬服務帳號權限的理由。
+
+修正：runner 以既有隔離管理連線建立隨機鍵、當次標記的唯讀目錄，結束按精確鍵清理並驗零殘留；測試仍使用原服務權限。孤兒案例改成更新自己的合成 FORM 引用不存在的目錄鍵。原碼保留供特徵分析，未覆寫其他歷史測試。
