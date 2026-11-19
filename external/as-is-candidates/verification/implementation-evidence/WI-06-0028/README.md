@@ -1,0 +1,9 @@
+# 以FORM_LOG重建Close回執
+
+新增internal LegacyFormCloseCoordinator；呼叫者提供交易及保留期，先以UPDLOCK/HOLDLOCK鎖住精確FORM，再從FORM_LOG依FORM、actor issuer/subject、requestId與Close狀態找保留期內紀錄。issuer採二進位精確比較；before rowversion及原因以.NET原值比對，相同語意回原serial/after rowversion，不符回RequestIdReused。查無可重播紀錄才呼叫既有writer；FORM鎖持續到外層交易結束，讓同FORM命令共用序列化位置。
+
+沿用不可變LOG而不增回執表：此元件回傳的serial及version已在LOG保存；未刪舊LOG，過期僅不再提供重播資格。保留期必須明確提供，測試5分鐘只是fixture，不是產品裁定。requestId是明確識別，API可選requestId的server trace行為仍由外層處理。授權每次重驗、期程鎖順序及HTTP結果映射未接。
+
+真實SQL驗證同交易內第一次Written、相同重送Replayed且相同serial/version、LOG只有一筆；相同requestId改大小寫及尾端空白原因被拒絕。所有合成資料回滾。建置及本輪CSR/CTR範圍通過。尚未驗跨提交重送、跨actor/request範圍、過期及並行競爭，不宣稱整體冪等已驗收；現有PreconditionFailed仍需外層細分。完整HTTP DTO重建未實作。
+
+下一步補跨提交及並行情境，確認服務重啟後仍可由LOG對帳，再接IReportConfigRepository/HTTP。WI-06 PARTIAL，現行資料庫未寫入。

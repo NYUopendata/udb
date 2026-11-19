@@ -50,6 +50,40 @@ public sealed class LegacyConsolidatedFormCloseTests
         Assert.Equal(1, count);
     }
 
+    [Fact]
+    public async Task Identical_close_replay_returns_original_version_without_new_audit()
+    {
+        await using var fixture = await CreateFixture();
+        var actor = new VerificationActor("fixture-issuer", Guid.NewGuid(), "WI06");
+        var request = Guid.NewGuid();
+        var coordinator = new LegacyFormCloseCoordinator(TimeSpan.FromMinutes(5));
+        var first = await coordinator.CloseAsync(fixture.Connection, fixture.Transaction, fixture.Key,
+            fixture.Version, actor, 1, "close", request);
+        var replay = await coordinator.CloseAsync(fixture.Connection, fixture.Transaction, fixture.Key,
+            fixture.Version, actor, 1, "close", request);
+        using var query = fixture.Command("SELECT COUNT(*) FROM dbo.QA_OPENDATA_STAT_AUDIT_FORM_LOG WHERE QA_OPENDATA_STAT_KEY=@key");
+        var count = await query.ExecuteScalarAsync();
+        Assert.Equal("Written", first.Status);
+        Assert.Equal("Replayed", replay.Status);
+        Assert.Equal(first.Serial, replay.Serial);
+        Assert.Equal(first.Version, replay.Version);
+        Assert.Equal(1, count);
+    }
+
+    [Fact]
+    public async Task Reusing_close_request_with_changed_reason_is_rejected()
+    {
+        await using var fixture = await CreateFixture();
+        var actor = new VerificationActor("fixture-issuer", Guid.NewGuid(), "WI06");
+        var request = Guid.NewGuid();
+        var coordinator = new LegacyFormCloseCoordinator(TimeSpan.FromMinutes(5));
+        await coordinator.CloseAsync(fixture.Connection, fixture.Transaction, fixture.Key,
+            fixture.Version, actor, 1, "close", request);
+        var changed = await coordinator.CloseAsync(fixture.Connection, fixture.Transaction, fixture.Key,
+            fixture.Version, actor, 1, "CLOSE ", request);
+        Assert.Equal("RequestIdReused", changed.Status);
+    }
+
     private async Task<Fixture> CreateFixture()
     {
         var database = new LegacyConsolidatedSqlDatabase(
