@@ -83,7 +83,7 @@ status: proposed / pending-review；L4操作與L5 HTTP表達分列。依 M10 使
 | DownloadReportPackage | name → 檔案bytes | 校級包只允許對應校／具跨校能力者；完整跨校包需獨立能力；授權與資料版本先核對 |
 | PreviewReportCheck | name、dataRevision → PreviewReportCheckResponse | 取得對應版本的表冊內容及統計說明參照；報表資料shape與說明缺漏回應待X04；不得任意轉發客戶端URL |
 
-Q03已確認不提供RevokeUnlockGrant、刪除解鎖紀錄或管理者提前重新鎖定；再次上傳成功及期程截止仍依共同規則停止修改。期程調整的操作資格／重開政策仍由Q01另行界定。
+Q03已確認不提供RevokeUnlockGrant、刪除解鎖紀錄或管理者提前重新鎖定；再次上傳成功不停止截止前合法修改，期程截止仍停止修改。期程調整的操作資格／重開政策仍由Q01另行界定。
 
 管理者代校填寫已由M14禁止；截止前撤回透過Withdraw明確狀態轉移。單檔刪除透過專用核章附件操作，稽核與目前證據狀態同交易，不以通用DELETE刪歷史。M17核定部分成功的批次完成，不包含批次撤回。
 
