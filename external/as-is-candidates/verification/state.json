@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 164,
+  "state_revision": 165,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T10:21:55.738538+00:00",
+  "updated_at": "2026-11-19T10:24:55.278413+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0036",
+    "active_round_id": "WI-06-0037",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "COMPLETE_MINIMAL_HISTORY_AND_SIGNATURE_SCHEMA",
       "target": "WI-06",
-      "description": "實作catalogue與建立表冊入口的既有FORM對應，接續其他建立／更新／清單Repository；正式身份與獨立複核仍待驗收。"
+      "description": "落實FORM必要增強（客戶端資源ID、期別排序及時間／歷史快照）與migration，保留舊主鍵與UK，再實作建立交易；不新增純ID表。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2357,7 +2357,15 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0036/build.log",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0036/sql.log",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0036/analyzer.log",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0036/analyzer-scope.csproj"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0036/analyzer-scope.csproj",
+          "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedConfigurationCatalog.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCatalogTests.cs",
+          "src/verification/tools/run_consolidated_sql_tests.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0037/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0037/build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0037/sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0037/analyzer.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0037/analyzer-scope.csproj"
         ],
         "review_refs": []
       },
@@ -2412,7 +2420,8 @@
         "WI-06-0033",
         "WI-06-0034",
         "WI-06-0035",
-        "WI-06-0036"
+        "WI-06-0036",
+        "WI-06-0037"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -48349,8 +48358,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0036/analyzer-scope.csproj",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "85c070d8db0b85833d88a2906ee5054448f3b3c9",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -48392,12 +48401,145 @@
         "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
       ],
       "next_action": "實作catalogue與建立表冊入口的既有FORM對應，接續其他建立／更新／清單Repository；正式身份與獨立複核仍待驗收。"
+    },
+    {
+      "round_id": "WI-06-0037",
+      "kind": "LEGACY_CONFIGURATION_CATALOG",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T10:24:55.278413+00:00",
+      "finished_at": "2026-11-19T10:24:55.278413+00:00",
+      "start_head": "85c070d8db0b85833d88a2906ee5054448f3b3c9",
+      "work_outcome": "COMPLETED",
+      "summary": "實作既有期程／表冊目錄adapter與資格快照，驗合格及不可選來源；辨識Create資源ID及排序的FORM欄位缺口。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0036"
+        ],
+        "evidence_refs": [
+          "src/verification/src/IP.Verification.Application/Catalog/ConfigurationCatalog.cs",
+          "slnOpenInfo/Areas/Backend/Controllers/Verification/QaOpenDataStatFormController.cs"
+        ],
+        "allowed_actions": [
+          "固定隔離目錄adapter與合成資料驗證"
+        ],
+        "blocked_actions": [
+          "現行庫寫入",
+          "宣稱建立HTTP已接線",
+          "未遷移其他入口前切換全域DI"
+        ]
+      },
+      "verification": [
+        {
+          "id": "prior-commit-spec-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "solution-build",
+          "status": "PASS"
+        },
+        {
+          "id": "eligible-current-catalog",
+          "status": "PASS"
+        },
+        {
+          "id": "unselectable-catalog",
+          "status": "PASS"
+        },
+        {
+          "id": "consolidated-regression-cleanup-schema-restored",
+          "status": "PASS"
+        },
+        {
+          "id": "changed-scope-csr-ctr",
+          "status": "PASS"
+        },
+        {
+          "id": "legacy-create-http-and-live-identity",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedConfigurationCatalog.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCatalogTests.cs",
+        "src/verification/tools/run_consolidated_sql_tests.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0037/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0037/build.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0037/sql.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0037/analyzer.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0037/analyzer-scope.csproj",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0037",
+        "expected_parent": "85c070d8db0b85833d88a2906ee5054448f3b3c9",
+        "allowed_paths": [
+          "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedConfigurationCatalog.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCatalogTests.cs",
+          "src/verification/tools/run_consolidated_sql_tests.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0037/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0037/build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0037/sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0037/analyzer.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0037/analyzer-scope.csproj",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "artifact_hashes": [
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedConfigurationCatalog.cs",
+          "sha256": "5a9ca9e4961ab308053bf73750828e437f1b783f1e343ae0ce0605bffec60cf9"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCatalogTests.cs",
+          "sha256": "46bea1020e3fef97e08a1983eb6ae7f44f87d677ecdf3c3442445ab5d01fc430"
+        },
+        {
+          "path": "src/verification/tools/run_consolidated_sql_tests.py",
+          "sha256": "acc7f227864fe2d54ff391c31ad705a1a1f5c7dbaa7ef46583fee99bc5ff168d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0037/README.md",
+          "sha256": "16162b69aa16c6e9e2aa40ab64ce1e776c456d2429f96f576f92ce3f1c34a606"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0037/build.log",
+          "sha256": "b13b4ddf383b1d21f6fe9c8a6fee1d4bd98fd57e6d3f0be86776d114695596ac"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0037/sql.log",
+          "sha256": "235e586a2e63136e9685576dd00c3704cd0ce2ea59a01f166b35019a139f9ed9"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0037/analyzer.log",
+          "sha256": "d6c0a38f6d083a8d455934a69a10979baa77cdae45a2f3d7d836c49b5fe7c146"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0037/analyzer-scope.csproj",
+          "sha256": "710ff5386fd8b034fb652e00d302a8980bca10f027bd9477f8fe3b02efc061aa"
+        }
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "將所有新API FORM mutation接到既有serial加1與rowversion並行更新規則，驗HTTP與稽核/冪等",
+        "回報歷史、核章檔墓碑、稽核與冪等的舊表增強schema及帶資料升版/回退",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "去除v5原型FK與純ID Binding，接現行HTTP Repository",
+        "RESULT_LOG append-only權限、舊清理影響及serial分配驗證",
+        "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
+      ],
+      "next_action": "落實FORM必要增強（客戶端資源ID、期別排序及時間／歷史快照）與migration，保留舊主鍵與UK，再實作建立交易；不新增純ID表。"
     }
   ],
   "last_verified_commit": {
-    "sha": "1830eab0c08629e3e9620e15fdf3ce4e505bf71b",
+    "sha": "85c070d8db0b85833d88a2906ee5054448f3b3c9",
     "kind": "round",
-    "round_id": "WI-06-0035"
+    "round_id": "WI-06-0036"
   },
   "completion": {
     "goal_complete": false,
