@@ -1,4 +1,5 @@
 using IP.Verification.Application.Authorization;
+using IP.Verification.Application.Catalog;
 using IP.Verification.Application.Persistence;
 using IP.Verification.Contracts;
 
@@ -8,14 +9,15 @@ public enum SchoolApplicabilityChangeOutcome
 {
     Success, InvalidRequest, Denied, AccessUnavailable, RequestIdReused,
     NotFound, VersionConflict, PeriodNotOpen, PeriodClosed,
-    ConfigurationChanged, DataUnavailable, PersistenceUnavailable
+    ConfigurationChanged, SourceExpired, DataUnavailable, SourceUnavailable, PersistenceUnavailable
 }
 
 public sealed record SchoolApplicabilityChangeResponse(SchoolApplicabilityChangeOutcome Outcome,
     SchoolApplicabilityChangeSnapshot? Resource = null);
 
 public sealed class SchoolApplicabilityChangeService(ResourceAuthorizer authorizer,
-    ISchoolApplicabilityChangeRepository repository)
+    ISchoolApplicabilitySource source, ISchoolApplicabilityChangeRepository repository,
+    InitialSchoolAssignmentPolicy sourcePolicy, TimeProvider clock)
 {
     public async Task<SchoolApplicabilityChangeResponse> ChangeAsync(VerificationActor actor,
         ChangeSchoolApplicability? request, CancellationToken cancellationToken = default)
@@ -35,14 +37,56 @@ public sealed class SchoolApplicabilityChangeService(ResourceAuthorizer authoriz
         if (!TryCopy(request, target.Period, out var safeRequest))
             return new(SchoolApplicabilityChangeOutcome.InvalidRequest);
 
+        SchoolApplicabilityChangeResult? replay;
+        try { replay = await repository.FindReplayAsync(access.Actor!, safeRequest!, cancellationToken); }
+        catch (VerificationPersistenceUnavailableException)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            return new(SchoolApplicabilityChangeOutcome.PersistenceUnavailable);
+        }
+        if (replay is not null)
+        {
+            if (request.RequestId is null || replay.Status is not (SchoolApplicabilityChangeStatus.Replayed
+                or SchoolApplicabilityChangeStatus.RequestIdReused))
+                throw new InvalidOperationException("Invalid applicability replay result.");
+            access = await authorizer.AuthorizeAsync(actor,
+                VerificationOperation.ChangeSchoolApplicability, target, cancellationToken);
+            if (access.Status != AccessStatus.Allowed)
+                return new(access.Status == AccessStatus.Unavailable
+                    ? SchoolApplicabilityChangeOutcome.AccessUnavailable : SchoolApplicabilityChangeOutcome.Denied);
+            return Map(replay, safeRequest!);
+        }
+        SchoolApplicabilitySourceSnapshot? raw;
+        try { raw = await source.ReadAsync(target.Name, safeRequest!.DesiredReportConfigs, cancellationToken); }
+        catch (SchoolApplicabilitySourceUnavailableException)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            return new(SchoolApplicabilityChangeOutcome.SourceUnavailable);
+        }
+        cancellationToken.ThrowIfCancellationRequested();
+        var plan = SchoolApplicabilitySourceValidation.CopyValidated(raw, target.Name, safeRequest.DesiredReportConfigs);
+        if (plan is null || !Fresh(plan)) return new(SchoolApplicabilityChangeOutcome.SourceUnavailable);
+        access = await authorizer.AuthorizeAsync(actor,
+            VerificationOperation.ChangeSchoolApplicability, target, cancellationToken);
+        if (access.Status != AccessStatus.Allowed)
+            return new(access.Status == AccessStatus.Unavailable
+                ? SchoolApplicabilityChangeOutcome.AccessUnavailable : SchoolApplicabilityChangeOutcome.Denied);
+        if (!Fresh(plan)) return new(SchoolApplicabilityChangeOutcome.SourceUnavailable);
         SchoolApplicabilityChangeResult result;
-        try { result = await repository.ChangeAsync(access.Actor!, safeRequest!, cancellationToken); }
+        try { result = await repository.ChangeAsync(access.Actor!,
+            new(safeRequest, plan, sourcePolicy.MaximumSourceAge), cancellationToken); }
         catch (VerificationPersistenceUnavailableException)
         {
             cancellationToken.ThrowIfCancellationRequested();
             return new(SchoolApplicabilityChangeOutcome.PersistenceUnavailable);
         }
         return Map(result, safeRequest!);
+    }
+
+    private bool Fresh(SchoolApplicabilitySourceSnapshot snapshot)
+    {
+        var age = clock.GetUtcNow() - snapshot.ObservedAt;
+        return age >= TimeSpan.Zero && age <= sourcePolicy.MaximumSourceAge;
     }
 
     private static bool TryCopy(ChangeSchoolApplicability request, string period,
@@ -86,6 +130,7 @@ public sealed class SchoolApplicabilityChangeService(ResourceAuthorizer authoriz
             SchoolApplicabilityChangeStatus.PeriodNotOpen => SchoolApplicabilityChangeOutcome.PeriodNotOpen,
             SchoolApplicabilityChangeStatus.PeriodClosed => SchoolApplicabilityChangeOutcome.PeriodClosed,
             SchoolApplicabilityChangeStatus.ConfigurationChanged => SchoolApplicabilityChangeOutcome.ConfigurationChanged,
+            SchoolApplicabilityChangeStatus.SourceExpired => SchoolApplicabilityChangeOutcome.SourceExpired,
             SchoolApplicabilityChangeStatus.DataUnavailable => SchoolApplicabilityChangeOutcome.DataUnavailable,
             _ => throw new InvalidOperationException("Unknown applicability change result.")
         });

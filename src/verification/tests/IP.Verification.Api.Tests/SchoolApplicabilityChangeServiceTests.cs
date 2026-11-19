@@ -1,5 +1,6 @@
 using IP.Verification.Application;
 using IP.Verification.Application.Authorization;
+using IP.Verification.Application.Catalog;
 using IP.Verification.Application.Persistence;
 
 namespace IP.Verification.Api.Tests;
@@ -22,11 +23,13 @@ public sealed class SchoolApplicabilityChangeServiceTests
 
         var result = await fixture.Service.ChangeAsync(Actor, request);
         desired.Clear();
+        fixture.Source.Reports.Clear();
 
         Assert.Equal(SchoolApplicabilityChangeOutcome.Success, result.Outcome);
         Assert.Equal(School, fixture.Repository.Request!.SchoolName);
         Assert.Equal([Config], fixture.Repository.Request.DesiredReportConfigs);
         Assert.NotSame(desired, fixture.Repository.Request.DesiredReportConfigs);
+        Assert.Equal("data-revision-1", fixture.Repository.Source!.Reports[0].DataRevision);
         Assert.Equal(1, fixture.Repository.Calls);
     }
 
@@ -72,6 +75,32 @@ public sealed class SchoolApplicabilityChangeServiceTests
         Assert.Equal(1, fixture.Repository.Calls);
     }
 
+    [Fact]
+    public async Task Untrusted_source_binding_cannot_create_a_new_report_check()
+    {
+        var fixture = new Fixture();
+        fixture.Source.InvalidBinding = true;
+
+        var result = await fixture.Service.ChangeAsync(Actor, NewRequest());
+
+        Assert.Equal(SchoolApplicabilityChangeOutcome.SourceUnavailable, result.Outcome);
+        Assert.Equal(0, fixture.Repository.Calls);
+    }
+
+    [Fact]
+    public async Task Committed_retry_is_returned_when_source_is_unavailable()
+    {
+        var fixture = new Fixture();
+        fixture.Repository.Replay = true;
+        fixture.Source.Unavailable = true;
+
+        var result = await fixture.Service.ChangeAsync(Actor, NewRequest());
+
+        Assert.Equal(SchoolApplicabilityChangeOutcome.Success, result.Outcome);
+        Assert.Equal(0, fixture.Source.Calls);
+        Assert.Equal(0, fixture.Repository.Calls);
+    }
+
     private static ChangeSchoolApplicability NewRequest() => new(School, [Config], ETag,
         "期程中調整適用表冊", RequestId);
 
@@ -83,23 +112,53 @@ public sealed class SchoolApplicabilityChangeServiceTests
                 VerificationOperation.ChangeSchoolApplicability, School, true)]
         };
         public RepositoryProbe Repository { get; } = new();
-        public SchoolApplicabilityChangeService Service => new(new(Access), Repository);
+        public SourceProbe Source { get; } = new();
+        public SchoolApplicabilityChangeService Service => new(new(Access), Source, Repository,
+            new InitialSchoolAssignmentPolicy(TimeSpan.FromMinutes(5)), TimeProvider.System);
+    }
+
+    private sealed class SourceProbe : ISchoolApplicabilitySource
+    {
+        public bool InvalidBinding;
+        public bool Unavailable;
+        public int Calls;
+        public List<SchoolApplicabilityReportSource> Reports { get; } = [new(Config,
+            "config-etag", "c1", "data-revision-1")];
+        public Task<SchoolApplicabilitySourceSnapshot?> ReadAsync(string schoolName,
+            IReadOnlyList<string> desiredReportConfigs, CancellationToken cancellationToken)
+        {
+            Calls++;
+            if (Unavailable) throw new SchoolApplicabilitySourceUnavailableException();
+            if (InvalidBinding) Reports[0] = Reports[0] with { DataRevision = "" };
+            return Task.FromResult<SchoolApplicabilitySourceSnapshot?>(new(School,
+                "source-fixture-1", DateTimeOffset.UtcNow, Reports));
+        }
     }
 
     private sealed class RepositoryProbe : ISchoolApplicabilityChangeRepository
     {
         public int Calls;
         public bool Unavailable;
+        public bool Replay;
         public ChangeSchoolApplicability? Request;
+        public SchoolApplicabilitySourceSnapshot? Source;
+
+        public Task<SchoolApplicabilityChangeResult?> FindReplayAsync(VerificationActor actor,
+            ChangeSchoolApplicability request, CancellationToken cancellationToken)
+            => Task.FromResult<SchoolApplicabilityChangeResult?>(Replay
+                ? new(SchoolApplicabilityChangeStatus.Replayed, Snapshot()) : null);
 
         public Task<SchoolApplicabilityChangeResult> ChangeAsync(VerificationActor actor,
-            ChangeSchoolApplicability request, CancellationToken cancellationToken)
+            SchoolApplicabilityChangeWrite write, CancellationToken cancellationToken)
         {
             Calls++;
-            Request = request;
+            Request = write.Request;
+            Source = write.Source;
             if (Unavailable) throw new VerificationPersistenceUnavailableException();
             return Task.FromResult(new SchoolApplicabilityChangeResult(SchoolApplicabilityChangeStatus.Committed,
-                new(School, 2, 2, 1, ETag, new DateTimeOffset(2026, 11, 19, 0, 0, 0, TimeSpan.Zero))));
+                Snapshot()));
         }
+        private static SchoolApplicabilityChangeSnapshot Snapshot()
+            => new(School, 2, 2, 1, ETag, DateTimeOffset.UtcNow);
     }
 }

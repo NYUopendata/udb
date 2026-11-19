@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 110,
+  "state_revision": 111,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T03:43:25.964040+00:00",
+  "updated_at": "2026-11-19T03:50:21.446347+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1090,14 +1090,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-07-0037",
+    "active_round_id": "WI-07-0038",
     "active_work_item_id": "WI-07",
     "next_work_item_id": "WI-07",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "IMPLEMENT_APPLICABILITY_CHANGE_SQL_TRANSACTION",
       "target": "WI-07",
-      "description": "將應用命令接入隔離 SQL 單校交易，驗證集合增減、重新加入待檢、核章失效、歷史與稽核原子性。"
+      "description": "以可信供數快照與既有轉換計畫實作隔離 SQL 單校交易，驗證重新加入待檢、核章失效、歷史、稽核及重送原子性。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2092,7 +2092,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0034.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0035/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0036/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-07-0037/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0037/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0038/README.md"
         ],
         "review_refs": []
       },
@@ -2145,12 +2146,13 @@
         "WI-07-0034",
         "WI-07-0035",
         "WI-07-0036",
-        "WI-07-0037"
+        "WI-07-0037",
+        "WI-07-0038"
       ],
       "completion_round_id": null,
       "last_error": {
-        "category": "APPLICABILITY_CHANGE_TRANSACTION_AND_API_PENDING",
-        "message": "已交付適用集合轉換規則與應用命令、精確授權、儲存庫交易契約；SQL 原子交易、HTTP 入口、正式接合與驗收仍未完成。",
+        "category": "APPLICABILITY_CHANGE_SQL_AND_API_PENDING",
+        "message": "可信供數契約與應用驗證已交付；SQL 原子交易、HTTP 入口、正式供數及身分接合、驗收尚未完成。",
         "blocks_entire_goal": false
       }
     },
@@ -40673,8 +40675,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0037/verification-logs.tar.gz",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "3d93fe0808ace1dd997d9d0988e74d19e94686ae",
+        "reconciliation_status": "MATCHED"
       },
       "deliverable_paths": [
         "src/verification/src/IP.Verification.Application/Authorization/AccessModels.cs",
@@ -40730,12 +40732,155 @@
           "sha256": "ee0505e82df61f60e85fbcacb67dbea719ada20862c302b1f9a6df53ea3c3409"
         }
       ]
+    },
+    {
+      "round_id": "WI-07-0038",
+      "kind": "APPLICABILITY_TRUSTED_SOURCE_BOUNDARY",
+      "work_item_id": "WI-07",
+      "started_at": "2026-11-19T03:50:21.446347+00:00",
+      "finished_at": "2026-11-19T03:50:21.446347+00:00",
+      "start_head": "3d93fe0808ace1dd997d9d0988e74d19e94686ae",
+      "work_outcome": "COMPLETED",
+      "summary": "新增單校適用集合可信供數快照、完整性與時效驗證；重送先查收據並在來源讀取後重新授權，SQL 尚未實作。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06",
+          "WI-07",
+          "WI-11"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/decisions-applicability-changes.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0037/README.md",
+          "src/verification/src/IP.Verification.Infrastructure/Migrations/001-first-stage.sql"
+        ],
+        "allowed_actions": [
+          "可信資料版本來源契約與驗證",
+          "代表情境 RED、API 回歸及 CTR 診斷"
+        ],
+        "blocked_actions": [
+          "正式資料庫寫入",
+          "沒有可信 DataRevision 時新增檢核",
+          "宣稱 SQL 持久化與正式驗收已完成"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "3d93fe0808ace1dd997d9d0988e74d19e94686ae"
+        },
+        {
+          "id": "effective-red",
+          "status": "PASS",
+          "observed_exit_code": 1,
+          "observed_error": "CS0246 trusted source types missing in previous HEAD worktree"
+        },
+        {
+          "id": "api-project-build",
+          "status": "PASS",
+          "count_interpretation": "EXECUTION_SCOPE_ONLY_NOT_QUALITY"
+        },
+        {
+          "id": "focused-source-boundary",
+          "status": "PASS",
+          "count_interpretation": "EXECUTION_SCOPE_ONLY_NOT_QUALITY"
+        },
+        {
+          "id": "full-api-regression",
+          "status": "PASS",
+          "count_interpretation": "EXECUTION_SCOPE_ONLY_NOT_QUALITY"
+        },
+        {
+          "id": "ctr-new-test-file",
+          "status": "PASS",
+          "diagnostics": 0
+        },
+        {
+          "id": "ctr-project-build",
+          "status": "FAIL",
+          "remaining": 31,
+          "classification": "PRE_EXISTING_CTR002_CTR005_DIAGNOSTICS"
+        },
+        {
+          "id": "sql-transaction-and-http",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "formal-business-acceptance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-07-0038",
+        "expected_parent": "3d93fe0808ace1dd997d9d0988e74d19e94686ae",
+        "allowed_paths": [
+          "src/verification/src/IP.Verification.Application/Catalog/SchoolApplicabilitySource.cs",
+          "src/verification/src/IP.Verification.Application/Persistence/SchoolApplicabilityChange.cs",
+          "src/verification/src/IP.Verification.Application/SchoolApplicabilityChangeService.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/SchoolApplicabilityChangeServiceTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0038/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0038/verification-logs.tar.gz",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "src/verification/src/IP.Verification.Application/Catalog/SchoolApplicabilitySource.cs",
+        "src/verification/src/IP.Verification.Application/Persistence/SchoolApplicabilityChange.cs",
+        "src/verification/src/IP.Verification.Application/SchoolApplicabilityChangeService.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/SchoolApplicabilityChangeServiceTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-07-0038/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-07-0038/verification-logs.tar.gz",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "重新加入表冊列未開始；正式資料庫唯讀；測試數量不作為品質指標。",
+      "work_finished_at": "2026-11-19T03:50:21.446347+00:00",
+      "remaining_work": [
+        "隔離 SQL 單校交易、重送、並行核章與稽核",
+        "HTTP 管理命令及正式資料來源／身分接合",
+        "WI-07 正式驗收與獨立複核"
+      ],
+      "next_action": "以可信供數快照與既有轉換計畫實作隔離 SQL 單校交易，驗證重新加入待檢、核章失效、歷史、稽核及重送原子性。",
+      "artifact_hashes": [
+        {
+          "path": "src/verification/src/IP.Verification.Application/Catalog/SchoolApplicabilitySource.cs",
+          "sha256": "c7ec1109778e6b7a53a98e85b5f59bf4e08e664bb5663ba284bd9d3eeedf6554"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/Persistence/SchoolApplicabilityChange.cs",
+          "sha256": "6394cf8ae591ea9029a4938198d1b8750f6ac1833047cc364eb8081ab2aa46dd"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/SchoolApplicabilityChangeService.cs",
+          "sha256": "d2ebb5824306ad0cafab5d0bf201ad63d5313266092fa07c36a76256fce533a1"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/SchoolApplicabilityChangeServiceTests.cs",
+          "sha256": "8726a2b0c71f9bc1781298352bf797cc7c09417565950971e5c70e1e69640666"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-07-0038/README.md",
+          "sha256": "f6116200c9f3893dd0b2e9bd480a26080bdf43db269787b5b45dc8295616b97d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-07-0038/verification-logs.tar.gz",
+          "sha256": "d0cd9cea8577ab9d48209ba44a12210dc60462c9084ae4b4336e087578567f52"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "3447b0fd66f47991a0418edecf83573a6f6b43e7",
+    "sha": "3d93fe0808ace1dd997d9d0988e74d19e94686ae",
     "kind": "round",
-    "round_id": "WI-07-0036"
+    "round_id": "WI-07-0037"
   },
   "completion": {
     "goal_complete": false,
