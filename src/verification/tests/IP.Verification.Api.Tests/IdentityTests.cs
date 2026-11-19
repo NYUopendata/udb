@@ -27,8 +27,8 @@ public sealed class IdentityTests
         var token = factory.Token();
         client.DefaultRequestHeaders.Authorization = new("Bearer", token);
         using var response = await client.GetAsync("/__test/identity");
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.Equal(IdentityTestFactory.Subject, json.RootElement.GetProperty("subject").GetString());
         Assert.Equal("legacy-user-1", json.RootElement.GetProperty("userKey").GetString());
         Assert.Equal(1, factory.SessionCalls);
@@ -100,9 +100,9 @@ public sealed class IdentityTests
         using var client = factory.CreateClient();
         client.DefaultRequestHeaders.Authorization = new("Bearer", factory.Token());
         using var first = await client.GetAsync("/__test/identity");
-        Assert.Equal(HttpStatusCode.OK, first.StatusCode);
         factory.SessionReply = 401;
         using var second = await client.GetAsync("/__test/identity");
+        Assert.Equal(HttpStatusCode.OK, first.StatusCode);
         Assert.Equal(HttpStatusCode.Unauthorized, second.StatusCode);
         Assert.Equal(2, factory.SessionCalls);
     }
@@ -152,11 +152,17 @@ public sealed class IdentityTests
         await using var factory = new IdentityTestFactory(stubSession: false);
         using var client = factory.CreateClient();
         var handler = factory.Services.GetRequiredService<IHttpMessageHandlerFactory>().CreateHandler("IdentitySession");
-        while (handler is DelegatingHandler delegating) handler = delegating.InnerHandler!;
-        var primary = Assert.IsType<HttpClientHandler>(handler);
+        var primary = PrimaryHandler(handler);
         Assert.False(primary.AllowAutoRedirect);
         Assert.False(primary.UseCookies);
     }
+
+    private static HttpClientHandler PrimaryHandler(HttpMessageHandler handler) => handler switch
+    {
+        HttpClientHandler primary => primary,
+        DelegatingHandler { InnerHandler: { } inner } => PrimaryHandler(inner),
+        _ => throw new InvalidOperationException("IdentitySession has no expected primary HTTP handler.")
+    };
 
     private static async Task AssertError(HttpResponseMessage response, int code, string status, string token)
     {

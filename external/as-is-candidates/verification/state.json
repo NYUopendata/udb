@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 126,
+  "state_revision": 127,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T06:17:04.001983+00:00",
+  "updated_at": "2026-11-19T06:20:35.531262+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1198,14 +1198,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-18-0020",
+    "active_round_id": "WI-18-0021",
     "active_work_item_id": "WI-18",
     "next_work_item_id": "WI-18",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "CONTINUE_API_ACCEPTANCE_PREPARATION",
       "target": "WI-18",
-      "description": "挑選剩餘高風險CTR診斷並保留原始碼；並等待第二階段及催辦政策回覆以推進產品API。"
+      "description": "處理剩餘高風險CTR診斷；收到Second粒度及催辦政策後恢復對應產品API實作。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2817,7 +2817,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0017/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0018/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0019/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-18-0020/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0020/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0021/README.md"
         ],
         "review_refs": []
       },
@@ -2854,12 +2855,13 @@
         "WI-18-0017",
         "WI-18-0018",
         "WI-18-0019",
-        "WI-18-0020"
+        "WI-18-0020",
+        "WI-18-0021"
       ],
       "completion_round_id": null,
       "last_error": {
         "category": "FORMAL_DEPENDENCIES_AND_ANALYZER_GATE_PENDING",
-        "message": "批次執行目標測試CTR診斷歸零；其他API測試診斷、正式依賴入口、X09及獨立複核仍未完成。",
+        "message": "Identity目標測試CTR診斷歸零；其他API測試診斷、正式IdentityServer、X09及獨立複核仍未完成。",
         "blocks_entire_goal": false
       }
     },
@@ -43280,8 +43282,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0020/README.md",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "0e51d8083caeffcc0fc5f9d7a6f2c9d8f2fdf464",
+        "reconciliation_status": "VERIFIED_PARENT_TRAILER_PATHS"
       },
       "deliverable_paths": [
         "src/verification/tests/IP.Verification.Api.Tests/BatchExecutionServiceTests.cs",
@@ -43316,12 +43318,139 @@
           "sha256": "a68585a66da5425cb485b55ed101987423919be0ec630b7a02cebfc637facc59"
         }
       ]
+    },
+    {
+      "round_id": "WI-18-0021",
+      "kind": "IDENTITY_TEST_SCENARIO_REVIEW",
+      "work_item_id": "WI-18",
+      "started_at": "2026-11-19T06:20:35.531262+00:00",
+      "finished_at": "2026-11-19T06:20:35.531262+00:00",
+      "start_head": "0e51d8083caeffcc0fc5f9d7a6f2c9d8f2fdf464",
+      "work_outcome": "COMPLETED",
+      "summary": "封存身分測試完整原碼，保留簽章與session、撤銷即時性、傳輸handler安全判準；目標檔CTR002/CTR005歸零，整體analyzer gate仍未通過。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-05",
+          "WI-18"
+        ],
+        "evidence_refs": [
+          "src/verification/contracts/identity.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0020/README.md"
+        ],
+        "allowed_actions": [
+          "整理合成Identity入口代表測試並以研究analyzer檢查"
+        ],
+        "blocked_actions": [
+          "以合成session宣稱正式IdentityServer接合",
+          "以目標檔零診斷稱整體analyzer通過",
+          "以測試數量評價品質"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "0e51d8083caeffcc0fc5f9d7a6f2c9d8f2fdf464"
+        },
+        {
+          "id": "specification-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "original-test-source-preserved",
+          "status": "PASS"
+        },
+        {
+          "id": "focused-identity-scenarios",
+          "status": "PASS",
+          "scope": "signed JWT, session revocation, handler redirects/cookies"
+        },
+        {
+          "id": "normal-solution-build",
+          "status": "PASS",
+          "scope": "zero warnings/errors"
+        },
+        {
+          "id": "api-project-regression-polling",
+          "status": "PASS",
+          "scope": "synthetic dependencies"
+        },
+        {
+          "id": "target-file-ctr-scan",
+          "status": "PASS",
+          "diagnostics": 0,
+          "scope": "IdentityTests.cs only"
+        },
+        {
+          "id": "whole-api-test-project-ctr-scan",
+          "status": "FAIL",
+          "reason": "25 distinct other diagnostic locations remain; exit 1"
+        },
+        {
+          "id": "formal-identityserver-and-resource-authority",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI18-FORMAL-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-18-0021",
+        "expected_parent": "0e51d8083caeffcc0fc5f9d7a6f2c9d8f2fdf464",
+        "allowed_paths": [
+          "src/verification/tests/IP.Verification.Api.Tests/IdentityTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0021/IdentityTests.before.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0021/ctr-scan-log.tar.gz",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0021/README.md",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "src/verification/tests/IP.Verification.Api.Tests/IdentityTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0021/IdentityTests.before.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0021/ctr-scan-log.tar.gz",
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0021/README.md",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "IdentityServer沿用；測試原碼須完整保留，依情境驗關鍵結果；測試數量不可作品質指標。",
+      "remaining_work": [
+        "正式IdentityServer issuer/audience/session、能力與資源映射接合",
+        "其他CTR診斷及正式analyzer gate",
+        "完整AC/E及X09驗收、獨立複核"
+      ],
+      "next_action": "處理剩餘高風險CTR診斷；收到Second粒度及催辦政策後恢復對應產品API實作。",
+      "artifact_hashes": [
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/IdentityTests.cs",
+          "sha256": "30705ea40a188f8cbf3fd41a13db8b46ff6abbf7b9b3d613a88272c678641992"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0021/IdentityTests.before.cs.txt",
+          "sha256": "5edd42c64f36a35ca72242f96c20776d2961ff87cf20b67366dec4a238ab4401"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0021/ctr-scan-log.tar.gz",
+          "sha256": "24e3fe6fa5829287936ed33ae7e69496176d02f183671cc408ef14af6d9bc64a"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0021/README.md",
+          "sha256": "cebe4e3c26807a1a7dc5cd3c443acc68afdbad2162490b4afd8efea768ad17b3"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "fb64a276f21a235543e0e5c5b74eb3711e49323c",
+    "sha": "0e51d8083caeffcc0fc5f9d7a6f2c9d8f2fdf464",
     "kind": "round",
-    "round_id": "WI-14-0004"
+    "round_id": "WI-18-0020"
   },
   "completion": {
     "goal_complete": false,
