@@ -1,0 +1,36 @@
+{
+  "before": {
+    "status": "PASS",
+    "database": "VerificationLegacyConsolidated",
+    "version": 1,
+    "tables": 31,
+    "foreign_keys": 0,
+    "schema_sha256": "91fd6674d80064f1ba5b14ce1e28534b963d4cf9245695e423af86959d8f6a75",
+    "live_database": "NOT_ACCESSED",
+    "http_acceptance": "NOT_RUN"
+  },
+  "after": {
+    "status": "PASS",
+    "database": "VerificationLegacyConsolidated",
+    "version": 1,
+    "tables": 31,
+    "foreign_keys": 0,
+    "schema_sha256": "38d0d677e1e0fa7cebe7fe17f4bf0875d6a6086a667ea8aee6d7b9686d457e8e",
+    "live_database": "NOT_ACCESSED",
+    "http_acceptance": "NOT_RUN"
+  },
+  "apply": {
+    "status": "APPLIED",
+    "feature": "form-create-audit-1",
+    "live_database": "NOT_ACCESSED"
+  },
+  "reapply": {
+    "status": "ALREADY_APPLIED",
+    "feature": "form-create-audit-1"
+  },
+  "prior_constraint_rejects_create": "PASS",
+  "failed_upgrade_rollback": "PASS",
+  "create_snapshot_optional_request": "PASS",
+  "incomplete_update_rejected": "PASS",
+  "fixture_transactions_rolled_back": true
+}
