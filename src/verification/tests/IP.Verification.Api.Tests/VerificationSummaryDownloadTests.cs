@@ -148,7 +148,7 @@ public sealed class VerificationSummaryDownloadTests
         }
         public Task<bool> IsCurrentAsync(VerificationSummaryView summary, string contentVersion, CancellationToken ct)
         {
-            ct.ThrowIfCancellationRequested(); Assert.Equal(Seen, summary); Assert.Equal("layout-labels-order-v1", contentVersion);
+            ct.ThrowIfCancellationRequested(); Assert.Same(Seen, summary); Assert.Equal("layout-labels-order-v1", contentVersion);
             DuringValidation?.Invoke(); if (Fail && FailureAtValidation) throw new VerificationSummaryDocumentUnavailableException();
             return Task.FromResult(Current);
         }
