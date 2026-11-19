@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-19-0001",
+  "recorded_at": "2026-11-19T00:10:20.895567+00:00",
+  "evidence_level": "WI19_ACCEPTANCE_SPEC_CORRECTION_NOT_UI_IMPLEMENTATION",
+  "source_hashes": [
+    {
+      "path": "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+      "sha256": "98ccc5a4aee5d6b19cc8bc90af2b6712546047dcaf8bc7f0de557c1bb8ca505f"
+    }
+  ],
+  "specification_updates": [
+    {
+      "path": "external/as-is-candidates/verification/work-items/items.json",
+      "previous_sha256": "2817474fa648f2bce370913829ada623047986a23267de9bc30e089b5d145f7f",
+      "sha256": "a1593aca892ffd4de28d06756f97ab49bd1394bbf7594b005f9ec818d9449e4d"
+    },
+    {
+      "path": "external/as-is-candidates/verification/work-items/work-items.md",
+      "previous_sha256": "b5576fbe4800f4650f8293c56fb8e4a6ae02deb35ff61acd84658f5194c713b0",
+      "sha256": "d554cc09f456a4cb8bee0cba12195f0b7cf925f03b505e3408fb6bff7172e5f5"
+    },
+    {
+      "path": "external/as-is-candidates/verification/review/06-ui-and-progress.md",
+      "previous_sha256": "eb451d53a60a0e26d8d75cb03cd704d04da5ee39063802627a528939863504a6",
+      "sha256": "4b34874c91a8ffd980ab9ffb996abd0e9c5c40f43531729d21cf44b7e45c0ca0"
+    }
+  ],
+  "delivered": [
+    "修正 WI-19-A02 上傳即鎖定／無修改入口的過時判準，改為上傳即綠且截止前保留合法修改、撤回、重傳及單檔刪除入口",
+    "更新 WI-19 失敗條件與 UI 對照用語，避免只因曾上傳而隱藏操作",
+    "保留 23 個 WI、45 個情境 ID 與所有依賴；將三份規格舊／新雜湊及裁定來源記入 state change_history"
+  ],
+  "verification": {
+    "previous_commit_reconciliation": "PASS_f1a0704ce3319c8bb5c051045e89b2fd32289773",
+    "plan_consistency": {
+      "status": "PASS",
+      "work_items": 23,
+      "scenario_ids": 45,
+      "wi19_a02_parity": true
+    },
+    "general_solution_build": {
+      "command": "dotnet build src/verification/Verification.slnx --nologo -v:q",
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0
+    },
+    "full_general_regression": {
+      "command": "dotnet test src/verification/Verification.slnx --no-restore --logger 'console;verbosity=quiet'",
+      "status": "PASS",
+      "passed": 1844,
+      "failed": 0
+    },
+    "browser_ui_acceptance": "NOT_RUN",
+    "independent_review": "NOT_RUN"
+  },
+  "limits": [
+    "只修正規格，尚未建立學校 UI，也未從瀏覽器驗證 WI-19-A02。",
+    "WI-18 API 放行及校方代表驗收仍缺，WI-19 不能結案。"
+  ],
+  "current_database_accessed": false,
+  "container_database_accessed": false,
+  "push_performed": false
+}

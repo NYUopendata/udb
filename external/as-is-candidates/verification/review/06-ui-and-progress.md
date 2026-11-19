@@ -7,7 +7,7 @@ status: candidate / pending-review（設計）；M18–M20 為本輪使用者確
 | ID | 使用者需求與已確認範圍 |
 |---|---|
 | M18 | 報表即時呈現所有學校填表狀況；綠色全部完成、黃色進行中、紅色未開始（進度為 0）。另經確認：第一階段全部表冊已檢核但尚未上傳核章檔仍為黃色，上傳成功才轉綠 |
-| M19 | 可以建立該期第一階段、第二階段表冊；功能包含檢核、正確無誤（快速檢核）、列印核章表、完成檢核（多選多筆）、作業完成；各功能仍受既有階段、角色、期程及鎖定規則限制 |
+| M19 | 可以建立該期第一階段、第二階段表冊；功能包含檢核、正確無誤（快速檢核）、列印核章表、完成檢核（多選多筆）、作業完成；各功能仍受既有階段、角色、期程及目前有效核章規則限制 |
 | M20 | UI 參考 legacy 的畫面與操作；保留可辨識的工作流程及用語，不照搬已知計數、授權、硬編碼或資料寫入缺陷 |
 
 M18 補充原文：「黃色；核章上傳完成才轉綠（沿用 legacy 口徑）」。M19 不是開放學校進行第二階段檢核，也不是在核章上傳後增加一次學校確認完成；M15 與 M06 仍適用。
@@ -63,7 +63,7 @@ M18 補充原文：「黃色；核章上傳完成才轉綠（沿用 legacy 口�
 | 證據 | 舊畫面／行為 | 遷移採用與差異 |
 |---|---|---|
 | UI-L01 | [_QaOpenDataCurrentStatusList.cshtml](/home/cys/core/projects/udb/slnOpenInfo/Areas/Backend/Views/Verification/QaOpenDataCurrentStatus/_QaOpenDataCurrentStatusList.cshtml:58) 顯示年度、學校、完成／未完成數、催辦數、HAVE_FILE、STATUS；以 STATUS=Y 且 HAVE_FILE=Y 顯示 success，缺檔為 warning，其餘 danger | 採用進度清單及「全檢核＋核章才綠」概念；修正舊部分已檢核仍可能為紅的邏輯，依 M18 以黃色顯示進行中；增加明確期別及資料新鮮度 |
-| UI-L02 | [_QaOpenDataStatFormList.cshtml](/home/cys/core/projects/udb/slnOpenInfo/Areas/Backend/Views/Verification/QaOpenDataStatForm/_QaOpenDataStatFormList.cshtml:19) 有全選、逐列勾選、第一／第二階段、表冊、狀態、備註與來源聯絡人；工具列有「檢核完成」、預覽及管理角色的「作業完成」 | 參考列表及工具列操作；已完成列的勾選策略須配合撤回、重驗、鎖定；不照搬硬編碼表冊排除與角色字串 |
+| UI-L02 | [_QaOpenDataStatFormList.cshtml](/home/cys/core/projects/udb/slnOpenInfo/Areas/Backend/Views/Verification/QaOpenDataStatForm/_QaOpenDataStatFormList.cshtml:19) 有全選、逐列勾選、第一／第二階段、表冊、狀態、備註與來源聯絡人；工具列有「檢核完成」、預覽及管理角色的「作業完成」 | 參考列表及工具列操作；已完成列的勾選策略須配合撤回、重驗、截止期程與目前有效核章；不照搬硬編碼表冊排除與角色字串 |
 | UI-L03 | [QaOpenDataStatFormAddNew.cshtml](/home/cys/core/projects/udb/slnOpenInfo/Areas/Backend/Views/Verification/QaOpenDataStatForm/QaOpenDataStatFormAddNew.cshtml:26) 選取 PERIOD_KEY、FORM_KEY、SECTION、CHECK_STATUS | 對應本期表冊作業建立；管理設定狀態與學校完成結果分開，拒絕建立即代校完成 |
 | UI-L04 | [QaOpenDataStatFormEdit.cshtml](/home/cys/core/projects/udb/slnOpenInfo/Areas/Backend/Views/Verification/QaOpenDataStatForm/QaOpenDataStatFormEdit.cshtml:28) 有「填寫檢核結果」及「明細資料」，含報表資料與統計說明 | 採用檢核與明細可切換的資訊架構；報表介接依已授權版本，不搬任意 Controller／URL 轉送 |
 | UI-L05 | Result 清單與新增畫面提供「填寫錯誤原因」、既有備註及操作人，新增 ERROR_ID 固定為「已檢核」 | 舊已檢核與備註保留；新 UI 明示「正確無誤（快速檢核）」入口。此已讀 Qa 畫面未發現該字樣的有效按鈕，不冒稱已找到可照搬的快速按鈕 |

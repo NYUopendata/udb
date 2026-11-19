@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 81,
+  "state_revision": 82,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T00:05:10.539305+00:00",
+  "updated_at": "2026-11-19T00:10:20.895567+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -17,11 +17,11 @@
     "inputs": [
       {
         "path": "external/as-is-candidates/verification/work-items/items.json",
-        "sha256": "2817474fa648f2bce370913829ada623047986a23267de9bc30e089b5d145f7f"
+        "sha256": "a1593aca892ffd4de28d06756f97ab49bd1394bbf7594b005f9ec818d9449e4d"
       },
       {
         "path": "external/as-is-candidates/verification/work-items/work-items.md",
-        "sha256": "b5576fbe4800f4650f8293c56fb8e4a6ae02deb35ff61acd84658f5194c713b0"
+        "sha256": "d554cc09f456a4cb8bee0cba12195f0b7cf925f03b505e3408fb6bff7172e5f5"
       },
       {
         "path": "external/as-is-candidates/verification/work-items/goal-runbook.md",
@@ -45,7 +45,7 @@
       },
       {
         "path": "external/as-is-candidates/verification/review/06-ui-and-progress.md",
-        "sha256": "eb451d53a60a0e26d8d75cb03cd704d04da5ee39063802627a528939863504a6"
+        "sha256": "4b34874c91a8ffd980ab9ffb996abd0e9c5c40f43531729d21cf44b7e45c0ca0"
       },
       {
         "path": "external/as-is-candidates/verification/review/decisions-signature-upload.md",
@@ -898,6 +898,57 @@
           "WI-11",
           "WI-18"
         ]
+      },
+      {
+        "round_id": "WI-19-0001",
+        "recorded_at": "2026-11-19T00:10:20.895567+00:00",
+        "path": "external/as-is-candidates/verification/work-items/items.json",
+        "previous_sha256": "2817474fa648f2bce370913829ada623047986a23267de9bc30e089b5d145f7f",
+        "sha256": "a1593aca892ffd4de28d06756f97ab49bd1394bbf7594b005f9ec818d9449e4d",
+        "user_statement": "截止前可多次重傳、可修改或撤回；修改後現有核章立即失效；可刪單檔。",
+        "reason": "修正 WI-19-A02 與最新核章裁定衝突的上傳即鎖定判準；既有 M/BR/AC 裁定未變。",
+        "impact": "WI-19 學校 UI 上傳後操作與進度驗收，WI-18／21 整合判準；23 WI、45 情境 ID、依賴與範圍不變。",
+        "affected_items": [
+          "WI-11",
+          "WI-13",
+          "WI-18",
+          "WI-19",
+          "WI-21"
+        ]
+      },
+      {
+        "round_id": "WI-19-0001",
+        "recorded_at": "2026-11-19T00:10:20.895567+00:00",
+        "path": "external/as-is-candidates/verification/work-items/work-items.md",
+        "previous_sha256": "b5576fbe4800f4650f8293c56fb8e4a6ae02deb35ff61acd84658f5194c713b0",
+        "sha256": "d554cc09f456a4cb8bee0cba12195f0b7cf925f03b505e3408fb6bff7172e5f5",
+        "user_statement": "截止前可多次重傳、可修改或撤回；修改後現有核章立即失效；可刪單檔。",
+        "reason": "修正 WI-19-A02 與最新核章裁定衝突的上傳即鎖定判準；既有 M/BR/AC 裁定未變。",
+        "impact": "WI-19 學校 UI 上傳後操作與進度驗收，WI-18／21 整合判準；23 WI、45 情境 ID、依賴與範圍不變。",
+        "affected_items": [
+          "WI-11",
+          "WI-13",
+          "WI-18",
+          "WI-19",
+          "WI-21"
+        ]
+      },
+      {
+        "round_id": "WI-19-0001",
+        "recorded_at": "2026-11-19T00:10:20.895567+00:00",
+        "path": "external/as-is-candidates/verification/review/06-ui-and-progress.md",
+        "previous_sha256": "eb451d53a60a0e26d8d75cb03cd704d04da5ee39063802627a528939863504a6",
+        "sha256": "4b34874c91a8ffd980ab9ffb996abd0e9c5c40f43531729d21cf44b7e45c0ca0",
+        "user_statement": "截止前可多次重傳、可修改或撤回；修改後現有核章立即失效；可刪單檔。",
+        "reason": "修正 WI-19-A02 與最新核章裁定衝突的上傳即鎖定判準；既有 M/BR/AC 裁定未變。",
+        "impact": "WI-19 學校 UI 上傳後操作與進度驗收，WI-18／21 整合判準；23 WI、45 情境 ID、依賴與範圍不變。",
+        "affected_items": [
+          "WI-11",
+          "WI-13",
+          "WI-18",
+          "WI-19",
+          "WI-21"
+        ]
       }
     ]
   },
@@ -978,14 +1029,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-08-0012",
-    "active_work_item_id": "WI-08",
+    "active_round_id": "WI-19-0001",
+    "active_work_item_id": "WI-19",
     "next_work_item_id": "WI-07",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "RETURN_TO_API_GAP_AUDIT",
-      "target": "WI-07/WI-08/WI-13",
-      "description": "檢查 WI-07／WI-08 現有 API 與已確認需求的具體缺口；WI-13 CreateSourceChange 需可信來源 Q02/X03，不能開公共入口。"
+      "kind": "CORRECT_WI13_STALE_CONTRACT",
+      "target": "WI-13",
+      "description": "修正 WI-13 來源異動後「只可修改異動表冊／重新上傳即鎖定」的過時契約與測試名稱，補證明未異動表冊保留結果但可由學校自行修改。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2497,20 +2548,37 @@
     },
     {
       "id": "WI-19",
-      "execution_status": "NOT_STARTED",
+      "execution_status": "IN_PROGRESS",
       "acceptance": {
-        "status": "NOT_RUN",
-        "evidence_refs": [],
+        "status": "PARTIAL",
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-19-0001.json"
+        ],
         "review_refs": []
       },
       "entry_gates": {
-        "status": "NOT_ASSESSED",
-        "source_refs": [],
-        "evidence_refs": []
+        "status": "AVAILABLE_SUBDELIVERABLE_ONLY",
+        "source_refs": [
+          "WI-18",
+          "M18",
+          "M19",
+          "M20"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-19-0001.json"
+        ],
+        "scope": "已確認規則的驗收來源可修正；產品 UI 接合與正式驗收仍須 WI-18 放行。"
       },
-      "round_ids": [],
+      "round_ids": [
+        "WI-19-0001"
+      ],
       "completion_round_id": null,
-      "last_error": null
+      "last_error": {
+        "category": "API_RELEASE_AND_UI_ACCEPTANCE_PENDING",
+        "message": "WI-19-A02 規格已更正；沒有學校 UI 或瀏覽器驗收，API 尚未放行。",
+        "blocks_entire_goal": false
+      }
     },
     {
       "id": "WI-20",
@@ -36156,8 +36224,8 @@
           "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-08-0012/ReportCheckCommandTests.before-scenarios.cs.txt",
           "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandTests.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "f1a0704ce3319c8bb5c051045e89b2fd32289773",
+        "reconciliation_status": "MATCHED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/implementation-evidence/WI-08-0012.json",
@@ -36192,12 +36260,122 @@
           "sha256": "cdc86640193f339e976b4fad83bcf86cf29b7ca0b615a5347e220be587a5366f"
         }
       ]
+    },
+    {
+      "round_id": "WI-19-0001",
+      "kind": "SPECIFICATION_CORRECTION",
+      "work_item_id": "WI-19",
+      "started_at": "2026-11-19T00:10:20.895567+00:00",
+      "finished_at": "2026-11-19T00:10:20.895567+00:00",
+      "start_head": "f1a0704ce3319c8bb5c051045e89b2fd32289773",
+      "work_outcome": "COMPLETED",
+      "summary": "更正 WI-19-A02 上傳後錯誤鎖定判準；保留截止前合法操作並同步三份規格與來源雜湊，未實作 UI。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-11",
+          "WI-18"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0016.json"
+        ],
+        "allowed_actions": [
+          "修正已核定業務的 UI 驗收來源"
+        ],
+        "blocked_actions": [
+          "UI 正式 API 接合",
+          "瀏覽器與校方代表驗收",
+          "WI-19 結案"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "f1a0704ce3319c8bb5c051045e89b2fd32289773"
+        },
+        {
+          "id": "plan-consistency",
+          "status": "PASS",
+          "work_items": 23,
+          "scenario_ids": 45
+        },
+        {
+          "id": "general-build",
+          "status": "PASS",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "id": "full-general",
+          "status": "PASS",
+          "passed": 1844
+        },
+        {
+          "id": "browser-ui-acceptance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI18-FORMAL-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-19-0001",
+        "expected_parent": "f1a0704ce3319c8bb5c051045e89b2fd32289773",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-19-0001.json",
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/work-items/items.json",
+          "external/as-is-candidates/verification/work-items/work-items.md",
+          "external/as-is-candidates/verification/review/06-ui-and-progress.md"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-19-0001.json",
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/work-items/items.json",
+        "external/as-is-candidates/verification/work-items/work-items.md",
+        "external/as-is-candidates/verification/review/06-ui-and-progress.md"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "截止前可重傳、刪單檔、修改或撤回；修改後核章立即失效，不因上傳鎖定。",
+      "work_finished_at": "2026-11-19T00:10:20.895567+00:00",
+      "remaining_work": [
+        "WI-18 API 放行與正式同等入口",
+        "學校 UI 所有畫面與操作、瀏覽器錄證、校方代表與獨立複核"
+      ],
+      "next_action": "修正 WI-13 來源異動後「只可修改異動表冊／重新上傳即鎖定」的過時契約與測試名稱，補證明未異動表冊保留結果但可由學校自行修改。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-19-0001.json",
+          "sha256": "88c8caef9db247fb82425343b94c68e51e084cde9b56ba13258d2e294aea6b54"
+        },
+        {
+          "path": "external/as-is-candidates/verification/work-items/items.json",
+          "sha256": "a1593aca892ffd4de28d06756f97ab49bd1394bbf7594b005f9ec818d9449e4d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/work-items/work-items.md",
+          "sha256": "d554cc09f456a4cb8bee0cba12195f0b7cf925f03b505e3408fb6bff7172e5f5"
+        },
+        {
+          "path": "external/as-is-candidates/verification/review/06-ui-and-progress.md",
+          "sha256": "4b34874c91a8ffd980ab9ffb996abd0e9c5c40f43531729d21cf44b7e45c0ca0"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "6767c7312750ae0d1d38030692e59b5c2a933310",
+    "sha": "f1a0704ce3319c8bb5c051045e89b2fd32289773",
     "kind": "round",
-    "round_id": "WI-18-0001"
+    "round_id": "WI-08-0012"
   },
   "completion": {
     "goal_complete": false,
