@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 151,
+  "state_revision": 152,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T09:37:37.167420+00:00",
+  "updated_at": "2026-11-19T09:40:12.030446+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0023",
+    "active_round_id": "WI-06-0024",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "COMPLETE_MINIMAL_HISTORY_AND_SIGNATURE_SCHEMA",
       "target": "WI-06",
-      "description": "用新.NET連線實作FORM設定完整交易，整合serial、rowversion、稽核與冪等後接HTTP；補執行期結構漂移守衛。"
+      "description": "補FORM Close的IdentityServer完整稽核與冪等持久化，再完成Repository及HTTP接線與故障回復。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2262,7 +2262,13 @@
           "src/verification/tools/run_consolidated_sql_tests.py",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0023/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0023/analyzer.log",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0023/analyzer-scope.csproj"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0023/analyzer-scope.csproj",
+          "src/verification/src/IP.Verification.Infrastructure/LegacyFormCloseWriter.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedFormCloseTests.cs",
+          "src/verification/tools/run_consolidated_sql_tests.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0024/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0024/analyzer.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0024/analyzer-scope.csproj"
         ],
         "review_refs": []
       },
@@ -2304,7 +2310,8 @@
         "WI-06-0020",
         "WI-06-0021",
         "WI-06-0022",
-        "WI-06-0023"
+        "WI-06-0023",
+        "WI-06-0024"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -46603,8 +46610,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0023/analyzer-scope.csproj",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "843c2b5b06480a1fa9cb205cea35a9a25d82972d",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -46642,12 +46649,125 @@
         "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
       ],
       "next_action": "用新.NET連線實作FORM設定完整交易，整合serial、rowversion、稽核與冪等後接HTTP；補執行期結構漂移守衛。"
+    },
+    {
+      "round_id": "WI-06-0024",
+      "kind": "DOTNET_FORM_CLOSE_TRANSACTION_PRIMITIVE",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T09:40:12.030446+00:00",
+      "finished_at": "2026-11-19T09:40:12.030446+00:00",
+      "start_head": "843c2b5b06480a1fa9cb205cea35a9a25d82972d",
+      "work_outcome": "COMPLETED",
+      "summary": "新增FORM Close交易元件，同列serial遞增/狀態/時間與FORM_LOG追加，真實.NET SQL成功及舊版拒絕驗證通過；完整稽核冪等HTTP待接。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0021",
+          "WI-06-0022",
+          "WI-06-0023"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/local-db/legacy-consolidated.py"
+        ],
+        "allowed_actions": [
+          "固定隔離庫.NET交易元件與合成回滾測試"
+        ],
+        "blocked_actions": [
+          "現行庫寫入",
+          "未接線HTTP宣稱完成"
+        ]
+      },
+      "verification": [
+        {
+          "id": "prior-commit-spec-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "solution-build",
+          "status": "PASS"
+        },
+        {
+          "id": "dotnet-close-and-stale-version",
+          "status": "PASS"
+        },
+        {
+          "id": "changed-scope-csr-ctr",
+          "status": "PASS"
+        },
+        {
+          "id": "failure-recovery-idempotency-http",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "src/verification/src/IP.Verification.Infrastructure/LegacyFormCloseWriter.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedFormCloseTests.cs",
+        "src/verification/tools/run_consolidated_sql_tests.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0024/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0024/analyzer.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0024/analyzer-scope.csproj",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0024",
+        "expected_parent": "843c2b5b06480a1fa9cb205cea35a9a25d82972d",
+        "allowed_paths": [
+          "src/verification/src/IP.Verification.Infrastructure/LegacyFormCloseWriter.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedFormCloseTests.cs",
+          "src/verification/tools/run_consolidated_sql_tests.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0024/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0024/analyzer.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0024/analyzer-scope.csproj",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "artifact_hashes": [
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/LegacyFormCloseWriter.cs",
+          "sha256": "2baf876608a15e083d0695333b242773b8fcbce0888c901d035fceae4a967cb0"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedFormCloseTests.cs",
+          "sha256": "e42ff9fb8a70385224b4c3b76a7b733c6d3caf6857d5d4c421c57a01bbe03a96"
+        },
+        {
+          "path": "src/verification/tools/run_consolidated_sql_tests.py",
+          "sha256": "fed10de5fe2e6c3f90fc8e48204b412022017a0506f434b9db771e6d4d13da43"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0024/README.md",
+          "sha256": "302bbc67594083fd0c3607bc247888da8d8cba22c7cd5f56ffa148ad9becd7d8"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0024/analyzer.log",
+          "sha256": "c31ececa47216ce249501bb706a6d067c92eb70d3d6ea09f26845e011749f564"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0024/analyzer-scope.csproj",
+          "sha256": "f4af37f2725cbbb40e428e7a1754bedc23870e1c32bc574e6f473d9dd51655f7"
+        }
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "將所有新API FORM mutation接到既有serial加1與rowversion並行更新規則，驗HTTP與稽核/冪等",
+        "回報歷史、核章檔墓碑、稽核與冪等的舊表增強schema及帶資料升版/回退",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "去除v5原型FK與純ID Binding，接現行HTTP Repository",
+        "RESULT_LOG append-only權限、舊清理影響及serial分配驗證",
+        "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
+      ],
+      "next_action": "補FORM Close的IdentityServer完整稽核與冪等持久化，再完成Repository及HTTP接線與故障回復。"
     }
   ],
   "last_verified_commit": {
-    "sha": "d0eff45913e4b6032d567f02d82438ea98e7a430",
+    "sha": "843c2b5b06480a1fa9cb205cea35a9a25d82972d",
     "kind": "round",
-    "round_id": "WI-06-0022"
+    "round_id": "WI-06-0023"
   },
   "completion": {
     "goal_complete": false,

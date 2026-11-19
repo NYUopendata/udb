@@ -21,7 +21,7 @@ def main():
     env=dict(os.environ,VERIFICATION_CONSOLIDATED_CONNECTION=connection,
              VERIFICATION_SQL_MACHINE=info['Config']['Hostname'])
     return subprocess.run(['dotnet','test','src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj',
-        '--no-build','--filter','FullyQualifiedName~LegacyConsolidatedSqlDatabaseTests',
+        '--no-build','--filter','FullyQualifiedName~LegacyConsolidated',
         '--logger','console;verbosity=minimal'],cwd=ROOT,env=env).returncode
 
 

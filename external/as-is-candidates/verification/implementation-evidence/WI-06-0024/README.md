@@ -1,0 +1,9 @@
+# FORM Close 的.NET交易寫入
+
+LegacyFormCloseWriter 是 internal 交易元件，使用呼叫者既有SqlTransaction；不自行授權或commit。UPDATE同時設定Finished、CLOSED_AT_UTC、既有serial加1與舊操作者欄，再追加相同版次FORM_LOG。前置包含有效Processing列、預期rowversion及serial未達int上限。無符合列時回null，外層仍須判斷不存在/衝突/已關閉/上限；不能直接映射為單一HTTP錯誤。
+
+本輪真實服務帳號與SQL驗證：成功Close後FORM及LOG版次均為2、時間存在；再次使用舊版本回null且不追加第二筆LOG。合成FORM及LOG在測試交易回滾，不寫現行庫。fixture只驗此元件，未建立正式期別業務關聯；外層必須驗期程與授權。空白host欄代表尚無來源資訊，不偽造使用者IP。
+
+建置與run_consolidated_sql_tests.py通過。CSR/CTR獨立編譯範圍包含前輪連線類別及本輪writer/測試，零診斷；範圍與log隨附，不宣稱全專案分析器通過。原有問題測試未修改。
+
+尚未完成：IdentityServer issuer/subject稽核、Close原因、requestId回執、稽核失敗回滾/取消/並行、API DI與HTTP驗收。FORM_LOG目前只記舊actor鍵，不把它當完整現代身分稽核。此元件不是完整IReportConfigRepository；WI-06保持PARTIAL。下一輪補交易稽核與冪等所需持久化，再完成Close Repository接線。
