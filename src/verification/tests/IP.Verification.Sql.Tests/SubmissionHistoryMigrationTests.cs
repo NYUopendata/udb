@@ -55,7 +55,7 @@ public sealed class SubmissionHistoryMigrationTests
                 }
                 finally { await Execute(c, "DROP TRIGGER verification_wi08_v8_fault ON DATABASE"); }
             }
-            await migrator.ApplyAsync(); Assert.Equal(17, await Scalar(c, "SELECT MAX(Version) FROM verification.SchemaMigration"));
+            await migrator.ApplyAsync(); Assert.Equal(18, await Scalar(c, "SELECT MAX(Version) FROM verification.SchemaMigration"));
             Assert.Equal(before, await Snapshot(c));
             // Both apparent submissions and no current evidence stay unknown: migration does not certify history.
             Assert.Equal(3, await Scalar(c, "SELECT COUNT(*) FROM verification.SchoolVerification WHERE HasSubmittedSignature IS NULL"));

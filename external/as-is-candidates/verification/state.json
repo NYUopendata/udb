@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 111,
+  "state_revision": 112,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T03:50:21.446347+00:00",
+  "updated_at": "2026-11-19T03:59:03.947997+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1090,14 +1090,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-07-0038",
+    "active_round_id": "WI-07-0039",
     "active_work_item_id": "WI-07",
     "next_work_item_id": "WI-07",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "IMPLEMENT_APPLICABILITY_CHANGE_SQL_TRANSACTION",
       "target": "WI-07",
-      "description": "以可信供數快照與既有轉換計畫實作隔離 SQL 單校交易，驗證重新加入待檢、核章失效、歷史、稽核及重送原子性。"
+      "description": "以第18版異動來源紀錄、可信供數快照與集合轉換計畫實作隔離 SQL 單校交易；驗證新增、移除、重新加入、核章失效、歷史、稽核與重送。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2093,7 +2093,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0035/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0036/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0037/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-07-0038/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0038/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0039/README.md"
         ],
         "review_refs": []
       },
@@ -2147,12 +2148,13 @@
         "WI-07-0035",
         "WI-07-0036",
         "WI-07-0037",
-        "WI-07-0038"
+        "WI-07-0038",
+        "WI-07-0039"
       ],
       "completion_round_id": null,
       "last_error": {
-        "category": "APPLICABILITY_CHANGE_SQL_AND_API_PENDING",
-        "message": "可信供數契約與應用驗證已交付；SQL 原子交易、HTTP 入口、正式供數及身分接合、驗收尚未完成。",
+        "category": "APPLICABILITY_CHANGE_SQL_WRITER_AND_API_PENDING",
+        "message": "第18版來源紀錄 schema 已交付；單校異動 SQL writer、HTTP 入口、正式接合與驗收尚未完成。",
         "blocks_entire_goal": false
       }
     },
@@ -40828,8 +40830,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0038/verification-logs.tar.gz",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "e41001b8cc7ae0c655af1277e36bb689fda55404",
+        "reconciliation_status": "MATCHED"
       },
       "deliverable_paths": [
         "src/verification/src/IP.Verification.Application/Catalog/SchoolApplicabilitySource.cs",
@@ -40875,12 +40877,209 @@
           "sha256": "d0cd9cea8577ab9d48209ba44a12210dc60462c9084ae4b4336e087578567f52"
         }
       ]
+    },
+    {
+      "round_id": "WI-07-0039",
+      "kind": "APPLICABILITY_CHANGE_PROVENANCE_SCHEMA",
+      "work_item_id": "WI-07",
+      "started_at": "2026-11-19T03:59:03.947997+00:00",
+      "finished_at": "2026-11-19T03:59:03.947997+00:00",
+      "start_head": "e41001b8cc7ae0c655af1277e36bb689fda55404",
+      "work_outcome": "COMPLETED",
+      "summary": "新增隔離 SQL 第18版學校適用集合異動來源紀錄 schema，綁定版本、核章證據與稽核；交易尚未實作。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-07",
+          "WI-11",
+          "WI-12"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/decisions-applicability-changes.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0038/README.md"
+        ],
+        "allowed_actions": [
+          "隔離 SQL forward migration 與 schema 驗證",
+          "保留原始問題測試並修正 CTR002"
+        ],
+        "blocked_actions": [
+          "正式資料庫寫入",
+          "宣稱集合異動與核章失效已持久化",
+          "WI-07 正式驗收或獨立複核"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "e41001b8cc7ae0c655af1277e36bb689fda55404"
+        },
+        {
+          "id": "effective-red",
+          "status": "PASS",
+          "observed_exit_code": 1,
+          "observed_error": "SQL provenance table absent on schema version 17"
+        },
+        {
+          "id": "isolated-sql-migration-focused",
+          "status": "PASS",
+          "count_interpretation": "EXECUTION_SCOPE_ONLY_NOT_QUALITY"
+        },
+        {
+          "id": "isolated-sql-migration-regression",
+          "status": "PASS",
+          "count_interpretation": "EXECUTION_SCOPE_ONLY_NOT_QUALITY"
+        },
+        {
+          "id": "ctr-new-test-file",
+          "status": "PASS",
+          "diagnostics": 0,
+          "preserved_original": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0039/ApplicabilityChangeMigrationTests.before-ctr002.cs.txt"
+        },
+        {
+          "id": "ctr-project-build",
+          "status": "FAIL",
+          "classification": "PRE_EXISTING_CTR_DIAGNOSTICS"
+        },
+        {
+          "id": "sql-change-transaction",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "formal-business-acceptance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-07-0039",
+        "expected_parent": "e41001b8cc7ae0c655af1277e36bb689fda55404",
+        "allowed_paths": [
+          "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+          "src/verification/src/IP.Verification.Infrastructure/Migrations/018-school-applicability-change.sql",
+          "src/verification/tests/IP.Verification.Sql.Tests/ApplicabilityChangeMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/ConfigUpdateMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/ReminderJournalMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SourceChangeReceiptMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SubmissionHistoryMigrationTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0039/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0039/verification-logs.tar.gz",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0039/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0039/ApplicabilityChangeMigrationTests.before-ctr002.cs.txt",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+        "src/verification/src/IP.Verification.Infrastructure/Migrations/018-school-applicability-change.sql",
+        "src/verification/tests/IP.Verification.Sql.Tests/ApplicabilityChangeMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/ConfigUpdateMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/ReminderJournalMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SourceChangeReceiptMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SubmissionHistoryMigrationTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-07-0039/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-07-0039/verification-logs.tar.gz",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0039/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0039/ApplicabilityChangeMigrationTests.before-ctr002.cs.txt",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "重新加入表冊列未開始；正式資料庫唯讀；測試數量不作為品質指標，問題測試原碼須保存。",
+      "work_finished_at": "2026-11-19T03:59:03.947997+00:00",
+      "remaining_work": [
+        "隔離 SQL 單校異動交易、重送、並行核章與稽核",
+        "HTTP 管理命令及正式資料來源／身分接合",
+        "WI-07 正式驗收與獨立複核"
+      ],
+      "next_action": "以第18版異動來源紀錄、可信供數快照與集合轉換計畫實作隔離 SQL 單校交易；驗證新增、移除、重新加入、核章失效、歷史、稽核與重送。",
+      "artifact_hashes": [
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs",
+          "sha256": "ae97e6606a99d560c7a3f7eb5fc89a8377a301bb97d4deb972889f60387b9c23"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/Migrations/018-school-applicability-change.sql",
+          "sha256": "6dbff813fa4372651dc613cbe7f0692435c4f4ef7090302d1a086736396e4a18"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/ApplicabilityChangeMigrationTests.cs",
+          "sha256": "c94c5b6df898571b7a384e4e79c475c42384017f76260c94c834e1b1ba751515"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+          "sha256": "ed8d7043189a40e81f80ec081822f29fe1db6bcdf86e4d986b08b44b36c48161"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/ConfigUpdateMigrationTests.cs",
+          "sha256": "ef1aafa6cbafaed536a604ccad7fed83adbd9b4394b1a0ff7729bf822a5c8a6e"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+          "sha256": "8111a737d9ead49c5a900becbc11a4bf88ba8445a8b84e68e06eb61cad26e292"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs",
+          "sha256": "97a8b8c4a982626ffd16ad475572f0d6886ebf1a80884043dd1a29491f0f7107"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/ReminderJournalMigrationTests.cs",
+          "sha256": "65e06190777cffbf46e02acbb6d4e7defcd87f7f231569177aa49552b1edcbc6"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs",
+          "sha256": "05e5c03b34daffd949be6feb67758c2bdc1f29766625ab9422cbde14c72efe05"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+          "sha256": "21aa2503de444cac2a7577f2ae75cf253b54b0dfeebdc5f924c55ae0b7b3b4e7"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SourceChangeReceiptMigrationTests.cs",
+          "sha256": "8a4a9dc6935fbd6220070dbea9495658b0f4ff946876029699dfe6641f21b609"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SubmissionHistoryMigrationTests.cs",
+          "sha256": "b9773d84d2a400769a771c8e88508dc23edabbea5dd734e13a38341e97110af8"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-07-0039/README.md",
+          "sha256": "81c8fa6ab0e3d528410a22e84c9d486b72ee56f63a7f1e231b1dd620cdf6070d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-07-0039/verification-logs.tar.gz",
+          "sha256": "d98c7af22fde906efd96e81c47c52d1774fec537e8a66d8a62807877257e3174"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0039/README.md",
+          "sha256": "471bf8cbd8a9d8293bc93dbbeb9d53c281255e6b8868b429048720b4891ca5c2"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0039/ApplicabilityChangeMigrationTests.before-ctr002.cs.txt",
+          "sha256": "24584f15f5ee233aab9ae9b2a496cc54b56e36a1695e4749972bc9039c37b560"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "3d93fe0808ace1dd997d9d0988e74d19e94686ae",
+    "sha": "e41001b8cc7ae0c655af1277e36bb689fda55404",
     "kind": "round",
-    "round_id": "WI-07-0037"
+    "round_id": "WI-07-0038"
   },
   "completion": {
     "goal_complete": false,

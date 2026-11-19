@@ -129,7 +129,7 @@ public sealed partial class SignatureUploadJournalTests
             await f.Execute("DROP TRIGGER IF EXISTS verification_wi11_ddl_fault ON DATABASE");
             await new SchemaMigrator(f.Database).ApplyAsync();
         }
-        Assert.Equal(17, await f.Scalar("SELECT MAX(Version) FROM verification.SchemaMigration"));
+        Assert.Equal(18, await f.Scalar("SELECT MAX(Version) FROM verification.SchemaMigration"));
         Assert.Equal(before, await f.SchoolState());
         Assert.Equal(ledger, await f.Scalar("SELECT * FROM verification.SchemaMigration WHERE Version<=9 ORDER BY Version FOR JSON PATH"));
         Assert.Equal(0, await f.Count());
