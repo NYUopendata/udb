@@ -26,11 +26,12 @@ def main():
     concurrent_report=uuid.uuid4().hex[:12]
     fault_report=uuid.uuid4().hex[:12]
     fault_name="WI06_FAULT_"+uuid.uuid4().hex
+    fault_resource=fault_name.lower().replace('_','-')
     recovery=Path("/tmp")/("verification-consolidated-"+run+".json")
     sequence="WI06SEQ_"+uuid.uuid4().hex[:12]
     catalog_created=False
     database=importlib.import_module('legacy-consolidated')
-    env=dict(os.environ,VERIFICATION_CONSOLIDATED_SEQUENCE=sequence,VERIFICATION_CONSOLIDATED_FAULT_REPORT=fault_report,VERIFICATION_CONSOLIDATED_FAULT_REASON=fault_name,VERIFICATION_CONSOLIDATED_CONCURRENT_REPORT=concurrent_report,VERIFICATION_CONSOLIDATED_HTTP_REPORT=http_report,VERIFICATION_CONSOLIDATED_CATALOG=catalog,VERIFICATION_CONSOLIDATED_RUN=run,VERIFICATION_CONSOLIDATED_CONNECTION=connection,
+    env=dict(os.environ,VERIFICATION_CONSOLIDATED_FAULT_RESOURCE=fault_resource,VERIFICATION_CONSOLIDATED_SEQUENCE=sequence,VERIFICATION_CONSOLIDATED_FAULT_REPORT=fault_report,VERIFICATION_CONSOLIDATED_FAULT_REASON=fault_name,VERIFICATION_CONSOLIDATED_CONCURRENT_REPORT=concurrent_report,VERIFICATION_CONSOLIDATED_HTTP_REPORT=http_report,VERIFICATION_CONSOLIDATED_CATALOG=catalog,VERIFICATION_CONSOLIDATED_RUN=run,VERIFICATION_CONSOLIDATED_CONNECTION=connection,
              VERIFICATION_SQL_MACHINE=info['Config']['Hostname'])
     recovery.write_text(json.dumps(dict(database="VerificationLegacyConsolidated",run=run,catalog=catalog,
         reports=[http_report,concurrent_report,fault_report],trigger=fault_name,sequence=sequence)))
@@ -47,7 +48,7 @@ def main():
             cursor.execute("INSERT dbo.SBR_REPORT_DISPLAY(REPORT_DISPLAY_KEY,REPORT_DISPLAY_SERIAL_KEY,REPORT_NAME,REPORT_DESC,REPORT_SEQ,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY) VALUES(%s,1,%s,'fault fixture',4,'Y','2026/11/19 00:00:00','WI06',1)",(fault_report,run))
             cursor.execute("INSERT dbo.SYS_SEQ(ID,DESCRIPTION,NOW_VALUE,START_VAL,MAX_VAL,ID_LEN) VALUES(%s,%s,100,1,2147483647,12)",(sequence,run))
             # Identifier and literal are generated here from UUID hex, never external input.
-            cursor.execute(f"CREATE TRIGGER dbo.[{fault_name}] ON dbo.QA_OPENDATA_STAT_AUDIT_FORM_LOG AFTER INSERT AS BEGIN IF EXISTS(SELECT 1 FROM inserted WHERE CLOSE_REASON=N'{fault_name}') BEGIN ;THROW 51036,'wi06-sensitive-fault',1; END; END;")
+            cursor.execute(f"CREATE TRIGGER dbo.[{fault_name}] ON dbo.QA_OPENDATA_STAT_AUDIT_FORM_LOG AFTER INSERT AS BEGIN IF EXISTS(SELECT 1 FROM inserted WHERE CLOSE_REASON=N'{fault_name}' OR (TRX_MODE=N'Add' AND RESOURCE_ID=N'{fault_resource}')) BEGIN ;THROW 51036,'wi06-sensitive-fault',1; END; END;")
             setup.commit()
             catalog_created=True
         return subprocess.run(['dotnet','test','src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj',

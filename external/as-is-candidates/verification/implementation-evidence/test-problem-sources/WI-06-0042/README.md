@@ -1,0 +1,1 @@
+本輪新測試執行前走查發現：故障情境使用主目錄 Second，會與既有 ConfigRepositoryTests 的已提交夾具碰撞 UK，可能在抵達稽核注入點前失敗。尚未執行，非實測失敗。保留原碼 SHA256 44bbc9ada079e3d81d9584642599467b561a2edf91cfc18a39ebf485004a4e0b；改用 runner 的 fault report、Second 階段，與既有 HTTP First 隔離。
