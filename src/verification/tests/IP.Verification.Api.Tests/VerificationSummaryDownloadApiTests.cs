@@ -23,8 +23,9 @@ public sealed class VerificationSummaryDownloadApiTests
         f.Client.DefaultRequestHeaders.TryAddWithoutValidation("If-None-Match", etag);
         f.Client.DefaultRequestHeaders.Range = new RangeHeaderValue(0, 0);
         using var response = await f.Client.GetAsync(Url(etag));
+        var documentBytes = await response.Content.ReadAsByteArrayAsync();
         Assert.Equal(200, (int)response.StatusCode); Assert.True(response.Headers.CacheControl?.NoStore);
-        Assert.Equal(Provider.Bytes, await response.Content.ReadAsByteArrayAsync());
+        Assert.Equal(Provider.Bytes, documentBytes);
         Assert.Equal("application/octet-stream", response.Content.Headers.ContentType?.MediaType);
         Assert.Equal("attachment", response.Content.Headers.ContentDisposition?.DispositionType);
         Assert.Equal("verification-summary", response.Content.Headers.ContentDisposition?.FileName?.Trim('"'));
@@ -110,13 +111,16 @@ public sealed class VerificationSummaryDownloadApiTests
     public async Task Http_cancellation_reaches_document_provider_and_next_request_can_succeed()
     {
         await using var f = new Fixture(); var etag = await f.Etag();
-        using (var first = await f.Client.GetAsync(Url(etag))) Assert.Equal(200, (int)first.StatusCode);
         f.Provider.Wait = true; using var stop = new CancellationTokenSource();
         var pending = f.Client.GetAsync(Url(etag), stop.Token);
         await f.Provider.Entered.Task.WaitAsync(TimeSpan.FromSeconds(5)); stop.Cancel();
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => pending);
+        var canceled = false;
+        try { using var unexpectedResponse = await pending; }
+        catch (OperationCanceledException) { canceled = true; }
         await f.Provider.Finished.Task.WaitAsync(TimeSpan.FromSeconds(5));
-        f.Provider.Wait = false; using var response = await f.Client.GetAsync(Url(etag)); Assert.Equal(200, (int)response.StatusCode);
+        f.Provider.Wait = false; using var response = await f.Client.GetAsync(Url(etag));
+        Assert.True(canceled, "取消 HTTP 要求時，文件產生器應觀察到取消。");
+        Assert.Equal(200, (int)response.StatusCode);
     }
 
     private static string Query(string etag) => "?etag=" + Uri.EscapeDataString(etag);
