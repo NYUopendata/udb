@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 82,
+  "state_revision": 83,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T00:10:20.895567+00:00",
+  "updated_at": "2026-11-19T00:15:10.336008+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1029,14 +1029,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-19-0001",
-    "active_work_item_id": "WI-19",
+    "active_round_id": "WI-10-0010",
+    "active_work_item_id": "WI-10",
     "next_work_item_id": "WI-07",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "CORRECT_WI13_STALE_CONTRACT",
-      "target": "WI-13",
-      "description": "修正 WI-13 來源異動後「只可修改異動表冊／重新上傳即鎖定」的過時契約與測試名稱，補證明未異動表冊保留結果但可由學校自行修改。"
+      "kind": "SCENARIO_COVERAGE_REVIEW",
+      "target": "WI-10",
+      "description": "以 S01–S09 之一核對目前測試與實際依賴，先保存原始碼再刪除確定重複的參數列；正式依賴缺口保持未驗。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2194,7 +2194,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-10-0006.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-10-0007.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-10-0008.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-10-0009.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-10-0009.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-10-0010.json"
         ],
         "review_refs": []
       },
@@ -2219,7 +2220,8 @@
         "WI-10-0006",
         "WI-10-0007",
         "WI-10-0008",
-        "WI-10-0009"
+        "WI-10-0009",
+        "WI-10-0010"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -36324,7 +36326,7 @@
         "WI18-FORMAL-01"
       ],
       "commit_checkpoint": {
-        "phase": "PREPARED",
+        "phase": "COMMITTED_VERIFIED",
         "trailer": "Verification-Round: WI-19-0001",
         "expected_parent": "f1a0704ce3319c8bb5c051045e89b2fd32289773",
         "allowed_paths": [
@@ -36334,8 +36336,8 @@
           "external/as-is-candidates/verification/work-items/work-items.md",
           "external/as-is-candidates/verification/review/06-ui-and-progress.md"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "0e6f9f8b13172f0a9bc581d8ec06dc31a56a8885",
+        "reconciliation_status": "PASS"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/implementation-evidence/WI-19-0001.json",
@@ -36370,12 +36372,102 @@
           "sha256": "4b34874c91a8ffd980ab9ffb996abd0e9c5c40f43531729d21cf44b7e45c0ca0"
         }
       ]
+    },
+    {
+      "round_id": "WI-10-0010",
+      "kind": "TEST_STRATEGY_CORRECTION",
+      "work_item_id": "WI-10",
+      "started_at": "2026-11-19T00:15:10.336008+00:00",
+      "finished_at": "2026-11-19T00:15:10.336008+00:00",
+      "start_head": "0e6f9f8b13172f0a9bc581d8ec06dc31a56a8885",
+      "work_outcome": "COMPLETED",
+      "summary": "以 S01–S09 業務情境與關鍵失敗邊界取代測試次數作驗收主軸；盤點目前 1844 次／601 方法，未任意刪測試。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-08",
+          "WI-09"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/test-audit-general.md",
+          "external/as-is-candidates/verification/review/02-requirements-and-flow.md"
+        ],
+        "allowed_actions": [
+          "盤點並修正測試策略"
+        ],
+        "blocked_actions": [
+          "宣稱正式驗收通過",
+          "未保留原碼即批量刪除測試"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "0e6f9f8b13172f0a9bc581d8ec06dc31a56a8885"
+        },
+        {
+          "id": "general-test-inventory",
+          "status": "PASS",
+          "expanded_cases": 1844,
+          "methods": 601
+        },
+        {
+          "id": "build",
+          "status": "NOT_RUN",
+          "reason": "documentation-only round; prior WI-19 round built successfully"
+        },
+        {
+          "id": "execution",
+          "status": "NOT_RUN",
+          "reason": "documentation-only round; no product or test source changed"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-10-0010",
+        "expected_parent": "0e6f9f8b13172f0a9bc581d8ec06dc31a56a8885",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-10-0010.json",
+          "external/as-is-candidates/verification/implementation-evidence/test-strategy-business-scenarios.md",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-10-0010.json",
+        "external/as-is-candidates/verification/implementation-evidence/test-strategy-business-scenarios.md",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "測試須以業務情境及關鍵案例為主，不以大量參數列窮舉。",
+      "work_finished_at": "2026-11-19T00:15:10.336008+00:00",
+      "remaining_work": [
+        "逐列比對並精簡確定重複的測試",
+        "正式身分、檔案、UI及獨立驗收"
+      ],
+      "next_action": "挑選 S01–S09 一條流程，保留問題測試原碼後，清理確認重複的參數列。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-10-0010.json",
+          "sha256": "639e10ff82a7e9af5345206788a235d412936e389c12456e2f45864817165869"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-strategy-business-scenarios.md",
+          "sha256": "25aa491c8500655339ef5f3b83388506444d56120b388f970f9dc56e8e1ff947"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "f1a0704ce3319c8bb5c051045e89b2fd32289773",
+    "sha": "0e6f9f8b13172f0a9bc581d8ec06dc31a56a8885",
     "kind": "round",
-    "round_id": "WI-08-0012"
+    "round_id": "WI-19-0001"
   },
   "completion": {
     "goal_complete": false,

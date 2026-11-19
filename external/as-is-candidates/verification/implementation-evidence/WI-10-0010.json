@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-10-0010",
+  "recorded_at": "2026-11-19T00:15:10.336008+00:00",
+  "evidence_level": "TEST_STRATEGY_AND_CURRENT_INVENTORY_NOT_ACCEPTANCE",
+  "baseline_commit": "0e6f9f8b13172f0a9bc581d8ec06dc31a56a8885",
+  "measured_inventory": {
+    "command": "dotnet test src/verification/tests/IP.Verification.Api.Tests/IP.Verification.Api.Tests.csproj --no-build --no-restore --list-tests",
+    "expanded_cases": 1844,
+    "methods": 601,
+    "status": "PASS",
+    "list_path": "/tmp/verification-general-current-list.txt"
+  },
+  "delivered": [
+    "建立 S01–S09 業務情境驗收主軸，將展開案例數與業務完成數分開",
+    "定位 28／19／16 列高密度參數矩陣為待逐列審查來源，未臆斷全部可刪",
+    "要求修改問題測試前保留完整原碼、Git 與 SHA-256，逐列對照存續失敗模式"
+  ],
+  "artifact": {
+    "path": "external/as-is-candidates/verification/implementation-evidence/test-strategy-business-scenarios.md",
+    "sha256": "25aa491c8500655339ef5f3b83388506444d56120b388f970f9dc56e8e1ff947"
+  },
+  "verification": {
+    "list_tests": "PASS_1844_CASES_601_METHODS",
+    "document_review": "PASS_BR01_BR18_MAPPED",
+    "build": "NOT_RUN_DOC_ONLY",
+    "execution": "NOT_RUN_DOC_ONLY",
+    "independent_review": "NOT_RUN"
+  },
+  "limits": [
+    "本輪未修改或刪除既有測試，1844 次執行未減少",
+    "S01–S09 為驗收路徑，不等於已通過的正式業務驗收",
+    "尚待逐列比對來源與存續測試，不能以案例數作刪減目標"
+  ],
+  "current_database_accessed": false,
+  "container_database_accessed": false,
+  "push_performed": false
+}
