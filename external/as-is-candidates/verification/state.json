@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 158,
+  "state_revision": 159,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T09:57:03.361765+00:00",
+  "updated_at": "2026-11-19T09:59:59.481322+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0030",
+    "active_round_id": "WI-06-0031",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "COMPLETE_MINIMAL_HISTORY_AND_SIGNATURE_SCHEMA",
       "target": "WI-06",
-      "description": "實作既有FORM的ReportConfigSnapshot讀取與期程範圍映射，再整合Close原快照重播與IReportConfigRepository。"
+      "description": "查核catalogue資源名稱與既有業務鍵，實作無額外純ID表的名稱映射，再整合IReportConfigRepository讀取與Close原快照。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2300,7 +2300,14 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0030/build.log",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0030/sql.log",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0030/analyzer.log",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0030/analyzer-scope.csproj"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0030/analyzer-scope.csproj",
+          "src/verification/src/IP.Verification.Infrastructure/LegacyFormConfigurationReader.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedFormReadTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0031/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0031/build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0031/sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0031/analyzer.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0031/analyzer-scope.csproj"
         ],
         "review_refs": []
       },
@@ -2349,7 +2356,8 @@
         "WI-06-0027",
         "WI-06-0028",
         "WI-06-0029",
-        "WI-06-0030"
+        "WI-06-0030",
+        "WI-06-0031"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -47430,8 +47438,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0030/analyzer-scope.csproj",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "3df70197473d65d1dd3d0b19777d999e99fbcc5f",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -47469,12 +47477,142 @@
         "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
       ],
       "next_action": "實作既有FORM的ReportConfigSnapshot讀取與期程範圍映射，再整合Close原快照重播與IReportConfigRepository。"
+    },
+    {
+      "round_id": "WI-06-0031",
+      "kind": "LEGACY_FORM_CONFIGURATION_READER",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T09:59:59.481322+00:00",
+      "finished_at": "2026-11-19T09:59:59.481322+00:00",
+      "start_head": "3df70197473d65d1dd3d0b19777d999e99fbcc5f",
+      "work_outcome": "COMPLETED",
+      "summary": "實作既有FORM精確期程讀取，映射階段／狀態、serial、rowversion及UTC關閉時間；未知狀態拒絕。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0030"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/local-db/reference-schema.sql",
+          "src/verification/src/IP.Verification.Application/Persistence/ReportConfiguration.cs"
+        ],
+        "allowed_actions": [
+          "固定隔離SQL讀取元件與期程範圍驗證"
+        ],
+        "blocked_actions": [
+          "現行庫寫入",
+          "宣稱HTTP完整驗收"
+        ]
+      },
+      "verification": [
+        {
+          "id": "prior-commit-spec-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "solution-build",
+          "status": "PASS"
+        },
+        {
+          "id": "closed-form-version-and-time",
+          "status": "PASS"
+        },
+        {
+          "id": "cross-period-read-rejected",
+          "status": "PASS"
+        },
+        {
+          "id": "unknown-state-rejected",
+          "status": "PASS"
+        },
+        {
+          "id": "consolidated-sql-regression",
+          "status": "PASS"
+        },
+        {
+          "id": "changed-scope-csr-ctr",
+          "status": "PASS"
+        },
+        {
+          "id": "full-repository-catalogue-http",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "src/verification/src/IP.Verification.Infrastructure/LegacyFormConfigurationReader.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedFormReadTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0031/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0031/build.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0031/sql.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0031/analyzer.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0031/analyzer-scope.csproj",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0031",
+        "expected_parent": "3df70197473d65d1dd3d0b19777d999e99fbcc5f",
+        "allowed_paths": [
+          "src/verification/src/IP.Verification.Infrastructure/LegacyFormConfigurationReader.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedFormReadTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0031/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0031/build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0031/sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0031/analyzer.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0031/analyzer-scope.csproj",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "artifact_hashes": [
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/LegacyFormConfigurationReader.cs",
+          "sha256": "fa23002e232ac51a166782555a236478dc412f6857ebedf5068582e1e1757569"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedFormReadTests.cs",
+          "sha256": "a94d224ad4a6227f2492f91d3fa286135ec4000267f4debf6bd100d766e8b4d9"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0031/README.md",
+          "sha256": "c6325e300135a8a321f2e0f6b14287a9e1dedabfa3e465f337e3492398ee8c9c"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0031/build.log",
+          "sha256": "713cfcff52b44408c9f98ef4fadc1f53ff2f8ccff94ce4ccc866418b8eeaf342"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0031/sql.log",
+          "sha256": "e00e0759d79af6a4b58589efdef679c61f0880ddc55b3b755a2e7a447301d89c"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0031/analyzer.log",
+          "sha256": "c1b518a726d14033e3867a8226065c42e066442fbc4f7ed3c11e25706b90d4d1"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0031/analyzer-scope.csproj",
+          "sha256": "2cac928ffc8c6492cee74fd322f68c69a1c2743a662ed81a756cc48d2039bcd1"
+        }
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "將所有新API FORM mutation接到既有serial加1與rowversion並行更新規則，驗HTTP與稽核/冪等",
+        "回報歷史、核章檔墓碑、稽核與冪等的舊表增強schema及帶資料升版/回退",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "去除v5原型FK與純ID Binding，接現行HTTP Repository",
+        "RESULT_LOG append-only權限、舊清理影響及serial分配驗證",
+        "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
+      ],
+      "next_action": "查核catalogue資源名稱與既有業務鍵，實作無額外純ID表的名稱映射，再整合IReportConfigRepository讀取與Close原快照。"
     }
   ],
   "last_verified_commit": {
-    "sha": "f374350707c1432956c52a167d62ecaacdb6bcdc",
+    "sha": "3df70197473d65d1dd3d0b19777d999e99fbcc5f",
     "kind": "round",
-    "round_id": "WI-06-0029"
+    "round_id": "WI-06-0030"
   },
   "completion": {
     "goal_complete": false,
