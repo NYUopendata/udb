@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 97,
+  "state_revision": 98,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T02:24:25.654629+00:00",
+  "updated_at": "2026-11-19T02:30:42.574661+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1029,14 +1029,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-18-0008",
+    "active_round_id": "WI-18-0009",
     "active_work_item_id": "WI-18",
     "next_work_item_id": "WI-07",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "REPAIR_BUSINESS_SCENARIO_TEST_PURPOSE",
       "target": "WI-18",
-      "description": "依已封存原碼選取下一個真實多目的 CTR002／CTR005 案例，以單一業務情境修正；CSR 效能問題交由既有 research 工作，不在此輪追查。"
+      "description": "選取下一組有獨立業務判準的 CTR002／CTR005 案例，依封存原碼與規格分類後修正；CSR 效能問題由 research 既有工作處理。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2550,7 +2550,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0005.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0006/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0007/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-18-0008/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0008/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0009/README.md"
         ],
         "review_refs": []
       },
@@ -2575,12 +2576,13 @@
         "WI-18-0005",
         "WI-18-0006",
         "WI-18-0007",
-        "WI-18-0008"
+        "WI-18-0008",
+        "WI-18-0009"
       ],
       "completion_round_id": null,
       "last_error": {
         "category": "CTR002_CTR005_AND_CSR_ENFORCEMENT_PENDING",
-        "message": "摘要下載兩個 CTR002 案例已修正；API 測試仍有 85 筆 CTR002／CTR005，SQL 測試仍有 472 筆基線診斷；CSR 正式接入、E／AC 與獨立複核仍缺。",
+        "message": "本機核章檔儲存測試檔 9 筆 CTR002 已清除；API 測試仍有 76 筆 CTR002／CTR005，SQL 測試仍有 472 筆基線診斷；CSR 正式接入、E／AC 與獨立複核仍缺。",
         "blocks_entire_goal": false
       }
     },
@@ -39005,8 +39007,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0008/probe-logs.tar.gz",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "bcad5252852b17227155a13bcc988176eedfa60d",
+        "reconciliation_status": "MATCHED"
       },
       "deliverable_paths": [
         "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryDownloadApiTests.cs",
@@ -39038,12 +39040,129 @@
           "sha256": "8323a2c6deb343bb74275c4c988167411b08bf64153869115c2cedeaa93d4c87"
         }
       ]
+    },
+    {
+      "round_id": "WI-18-0009",
+      "kind": "CTR002_LOCAL_SIGNATURE_STORE_SCENARIO_REPAIR",
+      "work_item_id": "WI-18",
+      "started_at": "2026-11-19T02:30:42.574661+00:00",
+      "finished_at": "2026-11-19T02:30:42.574661+00:00",
+      "start_head": "bcad5252852b17227155a13bcc988176eedfa60d",
+      "work_outcome": "COMPLETED",
+      "summary": "整理由核章檔本機儲存測試的 9 筆 CTR002；拆分兩個真正混合的業務行為，其餘保留故障與內容判準，該檔診斷降至零。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-11",
+          "WI-18"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0004.json",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/manifest.json"
+        ],
+        "allowed_actions": [
+          "修正已封存的核章檔儲存測試案例",
+          "焦點回歸與原版 CTR 診斷重跑"
+        ],
+        "blocked_actions": [
+          "把剩餘 CTR 錯誤標為通過",
+          "把本機儲存測試當成正式儲存驗收",
+          "WI-18 正式 API 放行"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "bcad5252852b17227155a13bcc988176eedfa60d"
+        },
+        {
+          "id": "original-source-archive",
+          "status": "PASS",
+          "source_files": 1,
+          "sha256": "b437197f4ecc3254ae4c8220a33174a4d95ab4c0d2b02591270f296e4c40ccb4"
+        },
+        {
+          "id": "ctr002-target-file",
+          "status": "PASS",
+          "before": 9,
+          "after": 0,
+          "version": "research original analyzer baseline"
+        },
+        {
+          "id": "api-test-analyzer-build",
+          "status": "FAIL",
+          "remaining": 76,
+          "classification": "PRE_EXISTING_CTR002_CTR005_DIAGNOSTICS"
+        },
+        {
+          "id": "focused-local-signature-store-tests",
+          "status": "PASS",
+          "passed": 14
+        },
+        {
+          "id": "general-suite",
+          "status": "PASS",
+          "passed": 1808,
+          "mode": "DOTNET_USE_POLLING_FILE_WATCHER=1"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI18-FORMAL-01",
+        "WI18-PERF-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-18-0009",
+        "expected_parent": "bcad5252852b17227155a13bcc988176eedfa60d",
+        "allowed_paths": [
+          "src/verification/tests/IP.Verification.Api.Tests/LocalSignatureFileStoreTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0009/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0009/probe-logs.tar.gz",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "src/verification/tests/IP.Verification.Api.Tests/LocalSignatureFileStoreTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0009/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0009/probe-logs.tar.gz",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "CSR 效能議題略過，由既有 research 工作處理；測試保留業務情境及原始碼。",
+      "work_finished_at": "2026-11-19T02:30:42.574661+00:00",
+      "remaining_work": [
+        "API 測試 CTR002 65、CTR005 11 筆逐案分類與修正",
+        "SQL 測試 CTR002 392、CTR005 80 筆逐案分類與修正",
+        "正式 CSR／CTR 套件接入與產品診斷",
+        "WI-18 正式 E／AC 驗收與獨立複核"
+      ],
+      "next_action": "依已封存原碼選取下一組高風險業務情境的 CTR 診斷；CSR 效能問題由既有 research 工作處理。",
+      "artifact_hashes": [
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/LocalSignatureFileStoreTests.cs",
+          "sha256": "3c4fb7a9f8ce5f89bcf924ee223827737443e9adf23bff9801bab03a07c1cf5f"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0009/README.md",
+          "sha256": "d89565024d3d6def12c9558a80bc994c269c20c78eea07d277d0093f830f01ab"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0009/probe-logs.tar.gz",
+          "sha256": "75fda5cde5374209b11912c305514808f4b3e36dd473ac7d7d777a976cc56580"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "4e8dcdf15717e95111a0f34ea239f4ee94ffac52",
+    "sha": "bcad5252852b17227155a13bcc988176eedfa60d",
     "kind": "round",
-    "round_id": "WI-18-0007"
+    "round_id": "WI-18-0008"
   },
   "completion": {
     "goal_complete": false,

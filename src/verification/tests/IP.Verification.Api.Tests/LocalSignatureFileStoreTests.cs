@@ -11,14 +11,22 @@ public sealed class LocalSignatureFileStoreTests : IDisposable
     private string Blob(Guid id) => Path.Combine(root, id.ToString("N") + ".blob");
 
     [Fact]
-    public async Task New_instance_reads_saved_bytes_and_identical_retry_preserves_receipt()
+    public async Task New_instance_reads_saved_bytes_after_caller_mutates_source()
     {
         var id = Guid.NewGuid(); byte[] source = [0, 255, 1, 2, 3];
         var receipt = await Store().SaveAsync(id, source, default);
         source[0] = 99;
-        var reopened = Store();
-        Assert.Equal(new byte[] { 0, 255, 1, 2, 3 }, await reopened.ReadAsync(receipt, default));
-        Assert.Equal(receipt, await reopened.SaveAsync(id, new byte[] { 0, 255, 1, 2, 3 }, default));
+        var persisted = await Store().ReadAsync(receipt, default);
+        Assert.Equal(new byte[] { 0, 255, 1, 2, 3 }, persisted);
+    }
+
+    [Fact]
+    public async Task Identical_retry_from_new_instance_preserves_receipt_without_temporary_file()
+    {
+        var id = Guid.NewGuid(); byte[] source = [0, 255, 1, 2, 3];
+        var receipt = await Store().SaveAsync(id, source, default);
+        var retried = await Store().SaveAsync(id, source, default);
+        Assert.Equal(receipt, retried);
         Assert.Equal(id, receipt.Id); Assert.Equal(5, receipt.SizeBytes);
         Assert.Equal("4BE72CF29A33B5F223067AB9D5DD9567E0C14978E6ED54E2D556DDC9E2CC6038", receipt.Sha256);
         Assert.Empty(Directory.EnumerateFiles(root, "*.tmp"));
@@ -29,8 +37,10 @@ public sealed class LocalSignatureFileStoreTests : IDisposable
     {
         var store = Store(); var id = Guid.NewGuid();
         var receipt = await store.SaveAsync(id, new byte[] { 1, 2 }, default);
-        await Assert.ThrowsAsync<SignatureFileConflictException>(() => store.SaveAsync(id, new byte[] { 3, 4 }, default));
-        Assert.Equal(new byte[] { 1, 2 }, await store.ReadAsync(receipt, default));
+        var failure = await Record.ExceptionAsync(() => store.SaveAsync(id, new byte[] { 3, 4 }, default));
+        var persisted = await store.ReadAsync(receipt, default);
+        Assert.IsType<SignatureFileConflictException>(failure);
+        Assert.Equal(new byte[] { 1, 2 }, persisted);
         Assert.Empty(Directory.EnumerateFiles(root, "*.tmp"));
     }
 
@@ -44,8 +54,9 @@ public sealed class LocalSignatureFileStoreTests : IDisposable
             catch (SignatureFileConflictException) { return (null, bytes); }
         }
         var results = await Task.WhenAll(Attempt(first, [1, 2]), Attempt(second, [3, 4]));
-        var winner = Assert.Single(results, x => x.Receipt is not null);
-        Assert.Equal(winner.Content, await Store().ReadAsync(winner.Receipt!, default));
+        var winner = results.Single(x => x.Receipt is not null);
+        var persisted = await Store().ReadAsync(winner.Receipt!, default);
+        Assert.Equal(winner.Content, persisted);
         Assert.Empty(Directory.EnumerateFiles(root, "*.tmp"));
     }
 
@@ -58,9 +69,12 @@ public sealed class LocalSignatureFileStoreTests : IDisposable
         var receipt = await store.SaveAsync(id, new byte[] { 1, 2 }, default);
         byte[] damaged = sameLength ? [3, 4] : [3];
         await File.WriteAllBytesAsync(Blob(id), damaged);
-        await Assert.ThrowsAsync<SignatureFileIntegrityException>(() => store.ReadAsync(receipt, default));
-        await Assert.ThrowsAsync<SignatureFileConflictException>(() => store.SaveAsync(id, new byte[] { 1, 2 }, default));
-        Assert.Equal(damaged, await File.ReadAllBytesAsync(Blob(id)));
+        var readFailure = await Record.ExceptionAsync(() => store.ReadAsync(receipt, default));
+        var retryFailure = await Record.ExceptionAsync(() => store.SaveAsync(id, new byte[] { 1, 2 }, default));
+        var persisted = await File.ReadAllBytesAsync(Blob(id));
+        Assert.IsType<SignatureFileIntegrityException>(readFailure);
+        Assert.IsType<SignatureFileConflictException>(retryFailure);
+        Assert.Equal(damaged, persisted);
     }
 
     [Fact]
@@ -77,9 +91,11 @@ public sealed class LocalSignatureFileStoreTests : IDisposable
         var store = Store(); var id = Guid.NewGuid();
         Directory.CreateDirectory(Blob(id)); // An actual filesystem collision makes the atomic move fail.
         var existing = await store.SaveAsync(Guid.NewGuid(), new byte[] { 7 }, default);
-        await Assert.ThrowsAnyAsync<IOException>(() => store.SaveAsync(id, new byte[] { 1, 2 }, default));
+        var failure = await Record.ExceptionAsync(() => store.SaveAsync(id, new byte[] { 1, 2 }, default));
+        var preserved = await store.ReadAsync(existing, default);
+        Assert.IsAssignableFrom<IOException>(failure);
         Assert.Empty(Directory.EnumerateFiles(root, "*.tmp"));
-        Assert.Equal(new byte[] { 7 }, await store.ReadAsync(existing, default));
+        Assert.Equal(new byte[] { 7 }, preserved);
         Assert.True(Directory.Exists(Blob(id)));
     }
 
@@ -97,23 +113,38 @@ public sealed class LocalSignatureFileStoreTests : IDisposable
         var store = Store(); var receipt = await store.SaveAsync(Guid.NewGuid(), new byte[] { 1, 2 }, default);
         var other = Path.Combine(root, "other"); await File.WriteAllBytesAsync(other, [1, 2]);
         File.Delete(Blob(receipt.Id)); File.CreateSymbolicLink(Blob(receipt.Id), other);
-        await Assert.ThrowsAsync<SignatureFileIntegrityException>(() => store.ReadAsync(receipt, default));
-        await Assert.ThrowsAsync<SignatureFileConflictException>(() => store.SaveAsync(receipt.Id, new byte[] { 1, 2 }, default));
-        Assert.Equal(new byte[] { 1, 2 }, await File.ReadAllBytesAsync(other));
+        var readFailure = await Record.ExceptionAsync(() => store.ReadAsync(receipt, default));
+        var retryFailure = await Record.ExceptionAsync(() => store.SaveAsync(receipt.Id, new byte[] { 1, 2 }, default));
+        var target = await File.ReadAllBytesAsync(other);
+        Assert.IsType<SignatureFileIntegrityException>(readFailure);
+        Assert.IsType<SignatureFileConflictException>(retryFailure);
+        Assert.Equal(new byte[] { 1, 2 }, target);
     }
 
     [Fact]
-    public async Task Delete_removes_only_the_selected_blob_and_missing_retry_is_idempotent()
+    public async Task Delete_removes_only_the_selected_blob()
     {
         var store = Store();
         var selected = await store.SaveAsync(Guid.NewGuid(), new byte[] { 1, 2 }, default);
         var other = await store.SaveAsync(Guid.NewGuid(), new byte[] { 3, 4 }, default);
         await store.DeleteAsync(selected, default);
-        Assert.Null(await store.ReadAsync(selected, default));
+        var deleted = await store.ReadAsync(selected, default);
+        var preserved = await store.ReadAsync(other, default);
+        Assert.Null(deleted);
         Assert.False(File.Exists(Blob(selected.Id)));
-        Assert.Equal(new byte[] { 3, 4 }, await store.ReadAsync(other, default));
+        Assert.Equal(new byte[] { 3, 4 }, preserved);
+    }
+
+    [Fact]
+    public async Task Deleting_missing_blob_again_is_idempotent_and_preserves_other_file()
+    {
+        var store = Store();
+        var selected = await store.SaveAsync(Guid.NewGuid(), new byte[] { 1, 2 }, default);
+        var other = await store.SaveAsync(Guid.NewGuid(), new byte[] { 3, 4 }, default);
         await store.DeleteAsync(selected, default);
-        Assert.Equal(new byte[] { 3, 4 }, await store.ReadAsync(other, default));
+        await store.DeleteAsync(selected, default);
+        var preserved = await store.ReadAsync(other, default);
+        Assert.Equal(new byte[] { 3, 4 }, preserved);
     }
 
     [Fact]
@@ -121,8 +152,10 @@ public sealed class LocalSignatureFileStoreTests : IDisposable
     {
         var store = Store(); var receipt = await store.SaveAsync(Guid.NewGuid(), new byte[] { 1 }, default);
         using var stop = new CancellationTokenSource(); stop.Cancel();
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => store.DeleteAsync(receipt, stop.Token));
-        Assert.Equal(new byte[] { 1 }, await store.ReadAsync(receipt, default));
+        var failure = await Record.ExceptionAsync(() => store.DeleteAsync(receipt, stop.Token));
+        var preserved = await store.ReadAsync(receipt, default);
+        Assert.IsAssignableFrom<OperationCanceledException>(failure);
+        Assert.Equal(new byte[] { 1 }, preserved);
     }
 
     [Fact]
@@ -131,8 +164,10 @@ public sealed class LocalSignatureFileStoreTests : IDisposable
         var store = Store(); var receipt = await store.SaveAsync(Guid.NewGuid(), new byte[] { 1, 2 }, default);
         var other = Path.Combine(root, "other"); await File.WriteAllBytesAsync(other, [7, 8]);
         File.Delete(Blob(receipt.Id)); File.CreateSymbolicLink(Blob(receipt.Id), other);
-        await Assert.ThrowsAsync<SignatureFileIntegrityException>(() => store.DeleteAsync(receipt, default));
-        Assert.Equal(new byte[] { 7, 8 }, await File.ReadAllBytesAsync(other));
+        var failure = await Record.ExceptionAsync(() => store.DeleteAsync(receipt, default));
+        var target = await File.ReadAllBytesAsync(other);
+        Assert.IsType<SignatureFileIntegrityException>(failure);
+        Assert.Equal(new byte[] { 7, 8 }, target);
         Assert.True(File.Exists(Blob(receipt.Id)));
     }
 
