@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 116,
+  "state_revision": 117,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T04:42:04.695938+00:00",
+  "updated_at": "2026-11-19T04:48:10.945473+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1090,14 +1090,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-07-0043",
-    "active_work_item_id": "WI-07",
+    "active_round_id": "WI-11-0021",
+    "active_work_item_id": "WI-11",
     "next_work_item_id": "WI-11",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "VERIFY_SIGNATURE_REPLACEMENT",
+      "kind": "REVIEW_SIGNATURE_REMAINING_GAPS",
       "target": "WI-11",
-      "description": "續 WI-11：以隔離 SQL 核對截止前同校多次完整核章上傳、最新有效組切換及歷史保留；先建立關鍵業務情境，不以既有 PostUploadPolicyRequired 名稱推定行為。"
+      "description": "檢視 WI-11 現有上傳與刪除交易的剩餘業務風險及正式儲存接合條件；不重複增加同型測試。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2338,7 +2338,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0017.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0018.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0019.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-11-0020.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0020.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0021/README.md"
         ],
         "review_refs": []
       },
@@ -2373,7 +2374,8 @@
         "WI-11-0017",
         "WI-11-0018",
         "WI-11-0019",
-        "WI-11-0020"
+        "WI-11-0020",
+        "WI-11-0021"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -41685,8 +41687,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0043/verification-logs.tar.gz",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "46fc27d5bb03a386569cbaf2ec802e97010f7438",
+        "reconciliation_status": "MATCHED"
       },
       "deliverable_paths": [
         "src/verification/contracts/school-applicability-source-boundary.md",
@@ -41732,12 +41734,128 @@
           "sha256": "bb31fc6b90f212d0971c54d0918bb170246d7b75619c1a1cdb238b1634793c42"
         }
       ]
+    },
+    {
+      "round_id": "WI-11-0021",
+      "kind": "SIGNATURE_REPLACEMENT_FAILURE_SCENARIO",
+      "work_item_id": "WI-11",
+      "started_at": "2026-11-19T04:48:10.945473+00:00",
+      "finished_at": "2026-11-19T04:48:10.945473+00:00",
+      "start_head": "46fc27d5bb03a386569cbaf2ec802e97010f7438",
+      "work_outcome": "COMPLETED",
+      "summary": "隔離 SQL 驗證核章整組重傳於第二檔儲存失敗時保留舊有效組、完成進度及可讀舊檔。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-07",
+          "WI-09",
+          "WI-11"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/decisions-signature-upload.md"
+        ],
+        "allowed_actions": [
+          "隔離 SQL 核章重傳關鍵故障情境驗證"
+        ],
+        "blocked_actions": [
+          "正式儲存或現行資料庫寫入",
+          "宣稱 WI-11 正式驗收"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "46fc27d5bb03a386569cbaf2ec802e97010f7438"
+        },
+        {
+          "id": "specification-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "isolated-sql-replacement-failure",
+          "status": "PASS"
+        },
+        {
+          "id": "related-signature-regression",
+          "status": "PASS"
+        },
+        {
+          "id": "sql-test-project-build",
+          "status": "PASS",
+          "command": "dotnet build --no-restore"
+        },
+        {
+          "id": "new-test-ctr-diagnostics",
+          "status": "PASS",
+          "scope": "NEW_FILE_ONLY"
+        },
+        {
+          "id": "whole-project-ctr-rebuild",
+          "status": "FAIL",
+          "reason": "PRE_EXISTING_DIAGNOSTICS"
+        },
+        {
+          "id": "formal-storage",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "formal-business-acceptance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-11-0021",
+        "expected_parent": "46fc27d5bb03a386569cbaf2ec802e97010f7438",
+        "allowed_paths": [
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureReplacementFailure.cs",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0021/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0021/verification-logs.tar.gz",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureReplacementFailure.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-11-0021/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-11-0021/verification-logs.tar.gz",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "截止前可多次核章上傳、刪檔會使完成轉未完成；測試以業務情境與關鍵失敗模式為主。",
+      "work_finished_at": "2026-11-19T04:48:10.945473+00:00",
+      "remaining_work": [
+        "WI-11 正式儲存與正式入口驗證",
+        "正式業務驗收及獨立複核",
+        "其他 WI 的未完成功能與驗收"
+      ],
+      "next_action": "檢視 WI-11 現有上傳與刪除交易的剩餘業務風險及正式儲存接合條件；不重複增加同型測試。",
+      "artifact_hashes": [
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureReplacementFailure.cs",
+          "sha256": "78e984df37ec2698da807c8c327f94979b3832ecad0de0662c8ba14edfb0005b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-11-0021/README.md",
+          "sha256": "4f5386944165ca8a8220a508b90da2cc2e38448599e9616d14635a66ade49164"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-11-0021/verification-logs.tar.gz",
+          "sha256": "241af9d7101833f9adaea44b6e8a499f6ec01057d97cc32cb5f2a4dcfce88470"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "fdb1005cf0e7a1cb363ef3d3610cf2750bcadefa",
+    "sha": "46fc27d5bb03a386569cbaf2ec802e97010f7438",
     "kind": "round",
-    "round_id": "WI-07-0042"
+    "round_id": "WI-07-0043"
   },
   "completion": {
     "goal_complete": false,
