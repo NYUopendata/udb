@@ -1,0 +1,13 @@
+Test run for /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/bin/Debug/net10.0/IP.Verification.Sql.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.60]     IP.Verification.Sql.Tests.LegacyConsolidatedConfigRepositoryTests.Replay_returns_original_committed_snapshot_after_form_changes [FAIL]
+  Failed IP.Verification.Sql.Tests.LegacyConsolidatedConfigRepositoryTests.Replay_returns_original_committed_snapshot_after_form_changes [255 ms]
+  Error Message:
+   System.ArgumentException : requestId must be UUIDv4 when supplied.
+  Stack Trace:
+     at IP.Verification.Infrastructure.LegacyConsolidatedReportConfigRepository.CloseAsync(VerificationActor actor, CloseReportConfig request, CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedReportConfigRepository.cs:line 41
+   at IP.Verification.Sql.Tests.LegacyConsolidatedConfigRepositoryTests.Replay_returns_original_committed_snapshot_after_form_changes() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedConfigRepositoryTests.cs:line 19
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     1, Passed:    19, Skipped:     0, Total:    20, Duration: 386 ms - IP.Verification.Sql.Tests.dll (net10.0)
+Committed fixtures for this run cleaned; unrelated data untouched.

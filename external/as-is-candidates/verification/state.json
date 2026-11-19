@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 160,
+  "state_revision": 161,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T10:05:01.731318+00:00",
+  "updated_at": "2026-11-19T10:11:12.518717+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0032",
+    "active_round_id": "WI-06-0033",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "COMPLETE_MINIMAL_HISTORY_AND_SIGNATURE_SCHEMA",
       "target": "WI-06",
-      "description": "整合既有FORM讀取至IReportConfigRepository，從FORM_LOG還原Close原設定快照，驗證同一資源讀寫後接HTTP。"
+      "description": "於隔離HTTP host接合既有FORM的GET／Close，確認授權、錯誤翻譯及Repository並行；其他建立／更新入口尚未遷移，不切換全域DI。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2319,7 +2319,20 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0032/analyzer-scope.csproj",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0032/initial-sql-failure.log",
           "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0032/LegacyConsolidatedResourceReadTests.cs.txt",
-          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0032/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0032/README.md",
+          "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedReportConfigRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/LegacyFormCloseReceiptReader.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedConfigRepositoryTests.cs",
+          "src/verification/tools/run_consolidated_sql_tests.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0033/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0033/build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0033/sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0033/analyzer.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0033/analyzer-scope.csproj",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0033/initial-uuid-failure.log",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0033/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0033/run_consolidated_sql_tests.py.txt",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0033/initial-setup-failure.log"
         ],
         "review_refs": []
       },
@@ -2370,7 +2383,8 @@
         "WI-06-0029",
         "WI-06-0030",
         "WI-06-0031",
-        "WI-06-0032"
+        "WI-06-0032",
+        "WI-06-0033"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -47723,8 +47737,8 @@
           "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0032/README.md",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "83fa0ebba4dcbc2e4fac3d8b32d0760fbd509bbb",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -47786,12 +47800,176 @@
         "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
       ],
       "next_action": "整合既有FORM讀取至IReportConfigRepository，從FORM_LOG還原Close原設定快照，驗證同一資源讀寫後接HTTP。"
+    },
+    {
+      "round_id": "WI-06-0033",
+      "kind": "CONSOLIDATED_REPORT_CONFIG_REPOSITORY",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T10:11:12.518717+00:00",
+      "finished_at": "2026-11-19T10:11:12.518717+00:00",
+      "start_head": "83fa0ebba4dcbc2e4fac3d8b32d0760fbd509bbb",
+      "work_outcome": "COMPLETED",
+      "summary": "實作既有FORM的IReportConfigRepository讀取／Close，從FORM_LOG還原原快照；修復fixture長度與UUID判準，最終驗證通過。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0032"
+        ],
+        "evidence_refs": [
+          "src/verification/src/IP.Verification.Infrastructure/LegacyFormResourceReader.cs",
+          "src/verification/src/IP.Verification.Infrastructure/LegacyFormCloseCoordinator.cs"
+        ],
+        "allowed_actions": [
+          "固定隔離SQL Repository整合與合成資料測試"
+        ],
+        "blocked_actions": [
+          "現行庫寫入",
+          "宣稱HTTP完整驗收",
+          "未遷移其他入口前切換全域DI"
+        ]
+      },
+      "verification": [
+        {
+          "id": "prior-commit-spec-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "solution-build",
+          "status": "PASS"
+        },
+        {
+          "id": "repository-committed-close-and-original-replay",
+          "status": "PASS"
+        },
+        {
+          "id": "consolidated-sql-regression-cleanup",
+          "status": "PASS"
+        },
+        {
+          "id": "changed-scope-csr-ctr",
+          "status": "PASS"
+        },
+        {
+          "id": "initial-setup-and-uuid",
+          "status": "FAIL",
+          "resolution": "保留原始失敗證據；修復後相同情境PASS"
+        },
+        {
+          "id": "http-and-full-repository-concurrency",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedReportConfigRepository.cs",
+        "src/verification/src/IP.Verification.Infrastructure/LegacyFormCloseReceiptReader.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedConfigRepositoryTests.cs",
+        "src/verification/tools/run_consolidated_sql_tests.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0033/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0033/build.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0033/sql.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0033/analyzer.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0033/analyzer-scope.csproj",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0033/initial-uuid-failure.log",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0033/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0033/run_consolidated_sql_tests.py.txt",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0033/initial-setup-failure.log",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0033",
+        "expected_parent": "83fa0ebba4dcbc2e4fac3d8b32d0760fbd509bbb",
+        "allowed_paths": [
+          "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedReportConfigRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/LegacyFormCloseReceiptReader.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedConfigRepositoryTests.cs",
+          "src/verification/tools/run_consolidated_sql_tests.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0033/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0033/build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0033/sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0033/analyzer.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0033/analyzer-scope.csproj",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0033/initial-uuid-failure.log",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0033/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0033/run_consolidated_sql_tests.py.txt",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0033/initial-setup-failure.log",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "artifact_hashes": [
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedReportConfigRepository.cs",
+          "sha256": "566ca55b959c4f91a6a13ecf08f606e12bde0773e184fb8c2320c7df9290cb79"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/LegacyFormCloseReceiptReader.cs",
+          "sha256": "c1862afdbb9e15796b7dbc3c71706841e48f3b6fb9fc52c16b07f70043a6f24e"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedConfigRepositoryTests.cs",
+          "sha256": "75f9846e7660c902864a16ab58371ffc9be3bc8a8c1a45e18076b67a37a21ecf"
+        },
+        {
+          "path": "src/verification/tools/run_consolidated_sql_tests.py",
+          "sha256": "180de2040119e5cda29e4f9c0f1467acf35825766675542ba3dc7553996db13f"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0033/README.md",
+          "sha256": "02578284e78d70c066a2dc1e1619ae9b92ecd989a25c5456d25a184ab4f852f9"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0033/build.log",
+          "sha256": "29ce0f4947471cc3b3a232ef5649eacff4e6e8dec8d439daa002bbcb3e3bca2e"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0033/sql.log",
+          "sha256": "18bf3b6ed89c02aec357d843aaba2d179104378f39e825b6da9c7fc820cfa7a5"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0033/analyzer.log",
+          "sha256": "3874218d8db5b71bbb960272fa8b25473bb4936f25a04a0560e769f54c0c4fe4"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0033/analyzer-scope.csproj",
+          "sha256": "84427cc70dfb0eb46605eaf9a457404b54cb71c54429fa142d2357470bab3794"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0033/initial-uuid-failure.log",
+          "sha256": "2f2063cc95ad85d250bfdf23991cde4d91616469fe5e95312b67e73af7a5f90b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0033/README.md",
+          "sha256": "169863dd1cd5428a471ee19e2ef83c5e910af6ca987999cd9b703929816f6bda"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0033/run_consolidated_sql_tests.py.txt",
+          "sha256": "82ae4db1562ac535949e3c77eae1b21405ed90c07fad757a2f263428cb83622c"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0033/initial-setup-failure.log",
+          "sha256": "a9e2cdb594ccd825e7977044f3752349bb2ca73303068d259b2d5a202b6e6f45"
+        }
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "將所有新API FORM mutation接到既有serial加1與rowversion並行更新規則，驗HTTP與稽核/冪等",
+        "回報歷史、核章檔墓碑、稽核與冪等的舊表增強schema及帶資料升版/回退",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "去除v5原型FK與純ID Binding，接現行HTTP Repository",
+        "RESULT_LOG append-only權限、舊清理影響及serial分配驗證",
+        "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
+      ],
+      "next_action": "於隔離HTTP host接合既有FORM的GET／Close，確認授權、錯誤翻譯及Repository並行；其他建立／更新入口尚未遷移，不切換全域DI。"
     }
   ],
   "last_verified_commit": {
-    "sha": "5d5694c44534126110d59bebf4c0c517cfb56408",
+    "sha": "83fa0ebba4dcbc2e4fac3d8b32d0760fbd509bbb",
     "kind": "round",
-    "round_id": "WI-06-0031"
+    "round_id": "WI-06-0032"
   },
   "completion": {
     "goal_complete": false,

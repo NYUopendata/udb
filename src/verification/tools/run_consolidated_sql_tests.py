@@ -31,6 +31,7 @@ def main():
             cursor=setup.cursor()
             cursor.execute("INSERT dbo.SYS_B_PERIOD(PERIOD_KEY,PERIOD_SERIAL_KEY,YEAR,SEMESTER,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY) VALUES(%s,1,115,1,'Y','2026/11/19 00:00:00','WI06',1)",(catalog,))
             cursor.execute("INSERT dbo.SBR_REPORT_DISPLAY(REPORT_DISPLAY_KEY,REPORT_DISPLAY_SERIAL_KEY,REPORT_NAME,REPORT_DESC,REPORT_SEQ,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY) VALUES(%s,1,%s,'fixture',1,'Y','2026/11/19 00:00:00','WI06',1)",(catalog,run))
+            cursor.execute("INSERT dbo.SYS_B_USER(USER_KEY,USER_SERIAL_KEY,USER_ID,USER_NAME,JOB_TITLE,PASSWORD,E_MAIL,IP_ADR,FIRST_TIME,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY) VALUES(%s,7,%s,'fixture','fixture','not-a-login','fixture@example.invalid','127.0.0.1','N','Y','2026/11/19 00:00:00','WI06',1)",(catalog,catalog))
             setup.commit()
             catalog_created=True
         return subprocess.run(['dotnet','test','src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj',
@@ -42,14 +43,16 @@ def main():
             cleanup.autocommit(False)
             cursor=cleanup.cursor()
             try:
-                cursor.execute('DELETE l FROM dbo.QA_OPENDATA_STAT_AUDIT_FORM_LOG l JOIN dbo.QA_OPENDATA_STAT_AUDIT_FORM f ON f.QA_OPENDATA_STAT_KEY=l.QA_OPENDATA_STAT_KEY WHERE f.FORM_KEY=%s AND f.TRX_USER_KEY=%s',(run,'WI06'))
-                cursor.execute('DELETE dbo.QA_OPENDATA_STAT_AUDIT_FORM WHERE FORM_KEY=%s AND TRX_USER_KEY=%s',(run,'WI06'))
-                cursor.execute('SELECT COUNT(*) FROM dbo.QA_OPENDATA_STAT_AUDIT_FORM WHERE FORM_KEY=%s',(run,))
+                cursor.execute('DELETE l FROM dbo.QA_OPENDATA_STAT_AUDIT_FORM_LOG l JOIN dbo.QA_OPENDATA_STAT_AUDIT_FORM f ON f.QA_OPENDATA_STAT_KEY=l.QA_OPENDATA_STAT_KEY WHERE (f.FORM_KEY=%s AND f.TRX_USER_KEY=%s) OR (f.PERIOD_KEY=%s AND f.TRX_USER_KEY=%s)',(run,'WI06',catalog,catalog))
+                cursor.execute('DELETE dbo.QA_OPENDATA_STAT_AUDIT_FORM WHERE (FORM_KEY=%s AND TRX_USER_KEY=%s) OR (PERIOD_KEY=%s AND TRX_USER_KEY=%s)',(run,'WI06',catalog,catalog))
+                cursor.execute('SELECT COUNT(*) FROM dbo.QA_OPENDATA_STAT_AUDIT_FORM WHERE FORM_KEY=%s OR (PERIOD_KEY=%s AND TRX_USER_KEY=%s)',(run,catalog,catalog))
                 if cursor.fetchone()[0] != 0: raise RuntimeError('Committed test fixture cleanup failed')
                 if catalog_created:
+                    cursor.execute("DELETE dbo.QA_OPENDATA_STAT_AUDIT_STAGE_WINDOW WHERE PERIOD_KEY=%s",(catalog,))
+                    cursor.execute("DELETE dbo.SYS_B_USER WHERE USER_KEY=%s AND USER_ID=%s AND TRX_USER_KEY='WI06'",(catalog,catalog))
                     cursor.execute("DELETE dbo.SBR_REPORT_DISPLAY WHERE REPORT_DISPLAY_KEY=%s AND REPORT_NAME=%s AND TRX_USER_KEY='WI06'",(catalog,run))
                     cursor.execute("DELETE dbo.SYS_B_PERIOD WHERE PERIOD_KEY=%s AND TRX_USER_KEY='WI06'",(catalog,))
-                cursor.execute("SELECT (SELECT COUNT(*) FROM dbo.SYS_B_PERIOD WHERE PERIOD_KEY=%s)+(SELECT COUNT(*) FROM dbo.SBR_REPORT_DISPLAY WHERE REPORT_DISPLAY_KEY=%s)",(catalog,catalog))
+                cursor.execute("SELECT (SELECT COUNT(*) FROM dbo.SYS_B_PERIOD WHERE PERIOD_KEY=%s)+(SELECT COUNT(*) FROM dbo.SBR_REPORT_DISPLAY WHERE REPORT_DISPLAY_KEY=%s)+(SELECT COUNT(*) FROM dbo.SYS_B_USER WHERE USER_KEY=%s)+(SELECT COUNT(*) FROM dbo.QA_OPENDATA_STAT_AUDIT_STAGE_WINDOW WHERE PERIOD_KEY=%s)",(catalog,catalog,catalog,catalog))
                 if catalog_created and cursor.fetchone()[0] != 0: raise RuntimeError('Catalog fixture cleanup failed')
                 cleanup.commit()
             except Exception:
