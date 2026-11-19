@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>資訊公開檢核：舊表加欄相容性與側表去留</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+  </style>
+  <style>
+  :root{color-scheme:light}body{font:16px/1.65 system-ui,'Noto Sans CJK TC',sans-serif;color:#183047;background:#f5f8fb;max-width:1200px;margin:auto;padding:2rem}h1{font-size:2rem;color:#123c5a}h2{border-left:5px solid #2d79a3;padding-left:.7rem;margin-top:2.5rem}blockquote{background:#fff2d6;border-left:4px solid #d39016;padding:.6rem 1rem;margin:1rem 0}table{border-collapse:collapse;width:100%;background:#fff;margin:1rem 0 2rem}th,td{padding:.65rem;border:1px solid #d7e0e7;text-align:left;vertical-align:top}th{background:#e7f0f7;position:sticky;top:0}code{font:.88em ui-monospace,monospace;color:#214c6d;overflow-wrap:anywhere}nav#TOC{background:white;padding:1rem;border:1px solid #d7e0e7}a{color:#166899}p{max-width:95ch}strong{color:#143e5c}@media(max-width:760px){body{padding:1rem}table{display:block;overflow-x:auto}}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">資訊公開檢核：舊表加欄相容性與側表去留</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#wi-06既有表加欄與側表收斂的相容性查證">WI-06：既有表加欄與側表收斂的相容性查證</a>
+<ul>
+<li><a href="#三個影響新表去留的相容性限制">三個影響新表去留的相容性限制</a></li>
+<li><a href="#其餘舊表的歸屬">其餘舊表的歸屬</a></li>
+<li><a href="#本地加欄探針與限制">本地加欄探針與限制</a></li>
+<li><a href="#接續實作門檻">接續實作門檻</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="wi-06既有表加欄與側表收斂的相容性查證">WI-06：既有表加欄與側表收斂的相容性查證</h1>
+<p>本輪接續 <a href="../WI-06-0011/legacy-gap-first.md">舊表缺口審查稿</a>。以下是從舊站讀寫程式、既有 View、唯讀資料輪廓與隔離庫交易探針取得的證據；<strong>不是已核定 DDL，也沒有寫入現行資料庫</strong>。前稿的「先評估加欄」是待查選項，本稿修正其中三項過度樂觀的假設。</p>
+<h2 id="三個影響新表去留的相容性限制">三個影響新表去留的相容性限制</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>資料</th>
+<th>舊站實際路徑</th>
+<th>對加欄／減表的影響</th>
+<th>目前結論</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SYS_B_PERIOD</code></td>
+<td><code>PeriodController</code> 使用共用 <code>SysPeriodService</code>；非檢核模組亦讀期別（例如 <code>SwipEntityService</code> 與匯入工具）。檢核清單的期別選擇也直接讀此表。</td>
+<td>第一、二階段各有開關窗與提前結束，這是檢核業務政策，不是共用學年學期的固有屬性。若加在 PERIOD，兩階段多欄位及版次會污染所有期別，並由共用主檔承擔非本模組的生命週期。</td>
+<td><strong>保留一張階段期程政策表較合理</strong>。它的主鍵是期別 UK＋階段，主要欄位是開啟、截止、提前結束及併發版本；雖欄數少，卻有獨立業務事實。先前「沒有理由建側表」的說法撤回。正式表責任仍需 DBA 複核。</td>
+</tr>
+<tr class="even">
+<td><code>QA_OPENDATA_STAT_AUDIT_RESULT</code></td>
+<td><code>QaOpenDataStatFormAuditService.GetProcessingAuditForm</code> 第 115、123 行讀取<strong>全部</strong> RESULT，再按表冊鍵及 <code>TRX_USER_KEY</code> 配到清單，沒有過濾 <code>ACTIVE</code>。另一個 <code>QaOpenDataStatAuditResultService</code> 第 39–42 行只讀 <code>ACTIVE=Y</code> 且操作者仍為有效舊帳號的列。</td>
+<td>若每次修訂都往 RESULT 追加一列，即使把舊列標成 <code>ACTIVE=N</code>，第一條舊讀取路徑仍會看到兩筆，顯示與統計可能錯誤；只更新一列則無法保留不可變的完整歷次意見及 IdentityServer 操作者。</td>
+<td><strong>保留一張回報歷史表的候選</strong>，舊 RESULT 暫作相容的目前列，新歷史逐次記完整備註、版本、actor 及撤回；需由新 API 的目前狀態表決定生效版本。若舊站入口停止讀寫並完成切換，可再評估把歷史搬回擴充 RESULT。前稿「逐次新增 RESULT 即可」不成立於並行期。</td>
+</tr>
+<tr class="odd">
+<td><code>SYS_B_FILE</code></td>
+<td><code>SysFileController.ServiceDeleteCommit</code> 第 46–48 行先刪實體內容，再呼叫 <code>Service.Delete</code> 刪 FILE 列；第 49–59 行在無檔時更新 <code>SIGNATURE.HAVE_FILE</code>。</td>
+<td>給 FILE 增加摘要及刪除時間欄，仍會隨舊刪除路徑失去資料列。新需求要求單檔刪內容、永久留摘要與刪除紀錄，舊 <code>SYS_B_FILE_LOG</code> 未含摘要。</td>
+<td><strong>專屬核章檔事件／墓碑紀錄有必要的強證據</strong>，除非先改造所有刪除入口並驗證舊站相容；不把 <code>HAVE_FILE</code> 當完成真值。要再判斷可否在一張提交歷史表同時容納組版次與檔案墓碑，避免兩張重疊表。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="其餘舊表的歸屬">其餘舊表的歸屬</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>既有表</th>
+<th>判斷與原因</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>QA_OPENDATA_STAT_AUDIT_FORM</code></td>
+<td><code>FORM_VIEW</code> 明確投影欄位，且只顯示 <code>CHECK_STATUS='Processing'</code>。新資料版本與 Close 時間可以先作 nullable 加欄；已關閉表冊須從原表讀取，不能只查舊 View。現行 886 列中有 2 組有效 <code>(PERIOD_KEY, SECTION, FORM_KEY)</code> 重複；新增業務 UK 前須由資料單位處理或建立受控的新版適用範圍，不可任選舊列。</td>
+</tr>
+<tr class="even">
+<td><code>QA_OPENDATA_STAT_AUDIT_SIGNATURE</code></td>
+<td>可考慮加需求版本與目前核章組指標，但 1,251 列中有 929 列 <code>SECTION=NULL</code>；舊站以 <code>ENTITY_STATUS='Processing'</code> 選學校時不按期別或階段限制。不能把舊 NULL 猜為第一階段，亦不能假定新增校期列不影響舊站選單。校期根狀態是否獨立，需用含舊列的相容性情境證明。</td>
+</tr>
+<tr class="odd">
+<td><code>QA_OPENDATA_STAT_AUDIT_NOTIFY</code></td>
+<td>只有每校期類型的彙總及 <code>NOTIFY_COUNT</code>；逐次派送需要獨立粒度，新增嘗試表有理由。舊表保留彙總，不以次數推論派送成功。</td>
+</tr>
+<tr class="even">
+<td><code>SBRD_UNIVERSITY_MTL</code></td>
+<td><code>UNIVERSITY_KEY</code> 已有 UK；不需 <code>SchoolBinding</code>。期別與 FORM 的純 ID 對照表也須先證明外部 API ID 無法直接取既有穩定鍵，否則刪去。</td>
+</tr>
+</tbody>
+</table>
+<p>目前優先的最小增強不是「所有東西都加側表」：舊 FORM、RESULT、SIGNATURE 與 FILE 繼續承擔既有主資料；新表只用於<strong>階段期程、校×表目前適用與狀態、不可變回報／核章檔歷史、必要的稽核與重送回執</strong>等舊表無法安全表示的粒度。通知嘗試在對應 WI 驗證。每張候選表都要列出業務欄位、生命週期、原表不能承擔的具體原因；純 ID 對照表先列為刪除候選。以上仍需決定正式命名與每張表的 UK；不用實體 FK，需在同一 SQL 交易檢查來源列存在、範圍及版次。</p>
+<h2 id="本地加欄探針與限制">本地加欄探針與限制</h2>
+<p>對固定容器 <code>VerificationLegacyEnhanced</code>、已驗證 v5 隔離庫，以一個 SQL 交易暫加 FORM 的 <code>DATA_REVISION</code>／<code>CLOSED_AT_UTC</code> 與 RESULT 的 <code>FORM_RPT_SEQ</code>／<code>FULL_COMMENT</code>／<code>ACTOR_ISSUER</code>／<code>ACTOR_SUBJECT</code>，均為 nullable。使用<strong>省略新欄</strong>的舊式 INSERT 分別寫入 FORM、RESULT，均成功且新欄為 NULL；舊 <code>QA_OPENDATA_STAT_AUDIT_FORM_VIEW</code> 查詢可編譯。最後 rollback，重新核對 v5 完整 schema 指紋與升版帳本，與探針前同為 <code>8540a3dfb75a43da9276a67d6fc3e5d5ec294f49cba5f210adb4544f587f7df1</code>。探針未連現行庫、未保留 fixture。</p>
+<p>這只證明<strong>可空加欄與這兩個舊式 SQL INSERT 的結構相容</strong>；未證明 EF6 所有讀寫、實際舊資料、並行舊站、核章檔案生命週期或正式 API 驗收。現行唯讀 snapshot 另顯示 10 筆有效 RESULT 找不到 FORM、2,218 筆找不到學校、9 筆 <code>HAVE_FILE=Y</code> 卻沒有附件 metadata；這些都要在來源對帳中列缺口，不自動修補。</p>
+<h2 id="接續實作門檻">接續實作門檻</h2>
+<ol type="1">
+<li>在空隔離庫以 UDB 大寫底線命名，設計最小表與舊表 nullable 加欄；只用 UK、交易驗證及版本檢查，移除 v5 原型的 FK 與純 ID Binding。先提供完整 DDL 差異、帶資料升版及回退規則。</li>
+<li>使用合成但具代表性的舊列驗證：同校多次 RESULT、<code>SECTION=NULL</code> 核章、同名 FORM、上傳後刪一檔、資料提供者只異動部分學校；失敗時主資料、歷史、稽核同交易回復。</li>
+<li>將新持久化接到現行 HTTP 使用的 <code>IPreUploadCheckRepository</code> 與一致讀取路徑，核對 IdentityServer 操作者、ETag、部分成功及來源版本；隔離測試不能替代正式資料與獨立複核。</li>
+</ol>
+<p>來源：<code>IP_Web.Service.ReportVerification/QaOpenDataStatFormAuditService.cs</code>、<code>QaOpenDataStatAuditResultService.cs</code>、<code>slnOpenInfo/Areas/Backend/Controllers/System/SysFileController.cs</code>、<code>System/PeriodController.cs</code>、<code>Verification/QaOpendataStatAuditSignatureController.cs</code>、<code>local-db/reference-schema.sql</code>、<code>local-db/catalog-constraints.sql</code>、<code>read-only/snapshot.json</code>。</p>
+</body>
+</html>

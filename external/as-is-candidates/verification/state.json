@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 139,
+  "state_revision": 140,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T08:42:08.873704+00:00",
+  "updated_at": "2026-11-19T08:48:39.688371+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0011",
+    "active_round_id": "WI-06-0012",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "LEGACY_FIRST_SCHEMA_COMPATIBILITY_PROOF",
+      "kind": "IMPLEMENT_MINIMAL_LEGACY_EXTENSION_SCHEMA",
       "target": "WI-06",
-      "description": "先以既有 DDL 與舊站讀寫證明可加欄範圍，再定最小新增表與相容升版；現行資料庫維持唯讀。"
+      "description": "依已查明舊讀寫限制產出最小 UDB/UK/無 FK 候選 DDL，在隔離庫做帶資料升版、回退與業務情境驗證；維持現行資料庫唯讀。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2213,7 +2213,9 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0009/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0010/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0011/legacy-gap-first.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0011/legacy-gap-first.html"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0011/legacy-gap-first.html",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0012/legacy-compatibility.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0012/legacy-compatibility.html"
         ],
         "review_refs": []
       },
@@ -2243,7 +2245,8 @@
         "WI-06-0008",
         "WI-06-0009",
         "WI-06-0010",
-        "WI-06-0011"
+        "WI-06-0011",
+        "WI-06-0012"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -45253,8 +45256,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0011/legacy-gap-first.html",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "2392887d6f1fa1c53863b22fba5caa7cb89cd581",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/implementation-evidence/WI-06-0011/legacy-gap-first.md",
@@ -45279,12 +45282,128 @@
           "sha256": "d7610ce2e2abaa3344a4625d56898786d42a36d7d6551df6863bd84d6673e4ee"
         }
       ]
+    },
+    {
+      "round_id": "WI-06-0012",
+      "kind": "LEGACY_READ_WRITE_COMPATIBILITY_PROOF",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T08:48:39.688371+00:00",
+      "finished_at": "2026-11-19T08:48:39.688371+00:00",
+      "start_head": "2392887d6f1fa1c53863b22fba5caa7cb89cd581",
+      "work_outcome": "COMPLETED",
+      "summary": "核對舊站實際 RESULT、FILE、PERIOD 讀寫路徑，修正前輪加欄假設；隔離 v5 以交易暫加 FORM/RESULT nullable 欄，舊式 INSERT 與 FORM View 查詢通過，回滾後指紋相同；產出修正後側表必要性報告。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-01",
+          "WI-05",
+          "WI-06-0011"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/read-only/snapshot.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0011/legacy-gap-first.md"
+        ],
+        "allowed_actions": [
+          "舊站讀寫路徑與 DDL 靜態查證",
+          "固定隔離庫 rollback-only 加欄探針",
+          "相容性設計報告"
+        ],
+        "blocked_actions": [
+          "現行資料庫寫入",
+          "把隔離探針當成 EF6 全路徑或正式 API 驗收",
+          "不經帶資料升版即替換 v5 schema"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "2392887d6f1fa1c53863b22fba5caa7cb89cd581"
+        },
+        {
+          "id": "specification-hashes",
+          "status": "PASS",
+          "scope": "12 個規格輸入 SHA-256 均相符"
+        },
+        {
+          "id": "legacy-write-read-static-trace",
+          "status": "PASS",
+          "scope": "FORM_VIEW、GetProcessingAuditForm、ResultService、SysFileController/Repository、Period 使用路徑"
+        },
+        {
+          "id": "rollback-only-nullable-column-probe",
+          "status": "PASS",
+          "scope": "固定容器 VerificationLegacyEnhanced v5；FORM/RESULT 舊式 INSERT 省略新增欄成功，FORM_VIEW 可編譯；ROLLBACK 後 v5 schema hash 相同"
+        },
+        {
+          "id": "sandbox-v5-inventory",
+          "status": "PASS",
+          "scope": "29 舊表、2 View、28 UK、v5 hash 8540a3df..."
+        },
+        {
+          "id": "html-and-json-structure",
+          "status": "PASS",
+          "scope": "Pandoc standalone、HTML parser、state JSON"
+        },
+        {
+          "id": "normal-solution-build",
+          "status": "PASS",
+          "scope": "Verification.Sql.slnx --no-restore -m:1；0 warning/error"
+        },
+        {
+          "id": "focused-safety-test",
+          "status": "PASS",
+          "scope": "LegacySqlReportRepositoryTests.Guard_rejects_a_reference_database_before_connecting；僅既有守衛"
+        },
+        {
+          "id": "ef6-all-paths-new-schema-http-acceptance",
+          "status": "NOT_RUN",
+          "scope": "本輪未更改正式 schema，亦未接新 API"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0012",
+        "expected_parent": "2392887d6f1fa1c53863b22fba5caa7cb89cd581",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0012/legacy-compatibility.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0012/legacy-compatibility.html",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0012/legacy-compatibility.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0012/legacy-compatibility.html",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "以 UDB 大寫底線、UK 及無 FK 重建最小持久化方案；保留業務上必要的階段期程與歷史資料粒度",
+        "處理 FORM 兩組有效重複與 SIGNATURE 929 筆 NULL 階段的來源歧義",
+        "帶資料升版與舊站並行相容、回退及故障注入",
+        "將新持久化接至現行 HTTP Repository 與一致讀取並經獨立複核"
+      ],
+      "next_action": "依已查明舊讀寫限制產出最小 UDB/UK/無 FK 候選 DDL，在隔離庫做帶資料升版、回退與業務情境驗證；維持現行資料庫唯讀。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0012/legacy-compatibility.md",
+          "sha256": "1f152878d72cf8295c1d95f9ddddf348025ec240a066828eaca9be6e27b6234f"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0012/legacy-compatibility.html",
+          "sha256": "8a21ee72c7be0a81a98335d54504bf54ef15ae359d025f6eebb87a75e0830a60"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "dfb826789fdbbdaa0fb433490f1ffe7916d326d1",
+    "sha": "2392887d6f1fa1c53863b22fba5caa7cb89cd581",
     "kind": "round",
-    "round_id": "WI-06-0010"
+    "round_id": "WI-06-0011"
   },
   "completion": {
     "goal_complete": false,
@@ -45432,7 +45551,9 @@
       ],
       "scope": "WI-06舊表+側表持久化與後續依賴schema",
       "status": "EVIDENCE_CAPTURED_PENDING_SPEC_AND_IMPLEMENTATION",
-      "evidence_ref": "external/as-is-candidates/verification/implementation-evidence/WI-06-0011/legacy-gap-first.md"
+      "evidence_ref": "external/as-is-candidates/verification/implementation-evidence/WI-06-0011/legacy-gap-first.md",
+      "compatibility_evidence_ref": "external/as-is-candidates/verification/implementation-evidence/WI-06-0012/legacy-compatibility.md",
+      "implementation_status": "LEGACY_READ_WRITE_PROOF_ONLY_SCHEMA_AND_HTTP_PENDING"
     }
   ]
 }
