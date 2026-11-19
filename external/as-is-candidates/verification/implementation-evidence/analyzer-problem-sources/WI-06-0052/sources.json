@@ -1,0 +1,20 @@
+[
+  {
+    "path": "src/verification/src/IP.Verification.Api/Controllers/ConfigurationListsController.cs",
+    "commit": "3d87b282f678ce9b9140ffd7b5714a5db87e3c98",
+    "sha256": "3a1ddfece64e5f84a4e57d160d69ca7b809a42a5f616f044ec766ff293036e7d",
+    "diagnostic": "CSR001"
+  },
+  {
+    "path": "src/verification/src/IP.Verification.Api/Controllers/InitialSchoolAssignmentsController.cs",
+    "commit": "3d87b282f678ce9b9140ffd7b5714a5db87e3c98",
+    "sha256": "08a1f5921b5d6b60fcd5401914412b02619fda9463becf898d0569db0643816b",
+    "diagnostic": "CSR003"
+  },
+  {
+    "path": "src/verification/src/IP.Verification.Api/Controllers/SchoolApplicabilityChangesController.cs",
+    "commit": "3d87b282f678ce9b9140ffd7b5714a5db87e3c98",
+    "sha256": "edae7b9b0397f414d0dd6fc939325d08fbd02a4528ca8b51bb1733b5c46bcf44",
+    "diagnostic": "CSR003"
+  }
+]

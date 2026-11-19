@@ -17,7 +17,7 @@ public sealed class ConfigurationListsController(ConfigurationListRuntime runtim
         if (!TryRequest(period, out var request)) return BadRequest(ApiErrors.InvalidRequest());
         if (runtime.Service is null) return StatusCode(503, ApiErrors.ConfigurationListUnavailable());
         var page = await runtime.Service.ListStagesAsync(Actor(), request!, cancellationToken);
-        return Respond(page, items => new ListVerificationStagesResponse(items.Select(StageResource.From).ToArray(), page.NextPageToken));
+        return Respond(page, ProjectStages);
     }
 
     [HttpGet("/v1/verificationPeriods/{period}/reportConfigs")]
@@ -27,7 +27,7 @@ public sealed class ConfigurationListsController(ConfigurationListRuntime runtim
         if (!TryRequest(period, out var request)) return BadRequest(ApiErrors.InvalidRequest());
         if (runtime.Service is null) return StatusCode(503, ApiErrors.ConfigurationListUnavailable());
         var page = await runtime.Service.ListConfigsAsync(Actor(), request!, cancellationToken);
-        return Respond(page, items => new ListReportConfigsResponse(items.Select(ReportConfigResource.From).ToArray(), page.NextPageToken));
+        return Respond(page, ProjectConfigs);
     }
     private VerificationActor Actor() => HttpContext.Features.Get<VerificationActor>() ?? throw new InvalidOperationException("Missing verified actor.");
     private bool TryRequest(string period, out ConfigurationListRequest? request)
@@ -45,9 +45,14 @@ public sealed class ConfigurationListsController(ConfigurationListRuntime runtim
         if (values.Count != 1) return false;
         value = values[0] ?? ""; return true;
     }
-    private IActionResult Respond<T>(ConfigurationPage<T> page, Func<IReadOnlyList<T>, object> success) => page.Outcome switch
+    private object ProjectStages(ConfigurationPage<StageSnapshot> page) =>
+        new ListVerificationStagesResponse(page.Items.Select(StageResource.From).ToArray(), page.NextPageToken);
+    private object ProjectConfigs(ConfigurationPage<ReportConfigSnapshot> page) =>
+        new ListReportConfigsResponse(page.Items.Select(ReportConfigResource.From).ToArray(), page.NextPageToken);
+
+    private IActionResult Respond<T>(ConfigurationPage<T> page, Func<ConfigurationPage<T>, object> success) => page.Outcome switch
     {
-        ConfigurationListOutcome.Success => Ok(success(page.Items)),
+        ConfigurationListOutcome.Success => Ok(success(page)),
         ConfigurationListOutcome.Denied => StatusCode(403, ApiErrors.PermissionDenied()),
         ConfigurationListOutcome.AccessUnavailable => StatusCode(503, ApiErrors.AccessUnavailable()),
         ConfigurationListOutcome.InvalidRequest => BadRequest(ApiErrors.InvalidRequest()),

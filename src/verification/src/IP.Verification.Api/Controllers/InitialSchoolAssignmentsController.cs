@@ -38,7 +38,7 @@ public sealed class InitialSchoolAssignmentsController(InitialSchoolAssignmentRu
             _ => throw new InvalidOperationException("Unknown initialization outcome.")
         };
     }
-    private static bool Parse(JsonElement body, out Guid? requestId)
+    private bool Parse(JsonElement body, out Guid? requestId)
     {
         requestId = null;
         if (body.ValueKind != JsonValueKind.Object) return false;

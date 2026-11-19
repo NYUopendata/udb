@@ -43,7 +43,7 @@ public sealed class SchoolApplicabilityChangesController(SchoolApplicabilityChan
         };
     }
 
-    private static bool TryParse(JsonElement body, out IReadOnlyList<string>? desired,
+    private bool TryParse(JsonElement body, out IReadOnlyList<string>? desired,
         out string? etag, out string? reason, out Guid? requestId)
     {
         desired = null; etag = null; reason = null; requestId = null;

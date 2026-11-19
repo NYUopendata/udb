@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 179,
+  "state_revision": 180,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T11:28:50.481859+00:00",
+  "updated_at": "2026-11-19T11:31:54.259496+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0051",
+    "active_round_id": "WI-06-0052",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "COMPLETE_MINIMAL_HISTORY_AND_SIGNATURE_SCHEMA",
       "target": "WI-06",
-      "description": "修復剩餘控制器CSR診斷並保留原始碼及等價驗證，再接consolidated FORM設定更新；跨期併發鎖定另需代表情境驗證。"
+      "description": "修復Program與BatchOperationJson診斷，查明生成protobuf分析邊界；接續consolidated設定更新。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2411,7 +2411,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0048/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0050/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0052/README.md"
         ],
         "review_refs": []
       },
@@ -2481,7 +2482,8 @@
         "WI-06-0048",
         "WI-06-0049",
         "WI-06-0050",
-        "WI-06-0051"
+        "WI-06-0051",
+        "WI-06-0052"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -50731,8 +50733,8 @@
           "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0051/sources.json",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "3d87b282f678ce9b9140ffd7b5714a5db87e3c98",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -50823,9 +50825,177 @@
         "修復WI-06-0049擴大完整API掃描的既有CSR001/CSR003診斷；不得宣稱全專案analyzer通過"
       ],
       "next_action": "修復剩餘控制器CSR診斷並保留原始碼及等價驗證，再接consolidated FORM設定更新；跨期併發鎖定另需代表情境驗證。"
+    },
+    {
+      "round_id": "WI-06-0052",
+      "kind": "API_CONTROLLER_ANALYZER_FIX",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T11:29:59.666897+00:00",
+      "finished_at": "2026-11-19T11:31:54.259496+00:00",
+      "start_head": "3d87b282f678ce9b9140ffd7b5714a5db87e3c98",
+      "work_outcome": "COMPLETED",
+      "summary": "清單投影改具名整頁映射，初始化及適用表冊解析改instance邊界；三控制器CSR已消除，分頁/初始化API及調整單校適用表冊HTTP SQL通過。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0051"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/README.md"
+        ],
+        "allowed_actions": [
+          "修復既有API analyzer與隔離情境驗證"
+        ],
+        "blocked_actions": [
+          "正式資料寫入",
+          "正式驗收宣稱"
+        ]
+      },
+      "verification": [
+        {
+          "id": "prior-commit-spec-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "solution-build",
+          "status": "PASS"
+        },
+        {
+          "id": "controller-csr-diagnostics-cleared",
+          "status": "PASS"
+        },
+        {
+          "id": "configuration-initialization-applicability-api",
+          "status": "PASS"
+        },
+        {
+          "id": "applicability-product-http-sql",
+          "status": "PASS"
+        },
+        {
+          "id": "full-api-csr",
+          "status": "FAIL"
+        },
+        {
+          "id": "real-external-independent-acceptance",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "src/verification/src/IP.Verification.Api/Controllers/ConfigurationListsController.cs",
+        "src/verification/src/IP.Verification.Api/Controllers/InitialSchoolAssignmentsController.cs",
+        "src/verification/src/IP.Verification.Api/Controllers/SchoolApplicabilityChangesController.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0052/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0052/api-analyzer.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0052/api-analyzers.targets",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0052/api-tests.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0052/build.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0052/sql-http-runner.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0052/sql-http.log",
+        "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0052/ConfigurationListsController.cs",
+        "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0052/InitialSchoolAssignmentsController.cs",
+        "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0052/SchoolApplicabilityChangesController.cs",
+        "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0052/sources.json",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0052",
+        "expected_parent": "3d87b282f678ce9b9140ffd7b5714a5db87e3c98",
+        "allowed_paths": [
+          "src/verification/src/IP.Verification.Api/Controllers/ConfigurationListsController.cs",
+          "src/verification/src/IP.Verification.Api/Controllers/InitialSchoolAssignmentsController.cs",
+          "src/verification/src/IP.Verification.Api/Controllers/SchoolApplicabilityChangesController.cs",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0052/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0052/api-analyzer.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0052/api-analyzers.targets",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0052/api-tests.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0052/build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0052/sql-http-runner.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0052/sql-http.log",
+          "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0052/ConfigurationListsController.cs",
+          "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0052/InitialSchoolAssignmentsController.cs",
+          "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0052/SchoolApplicabilityChangesController.cs",
+          "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0052/sources.json",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "artifact_hashes": [
+        {
+          "path": "src/verification/src/IP.Verification.Api/Controllers/ConfigurationListsController.cs",
+          "sha256": "a78b66ef14f8adefa48fce264d9dd740686195ed34c227b6e7b75ada3d4380e7"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/Controllers/InitialSchoolAssignmentsController.cs",
+          "sha256": "0e2e573c8fc3750a855d51e620acc561289ec24d7f6c016e7b4105ca123f4251"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/Controllers/SchoolApplicabilityChangesController.cs",
+          "sha256": "c7d8ecb85338b2bf5b20c24039bc76e094ca2141678f61952b313f27a86c278c"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0052/README.md",
+          "sha256": "6d893f405d0b1b2f4d32f035efb5cadb5ba537fe5dde2cd37560833726671349"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0052/api-analyzer.log",
+          "sha256": "965bfa9295e2cd133f8796807bb19bd715429398afb288e79b5f2821a18e8831"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0052/api-analyzers.targets",
+          "sha256": "d0046082ce17dc14b2eff0b4c0a31fc87be36515ed165fe6b9b1a5d4a5628d53"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0052/api-tests.log",
+          "sha256": "17bde01593cd8bd7a437ac084e24014a489e3e13313223f28e13c272ae42415e"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0052/build.log",
+          "sha256": "b0b9b2c0d976ea20b77e8a6222ef69e2d2eb7c241e74616373075eaa693c894e"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0052/sql-http-runner.py",
+          "sha256": "e8681a1ca73581ee7561d44b13742bb3f119665dab7b8c173c4396d75f17626d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0052/sql-http.log",
+          "sha256": "c77bb59020b3312c07046e4e252d421c6d7a7217a80110ec8f5500ee27363367"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0052/ConfigurationListsController.cs",
+          "sha256": "3a1ddfece64e5f84a4e57d160d69ca7b809a42a5f616f044ec766ff293036e7d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0052/InitialSchoolAssignmentsController.cs",
+          "sha256": "08a1f5921b5d6b60fcd5401914412b02619fda9463becf898d0569db0643816b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0052/SchoolApplicabilityChangesController.cs",
+          "sha256": "edae7b9b0397f414d0dd6fc939325d08fbd02a4528ca8b51bb1733b5c46bcf44"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0052/sources.json",
+          "sha256": "a3bb21a3fdeb4ed19b07ee3293ab7db04d9398ee12942b0f89005e49f3649655"
+        }
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "將所有新API FORM mutation接到既有serial加1與rowversion並行更新規則，驗HTTP與稽核/冪等",
+        "回報歷史、核章檔墓碑、稽核與冪等的舊表增強schema及帶資料升版/回退",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "去除v5原型FK與純ID Binding，接現行HTTP Repository",
+        "RESULT_LOG append-only權限、舊清理影響及serial分配驗證",
+        "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容",
+        "修復WI-06-0049擴大完整API掃描的既有CSR001/CSR003診斷；不得宣稱全專案analyzer通過"
+      ],
+      "next_action": "修復Program與BatchOperationJson診斷，查明生成protobuf分析邊界；接續consolidated設定更新。"
     }
   ],
-  "last_verified_commit": "de388f0f5be5ddfea8192ccec0be9bca110aab8e",
+  "last_verified_commit": "3d87b282f678ce9b9140ffd7b5714a5db87e3c98",
   "completion": {
     "goal_complete": false,
     "all_work_items_accepted": false,
