@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 156,
+  "state_revision": 157,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T09:49:37.690286+00:00",
+  "updated_at": "2026-11-19T09:54:01.278322+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0028",
+    "active_round_id": "WI-06-0029",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "COMPLETE_MINIMAL_HISTORY_AND_SIGNATURE_SCHEMA",
       "target": "WI-06",
-      "description": "驗Close跨提交/重啟重送與並行、跨主體及過期，再接IReportConfigRepository與HTTP。"
+      "description": "補齊Close跨主體與回執過期邊界，接IReportConfigRepository及HTTP；程序重啟與完整授權期程驗收仍待完成。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2288,7 +2288,13 @@
           "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedFormCloseTests.cs",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0028/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0028/analyzer.log",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0028/analyzer-scope.csproj"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0028/analyzer-scope.csproj",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedDurableCloseTests.cs",
+          "src/verification/tools/run_consolidated_sql_tests.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0029/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0029/analyzer.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0029/analyzer-scope.csproj",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0029/sql.log"
         ],
         "review_refs": []
       },
@@ -2335,7 +2341,8 @@
         "WI-06-0025",
         "WI-06-0026",
         "WI-06-0027",
-        "WI-06-0028"
+        "WI-06-0028",
+        "WI-06-0029"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -47177,8 +47184,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0028/analyzer-scope.csproj",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "76bc1c935e8bc1ec05ff5379cf56baddce5b41d2",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -47212,12 +47219,131 @@
         "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
       ],
       "next_action": "驗Close跨提交/重啟重送與並行、跨主體及過期，再接IReportConfigRepository與HTTP。"
+    },
+    {
+      "round_id": "WI-06-0029",
+      "kind": "DURABLE_CLOSE_REPLAY_AND_CONCURRENT_REQUESTS",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T09:54:01.278322+00:00",
+      "finished_at": "2026-11-19T09:54:01.278322+00:00",
+      "start_head": "76bc1c935e8bc1ec05ff5379cf56baddce5b41d2",
+      "work_outcome": "COMPLETED",
+      "summary": "驗證Close跨提交新連線重播與並行相同請求僅寫一次稽核；runner依執行識別清理隔離合成資料。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0028"
+        ],
+        "evidence_refs": [
+          "src/verification/src/IP.Verification.Infrastructure/LegacyFormCloseCoordinator.cs"
+        ],
+        "allowed_actions": [
+          "固定隔離SQL跨提交與並行驗證"
+        ],
+        "blocked_actions": [
+          "現行庫寫入",
+          "宣稱HTTP完整驗收"
+        ]
+      },
+      "verification": [
+        {
+          "id": "prior-commit-spec-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "solution-build",
+          "status": "PASS"
+        },
+        {
+          "id": "committed-new-connection-replay",
+          "status": "PASS"
+        },
+        {
+          "id": "concurrent-identical-request",
+          "status": "PASS"
+        },
+        {
+          "id": "run-scoped-fixture-cleanup",
+          "status": "PASS"
+        },
+        {
+          "id": "changed-scope-csr-ctr",
+          "status": "PASS"
+        },
+        {
+          "id": "actor-expiry-process-restart-http",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedDurableCloseTests.cs",
+        "src/verification/tools/run_consolidated_sql_tests.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0029/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0029/analyzer.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0029/analyzer-scope.csproj",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0029/sql.log",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0029",
+        "expected_parent": "76bc1c935e8bc1ec05ff5379cf56baddce5b41d2",
+        "allowed_paths": [
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedDurableCloseTests.cs",
+          "src/verification/tools/run_consolidated_sql_tests.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0029/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0029/analyzer.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0029/analyzer-scope.csproj",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0029/sql.log",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "artifact_hashes": [
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedDurableCloseTests.cs",
+          "sha256": "fb483cf14f1a2c58f84953e727b2ee1309c65d8c503ce6be17b3c3d52fd39432"
+        },
+        {
+          "path": "src/verification/tools/run_consolidated_sql_tests.py",
+          "sha256": "8230f57153f69a65928cf72a7e8100aa3753d9bb7a00070b7de31d97fa44b0e2"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0029/README.md",
+          "sha256": "0f32735c2391ee7514e75fceecb8a7a832cb3330e2c063cbd30751e5a3f2a928"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0029/analyzer.log",
+          "sha256": "c1b518a726d14033e3867a8226065c42e066442fbc4f7ed3c11e25706b90d4d1"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0029/analyzer-scope.csproj",
+          "sha256": "a71d7f505409284917f469831ffb10185e4c2a7dee9175107df932590e11c879"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0029/sql.log",
+          "sha256": "ac35bde765a97f5760a5bd4f6aa1e71e9ee69e789473edd06f636fea859ed5a1"
+        }
+      ],
+      "previous_goal_turn_classification": "NO_PROGRESS",
+      "remaining_work": [
+        "將所有新API FORM mutation接到既有serial加1與rowversion並行更新規則，驗HTTP與稽核/冪等",
+        "回報歷史、核章檔墓碑、稽核與冪等的舊表增強schema及帶資料升版/回退",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "去除v5原型FK與純ID Binding，接現行HTTP Repository",
+        "RESULT_LOG append-only權限、舊清理影響及serial分配驗證",
+        "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
+      ],
+      "next_action": "補齊Close跨主體與回執過期邊界，接IReportConfigRepository及HTTP；程序重啟與完整授權期程驗收仍待完成。"
     }
   ],
   "last_verified_commit": {
-    "sha": "ce0b28e83e1ccb86b36afe7d70b1ee57e4f5e165",
+    "sha": "76bc1c935e8bc1ec05ff5379cf56baddce5b41d2",
     "kind": "round",
-    "round_id": "WI-06-0027"
+    "round_id": "WI-06-0028"
   },
   "completion": {
     "goal_complete": false,
