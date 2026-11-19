@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 131,
+  "state_revision": 132,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T06:56:45.228789+00:00",
+  "updated_at": "2026-11-19T07:04:02.771622+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0003",
+    "active_round_id": "WI-06-0004",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "DESIGN_LEGACY_FIRST_PERSISTENCE",
+      "kind": "DESIGN_MINIMAL_LEGACY_EXTENSION",
       "target": "WI-06",
-      "description": "以容器可寫舊表結構＋增強表建立逐操作鍵映射與同交易方案；先核對FORM/RESULT/SIGNATURE/NOTIFY/FILE寫入、相容查詢及目前原型表的合併/退役。"
+      "description": "在VerificationLegacyEnhanced增加最小增強表及FORM／RESULT寫入契約，驗證舊鍵映射、同交易回滾與相容查詢；再處理SIGNATURE／NOTIFY／FILE。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -1947,10 +1947,12 @@
         "QA"
       ],
       "observed_rounds": [
-        "WI-06-0003"
+        "WI-06-0003",
+        "WI-06-0004"
       ],
       "evidence_refs": [
-        "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/README.md"
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0004/README.md"
       ]
     }
   ],
@@ -2198,7 +2200,8 @@
           "src/verification/contracts/persistence.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0002.json",
           "src/verification/contracts/response-persistence.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0004/README.md"
         ],
         "review_refs": []
       },
@@ -2220,7 +2223,8 @@
       "round_ids": [
         "WI-06-0001",
         "WI-06-0002",
-        "WI-06-0003"
+        "WI-06-0003",
+        "WI-06-0004"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -44109,8 +44113,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/verification-logs.tar.gz",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "c886c798a66b1ffff2d6b9cfa0b3c38e4bd04fd2",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
@@ -44160,12 +44164,143 @@
           "sha256": "d2ca1d40b26e7b90e7a71cdf84124c056e4ff038f7f3ff4cb1f3f6bcd2fda3bc"
         }
       ]
+    },
+    {
+      "round_id": "WI-06-0004",
+      "kind": "WRITABLE_LEGACY_SCHEMA_SANDBOX",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T07:04:02.771622+00:00",
+      "finished_at": "2026-11-19T07:04:02.771622+00:00",
+      "start_head": "c886c798a66b1ffff2d6b9cfa0b3c38e4bd04fd2",
+      "work_outcome": "COMPLETED",
+      "summary": "建立獨立可寫舊表結構測試庫，對照29表、2 View、28個實際UK；驗證開發帳號寫入與rollback，不匯入現行資料或改動唯讀參考庫。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-01",
+          "WI-06"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/read-only/snapshot.json",
+          "external/as-is-candidates/verification/local-db/catalog-manifest.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0003/README.md"
+        ],
+        "allowed_actions": [
+          "在受保護本地容器建立獨立可寫測試庫及空的legacy結構，作為後續增強表交易驗證"
+        ],
+        "blocked_actions": [
+          "在現行資料庫寫入或套DDL",
+          "把舊表結構重現視為正式新規則驗收",
+          "在唯讀參考庫寫入"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "c886c798a66b1ffff2d6b9cfa0b3c38e4bd04fd2"
+        },
+        {
+          "id": "specification-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "first-apply",
+          "status": "PASS",
+          "scope": "固定本地容器建立29表、2 View、28 UK；全表空"
+        },
+        {
+          "id": "structure-and-write-rollback-probe",
+          "status": "PASS",
+          "scope": "逐表欄位/collation/PK/UK、db_owner角色及實際CREATE/INSERT rollback"
+        },
+        {
+          "id": "repeat-apply-and-verify",
+          "status": "PASS",
+          "scope": "ALREADY_APPLIED，結構未漂移"
+        },
+        {
+          "id": "reference-database-roles",
+          "status": "PASS",
+          "scope": "兩個參考庫開發帳號仍僅db_datareader，原型庫權限未改"
+        },
+        {
+          "id": "normal-api-regression",
+          "status": "PASS",
+          "scope": "一般API方案無失敗；數量不作品質指標"
+        },
+        {
+          "id": "sql-solution-build-first-attempt",
+          "status": "ENV_FAIL",
+          "scope": "與一般回歸並行寫同一obj cache遭IOException；已依序重跑"
+        },
+        {
+          "id": "sql-solution-build-sequential",
+          "status": "PASS",
+          "scope": "0 warning/error"
+        },
+        {
+          "id": "script-syntax-links-and-diff-check",
+          "status": "PASS"
+        },
+        {
+          "id": "enhancement-table-transactions",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "formal-target-and-independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0004",
+        "expected_parent": "c886c798a66b1ffff2d6b9cfa0b3c38e4bd04fd2",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/local-db/legacy-enhanced.py",
+          "external/as-is-candidates/verification/local-db/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0004/README.md",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/local-db/legacy-enhanced.py",
+        "external/as-is-candidates/verification/local-db/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0004/README.md",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "沿用legacy表並新增表增強；現行資料庫唯讀，容器可作後續遷移驗證。",
+      "remaining_work": [
+        "最小增強表與FORM/RESULT/SIGNATURE/NOTIFY/FILE同交易寫入及相容查詢",
+        "合成資料故障、重送與回退驗證",
+        "正式目標、舊站並行與來源異常、DBA/業務獨立複核"
+      ],
+      "next_action": "在VerificationLegacyEnhanced新增最小增強表，先實作FORM/RESULT舊鍵與新任務身分映射。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-enhanced.py",
+          "sha256": "fe050fd2490243da81f40e66d5287a8433f9002ac892e3badf916d407517b4d7"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/README.md",
+          "sha256": "c292b6fa02246d432c128dffe1119e23924338390b0b9c6f1af31b1085eec2ba"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0004/README.md",
+          "sha256": "38ab6c2bff23e3e0336d8c09077d344a8db784d3c086de9f6160651417dc9b7c"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "aee950797655041d972bb3ed7d140bcdfe513124",
+    "sha": "c886c798a66b1ffff2d6b9cfa0b3c38e4bd04fd2",
     "kind": "round",
-    "round_id": "WI-18-0024"
+    "round_id": "WI-06-0003"
   },
   "completion": {
     "goal_complete": false,

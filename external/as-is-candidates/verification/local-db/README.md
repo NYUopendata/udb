@@ -23,8 +23,20 @@
 | `VerificationLegacyReference` | 依已分析模型建立 29 張表及 2 個 View；開發帳號為 db_datareader 並有 VIEW DEFINITION，沒有寫入權限。 |
 | `VerificationLegacyCatalog` | 另建的舊結構對照庫：相同 29 表／2 View，加上現行唯讀擷取的 28 個 unique constraint；開發帳號唯讀。只供重現舊限制與差異，不是新 API 設計。 |
 | `VerificationMigration` | 後續新 API／遷移可寫入目標；開發帳號為此庫的 db_owner。尚未建立產品領域 schema，待相應契約與 WI 門檻通過後實作。 |
+| `VerificationLegacyEnhanced` | WI-06-0004 新增的獨立可寫舊表結構測試庫；目前只有空的 legacy 結構和來源 UK，供後續增強表與交易實驗。 |
 
 本輪未從現行資料庫匯入資料。參考庫是空的模型快照；必要的合成 fixture 或經核准的去識別化資料應另以可追溯輪次載入。開發帳號在本地參考庫的唯讀限制與現行 DB 的唯讀裁定是兩件事；不要調高現行 DB 權限來完成測試。
+
+## 舊表優先的獨立可寫測試庫（WI-06-0004）
+
+使用者指定舊表作主資料、以新增表補強後，`legacy-enhanced.py` 在**同一受保護容器內**建立固定名稱 `VerificationLegacyEnhanced`。它從已審查的 SSDL／View 模型與 2026-11-17 唯讀 snapshot 重建 29 張空表、2 個 View、28 個實際擷取的 unique constraint；此庫的開發帳號可寫。腳本先核對 snapshot 與模型雜湊，拒絕接管有任何使用者物件而沒有本工具標記的同名庫；重跑只核對結構，不刪表、不重置資料。此時尚**沒有**新規則的增強表或 API Repository，不能當成最終 schema。
+
+```sh
+python3 external/as-is-candidates/verification/local-db/legacy-enhanced.py apply
+python3 external/as-is-candidates/verification/local-db/legacy-enhanced.py verify
+```
+
+`verify` 逐表核對欄位／collation／PK／UK，確認表皆空且開發帳號有本庫寫入角色；`VerificationLegacyReference`、`VerificationLegacyCatalog` 的唯讀權限及 `VerificationMigration` 原型庫不更動。不得把此庫當作現行資料庫還原：沒有現行資料、檔案、job、額外 module，也未驗證新 API 或同交易寫入。後續在這個庫建立最小增強表與合成交易情境；正式資料庫仍只讀。
 
 ## 啟停與初始化
 
