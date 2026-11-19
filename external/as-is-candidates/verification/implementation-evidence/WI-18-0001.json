@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-18-0001",
+  "recorded_at": "2026-11-19T00:01:04.358251+00:00",
+  "evidence_level": "ISOLATED_CROSS_ITEM_ACCEPTANCE_REHEARSAL_NOT_FORMAL_ACCEPTANCE",
+  "source_hashes": [
+    {
+      "path": "external/as-is-candidates/verification/work-items/items.json",
+      "sha256": "2817474fa648f2bce370913829ada623047986a23267de9bc30e089b5d145f7f"
+    },
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/wi18-isolated-key-scenarios.md",
+      "sha256": "f93e228b7e3ec3f28d21f7ad754124061ce97b70813054ec11a98c260740ea89"
+    }
+  ],
+  "delivered": [
+    "在隔離 SQL 與合成身分／附件環境執行 AC23 競爭及上傳後重新核章、AC25 HTTP 程序中斷、核章第二檔失敗重送四個關鍵情境",
+    "保存逐測試名稱、結果、時間與 TRX 雜湊；明列 Repository 與 HTTP 入口的差異及未驗收範圍",
+    "正式同等依賴、全部 E／AC、150 校容量及獨立複核未執行，WI-18 不放行"
+  ],
+  "verification": {
+    "previous_commit_reconciliation": "PASS_e0eeaa208f6a64aba9c68f078d8ad8f3bc24377f",
+    "isolated_sql_scenario_results": [
+      {
+        "local_path": "/tmp/verification-wi18-0001/verification-wi18-0001.trx",
+        "sha256": "5a57a5dae142a32949dab7801cef64f3cebda27eacede3ab8545d1127faa9506",
+        "results": [
+          {
+            "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.UploadHttp_second_file_failure_stays_yellow_and_same_request_retry_commits_original_group",
+            "outcome": "Passed",
+            "duration": "00:00:00.6380109"
+          },
+          {
+            "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchHttpProcess_kill_during_uncommitted_write_retains_admission_and_new_host_completes_once",
+            "outcome": "Passed",
+            "duration": "00:00:02.4051815"
+          },
+          {
+            "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Signature_and_withdraw_serialize_both_commit_orders_without_two_effective_results(uploadFirst: True)",
+            "outcome": "Passed",
+            "duration": "00:00:00.2290744"
+          },
+          {
+            "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Signature_and_withdraw_serialize_both_commit_orders_without_two_effective_results(uploadFirst: False)",
+            "outcome": "Passed",
+            "duration": "00:00:00.6367410"
+          }
+        ]
+      },
+      {
+        "local_path": "/tmp/verification-wi18-0001/verification-wi18-0001-post-upload.trx",
+        "sha256": "5669a6071e39cae2ac818cf531168c74f21b6e795814aa6a33d8ab82eede3f20",
+        "results": [
+          {
+            "name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.School_can_withdraw_and_recheck_after_upload_until_deadline_and_must_reupload_to_complete",
+            "outcome": "Passed",
+            "duration": "00:00:00.5978091"
+          }
+        ]
+      }
+    ],
+    "general_solution_build": {
+      "command": "dotnet build src/verification/Verification.slnx --nologo -v:q",
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0
+    },
+    "isolated_sql_solution_build": {
+      "command": "dotnet build src/verification/Verification.Sql.slnx --nologo -v:q",
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0
+    },
+    "full_general_regression": {
+      "command": "dotnet test src/verification/Verification.slnx --no-restore --logger 'console;verbosity=quiet'",
+      "status": "PASS",
+      "passed": 1869,
+      "failed": 0
+    },
+    "formal_api_acceptance": "NOT_RUN",
+    "independent_review": "NOT_RUN"
+  },
+  "limits": [
+    "四個隔離情境五個結果；不等於 E1–E15、AC01–AC32 完整覆蓋。",
+    "核章與撤回兩順序及上傳後重新核章用 Repository 入口；HTTP 程序中斷與第二檔失敗使用隔離 HTTP，皆非正式 IdentityServer／部署。",
+    "TRX 原始檔位於本機 /tmp，版控內保存測試結果、名稱、時間與 SHA-256；缺正式來源、負載門檻及簽認。"
+  ],
+  "current_database_accessed": false,
+  "container_database_accessed": true,
+  "push_performed": false
+}

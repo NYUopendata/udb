@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 79,
+  "state_revision": 80,
   "path_base": "repository-root",
-  "updated_at": "2026-11-18T23:56:18.646547+00:00",
+  "updated_at": "2026-11-19T00:01:04.358251+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -978,14 +978,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-17-0001",
-    "active_work_item_id": "WI-17",
+    "active_round_id": "WI-18-0001",
+    "active_work_item_id": "WI-18",
     "next_work_item_id": "WI-07",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "PREPARE_WI18_API_ACCEPTANCE",
-      "target": "WI-18",
-      "description": "先做 WI-18 不依賴真實來源的 API 驗收清單與故障入口盤點；WI-17 真實兩輪演練等待 Q08/X01。"
+      "kind": "RETURN_TO_API_GAPS",
+      "target": "WI-13/WI-07",
+      "description": "回到尚可自行完成的 WI-13／WI-07 API 缺口，優先補真正寫入或查詢入口；WI-18 正式放行待前置完成。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -1584,6 +1584,59 @@
       "evidence_refs": [
         "external/as-is-candidates/verification/implementation-evidence/WI-17-0001.json",
         "external/as-is-candidates/verification/migration/wi17-source-target-gates.md"
+      ]
+    },
+    {
+      "id": "WI18-FORMAL-01",
+      "status": "OPEN",
+      "affects": [
+        "WI-18"
+      ],
+      "source_refs": [
+        "X07"
+      ],
+      "category": "ACCEPTANCE_GATE",
+      "can_investigate_autonomously": true,
+      "description": "WI-05～17 尚未全部結案；正式同等依賴、獨立資料、完整 E／AC 實測與獨立複核未具備。",
+      "required_resolution": "逐項完成前置 WI 與業務裁定，沿正式 API 入口用獨立預期值實測 E1–E15、AC01–AC32，零未解釋差異後由 QA／業務／獨立審查者簽認。",
+      "owner_roles": [
+        "QA",
+        "業務驗收者",
+        "獨立審查者",
+        "API 開發"
+      ],
+      "observed_rounds": [
+        "WI-18-0001"
+      ],
+      "evidence_refs": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0001.json",
+        "external/as-is-candidates/verification/implementation-evidence/wi18-isolated-key-scenarios.md"
+      ]
+    },
+    {
+      "id": "WI18-PERF-01",
+      "status": "OPEN",
+      "affects": [
+        "WI-18"
+      ],
+      "source_refs": [
+        "X09"
+      ],
+      "category": "EXTERNAL_EVIDENCE",
+      "can_investigate_autonomously": false,
+      "description": "150 校與尖峰負載下的即時延遲、跨頁一致性、失聯及容量門檻未核定。",
+      "required_resolution": "API／維運／QA 先量測正式同等環境，再核定最大延遲、容量與失聯門檻並驗證。",
+      "owner_roles": [
+        "API",
+        "維運",
+        "QA"
+      ],
+      "observed_rounds": [
+        "WI-18-0001"
+      ],
+      "evidence_refs": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0001.json",
+        "external/as-is-candidates/verification/implementation-evidence/wi18-isolated-key-scenarios.md"
       ]
     }
   ],
@@ -2409,23 +2462,36 @@
     },
     {
       "id": "WI-18",
-      "execution_status": "NOT_STARTED",
+      "execution_status": "IN_PROGRESS",
       "acceptance": {
-        "status": "NOT_RUN",
-        "evidence_refs": [],
+        "status": "PARTIAL",
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0001.json"
+        ],
         "review_refs": []
       },
       "entry_gates": {
-        "status": "NOT_ASSESSED",
+        "status": "AVAILABLE_SUBDELIVERABLE_ONLY",
         "source_refs": [
+          "WI-05..WI-17",
           "X07",
           "X09"
         ],
-        "evidence_refs": []
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0001.json",
+          "external/as-is-candidates/verification/implementation-evidence/wi18-isolated-key-scenarios.md"
+        ],
+        "scope": "隔離預演可先執行；正式 API 放行須前置 WI 驗收與全部 E／AC、獨立複核。"
       },
-      "round_ids": [],
+      "round_ids": [
+        "WI-18-0001"
+      ],
       "completion_round_id": null,
-      "last_error": null
+      "last_error": {
+        "category": "FORMAL_API_ACCEPTANCE_PRECONDITIONS_PENDING",
+        "message": "四個隔離關鍵情境通過；正式入口、完整 E／AC、容量門檻及獨立複核未滿足。",
+        "blocks_entire_goal": false
+      }
     },
     {
       "id": "WI-19",
@@ -35855,8 +35921,8 @@
           "external/as-is-candidates/verification/state.json",
           "external/as-is-candidates/verification/migration/wi17-source-target-gates.md"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "e0eeaa208f6a64aba9c68f078d8ad8f3bc24377f",
+        "reconciliation_status": "MATCHED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/implementation-evidence/WI-17-0001.json",
@@ -35881,12 +35947,129 @@
           "sha256": "d20094095768aa5dc43b28ca49f9c86cac71f7df94bb27bdb7cc41de0fa55727"
         }
       ]
+    },
+    {
+      "round_id": "WI-18-0001",
+      "kind": "ISOLATED_ACCEPTANCE_REHEARSAL",
+      "work_item_id": "WI-18",
+      "started_at": "2026-11-19T00:01:04.358251+00:00",
+      "finished_at": "2026-11-19T00:01:04.358251+00:00",
+      "start_head": "e0eeaa208f6a64aba9c68f078d8ad8f3bc24377f",
+      "work_outcome": "PARTIAL",
+      "summary": "隔離 SQL 執行四個關鍵跨模組情境、五個結果皆 PASS；明確區分 Repository／HTTP 入口，正式 API 放行及完整 E／AC 仍 NOT_RUN。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-05",
+          "WI-06",
+          "WI-07",
+          "WI-08",
+          "WI-09",
+          "WI-10",
+          "WI-11",
+          "WI-12",
+          "WI-13",
+          "WI-14",
+          "WI-15",
+          "WI-16",
+          "WI-17"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/04-data-and-acceptance.md",
+          "external/as-is-candidates/verification/implementation-evidence/wi18-isolated-key-scenarios.md"
+        ],
+        "allowed_actions": [
+          "隔離跨項 AC23／AC25 與核章故障情境預演",
+          "結果與入口分級記錄"
+        ],
+        "blocked_actions": [
+          "宣稱全部 E／AC 通過",
+          "正式 API 放行",
+          "WI-18 結案"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "e0eeaa208f6a64aba9c68f078d8ad8f3bc24377f"
+        },
+        {
+          "id": "isolated-key-scenarios",
+          "status": "PASS",
+          "scenarios": 4,
+          "results": 5
+        },
+        {
+          "id": "general-build",
+          "status": "PASS",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "id": "isolated-sql-build",
+          "status": "PASS",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "id": "full-general",
+          "status": "PASS",
+          "passed": 1869
+        },
+        {
+          "id": "formal-api-acceptance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI18-FORMAL-01",
+        "WI18-PERF-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-18-0001",
+        "expected_parent": "e0eeaa208f6a64aba9c68f078d8ad8f3bc24377f",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0001.json",
+          "external/as-is-candidates/verification/state.json",
+          "external/as-is-candidates/verification/implementation-evidence/wi18-isolated-key-scenarios.md"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0001.json",
+        "external/as-is-candidates/verification/state.json",
+        "external/as-is-candidates/verification/implementation-evidence/wi18-isolated-key-scenarios.md"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "以業務情境與關鍵失敗模式測試；不以案例數當驗收結果。",
+      "work_finished_at": "2026-11-19T00:01:04.358251+00:00",
+      "remaining_work": [
+        "WI-05～17 個別結案與相關 Q／K 決策、正式依賴與獨立資料",
+        "E1–E15／AC01–AC32 正式 API 入口追溯與實測、150 校容量／X09 門檻、故障回退、獨立複核及放行簽認"
+      ],
+      "next_action": "回到尚可自行完成的 WI-13／WI-07 API 缺口，優先補真正寫入或查詢入口；WI-18 正式放行待前置完成。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0001.json",
+          "sha256": "3293f6fbe30ab479975cffe466615751c7113e77721307f9ccad24b64646c638"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/wi18-isolated-key-scenarios.md",
+          "sha256": "f93e228b7e3ec3f28d21f7ad754124061ce97b70813054ec11a98c260740ea89"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "3d39e0a715415879184940c4ae510beda490b9e4",
+    "sha": "e0eeaa208f6a64aba9c68f078d8ad8f3bc24377f",
     "kind": "round",
-    "round_id": "WI-16-0001"
+    "round_id": "WI-17-0001"
   },
   "completion": {
     "goal_complete": false,
