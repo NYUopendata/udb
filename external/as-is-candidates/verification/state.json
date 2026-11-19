@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 119,
+  "state_revision": 120,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T05:15:00.855606+00:00",
+  "updated_at": "2026-11-19T05:21:23.969476+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1150,14 +1150,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-11-0023",
-    "active_work_item_id": "WI-11",
-    "next_work_item_id": "WI-11",
+    "active_round_id": "WI-05-0003",
+    "active_work_item_id": "WI-05",
+    "next_work_item_id": "WI-05",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "REVIEW_WI11_FORMAL_GATES_AND_NEXT_API_ITEM",
-      "target": "WI-11",
-      "description": "檢視 WI-11 已交付 API 對正式儲存 X05 與身分來源的接合缺口；若仍需外部證據，轉向 WI-12～WI-20 不依賴該證據的 API 與驗收準備成果。"
+      "kind": "CONFIRM_EFFECTIVE_GRANT_SOURCE",
+      "target": "WI-05",
+      "description": "確認現有部署是否有未在這兩個 repository 的有效授權讀取契約；若無，準備受控唯讀投影或新增服務契約供 WI-05 adapter 使用；同時接續不依賴此來源的 API 子成果。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -1812,6 +1812,36 @@
         "external/as-is-candidates/verification/implementation-evidence/WI-18-0001.json",
         "external/as-is-candidates/verification/implementation-evidence/wi18-isolated-key-scenarios.md"
       ]
+    },
+    {
+      "id": "WI05-GRANT-SOURCE-01",
+      "status": "OPEN",
+      "affects": [
+        "WI-05",
+        "WI-11",
+        "WI-18",
+        "WI-19"
+      ],
+      "source_refs": [
+        "X02",
+        "src/verification/contracts/effective-grant-source-audit.md"
+      ],
+      "category": "EXTERNAL_EVIDENCE",
+      "can_investigate_autonomously": true,
+      "description": "現有 IdentityServer session 與 Account 管理查詢不能提供逐操作、逐校期表冊的同一時點有效授權；產品 API 目前預設拒絕。",
+      "required_resolution": "確認部署是否已有可用的逐資源有效授權契約；若無，經授權建立唯讀投影或新服務查詢，核定服務身分與路由，取得去識別化有效及撤權樣本並驗證 fail-closed。",
+      "owner_roles": [
+        "帳號／身分服務維護者",
+        "Verification 開發",
+        "業務權限管理者"
+      ],
+      "observed_rounds": [
+        "WI-05-0003"
+      ],
+      "evidence_refs": [
+        "src/verification/contracts/effective-grant-source-audit.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-05-0003/README.md"
+      ]
     }
   ],
   "work_items": [
@@ -2018,7 +2048,9 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-05-0001.json",
           "src/verification/contracts/identity.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-05-0002.json",
-          "src/verification/contracts/resource-authorization.md"
+          "src/verification/contracts/resource-authorization.md",
+          "src/verification/contracts/effective-grant-source-audit.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-05-0003/README.md"
         ],
         "review_refs": []
       },
@@ -2036,12 +2068,13 @@
       },
       "round_ids": [
         "WI-05-0001",
-        "WI-05-0002"
+        "WI-05-0002",
+        "WI-05-0003"
       ],
       "completion_round_id": null,
       "last_error": {
-        "category": "ACTUAL_IDENTITY_AND_GRANTS_PENDING",
-        "message": "可重用身分及資源授權骨幹已有合成證據；真實接合與獨立複核仍待完成，不阻擋隔離持久化。",
+        "category": "EFFECTIVE_GRANT_SOURCE_PENDING",
+        "message": "Account 管理查詢與 IdentityServer account.* 權限不足以建立校期表冊有效 grant；正式授權來源及獨立複核待補。",
         "blocks_entire_goal": false
       }
     },
@@ -42247,8 +42280,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0023/SignatureHistoryListService.before-csr.cs.txt",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "0184f47c142a3c8631b41e84ddba51458bc2f14d",
+        "reconciliation_status": "MATCHED"
       },
       "deliverable_paths": [
         "src/verification/contracts/signature-attachment-read-http.md",
@@ -42314,12 +42347,120 @@
           "sha256": "9d6eb02f1d6088ff49358497e11d6a6a476fa3b85fe484693a764b4c541b779c"
         }
       ]
+    },
+    {
+      "round_id": "WI-05-0003",
+      "kind": "EFFECTIVE_GRANT_SOURCE_AUDIT",
+      "work_item_id": "WI-05",
+      "started_at": "2026-11-19T05:21:23.969476+00:00",
+      "finished_at": "2026-11-19T05:21:23.969476+00:00",
+      "start_head": "0184f47c142a3c8631b41e84ddba51458bc2f14d",
+      "work_outcome": "COMPLETED",
+      "summary": "核對 IdentityServer 與 Account API 的現有身分、帳號、群組及管理查詢契約；證實尚缺逐資源有效授權來源，列出正式 adapter 必要資料與拒絕邊界。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-02",
+          "WI-04"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/interfaces/identity-integration.md",
+          "external/as-is-candidates/verification/interfaces/authorization-mapping.md",
+          "src/verification/contracts/resource-authorization.md"
+        ],
+        "allowed_actions": [
+          "讀取鄰近服務原始碼並記錄來源契約",
+          "明定正式有效授權來源缺口與接合條件"
+        ],
+        "blocked_actions": [
+          "將 account.* 或管理查詢直接當檢核授權",
+          "正式資料庫寫入",
+          "宣稱真實授權或部署已驗收"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "0184f47c142a3c8631b41e84ddba51458bc2f14d"
+        },
+        {
+          "id": "specification-hashes",
+          "status": "PASS",
+          "count": 12
+        },
+        {
+          "id": "source-contract-audit",
+          "status": "PASS",
+          "evidence_ref": "external/as-is-candidates/verification/implementation-evidence/WI-05-0003/README.md"
+        },
+        {
+          "id": "solution-build",
+          "status": "PASS",
+          "scope": "current solution; final sequential run, 0 warnings"
+        },
+        {
+          "id": "resource-authorization-synthetic-regression",
+          "status": "PASS",
+          "scope": "focused API tests with synthetic grants"
+        },
+        {
+          "id": "formal-effective-grants",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "formal-identity-and-account-service",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI05-GRANT-SOURCE-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-05-0003",
+        "expected_parent": "0184f47c142a3c8631b41e84ddba51458bc2f14d",
+        "allowed_paths": [
+          "src/verification/contracts/effective-grant-source-audit.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-05-0003/README.md",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "src/verification/contracts/effective-grant-source-audit.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-05-0003/README.md",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "沿用既有 IdentityServer、Account API；外部 API 路由與域名由容器注入，正式資料庫僅唯讀；不以測試數量判定品質。",
+      "work_finished_at": "2026-11-19T05:21:23.969476+00:00",
+      "remaining_work": [
+        "提供或核定可供 Verification 使用的即時逐資源有效授權來源及服務間權限",
+        "取得實際部署 IdentityServer/Account 路由與去識別化授權負例",
+        "完成正式服務接合、驗收及獨立複核"
+      ],
+      "next_action": "確認現有部署是否有未在這兩個 repository 的有效授權讀取契約；若無，準備受控唯讀投影或新增服務契約供 WI-05 adapter 使用；同時接續不依賴此來源的 API 子成果。",
+      "artifact_hashes": [
+        {
+          "path": "src/verification/contracts/effective-grant-source-audit.md",
+          "sha256": "9d8e2c232262ad9f20c63e3f18c4c9e8d2ae5a98d10af3c447b0d4779485a955"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-05-0003/README.md",
+          "sha256": "04745df9d37c88966d625fbc9102d71225470917fb7e393c0dc9ac7bc155d3da"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "da56f2cd7be437698481a098087aca177d3b1287",
+    "sha": "0184f47c142a3c8631b41e84ddba51458bc2f14d",
     "kind": "round",
-    "round_id": "WI-11-0022"
+    "round_id": "WI-11-0023"
   },
   "completion": {
     "goal_complete": false,
