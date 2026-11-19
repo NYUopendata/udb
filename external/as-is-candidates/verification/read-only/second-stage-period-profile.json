@@ -1,0 +1,165 @@
+{
+  "schema_version": "verification.second-stage-period-profile.v1",
+  "captured_at": "2026-11-19T06:01:26.061221+00:00",
+  "source_kind": "LIVE_READ_ONLY",
+  "database_identity": "IP_114_PRODUCTION",
+  "status": "CAPTURED",
+  "profile": {
+    "status": "PASS",
+    "rows": [
+      {
+        "period_key": "0000000000A4",
+        "form_rows": 9,
+        "distinct_report_forms": 9,
+        "processing_rows": 0,
+        "finished_rows": 9,
+        "active_result_rows": 0,
+        "forms_with_results": 0,
+        "distinct_result_actors": 0
+      },
+      {
+        "period_key": "00001454D013",
+        "form_rows": 45,
+        "distinct_report_forms": 45,
+        "processing_rows": 0,
+        "finished_rows": 45,
+        "active_result_rows": 160,
+        "forms_with_results": 1,
+        "distinct_result_actors": 160
+      },
+      {
+        "period_key": "000015905D4C",
+        "form_rows": 39,
+        "distinct_report_forms": 39,
+        "processing_rows": 0,
+        "finished_rows": 39,
+        "active_result_rows": 0,
+        "forms_with_results": 0,
+        "distinct_result_actors": 0
+      },
+      {
+        "period_key": "0000171C190F",
+        "form_rows": 26,
+        "distinct_report_forms": 26,
+        "processing_rows": 0,
+        "finished_rows": 26,
+        "active_result_rows": 0,
+        "forms_with_results": 0,
+        "distinct_result_actors": 0
+      },
+      {
+        "period_key": "0000171C1910",
+        "form_rows": 1,
+        "distinct_report_forms": 1,
+        "processing_rows": 0,
+        "finished_rows": 1,
+        "active_result_rows": 0,
+        "forms_with_results": 0,
+        "distinct_result_actors": 0
+      },
+      {
+        "period_key": "000017625739",
+        "form_rows": 36,
+        "distinct_report_forms": 36,
+        "processing_rows": 0,
+        "finished_rows": 36,
+        "active_result_rows": 0,
+        "forms_with_results": 0,
+        "distinct_result_actors": 0
+      },
+      {
+        "period_key": "00001773C9EC",
+        "form_rows": 36,
+        "distinct_report_forms": 36,
+        "processing_rows": 0,
+        "finished_rows": 36,
+        "active_result_rows": 0,
+        "forms_with_results": 0,
+        "distinct_result_actors": 0
+      },
+      {
+        "period_key": "00001C8E798D",
+        "form_rows": 24,
+        "distinct_report_forms": 24,
+        "processing_rows": 0,
+        "finished_rows": 24,
+        "active_result_rows": 0,
+        "forms_with_results": 0,
+        "distinct_result_actors": 0
+      },
+      {
+        "period_key": "00001F02B421",
+        "form_rows": 4,
+        "distinct_report_forms": 4,
+        "processing_rows": 0,
+        "finished_rows": 4,
+        "active_result_rows": 0,
+        "forms_with_results": 0,
+        "distinct_result_actors": 0
+      },
+      {
+        "period_key": "00001F02B422",
+        "form_rows": 34,
+        "distinct_report_forms": 34,
+        "processing_rows": 0,
+        "finished_rows": 34,
+        "active_result_rows": 0,
+        "forms_with_results": 0,
+        "distinct_result_actors": 0
+      },
+      {
+        "period_key": "00002090C5F2",
+        "form_rows": 32,
+        "distinct_report_forms": 32,
+        "processing_rows": 0,
+        "finished_rows": 32,
+        "active_result_rows": 0,
+        "forms_with_results": 0,
+        "distinct_result_actors": 0
+      },
+      {
+        "period_key": "00002090C5F3",
+        "form_rows": 1,
+        "distinct_report_forms": 1,
+        "processing_rows": 0,
+        "finished_rows": 1,
+        "active_result_rows": 0,
+        "forms_with_results": 0,
+        "distinct_result_actors": 0
+      },
+      {
+        "period_key": "0000221BCEF0",
+        "form_rows": 34,
+        "distinct_report_forms": 34,
+        "processing_rows": 33,
+        "finished_rows": 1,
+        "active_result_rows": 0,
+        "forms_with_results": 0,
+        "distinct_result_actors": 0
+      }
+    ]
+  },
+  "query_audit": [
+    {
+      "label": "identity",
+      "statement_sha256": "02721714f86f0bb7027f5dc43f7019113b7e89f7f4a557bac19399c288f7f0d8",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 1
+    },
+    {
+      "label": "second_period_profile",
+      "statement_sha256": "6bdc8531d4d68a0ef2f99f436c2a13b38904704fb99b828f2a95f6f056f44d14",
+      "verb": "SELECT",
+      "status": "PASS",
+      "row_count": 13
+    }
+  ],
+  "writes_executed": 0,
+  "personal_rows_exported": 0,
+  "limitations": [
+    "Rows are grouped by legacy period key across history, not a nominated current period or approved task set.",
+    "Legacy result actor counts do not identify workgroup assignments or internal task grain.",
+    "No publication schedule, current data version, production mutation or API acceptance is inferred."
+  ]
+}

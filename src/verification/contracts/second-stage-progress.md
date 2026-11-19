@@ -13,3 +13,4 @@
 - `QaOpenDataStatFormController.Initial` 只對學校強制 `SECTION=First`；非學校分支按 `GetProcessingAuditForm(User.GetUserKey())` 顯示。`QaOpenDataStatFormAuditService.GetProcessingAuditForm` 依 `USER_KEY` 讀表冊並組合舊結果，沒有證明作業小組任務來源或專屬權限。
 - `QaOpenDataStatAuditResultController.ServiceAddNewCommit` 寫入舊結果；`AfterConfirm` 的去重及校別處理主要針對學校。這些是現行處理證據，不作為第二階段任務粒度、組內分派或新 API 寫入政策。
 - X08 仍缺可核對的任務粒度、指派來源、可操作期程、資料版本及發布交接證據；K10 的內部多選逐筆結果與重試語意尚未核定。取得證據前不建具體 Second 任務資料表或對外寫入入口，也不把本投影標為 WI-14 驗收通過。
+- [按期別唯讀彙總](../../../external/as-is-candidates/verification/read-only/second-stage-period-profile.md)顯示舊 Processing 集中於一個期別，而 160 筆結果來自另一歷史期別的一張表冊。這縮小來源對帳範圍，仍不指定遷移目標期別、任務粒度或組內分派；不能以舊結果數作新任務分母。

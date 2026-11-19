@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 123,
+  "state_revision": 124,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T05:57:28.859993+00:00",
+  "updated_at": "2026-11-19T06:03:29.321362+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1198,14 +1198,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-15-0012",
-    "active_work_item_id": "WI-15",
-    "next_work_item_id": "WI-15",
+    "active_round_id": "WI-14-0003",
+    "active_work_item_id": "WI-14",
+    "next_work_item_id": "WI-14",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "CONTINUE_API_INTEGRATION_PREPARATION",
-      "target": "WI-15",
-      "description": "等待 UI 技術落點回覆；其間接續不依賴 Q07 的 API 正式接合準備與高風險代表情境。"
+      "kind": "CONTINUE_SECOND_STAGE_SOURCE_RECONCILIATION",
+      "target": "WI-14",
+      "description": "依X08取得指定期別任務母體與授權權威；其間續做不依賴該裁定的API接合與代表情境。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2628,7 +2628,8 @@
         "status": "PARTIAL",
         "evidence_refs": [
           "external/as-is-candidates/verification/implementation-evidence/WI-14-0001.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-14-0002.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-14-0002.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-14-0003.json"
         ],
         "review_refs": []
       },
@@ -2640,15 +2641,21 @@
         ],
         "evidence_refs": [
           "external/as-is-candidates/verification/implementation-evidence/WI-14-0001.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-14-0002.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-14-0002.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-14-0003.json"
         ]
       },
       "round_ids": [
         "WI-14-0001",
-        "WI-14-0002"
+        "WI-14-0002",
+        "WI-14-0003"
       ],
       "completion_round_id": null,
-      "last_error": null
+      "last_error": {
+        "category": "SECOND_STAGE_ASSIGNMENT_AND_PERIOD_AUTHORITY_PENDING",
+        "message": "已取得按期別唯讀彙總，仍缺指定期別有效任務母體、作業小組逐任務指派、版本、期程及發布交接；不能開啟正式Second寫入。",
+        "blocks_entire_goal": false
+      }
     },
     {
       "id": "WI-15",
@@ -42877,8 +42884,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-15-0012/README.md",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "016e57d9e6491d126e465a056231b4fc6ad7c9bd",
+        "reconciliation_status": "VERIFIED_PARENT_TRAILER_PATHS"
       },
       "deliverable_paths": [
         "src/verification/src/IP.Verification.Api/External/NotificationApiRoutes.cs",
@@ -42918,12 +42925,141 @@
           "sha256": "c40af08cfcdca29ce38fcb2b686555bcb12c9c5a59256076a9734d05b8732b15"
         }
       ]
+    },
+    {
+      "round_id": "WI-14-0003",
+      "kind": "SECOND_STAGE_PERIOD_AGGREGATE_READ_ONLY",
+      "work_item_id": "WI-14",
+      "started_at": "2026-11-19T06:03:29.321362+00:00",
+      "finished_at": "2026-11-19T06:03:29.321362+00:00",
+      "start_head": "016e57d9e6491d126e465a056231b4fc6ad7c9bd",
+      "work_outcome": "COMPLETED",
+      "summary": "以固定唯讀SQL分期對帳Second歷史表冊與結果；33筆Processing和160筆結果分屬不同歷史期別，縮小X08來源判讀，不推定新任務分母。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-07",
+          "WI-08",
+          "WI-13",
+          "WI-14"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/read-only/second-stage-profile.json",
+          "src/verification/contracts/second-stage-progress.md"
+        ],
+        "allowed_actions": [
+          "現行資料庫固定SELECT彙總與來源對帳"
+        ],
+        "blocked_actions": [
+          "推定目標期別或任務分母",
+          "建立正式Second寫入／批次入口",
+          "把舊結果操作者視作組內指派"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "016e57d9e6491d126e465a056231b4fc6ad7c9bd"
+        },
+        {
+          "id": "specification-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "live-read-only-period-profile",
+          "status": "PASS",
+          "scope": "database identity, period aggregate, no personal rows/writes"
+        },
+        {
+          "id": "prior-capture-aggregate-reconciliation",
+          "status": "PASS",
+          "scope": "321 forms, 33 processing, 288 finished, 160 results, 1 form with results"
+        },
+        {
+          "id": "python-compile",
+          "status": "PASS"
+        },
+        {
+          "id": "solution-build",
+          "status": "PASS",
+          "scope": "zero warnings/errors"
+        },
+        {
+          "id": "focused-second-stage-projection",
+          "status": "PASS",
+          "scope": "existing pure projection unchanged"
+        },
+        {
+          "id": "formal-second-stage-api",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI14-X08-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-14-0003",
+        "expected_parent": "016e57d9e6491d126e465a056231b4fc6ad7c9bd",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/read-only/second-stage-period-profile.py",
+          "external/as-is-candidates/verification/read-only/second-stage-period-profile.json",
+          "external/as-is-candidates/verification/read-only/second-stage-period-profile.md",
+          "src/verification/contracts/second-stage-progress.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-14-0003.json",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/read-only/second-stage-period-profile.py",
+        "external/as-is-candidates/verification/read-only/second-stage-period-profile.json",
+        "external/as-is-candidates/verification/read-only/second-stage-period-profile.md",
+        "src/verification/contracts/second-stage-progress.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-14-0003.json",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "舊處理只作依據，現行資料庫唯讀；第二階段由作業小組檢核且免學校核章。",
+      "remaining_work": [
+        "指定期別有效任務清冊、唯一識別與逐任務作業小組指派",
+        "資料版本、可操作期程及發布交接證據",
+        "K10內部批次契約、實際API寫入、業務驗收與獨立複核"
+      ],
+      "next_action": "依X08取得指定期別任務母體與授權權威；其間續做不依賴該裁定的API接合與代表情境。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/read-only/second-stage-period-profile.py",
+          "sha256": "2863354388d474db784fa15bf5b345439290b3d71a633b0d6082ee97bf287235"
+        },
+        {
+          "path": "external/as-is-candidates/verification/read-only/second-stage-period-profile.json",
+          "sha256": "6eaf8952ddcc20bffd4a182b5a81b5b1a052f5cbfa4bd65aeaafe9f51d621c8b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/read-only/second-stage-period-profile.md",
+          "sha256": "89278b1da1d80cc4e56e2466f5120daff810ad4f5176d85cc322e61424e5554c"
+        },
+        {
+          "path": "src/verification/contracts/second-stage-progress.md",
+          "sha256": "08d58122204f2713304bb0ae2c850268b5b01835829991189bb37fe3cbad7e41"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-14-0003.json",
+          "sha256": "6c1dddd59b773d020a1d5e2fa1bd3829e64bb076d293f4e86a5d9b83b6fa3ee1"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "e92c3183ba745c6258f57994354ddd894544f582",
+    "sha": "016e57d9e6491d126e465a056231b4fc6ad7c9bd",
     "kind": "round",
-    "round_id": "WI-18-0019"
+    "round_id": "WI-15-0012"
   },
   "completion": {
     "goal_complete": false,

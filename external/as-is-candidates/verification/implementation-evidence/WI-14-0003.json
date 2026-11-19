@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-14-0003",
+  "recorded_at": "2026-11-19T06:02:41Z",
+  "evidence_level": "LIVE_READ_ONLY_SECOND_STAGE_PERIOD_AGGREGATE_NOT_TASK_ACCEPTANCE",
+  "baseline_commit": "016e57d9e6491d126e465a056231b4fc6ad7c9bd",
+  "source_hashes": [
+    {"path": "external/as-is-candidates/verification/read-only/second-stage-period-profile.py", "sha256": "2863354388d474db784fa15bf5b345439290b3d71a633b0d6082ee97bf287235"},
+    {"path": "external/as-is-candidates/verification/read-only/second-stage-period-profile.json", "sha256": "6eaf8952ddcc20bffd4a182b5a81b5b1a052f5cbfa4bd65aeaafe9f51d621c8b"},
+    {"path": "external/as-is-candidates/verification/read-only/second-stage-period-profile.md", "sha256": "89278b1da1d80cc4e56e2466f5120daff810ad4f5176d85cc322e61424e5554c"},
+    {"path": "src/verification/contracts/second-stage-progress.md", "sha256": "08d58122204f2713304bb0ae2c850268b5b01835829991189bb37fe3cbad7e41"}
+  ],
+  "live_read_only_capture": {
+    "database_identity": "IP_114_PRODUCTION",
+    "capture_path": "external/as-is-candidates/verification/read-only/second-stage-period-profile.json",
+    "queries": 2,
+    "status": "CAPTURED",
+    "periods": 13,
+    "form_rows": 321,
+    "processing_rows": 33,
+    "finished_rows": 288,
+    "active_result_rows": 160,
+    "forms_with_results": 1,
+    "writes_executed": 0,
+    "personal_rows_exported": 0
+  },
+  "verification": {
+    "python_compile": "PASS",
+    "aggregate_reconciliation_with_WI_14_0002": "PASS",
+    "verification_solution_build": "PASS_ZERO_WARNINGS_ZERO_ERRORS",
+    "focused_second_stage_progress_tests": "PASS",
+    "formal_second_stage_api": "NOT_RUN",
+    "independent_review": "NOT_RUN"
+  },
+  "limits": [
+    "期別鍵與舊狀態不是已核定的目標期別或新任務集合；160筆結果與33筆Processing分屬不同歷史期別。",
+    "尚缺指定期別、任務粒度、逐任務指派、資料版本、可操作期程及發布交接；K10內部批次語意未核定。",
+    "沒有修改現行資料庫、正式Second寫入、業務驗收或獨立複核；測試通過不代表WI-14驗收完成。"
+  ],
+  "current_database_accessed": true,
+  "current_database_writes_executed": 0,
+  "push_performed": false
+}
