@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 172,
+  "state_revision": 173,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T10:58:20.584733+00:00",
+  "updated_at": "2026-11-19T11:01:13.675421+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0044",
+    "active_round_id": "WI-06-0045",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "COMPLETE_MINIMAL_HISTORY_AND_SIGNATURE_SCHEMA",
       "target": "WI-06",
-      "description": "補建立repository關閉／截止拒絕與不同資源同業務鍵競爭；評估回執索引及跨操作鎖序，再接POST授權與錯誤映射。"
+      "description": "處理建立回執查詢索引與跨Create/Close鎖範圍，驗證執行計畫及混合操作；再接POST授權與錯誤映射。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2404,7 +2404,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0041/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0042/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0043/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0044/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0044/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0045/README.md"
         ],
         "review_refs": []
       },
@@ -2467,7 +2468,8 @@
         "WI-06-0041",
         "WI-06-0042",
         "WI-06-0043",
-        "WI-06-0044"
+        "WI-06-0044",
+        "WI-06-0045"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -49618,8 +49620,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0044/sql.log",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "bbb5577959d2986844d0a12eaf4c6413c2782840",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -49673,9 +49675,148 @@
         "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
       ],
       "next_action": "補建立repository關閉／截止拒絕與不同資源同業務鍵競爭；評估回執索引及跨操作鎖序，再接POST授權與錯誤映射。"
+    },
+    {
+      "round_id": "WI-06-0045",
+      "kind": "LEGACY_CREATION_BOUNDARY_VERIFICATION",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T11:00:04.497900+00:00",
+      "finished_at": "2026-11-19T11:01:13.675421+00:00",
+      "start_head": "bbb5577959d2986844d0a12eaf4c6413c2782840",
+      "work_outcome": "COMPLETED",
+      "summary": "提前關閉／截止／缺階段建立拒絕且無寫入取號；不同request資源競爭同業務鍵僅一筆成功，隔離清理與回歸通過。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0044"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0044/README.md"
+        ],
+        "allowed_actions": [
+          "隔離庫建立交易實作與合成資料驗證"
+        ],
+        "blocked_actions": [
+          "現行庫寫入",
+          "尚未接線前宣稱POST完成"
+        ]
+      },
+      "verification": [
+        {
+          "id": "prior-commit-spec-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "solution-build",
+          "status": "PASS"
+        },
+        {
+          "id": "early-closed-no-write-or-allocation",
+          "status": "PASS"
+        },
+        {
+          "id": "expired-no-write-or-allocation",
+          "status": "PASS"
+        },
+        {
+          "id": "missing-stage-no-write-or-allocation",
+          "status": "PASS"
+        },
+        {
+          "id": "different-requests-business-key-race",
+          "status": "PASS"
+        },
+        {
+          "id": "consolidated-regression-cleanup-schema",
+          "status": "PASS"
+        },
+        {
+          "id": "changed-scope-csr-ctr",
+          "status": "PASS"
+        },
+        {
+          "id": "create-http-and-cross-operation-concurrency",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCreationRepositoryTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCreationRepositoryTests.Boundaries.cs",
+        "src/verification/tools/run_consolidated_sql_tests.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0045/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0045/analyzer-scope.csproj",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0045/analyzer.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0045/build.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0045/sql.log",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0045",
+        "expected_parent": "bbb5577959d2986844d0a12eaf4c6413c2782840",
+        "allowed_paths": [
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCreationRepositoryTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCreationRepositoryTests.Boundaries.cs",
+          "src/verification/tools/run_consolidated_sql_tests.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0045/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0045/analyzer-scope.csproj",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0045/analyzer.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0045/build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0045/sql.log",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "artifact_hashes": [
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCreationRepositoryTests.cs",
+          "sha256": "339259a1be08e7f01545bc402cb82d9af1caf7c2163e480c4e245ee7655bfea8"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCreationRepositoryTests.Boundaries.cs",
+          "sha256": "eef3a0dd712304f486c83710d5f372c273221b93b35c12e0f9598f2654bc9cb6"
+        },
+        {
+          "path": "src/verification/tools/run_consolidated_sql_tests.py",
+          "sha256": "5af94154dea54809033d94049687d33029f0a9364f631e4394d9c1bfdad00020"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0045/README.md",
+          "sha256": "809c2c633c2f5b04811ce9ce50ae4146818db2f7cea029446ba8b2810af66747"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0045/analyzer-scope.csproj",
+          "sha256": "174909dcdbc259f2e56d2c313592e7f51d278ba189c15f68c84e66a7e2a1a74d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0045/analyzer.log",
+          "sha256": "725fa68ea73d3694ac32e69780d0b101553979453213ff5c5a551723fe01205c"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0045/build.log",
+          "sha256": "713cfcff52b44408c9f98ef4fadc1f53ff2f8ccff94ce4ccc866418b8eeaf342"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0045/sql.log",
+          "sha256": "9975e829b4d21b226e26e35464833dc2be34d7d3ed76ca208c860dcbba084673"
+        }
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "將所有新API FORM mutation接到既有serial加1與rowversion並行更新規則，驗HTTP與稽核/冪等",
+        "回報歷史、核章檔墓碑、稽核與冪等的舊表增強schema及帶資料升版/回退",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "去除v5原型FK與純ID Binding，接現行HTTP Repository",
+        "RESULT_LOG append-only權限、舊清理影響及serial分配驗證",
+        "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
+      ],
+      "next_action": "處理建立回執查詢索引與跨Create/Close鎖範圍，驗證執行計畫及混合操作；再接POST授權與錯誤映射。"
     }
   ],
-  "last_verified_commit": "5f959f97db2341e7f8129f70673e5575255fbd6a",
+  "last_verified_commit": "bbb5577959d2986844d0a12eaf4c6413c2782840",
   "completion": {
     "goal_complete": false,
     "all_work_items_accepted": false,

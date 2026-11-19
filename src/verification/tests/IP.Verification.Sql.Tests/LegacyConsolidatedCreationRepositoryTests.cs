@@ -7,7 +7,7 @@ using Microsoft.Data.SqlClient;
 
 namespace IP.Verification.Sql.Tests;
 
-public sealed class LegacyConsolidatedCreationRepositoryTests
+public sealed partial class LegacyConsolidatedCreationRepositoryTests
 {
     [Fact]
     public async Task Concurrent_identical_creates_commit_once_and_return_the_same_snapshot()
