@@ -1,0 +1,18 @@
+{
+  "command": "python3 external/as-is-candidates/verification/local-db/legacy-result-log-probe.py",
+  "result": {
+    "status": "PASS",
+    "old_insert_still_compatible": true,
+    "response_and_withdrawal_preserved": true,
+    "duplicate_response_revision_rejected": true,
+    "sandbox_restored": true,
+    "http_acceptance": "NOT_RUN",
+    "live_database": "NOT_ACCESSED"
+  },
+  "build": "PASS",
+  "focused_guard_test": "PASS",
+  "limits": [
+    "schema compatibility only",
+    "append-only permission and HTTP not validated"
+  ]
+}
