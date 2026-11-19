@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 163,
+  "state_revision": 164,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T10:18:54.083935+00:00",
+  "updated_at": "2026-11-19T10:21:55.738538+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0035",
+    "active_round_id": "WI-06-0036",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "COMPLETE_MINIMAL_HISTORY_AND_SIGNATURE_SCHEMA",
       "target": "WI-06",
-      "description": "驗HTTP SQL故障的保密回應及交易回滾；其他建立／更新／清單入口仍待遷移，不切換全域DI。"
+      "description": "實作catalogue與建立表冊入口的既有FORM對應，接續其他建立／更新／清單Repository；正式身份與獨立複核仍待驗收。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2350,7 +2350,14 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0035/build.log",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0035/sql.log",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0035/analyzer.log",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0035/analyzer-scope.csproj"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0035/analyzer-scope.csproj",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.Fault.cs",
+          "src/verification/tools/run_consolidated_sql_tests.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0036/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0036/build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0036/sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0036/analyzer.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0036/analyzer-scope.csproj"
         ],
         "review_refs": []
       },
@@ -2404,7 +2411,8 @@
         "WI-06-0032",
         "WI-06-0033",
         "WI-06-0034",
-        "WI-06-0035"
+        "WI-06-0035",
+        "WI-06-0036"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -48213,8 +48221,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0035/analyzer-scope.csproj",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "1830eab0c08629e3e9620e15fdf3ce4e505bf71b",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -48260,12 +48268,136 @@
         "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
       ],
       "next_action": "驗HTTP SQL故障的保密回應及交易回滾；其他建立／更新／清單入口仍待遷移，不切換全域DI。"
+    },
+    {
+      "round_id": "WI-06-0036",
+      "kind": "CONSOLIDATED_HTTP_SQL_FAULT_ROLLBACK",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T10:21:55.738538+00:00",
+      "finished_at": "2026-11-19T10:21:55.738538+00:00",
+      "start_head": "1830eab0c08629e3e9620e15fdf3ce4e505bf71b",
+      "work_outcome": "COMPLETED",
+      "summary": "驗HTTP Close稽核INSERT故障回500不洩漏SQL細節，FORM與LOG原子回滾；具名觸發器及合成資料清理、schema恢復通過。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0035"
+        ],
+        "evidence_refs": [
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.cs",
+          "src/verification/src/IP.Verification.Api/Transport/ApiExceptionMiddleware.cs"
+        ],
+        "allowed_actions": [
+          "固定隔離庫當次具名觸發器故障注入與清理",
+          "HTTP稽核失敗驗證"
+        ],
+        "blocked_actions": [
+          "現行庫寫入",
+          "宣稱正式IdentityServer或全部故障驗收",
+          "未遷移其他入口前切換全域DI"
+        ]
+      },
+      "verification": [
+        {
+          "id": "prior-commit-spec-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "solution-build",
+          "status": "PASS"
+        },
+        {
+          "id": "http-audit-insert-fault-safe-response-and-rollback",
+          "status": "PASS"
+        },
+        {
+          "id": "consolidated-regression-cleanup-schema-restored",
+          "status": "PASS"
+        },
+        {
+          "id": "changed-scope-csr-ctr",
+          "status": "PASS"
+        },
+        {
+          "id": "live-identity-other-mutations-process-restart",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.Fault.cs",
+        "src/verification/tools/run_consolidated_sql_tests.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0036/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0036/build.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0036/sql.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0036/analyzer.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0036/analyzer-scope.csproj",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0036",
+        "expected_parent": "1830eab0c08629e3e9620e15fdf3ce4e505bf71b",
+        "allowed_paths": [
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.Fault.cs",
+          "src/verification/tools/run_consolidated_sql_tests.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0036/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0036/build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0036/sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0036/analyzer.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0036/analyzer-scope.csproj",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "artifact_hashes": [
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.Fault.cs",
+          "sha256": "19c3f19d68d506fe2baa35463b0c2680714b8e6162e7e30eb0886ee747a53a6e"
+        },
+        {
+          "path": "src/verification/tools/run_consolidated_sql_tests.py",
+          "sha256": "0450e7c1ac4a63fef9870322c94ab0764f962e9d7725e9fa4d8832bfe9a4dfd7"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0036/README.md",
+          "sha256": "a88c1b595660609ef643432e4c71658231da3f0d5106075ca9687e0fb63a39de"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0036/build.log",
+          "sha256": "a530f07503728583b27edc7da9f88cd993f817283d9b416c6bb62e1eb2423967"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0036/sql.log",
+          "sha256": "487b2a30f2a334009477072c5fd6e7fa17ae724f8eabd1ec1cf76d546fdb3f70"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0036/analyzer.log",
+          "sha256": "81cd3028792da0e629c5c101d4f28b9fdade4ea0048809204d41c449f564367f"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0036/analyzer-scope.csproj",
+          "sha256": "af7af7f87b1a7b38d73468452d0b062f7c8cbae70c70b0627a0a8de4e055c5ad"
+        }
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "將所有新API FORM mutation接到既有serial加1與rowversion並行更新規則，驗HTTP與稽核/冪等",
+        "回報歷史、核章檔墓碑、稽核與冪等的舊表增強schema及帶資料升版/回退",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "去除v5原型FK與純ID Binding，接現行HTTP Repository",
+        "RESULT_LOG append-only權限、舊清理影響及serial分配驗證",
+        "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
+      ],
+      "next_action": "實作catalogue與建立表冊入口的既有FORM對應，接續其他建立／更新／清單Repository；正式身份與獨立複核仍待驗收。"
     }
   ],
   "last_verified_commit": {
-    "sha": "3a63d350ffb0438d17b0f5cd9cd2d9a620c100fe",
+    "sha": "1830eab0c08629e3e9620e15fdf3ce4e505bf71b",
     "kind": "round",
-    "round_id": "WI-06-0034"
+    "round_id": "WI-06-0035"
   },
   "completion": {
     "goal_complete": false,
