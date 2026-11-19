@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 85,
+  "state_revision": 86,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T00:22:10.099177+00:00",
+  "updated_at": "2026-11-19T00:27:44.173163+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1029,14 +1029,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-10-0011",
-    "active_work_item_id": "WI-10",
+    "active_round_id": "WI-13-0010",
+    "active_work_item_id": "WI-13",
     "next_work_item_id": "WI-07",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "CONTINUE_BUSINESS_SCENARIO_COVERAGE_REVIEW",
-      "target": "WI-10",
-      "description": "依 S01–S09 對照下一條完整業務流程，逐列保留原碼並精簡確認重複的輔助矩陣；正式入口缺口仍保持未驗。"
+      "kind": "CONTINUE_DEPENDENCY_READY_API_AND_EVIDENCE",
+      "target": "WI-13",
+      "description": "繼續核對來源異動正式接線缺口 Q02/X03，並選擇不依賴該來源的 API／隔離驗收成果；不得以合成批次宣稱正式來源驗收。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2349,7 +2349,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-13-0006.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-13-0007.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-13-0008.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-13-0009.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-13-0009.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-13-0010.json"
         ],
         "review_refs": []
       },
@@ -2372,7 +2373,8 @@
         "WI-13-0006",
         "WI-13-0007",
         "WI-13-0008",
-        "WI-13-0009"
+        "WI-13-0009",
+        "WI-13-0010"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -36617,7 +36619,7 @@
       ],
       "blocker_ids": [],
       "commit_checkpoint": {
-        "phase": "PREPARED",
+        "phase": "COMMITTED_VERIFIED",
         "trailer": "Verification-Round: WI-10-0011",
         "expected_parent": "aa5cd84a4e45c4c86b6e271a04527f6cd2b7341a",
         "allowed_paths": [
@@ -36627,8 +36629,8 @@
           "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "00202f109452013135d38dde76cfae9c09651ca8",
+        "reconciliation_status": "PASS"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/implementation-evidence/WI-10-0011.json",
@@ -36663,12 +36665,142 @@
           "sha256": "3764b806925386ce4a9d2776fd87774ce92139fe70b1ac7ecc0c29b6ac26318c"
         }
       ]
+    },
+    {
+      "round_id": "WI-13-0010",
+      "kind": "CONTRACT_AND_KEY_SCENARIO_CORRECTION",
+      "work_item_id": "WI-13",
+      "started_at": "2026-11-19T00:27:44.173163+00:00",
+      "finished_at": "2026-11-19T00:27:44.173163+00:00",
+      "start_head": "00202f109452013135d38dde76cfae9c09651ca8",
+      "work_outcome": "COMPLETED",
+      "summary": "修正來源異動後只可修改異動表冊／重傳即鎖定的過時契約；隔離 SQL 單一情境證明未異動表保留而可自行修改。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-11",
+          "WI-12"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-13-0009.json"
+        ],
+        "allowed_actions": [
+          "修正已確認規格與隔離 SQL 關鍵情境"
+        ],
+        "blocked_actions": [
+          "Q02/X03 未核定前正式來源介接及業務驗收"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "00202f109452013135d38dde76cfae9c09651ca8"
+        },
+        {
+          "id": "original-test-source-integrity",
+          "status": "PASS",
+          "sha256": "9cf6f2af329f07144270f9ea014d7c6601dd68d135fd0f1b04c0c88433d60355"
+        },
+        {
+          "id": "focused-isolated-sql",
+          "status": "PASS",
+          "passed": 1
+        },
+        {
+          "id": "sql-solution-build",
+          "status": "PASS",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "id": "full-general",
+          "status": "PASS",
+          "passed": 1831
+        },
+        {
+          "id": "formal-source",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI13-SOURCE-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-13-0010",
+        "expected_parent": "00202f109452013135d38dde76cfae9c09651ca8",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-13-0010.json",
+          "external/as-is-candidates/verification/state.json",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeRecheck.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0010/PreUploadCheckCommandTests.SourceChangeRecheck.before-correction.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0010/README.md",
+          "src/verification/contracts/source-change-recheck-and-reseal.md",
+          "src/verification/contracts/source-change-atomic-apply.md",
+          "src/verification/contracts/source-change-boundary.md"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-13-0010.json",
+        "external/as-is-candidates/verification/state.json",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeRecheck.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0010/PreUploadCheckCommandTests.SourceChangeRecheck.before-correction.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0010/README.md",
+        "src/verification/contracts/source-change-recheck-and-reseal.md",
+        "src/verification/contracts/source-change-atomic-apply.md",
+        "src/verification/contracts/source-change-boundary.md"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "測試以業務情境與關鍵案例為主；截止前仍可修改與重傳，來源異動僅重開實際異動的校表。",
+      "work_finished_at": "2026-11-19T00:27:44.173163+00:00",
+      "remaining_work": [
+        "正式來源 Q02/X03 與版本可見性接合",
+        "正式 IdentityServer、實際檔案、學校 UI 與獨立複核"
+      ],
+      "next_action": "核對 WI-13 正式來源缺口，繼續可獨立驗證的 API 工作。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-13-0010.json",
+          "sha256": "067c1d42527bc845ff9165642e2f56523e2f20dc9722effc50559914df52d3ec"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeRecheck.cs",
+          "sha256": "7c68fced92b980ea0cb7794efa851d0b75ca6c6b8c353e5418cdaf45f12514c3"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0010/PreUploadCheckCommandTests.SourceChangeRecheck.before-correction.cs.txt",
+          "sha256": "9cf6f2af329f07144270f9ea014d7c6601dd68d135fd0f1b04c0c88433d60355"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0010/README.md",
+          "sha256": "4ac279ed558e6d0ada9cc6d839ac3a2636a4449b29aadd5fbb1da6af15d522cf"
+        },
+        {
+          "path": "src/verification/contracts/source-change-recheck-and-reseal.md",
+          "sha256": "c50ee93236694f9e97e7c19032c3e8e4b4c7d2c224eed7a4aef7dcd53edc6634"
+        },
+        {
+          "path": "src/verification/contracts/source-change-atomic-apply.md",
+          "sha256": "61ddb1f86068c5e0fff58edc43743eca7692b5567dce5a42d489714fbd107ede"
+        },
+        {
+          "path": "src/verification/contracts/source-change-boundary.md",
+          "sha256": "da9ccf01d66af8f81ed004899699bef86d5d4109d752b239209df0b3c6ad2a3d"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "aa5cd84a4e45c4c86b6e271a04527f6cd2b7341a",
+    "sha": "00202f109452013135d38dde76cfae9c09651ca8",
     "kind": "round",
-    "round_id": "WI-11-0020"
+    "round_id": "WI-10-0011"
   },
   "completion": {
     "goal_complete": false,

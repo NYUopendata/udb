@@ -9,7 +9,7 @@ namespace IP.Verification.Sql.Tests;
 public sealed partial class PreUploadCheckCommandTests
 {
     [Fact]
-    public async Task Signed_school_can_recheck_only_changed_report_then_reseal_and_lock_again()
+    public async Task Source_change_reopens_only_affected_check_while_school_can_edit_other_checks_and_resubmit_without_lock()
     {
         await using var s = await SignatureFixture.Create(); var f = s.F;
         Assert.Equal(SignatureSubmissionCommitStatus.Committed,
@@ -30,12 +30,20 @@ public sealed partial class PreUploadCheckCommandTests
         try
         {
             var original = (await f.Read())!.Check;
+            var originalOtherCheck = (await f.Read("c2"))!.Check;
             var batch = new CommittedVisibleSourceChangeBatch("synthetic-source", Guid.NewGuid().ToString("N"),
                 "verificationPeriods/" + f.Period, f.Actor, Enumerable.Repeat((byte)6, 32).ToArray(), 1,
                 [new SourceChangeCandidate(f.Name, original.DataRevision, original.DataRevision + "/new")]);
             Assert.Equal(SourceChangeApplyStatus.Committed,
                 (await new SqlSourceChangeApplyRepository(f.Db, new SignatureSource(batch))
                     .ApplyAsync(batch.SourceSystem, batch.SourceBatchId, default)).Status);
+            var changedCheck = (await f.Read())!.Check;
+            Assert.Equal("PENDING", changedCheck.State);
+            Assert.Equal(original.DataRevision + "/new", changedCheck.DataRevision);
+            Assert.Null(changedCheck.CurrentResponseRevision);
+            var unchangedOtherCheck = (await f.Read("c2"))!.Check;
+            Assert.Equal(originalOtherCheck with { RequirementRevision = unchangedOtherCheck.RequirementRevision },
+                unchangedOtherCheck);
 
             var beforeOther = await f.OtherFacts();
             Assert.Equal(PreUploadCheckWriteStatus.Committed,

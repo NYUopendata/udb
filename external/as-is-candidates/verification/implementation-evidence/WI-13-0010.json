@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-13-0010",
+  "recorded_at": "2026-11-19T00:27:44.173163+00:00",
+  "evidence_level": "ISOLATED_SQL_BUSINESS_SCENARIO_AND_CONTRACT_CORRECTION_NOT_FORMAL_SOURCE_ACCEPTANCE",
+  "baseline_commit": "00202f109452013135d38dde76cfae9c09651ca8",
+  "source_preservation": {
+    "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0010/PreUploadCheckCommandTests.SourceChangeRecheck.before-correction.cs.txt",
+    "sha256": "9cf6f2af329f07144270f9ea014d7c6601dd68d135fd0f1b04c0c88433d60355",
+    "original_commit": "00202f109452013135d38dde76cfae9c09651ca8"
+  },
+  "delivered": [
+    "更正來源異動僅自動重開指定校表、不限制校方截止前自行修改其他有權表冊的契約",
+    "更正重傳核章後仍可操作且不立即鎖定的契約",
+    "同一 SQL 業務情境斷言異動表待檢核、未異動表結果保留、校方可自行修改、重傳後可撤回；無新增枚舉測試列"
+  ],
+  "verification": {
+    "previous_commit_reconciliation": "PASS_00202f109452013135d38dde76cfae9c09651ca8",
+    "focused_sql": "PASS_1_OF_1",
+    "sql_solution_build": "PASS_0_WARNINGS_0_ERRORS",
+    "full_general": "PASS_1831_OF_1831",
+    "formal_source": "NOT_RUN_Q02_X03",
+    "independent_review": "NOT_RUN",
+    "initial_sql_attempts": "ENV_MACHINE_MISMATCH_THEN_WRONG_EXPECTATION_CORRECTED"
+  },
+  "artifact_paths": [
+    "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeRecheck.cs",
+    "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0010/README.md",
+    "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-13-0010/PreUploadCheckCommandTests.SourceChangeRecheck.before-correction.cs.txt",
+    "src/verification/contracts/source-change-recheck-and-reseal.md",
+    "src/verification/contracts/source-change-atomic-apply.md",
+    "src/verification/contracts/source-change-boundary.md"
+  ],
+  "limits": [
+    "正式來源權威、版本鏈與資料可見時點 Q02/X03 未核定，不開正式異動入口",
+    "隔離 SQL 單一情境不能替代 150 校正式接合或校方 UI 驗收"
+  ],
+  "current_database_accessed": false,
+  "container_database_accessed": true,
+  "push_performed": false
+}
