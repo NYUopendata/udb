@@ -2,7 +2,7 @@
   "schema_version": "verification.goal-state.v1",
   "state_revision": 185,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T12:11:11.011653+00:00",
+  "updated_at": "2026-11-19T12:16:49.979659+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0057",
+    "active_round_id": "WI-06-0058",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "COMPLETE_MINIMAL_HISTORY_AND_SIGNATURE_SCHEMA",
       "target": "WI-06",
-      "description": "將一期作業開始、兩階段期程與管理者提前關閉收斂至聚合；接既有FORM/RESULT持久化，維持未完成紀錄及進度查詢效率。"
+      "description": "將適用集合變更與核章失效交由聚合內部協作；保留其他檢核、移除保留歷史、重加重新未開始，再接續完整舊表持久化。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2417,7 +2417,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0054/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0055/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0056/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0057/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0057/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/README.md"
         ],
         "review_refs": []
       },
@@ -2493,7 +2494,8 @@
         "WI-06-0054",
         "WI-06-0055",
         "WI-06-0056",
-        "WI-06-0057"
+        "WI-06-0057",
+        "WI-06-0058"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -51979,8 +51981,8 @@
           "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionRepository.cs",
           "src/verification/tests/IP.Verification.Api.Tests/VerificationWorkSignatureTests.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "e70d6f0d1c7afb537d838505a9b73c50e8385a22",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -52109,9 +52111,241 @@
         "root_identity": "一期表冊檢核作業",
         "user_reply": "是 aggregate控制生命週期，從開始，檢核，列印核章檔，上傳，截止日期關閉等，而裡面的都是不同model 組合，協作整個生命週期，所以aggregate 對外是提供幾個核心業務行為，將流程封裝在內部"
       }
+    },
+    {
+      "round_id": "WI-06-0058",
+      "kind": "AGGREGATE_STAGE_AND_REPORT_CLOSURE",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T12:12:30.100724+00:00",
+      "finished_at": "2026-11-19T12:16:49.979659+00:00",
+      "start_head": "e70d6f0d1c7afb537d838505a9b73c50e8385a22",
+      "work_outcome": "COMPLETED",
+      "summary": "一期聚合包含兩階段期程與表冊關閉；兩種SQL入口保存關閉效果且保留學校事實，相關SQL與CSR/CTR通過。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0057"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/aggregate-design/responsibility-map.md"
+        ],
+        "allowed_actions": [
+          "已確認一期聚合的領域搬移與既有入口接線"
+        ],
+        "blocked_actions": [
+          "正式資料寫入",
+          "完整生命週期或全專案analyzer通過宣稱"
+        ]
+      },
+      "verification": [
+        {
+          "id": "prior-commit-spec-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "solution-build",
+          "status": "PASS"
+        },
+        {
+          "id": "aggregate-closure-and-stage-api",
+          "status": "PASS"
+        },
+        {
+          "id": "isolated-sql-stage-and-close",
+          "status": "PASS"
+        },
+        {
+          "id": "legacy-consolidated-http-close-rollback",
+          "status": "PASS"
+        },
+        {
+          "id": "schema-unchanged",
+          "status": "PASS"
+        },
+        {
+          "id": "domain-new-tests-csr-ctr",
+          "status": "PASS"
+        },
+        {
+          "id": "full-application-csr",
+          "status": "PASS"
+        },
+        {
+          "id": "pre-implementation-red",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-acceptance",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/analyzer-scope.csproj",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/application-analyzer.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/application-analyzers.targets",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/build.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/consolidated.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/domain-analyzer.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/domain-api.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/schema.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/sql-runner.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/sql.log",
+        "external/as-is-candidates/verification/state.json",
+        "src/verification/contracts/verification-work-aggregate.md",
+        "src/verification/src/IP.Verification.Application/CheckWorkRestoration.cs",
+        "src/verification/src/IP.Verification.Application/SignatureWorkRestoration.cs",
+        "src/verification/src/IP.Verification.Domain/SchoolVerification.cs",
+        "src/verification/src/IP.Verification.Domain/VerificationWork.cs",
+        "src/verification/src/IP.Verification.Domain/WorkReport.cs",
+        "src/verification/src/IP.Verification.Infrastructure/LegacyFormCloseWriter.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlReportConfigRepository.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlStageRepository.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/VerificationWorkLifecycleTests.cs"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0058",
+        "expected_parent": "e70d6f0d1c7afb537d838505a9b73c50e8385a22",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/analyzer-scope.csproj",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/application-analyzer.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/application-analyzers.targets",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/consolidated.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/domain-analyzer.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/domain-api.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/schema.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/sql-runner.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/sql.log",
+          "external/as-is-candidates/verification/state.json",
+          "src/verification/contracts/verification-work-aggregate.md",
+          "src/verification/src/IP.Verification.Application/CheckWorkRestoration.cs",
+          "src/verification/src/IP.Verification.Application/SignatureWorkRestoration.cs",
+          "src/verification/src/IP.Verification.Domain/SchoolVerification.cs",
+          "src/verification/src/IP.Verification.Domain/VerificationWork.cs",
+          "src/verification/src/IP.Verification.Domain/WorkReport.cs",
+          "src/verification/src/IP.Verification.Infrastructure/LegacyFormCloseWriter.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlReportConfigRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlStageRepository.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/VerificationWorkLifecycleTests.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/README.md",
+          "sha256": "a009a4a1497aacd2adfd10a2d6d005ec1ee2d6f0773e092871d5476f9d038f0f"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/analyzer-scope.csproj",
+          "sha256": "90f6a30e551c1227fa9585ddcf5531fe386a7f94052cae12c81663dffcbacc8f"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/application-analyzer.log",
+          "sha256": "f1d47a265ba68aab8e737f2b3e2bb12554ae780033848843b66173aa25c07529"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/application-analyzers.targets",
+          "sha256": "0081a00747728c7d719c3c10c7476c130f58410c4b03e9db4788b7a44912932c"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/build.log",
+          "sha256": "abb9c7816f128a869c28bf391e5cb3fa27f105cda044a6353864b5b8ffeba989"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/consolidated.log",
+          "sha256": "ee06d03dd0b108a2cf87f49b7c4a8d02b18c28846a9dab284efbe36ff3243cd9"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/domain-analyzer.log",
+          "sha256": "8229e6adf00018176a8c9bce927920e94bc80b83a4a5d595de988ddfa378385f"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/domain-api.log",
+          "sha256": "e58ae354051f6965497209fcc56da37b6170b4e498d17e7937a9451962f79fee"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/schema.log",
+          "sha256": "dd7b8be57e5a854c14f461e5df4db81d8d85da661274dfe79b5d4003fe5ee336"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/sql-runner.py",
+          "sha256": "c45b62bc0c51251ec6f33731277ccc381e8d4d1ae3b8f95f333ee4c1b236f701"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0058/sql.log",
+          "sha256": "adbef2f7460bfaabaa78f2986af2e5ba8e806ac51f3b9841eac7a20ef577d06e"
+        },
+        {
+          "path": "src/verification/contracts/verification-work-aggregate.md",
+          "sha256": "4844d990cc96a9227555ff2bed6d4a1e94e09fe5105725d23f633e75d4de3ef5"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/CheckWorkRestoration.cs",
+          "sha256": "3395affdbfc3246bc2ee789462f02269c54d4bedf37c0f756e9b3328084ace6e"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/SignatureWorkRestoration.cs",
+          "sha256": "515e2885f480160602aef34c7764d8542ae9af88abd90bd8eb626a4e21086370"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Domain/SchoolVerification.cs",
+          "sha256": "fffbc425c6a23787b576ecbf87c536258edda673f03920f616ac178d4fdc425c"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Domain/VerificationWork.cs",
+          "sha256": "6362423bdeeedbb5b97cabbc5dbae324c38e786bbb145e2a1018c46e019d6ac6"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Domain/WorkReport.cs",
+          "sha256": "f902c9e4df0254b67ea2c9c519665dc178fa0c925ea7e0f585665d28e7369b06"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/LegacyFormCloseWriter.cs",
+          "sha256": "e420e803c91b8fd42a1814d7cee7075a61a1ae70e96f11ba07394da8d49d491a"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportConfigRepository.cs",
+          "sha256": "042e064ca5bcb6514a853eb0ad22a708d948127f6f5912e59b393f6d80d2caf5"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlStageRepository.cs",
+          "sha256": "513b0217a15d4da8004280b43501a4ab77d2fef34ae19377066d2f63ea5be3a6"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/VerificationWorkLifecycleTests.cs",
+          "sha256": "0769b63be6e6ee4a8d3cc865953c05cd53245b771bc140eb31c8912d16c19256"
+        }
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "將所有新API FORM mutation接到既有serial加1與rowversion並行更新規則，驗HTTP與稽核/冪等",
+        "回報歷史、核章檔墓碑、稽核與冪等的舊表增強schema及帶資料升版/回退",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "去除v5原型FK與純ID Binding，接現行HTTP Repository",
+        "RESULT_LOG append-only權限、舊清理影響及serial分配驗證",
+        "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容",
+        "修復WI-06-0049擴大完整API掃描的既有CSR001/CSR003診斷；不得宣稱全專案analyzer通過"
+      ],
+      "next_action": "將適用集合變更與核章失效交由聚合內部協作；保留其他檢核、移除保留歷史、重加重新未開始，再接續完整舊表持久化。",
+      "architecture_correction": {
+        "source": "使用者：應該就只有一個aggregate 搭配內部很多不同職責的domain model 控制表冊檢核",
+        "status": "CONFIRMED",
+        "uncommitted_local_side_effect": "已驗證空結構並交易回復stage-audit-1；schema精確回到WI-06-0054",
+        "responsibility_map": "external/as-is-candidates/verification/review/aggregate-design/responsibility-map.md",
+        "pending_question": null,
+        "draft_disposition": "草稿已歸檔，不參與產品建置與升版；正式程式與schema verifier恢復本輪前版本。",
+        "root_identity": "一期表冊檢核作業",
+        "user_reply": "是 aggregate控制生命週期，從開始，檢核，列印核章檔，上傳，截止日期關閉等，而裡面的都是不同model 組合，協作整個生命週期，所以aggregate 對外是提供幾個核心業務行為，將流程封裝在內部"
+      }
     }
   ],
-  "last_verified_commit": "1fa391f105321b870777fe6e68aa12b6ce4a4956",
+  "last_verified_commit": "e70d6f0d1c7afb537d838505a9b73c50e8385a22",
   "completion": {
     "goal_complete": false,
     "all_work_items_accepted": false,

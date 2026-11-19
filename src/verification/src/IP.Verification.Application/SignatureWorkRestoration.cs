@@ -22,7 +22,7 @@ public sealed class SignatureWorkRestoration
             if (projected.Outcome != ReportCheckReadOutcome.Success) throw new ArgumentException("Invalid summary check.");
             var check = read.Check;
             checks.Add(new(check.Name, check.ETag, check.DataRevision, check.ResponseRevision, check.CurrentResponseRevision,
-                projected.Resource!.State == CheckProgressState.Completed, read.Config!.State == "CLOSED"));
+                projected.Resource!.State == CheckProgressState.Completed, read.Config!.State == "CLOSED", read.Config.Name));
         }
         return new(school.Period, snapshot.FirstStage.OpenTime, snapshot.FirstStage.CloseTime,
             [new(school.Name, snapshot.RequirementRevision, hasSignatureHistory, checks, snapshot.ExpectedCount)]);

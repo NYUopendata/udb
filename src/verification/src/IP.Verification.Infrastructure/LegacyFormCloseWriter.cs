@@ -1,3 +1,4 @@
+using IP.Verification.Domain;
 using System.Data;
 using IP.Verification.Application.Authorization;
 using Microsoft.Data.SqlClient;
@@ -20,9 +21,31 @@ internal sealed class LegacyFormCloseWriter
             string.IsNullOrWhiteSpace(actor.Issuer) || actor.Issuer.Length > 512 || actor.Subject == Guid.Empty ||
             string.IsNullOrWhiteSpace(reason) || requestId == Guid.Empty)
             throw new ArgumentException("A complete FORM version and legacy audit identity are required.");
+        ReportState state;
+        string period;
+        DateTimeOffset now;
+        using (var read = new SqlCommand("""
+            SELECT PERIOD_KEY,ROW_VERSION,CHECK_STATUS,CLOSED_AT_UTC,SYSUTCDATETIME()
+            FROM dbo.QA_OPENDATA_STAT_AUDIT_FORM WITH(UPDLOCK,HOLDLOCK)
+            WHERE QA_OPENDATA_STAT_KEY=@key AND ACTIVE=N'Y'
+            """, connection, transaction))
+        {
+            read.Parameters.Add("@key", SqlDbType.NVarChar, 12).Value = formKey;
+            await using var reader = await read.ExecuteReaderAsync(cancellationToken);
+            if (!await reader.ReadAsync(cancellationToken)) return null;
+            period = reader.GetString(0);
+            var status = reader.GetString(2);
+            if (status is not ("Processing" or "Finished") || (status == "Finished") != !reader.IsDBNull(3))
+                throw new InvalidOperationException("Invalid FORM close state.");
+            state = new(formKey, Convert.ToHexString((byte[])reader[1]), reader.IsDBNull(3) ? null
+                : new DateTimeOffset(DateTime.SpecifyKind(reader.GetDateTime(3), DateTimeKind.Utc)));
+            now = new DateTimeOffset(DateTime.SpecifyKind(reader.GetDateTime(4), DateTimeKind.Utc));
+        }
+        var work = new VerificationWork(period, [], [], [state]);
+        var closed = work.CloseReport(formKey, Convert.ToHexString(expectedVersion), now);
+        if (closed.Decision != ReportCloseDecision.Closed) return null;
         using var command = new SqlCommand("""
             SET XACT_ABORT ON;
-            DECLARE @now datetime2(7)=SYSUTCDATETIME();
             UPDATE dbo.QA_OPENDATA_STAT_AUDIT_FORM
             SET CHECK_STATUS=N'Finished',CLOSED_AT_UTC=@now,UPDATED_AT_UTC=@now,
                 QA_OPENDATA_STAT_SERIAL_KEY=QA_OPENDATA_STAT_SERIAL_KEY+1,
@@ -42,6 +65,7 @@ internal sealed class LegacyFormCloseWriter
             FROM dbo.QA_OPENDATA_STAT_AUDIT_FORM WHERE QA_OPENDATA_STAT_KEY=@key;
             SELECT QA_OPENDATA_STAT_SERIAL_KEY FROM dbo.QA_OPENDATA_STAT_AUDIT_FORM WHERE QA_OPENDATA_STAT_KEY=@key;
             """, connection, transaction);
+        command.Parameters.Add("@now", SqlDbType.DateTime2).Value = closed.Report!.ClosedAt!.Value.UtcDateTime;
         command.Parameters.Add("@key", SqlDbType.NVarChar, 12).Value = formKey;
         command.Parameters.Add("@version", SqlDbType.Binary, 8).Value = expectedVersion;
         command.Parameters.Add("@user", SqlDbType.NVarChar, 12).Value = actor.LegacyUserKey;

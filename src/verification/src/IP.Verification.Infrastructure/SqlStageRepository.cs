@@ -1,3 +1,4 @@
+using IP.Verification.Domain;
 using System.Data;
 using System.Security.Cryptography;
 using System.Text.Json;
@@ -56,7 +57,12 @@ public sealed class SqlStageRepository : IStageRepository
         var replay = await ReadReceipt(c, t, actor, request, cancellationToken);
         if (replay is not null) return replay;
         var existing = await ReadStage(c, t, name!, cancellationToken);
-        if (existing is not null) return new(StageCreateStatus.AlreadyExists, existing);
+        var selected = name!.Stage == "first" ? VerificationStage.First : VerificationStage.Second;
+        var work = new VerificationWork(name.Period, existing is null ? [] : [new(selected, existing.OpenTime, existing.CloseTime)], [], []);
+        var decision = work.CreateStage(selected, request.OpenTime, request.CloseTime);
+        if (decision == StageDecision.AlreadyExists) return new(StageCreateStatus.AlreadyExists, existing);
+        if (decision != StageDecision.Created) throw new ArgumentException("Invalid stage window.");
+        var created = work.ObserveStage(selected);
         DateTime now;
         using (var clock = new SqlCommand("SELECT SYSUTCDATETIME()", c, t))
             now = DateTime.SpecifyKind((DateTime)(await clock.ExecuteScalarAsync(cancellationToken))!, DateTimeKind.Utc);
@@ -67,13 +73,13 @@ public sealed class SqlStageRepository : IStageRepository
             """, c, t))
         {
             Bind(insert, name!);
-            insert.Parameters.Add("@open", SqlDbType.DateTime2).Value = request.OpenTime.UtcDateTime;
-            insert.Parameters.Add("@close", SqlDbType.DateTime2).Value = request.CloseTime.UtcDateTime;
+            insert.Parameters.Add("@open", SqlDbType.DateTime2).Value = created.Open.UtcDateTime;
+            insert.Parameters.Add("@close", SqlDbType.DateTime2).Value = created.Close.UtcDateTime;
             insert.Parameters.Add("@now", SqlDbType.DateTime2).Value = now;
             insert.Parameters.Add("@catalog", SqlDbType.NVarChar, -1).Value = catalogRevision;
             version = (byte[])(await insert.ExecuteScalarAsync(cancellationToken))!;
         }
-        var response = new StageSnapshot(request.Name, request.OpenTime.ToUniversalTime(), request.CloseTime.ToUniversalTime(),
+        var response = new StageSnapshot(request.Name, created.Open.ToUniversalTime(), created.Close.ToUniversalTime(),
             "\"" + Convert.ToBase64String(version) + "\"", new DateTimeOffset(now));
         var trace = request.RequestId ?? Guid.NewGuid();
         using (var audit = new SqlCommand("""

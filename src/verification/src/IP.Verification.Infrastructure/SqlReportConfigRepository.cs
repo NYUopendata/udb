@@ -1,3 +1,4 @@
+using IP.Verification.Domain;
 using System.Data;
 using System.Security.Cryptography;
 using System.Text.Json;
@@ -83,18 +84,21 @@ public sealed class SqlReportConfigRepository : IReportConfigRepository
                 remove.Parameters.Add("@key", SqlDbType.Binary, 32).Value = key; await remove.ExecuteNonQueryAsync(cancellationToken);
             }
         }
-        if (current.ETag != request.ETag) return new(ConfigCloseStatus.VersionConflict);
-        if (current.State == "CLOSED") return new(ConfigCloseStatus.AlreadyClosed);
+        var work = new VerificationWork(name.Period, [], [], [new(current.Name, current.ETag, current.ClosedAt)]);
+        var closed = work.CloseReport(current.Name, request.ETag, new DateTimeOffset(now));
+        if (closed.Decision == ReportCloseDecision.VersionConflict) return new(ConfigCloseStatus.VersionConflict);
+        if (closed.Decision == ReportCloseDecision.AlreadyClosed) return new(ConfigCloseStatus.AlreadyClosed);
+        var closedAt = closed.Report!.ClosedAt!.Value;
         byte[] after;
         using (var update = new SqlCommand("UPDATE verification.ReportConfig SET State='CLOSED',ClosedAtUtc=@now,UpdatedAtUtc=@now OUTPUT INSERTED.Version WHERE PeriodId=@period AND ConfigId=@config AND Version=@before", connection, transaction))
         {
             update.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = name.Period;
             update.Parameters.Add("@config", SqlDbType.VarChar, 63).Value = name.Config;
             update.Parameters.Add("@before", SqlDbType.Binary, 8).Value = before;
-            update.Parameters.Add("@now", SqlDbType.DateTime2).Value = now;
+            update.Parameters.Add("@now", SqlDbType.DateTime2).Value = closedAt.UtcDateTime;
             after = await update.ExecuteScalarAsync(cancellationToken) as byte[] ?? throw new InvalidOperationException("Report configuration changed during persistence.");
         }
-        var response = new ClosedReportConfig(current with { State = "CLOSED", ETag = ETag(after), ClosedAt = new DateTimeOffset(now), UpdateTime = new DateTimeOffset(now) }, actor, request.Reason);
+        var response = new ClosedReportConfig(current with { State = "CLOSED", ETag = ETag(after), ClosedAt = closedAt, UpdateTime = closedAt }, actor, request.Reason);
         using (var audit = new SqlCommand("""
             INSERT verification.AuditEvent(AuditId,ActorIssuer,ActorSubject,LegacyUserKey,Operation,ResourceName,BeforeVersion,AfterVersion,Reason,RequestId,OccurredAtUtc)
                 VALUES(@audit,@issuer,@subject,@user,'CloseReportConfig',@name,@before,@after,@reason,@request,@now)

@@ -27,6 +27,11 @@ internal sealed class SchoolVerification
         signature.Invalidate();
         return new(CheckDecision.Applied, new(check.Snapshot, signature.Revision, signature.RequiresFreshEvidence, comment));
     }
+    internal void CloseReport(string report)
+    {
+        foreach (var check in checks.Values)
+            if (check.Snapshot.ReportId == report) check.CloseReport();
+    }
     internal SignatureDecision PrepareSignature()
     {
         if (expectedCheckCount is null || expectedCheckCount != checks.Count) return SignatureDecision.IncompleteScope;
@@ -80,6 +85,7 @@ internal sealed class WorkWindow
         if (open >= close) throw new ArgumentException("Invalid work window.");
         this.open = open; this.close = close;
     }
+    internal StageState Snapshot(VerificationStage stage) => new(stage, open, close);
     internal CheckDecision At(DateTimeOffset now) => now < open ? CheckDecision.NotOpen
         : now >= close ? CheckDecision.Closed : CheckDecision.Applied;
 }
@@ -108,6 +114,7 @@ internal sealed class ReportCheck
         if (action == CheckAction.Withdraw && !Snapshot.Completed) return CheckDecision.NotCompleted;
         return CheckDecision.Applied;
     }
+    internal void CloseReport() => Snapshot = Snapshot with { ReportClosed = true };
     internal bool CanAdvance(CheckAction action) => action != CheckAction.Respond || Snapshot.ResponseRevision < long.MaxValue;
     internal void Apply(CheckAction action)
     {
