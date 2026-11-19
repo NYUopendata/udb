@@ -32,7 +32,7 @@ public sealed class CheckWorkRestoration
         var work = new VerificationWork(target.Period, snapshot.FirstStage!.OpenTime, snapshot.FirstStage.CloseTime,
             [new SchoolState(school, check.RequirementRevision, submissions.HasEverSubmitted,
                 [new CheckState(check.Name, check.ETag, check.DataRevision, check.ResponseRevision,
-                    check.CurrentResponseRevision, projected.Resource!.State == CheckProgressState.Completed, snapshot.Config!.State == "CLOSED", snapshot.Config.Name)])]);
+                    check.CurrentResponseRevision, projected.Resource!.State == CheckProgressState.Completed, snapshot.Config!.State == "CLOSED", snapshot.Config.ReportId)])]);
         var result = command.Operation == PreUploadCheckOperation.Respond
             ? work.Respond(school, check.Name, command.ETag, command.DataRevision!, command.Comment!, snapshot.SnapshotTime)
             : work.Withdraw(school, check.Name, command.ETag, snapshot.SnapshotTime);

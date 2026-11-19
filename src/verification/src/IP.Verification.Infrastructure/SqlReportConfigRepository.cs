@@ -84,8 +84,8 @@ public sealed class SqlReportConfigRepository : IReportConfigRepository
                 remove.Parameters.Add("@key", SqlDbType.Binary, 32).Value = key; await remove.ExecuteNonQueryAsync(cancellationToken);
             }
         }
-        var work = new VerificationWork(name.Period, [], [], [new(current.Name, current.ETag, current.ClosedAt)]);
-        var closed = work.CloseReport(current.Name, request.ETag, new DateTimeOffset(now));
+        var work = new VerificationWork(name.Period, [], [], [new(current.ReportId, current.ETag, current.ClosedAt)]);
+        var closed = work.CloseReport(current.ReportId, request.ETag, new DateTimeOffset(now));
         if (closed.Decision == ReportCloseDecision.VersionConflict) return new(ConfigCloseStatus.VersionConflict);
         if (closed.Decision == ReportCloseDecision.AlreadyClosed) return new(ConfigCloseStatus.AlreadyClosed);
         var closedAt = closed.Report!.ClosedAt!.Value;

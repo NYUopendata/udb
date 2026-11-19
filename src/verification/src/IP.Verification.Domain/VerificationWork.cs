@@ -2,8 +2,8 @@ namespace IP.Verification.Domain;
 
 internal enum CheckAction { Respond, Withdraw }
 public enum CheckDecision { Applied, VersionConflict, DataRevisionConflict, NotOpen, Closed, ReportClosed, NotCompleted, RevisionExhausted }
-public sealed record CheckState(string Id, string Version, string DataRevision, long ResponseRevision, long? CurrentResponseRevision, bool Completed, bool ReportClosed, string? ReportId = null);
-public sealed record SchoolState(string Id, long RequirementRevision, bool HasSignatureHistory, IReadOnlyList<CheckState> Checks, int? ExpectedCheckCount = null, long? SubmittedRequirementRevision = null);
+public sealed record CheckState(string Id, string? Version, string DataRevision, long ResponseRevision, long? CurrentResponseRevision, bool Completed, bool ReportClosed, string? ReportId = null, bool Applicable = true);
+public sealed record SchoolState(string Id, long RequirementRevision, bool HasSignatureHistory, IReadOnlyList<CheckState> Checks, int? ExpectedCheckCount = null, long? SubmittedRequirementRevision = null, long? ApplicabilityRevision = null, bool CompleteHistory = false);
 public sealed record CheckChange(CheckState Check, long RequirementRevision, bool InvalidateSignature, string? Comment);
 public sealed record CheckResult(CheckDecision Decision, CheckChange? Change = null);
 
@@ -68,6 +68,8 @@ public sealed class VerificationWork
         LoadedSchool(school).AcceptSignature();
         return SignatureDecision.Submitted;
     }
+    public ApplicabilityResult ChangeApplicability(string school, IReadOnlyList<DesiredReport> desired, DateTimeOffset now)
+        => LoadedSchool(school).ChangeApplicability(desired, LoadedWindow(), now);
     public StageDecision CreateStage(VerificationStage selected, DateTimeOffset open, DateTimeOffset close)
     {
         if (!Enum.IsDefined(selected) || open >= close) return StageDecision.InvalidWindow;

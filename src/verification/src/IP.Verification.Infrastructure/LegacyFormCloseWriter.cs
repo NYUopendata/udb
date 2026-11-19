@@ -25,7 +25,7 @@ internal sealed class LegacyFormCloseWriter
         string period;
         DateTimeOffset now;
         using (var read = new SqlCommand("""
-            SELECT PERIOD_KEY,ROW_VERSION,CHECK_STATUS,CLOSED_AT_UTC,SYSUTCDATETIME()
+            SELECT PERIOD_KEY,ROW_VERSION,CHECK_STATUS,CLOSED_AT_UTC,SYSUTCDATETIME(),FORM_KEY
             FROM dbo.QA_OPENDATA_STAT_AUDIT_FORM WITH(UPDLOCK,HOLDLOCK)
             WHERE QA_OPENDATA_STAT_KEY=@key AND ACTIVE=N'Y'
             """, connection, transaction))
@@ -37,12 +37,12 @@ internal sealed class LegacyFormCloseWriter
             var status = reader.GetString(2);
             if (status is not ("Processing" or "Finished") || (status == "Finished") != !reader.IsDBNull(3))
                 throw new InvalidOperationException("Invalid FORM close state.");
-            state = new(formKey, Convert.ToHexString((byte[])reader[1]), reader.IsDBNull(3) ? null
+            state = new(reader.GetString(5), Convert.ToHexString((byte[])reader[1]), reader.IsDBNull(3) ? null
                 : new DateTimeOffset(DateTime.SpecifyKind(reader.GetDateTime(3), DateTimeKind.Utc)));
             now = new DateTimeOffset(DateTime.SpecifyKind(reader.GetDateTime(4), DateTimeKind.Utc));
         }
         var work = new VerificationWork(period, [], [], [state]);
-        var closed = work.CloseReport(formKey, Convert.ToHexString(expectedVersion), now);
+        var closed = work.CloseReport(state.Id, Convert.ToHexString(expectedVersion), now);
         if (closed.Decision != ReportCloseDecision.Closed) return null;
         using var command = new SqlCommand("""
             SET XACT_ABORT ON;

@@ -43,3 +43,15 @@ CloseReport由內部WorkReport核對版本、是否已關閉，產生關閉時�
 SqlStageRepository保存聚合建立的時間；SqlReportConfigRepository及LegacyFormCloseWriter保存聚合關閉的時間。回執回放在業務動作之前處理；FORM serial遞增、rowversion、稽核、交易與鎖順序維持，未新增表或欄位。舊表SQL入口與隔離SQL入口皆驗證關閉回放、競爭／故障回滾及原有學校資料保留。
 
 尚缺：期程更新的公開入口、學校檢核/核章完整接到舊表、單檔刪除與適用集合內部協作。階段建立目前仍為IsolatedSql入口，不能據此宣稱LegacyConsolidatedSql階段建立完成。未完成獨立驗收。
+
+## WI-06-0059 適用集合與核章協作
+
+ChangeApplicability須載入完整適用歷史與當前分母；資料不足不推測。SchoolVerification使用ReportMembership計算保留、新增、重加、移除，並協調ReportCheck及SignatureRequirement：保留原結果；移除只改適用標記、保留歷史；重加清除目前完成參照、保留歷史回報序號並採新資料版本；新增為未開始。變更時適用版本及核章要求版本各增加一次，原核章失效；同集合不變版。移除全部變為無需檢核。
+
+新檢核尚未保存時Version為null，明確表示沒有持久化版本；不能假造ETag或直接回報，保存後需重載。既有回報與新回報皆維持版本競爭防護。列印資格只計當前適用檢核，不把移除歷史算進分母。
+
+SqlSchoolApplicabilityChangeRepository載入真實歷史與回報資料，消費聚合提供的delta、適用版本、核章要求版本及失效效果；不再自行決定版本加一或依HasSubmitted判斷失效。Application舊差異入口只保留資源名稱格式檢查並委派同一領域集合計算，不維護另一份業務集合演算法。
+
+檢核映射與關閉映射統一使用所載入領域的表冊識別，不混用表冊設定URI與表冊ID。舊FORM底層使用原始PERIOD_KEY／FORM_KEY，API目錄鍵編碼限制仍留在API映射入口，不能加到交易寫入原語。
+
+驗證涵蓋重加未開始、移除全部、集合不變、核章失效、跨校隔離、並行上傳/適用變更、SQL故障回滾及HTTP重送。本輪曾引入FORM識別限制回歸，已保留失敗紀錄並修復重驗。學校適用變更仍使用IsolatedSql；完整舊表學校作業、單檔刪除與期程更新仍未完成，不代表WI結案。

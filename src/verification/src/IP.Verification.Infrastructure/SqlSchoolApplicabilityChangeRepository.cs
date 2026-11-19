@@ -1,3 +1,4 @@
+using IP.Verification.Domain;
 using System.Data;
 using System.Security.Cryptography;
 using System.Text.Json;
@@ -57,8 +58,6 @@ public sealed class SqlSchoolApplicabilityChangeRepository(IsolatedSqlDatabase d
             if (stage is null || stage.Name != $"verificationPeriods/{school.Period}/stages/first"
                 || stage.OpenTime >= stage.CloseTime || snapshot.Facts.Reports is null)
                 return new(SchoolApplicabilityChangeStatus.DataUnavailable);
-            if (now < stage.OpenTime) return new(SchoolApplicabilityChangeStatus.PeriodNotOpen);
-            if (now >= stage.CloseTime) return new(SchoolApplicabilityChangeStatus.PeriodClosed);
             if (source.ObservedAt > now || now - source.ObservedAt > write.MaximumSourceAge)
                 return new(SchoolApplicabilityChangeStatus.SourceExpired);
             var root = await Root(c, t, school, cancellationToken);
@@ -82,20 +81,38 @@ public sealed class SqlSchoolApplicabilityChangeRepository(IsolatedSqlDatabase d
             var history = await Members(c, t, school, null, cancellationToken);
             if (current.Count != snapshot.Facts.ExpectedReportCount || current.Values.Any(x => x is null)
                 || history.Values.Any(x => x is null)) return new(SchoolApplicabilityChangeStatus.DataUnavailable);
-            SchoolApplicabilityDelta delta;
-            try { delta = new SchoolApplicabilityTransition().Evaluate(current.Keys.ToArray(),
-                history.Keys.ToArray(), desired.Keys.ToArray()); }
+            VerificationWork work;
+            ApplicabilityResult decision;
+            try
+            {
+                var checks = new List<CheckState>();
+                foreach (var member in history)
+                {
+                    var item = member.Value!;
+                    checks.Add(new(item.CheckId, item.Version, item.DataRevision, item.ResponseRevision,
+                        item.CurrentResponseRevision, item.Completed, false, member.Key, current.ContainsKey(member.Key)));
+                }
+                work = new(school.Period, stage.OpenTime, stage.CloseTime,
+                    [new(school.Name, root.Requirement, root.HasSubmitted.Value, checks,
+                        current.Count, null, root.Applicability, true)]);
+                var requested = new List<DesiredReport>();
+                foreach (var item in desired) requested.Add(new(item.Key, item.Value.DataRevision));
+                decision = work.ChangeApplicability(school.Name, requested, now);
+            }
             catch (ArgumentException) { return new(SchoolApplicabilityChangeStatus.DataUnavailable); }
-            foreach (var report in delta.RetainedReportIds)
-                if (current[report]!.DataRevision != desired[report].DataRevision)
-                    return new(SchoolApplicabilityChangeStatus.ConfigurationChanged);
-            if (!delta.Changed)
+            if (decision.Decision == ApplicabilityDecision.NotOpen) return new(SchoolApplicabilityChangeStatus.PeriodNotOpen);
+            if (decision.Decision == ApplicabilityDecision.Closed) return new(SchoolApplicabilityChangeStatus.PeriodClosed);
+            if (decision.Decision == ApplicabilityDecision.DataRevisionConflict) return new(SchoolApplicabilityChangeStatus.ConfigurationChanged);
+            if (decision.Decision == ApplicabilityDecision.Unchanged)
                 return new(SchoolApplicabilityChangeStatus.Unchanged,
                     new(school.Name, root.Applicability.Value, root.Requirement, current.Count, snapshot.ETag, now));
+            if (decision.Decision != ApplicabilityDecision.Changed) return new(SchoolApplicabilityChangeStatus.DataUnavailable);
+            var delta = decision.Delta!;
+            var changedSchool = work.ObserveSchool(school.Name);
             var access = await Access(actor, school, cancellationToken);
             if (access is not null) return new(access.Value);
-            var nextApplicability = checked(root.Applicability.Value + 1);
-            var nextRequirement = checked(root.Requirement + 1);
+            var nextApplicability = changedSchool.ApplicabilityRevision!.Value;
+            var nextRequirement = changedSchool.RequirementRevision;
             foreach (var report in delta.NewPendingReportIds)
                 await InsertCheck(c, t, school, desired[report], cancellationToken);
             foreach (var report in delta.ReintroducedPendingReportIds)
@@ -104,7 +121,7 @@ public sealed class SqlSchoolApplicabilityChangeRepository(IsolatedSqlDatabase d
                 report => history.TryGetValue(report, out var old) ? old!.CheckId : report, StringComparer.Ordinal);
             await Manifest(c, t, school, nextApplicability, members.Values.ToArray(), source, now, cancellationToken);
             var changeId = Guid.NewGuid();
-            var pendingEvidence = root.HasSubmitted == true ? Guid.NewGuid() : (Guid?)null;
+            var pendingEvidence = decision.InvalidateSignature ? Guid.NewGuid() : (Guid?)null;
             if (pendingEvidence is { } evidence)
                 await PendingEvidence(c, t, school, evidence, nextRequirement, changeId, now, cancellationToken);
             byte[] after;
@@ -228,13 +245,14 @@ public sealed class SqlSchoolApplicabilityChangeRepository(IsolatedSqlDatabase d
     }
 
     // Null revision reads the distinct historical universe; current revision reads the active set.
-    private sealed record Member(string CheckId, string DataRevision);
+    private sealed record Member(string CheckId, string DataRevision, string Version, long ResponseRevision, long? CurrentResponseRevision, bool Completed);
     private static async Task<Dictionary<string, Member?>> Members(SqlConnection c, SqlTransaction t,
         VerificationResourceName school, long? revision, CancellationToken ct)
     {
         using var cmd = Command(c, t, school, """
-            SELECT DISTINCT x.ReportId,x.CheckId,x.DataRevision FROM verification.SchoolApplicabilityMember m
+            SELECT DISTINCT x.ReportId,x.CheckId,x.DataRevision,x.Version,x.ResponseRevision,x.CurrentResponseRevision,x.State, r.DataRevision AS ResponseDataRevision FROM verification.SchoolApplicabilityMember m
             LEFT JOIN verification.ReportCheck x ON x.PeriodId=m.PeriodId AND x.SchoolId=m.SchoolId AND x.CheckId=m.CheckId
+            LEFT JOIN verification.CheckResponseHistory r ON r.PeriodId=x.PeriodId AND r.SchoolId=x.SchoolId AND r.CheckId=x.CheckId AND r.ResponseRevision=x.CurrentResponseRevision
             WHERE m.PeriodId=@period AND m.SchoolId=@school AND (@revision IS NULL OR m.ApplicabilityRevision=@revision)
             """);
         Put(cmd, "@revision", SqlDbType.BigInt, (object?)revision ?? DBNull.Value);
@@ -244,7 +262,8 @@ public sealed class SqlSchoolApplicabilityChangeRepository(IsolatedSqlDatabase d
         {
             if (r.IsDBNull(0)) return new(StringComparer.Ordinal) { [""] = null };
             if (!rows.TryAdd(r.GetString(0), r.IsDBNull(1) || r.IsDBNull(2)
-                ? null : new(r.GetString(1), r.GetString(2))))
+                ? null : new(r.GetString(1), r.GetString(2), Convert.ToHexString((byte[])r[3]), r.GetInt64(4),
+                    r.IsDBNull(5) ? null : r.GetInt64(5), r.GetString(6) == "COMPLETED" && !r.IsDBNull(7) && r.GetString(7) == r.GetString(2))))
                 return new(StringComparer.Ordinal) { [""] = null };
         }
         return rows;

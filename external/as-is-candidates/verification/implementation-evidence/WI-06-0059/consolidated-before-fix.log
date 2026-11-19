@@ -1,0 +1,47 @@
+Test run for /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/bin/Debug/net10.0/IP.Verification.Sql.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.60]     IP.Verification.Sql.Tests.LegacyConsolidatedDurableCloseTests.New_connection_replays_committed_close_from_log [FAIL]
+[xUnit.net 00:00:00.62]     IP.Verification.Sql.Tests.LegacyConsolidatedDurableCloseTests.Concurrent_identical_closes_commit_one_audit [FAIL]
+  Failed IP.Verification.Sql.Tests.LegacyConsolidatedDurableCloseTests.New_connection_replays_committed_close_from_log [16 ms]
+  Error Message:
+   System.ArgumentException : A legacy key of at most 12 UTF-16 code units is required.
+  Stack Trace:
+     at IP.Verification.Infrastructure.LegacyResourceIdentifier.Encode(String key) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyResourceIdentifier.cs:line 13
+   at IP.Verification.Infrastructure.LegacyFormCloseWriter.CloseAsync(SqlConnection connection, SqlTransaction transaction, String formKey, Byte[] expectedVersion, VerificationActor actor, Int32 legacyUserSerial, String reason, Guid requestId, CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyFormCloseWriter.cs:line 40
+   at IP.Verification.Infrastructure.LegacyFormCloseWriter.CloseAsync(SqlConnection connection, SqlTransaction transaction, String formKey, Byte[] expectedVersion, VerificationActor actor, Int32 legacyUserSerial, String reason, Guid requestId, CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyFormCloseWriter.cs:line 42
+   at IP.Verification.Infrastructure.LegacyFormCloseCoordinator.CloseAsync(SqlConnection connection, SqlTransaction transaction, String formKey, Byte[] expectedVersion, VerificationActor actor, Int32 legacyUserSerial, String reason, Guid requestId, CancellationToken token) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyFormCloseCoordinator.cs:line 58
+   at IP.Verification.Sql.Tests.LegacyConsolidatedDurableCloseTests.Close(Fixture fixture) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedDurableCloseTests.cs:line 63
+   at IP.Verification.Sql.Tests.LegacyConsolidatedDurableCloseTests.Close(Fixture fixture) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedDurableCloseTests.cs:line 66
+   at IP.Verification.Sql.Tests.LegacyConsolidatedDurableCloseTests.Close(Fixture fixture) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedDurableCloseTests.cs:line 66
+   at IP.Verification.Sql.Tests.LegacyConsolidatedDurableCloseTests.New_connection_replays_committed_close_from_log() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedDurableCloseTests.cs:line 14
+--- End of stack trace from previous location ---
+  Failed IP.Verification.Sql.Tests.LegacyConsolidatedDurableCloseTests.Concurrent_identical_closes_commit_one_audit [15 ms]
+  Error Message:
+   System.ArgumentException : A legacy key of at most 12 UTF-16 code units is required.
+  Stack Trace:
+     at IP.Verification.Infrastructure.LegacyResourceIdentifier.Encode(String key) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyResourceIdentifier.cs:line 13
+   at IP.Verification.Infrastructure.LegacyFormCloseWriter.CloseAsync(SqlConnection connection, SqlTransaction transaction, String formKey, Byte[] expectedVersion, VerificationActor actor, Int32 legacyUserSerial, String reason, Guid requestId, CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyFormCloseWriter.cs:line 40
+   at IP.Verification.Infrastructure.LegacyFormCloseWriter.CloseAsync(SqlConnection connection, SqlTransaction transaction, String formKey, Byte[] expectedVersion, VerificationActor actor, Int32 legacyUserSerial, String reason, Guid requestId, CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyFormCloseWriter.cs:line 42
+   at IP.Verification.Infrastructure.LegacyFormCloseCoordinator.CloseAsync(SqlConnection connection, SqlTransaction transaction, String formKey, Byte[] expectedVersion, VerificationActor actor, Int32 legacyUserSerial, String reason, Guid requestId, CancellationToken token) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyFormCloseCoordinator.cs:line 58
+   at IP.Verification.Sql.Tests.LegacyConsolidatedDurableCloseTests.Close(Fixture fixture) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedDurableCloseTests.cs:line 63
+   at IP.Verification.Sql.Tests.LegacyConsolidatedDurableCloseTests.Close(Fixture fixture) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedDurableCloseTests.cs:line 66
+   at IP.Verification.Sql.Tests.LegacyConsolidatedDurableCloseTests.Close(Fixture fixture) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedDurableCloseTests.cs:line 66
+   at IP.Verification.Sql.Tests.LegacyConsolidatedDurableCloseTests.Concurrent_identical_closes_commit_one_audit() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedDurableCloseTests.cs:line 28
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:00.75]     IP.Verification.Sql.Tests.LegacyConsolidatedCloseRollbackTests.Failure_after_close_preserves_committed_form_and_removes_new_audit [FAIL]
+  Failed IP.Verification.Sql.Tests.LegacyConsolidatedCloseRollbackTests.Failure_after_close_preserves_committed_form_and_removes_new_audit [8 ms]
+  Error Message:
+   System.ArgumentException : A legacy key of at most 12 UTF-16 code units is required.
+  Stack Trace:
+     at IP.Verification.Infrastructure.LegacyResourceIdentifier.Encode(String key) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyResourceIdentifier.cs:line 13
+   at IP.Verification.Infrastructure.LegacyFormCloseWriter.CloseAsync(SqlConnection connection, SqlTransaction transaction, String formKey, Byte[] expectedVersion, VerificationActor actor, Int32 legacyUserSerial, String reason, Guid requestId, CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyFormCloseWriter.cs:line 40
+   at IP.Verification.Infrastructure.LegacyFormCloseWriter.CloseAsync(SqlConnection connection, SqlTransaction transaction, String formKey, Byte[] expectedVersion, VerificationActor actor, Int32 legacyUserSerial, String reason, Guid requestId, CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyFormCloseWriter.cs:line 42
+   at IP.Verification.Sql.Tests.LegacyConsolidatedCloseRollbackTests.CloseThenFail(SqlConnection connection, String key, Byte[] version) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCloseRollbackTests.cs:line 53
+   at IP.Verification.Sql.Tests.LegacyConsolidatedCloseRollbackTests.CloseThenFail(SqlConnection connection, String key, Byte[] version) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCloseRollbackTests.cs:line 63
+   at IP.Verification.Sql.Tests.LegacyConsolidatedCloseRollbackTests.Failure_after_close_preserves_committed_form_and_removes_new_audit() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCloseRollbackTests.cs:line 27
+   at IP.Verification.Sql.Tests.LegacyConsolidatedCloseRollbackTests.Failure_after_close_preserves_committed_form_and_removes_new_audit() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCloseRollbackTests.cs:line 47
+   at IP.Verification.Sql.Tests.LegacyConsolidatedCloseRollbackTests.Failure_after_close_preserves_committed_form_and_removes_new_audit() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCloseRollbackTests.cs:line 47
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     3, Passed:    51, Skipped:     0, Total:    54, Duration: 4 s - IP.Verification.Sql.Tests.dll (net10.0)
+Committed fixtures for this run cleaned; unrelated data untouched.

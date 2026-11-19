@@ -3,7 +3,9 @@ namespace IP.Verification.Domain;
 internal sealed class SchoolVerification
 {
     private readonly string id;
-    private readonly int? expectedCheckCount;
+    private int? expectedCheckCount;
+    private long? applicabilityRevision;
+    private readonly bool completeHistory;
     private readonly Dictionary<string, ReportCheck> checks = new(StringComparer.Ordinal);
     private readonly SignatureRequirement signature;
     internal SchoolVerification(SchoolState state)
@@ -12,6 +14,8 @@ internal sealed class SchoolVerification
         ArgumentNullException.ThrowIfNull(state.Checks);
         if (state.ExpectedCheckCount is < 0) throw new ArgumentOutOfRangeException(nameof(state));
         expectedCheckCount = state.ExpectedCheckCount;
+        applicabilityRevision = state.ApplicabilityRevision;
+        completeHistory = state.CompleteHistory;
         id = state.Id;
         signature = new(state.RequirementRevision, state.HasSignatureHistory, state.SubmittedRequirementRevision);
         foreach (var check in state.Checks)
@@ -27,6 +31,41 @@ internal sealed class SchoolVerification
         signature.Invalidate();
         return new(CheckDecision.Applied, new(check.Snapshot, signature.Revision, signature.RequiresFreshEvidence, comment));
     }
+    internal ApplicabilityResult ChangeApplicability(IReadOnlyList<DesiredReport> desired, WorkWindow window, DateTimeOffset now)
+    {
+        if (!completeHistory || applicabilityRevision is null or <= 0 || expectedCheckCount is null
+            || expectedCheckCount != checks.Values.Count(IsApplicable)) return new(ApplicabilityDecision.IncompleteScope);
+        var time = window.At(now);
+        if (time == CheckDecision.NotOpen) return new(ApplicabilityDecision.NotOpen);
+        if (time == CheckDecision.Closed) return new(ApplicabilityDecision.Closed);
+        var byReport = new Dictionary<string, ReportCheck>(StringComparer.Ordinal);
+        foreach (var check in checks.Values)
+            if (string.IsNullOrWhiteSpace(check.Snapshot.ReportId) || !byReport.TryAdd(check.Snapshot.ReportId, check))
+                return new(ApplicabilityDecision.IncompleteScope);
+        var requested = new Dictionary<string, DesiredReport>(StringComparer.Ordinal);
+        foreach (var report in desired)
+            if (string.IsNullOrWhiteSpace(report.ReportId) || string.IsNullOrWhiteSpace(report.DataRevision)
+                || !requested.TryAdd(report.ReportId, report)) return new(ApplicabilityDecision.InvalidRequest);
+        var delta = new ReportMembership().Evaluate(byReport.Values.Where(IsApplicable).Select(ReportId).ToArray(),
+            byReport.Keys.ToArray(), requested.Keys.ToArray());
+        foreach (var report in delta.RetainedReportIds)
+            if (byReport[report].Snapshot.DataRevision != requested[report].DataRevision)
+                return new(ApplicabilityDecision.DataRevisionConflict);
+        if (!delta.Changed) return new(ApplicabilityDecision.Unchanged, delta);
+        if (!signature.CanAdvance || applicabilityRevision == long.MaxValue) return new(ApplicabilityDecision.RevisionExhausted);
+        foreach (var report in delta.NewPendingReportIds)
+            if (checks.ContainsKey(report)) return new(ApplicabilityDecision.IncompleteScope);
+        foreach (var report in delta.RemovedReportIds) byReport[report].SetApplicability(false);
+        foreach (var report in delta.ReintroducedPendingReportIds)
+            byReport[report].SetApplicability(true, requested[report].DataRevision);
+        foreach (var report in delta.NewPendingReportIds)
+            checks.Add(report, new(new(report, null, requested[report].DataRevision, 0, null, false, false, report)));
+        expectedCheckCount = delta.ExpectedReportCount;
+        applicabilityRevision++;
+        signature.Invalidate();
+        return new(ApplicabilityDecision.Changed, delta, signature.RequiresFreshEvidence);
+    }
+    private string ReportId(ReportCheck check) => check.Snapshot.ReportId!;
     internal void CloseReport(string report)
     {
         foreach (var check in checks.Values)
@@ -34,15 +73,16 @@ internal sealed class SchoolVerification
     }
     internal SignatureDecision PrepareSignature()
     {
-        if (expectedCheckCount is null || expectedCheckCount != checks.Count) return SignatureDecision.IncompleteScope;
-        if (checks.Count == 0) return SignatureDecision.NotApplicable;
-        return checks.Values.All(IsCompleted) ? SignatureDecision.Ready : SignatureDecision.ChecksIncomplete;
+        if (expectedCheckCount is null || expectedCheckCount != checks.Values.Count(IsApplicable)) return SignatureDecision.IncompleteScope;
+        if (expectedCheckCount == 0) return SignatureDecision.NotApplicable;
+        return checks.Values.Where(IsApplicable).All(IsCompleted) ? SignatureDecision.Ready : SignatureDecision.ChecksIncomplete;
     }
+    private bool IsApplicable(ReportCheck check) => check.Snapshot.Applicable;
     private bool IsCompleted(ReportCheck check) => check.Snapshot.Completed;
     internal bool MatchesRequirement(long revision) => signature.Revision == revision;
     internal void AcceptSignature() => signature.Accept();
     internal SchoolState Snapshot() => new(id, signature.Revision, signature.HasHistory,
-        Array.AsReadOnly(checks.Values.Select(CheckSnapshot).ToArray()), expectedCheckCount, signature.SubmittedRevision);
+        Array.AsReadOnly(checks.Values.Select(CheckSnapshot).ToArray()), expectedCheckCount, signature.SubmittedRevision, applicabilityRevision, completeHistory);
     private CheckState CheckSnapshot(ReportCheck check) => check.Snapshot;
 }
 
@@ -97,7 +137,8 @@ internal sealed class ReportCheck
     internal ReportCheck(CheckState state)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(state.Id);
-        ArgumentException.ThrowIfNullOrWhiteSpace(state.Version);
+        if (state.Version is null ? state.ResponseRevision != 0 || state.Completed || state.CurrentResponseRevision is not null
+            : string.IsNullOrWhiteSpace(state.Version)) throw new ArgumentException("Invalid check persistence version.");
         ArgumentException.ThrowIfNullOrWhiteSpace(state.DataRevision);
         if (state.ResponseRevision < 0 || (state.CurrentResponseRevision is { } current && (current <= 0 || current != state.ResponseRevision))
             || (state.Completed && state.CurrentResponseRevision is null))
@@ -106,13 +147,20 @@ internal sealed class ReportCheck
     }
     internal CheckDecision CanChange(CheckAction action, string version, string? data, WorkWindow window, DateTimeOffset now)
     {
-        if (changed || Snapshot.Version != version) return CheckDecision.VersionConflict;
+        if (changed || Snapshot.Version is null || Snapshot.Version != version) return CheckDecision.VersionConflict;
         if (action == CheckAction.Respond && Snapshot.DataRevision != data) return CheckDecision.DataRevisionConflict;
         var time = window.At(now);
         if (time != CheckDecision.Applied) return time;
+        if (!Snapshot.Applicable) return CheckDecision.ReportClosed;
         if (Snapshot.ReportClosed) return CheckDecision.ReportClosed;
         if (action == CheckAction.Withdraw && !Snapshot.Completed) return CheckDecision.NotCompleted;
         return CheckDecision.Applied;
+    }
+    internal void SetApplicability(bool applicable, string? dataRevision = null)
+    {
+        Snapshot = dataRevision is null ? Snapshot with { Applicable = applicable }
+            : Snapshot with { Applicable = applicable, DataRevision = dataRevision, Completed = false, CurrentResponseRevision = null };
+        changed = true;
     }
     internal void CloseReport() => Snapshot = Snapshot with { ReportClosed = true };
     internal bool CanAdvance(CheckAction action) => action != CheckAction.Respond || Snapshot.ResponseRevision < long.MaxValue;
