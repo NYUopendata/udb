@@ -34,9 +34,10 @@ public sealed class CheckResponseApiTests
     public async Task List_paginates_numeric_versions_and_keeps_boundary_while_new_responses_arrive(string order)
     {
         await using var f=new Fixture();var query="?pageSize=2&orderBy="+Uri.EscapeDataString(order);var first=await f.Request(list:true,query:query);
-        var rows=first.GetProperty("responses").EnumerateArray().ToArray();Assert.Equal(2,rows.Length);Assert.Equal(order=="responseRevision"?"1":"4",rows[0].GetProperty("responseRevision").GetString());
-        var token=first.GetProperty("nextPageToken").GetString();Assert.False(string.IsNullOrEmpty(token));f.Repo.Rows.Add(Row(5));f.Repo.LastRevision=5;
-        var second=await f.Request(list:true,query:query+"&pageToken="+Uri.EscapeDataString(token!));
+        var rows=first.GetProperty("responses").EnumerateArray().ToArray();
+        var token=first.GetProperty("nextPageToken").GetString();f.Repo.Rows.Add(Row(5));f.Repo.LastRevision=5;
+        var second=await f.Request(list:true,query:query+"&pageToken="+Uri.EscapeDataString(token ?? throw new InvalidOperationException("The first page did not issue a cursor.")));
+        Assert.Equal(2,rows.Length);Assert.Equal(order=="responseRevision"?"1":"4",rows[0].GetProperty("responseRevision").GetString());Assert.False(string.IsNullOrEmpty(token));
         Assert.Equal(2,second.GetProperty("responses").GetArrayLength());Assert.Equal("",second.GetProperty("nextPageToken").GetString());
         Assert.DoesNotContain(second.GetProperty("responses").EnumerateArray(),x=>x.GetProperty("responseRevision").GetString()=="5");
         Assert.Equal(4,f.Repo.Window!.UpperRevision);Assert.Equal(2,f.Repo.Window.Limit);Assert.Equal(2,first.EnumerateObject().Count());
@@ -99,12 +100,15 @@ public sealed class CheckResponseApiTests
     [Fact]
     public async Task Known_empty_history_is_not_missing_parent()
     {await using var f=new Fixture();f.Repo.LastRevision=0;f.Repo.Rows=[];var list=await f.Request(list:true);Assert.Empty(list.GetProperty("responses").EnumerateArray());Assert.Equal("",list.GetProperty("nextPageToken").GetString());await f.Request(status:404,reason:"RESOURCE_NOT_FOUND");}
-    [Fact]
-    public async Task Continuation_token_cannot_change_order_or_bypass_revocation()
+    [Theory]
+    [InlineData(false,400,"REQUEST_INVALID")]
+    [InlineData(true,403,"ACCESS_DENIED")]
+    public async Task Continuation_token_cannot_change_order_or_bypass_revocation(bool revoke,int status,string reason)
     {
         await using var f=new Fixture();var first=await f.Request(list:true,query:"?pageSize=1");var token=Uri.EscapeDataString(first.GetProperty("nextPageToken").GetString()!);var calls=f.Repo.Calls;
-        await f.Request(list:true,query:"?pageToken="+token+"&orderBy=responseRevision",status:400,reason:"REQUEST_INVALID");Assert.Equal(calls,f.Repo.Calls);
-        f.Source.Grants=[];await f.Request(list:true,query:"?pageToken="+token,status:403,reason:"ACCESS_DENIED");Assert.Equal(calls,f.Repo.Calls);
+        if(revoke)f.Source.Grants=[];
+        await f.Request(list:true,query:"?pageToken="+token+(revoke?"":"&orderBy=responseRevision"),status:status,reason:reason);
+        Assert.Equal(calls,f.Repo.Calls);
     }
     [Theory]
     [InlineData(false)][InlineData(true)]
@@ -112,7 +116,9 @@ public sealed class CheckResponseApiTests
     {
         await using var f=new Fixture();await f.Request(list:list);f.Repo.Wait=true;using var cancel=new CancellationTokenSource();
         var request=f.Client.GetAsync("/v1/"+Parent+"/responses"+(list?"":"/1"),cancel.Token);await f.Repo.Entered.Task.WaitAsync(TimeSpan.FromSeconds(5));cancel.Cancel();
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(()=>request);await f.Repo.Finished.Task.WaitAsync(TimeSpan.FromSeconds(5));f.Repo.Wait=false;await f.Request(list:list);Assert.Equal(3,f.Repo.Calls);
+        var cancellation=await Record.ExceptionAsync(async()=>await request);await f.Repo.Finished.Task.WaitAsync(TimeSpan.FromSeconds(5));f.Repo.Wait=false;
+        var recovered=await f.Request(list:list);
+        Assert.IsAssignableFrom<OperationCanceledException>(cancellation);Assert.True(recovered.TryGetProperty(list?"responses":"responseRevision",out _));Assert.Equal(3,f.Repo.Calls);
     }
     private sealed class Clock:TimeProvider{public override DateTimeOffset GetUtcNow()=>Now;}
     private sealed class Repo:ICheckResponseReadRepository
