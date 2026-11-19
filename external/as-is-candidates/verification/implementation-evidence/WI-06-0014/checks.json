@@ -1,0 +1,35 @@
+{
+  "schema_version": "verification.wi06-revision-field-checks.v1",
+  "captured_at_utc": "2026-11-19T09:11:21.176062+00:00",
+  "environment": "VerificationLegacyEnhanced fixed local SQL Server container; transaction rollback only",
+  "command": "python3 external/as-is-candidates/verification/local-db/legacy-minimal-core-probe-v2.py",
+  "exit_code": 0,
+  "sql_sha256": "d43a7ece354b1cbdaf6f56d4340083a87443fa51f5dacde716322ab1b5ec38ea",
+  "probe_sha256": "37c063e44623753c44fde2bfab1d0ac9a86903dfa5a1f5c3845f96d913a22136",
+  "prior_probe_sha256": "76f9ae05f42f165d07482893ce0d0c84e67a5f137c7bd53b9ede86c46b22697b",
+  "result": {
+    "status": "PASS",
+    "old_uk_allows_duplicate_active_scope": true,
+    "new_uk_rejects_existing_duplicate": true,
+    "candidate_tables_have_no_fk": true,
+    "different_stage_windows_allowed": true,
+    "active_form_duplicate_rejected": true,
+    "school_form_duplicate_rejected": true,
+    "only_changed_school_reopened": true,
+    "progress_150_schools_10_forms_correct": true,
+    "progress_covering_uk_present": true,
+    "progress_query_median_ms_isolated": 1.649,
+    "rowversion_changes_on_legacy_style_update": true,
+    "legacy_serial_did_not_change": true,
+    "redundant_api_revision_absent": true,
+    "sandbox_restored": true,
+    "live_database": "NOT_ACCESSED",
+    "http_api_acceptance": "NOT_RUN"
+  },
+  "limits": [
+    "V1 retained as historical evidence; V2 is candidate only",
+    "v5 prototype tables and FK still exist",
+    "current database not modified",
+    "HTTP API and production data acceptance not run"
+  ]
+}

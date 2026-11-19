@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 141,
+  "state_revision": 142,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T09:07:53.702398+00:00",
+  "updated_at": "2026-11-19T09:13:46.641813+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0013",
+    "active_round_id": "WI-06-0014",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "COMPLETE_FORM_CHILD_HISTORY_AND_SIGNATURE_SCHEMA",
+      "kind": "COMPLETE_MINIMAL_HISTORY_AND_SIGNATURE_SCHEMA",
       "target": "WI-06",
-      "description": "在FORM主表及學校子表基礎上補齊最小歷史與核章證據schema，驗證帶資料升版/回退；對未補正的現行重複明確拒絕正式升版，維持現行庫唯讀。"
+      "description": "以FORM主從V2為候選，補齊最小歷史與核章證據schema，於隔離庫驗證帶資料升版/回退；現行重複資料待資料單位補正，現行庫唯讀。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2221,7 +2221,11 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0013/form-parent-schema.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0013/form-parent-schema.html",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0013/form-parent-erd.svg",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0013/checks.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0013/checks.json",
+          "external/as-is-candidates/verification/local-db/legacy-minimal-core-candidate-v2.sql",
+          "external/as-is-candidates/verification/local-db/legacy-minimal-core-probe-v2.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0014/revision-field-review.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0014/checks.json"
         ],
         "review_refs": []
       },
@@ -2253,7 +2257,8 @@
         "WI-06-0010",
         "WI-06-0011",
         "WI-06-0012",
-        "WI-06-0013"
+        "WI-06-0013",
+        "WI-06-0014"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -45514,8 +45519,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0013/checks.json",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "2f2afadfe90ee7f35d915516e610c50e395490c5",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/local-db/legacy-minimal-core-candidate.sql",
@@ -45560,12 +45565,135 @@
           "sha256": "51d44fc20cef7a7ccf2466839db77b3ecfe44e4c85f073d8a705c7b7e2967349"
         }
       ]
+    },
+    {
+      "round_id": "WI-06-0014",
+      "kind": "FORM_VERSION_FIELD_CONSOLIDATION",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T09:13:46.641813+00:00",
+      "finished_at": "2026-11-19T09:13:46.641813+00:00",
+      "start_head": "2f2afadfe90ee7f35d915516e610c50e395490c5",
+      "work_outcome": "COMPLETED",
+      "summary": "釐清API_CONFIG_REVISION與既有QA_OPENDATA_STAT_SERIAL_KEY、SQL Server ROW_VERSION的用途；V2候選移除冗餘API_CONFIG_REVISION。固定隔離庫證明舊式CHECK_STATUS更新會改變ROW_VERSION而不遞增舊serial；前輪FORM主從、UK與進度情境重跑成功。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-01",
+          "WI-05",
+          "WI-06-0013"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0013/form-parent-schema.md",
+          "external/as-is-candidates/verification/local-db/legacy-minimal-core-candidate.sql"
+        ],
+        "allowed_actions": [
+          "版本欄位舊程式靜態追查",
+          "V2候選DDL與rollback-only隔離探針",
+          "必要建置與聚焦測試"
+        ],
+        "blocked_actions": [
+          "現行資料庫寫入",
+          "把ROW_VERSION當作業務修改次數",
+          "把候選DDL當作正式升版或HTTP驗收"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "2f2afadfe90ee7f35d915516e610c50e395490c5"
+        },
+        {
+          "id": "specification-hashes",
+          "status": "PASS",
+          "scope": "12個規格輸入SHA-256相符"
+        },
+        {
+          "id": "revision-field-static-trace",
+          "status": "PASS",
+          "scope": "舊FORM ViewModel將serial標為資料修改次數；舊Close只更新CHECK_STATUS，無自動遞增證據"
+        },
+        {
+          "id": "v2-rollback-sql-probe",
+          "status": "PASS",
+          "scope": "固定隔離v5庫交易內驗證ROW_VERSION變化、serial不變、無API_CONFIG_REVISION；原UK與10×150進度情境通過；schema回復"
+        },
+        {
+          "id": "normal-solution-build",
+          "status": "PASS",
+          "scope": "Verification.Sql.slnx --no-restore -m:1；0 warning/error"
+        },
+        {
+          "id": "focused-safety-test",
+          "status": "PASS",
+          "scope": "既有reference DB guard測試；僅守衛用途"
+        },
+        {
+          "id": "production-database-write",
+          "status": "NOT_RUN",
+          "scope": "現行資料庫保持唯讀"
+        },
+        {
+          "id": "http-api-acceptance",
+          "status": "NOT_RUN",
+          "scope": "候選DDL尚未接正式HTTP路徑"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0014",
+        "expected_parent": "2f2afadfe90ee7f35d915516e610c50e395490c5",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/local-db/legacy-minimal-core-candidate-v2.sql",
+          "external/as-is-candidates/verification/local-db/legacy-minimal-core-probe-v2.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0014/revision-field-review.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0014/checks.json",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/local-db/legacy-minimal-core-candidate-v2.sql",
+        "external/as-is-candidates/verification/local-db/legacy-minimal-core-probe-v2.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0014/revision-field-review.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0014/checks.json",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "資料單位補正現行FORM兩組有效業務鍵重複",
+        "補RESULT歷史、核章檔墓碑、稽核與冪等的最小schema及帶資料升版/回退",
+        "去除v5原型FK及純ID Binding，接現行HTTP Repository",
+        "結合有效核章與真實期別名冊驗進度查詢及效能"
+      ],
+      "next_action": "以V2作候選，設計帶資料升版、回退及歷史/核章最小schema；維持現行庫唯讀。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-minimal-core-candidate-v2.sql",
+          "sha256": "d43a7ece354b1cbdaf6f56d4340083a87443fa51f5dacde716322ab1b5ec38ea"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-minimal-core-probe-v2.py",
+          "sha256": "37c063e44623753c44fde2bfab1d0ac9a86903dfa5a1f5c3845f96d913a22136"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0014/revision-field-review.md",
+          "sha256": "b5c577d2932a1381ae53e8fc02ca0787a618b875462cb5d541f882514aa68591"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0014/checks.json",
+          "sha256": "d27f88c6cd4d6aeb742f50928c998fd8343f06b1fc55609a10f6c3b933536bdc"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "97c5eda4bc293eec7a732eedbbc79aae87b44204",
+    "sha": "2f2afadfe90ee7f35d915516e610c50e395490c5",
     "kind": "round",
-    "round_id": "WI-06-0012"
+    "round_id": "WI-06-0013"
   },
   "completion": {
     "goal_complete": false,
