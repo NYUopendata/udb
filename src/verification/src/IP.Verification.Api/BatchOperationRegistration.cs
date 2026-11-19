@@ -24,7 +24,7 @@ internal static class BatchOperationRegistration
         {
             var batch = provider.GetRequiredService<IOptions<BatchOperationOptions>>().Value;
             var storage = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
-            return batch.Mode == "Unconfigured" || storage.Mode == "Unconfigured" ? new UnconfiguredBatchRespondRepository()
+            return batch.Mode == "Unconfigured" || storage.Mode != "IsolatedSql" ? new UnconfiguredBatchRespondRepository()
                 : new SqlBatchRespondRepository(new(storage.ConnectionString, storage.ExpectedMachine),
                     new(batch.MaximumItems, TimeSpan.FromSeconds(storage.IdempotencyRetentionSeconds)));
         });
@@ -32,7 +32,7 @@ internal static class BatchOperationRegistration
         {
             var batch = provider.GetRequiredService<IOptions<BatchOperationOptions>>().Value;
             var storage = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
-            return batch.Mode == "Unconfigured" || storage.Mode == "Unconfigured" ? new UnconfiguredBatchOperationListRepository()
+            return batch.Mode == "Unconfigured" || storage.Mode != "IsolatedSql" ? new UnconfiguredBatchOperationListRepository()
                 : new SqlBatchOperationListRepository(new(storage.ConnectionString, storage.ExpectedMachine));
         });
         services.AddScoped<BatchOperationListRuntime>(provider =>

@@ -76,7 +76,7 @@ public sealed partial class LegacyConsolidatedHttpTests
         return $"verificationPeriods/{identifiers.Encode(catalog)}/reportConfigs/{resourceId}";
     }
 
-    private sealed class Grants(string name, string? createParent = null) : IAccessGrantSource
+    private sealed class Grants(string name, string? createParent = null, bool allowUpdate = false) : IAccessGrantSource
     {
         public bool Allowed { get; set; } = true;
         public Task<AccessSnapshot?> ReadAsync(VerificationActor actor, CancellationToken cancellationToken)
@@ -86,6 +86,8 @@ public sealed partial class LegacyConsolidatedHttpTests
             {
                 grants.Add(new(BusinessRole.SystemAdministrator, VerificationOperation.ReadReportConfig, name, true));
                 grants.Add(new(BusinessRole.SystemAdministrator, VerificationOperation.CloseReportConfig, name, true));
+                if (allowUpdate)
+                    grants.Add(new(BusinessRole.SystemAdministrator, VerificationOperation.UpdateReportConfig, name, true));
                 if (createParent is not null)
                     grants.Add(new(BusinessRole.SystemAdministrator, VerificationOperation.CreateReportConfig, createParent, true));
             }
@@ -95,7 +97,7 @@ public sealed partial class LegacyConsolidatedHttpTests
 
     private sealed record CreationAdapters(IReportConfigCreationRepository Repository, IConfigurationCatalog Catalog);
 
-    private sealed class Host(Grants grants, IReportConfigRepository repository, string user, CreationAdapters? creation = null) : WebApplicationFactory<Program>
+    private sealed class Host(Grants grants, IReportConfigRepository repository, string user, CreationAdapters? creation = null, bool configured = false) : WebApplicationFactory<Program>
     {
         private readonly RSA key = RSA.Create(2048);
         protected override void ConfigureWebHost(IWebHostBuilder builder)
@@ -110,15 +112,21 @@ public sealed partial class LegacyConsolidatedHttpTests
                 ["Identity:Profile"] = "Udb", ["Identity:Issuer"] = "https://identity.example.invalid",
                 ["Identity:Audience"] = "verification-http-sql", ["Identity:PublicKeyPem"] = key.ExportSubjectPublicKeyInfoPem(),
                 ["Identity:SessionEndpoint"] = "https://identity.example.invalid/auth/api/v1/auth/session",
-                ["VerificationPersistence:Mode"] = "Unconfigured"
+                ["VerificationPersistence:Mode"] = configured ? "LegacyConsolidatedSql" : "Unconfigured",
+                ["VerificationPersistence:ConnectionString"] = configured ? Environment.GetEnvironmentVariable("VERIFICATION_CONSOLIDATED_CONNECTION") : null,
+                ["VerificationPersistence:ExpectedMachine"] = configured ? Environment.GetEnvironmentVariable("VERIFICATION_SQL_MACHINE") : null,
+                ["VerificationPersistence:IdempotencyRetentionSeconds"] = configured ? "300" : null
             });
         }
         private void ConfigureServices(IServiceCollection services)
         {
             services.RemoveAll<IAccessGrantSource>();
             services.AddSingleton<IAccessGrantSource>(grants);
-            services.RemoveAll<IReportConfigRepository>();
-            services.AddSingleton(repository);
+            if (!configured)
+            {
+                services.RemoveAll<IReportConfigRepository>();
+                services.AddSingleton(repository);
+            }
             if (creation is not null)
             {
                 services.RemoveAll<IReportConfigCreationRepository>();

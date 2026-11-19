@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 176,
+  "state_revision": 177,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T11:10:30.183427+00:00",
+  "updated_at": "2026-11-19T11:17:04.906703+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0048",
+    "active_round_id": "WI-06-0049",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "COMPLETE_MINIMAL_HISTORY_AND_SIGNATURE_SCHEMA",
       "target": "WI-06",
-      "description": "接設定式consolidated持久化DI與嚴格SQL guard，未完成服務維持fail closed；補HTTP截止／業務鍵衝突錯誤映射。"
+      "description": "補HTTP截止／業務鍵衝突映射與設定模式Create隔離取號驗證；後續修復全API既有analyzer診斷並續接尚未完成repository。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2408,7 +2408,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0045/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0047/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0048/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0048/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/README.md"
         ],
         "review_refs": []
       },
@@ -2475,7 +2476,8 @@
         "WI-06-0045",
         "WI-06-0046",
         "WI-06-0047",
-        "WI-06-0048"
+        "WI-06-0048",
+        "WI-06-0049"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -50227,8 +50229,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0048/sql.log",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "567a787c1a31700a5d60519eb039f81c09dda8e0",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -50274,9 +50276,198 @@
         "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
       ],
       "next_action": "接設定式consolidated持久化DI與嚴格SQL guard，未完成服務維持fail closed；補HTTP截止／業務鍵衝突錯誤映射。"
+    },
+    {
+      "round_id": "WI-06-0049",
+      "kind": "LEGACY_CONSOLIDATED_DI",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T11:12:48.185071+00:00",
+      "finished_at": "2026-11-19T11:17:04.906703+00:00",
+      "start_head": "567a787c1a31700a5d60519eb039f81c09dda8e0",
+      "work_outcome": "COMPLETED",
+      "summary": "設定式consolidated DI接GET/Close/Create/catalog，其餘repository fail closed；GET及未完成PATCH503驗證通過。擴大API analyzer發現提交前相同問題，保留FAIL未宣稱全通過。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0048"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0048/README.md"
+        ],
+        "allowed_actions": [
+          "隔離庫建立交易實作與合成資料驗證"
+        ],
+        "blocked_actions": [
+          "現行庫寫入",
+          "尚未接線前宣稱POST完成"
+        ]
+      },
+      "verification": [
+        {
+          "id": "prior-commit-spec-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "solution-build",
+          "status": "PASS"
+        },
+        {
+          "id": "configured-http-get-di-resolution",
+          "status": "PASS"
+        },
+        {
+          "id": "unsupported-update-unavailable-unchanged",
+          "status": "PASS"
+        },
+        {
+          "id": "consolidated-regression-cleanup-schema",
+          "status": "PASS"
+        },
+        {
+          "id": "changed-scope-csr-ctr",
+          "status": "PASS"
+        },
+        {
+          "id": "api-baseline-no-introduced-diagnostics",
+          "status": "PASS"
+        },
+        {
+          "id": "full-api-csr",
+          "status": "FAIL",
+          "reason": "提交前相同CSR診斷，見api-analyzer-comparison.json，尚未修復"
+        },
+        {
+          "id": "configured-create-sequence-real-identity",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "src/verification/src/IP.Verification.Api/PersistenceRegistration.cs",
+        "src/verification/src/IP.Verification.Api/BatchOperationRegistration.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.Configuration.cs",
+        "src/verification/tools/run_consolidated_sql_tests.py",
+        "src/verification/contracts/legacy-consolidated-runtime.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/analyzer-parallel-build-failure.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/analyzer-scope.csproj",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/analyzer.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/api-analyzer-baseline.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/api-analyzer-comparison.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/api-analyzer.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/api-analyzers.targets",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/build.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/sql.log",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0049",
+        "expected_parent": "567a787c1a31700a5d60519eb039f81c09dda8e0",
+        "allowed_paths": [
+          "src/verification/src/IP.Verification.Api/PersistenceRegistration.cs",
+          "src/verification/src/IP.Verification.Api/BatchOperationRegistration.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.Configuration.cs",
+          "src/verification/tools/run_consolidated_sql_tests.py",
+          "src/verification/contracts/legacy-consolidated-runtime.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/analyzer-parallel-build-failure.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/analyzer-scope.csproj",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/analyzer.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/api-analyzer-baseline.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/api-analyzer-comparison.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/api-analyzer.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/api-analyzers.targets",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/sql.log",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "artifact_hashes": [
+        {
+          "path": "src/verification/src/IP.Verification.Api/PersistenceRegistration.cs",
+          "sha256": "64717ea031c182e57423e09b30a4a8d75a29f5f913a3a932dd0754fa710a9e38"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/BatchOperationRegistration.cs",
+          "sha256": "7f9ec71cd768f9a135d8b93757e70c53764ae574fd838d55e98c922fb6ce861b"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.cs",
+          "sha256": "9318cc38e8544a9f037db605d1c22977e308099240e66b84a03f6de58c3d48c3"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.Configuration.cs",
+          "sha256": "a29c4087e8a33da806cb979f5036d2f2bf6fa84b67bc783620f65945740fa8e3"
+        },
+        {
+          "path": "src/verification/tools/run_consolidated_sql_tests.py",
+          "sha256": "278c7d6c9f46092e3537fec7b74036c564ef9f6321c3426e931fc18fc325cc1f"
+        },
+        {
+          "path": "src/verification/contracts/legacy-consolidated-runtime.md",
+          "sha256": "1254a835072a5c97f7f8242246fb12d0210a9c78dd08bfafc491b509df0901df"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/README.md",
+          "sha256": "8274f1c82f288a96397ddac5e30665238efe7a4fd3d25d1ffb63fb13bf4be1b2"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/analyzer-parallel-build-failure.log",
+          "sha256": "4cce76c2f21435ccfa5c5a8b77a07870f32302e0d7fd1ebb1c3fbdbf7743f592"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/analyzer-scope.csproj",
+          "sha256": "8faa73b064f8dffb668e93a6cb24e0aea48008f0abbb0fc16690dfba39bc3cb5"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/analyzer.log",
+          "sha256": "b70861d9b1a624d0ab24a0b2482a6f41df3a9535b47943f68d206ea256260021"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/api-analyzer-baseline.log",
+          "sha256": "73838052d6cd5d7c1044737cd24a5d18db0d9fb71fa059b9979903fc73de7821"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/api-analyzer-comparison.json",
+          "sha256": "7d0aaa21c0ecb69139eba7797715a660a11d5da89f574dedfb16a8404f8d28ca"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/api-analyzer.log",
+          "sha256": "b3320720c8ef531ec251c00612e4f1ed5b052923ce805c8d0950b5289ddb1db0"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/api-analyzers.targets",
+          "sha256": "d0046082ce17dc14b2eff0b4c0a31fc87be36515ed165fe6b9b1a5d4a5628d53"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/build.log",
+          "sha256": "09ecffde5ef9fa7091eb8c315986afbcf7ad1c899229b0daea5bfbf1f4c44fb7"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/sql.log",
+          "sha256": "a5c0dfed454ab609dc867b82f2e745a70cf09fdb83fcd1373fd08729ed9df861"
+        }
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "將所有新API FORM mutation接到既有serial加1與rowversion並行更新規則，驗HTTP與稽核/冪等",
+        "回報歷史、核章檔墓碑、稽核與冪等的舊表增強schema及帶資料升版/回退",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "去除v5原型FK與純ID Binding，接現行HTTP Repository",
+        "RESULT_LOG append-only權限、舊清理影響及serial分配驗證",
+        "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容",
+        "修復WI-06-0049擴大完整API掃描的既有CSR001/CSR003診斷；不得宣稱全專案analyzer通過"
+      ],
+      "next_action": "補HTTP截止／業務鍵衝突映射與設定模式Create隔離取號驗證；後續修復全API既有analyzer診斷並續接尚未完成repository。"
     }
   ],
-  "last_verified_commit": "7835469de8c0a34150c6f5dd02a527de9ab5cb65",
+  "last_verified_commit": "567a787c1a31700a5d60519eb039f81c09dda8e0",
   "completion": {
     "goal_complete": false,
     "all_work_items_accepted": false,
