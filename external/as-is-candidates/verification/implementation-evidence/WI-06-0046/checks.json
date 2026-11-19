@@ -1,0 +1,193 @@
+{
+  "before": {
+    "status": "PASS",
+    "database": "VerificationLegacyConsolidated",
+    "version": 1,
+    "tables": 31,
+    "foreign_keys": 0,
+    "schema_sha256": "38d0d677e1e0fa7cebe7fe17f4bf0875d6a6086a667ea8aee6d7b9686d457e8e",
+    "live_database": "NOT_ACCESSED",
+    "http_acceptance": "NOT_RUN"
+  },
+  "after": {
+    "status": "PASS",
+    "database": "VerificationLegacyConsolidated",
+    "version": 1,
+    "tables": 31,
+    "foreign_keys": 0,
+    "schema_sha256": "1db5e802e0172d3dea3a849297b159fb0fa9be854eea5840dcf54d99a34b80a3",
+    "live_database": "NOT_ACCESSED",
+    "http_acceptance": "NOT_RUN"
+  },
+  "apply": {
+    "status": "APPLIED",
+    "feature": "form-create-receipt-index-1",
+    "live_database": "NOT_ACCESSED"
+  },
+  "reapply": {
+    "status": "ALREADY_APPLIED",
+    "feature": "form-create-receipt-index-1"
+  },
+  "before_operators": [
+    {
+      "physical": "Filter",
+      "objects": [],
+      "runtime": [
+        {
+          "Thread": "0",
+          "ActualRows": "1",
+          "Batches": "0",
+          "ActualElapsedms": "0",
+          "ActualCPUms": "0",
+          "ActualEndOfScans": "1",
+          "ActualExecutions": "1",
+          "ActualExecutionMode": "Row"
+        }
+      ]
+    },
+    {
+      "physical": "Compute Scalar",
+      "objects": [],
+      "runtime": []
+    },
+    {
+      "physical": "Clustered Index Scan",
+      "objects": [
+        {
+          "Database": "[VerificationLegacyConsolidated]",
+          "Schema": "[dbo]",
+          "Table": "[QA_OPENDATA_STAT_AUDIT_FORM_LOG]",
+          "Index": "[PK__QA_OPEND__29EDA493927B6CED]",
+          "IndexKind": "Clustered",
+          "Storage": "RowStore"
+        }
+      ],
+      "runtime": [
+        {
+          "Thread": "0",
+          "ActualRows": "1",
+          "Batches": "0",
+          "ActualElapsedms": "0",
+          "ActualCPUms": "0",
+          "ActualScans": "1",
+          "ActualLogicalReads": "41",
+          "ActualPhysicalReads": "0",
+          "ActualReadAheads": "0",
+          "ActualLobLogicalReads": "0",
+          "ActualLobPhysicalReads": "0",
+          "ActualLobReadAheads": "0",
+          "ActualRowsRead": "1000",
+          "ActualEndOfScans": "1",
+          "ActualExecutions": "1",
+          "ActualExecutionMode": "Row"
+        }
+      ]
+    }
+  ],
+  "after_operators": [
+    {
+      "physical": "Filter",
+      "objects": [],
+      "runtime": [
+        {
+          "Thread": "0",
+          "ActualRows": "1",
+          "Batches": "0",
+          "ActualElapsedms": "0",
+          "ActualCPUms": "0",
+          "ActualEndOfScans": "1",
+          "ActualExecutions": "1",
+          "ActualExecutionMode": "Row"
+        }
+      ]
+    },
+    {
+      "physical": "Nested Loops",
+      "objects": [],
+      "runtime": [
+        {
+          "Thread": "0",
+          "ActualRows": "1",
+          "Batches": "0",
+          "ActualElapsedms": "0",
+          "ActualCPUms": "0",
+          "ActualEndOfScans": "1",
+          "ActualExecutions": "1",
+          "ActualExecutionMode": "Row"
+        }
+      ]
+    },
+    {
+      "physical": "Index Seek",
+      "objects": [
+        {
+          "Database": "[VerificationLegacyConsolidated]",
+          "Schema": "[dbo]",
+          "Table": "[QA_OPENDATA_STAT_AUDIT_FORM_LOG]",
+          "Index": "[IX_QA_FORM_LOG_CREATE_RECEIPT]",
+          "Filtered": "1",
+          "IndexKind": "NonClustered",
+          "Storage": "RowStore"
+        }
+      ],
+      "runtime": [
+        {
+          "Thread": "0",
+          "ActualRows": "1",
+          "Batches": "0",
+          "ActualElapsedms": "0",
+          "ActualCPUms": "0",
+          "ActualScans": "1",
+          "ActualLogicalReads": "2",
+          "ActualPhysicalReads": "0",
+          "ActualReadAheads": "0",
+          "ActualLobLogicalReads": "0",
+          "ActualLobPhysicalReads": "0",
+          "ActualLobReadAheads": "0",
+          "ActualRowsRead": "1",
+          "ActualEndOfScans": "1",
+          "ActualExecutions": "1",
+          "ActualExecutionMode": "Row"
+        }
+      ]
+    },
+    {
+      "physical": "Clustered Index Seek",
+      "objects": [
+        {
+          "Database": "[VerificationLegacyConsolidated]",
+          "Schema": "[dbo]",
+          "Table": "[QA_OPENDATA_STAT_AUDIT_FORM_LOG]",
+          "Index": "[PK__QA_OPEND__29EDA493927B6CED]",
+          "TableReferenceId": "-1",
+          "IndexKind": "Clustered",
+          "Storage": "RowStore"
+        }
+      ],
+      "runtime": [
+        {
+          "Thread": "0",
+          "ActualRows": "1",
+          "Batches": "0",
+          "ActualElapsedms": "0",
+          "ActualCPUms": "0",
+          "ActualScans": "0",
+          "ActualLogicalReads": "2",
+          "ActualPhysicalReads": "0",
+          "ActualReadAheads": "0",
+          "ActualLobLogicalReads": "0",
+          "ActualLobPhysicalReads": "0",
+          "ActualLobReadAheads": "0",
+          "ActualRowsRead": "1",
+          "ActualEndOfScans": "0",
+          "ActualExecutions": "1",
+          "ActualExecutionMode": "Row"
+        }
+      ]
+    }
+  ],
+  "ddl_failure_rollback": "PASS",
+  "synthetic_data_rollback": "PASS",
+  "rows_for_plan": 1000,
+  "limitation": "Synthetic local query plan; not production latency, scale or cross-operation acceptance"
+}

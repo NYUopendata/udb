@@ -32,7 +32,7 @@ internal sealed class LegacyFormCreationReceiptReader
             FROM dbo.QA_OPENDATA_STAT_AUDIT_FORM_LOG
             WHERE PERIOD_KEY=@period AND REQUEST_ID=@request AND ACTOR_SUBJECT=@subject
                 AND CONVERT(varbinary(max),ACTOR_ISSUER)=CONVERT(varbinary(max),@issuer)
-                AND TRX_MODE=N'Add' AND CHECK_STATUS=N'Processing'
+                AND TRX_MODE='Add' AND CHECK_STATUS=N'Processing'
                 AND OCCURRED_AT_UTC<=SYSUTCDATETIME()
                 AND DATEDIFF_BIG(millisecond,OCCURRED_AT_UTC,SYSUTCDATETIME())<@retention
             """, connection, transaction);

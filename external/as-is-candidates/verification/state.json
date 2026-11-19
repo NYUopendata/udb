@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 173,
+  "state_revision": 174,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T11:01:13.675421+00:00",
+  "updated_at": "2026-11-19T11:04:47.311517+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0045",
+    "active_round_id": "WI-06-0046",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "COMPLETE_MINIMAL_HISTORY_AND_SIGNATURE_SCHEMA",
       "target": "WI-06",
-      "description": "處理建立回執查詢索引與跨Create/Close鎖範圍，驗證執行計畫及混合操作；再接POST授權與錯誤映射。"
+      "description": "驗跨Create/Close交易鎖序及混合操作；再接POST授權、錯誤映射與故障回滾入口。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2405,7 +2405,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0042/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0043/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0044/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0045/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0045/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/README.md"
         ],
         "review_refs": []
       },
@@ -2469,7 +2470,8 @@
         "WI-06-0042",
         "WI-06-0043",
         "WI-06-0044",
-        "WI-06-0045"
+        "WI-06-0045",
+        "WI-06-0046"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -49767,8 +49769,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0045/sql.log",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "598b22041e955f3338bb6db0721a32f8f5db5f33",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -49814,9 +49816,204 @@
         "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
       ],
       "next_action": "處理建立回執查詢索引與跨Create/Close鎖範圍，驗證執行計畫及混合操作；再接POST授權與錯誤映射。"
+    },
+    {
+      "round_id": "WI-06-0046",
+      "kind": "LEGACY_CREATE_RECEIPT_INDEX",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T11:03:01.833607+00:00",
+      "finished_at": "2026-11-19T11:04:47.311517+00:00",
+      "start_head": "598b22041e955f3338bb6db0721a32f8f5db5f33",
+      "work_outcome": "COMPLETED",
+      "summary": "既有FORM_LOG增加建立回執filtered index並修正TRX_MODE比較型別；實際計畫由掃描改seek，升版故障回滾及回歸通過。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0043",
+          "WI-06-0044",
+          "WI-06-0045"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0045/README.md"
+        ],
+        "allowed_actions": [
+          "隔離庫建立交易實作與合成資料驗證"
+        ],
+        "blocked_actions": [
+          "現行庫寫入",
+          "尚未接線前宣稱POST完成"
+        ]
+      },
+      "verification": [
+        {
+          "id": "prior-commit-spec-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "actual-query-index-seek",
+          "status": "PASS"
+        },
+        {
+          "id": "ddl-failure-rollback",
+          "status": "PASS"
+        },
+        {
+          "id": "idempotent-upgrade",
+          "status": "PASS"
+        },
+        {
+          "id": "synthetic-data-cleanup",
+          "status": "PASS"
+        },
+        {
+          "id": "solution-build",
+          "status": "PASS"
+        },
+        {
+          "id": "consolidated-regression-cleanup-schema",
+          "status": "PASS"
+        },
+        {
+          "id": "changed-scope-csr-ctr",
+          "status": "PASS"
+        },
+        {
+          "id": "production-scale-http-cross-operation",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "src/verification/src/IP.Verification.Infrastructure/LegacyFormCreationReceiptReader.cs",
+        "external/as-is-candidates/verification/local-db/legacy-consolidated.py",
+        "external/as-is-candidates/verification/local-db/legacy-form-create-receipt-index.sql",
+        "external/as-is-candidates/verification/local-db/legacy-form-create-receipt-index-upgrade.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/after.sqlplan",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/analyzer-scope.csproj",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/analyzer.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/before.sqlplan",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/build.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/checks.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/plan-probe.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/sql.log",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0046/LegacyFormCreationReceiptReader.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0046/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0046/legacy-form-create-receipt-index.sql",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0046/unmatched-filter.sqlplan",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0046",
+        "expected_parent": "598b22041e955f3338bb6db0721a32f8f5db5f33",
+        "allowed_paths": [
+          "src/verification/src/IP.Verification.Infrastructure/LegacyFormCreationReceiptReader.cs",
+          "external/as-is-candidates/verification/local-db/legacy-consolidated.py",
+          "external/as-is-candidates/verification/local-db/legacy-form-create-receipt-index.sql",
+          "external/as-is-candidates/verification/local-db/legacy-form-create-receipt-index-upgrade.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/after.sqlplan",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/analyzer-scope.csproj",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/analyzer.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/before.sqlplan",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/checks.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/plan-probe.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0046/LegacyFormCreationReceiptReader.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0046/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0046/legacy-form-create-receipt-index.sql",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0046/unmatched-filter.sqlplan",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "artifact_hashes": [
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/LegacyFormCreationReceiptReader.cs",
+          "sha256": "568a5fef09b3bf74645319ec550635d9de5ffe9f5617a9ff91498f29b3968b4d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-consolidated.py",
+          "sha256": "49a532f475f341d58e8b34d2389abfcf98bc6f2a74ee00ce5fd436ae5483c8ad"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-form-create-receipt-index.sql",
+          "sha256": "4a14cd702dae0be41bce204d055e5da2382ae332664f8b8a42f755a8a6b314f2"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-form-create-receipt-index-upgrade.py",
+          "sha256": "73044342d11cb46c1ce18bf29c15e3ef98523269c885df56701c8271b946d125"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/README.md",
+          "sha256": "ccb73444f4b6e4d1bc6f4ca27dec9c15910007b21e225fa6e57ec193c99114dd"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/after.sqlplan",
+          "sha256": "2d552494d3d223d636cf5eadc9e18f7049512865c43df2ee675d0a03f9d35ba8"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/analyzer-scope.csproj",
+          "sha256": "174909dcdbc259f2e56d2c313592e7f51d278ba189c15f68c84e66a7e2a1a74d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/analyzer.log",
+          "sha256": "9b1dea471d707f0fa09347da57583994e8f916887fc1d5d7f8effcd8a275a0b9"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/before.sqlplan",
+          "sha256": "a6f2386048b5f81542faec001bfbc03150f1714776b4bd541ee79133b29c9d95"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/build.log",
+          "sha256": "4a76c336cda31c7d4c7e3fc6fbde8d6d8bb6a55c18d756f11535b81d66615870"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/checks.json",
+          "sha256": "40a6a199d34aeb21fa845dbd01467405ea5e51b40233ed7b2521ed1869e5df18"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/plan-probe.py",
+          "sha256": "ce296d44c81f0f8cd60b3fe232a3ec12612815c2d4ecf60570a994a28bdab2dd"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/sql.log",
+          "sha256": "b72ad13a3a181144c79d2747d283048fc0f2528857630cf1e0d6ca64558f7143"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0046/LegacyFormCreationReceiptReader.cs",
+          "sha256": "d933b61e9bdc68cefcffaf9a6438f78144383ece9adfdeb2444d36f3eae9efcd"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0046/README.md",
+          "sha256": "52c4132fa650aa47320b8d43a91eb7a1f3c89b6dc6f2223d779a4f7ec49aba17"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0046/legacy-form-create-receipt-index.sql",
+          "sha256": "88cedaa07a40b0b003650db62fbac20f068bf807b9f82273cde2c6804a4d49dc"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0046/unmatched-filter.sqlplan",
+          "sha256": "230c85b3282843adda7375ed557ecf847c698834000b8f6685ce30a25fee0ffc"
+        }
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "將所有新API FORM mutation接到既有serial加1與rowversion並行更新規則，驗HTTP與稽核/冪等",
+        "回報歷史、核章檔墓碑、稽核與冪等的舊表增強schema及帶資料升版/回退",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "去除v5原型FK與純ID Binding，接現行HTTP Repository",
+        "RESULT_LOG append-only權限、舊清理影響及serial分配驗證",
+        "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
+      ],
+      "next_action": "驗跨Create/Close交易鎖序及混合操作；再接POST授權、錯誤映射與故障回滾入口。"
     }
   ],
-  "last_verified_commit": "bbb5577959d2986844d0a12eaf4c6413c2782840",
+  "last_verified_commit": "598b22041e955f3338bb6db0721a32f8f5db5f33",
   "completion": {
     "goal_complete": false,
     "all_work_items_accepted": false,
@@ -49859,11 +50056,12 @@
       "features": [
         "form-audit-1",
         "form-config-1",
-        "form-create-audit-1"
+        "form-create-audit-1",
+        "form-create-receipt-index-1"
       ],
-      "schema_sha256": "38d0d677e1e0fa7cebe7fe17f4bf0875d6a6086a667ea8aee6d7b9686d457e8e",
-      "evidence_ref": "external/as-is-candidates/verification/implementation-evidence/WI-06-0041/checks.json",
-      "observed_at": "2026-11-19T10:44:12.934055+00:00",
+      "schema_sha256": "1db5e802e0172d3dea3a849297b159fb0fa9be854eea5840dcf54d99a34b80a3",
+      "evidence_ref": "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/checks.json",
+      "observed_at": "2026-11-19T11:04:47.311517+00:00",
       "production_database_accessed": false
     }
   },

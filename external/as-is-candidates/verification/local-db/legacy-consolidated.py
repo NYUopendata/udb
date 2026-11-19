@@ -69,6 +69,9 @@ def verify_cursor(cursor,digest):
     create_hash=property_value(cursor,MARKER+'.form-create-audit')
     if create_hash is not None and create_hash != hashlib.sha256(Path(__file__).with_name('legacy-form-create-audit.sql').read_bytes()).hexdigest():
         raise RuntimeError('FORM creation audit migration input drift')
+    receipt_index_hash=property_value(cursor,MARKER+'.form-create-receipt-index')
+    if receipt_index_hash is not None and receipt_index_hash != hashlib.sha256(Path(__file__).with_name('legacy-form-create-receipt-index.sql').read_bytes()).hexdigest():
+        raise RuntimeError('FORM creation receipt index migration input drift')
     actual=fingerprint(cursor)
     if property_value(cursor,MARKER+'.schema') != actual:
         raise RuntimeError('Schema drift; refusing automatic repair')

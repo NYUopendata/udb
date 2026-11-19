@@ -1,0 +1,3 @@
+隔離探針建立filtered index時SQL10611：TRX_MODE實際為varchar，N Add 常數造成較高型別轉換，不能用於filtered predicate。交易已回滾，尚未套用feature。原SQL SHA256 88cedaa07a40b0b003650db62fbac20f068bf807b9f82273cde2c6804a4d49dc；改用varchar常數，保留原碼。這是DDL設計錯誤，不是業務測試失敗。
+
+修正DDL型別後，原查詢仍以Unicode常數比較varchar的TRX_MODE，實際計畫未使用新filtered index。保存原查詢與unmatched-filter.sqlplan，查詢改用相同varchar常數Add，不改操作值或授權。
