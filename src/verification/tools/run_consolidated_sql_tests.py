@@ -22,7 +22,7 @@ def main():
         +';Encrypt=True;TrustServerCertificate=True;Connect Timeout=5')
     run='WI06_RUN_'+uuid.uuid4().hex
     catalog=uuid.uuid4().hex[:12]
-    guard_periods={name:uuid.uuid4().hex[:12] for name in ("CLOSED","EXPIRED","MISSING","RACE","MIXED","HTTP_CREATE","HTTP_REVOKED","HTTP_FAULT","DI_READ","DI_DISABLED")}
+    guard_periods={name:uuid.uuid4().hex[:12] for name in ("CLOSED","EXPIRED","MISSING","RACE","MIXED","HTTP_CREATE","HTTP_REVOKED","HTTP_FAULT","DI_READ","DI_DISABLED","DI_CREATE","DI_DUPLICATE","HTTP_EXPIRED")}
     creation_report=uuid.uuid4().hex[:12]
     http_report=uuid.uuid4().hex[:12]
     concurrent_report=uuid.uuid4().hex[:12]
@@ -37,7 +37,7 @@ def main():
              VERIFICATION_SQL_MACHINE=info['Config']['Hostname'])
     env.update({"VERIFICATION_CONSOLIDATED_PERIOD_"+name:key for name,key in guard_periods.items()})
     recovery.write_text(json.dumps(dict(database="VerificationLegacyConsolidated",run=run,catalog=catalog,guard_periods=guard_periods,
-        reports=[http_report,concurrent_report,fault_report,creation_report],trigger=fault_name,sequence=sequence)))
+        reports=[http_report,concurrent_report,fault_report,creation_report],trigger=fault_name,sequence=sequence,owned_fixed_sequence="SEQ_RPT")))
     try:
         with database.connect() as setup:
             setup.autocommit(False)
@@ -51,11 +51,15 @@ def main():
             cursor.execute("INSERT dbo.SBR_REPORT_DISPLAY(REPORT_DISPLAY_KEY,REPORT_DISPLAY_SERIAL_KEY,REPORT_NAME,REPORT_DESC,REPORT_SEQ,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY) VALUES(%s,1,%s,'fault fixture',4,'Y','2026/11/19 00:00:00','WI06',1)",(fault_report,run))
             cursor.execute("INSERT dbo.SBR_REPORT_DISPLAY(REPORT_DISPLAY_KEY,REPORT_DISPLAY_SERIAL_KEY,REPORT_NAME,REPORT_DESC,REPORT_SEQ,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY,DISPLAY_ON_OPENDATA) VALUES(%s,1,%s,'creation fixture',5,'Y','2026/11/19 00:00:00','WI06',1,'Current')",(creation_report,run))
             cursor.execute("INSERT dbo.QA_OPENDATA_STAT_AUDIT_STAGE_WINDOW(PERIOD_KEY,SECTION,OPEN_AT_UTC,CLOSE_AT_UTC) VALUES(%s,N'First',DATEADD(day,-1,SYSUTCDATETIME()),DATEADD(day,1,SYSUTCDATETIME()))",(catalog,))
+            cursor.execute("SELECT ID FROM dbo.SYS_SEQ WITH(UPDLOCK,HOLDLOCK) WHERE ID='SEQ_RPT'")
+            if cursor.fetchone() is not None:
+                raise RuntimeError('SEQ_RPT already exists; refusing to adopt or consume an unowned local sequence')
+            cursor.execute("INSERT dbo.SYS_SEQ(ID,DESCRIPTION,NOW_VALUE,START_VAL,MAX_VAL,ID_LEN) VALUES('SEQ_RPT',%s,1000000,1,2147483647,12)",(run,))
             cursor.execute("INSERT dbo.SYS_SEQ(ID,DESCRIPTION,NOW_VALUE,START_VAL,MAX_VAL,ID_LEN) VALUES(%s,%s,100,1,2147483647,12)",(sequence,run))
             for name,key in guard_periods.items():
                 cursor.execute("INSERT dbo.SYS_B_PERIOD(PERIOD_KEY,PERIOD_SERIAL_KEY,YEAR,SEMESTER,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY) VALUES(%s,1,115,1,'Y','2026/11/19 00:00:00','WI06',1)",(key,))
                 if name!='MISSING':
-                    cursor.execute("INSERT dbo.QA_OPENDATA_STAT_AUDIT_STAGE_WINDOW(PERIOD_KEY,SECTION,OPEN_AT_UTC,CLOSE_AT_UTC,CLOSED_AT_UTC) VALUES(%s,N'First',DATEADD(day,-2,SYSUTCDATETIME()),DATEADD(day,%s,SYSUTCDATETIME()),CASE WHEN %s=1 THEN DATEADD(hour,-1,SYSUTCDATETIME()) END)",(key,-1 if name=='EXPIRED' else 1,1 if name=='CLOSED' else 0))
+                    cursor.execute("INSERT dbo.QA_OPENDATA_STAT_AUDIT_STAGE_WINDOW(PERIOD_KEY,SECTION,OPEN_AT_UTC,CLOSE_AT_UTC,CLOSED_AT_UTC) VALUES(%s,N'First',DATEADD(day,-2,SYSUTCDATETIME()),DATEADD(day,%s,SYSUTCDATETIME()),CASE WHEN %s=1 THEN DATEADD(hour,-1,SYSUTCDATETIME()) END)",(key,-1 if name.endswith('EXPIRED') else 1,1 if name=='CLOSED' else 0))
             # Identifier and literal are generated here from UUID hex, never external input.
             cursor.execute(f"CREATE TRIGGER dbo.[{fault_name}] ON dbo.QA_OPENDATA_STAT_AUDIT_FORM_LOG AFTER INSERT AS BEGIN IF EXISTS(SELECT 1 FROM inserted WHERE CLOSE_REASON=N'{fault_name}' OR (TRX_MODE=N'Add' AND RESOURCE_ID=N'{fault_resource}')) BEGIN ;THROW 51036,'wi06-sensitive-fault',1; END; END;")
             setup.commit()
@@ -78,6 +82,7 @@ def main():
                 if catalog_created:
                     cursor.execute("DELETE dbo.QA_OPENDATA_STAT_AUDIT_STAGE_WINDOW WHERE PERIOD_KEY=%s",(catalog,))
                     cursor.execute("DELETE dbo.SYS_SEQ WHERE ID=%s AND DESCRIPTION=%s",(sequence,run))
+                    cursor.execute("DELETE dbo.SYS_SEQ WHERE ID='SEQ_RPT' AND DESCRIPTION=%s",(run,))
                     cursor.execute("DELETE dbo.SYS_B_USER WHERE USER_KEY=%s AND USER_ID=%s AND TRX_USER_KEY='WI06'",(catalog,catalog))
                     cursor.execute("DELETE dbo.SBR_REPORT_DISPLAY WHERE REPORT_DISPLAY_KEY=%s AND REPORT_NAME=%s AND TRX_USER_KEY='WI06'",(catalog,run))
                     cursor.execute("DELETE dbo.SBR_REPORT_DISPLAY WHERE REPORT_DISPLAY_KEY=%s AND REPORT_NAME=%s AND TRX_USER_KEY='WI06'",(http_report,run))
@@ -94,6 +99,8 @@ def main():
                     if cursor.fetchone()[0]!=0: raise RuntimeError('Creation boundary fixture cleanup failed')
                 cursor.execute("SELECT (SELECT COUNT(*) FROM dbo.SYS_B_PERIOD WHERE PERIOD_KEY=%s)+(SELECT COUNT(*) FROM dbo.SBR_REPORT_DISPLAY WHERE REPORT_DISPLAY_KEY IN (%s,%s,%s,%s,%s))+(SELECT COUNT(*) FROM dbo.SYS_B_USER WHERE USER_KEY=%s)+(SELECT COUNT(*) FROM dbo.QA_OPENDATA_STAT_AUDIT_STAGE_WINDOW WHERE PERIOD_KEY=%s)+(SELECT COUNT(*) FROM dbo.SYS_SEQ WHERE ID=%s)",(catalog,catalog,http_report,concurrent_report,fault_report,creation_report,catalog,catalog,sequence))
                 if catalog_created and cursor.fetchone()[0] != 0: raise RuntimeError('Catalog fixture cleanup failed')
+                cursor.execute("SELECT COUNT(*) FROM dbo.SYS_SEQ WHERE ID='SEQ_RPT' AND DESCRIPTION=%s",(run,))
+                if cursor.fetchone()[0]!=0: raise RuntimeError('Owned SEQ_RPT cleanup failed')
                 cleanup.commit()
             except Exception:
                 cleanup.rollback()

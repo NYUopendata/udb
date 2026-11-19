@@ -66,7 +66,7 @@ public sealed partial class LegacyConsolidatedHttpTests
         Assert.Equal(0, after.Audits);
     }
 
-    private CreateFixture CreationFixture(string scenario, bool fault = false)
+    private CreateFixture CreationFixture(string scenario, bool fault = false, bool configured = false)
     {
         var database = new LegacyConsolidatedSqlDatabase(CreationVariable("VERIFICATION_CONSOLIDATED_CONNECTION"), CreationVariable("VERIFICATION_SQL_MACHINE"));
         var period = CreationVariable("VERIFICATION_CONSOLIDATED_PERIOD_" + scenario);
@@ -78,11 +78,11 @@ public sealed partial class LegacyConsolidatedHttpTests
         var adapters = new CreationAdapters(new LegacyConsolidatedCreationRepository(database, TimeSpan.FromMinutes(5),
             CreationVariable("VERIFICATION_CONSOLIDATED_SEQUENCE")), new LegacyConsolidatedConfigurationCatalog(database));
         var host = new Host(grants, new LegacyConsolidatedReportConfigRepository(database, TimeSpan.FromMinutes(5)),
-            CreationVariable("VERIFICATION_CONSOLIDATED_CATALOG"), adapters);
+            CreationVariable("VERIFICATION_CONSOLIDATED_CATALOG"), configured ? null : adapters, configured: configured);
         var client = host.CreateClient();
         client.DefaultRequestHeaders.Authorization = new("Bearer", host.Token());
         var path = "/v1/" + parent + "/reportConfigs?reportConfigId=" + resource + "&requestId=" + Guid.NewGuid().ToString("D");
-        return new(database, host, client, grants, period, name, path,
+        return new(database, host, client, grants, period, name, path, configured ? "SEQ_RPT" : CreationVariable("VERIFICATION_CONSOLIDATED_SEQUENCE"),
             new { report = "reports/" + ids.Encode(CreationVariable("VERIFICATION_CONSOLIDATED_CREATION_REPORT")), section = "first", displayOrder = 7 });
     }
 
@@ -95,7 +95,7 @@ public sealed partial class LegacyConsolidatedHttpTests
                 (SELECT NOW_VALUE FROM dbo.SYS_SEQ WHERE ID=@sequence)
             """, connection);
         query.Parameters.Add("@period", SqlDbType.NVarChar, 12).Value = fixture.Period;
-        query.Parameters.Add("@sequence", SqlDbType.VarChar, 20).Value = CreationVariable("VERIFICATION_CONSOLIDATED_SEQUENCE");
+        query.Parameters.Add("@sequence", SqlDbType.VarChar, 20).Value = fixture.Sequence;
         await using var reader = await query.ExecuteReaderAsync();
         if (!await reader.ReadAsync()) throw new InvalidOperationException("Fixture facts missing.");
         return new(reader.GetInt32(0), reader.GetInt32(1), reader.GetInt64(2));
@@ -103,7 +103,7 @@ public sealed partial class LegacyConsolidatedHttpTests
     private string CreationVariable(string name) => Environment.GetEnvironmentVariable(name) ?? throw new InvalidOperationException("Guarded fixture required.");
     private sealed record CreateFacts(int Forms, int Audits, long Sequence);
     private sealed record CreateFixture(LegacyConsolidatedSqlDatabase Database, Host Host, HttpClient Client,
-        Grants Grants, string Period, string Name, string Path, object Body) : IAsyncDisposable
+        Grants Grants, string Period, string Name, string Path, string Sequence, object Body) : IAsyncDisposable
     {
         public async ValueTask DisposeAsync()
         {

@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 177,
+  "state_revision": 178,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T11:17:04.906703+00:00",
+  "updated_at": "2026-11-19T11:20:06.135456+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0049",
+    "active_round_id": "WI-06-0050",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "COMPLETE_MINIMAL_HISTORY_AND_SIGNATURE_SCHEMA",
       "target": "WI-06",
-      "description": "補HTTP截止／業務鍵衝突映射與設定模式Create隔離取號驗證；後續修復全API既有analyzer診斷並續接尚未完成repository。"
+      "description": "修復WI-06-0049完整API掃描的既有CSR001/CSR003診斷，保留來源與等價驗證；再續接未完成的consolidated repository。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2409,7 +2409,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0046/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0047/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0048/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0050/README.md"
         ],
         "review_refs": []
       },
@@ -2477,7 +2478,8 @@
         "WI-06-0046",
         "WI-06-0047",
         "WI-06-0048",
-        "WI-06-0049"
+        "WI-06-0049",
+        "WI-06-0050"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -50385,8 +50387,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/sql.log",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "1b7b7c5e6bec205273e9e7b820b0e19a27ddd0b1",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -50465,9 +50467,150 @@
         "修復WI-06-0049擴大完整API掃描的既有CSR001/CSR003診斷；不得宣稱全專案analyzer通過"
       ],
       "next_action": "補HTTP截止／業務鍵衝突映射與設定模式Create隔離取號驗證；後續修復全API既有analyzer診斷並續接尚未完成repository。"
+    },
+    {
+      "round_id": "WI-06-0050",
+      "kind": "LEGACY_CONFIGURED_CREATE_HTTP",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T11:18:33.632184+00:00",
+      "finished_at": "2026-11-19T11:20:06.135456+00:00",
+      "start_head": "1b7b7c5e6bec205273e9e7b820b0e19a27ddd0b1",
+      "work_outcome": "COMPLETED",
+      "summary": "設定式DI建立SEQ_RPT只取一次並重播，重複業務鍵409與截止400不寫入取號；合成SEQ_RPT所有權防護與清理完成。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0049"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/README.md"
+        ],
+        "allowed_actions": [
+          "隔離庫建立交易實作與合成資料驗證"
+        ],
+        "blocked_actions": [
+          "現行庫寫入",
+          "尚未接線前宣稱POST完成"
+        ]
+      },
+      "verification": [
+        {
+          "id": "prior-commit-spec-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "solution-build",
+          "status": "PASS"
+        },
+        {
+          "id": "configured-create-sequence-replay",
+          "status": "PASS"
+        },
+        {
+          "id": "http-duplicate-business-key-409",
+          "status": "PASS"
+        },
+        {
+          "id": "http-expired-period-400",
+          "status": "PASS"
+        },
+        {
+          "id": "owned-sequence-and-fixture-cleanup-schema",
+          "status": "PASS"
+        },
+        {
+          "id": "changed-scope-csr-ctr",
+          "status": "PASS"
+        },
+        {
+          "id": "full-api-csr",
+          "status": "FAIL",
+          "reason": "沿用WI-06-0049未變API既有診斷，尚未修復"
+        },
+        {
+          "id": "real-identity-independent-acceptance",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.Create.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.ConfiguredCreate.cs",
+        "src/verification/tools/run_consolidated_sql_tests.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0050/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0050/analyzer-scope.csproj",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0050/analyzer.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0050/build.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0050/sql.log",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0050",
+        "expected_parent": "1b7b7c5e6bec205273e9e7b820b0e19a27ddd0b1",
+        "allowed_paths": [
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.Create.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.ConfiguredCreate.cs",
+          "src/verification/tools/run_consolidated_sql_tests.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0050/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0050/analyzer-scope.csproj",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0050/analyzer.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0050/build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0050/sql.log",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "artifact_hashes": [
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.Create.cs",
+          "sha256": "604b5e3b61aa6ca68619ff187a472e174336e366763d49fa6b8ae22e73ebd18f"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.ConfiguredCreate.cs",
+          "sha256": "6aa467e7410d8e03e0cdceabb85c48143f9173fa0e3239abaf27fe7d1412b127"
+        },
+        {
+          "path": "src/verification/tools/run_consolidated_sql_tests.py",
+          "sha256": "7846a19c1812f62fdabf03945a63dc160316d31af331958e9de37b5963dab70c"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0050/README.md",
+          "sha256": "1b1f21a72b38b5449a6453cc4b05fca5df2f46b50746b8f3bf16c940e5e45e67"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0050/analyzer-scope.csproj",
+          "sha256": "c1f5362e0e3ec457eef610b53e19f99006e7f857084e44d64bbaf845ecb029ed"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0050/analyzer.log",
+          "sha256": "3da277edd16d4a5c28bb99e250fe600501058e3bad6d904d6b0f0d4b29a17c52"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0050/build.log",
+          "sha256": "111a7cc31b1745cdafd652a207d2d466026ed342e873ffc28aa307b6af40d656"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0050/sql.log",
+          "sha256": "2cd456efc47da36662f4a352f64fccdee7435716c849b57ec002e4b7fb407ffa"
+        }
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "將所有新API FORM mutation接到既有serial加1與rowversion並行更新規則，驗HTTP與稽核/冪等",
+        "回報歷史、核章檔墓碑、稽核與冪等的舊表增強schema及帶資料升版/回退",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "去除v5原型FK與純ID Binding，接現行HTTP Repository",
+        "RESULT_LOG append-only權限、舊清理影響及serial分配驗證",
+        "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容",
+        "修復WI-06-0049擴大完整API掃描的既有CSR001/CSR003診斷；不得宣稱全專案analyzer通過"
+      ],
+      "next_action": "修復WI-06-0049完整API掃描的既有CSR001/CSR003診斷，保留來源與等價驗證；再續接未完成的consolidated repository。"
     }
   ],
-  "last_verified_commit": "567a787c1a31700a5d60519eb039f81c09dda8e0",
+  "last_verified_commit": "1b7b7c5e6bec205273e9e7b820b0e19a27ddd0b1",
   "completion": {
     "goal_complete": false,
     "all_work_items_accepted": false,
