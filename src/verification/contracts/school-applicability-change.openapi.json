@@ -1,0 +1,65 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "School applicability change candidate",
+    "version": "0.1.0",
+    "description": "WI-07-0041 product HTTP and isolated SQL candidate. Formal source, IdentityServer deployment and business acceptance remain unverified."
+  },
+  "security": [{ "bearerAuth": [] }],
+  "paths": {
+    "/v1/verificationPeriods/{period}/schoolVerifications/{school}:changeApplicability": {
+      "post": {
+        "operationId": "ChangeSchoolApplicability",
+        "x-implementation-status": "IMPLEMENTED_CANDIDATE",
+        "summary": "Replace one school's complete first-stage applicable report set",
+        "description": "Requires exact Workgroup or SystemAdministrator school grant. The server verifies the complete source and applies a single-school atomic change; removed reports retain history, reintroduced reports restart pending, and an affected signature is invalidated.",
+        "parameters": [
+          { "name": "period", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "school", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ChangeSchoolApplicabilityRequest" } } }
+        },
+        "responses": {
+          "200": { "description": "Committed, unchanged, or original successful request replayed.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SchoolApplicabilityChange" } } } },
+          "400": { "description": "REQUEST_INVALID, REQUEST_ID_REUSED, PERIOD_NOT_OPEN or PERIOD_CLOSED.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
+          "401": { "description": "IDENTITY_REQUIRED.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
+          "403": { "description": "ACCESS_DENIED.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
+          "404": { "description": "RESOURCE_NOT_FOUND.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
+          "409": { "description": "ETAG_MISMATCH, APPLICABILITY_CONFIG_CHANGED or APPLICABILITY_SOURCE_EXPIRED.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
+          "503": { "description": "Configuration, source, progress data, authorization or persistence unavailable.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": { "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" } },
+    "schemas": {
+      "ChangeSchoolApplicabilityRequest": {
+        "type": "object",
+        "required": ["desiredReportConfigs", "schoolVerificationEtag", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "desiredReportConfigs": { "type": "array", "uniqueItems": true, "items": { "type": "string", "description": "Full verificationPeriods/{period}/reportConfigs/{config} name" } },
+          "schoolVerificationEtag": { "type": "string" },
+          "reason": { "type": "string", "minLength": 1 },
+          "requestId": { "type": "string", "format": "uuid", "nullable": true, "description": "Optional UUID v4 idempotency key" }
+        }
+      },
+      "SchoolApplicabilityChange": {
+        "type": "object",
+        "required": ["name", "applicabilityRevision", "signatureRequirementRevision", "expectedReportCount", "etag", "updateTime"],
+        "properties": {
+          "name": { "type": "string" },
+          "applicabilityRevision": { "type": "string", "pattern": "^[1-9][0-9]*$" },
+          "signatureRequirementRevision": { "type": "string", "pattern": "^[1-9][0-9]*$" },
+          "expectedReportCount": { "type": "integer", "minimum": 0 },
+          "etag": { "type": "string" },
+          "updateTime": { "type": "string", "format": "date-time" }
+        }
+      },
+      "Error": { "type": "object", "required": ["error"], "properties": { "error": { "type": "object" } } }
+    }
+  }
+}

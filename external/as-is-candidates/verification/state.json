@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 113,
+  "state_revision": 114,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T04:17:25.888456+00:00",
+  "updated_at": "2026-11-19T04:31:16.763842+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1090,14 +1090,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-07-0040",
+    "active_round_id": "WI-07-0041",
     "active_work_item_id": "WI-07",
     "next_work_item_id": "WI-07",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "IMPLEMENT_APPLICABILITY_CHANGE_HTTP",
+      "kind": "VERIFY_APPLICABILITY_SIGNATURE_CONCURRENCY",
       "target": "WI-07",
-      "description": "建立單校適用集合異動的 Google API 風格 HTTP 契約與 IdentityServer 管理入口；以隔離 SQL 驗證正式路由、授權、ETag、重送與錯誤映射，並補並行核章情境。"
+      "description": "以隔離 SQL 驗證核章上傳與管理者調整適用集合並行時的序列化、舊核章失效、重送及故障回復；接續查證正式供數 adapter。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2095,7 +2095,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0037/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0038/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0039/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-07-0040/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0040/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0041/README.md"
         ],
         "review_refs": []
       },
@@ -2109,7 +2110,7 @@
           "external/as-is-candidates/verification/review/decisions-progress-and-close.md",
           "external/as-is-candidates/verification/review/decisions-applicability-changes.md"
         ],
-        "scope": "零適用、三色、提前Close及進行中增減適用集合／保留完成／舊核章失效／管理者確認一併解鎖已確認；期程變更、重開、重新加入舊表完成復用及X09仍待核定。"
+        "scope": "零適用、三色、提前 Close、進行中增減適用集合、移除後重新加入列未開始、核章失效及管理者確認解鎖已確認；期程調整／重開及 X09 仍待核定。"
       },
       "round_ids": [
         "WI-07-0001",
@@ -2151,12 +2152,13 @@
         "WI-07-0037",
         "WI-07-0038",
         "WI-07-0039",
-        "WI-07-0040"
+        "WI-07-0040",
+        "WI-07-0041"
       ],
       "completion_round_id": null,
       "last_error": {
-        "category": "APPLICABILITY_CHANGE_HTTP_AND_FORMAL_BINDING_PENDING",
-        "message": "隔離 SQL writer 與代表情境已完成；HTTP 管理入口、正式資料來源與身分接合、並行核章及正式驗收尚未完成。",
+        "category": "APPLICABILITY_FORMAL_BINDING_AND_CONCURRENCY_PENDING",
+        "message": "管理 HTTP 與隔離 SQL 代表情境已接合；正式可信供數、IdentityServer 部署、並行核章、正式驗收與獨立複核尚未完成。",
         "blocks_entire_goal": false
       }
     },
@@ -41187,8 +41189,8 @@
           "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0040/PreUploadCheckCommandTests.ApplicabilityChange.before-clock-fix.cs.txt",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "7a4775230cb8d8de8b4d09eb18498c65394706e1",
+        "reconciliation_status": "MATCHED"
       },
       "deliverable_paths": [
         "src/verification/src/IP.Verification.Application/Persistence/SchoolApplicabilityChange.cs",
@@ -41274,12 +41276,206 @@
           "sha256": "2bd21771e382bd3d70eabe7130bd8b9ff79398e84857194c0bb8b0af75da819e"
         }
       ]
+    },
+    {
+      "round_id": "WI-07-0041",
+      "kind": "APPLICABILITY_CHANGE_HTTP_ENTRY",
+      "work_item_id": "WI-07",
+      "started_at": "2026-11-19T04:31:16.763842+00:00",
+      "finished_at": "2026-11-19T04:31:16.763842+00:00",
+      "start_head": "7a4775230cb8d8de8b4d09eb18498c65394706e1",
+      "work_outcome": "COMPLETED",
+      "summary": "接合單校適用集合異動管理 HTTP、精確授權、可信供數預設拒絕與隔離 SQL；驗證新增／重送、拒權、舊 ETag 及重新加入待檢。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-07",
+          "WI-11",
+          "WI-12"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0040/README.md",
+          "external/as-is-candidates/verification/review/decisions-applicability-changes.md"
+        ],
+        "allowed_actions": [
+          "管理 HTTP 候選契約、產品 DI 與隔離 SQL 情境驗證"
+        ],
+        "blocked_actions": [
+          "正式資料庫寫入",
+          "正式供數／IdentityServer 部署或 WI-07 驗收宣稱",
+          "未裁定期程調整與重開"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "7a4775230cb8d8de8b4d09eb18498c65394706e1"
+        },
+        {
+          "id": "effective-red",
+          "status": "PASS",
+          "observed_error": "隔離 SQL 產品 HTTP 路由尚未建立時得到 405"
+        },
+        {
+          "id": "isolated-sql-product-http",
+          "status": "PASS",
+          "count_interpretation": "EXECUTION_SCOPE_ONLY_NOT_QUALITY"
+        },
+        {
+          "id": "api-project-build",
+          "status": "PASS"
+        },
+        {
+          "id": "api-regression-polling",
+          "status": "PASS",
+          "count_interpretation": "EXECUTION_SCOPE_ONLY_NOT_QUALITY"
+        },
+        {
+          "id": "api-regression-default-watcher",
+          "status": "ENVIRONMENT_FAIL",
+          "classification": "INOTIFY_INSTANCE_LIMIT"
+        },
+        {
+          "id": "openapi-document-validation",
+          "status": "PASS",
+          "scope": "DOCUMENT_ONLY"
+        },
+        {
+          "id": "ctr-new-test-file",
+          "status": "PASS",
+          "diagnostics": 0
+        },
+        {
+          "id": "ctr-sql-project-build",
+          "status": "FAIL",
+          "classification": "PRE_EXISTING_CTR_DIAGNOSTICS"
+        },
+        {
+          "id": "formal-source-and-identity-deployment",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "concurrent-signature-upload",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "formal-business-acceptance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-07-0041",
+        "expected_parent": "7a4775230cb8d8de8b4d09eb18498c65394706e1",
+        "allowed_paths": [
+          "src/verification/src/IP.Verification.Api/Program.cs",
+          "src/verification/src/IP.Verification.Api/PersistenceRegistration.cs",
+          "src/verification/src/IP.Verification.Api/Transport/ApiErrors.cs",
+          "src/verification/src/IP.Verification.Api/SchoolApplicabilityChangeRegistration.cs",
+          "src/verification/src/IP.Verification.Api/Controllers/SchoolApplicabilityChangesController.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.ApplicabilityHttp.cs",
+          "src/verification/contracts/school-applicability-change-http.md",
+          "src/verification/contracts/school-applicability-change.openapi.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0041/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0041/verification-logs.tar.gz",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0041/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0041/InitialSchoolAssignmentSqlTests.ApplicabilityHttp.before-json-equality.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0041/InitialSchoolAssignmentSqlTests.ApplicabilityHttp.before-ctr002.cs.txt",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "src/verification/src/IP.Verification.Api/Program.cs",
+        "src/verification/src/IP.Verification.Api/PersistenceRegistration.cs",
+        "src/verification/src/IP.Verification.Api/Transport/ApiErrors.cs",
+        "src/verification/src/IP.Verification.Api/SchoolApplicabilityChangeRegistration.cs",
+        "src/verification/src/IP.Verification.Api/Controllers/SchoolApplicabilityChangesController.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.ApplicabilityHttp.cs",
+        "src/verification/contracts/school-applicability-change-http.md",
+        "src/verification/contracts/school-applicability-change.openapi.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-07-0041/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-07-0041/verification-logs.tar.gz",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0041/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0041/InitialSchoolAssignmentSqlTests.ApplicabilityHttp.before-json-equality.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0041/InitialSchoolAssignmentSqlTests.ApplicabilityHttp.before-ctr002.cs.txt",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "重新加入表冊列未開始且舊完成不復用；測試數量不作品質指標且保留問題原碼。",
+      "work_finished_at": "2026-11-19T04:31:16.763842+00:00",
+      "remaining_work": [
+        "隔離 SQL 並行核章上傳與適用集合異動組合驗證",
+        "正式可信供數與 IdentityServer 部署接合",
+        "WI-07 正式驗收與獨立複核"
+      ],
+      "next_action": "以隔離 SQL 驗證核章上傳與管理者調整適用集合並行時的序列化、舊核章失效、重送及故障回復；接續查證正式供數 adapter。",
+      "artifact_hashes": [
+        {
+          "path": "src/verification/src/IP.Verification.Api/Program.cs",
+          "sha256": "aa8e33bfe8cc7818454d28c1bf06027caed291e301c563653e7939f8b6741601"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/PersistenceRegistration.cs",
+          "sha256": "8c9ae3e06a010b7755052704e68bf16c55eba9926cc85694befca65f16733cb1"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/Transport/ApiErrors.cs",
+          "sha256": "7e317754500a6389149d3919349c81b28e2c638097fe5d7050c6fd5213b21681"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/SchoolApplicabilityChangeRegistration.cs",
+          "sha256": "6040b300e7bcf73d99908f4be8e6b82238556b626d7500f4688910778ad0b8c9"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/Controllers/SchoolApplicabilityChangesController.cs",
+          "sha256": "edae7b9b0397f414d0dd6fc939325d08fbd02a4528ca8b51bb1733b5c46bcf44"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.ApplicabilityHttp.cs",
+          "sha256": "a72b30380121959a690eb0783041a17e82d361db44e03bb2d787bfb0f0e909a5"
+        },
+        {
+          "path": "src/verification/contracts/school-applicability-change-http.md",
+          "sha256": "0f4252f9cfa5ebdb6c35a0be0fc731bcd8843708e2602311788f247049c178f0"
+        },
+        {
+          "path": "src/verification/contracts/school-applicability-change.openapi.json",
+          "sha256": "31fbfaf2d3760be9196388edf871906dfc725b709c00b0eaeb5e14cf2dc3ac1c"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-07-0041/README.md",
+          "sha256": "e8f1c42f9d5f0dc274b2c00d329848d9df1d4cf491df012b552f95fe03b10eb7"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-07-0041/verification-logs.tar.gz",
+          "sha256": "269c6df188388eef3650900a06fa4898c6143d47fb2871df4724640161fcabe8"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0041/README.md",
+          "sha256": "f77fad5d6911e78ebbf11aff7d28b1bf2d6382f1b6ec7377631d0b427b7833f0"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0041/InitialSchoolAssignmentSqlTests.ApplicabilityHttp.before-json-equality.cs.txt",
+          "sha256": "320419e47685c0a005b260e1950edf5dc838ee3e837be23ab27ca521beea7b06"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0041/InitialSchoolAssignmentSqlTests.ApplicabilityHttp.before-ctr002.cs.txt",
+          "sha256": "791b89205f510c49a83d72cf0ab3f89857e228e25e20f9cdf5afdd4ab20b7f22"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "c51fa9ac5808692ff23c4a994cf5212c04cda90e",
+    "sha": "7a4775230cb8d8de8b4d09eb18498c65394706e1",
     "kind": "round",
-    "round_id": "WI-07-0039"
+    "round_id": "WI-07-0040"
   },
   "completion": {
     "goal_complete": false,

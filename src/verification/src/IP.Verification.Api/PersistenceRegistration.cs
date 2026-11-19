@@ -120,6 +120,13 @@ internal static class PersistenceRegistration
                 : new SqlInitialSchoolAssignmentRepository(new(options.ConnectionString, options.ExpectedMachine),
                     TimeSpan.FromSeconds(options.IdempotencyRetentionSeconds));
         });
+        services.TryAddScoped<ISchoolApplicabilityChangeRepository>(provider =>
+        {
+            var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
+            return options.Mode == "Unconfigured" ? new UnconfiguredSchoolApplicabilityChangeRepository()
+                : new SqlSchoolApplicabilityChangeRepository(new(options.ConnectionString, options.ExpectedMachine),
+                    provider.GetRequiredService<ResourceAuthorizer>(), TimeSpan.FromSeconds(options.IdempotencyRetentionSeconds));
+        });
         services.TryAddScoped<IPeriodCatalog, UnconfiguredPeriodCatalog>();
         services.AddScoped<StageConfigurationService>();
         services.TryAddScoped<IConfigurationCatalog, UnconfiguredConfigurationCatalog>();
@@ -182,6 +189,14 @@ internal sealed class UnconfiguredInitialSchoolAssignmentRepository : IInitialSc
     public Task<InitialSchoolAssignmentResult?> FindReplayAsync(VerificationActor actor, InitializeSchoolAssignments request, CancellationToken cancellationToken)
         => throw new VerificationPersistenceUnavailableException();
     public Task<InitialSchoolAssignmentResult> CreateAsync(VerificationActor actor, InitialSchoolAssignmentWrite write, CancellationToken cancellationToken)
+        => throw new VerificationPersistenceUnavailableException();
+}
+
+internal sealed class UnconfiguredSchoolApplicabilityChangeRepository : ISchoolApplicabilityChangeRepository
+{
+    public Task<SchoolApplicabilityChangeResult?> FindReplayAsync(VerificationActor actor, ChangeSchoolApplicability request, CancellationToken cancellationToken)
+        => throw new VerificationPersistenceUnavailableException();
+    public Task<SchoolApplicabilityChangeResult> ChangeAsync(VerificationActor actor, SchoolApplicabilityChangeWrite write, CancellationToken cancellationToken)
         => throw new VerificationPersistenceUnavailableException();
 }
 

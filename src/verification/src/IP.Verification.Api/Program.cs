@@ -19,6 +19,7 @@ builder.Services.AddReminders();
 builder.Services.AddBatchOperations();
 builder.Services.AddBatchExecution();
 builder.Services.AddInitialSchoolAssignments();
+builder.Services.AddSchoolApplicabilityChanges();
 builder.Services.AddControllers().ConfigureApiBehaviorOptions(options =>
 {
     options.InvalidModelStateResponseFactory = _ => new BadRequestObjectResult(ApiErrors.InvalidRequest());

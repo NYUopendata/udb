@@ -168,6 +168,15 @@ internal static class ApiErrors
     public static ApiErrorEnvelope InitialAssignmentSourceExpired() => Create(409, "ABORTED", "INITIAL_ASSIGNMENT_SOURCE_EXPIRED",
         "The initialization source expired before commit. Retry with a fresh source.", "初始化來源已超過有效時間，請重新操作以取得新來源。");
 
+    public static ApiErrorEnvelope ApplicabilityChangeUnavailable() => Create(503, "UNAVAILABLE", "APPLICABILITY_CHANGE_UNAVAILABLE",
+        "School applicability changes are not configured.", "學校適用表冊調整服務尚未設定。");
+    public static ApiErrorEnvelope ApplicabilitySourceUnavailable() => Create(503, "UNAVAILABLE", "APPLICABILITY_SOURCE_UNAVAILABLE",
+        "The complete school applicability source cannot be verified.", "暫時無法確認學校完整適用表冊來源。");
+    public static ApiErrorEnvelope ApplicabilityConfigurationChanged() => Create(409, "ABORTED", "APPLICABILITY_CONFIG_CHANGED",
+        "The report configuration changed. Read current data before retrying.", "表冊設定已變更，請重新讀取後操作。");
+    public static ApiErrorEnvelope ApplicabilitySourceExpired() => Create(409, "ABORTED", "APPLICABILITY_SOURCE_EXPIRED",
+        "The applicability source expired before commit.", "適用表冊來源已逾有效時間，請重新操作。");
+
     public static ApiErrorEnvelope InvalidRequest() => Create(400, "INVALID_ARGUMENT", "REQUEST_INVALID",
         "The request could not be parsed or validated.", "請求格式或欄位驗證失敗。",
         new BadRequestDetail([new FieldViolation("request", "Check the request format and required fields.")]));
