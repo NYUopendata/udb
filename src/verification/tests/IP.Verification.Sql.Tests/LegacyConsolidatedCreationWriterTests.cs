@@ -82,10 +82,11 @@ public sealed class LegacyConsolidatedCreationWriterTests
     private ReportConfigCreationWrite Request(string resource, Guid? request)
     {
         var encoded = new LegacyResourceIdentifier().Encode(Catalog());
-        // The fault report Second slot is separate from existing committed fixture business keys.
-        var report = request is null ? new LegacyResourceIdentifier().Encode(Required("VERIFICATION_CONSOLIDATED_FAULT_REPORT")) : encoded;
+        // Each committed fixture uses its own report/stage business key, independent of test order.
+        var report = new LegacyResourceIdentifier().Encode(Required(request is null
+            ? "VERIFICATION_CONSOLIDATED_FAULT_REPORT" : "VERIFICATION_CONSOLIDATED_HTTP_REPORT"));
         return new("verificationPeriods/" + encoded + "/reportConfigs/" + resource, report,
-            request is null ? "second" : "first", 7, request);
+            "second", 7, request);
     }
 
     private VerificationActor Actor() => new("fixture-issuer", Guid.NewGuid(), Catalog());

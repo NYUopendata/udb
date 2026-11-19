@@ -1,0 +1,41 @@
+Test run for /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/bin/Debug/net10.0/IP.Verification.Sql.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:02.42]     IP.Verification.Sql.Tests.LegacyConsolidatedResourceReadTests.Canonical_resource_reads_form_and_catalog_without_binding_tables [FAIL]
+[xUnit.net 00:00:02.43]     IP.Verification.Sql.Tests.LegacyConsolidatedResourceReadTests.Orphan_catalog_reference_is_not_exposed_as_a_valid_resource [FAIL]
+  Failed IP.Verification.Sql.Tests.LegacyConsolidatedResourceReadTests.Canonical_resource_reads_form_and_catalog_without_binding_tables [3 ms]
+  Error Message:
+   Microsoft.Data.SqlClient.SqlException : Violation of UNIQUE KEY constraint 'UK_QA_OPENDATA_STAT_AUDIT_FORM'. Cannot insert duplicate key in object 'dbo.QA_OPENDATA_STAT_AUDIT_FORM'. The duplicate key value is (34df6d30a51e, First, 34df6d30a51e, Processing).
+  Stack Trace:
+     at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlDataReader.TryHasMoreRows(Boolean& moreRows)
+   at Microsoft.Data.SqlClient.SqlDataReader.TryReadInternal(Boolean setTimeout, Boolean& more)
+   at Microsoft.Data.SqlClient.SqlDataReader.ReadAsyncExecute(Task task, Object state)
+   at Microsoft.Data.SqlClient.SqlDataReader.InvokeAsyncCall[T](SqlDataReaderBaseAsyncCallContext`1 context)
+--- End of stack trace from previous location ---
+   at IP.Verification.Sql.Tests.LegacyConsolidatedResourceReadTests.CreateFixture() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedResourceReadTests.cs:line 69
+   at IP.Verification.Sql.Tests.LegacyConsolidatedResourceReadTests.CreateFixture() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedResourceReadTests.cs:line 72
+   at IP.Verification.Sql.Tests.LegacyConsolidatedResourceReadTests.Canonical_resource_reads_form_and_catalog_without_binding_tables() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedResourceReadTests.cs:line 24
+--- End of stack trace from previous location ---
+  Failed IP.Verification.Sql.Tests.LegacyConsolidatedResourceReadTests.Orphan_catalog_reference_is_not_exposed_as_a_valid_resource [2 ms]
+  Error Message:
+   Microsoft.Data.SqlClient.SqlException : Violation of UNIQUE KEY constraint 'UK_QA_OPENDATA_STAT_AUDIT_FORM'. Cannot insert duplicate key in object 'dbo.QA_OPENDATA_STAT_AUDIT_FORM'. The duplicate key value is (34df6d30a51e, First, 34df6d30a51e, Processing).
+  Stack Trace:
+     at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlDataReader.TryHasMoreRows(Boolean& moreRows)
+   at Microsoft.Data.SqlClient.SqlDataReader.TryReadInternal(Boolean setTimeout, Boolean& more)
+   at Microsoft.Data.SqlClient.SqlDataReader.ReadAsyncExecute(Task task, Object state)
+   at Microsoft.Data.SqlClient.SqlDataReader.InvokeAsyncCall[T](SqlDataReaderBaseAsyncCallContext`1 context)
+--- End of stack trace from previous location ---
+   at IP.Verification.Sql.Tests.LegacyConsolidatedResourceReadTests.CreateFixture() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedResourceReadTests.cs:line 69
+   at IP.Verification.Sql.Tests.LegacyConsolidatedResourceReadTests.CreateFixture() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedResourceReadTests.cs:line 72
+   at IP.Verification.Sql.Tests.LegacyConsolidatedResourceReadTests.Orphan_catalog_reference_is_not_exposed_as_a_valid_resource() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedResourceReadTests.cs:line 41
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     2, Passed:    32, Skipped:     0, Total:    34, Duration: 2 s - IP.Verification.Sql.Tests.dll (net10.0)
+Committed fixtures for this run cleaned; unrelated data untouched.

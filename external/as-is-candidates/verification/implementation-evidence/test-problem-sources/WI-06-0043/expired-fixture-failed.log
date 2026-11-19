@@ -1,0 +1,26 @@
+Test run for /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/bin/Debug/net10.0/IP.Verification.Sql.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.69]     IP.Verification.Sql.Tests.LegacyConsolidatedCreationReceiptTests.Expired_creation_receipt_is_not_replayed_and_history_remains [FAIL]
+  Failed IP.Verification.Sql.Tests.LegacyConsolidatedCreationReceiptTests.Expired_creation_receipt_is_not_replayed_and_history_remains [9 ms]
+  Error Message:
+   Microsoft.Data.SqlClient.SqlException : Violation of UNIQUE KEY constraint 'UK_QA_OPENDATA_STAT_AUDIT_FORM_LOG'. Cannot insert duplicate key in object 'dbo.QA_OPENDATA_STAT_AUDIT_FORM_LOG'. The duplicate key value is (000000000065, 1, f6dc276e5076, First, f6dc276e5076, Processing).
+The statement has been terminated.
+  Stack Trace:
+     at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at Microsoft.Data.SqlClient.SqlCommand.CompleteAsyncExecuteReader(Boolean isInternal, Boolean forDescribeParameterEncryption)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at IP.Verification.Sql.Tests.LegacyConsolidatedCreationReceiptTests.Expired_creation_receipt_is_not_replayed_and_history_remains() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCreationReceiptTests.cs:line 86
+   at IP.Verification.Sql.Tests.LegacyConsolidatedCreationReceiptTests.Expired_creation_receipt_is_not_replayed_and_history_remains() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCreationReceiptTests.cs:line 92
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     1, Passed:    34, Skipped:     0, Total:    35, Duration: 1 s - IP.Verification.Sql.Tests.dll (net10.0)
+Committed fixtures for this run cleaned; unrelated data untouched.
