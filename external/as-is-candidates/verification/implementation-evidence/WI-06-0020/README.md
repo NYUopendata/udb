@@ -1,0 +1,7 @@
+# 舊表增強候選整合與交易回復
+
+legacy-consolidated-plan.json 固定四份DDL順序及SHA-256：FORM主從V2、RESULT_LOG歷史、FILE_LOG刪除紀錄、SIGNATURE提交組。執行前驗證來源hash與固定容器v5指紋；不接受外部SQL路徑。這一組新增兩張表（階段期程、FORM學校子表），其餘沿用舊表加欄；不代表現存v5原型及其FK已移除。
+
+整合探針先建立合成舊FORM、SECTION=NULL的核章及超過150字元但符合FILE原250字元限制的路徑，再於savepoint後套全部DDL。舊內容不變，新核章要求及目前組保持NULL，不猜補舊階段。ROLLBACK至savepoint後新增欄位/表消失、舊資料仍在。第二個情境於第二份DDL後注入SQL錯誤，同樣證明回復；最後整個fixture交易rollback並核對v5指紋。
+
+這是已帶合成資料的交易內整合驗證，非持久升版、正式資料映射、提交後降版、備份恢復或HTTP驗收。探針沒有commit路徑。正式來源FORM重複、RESULT缺校、核章階段歧義仍須資料單位補正。下一步建立可對帳的版本化隔離升版與保留資料的回退政策，再接實際HTTP交易；不能以本輪SAVEPOINT推論提交後可以安全DROP欄位。

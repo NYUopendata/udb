@@ -1,0 +1,15 @@
+{
+  "command": "python3 external/as-is-candidates/verification/local-db/legacy-consolidated-probe.py",
+  "result": {
+    "status": "PASS",
+    "combined_ddl_preserves_old_data_and_null_stage": true,
+    "midway_failure_restores_schema_and_old_rows": true,
+    "sandbox_restored": true,
+    "durable_migration": "NOT_RUN",
+    "post_commit_downgrade": "NOT_RUN",
+    "http_acceptance": "NOT_RUN",
+    "live_database": "NOT_ACCESSED"
+  },
+  "build": "PASS",
+  "focused_guard_test": "PASS"
+}

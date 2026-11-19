@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 147,
+  "state_revision": 148,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T09:28:30.117533+00:00",
+  "updated_at": "2026-11-19T09:30:30.761197+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0019",
+    "active_round_id": "WI-06-0020",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "COMPLETE_MINIMAL_HISTORY_AND_SIGNATURE_SCHEMA",
       "target": "WI-06",
-      "description": "將FORM主從、RESULT_LOG、FILE_LOG與SIGNATURE組候選整合成版本化隔離升版，驗帶資料升版/回退及HTTP完整交易。"
+      "description": "實作可對帳的版本化隔離持久升版及保留資料回退政策，再將FORM完整HTTP交易接至舊表增強結構。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2245,7 +2245,11 @@
           "external/as-is-candidates/verification/local-db/legacy-signature-group-candidate.sql",
           "external/as-is-candidates/verification/local-db/legacy-signature-group-probe.py",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0019/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0019/checks.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0019/checks.json",
+          "external/as-is-candidates/verification/local-db/legacy-consolidated-plan.json",
+          "external/as-is-candidates/verification/local-db/legacy-consolidated-probe.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0020/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0020/checks.json"
         ],
         "review_refs": []
       },
@@ -2283,7 +2287,8 @@
         "WI-06-0016",
         "WI-06-0017",
         "WI-06-0018",
-        "WI-06-0019"
+        "WI-06-0019",
+        "WI-06-0020"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -46187,8 +46192,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0019/checks.json",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "164bedc64a185af59889346aade021be2f2c42c8",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -46218,12 +46223,110 @@
         "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
       ],
       "next_action": "將FORM主從、RESULT_LOG、FILE_LOG與SIGNATURE組候選整合成版本化隔離升版，驗帶資料升版/回退及HTTP完整交易。"
+    },
+    {
+      "round_id": "WI-06-0020",
+      "kind": "CONSOLIDATED_LEGACY_DDL_DATA_ROLLBACK",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T09:30:30.761197+00:00",
+      "finished_at": "2026-11-19T09:30:30.761197+00:00",
+      "start_head": "164bedc64a185af59889346aade021be2f2c42c8",
+      "work_outcome": "COMPLETED",
+      "summary": "整合四份候選DDL與雜湊清單；帶合成舊資料套用後資料不變，第二份後注入失敗可交易回復，未執行持久升版或提交後降版。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0013",
+          "WI-06-0017",
+          "WI-06-0018",
+          "WI-06-0019"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/local-db/legacy-consolidated-plan.json"
+        ],
+        "allowed_actions": [
+          "固定隔離庫合成資料整合DDL與回滾"
+        ],
+        "blocked_actions": [
+          "現行庫寫入",
+          "提交後降版驗收宣稱"
+        ]
+      },
+      "verification": [
+        {
+          "id": "prior-commit-spec-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "combined-ddl-and-midway-failure",
+          "status": "PASS"
+        },
+        {
+          "id": "build-focused-guard",
+          "status": "PASS"
+        },
+        {
+          "id": "durable-migration-http",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/local-db/legacy-consolidated-plan.json",
+        "external/as-is-candidates/verification/local-db/legacy-consolidated-probe.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0020/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0020/checks.json",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0020",
+        "expected_parent": "164bedc64a185af59889346aade021be2f2c42c8",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/local-db/legacy-consolidated-plan.json",
+          "external/as-is-candidates/verification/local-db/legacy-consolidated-probe.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0020/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0020/checks.json",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-consolidated-plan.json",
+          "sha256": "4f6163d97b6adc84c2cdd0b0814f21047b5d2c29e7e10957d4a2475145495512"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-consolidated-probe.py",
+          "sha256": "a340523f6c6720a0eb8c098964d673befa2206ac0d6179d33debbce9a225e5a4"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0020/README.md",
+          "sha256": "63719ca0c0e559fce947c4f875f8037aa521d8f591922af1695e0a21b458b3a6"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0020/checks.json",
+          "sha256": "9e91a41b9e071c7e068b0e71d3f23306446320b38679885361e3de7f7ad26fa0"
+        }
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "將所有新API FORM mutation接到既有serial加1與rowversion並行更新規則，驗HTTP與稽核/冪等",
+        "回報歷史、核章檔墓碑、稽核與冪等的舊表增強schema及帶資料升版/回退",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "去除v5原型FK與純ID Binding，接現行HTTP Repository",
+        "RESULT_LOG append-only權限、舊清理影響及serial分配驗證",
+        "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
+      ],
+      "next_action": "實作可對帳的版本化隔離持久升版及保留資料回退政策，再將FORM完整HTTP交易接至舊表增強結構。"
     }
   ],
   "last_verified_commit": {
-    "sha": "6616a87e2d0f7d505b53f2758b067747a57fc9f7",
+    "sha": "164bedc64a185af59889346aade021be2f2c42c8",
     "kind": "round",
-    "round_id": "WI-06-0018"
+    "round_id": "WI-06-0019"
   },
   "completion": {
     "goal_complete": false,
