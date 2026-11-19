@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 84,
+  "state_revision": 85,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T00:20:23.251301+00:00",
+  "updated_at": "2026-11-19T00:22:10.099177+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1029,14 +1029,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-11-0020",
-    "active_work_item_id": "WI-11",
+    "active_round_id": "WI-10-0011",
+    "active_work_item_id": "WI-10",
     "next_work_item_id": "WI-07",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "RESUME_SCENARIO_TEST_PRUNING",
+      "kind": "CONTINUE_BUSINESS_SCENARIO_COVERAGE_REVIEW",
       "target": "WI-10",
-      "description": "恢復暫存的 WI-10-0011 測試精簡與原碼備份；驗證完整一般測試後獨立提交。"
+      "description": "依 S01–S09 對照下一條完整業務流程，逐列保留原碼並精簡確認重複的輔助矩陣；正式入口缺口仍保持未驗。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2195,7 +2195,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-10-0007.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-10-0008.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-10-0009.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-10-0010.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-10-0010.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-10-0011.json"
         ],
         "review_refs": []
       },
@@ -2221,7 +2222,8 @@
         "WI-10-0007",
         "WI-10-0008",
         "WI-10-0009",
-        "WI-10-0010"
+        "WI-10-0010",
+        "WI-10-0011"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -36522,7 +36524,7 @@
       ],
       "blocker_ids": [],
       "commit_checkpoint": {
-        "phase": "PREPARED",
+        "phase": "COMMITTED_VERIFIED",
         "trailer": "Verification-Round: WI-11-0020",
         "expected_parent": "9dde464f2351cca2a98cb22135e399339a147e2b",
         "allowed_paths": [
@@ -36530,8 +36532,8 @@
           "external/as-is-candidates/verification/state.json",
           "src/verification/src/IP.Verification.Infrastructure/LocalSignatureFileStore.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "aa5cd84a4e45c4c86b6e271a04527f6cd2b7341a",
+        "reconciliation_status": "PASS"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/implementation-evidence/WI-11-0020.json",
@@ -36556,12 +36558,117 @@
           "sha256": "abbc1d7697ca7e35df2693b22baa8df1301218a9a213c8aacbc090d47bb598f0"
         }
       ]
+    },
+    {
+      "round_id": "WI-10-0011",
+      "kind": "TEST_MATRIX_REDUCTION",
+      "work_item_id": "WI-10",
+      "started_at": "2026-11-19T00:22:10.099177+00:00",
+      "finished_at": "2026-11-19T00:22:10.099177+00:00",
+      "start_head": "aa5cd84a4e45c4c86b6e271a04527f6cd2b7341a",
+      "work_outcome": "COMPLETED",
+      "summary": "保存初始化來源完整測試原碼，28 列精簡為 15 個代表失敗模式；建置與 1831 筆一般回歸通過。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-07",
+          "WI-10"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/test-strategy-business-scenarios.md",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-10-0011/InitialSchoolAssignmentTests.before-scenario-pruning.cs.txt"
+        ],
+        "allowed_actions": [
+          "精簡輔助測試矩陣"
+        ],
+        "blocked_actions": [
+          "宣稱 S01 正式業務驗收"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "aa5cd84a4e45c4c86b6e271a04527f6cd2b7341a"
+        },
+        {
+          "id": "original-source-integrity",
+          "status": "PASS",
+          "sha256": "9ec7ae29bab63078c4f0fb5242a64bbd45b59b82df7bdf9860e6006850820b83"
+        },
+        {
+          "id": "build",
+          "status": "PASS",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "id": "full-general",
+          "status": "PASS",
+          "passed": 1831
+        },
+        {
+          "id": "formal-business-acceptance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-10-0011",
+        "expected_parent": "aa5cd84a4e45c4c86b6e271a04527f6cd2b7341a",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-10-0011.json",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-10-0011/InitialSchoolAssignmentTests.before-scenario-pruning.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-10-0011/README.md",
+          "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-10-0011.json",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-10-0011/InitialSchoolAssignmentTests.before-scenario-pruning.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-10-0011/README.md",
+        "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "以業務情境、關鍵案例測試，保留錯誤測試完整原碼。",
+      "work_finished_at": "2026-11-19T00:22:10.099177+00:00",
+      "remaining_work": [
+        "S01 正式管理者、來源、SQL 與 UI 驗收",
+        "其餘情境矩陣逐項審查與獨立複核"
+      ],
+      "next_action": "對照下一條完整業務流程，僅處理已確定重複的輔助測試。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-10-0011.json",
+          "sha256": "5569d468a7320e72c252f78a4e63abc2d4c4dc003b361f81c38bfb494ce6826d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-10-0011/InitialSchoolAssignmentTests.before-scenario-pruning.cs.txt",
+          "sha256": "9ec7ae29bab63078c4f0fb5242a64bbd45b59b82df7bdf9860e6006850820b83"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-10-0011/README.md",
+          "sha256": "359afed4f9864cae6664be19cfd7fea04776cca3dabeb9e76e585211c57dbdeb"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs",
+          "sha256": "3764b806925386ce4a9d2776fd87774ce92139fe70b1ac7ecc0c29b6ac26318c"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "9dde464f2351cca2a98cb22135e399339a147e2b",
+    "sha": "aa5cd84a4e45c4c86b6e271a04527f6cd2b7341a",
     "kind": "round",
-    "round_id": "WI-10-0010"
+    "round_id": "WI-11-0020"
   },
   "completion": {
     "goal_complete": false,

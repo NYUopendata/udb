@@ -82,28 +82,15 @@ public sealed partial class InitialSchoolAssignmentTests
     [InlineData("unavailable")]
     [InlineData("parent")]
     [InlineData("revision")]
-    [InlineData("stage-etag")]
-    [InlineData("negative-count")]
     [InlineData("missing-school")]
-    [InlineData("null-schools")]
     [InlineData("null-school")]
     [InlineData("duplicate-school")]
     [InlineData("cross-period-school")]
-    [InlineData("check-as-school")]
-    [InlineData("blank-code")]
     [InlineData("report-count")]
-    [InlineData("null-reports")]
-    [InlineData("null-report")]
     [InlineData("duplicate-report")]
-    [InlineData("duplicate-config")]
-    [InlineData("cross-period-config")]
-    [InlineData("invalid-config")]
     [InlineData("missing-config-etag")]
     [InlineData("invalid-report-id")]
-    [InlineData("invalid-data-revision")]
     [InlineData("conflicting-config-version")]
-    [InlineData("conflicting-report-config")]
-    [InlineData("conflicting-config-report")]
     [InlineData("old")]
     [InlineData("future")]
     public async Task Unknown_incomplete_or_inconsistent_source_never_writes(string issue)
@@ -114,25 +101,16 @@ public sealed partial class InitialSchoolAssignmentTests
         f.Source.Plan = issue switch
         {
             "missing" => null, "parent" => p with { Parent = "verificationPeriods/p114" },
-            "revision" => p with { SourceRevision = "\u2003" }, "stage-etag" => p with { FirstStageETag = " " },
-            "negative-count" => p with { ExpectedSchoolCount = -1 }, "missing-school" => p with { ExpectedSchoolCount = 3 },
-            "null-schools" => p with { Schools = null! }, "null-school" => p with { Schools = [null!, s] },
+            "revision" => p with { SourceRevision = "\u2003" },
+            "missing-school" => p with { ExpectedSchoolCount = 3 },
+            "null-school" => p with { Schools = [null!, s] },
             "duplicate-school" => p with { Schools = [s, s] },
             "cross-period-school" => One(s with { Name = "verificationPeriods/p114/schoolVerifications/s1" }),
-            "check-as-school" => One(s with { Name = s.Name + "/reportChecks/r1" }),
-            "blank-code" => One(s with { StatisticalCode = "\t" }),
-            "report-count" => One(s with { ExpectedReportCount = 2 }), "null-reports" => One(s with { Reports = null! }),
-            "null-report" => OneReport(null!),
+            "report-count" => One(s with { ExpectedReportCount = 2 }),
             "duplicate-report" => One(s with { ExpectedReportCount = 2, Reports = [r, r with { ReportConfigName = Parent + "/reportConfigs/c2" }] }),
-            "duplicate-config" => One(s with { ExpectedReportCount = 2, Reports = [r, r with { ReportId = "r2" }] }),
-            "cross-period-config" => OneReport(r with { ReportConfigName = "verificationPeriods/p114/reportConfigs/r1" }),
-            "invalid-config" => OneReport(r with { ReportConfigName = "reports/r1" }),
             "missing-config-etag" => OneReport(r with { ReportConfigETag = "" }),
             "invalid-report-id" => OneReport(r with { ReportId = "../r1" }),
-            "invalid-data-revision" => OneReport(r with { DataRevision = " " }),
             "conflicting-config-version" => p with { Schools = [s, School("s2") with { Reports = [r with { ReportConfigETag = "v2" }] }] },
-            "conflicting-report-config" => p with { Schools = [s, School("s2") with { Reports = [r with { ReportConfigName = Parent + "/reportConfigs/other" }] }] },
-            "conflicting-config-report" => p with { Schools = [s, School("s2") with { Reports = [r with { ReportId = "other" }] }] },
             "old" => p with { ObservedAt = Now.AddMinutes(-2) }, "future" => p with { ObservedAt = Now.AddTicks(1) }, _ => p
         };
         if (issue == "unavailable") f.Source.Error = new InitialSchoolAssignmentSourceUnavailableException();
