@@ -1,4 +1,6 @@
 using System.Security.Cryptography;
+using System.ComponentModel;
+using System.Runtime.InteropServices;
 using IP.Verification.Application;
 using IP.Verification.Application.Persistence;
 
@@ -53,7 +55,10 @@ public sealed class LocalSignatureFileStore : ISignatureFileStore, ISignatureFil
             }
             cancellationToken.ThrowIfCancellationRequested();
             var collided = false;
-            try { File.Move(temporaryPath, finalPath, overwrite: false); }
+            // A hard link publishes the fully flushed staging inode only if the name is
+            // still absent. File.Move(overwrite: false) can race between its existence
+            // check and rename on Unix, replacing another writer's published content.
+            try { PublishOnce(temporaryPath, finalPath); }
             catch (IOException) when (EntryExists(finalPath)) { collided = true; }
             try
             {
@@ -134,6 +139,24 @@ public sealed class LocalSignatureFileStore : ISignatureFileStore, ISignatureFil
     }
 
     private string BlobPath(Guid id) => Path.Combine(rootDirectory, id.ToString("N") + ".blob");
+
+    private static void PublishOnce(string temporaryPath, string finalPath)
+    {
+        if (OperatingSystem.IsWindows())
+        {
+            File.Move(temporaryPath, finalPath, overwrite: false);
+            return;
+        }
+
+        // POSIX link(2) creates the final name atomically and fails if it exists.
+        // Both paths are in the same private directory, so they share one filesystem.
+        if (Link(temporaryPath, finalPath) != 0)
+            throw new IOException("Signature storage publication failed.",
+                new Win32Exception(Marshal.GetLastPInvokeError()));
+    }
+
+    [DllImport("libc", EntryPoint = "link", SetLastError = true)]
+    private static extern int Link(string existingPath, string newPath);
 
     private static bool EntryExists(string path)
     {

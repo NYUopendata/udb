@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-11-0020",
+  "recorded_at": "2026-11-19T00:20:23.251301+00:00",
+  "evidence_level": "PRODUCT_FIX_ISOLATED_FILESYSTEM_NOT_FORMAL_STORAGE_ACCEPTANCE",
+  "baseline_commit": "9dde464f2351cca2a98cb22135e399339a147e2b",
+  "finding": {
+    "scenario": "同一核章儲存 ID 同時提交不同內容",
+    "before": "既有 File.Move(overwrite:false) 在 Unix 競爭時兩次測試皆出現 SignatureFileIntegrityException；並行存取可能覆蓋另一提交的內容。",
+    "after": "Unix 以 POSIX link(2) 原子建立最終名稱，既有名稱只會觸發衝突；Windows 沿用 File.Move。"
+  },
+  "changed_path": "src/verification/src/IP.Verification.Infrastructure/LocalSignatureFileStore.cs",
+  "verification": {
+    "build": "PASS_0_WARNINGS_0_ERRORS",
+    "focused_before": "FAIL_twice_integrity_exception",
+    "focused_after": "PASS_5_CONSECUTIVE",
+    "full_general": "PASS_1844_OF_1844",
+    "sql": "NOT_RUN_NO_SQL_CHANGE",
+    "formal_file_storage": "NOT_RUN"
+  },
+  "limits": [
+    "受控本機檔案系統驗證，不等於正式儲存設備、備份或跨節點驗收",
+    "此輪不更動核章檔格式、大小及資料庫狀態"
+  ],
+  "current_database_accessed": false,
+  "container_database_accessed": false,
+  "push_performed": false
+}

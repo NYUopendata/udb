@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 83,
+  "state_revision": 84,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T00:15:10.336008+00:00",
+  "updated_at": "2026-11-19T00:20:23.251301+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1029,14 +1029,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-10-0010",
-    "active_work_item_id": "WI-10",
+    "active_round_id": "WI-11-0020",
+    "active_work_item_id": "WI-11",
     "next_work_item_id": "WI-07",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "SCENARIO_COVERAGE_REVIEW",
+      "kind": "RESUME_SCENARIO_TEST_PRUNING",
       "target": "WI-10",
-      "description": "以 S01–S09 之一核對目前測試與實際依賴，先保存原始碼再刪除確定重複的參數列；正式依賴缺口保持未驗。"
+      "description": "恢復暫存的 WI-10-0011 測試精簡與原碼備份；驗證完整一般測試後獨立提交。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2250,7 +2250,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0016.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0017.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0018.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-11-0019.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0019.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0020.json"
         ],
         "review_refs": []
       },
@@ -2284,7 +2285,8 @@
         "WI-11-0016",
         "WI-11-0017",
         "WI-11-0018",
-        "WI-11-0019"
+        "WI-11-0019",
+        "WI-11-0020"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -36428,7 +36430,7 @@
       ],
       "blocker_ids": [],
       "commit_checkpoint": {
-        "phase": "PREPARED",
+        "phase": "COMMITTED_VERIFIED",
         "trailer": "Verification-Round: WI-10-0010",
         "expected_parent": "0e6f9f8b13172f0a9bc581d8ec06dc31a56a8885",
         "allowed_paths": [
@@ -36436,8 +36438,8 @@
           "external/as-is-candidates/verification/implementation-evidence/test-strategy-business-scenarios.md",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "9dde464f2351cca2a98cb22135e399339a147e2b",
+        "reconciliation_status": "PASS"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/implementation-evidence/WI-10-0010.json",
@@ -36462,12 +36464,104 @@
           "sha256": "25aa491c8500655339ef5f3b83388506444d56120b388f970f9dc56e8e1ff947"
         }
       ]
+    },
+    {
+      "round_id": "WI-11-0020",
+      "kind": "PRODUCT_DEFECT_FIX",
+      "work_item_id": "WI-11",
+      "started_at": "2026-11-19T00:20:23.251301+00:00",
+      "finished_at": "2026-11-19T00:20:23.251301+00:00",
+      "start_head": "9dde464f2351cca2a98cb22135e399339a147e2b",
+      "work_outcome": "COMPLETED",
+      "summary": "修正核章檔同 ID 並行寫入在 Unix 上的覆蓋競爭；原子發布後五次重跑及 1844 筆一般回歸通過。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-11"
+        ],
+        "evidence_refs": [
+          "src/verification/tests/IP.Verification.Api.Tests/LocalSignatureFileStoreTests.cs"
+        ],
+        "allowed_actions": [
+          "修正可重現的檔案完整性缺陷"
+        ],
+        "blocked_actions": [
+          "宣稱正式儲存驗收"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "9dde464f2351cca2a98cb22135e399339a147e2b"
+        },
+        {
+          "id": "build",
+          "status": "PASS",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "id": "focused-race-test",
+          "status": "PASS",
+          "consecutive_runs": 5,
+          "before": "FAIL_TWICE"
+        },
+        {
+          "id": "full-general",
+          "status": "PASS",
+          "passed": 1844
+        },
+        {
+          "id": "formal-file-storage",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-11-0020",
+        "expected_parent": "9dde464f2351cca2a98cb22135e399339a147e2b",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0020.json",
+          "external/as-is-candidates/verification/state.json",
+          "src/verification/src/IP.Verification.Infrastructure/LocalSignatureFileStore.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-11-0020.json",
+        "external/as-is-candidates/verification/state.json",
+        "src/verification/src/IP.Verification.Infrastructure/LocalSignatureFileStore.cs"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "先保留原碼與業務情境測試；回歸發現產品缺陷須先修復。",
+      "work_finished_at": "2026-11-19T00:20:23.251301+00:00",
+      "remaining_work": [
+        "正式檔案儲存驗收與獨立複核",
+        "WI-10 測試精簡提交"
+      ],
+      "next_action": "恢復 WI-10-0011 暫存的測試來源與修改，驗證 1831 個一般測試。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-11-0020.json",
+          "sha256": "a91680e2625b808c27d53fa1bdc682b9858d2cc5460f2d24915ef13db2ebd7e1"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/LocalSignatureFileStore.cs",
+          "sha256": "abbc1d7697ca7e35df2693b22baa8df1301218a9a213c8aacbc090d47bb598f0"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "0e6f9f8b13172f0a9bc581d8ec06dc31a56a8885",
+    "sha": "9dde464f2351cca2a98cb22135e399339a147e2b",
     "kind": "round",
-    "round_id": "WI-19-0001"
+    "round_id": "WI-10-0010"
   },
   "completion": {
     "goal_complete": false,
