@@ -54,9 +54,11 @@ public sealed class BatchOperationListTests
     [Fact]
     public async Task Navigation_preserves_original_upper_and_order_across_newer_admission_and_progress()
     {
-        var f=new Fixture();var first=await f.List();Assert.Equal(BatchOperationListOutcome.Success,first.Outcome);Assert.Equal(new[]{"op1","op2"},first.Operations.Select(x=>x.Name.Split('/')[^1]));Assert.NotEmpty(first.NextPageToken);
+        var f=new Fixture();var first=await f.List();
         f.Repo.Rows.Add(Row(0) with{CreateTime=Now.AddSeconds(-1)});f.Repo.Rows[2]=Row(3,true);
-        var second=await f.List(new(Parent,3,first.NextPageToken));Assert.Equal(BatchOperationListOutcome.Success,second.Outcome);Assert.Equal(new[]{"op3","op4","op5"},second.Operations.Select(x=>x.Name.Split('/')[^1]));Assert.True(second.Operations[0].Done);Assert.Empty(second.NextPageToken);Assert.Equal(Position(Row(1)),f.Repo.Window!.Upper);
+        var second=await f.List(new(Parent,3,first.NextPageToken));
+        Assert.Equal(BatchOperationListOutcome.Success,first.Outcome);Assert.Equal(new[]{"op1","op2"},first.Operations.Select(x=>x.Name.Split('/')[^1]));Assert.NotEmpty(first.NextPageToken);
+        Assert.Equal(BatchOperationListOutcome.Success,second.Outcome);Assert.Equal(new[]{"op3","op4","op5"},second.Operations.Select(x=>x.Name.Split('/')[^1]));Assert.True(second.Operations[0].Done);Assert.Empty(second.NextPageToken);Assert.Equal(Position(Row(1)),f.Repo.Window!.Upper);
     }
     [Theory]
     [InlineData("",5)][InlineData("done=true",2)][InlineData(" done = false ",3)]
@@ -71,19 +73,32 @@ public sealed class BatchOperationListTests
         Assert.Equal(BatchOperationListOutcome.InvalidRequest,(await f.List(request,a)).Outcome);Assert.Equal(calls,f.Repo.Calls);
     }
     [Fact]
-    public async Task Later_page_does_not_extend_expiry_and_expiry_during_read_is_rejected()
+    public async Task Later_page_does_not_extend_original_expiry()
     {
-        var f=new Fixture();var first=await f.List(new(Parent,1));f.Clock.Time=Now.AddMinutes(4);var second=await f.List(new(Parent,1,first.NextPageToken));Assert.NotEmpty(second.NextPageToken);
-        f.Clock.Time=Now.AddMinutes(5);Assert.Equal(BatchOperationListOutcome.InvalidRequest,(await f.List(new(Parent,1,second.NextPageToken))).Outcome);
-        f.Clock.Time=Now;f.Repo.After=()=>f.Clock.Time=Now.AddMinutes(5);Assert.Equal(BatchOperationListOutcome.InvalidRequest,(await f.List(new(Parent,1,first.NextPageToken))).Outcome);
+        var f=new Fixture();var first=await f.List(new(Parent,1));f.Clock.Time=Now.AddMinutes(4);
+        var second=await f.List(new(Parent,1,first.NextPageToken));f.Clock.Time=Now.AddMinutes(5);
+        var expired=await f.List(new(Parent,1,second.NextPageToken));
+        Assert.Equal(BatchOperationListOutcome.Success,first.Outcome);Assert.NotEmpty(first.NextPageToken);
+        Assert.Equal(BatchOperationListOutcome.Success,second.Outcome);Assert.NotEmpty(second.NextPageToken);
+        Assert.Equal(BatchOperationListOutcome.InvalidRequest,expired.Outcome);
+    }
+    [Fact]
+    public async Task Expiry_during_read_rejects_the_page()
+    {
+        var f=new Fixture();var first=await f.List(new(Parent,1));
+        f.Repo.After=()=>f.Clock.Time=Now.AddMinutes(5);
+        var expired=await f.List(new(Parent,1,first.NextPageToken));
+        Assert.Equal(BatchOperationListOutcome.Success,first.Outcome);Assert.NotEmpty(first.NextPageToken);
+        Assert.Equal(BatchOperationListOutcome.InvalidRequest,expired.Outcome);
     }
     [Theory]
     [InlineData("size")][InlineData("filter")][InlineData("partial")][InlineData("token")]
     public async Task Invalid_or_unimplemented_request_fails_after_authorization_before_storage(string variant)
     {
         var f=new Fixture();var r=variant switch{"size"=>new BatchOperationListRequest(Parent,-1),"filter"=>new(Parent,Filter:"done != true"),"partial"=>new(Parent,ReturnPartialSuccess:true),_=>new(Parent,PageToken:"bad")};
-        Assert.Equal(variant=="partial"?BatchOperationListOutcome.Unimplemented:BatchOperationListOutcome.InvalidRequest,(await f.List(r)).Outcome);Assert.Equal(0,f.Repo.Calls);
-        f.Access.Grants=[];Assert.Equal(BatchOperationListOutcome.Denied,(await f.List(r)).Outcome);
+        var authorized=await f.List(r);f.Access.Grants=[];var denied=await f.List(r);
+        Assert.Equal(variant=="partial"?BatchOperationListOutcome.Unimplemented:BatchOperationListOutcome.InvalidRequest,authorized.Outcome);
+        Assert.Equal(BatchOperationListOutcome.Denied,denied.Outcome);Assert.Equal(0,f.Repo.Calls);
     }
     [Theory]
     [InlineData(false)][InlineData(true)]
@@ -98,24 +113,34 @@ public sealed class BatchOperationListTests
         Assert.Equal(BatchOperationListOutcome.DataUnavailable,(await f.List(new(Parent,Filter:variant=="wrong-filter"?"done=false":""))).Outcome);
     }
     [Fact]
-    public async Task Empty_parent_collection_and_missing_parent_are_distinct()
-    {var f=new Fixture();f.Repo.Rows=[];var result=await f.List();Assert.Equal(BatchOperationListOutcome.Success,result.Outcome);Assert.Empty(result.Operations);Assert.Empty(result.NextPageToken);f.Repo.Missing=true;Assert.Equal(BatchOperationListOutcome.NotFound,(await f.List()).Outcome);}
+    public async Task Empty_parent_collection_is_a_successful_empty_page()
+    {var f=new Fixture();f.Repo.Rows=[];var result=await f.List();Assert.Equal(BatchOperationListOutcome.Success,result.Outcome);Assert.Empty(result.Operations);Assert.Empty(result.NextPageToken);}
+    [Fact]
+    public async Task Missing_parent_is_not_an_empty_collection()
+    {var f=new Fixture();f.Repo.Missing=true;Assert.Equal(BatchOperationListOutcome.NotFound,(await f.List()).Outcome);}
     [Theory]
     [InlineData("access",BatchOperationListOutcome.AccessUnavailable)][InlineData("storage",BatchOperationListOutcome.PersistenceUnavailable)]
     public async Task Known_outages_are_safe(string source,BatchOperationListOutcome expected)
     {var f=new Fixture();f.Access.Unavailable=source=="access";f.Repo.Unavailable=source=="storage";Assert.Equal(expected,(await f.List()).Outcome);}
     [Fact]
-    public async Task Cancellation_before_or_during_repository_is_not_success()
+    public async Task Cancellation_before_read_never_enters_repository()
     {
         var f=new Fixture();using var cancel=new CancellationTokenSource();cancel.Cancel();await Assert.ThrowsAnyAsync<OperationCanceledException>(()=>f.List(ct:cancel.Token));Assert.Equal(0,f.Repo.Calls);
+    }
+    [Fact]
+    public async Task Cancellation_during_repository_read_reaches_the_pending_request()
+    {
+        var f=new Fixture();
         using var running=new CancellationTokenSource();f.Repo.Wait=true;var pending=f.List(ct:running.Token);await f.Repo.Entered.Task.WaitAsync(TimeSpan.FromSeconds(3));running.Cancel();await Assert.ThrowsAnyAsync<OperationCanceledException>(()=>pending);
     }
     [Fact]
     public async Task Http_returns_official_list_message_with_nested_any_and_next_page()
     {
         await using var f=new HttpFixture();var first=await f.Get("?pageSize=1");var parser=new JsonParser(JsonParser.Settings.Default.WithTypeRegistry(TypeRegistry.FromMessages(BatchRespondReportChecksMetadata.Descriptor,BatchRespondReportChecksResponse.Descriptor,Google.Rpc.ErrorInfo.Descriptor,Google.Rpc.LocalizedMessage.Descriptor)));
-        var page=parser.Parse<ListOperationsResponse>(first.GetRawText());Assert.Single(page.Operations);Assert.NotEmpty(page.NextPageToken);Assert.Empty(page.Unreachable);
-        var second=await f.Get("?pageSize=3&pageToken="+Uri.EscapeDataString(page.NextPageToken));Assert.Equal(3,second.GetProperty("operations").GetArrayLength());Assert.Equal(6,f.Access.Calls);
+        var page=parser.Parse<ListOperationsResponse>(first.GetRawText());
+        var second=await f.Get("?pageSize=3&pageToken="+Uri.EscapeDataString(page.NextPageToken));
+        Assert.Single(page.Operations);Assert.NotEmpty(page.NextPageToken);Assert.Empty(page.Unreachable);
+        Assert.Equal(3,second.GetProperty("operations").GetArrayLength());Assert.Equal(6,f.Access.Calls);
     }
     [Theory]
     [InlineData("?pageSize=-1")][InlineData("?pageSize=2147483648")][InlineData("?pageSize=1&pageSize=2")][InlineData("?pageToken=a&pageToken=b")]
@@ -123,15 +148,24 @@ public sealed class BatchOperationListTests
     public async Task Http_rejects_unsupported_ambiguous_or_invalid_parameters(string query)
     {await using var f=new HttpFixture();await f.Get(query,400,"REQUEST_INVALID");Assert.Equal(0,f.Repo.Calls);}
     [Fact]
-    public async Task Http_partial_success_is_unimplemented_and_current_denial_wins()
-    {await using var f=new HttpFixture();await f.Get("?returnPartialSuccess=true",501,"METHOD_UNIMPLEMENTED");f.Access.Grants=[];await f.Get("?returnPartialSuccess=true",403,"ACCESS_DENIED");Assert.Equal(0,f.Repo.Calls);}
+    public async Task Http_partial_success_is_unimplemented()
+    {await using var f=new HttpFixture();await f.Get("?returnPartialSuccess=true",501,"METHOD_UNIMPLEMENTED");Assert.Equal(0,f.Repo.Calls);}
+    [Fact]
+    public async Task Http_denial_precedes_partial_success_validation()
+    {await using var f=new HttpFixture();f.Access.Grants=[];await f.Get("?returnPartialSuccess=true",403,"ACCESS_DENIED");Assert.Equal(0,f.Repo.Calls);}
     [Theory]
     [InlineData(BusinessRole.School)][InlineData(BusinessRole.DataProvider)][InlineData(BusinessRole.Workgroup)][InlineData(BusinessRole.SystemAdministrator)]
     public async Task Http_explicit_parent_scope_allows_each_role(BusinessRole role)
     {await using var f=new HttpFixture();f.Access.Grants=[f.Access.Grants[0] with{Role=role}];await f.Get();}
     [Fact]
-    public async Task Http_identity_and_scope_protect_unconfigured_endpoint()
-    {await using var f=new HttpFixture(lists:false);await f.Get(status:503,reason:"BATCH_OPERATION_LIST_UNAVAILABLE");f.Access.Grants=[];await f.Get(status:403,reason:"ACCESS_DENIED");f.Client.DefaultRequestHeaders.Authorization=null;await f.Get(status:401,reason:"IDENTITY_REQUIRED");Assert.Equal(0,f.Repo.Calls);}
+    public async Task Http_unconfigured_endpoint_is_unavailable()
+    {await using var f=new HttpFixture(lists:false);await f.Get(status:503,reason:"BATCH_OPERATION_LIST_UNAVAILABLE");Assert.Equal(0,f.Repo.Calls);}
+    [Fact]
+    public async Task Http_denial_precedes_unconfigured_endpoint_status()
+    {await using var f=new HttpFixture(lists:false);f.Access.Grants=[];await f.Get(status:403,reason:"ACCESS_DENIED");Assert.Equal(0,f.Repo.Calls);}
+    [Fact]
+    public async Task Http_identity_precedes_unconfigured_endpoint_status()
+    {await using var f=new HttpFixture(lists:false);f.Client.DefaultRequestHeaders.Authorization=null;await f.Get(status:401,reason:"IDENTITY_REQUIRED");Assert.Equal(0,f.Repo.Calls);}
     [Theory]
     [InlineData("missing",404,"RESOURCE_NOT_FOUND")][InlineData("storage",503,"PERSISTENCE_UNAVAILABLE")][InlineData("access",503,"ACCESS_SOURCE_UNAVAILABLE")][InlineData("crash",500,"INTERNAL_ERROR")]
     public async Task Http_maps_safe_errors(string fault,int status,string reason)
