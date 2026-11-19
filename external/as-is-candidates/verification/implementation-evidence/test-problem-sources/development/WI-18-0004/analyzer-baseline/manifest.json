@@ -1,0 +1,695 @@
+{
+  "source_commit": "383bdd4d0243d483c6958023ddb33dca535acc5f",
+  "source_files": [
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/BatchAdmissionApiTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/BatchAdmissionApiTests.cs",
+      "sha256": "2307537c07cdff77134a209e6d00db2cb112407812bb4ffb76d053dbe1a88cc8",
+      "diagnostics": 1
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/BatchExecutionServiceTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/BatchExecutionServiceTests.cs",
+      "sha256": "fdd6249c8f2e49b236346342ae1aec22cd2485c6446eaa7256cf2293297ed11b",
+      "diagnostics": 3
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationApiTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/BatchOperationApiTests.cs",
+      "sha256": "d556e3a77d740dbdf37fe23b51a1b114a14c72e9d28cdb707ba6dbf72b5f0af5",
+      "diagnostics": 2
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/BatchOperationListTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/BatchOperationListTests.cs",
+      "sha256": "270725fddc0639780a860c21c7a081d02b9ac76d9e0ec5d7cbc1fd02be7c38e0",
+      "diagnostics": 6
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondRecoveryTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/BatchRespondRecoveryTests.cs",
+      "sha256": "a6ea55a0ad1c739771b4a3f77eaa6c7cefcaba18a7607d3d3205a5f35e86a2ec",
+      "diagnostics": 1
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/BatchRespondServiceTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/BatchRespondServiceTests.cs",
+      "sha256": "594a746022e20013b284583e69551458bcf037a03380197609ed8f15885f50d7",
+      "diagnostics": 1
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseApiTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/CheckResponseApiTests.cs",
+      "sha256": "a77f623bed9e7dfd6b48c6884b657a593649f168f711c8c4a1647d3b7ba997b7",
+      "diagnostics": 3
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs",
+      "sha256": "680e01e435099803bab65ac053169b3fc381c8cce8b437b184868fd708372343",
+      "diagnostics": 11
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListApiTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/ConfigurationListApiTests.cs",
+      "sha256": "0c28ee5ff382e62c64278b91667cac08b19e177e5996376ccd763757afc951c1",
+      "diagnostics": 1
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/ConfigurationListTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/ConfigurationListTests.cs",
+      "sha256": "e3bc8b77fea72555e2559e26c7a340be17a2036407187ffb98f0b7e9a42b1f3d",
+      "diagnostics": 1
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/HostContractTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/HostContractTests.cs",
+      "sha256": "95ae7ef9c0886b7024165c4a41fb81da52f02e2308ddff20bcb8c62c577f70f6",
+      "diagnostics": 1
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/IdentityTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/IdentityTests.cs",
+      "sha256": "5edd42c64f36a35ca72242f96c20776d2961ff87cf20b67366dec4a238ab4401",
+      "diagnostics": 3
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/InitialSchoolAssignmentTests.cs",
+      "sha256": "3764b806925386ce4a9d2776fd87774ce92139fe70b1ac7ecc0c29b6ac26318c",
+      "diagnostics": 3
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/LocalSignatureFileStoreTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/LocalSignatureFileStoreTests.cs",
+      "sha256": "b437197f4ecc3254ae4c8220a33174a4d95ab4c0d2b02591270f296e4c40ccb4",
+      "diagnostics": 9
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/ReminderCreateHttpTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/ReminderCreateHttpTests.cs",
+      "sha256": "7b24bade802138ee2deb92b5e55bf7a2ec9a3ae6ca15d29497e8a9f10dbdcef7",
+      "diagnostics": 2
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/ReminderCreateServiceTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/ReminderCreateServiceTests.cs",
+      "sha256": "fc2a28e1e15e67d74d1fde517160d3f19193b1404ed0a456ecdb6ab003f46162",
+      "diagnostics": 1
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/ReminderListServiceTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/ReminderListServiceTests.cs",
+      "sha256": "d52fa680cf0aed1988b0752d98c5af0d0c239134ac74b71f2040387f7ffd7e3b",
+      "diagnostics": 2
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/ReminderPlanningTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/ReminderPlanningTests.cs",
+      "sha256": "1cf59d65a7885a21cda0ef89f51e331a4df19c1bcc1512f9191b201701634839",
+      "diagnostics": 1
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/ReminderStatusApiTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/ReminderStatusApiTests.cs",
+      "sha256": "b28af2bc89908143e43add73f9f0202071981fa63e08d8039a32b0916b24e5f1",
+      "diagnostics": 4
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/ReminderStatusReadServiceTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/ReminderStatusReadServiceTests.cs",
+      "sha256": "0955002dc6ad2a82ba441468b3a27b1b73861627ae239531cfebcab27acf7006",
+      "diagnostics": 1
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckApiTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/ReportCheckApiTests.cs",
+      "sha256": "0b8b823693c1b1e1f3c41acc8e352ea5b598d52beb216dd6666dc61711d99901",
+      "diagnostics": 1
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandTests.cs",
+      "sha256": "cdc86640193f339e976b4fad83bcf86cf29b7ca0b615a5347e220be587a5366f",
+      "diagnostics": 4
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListApiTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/ReportCheckListApiTests.cs",
+      "sha256": "97f613dd781f5a4738a2bf5bc0109985906ff73da4c19eab261941d6988681af",
+      "diagnostics": 4
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckListTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/ReportCheckListTests.cs",
+      "sha256": "989f416396947278460a0f26df49f3013da65ba504d3aea1e1ae3beacca60503",
+      "diagnostics": 2
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateApiTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateApiTests.cs",
+      "sha256": "070f52800b26b5e9ea18923daa57fc8210eed12133cb237c81eddb9f64f9da7b",
+      "diagnostics": 1
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateTests.cs",
+      "sha256": "348ef7557437af93d1fac94047514c0b1f2a0bad9d07a1c15c113b82a266213f",
+      "diagnostics": 2
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/ResourceAuthorizationTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/ResourceAuthorizationTests.cs",
+      "sha256": "84e1695d14ab37b1c813af38e94b8bf72c749a6fbaa6ee353c56841292330e6f",
+      "diagnostics": 1
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListApiTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListApiTests.cs",
+      "sha256": "ef14995f10445a0e8dbba69ea74ddee1ced036e4a538b9a11d0746e32cd8cf90",
+      "diagnostics": 2
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/SchoolProgressListTests.cs",
+      "sha256": "dcd876bcb0bb6c3828e02a0b819a8c2e1ef61d635f070a817aff26a47e6d4a8b",
+      "diagnostics": 2
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/SchoolProgressReadTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/SchoolProgressReadTests.cs",
+      "sha256": "9e9d3a22367601ddf9726e1095c8fb595aecc8cc1aa8c0cc9e714189cae5ac44",
+      "diagnostics": 1
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/SourceChangePairValidationTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/SourceChangePairValidationTests.cs",
+      "sha256": "1183524f8ede5e45231a5952dd01d2a0122062127a31a3b18aea822ee8a5dbe1",
+      "diagnostics": 1
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/StageConfigurationTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/StageConfigurationTests.cs",
+      "sha256": "58f76c479acdaf0e40eca2e549898a3c05a8f12625a97a3b4e07623079f3fb48",
+      "diagnostics": 1
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryApiTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryApiTests.cs",
+      "sha256": "8422605a87b9cbdc6da26b97dd29a1a343d5f82c38dbc7b835d485c96fb869f2",
+      "diagnostics": 1
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryDownloadApiTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryDownloadApiTests.cs",
+      "sha256": "467012cc333371b007f851dd084e0412afc8effbf5f8e44829b9ebdda801d3dc",
+      "diagnostics": 2
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryDownloadTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryDownloadTests.cs",
+      "sha256": "613a228622a12ae84e87419d10677d1fa194b11b8d7c4579f9d6693c6272c3c1",
+      "diagnostics": 1
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs",
+      "sha256": "eb89d535e4fd1a844c9bd55b6de82524de0d58cf3421e28845cff14e10894150",
+      "diagnostics": 5
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/BatchExecutionCoordinationTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/BatchExecutionCoordinationTests.cs",
+      "sha256": "1479ae2f9b997a4844c335842c4ed0bb49831cffb56ced2cf8a7bbd024463c2e",
+      "diagnostics": 12
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/BatchHostSqlTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/BatchHostSqlTests.cs",
+      "sha256": "b92dc564d738841c48195987028db30e21782fb28c05f872e33fa4255d3eb0cd",
+      "diagnostics": 9
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/BatchHttpProcessRecoveryTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/BatchHttpProcessRecoveryTests.cs",
+      "sha256": "6814186603d87dc3675f14539edc2a7e9eb14fe1bba83c0ead50eb8d1aa80e90",
+      "diagnostics": 7
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/BatchItemExecutionTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/BatchItemExecutionTests.cs",
+      "sha256": "775c314019ba489f8ce3c2d770a9477f8732ee09733640e130b7fc5a347a5a8f",
+      "diagnostics": 15
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+      "sha256": "ae2b7062333bbfe00b5e04d94d109551cf7dbf0d4ed7f569658db202bbacd7b6",
+      "diagnostics": 6
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/BatchOperationApiSqlTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/BatchOperationApiSqlTests.cs",
+      "sha256": "3b2e3d6e008a269bd66f7eba4b0f90d5fdc715100dadafba8d58b990c775c479",
+      "diagnostics": 4
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/BatchOperationListSqlTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/BatchOperationListSqlTests.cs",
+      "sha256": "3fa283e8c165c2cbcacd323dcc18afee955543a5a3c223116032929505ee4de2",
+      "diagnostics": 8
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/BatchProcessRecoveryTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/BatchProcessRecoveryTests.cs",
+      "sha256": "c244f408703193876061f078eae9a1d832bc479a08e3baeb2899d878fd3e2a70",
+      "diagnostics": 8
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/BatchRespondApplicationTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/BatchRespondApplicationTests.cs",
+      "sha256": "8cbaef20785c63827200640f07d8808c172387a720bd495ba97d47a972b1e228",
+      "diagnostics": 3
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/BatchRespondRepositoryTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/BatchRespondRepositoryTests.cs",
+      "sha256": "4036c0af731c1012613abc7403bb1617bb0ef6d6335f69f8973493f8ae375ab4",
+      "diagnostics": 13
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/ConfigUpdateMigrationTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/ConfigUpdateMigrationTests.cs",
+      "sha256": "7407a8be61edbfd30cec8d6443fcb5375e42aa6222de7ccec6c5a34ea5328395",
+      "diagnostics": 5
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/ConfigurationListHttpTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/ConfigurationListHttpTests.cs",
+      "sha256": "a7f0f7e2dddbb668b0be3d7bdb550bb988394cc9ffdc152b6e4c2c8405262bb4",
+      "diagnostics": 4
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/ConfigurationListSqlTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/ConfigurationListSqlTests.cs",
+      "sha256": "16a0a894fed07317d7c04f7df35d4523e99600e92f347bb1a15dd3400a51f30e",
+      "diagnostics": 4
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.Http.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.Http.cs",
+      "sha256": "587f4637b1bfa8890e71deaccc54dd87df8e17977e5a30d693eb6df2be309104",
+      "diagnostics": 4
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.NativeProgress.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.NativeProgress.cs",
+      "sha256": "6faa6b35bf0002acfbea8f0203b4066609b786ed7a4d14938d1a2eb54d2fb55e",
+      "diagnostics": 9
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.SourceChangeApply.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.SourceChangeApply.cs",
+      "sha256": "94b4df8b48a45f3fa16fbe0353f0aade03c626e22f338baf365786d8d6b031ae",
+      "diagnostics": 2
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.SourceChangeCurrent.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.SourceChangeCurrent.cs",
+      "sha256": "5fd4b5afb1227d99739a7180504a490325838a8d24e9ce227a8ebb79e531db44",
+      "diagnostics": 2
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.SourceChangePreflight.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.SourceChangePreflight.cs",
+      "sha256": "ab5cb8ce9abcf9778ddd42c475dc2492b2419303e60a7f54c141090b99d52175",
+      "diagnostics": 2
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.SubmissionHistory.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.SubmissionHistory.cs",
+      "sha256": "24752970ef280fb7bb7cf202e1080afd2788692a6c363e3b1661116db8d0c9c0",
+      "diagnostics": 4
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.cs",
+      "sha256": "908ddc271bcb73ace1f01ce79fd54851026e17fbcf7b124d9434b43b252e6fe9",
+      "diagnostics": 14
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PeriodCloseTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PeriodCloseTests.cs",
+      "sha256": "674f8d1b86906d68e25d7df79c6ca0173361a84a12756b9cc5ba6259fd07f2ea",
+      "diagnostics": 9
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Application.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Application.cs",
+      "sha256": "6fd795e73d4f19a344089a9b9c5c766c4a02773ecca8d8f7bfe557831f24d734",
+      "diagnostics": 3
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.History.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.History.cs",
+      "sha256": "e58eaa6e69064032141c5ea501988ad66285ed203ffba0758a375e512788d7a1",
+      "diagnostics": 14
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.HistoryHttp.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.HistoryHttp.cs",
+      "sha256": "7108314563bfcc502e383e8feb9dfea8a399b64db20a06257fbb1293581519cb",
+      "diagnostics": 5
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Http.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Http.cs",
+      "sha256": "a6dabef3fcdeee5fd9cedc5eb16c29c7dd9be0388a7370f376f51527fa3df1d7",
+      "diagnostics": 5
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.NativeSignatureEvidence.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.NativeSignatureEvidence.cs",
+      "sha256": "0feeec03db837fa0ab246bd56bd2da57187d9d09e42631bad316908e2e7c4a65",
+      "diagnostics": 3
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.PostUnlock.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.PostUnlock.cs",
+      "sha256": "517c0070e93f1a381d02b8b0792dc37f61930768587090520c267758a79d57dc",
+      "diagnostics": 3
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.PostUploadModification.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.PostUploadModification.cs",
+      "sha256": "9eb682a67cb93ea408d775f93d1e83acd47ee16b616f5271108f7feba129c7a5",
+      "diagnostics": 2
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Reseal.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Reseal.cs",
+      "sha256": "9f7c60c7d6a2b77441c7ac047b5d5bad0038fca31185715f6ae43456585d90c9",
+      "diagnostics": 4
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentDeletion.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentDeletion.cs",
+      "sha256": "b15db9781912ab6cbde3d5597e2ec1f56d02bdb6e6d92acd4fdd2fe473ee8c7e",
+      "diagnostics": 3
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentDeletionHttp.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentDeletionHttp.cs",
+      "sha256": "ec18e16d4a667fe7b1a3b8cf23834c9360e8303686d45b06611e21faa2f0e7f0",
+      "diagnostics": 2
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureHistory.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureHistory.cs",
+      "sha256": "8eb9fb129980896286a11912e298649676c6c3e9fe5c13b9f2f25684df996bec",
+      "diagnostics": 4
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureHistoryList.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureHistoryList.cs",
+      "sha256": "b004fc72eababd046cc8a8c96cacfd2b95bb38ed946c67920961876af7088df8",
+      "diagnostics": 3
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureReplayState.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureReplayState.cs",
+      "sha256": "20235ec069a4df1230459d310ff2f2fb176eaf93180768c551118c0d43f7b4ea",
+      "diagnostics": 2
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+      "sha256": "9f21eba7ce90f4dc73b5e065c740a0d0c41f7ae0499039609b804952686ae833",
+      "diagnostics": 9
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadApplication.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadApplication.cs",
+      "sha256": "82cdebc51e6eef9829d9ff5520d8f5dba1b4f6ce32275e103122ee66803f6e52",
+      "diagnostics": 8
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadHttp.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadHttp.cs",
+      "sha256": "339cb28dc31372303387ace7dcec971129d5341365c1410aa7d421e528dcd588",
+      "diagnostics": 12
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadProcess.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadProcess.cs",
+      "sha256": "752df435b40f9a63727232ba52bf60eefe3b26fd192b4fbed12c48a5b7a8639c",
+      "diagnostics": 4
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeApply.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeApply.cs",
+      "sha256": "68ef8b57eab7064f0e9774ca04d64d48227842e00242c20e1afc50af88fe8d39",
+      "diagnostics": 1
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeContinuous.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeContinuous.cs",
+      "sha256": "6bb5b32ae15a04a90717e3b27503fffa811425889afd28cdba58e9428060cc2c",
+      "diagnostics": 2
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeReceipt.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeReceipt.cs",
+      "sha256": "979d8d7210b3042e7f327171ee7bee5d05c8c175a603f37bdcef7fb7117f6ccc",
+      "diagnostics": 1
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeRecheck.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeRecheck.cs",
+      "sha256": "7c68fced92b980ea0cb7794efa851d0b75ca6c6b8c353e5418cdaf45f12514c3",
+      "diagnostics": 1
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Summary.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Summary.cs",
+      "sha256": "c2a171ee9b9e34990d375eff9fff48276790d32761c6fc47e0ec88fcc14d8a09",
+      "diagnostics": 12
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SummaryDownloadHttp.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SummaryDownloadHttp.cs",
+      "sha256": "1b19cfdbdb774188d7945723b6acd18d377270a1e370612eb9d82fe16e377b45",
+      "diagnostics": 2
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SummaryHttp.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SummaryHttp.cs",
+      "sha256": "3bbb28051699b7c83c5d0f12ae6ba3031f7e0682e8305f0e8208cd92eaa58bea",
+      "diagnostics": 4
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockAfterSignatureDeletion.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockAfterSignatureDeletion.cs",
+      "sha256": "741c556cba61ea19c8ec8225585cb93677b413982d8a0840d1ff4ef5665f9cc5",
+      "diagnostics": 1
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockBoundaries.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockBoundaries.cs",
+      "sha256": "08e74ca46431ca87812ea80be5d5989ac108816e7348d669b9c6cd7077dc02e0",
+      "diagnostics": 2
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockEvidence.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockEvidence.cs",
+      "sha256": "51cd2728ca931c071290560f59bb9b10df718db84cdd1a95c0d84cfae960d278",
+      "diagnostics": 1
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockGrantCreate.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockGrantCreate.cs",
+      "sha256": "e504c334a7d6dda9df3e894a1f9f359e0353b1ea2e8e2cc2e9f056764d99114b",
+      "diagnostics": 5
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockGrantReads.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockGrantReads.cs",
+      "sha256": "a8a9c885d37c3efea7e9384393d4142805404ea8a85a7a34466b25d0f3479db0",
+      "diagnostics": 3
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+      "sha256": "b0aae421b378c29e1250831972847901faba7d650f0da02fe1dd2bf749c07b0d",
+      "diagnostics": 17
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs",
+      "sha256": "175461185cc8a9170bd649d1bd3f022b76ae395747e9ff5db9a62e0a9ff8d9b2",
+      "diagnostics": 4
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/ReminderAttemptResultJournalSqlTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/ReminderAttemptResultJournalSqlTests.cs",
+      "sha256": "342bc7cc54a1cc5fdb689579f7bdb0de310bf277f87bda6629d5a31285cc267b",
+      "diagnostics": 2
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/ReminderJournalMigrationTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/ReminderJournalMigrationTests.cs",
+      "sha256": "9e68bd947f5c5bb95769ebf29139ce2ed73501a337015833e7cc0a4664f01858",
+      "diagnostics": 1
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/ReminderListSqlTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/ReminderListSqlTests.cs",
+      "sha256": "9e4777875ff4e66ce45dada7ff287383d0a9c4e696700f5672342deaf06e277a",
+      "diagnostics": 1
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/ReminderRequestJournalSqlTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/ReminderRequestJournalSqlTests.cs",
+      "sha256": "8eee2bf4a0d96b6860ea2bbd7b7d5b0143441b06a62a67f54d35c1fb2c39ed72",
+      "diagnostics": 2
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.Http.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.Http.cs",
+      "sha256": "c590d6a301d764a376b15963dc5d332e9d9ec7a3e13cd689bf7bc6b9e2ccc9d9",
+      "diagnostics": 4
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.List.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.List.cs",
+      "sha256": "ae03966f53a8bac31ee5f4f7f883b977aabe81824567c27abc1987aa0b64e26f",
+      "diagnostics": 12
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.ListHttp.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.ListHttp.cs",
+      "sha256": "6901fdb5104f3bea57bf1313b442ae38f1f08c8e399df163e15aaae1ffeab480",
+      "diagnostics": 5
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.cs",
+      "sha256": "fdcffc31230d735558e4f9b3b8d5a0a0becdaf11eb9abdaba00e25835c672fcd",
+      "diagnostics": 12
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigCreationTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/ReportConfigCreationTests.cs",
+      "sha256": "57bf35bdcacf14728615c0faca0ab4b4861a27d1fd123e058a98f8e6e2f02c07",
+      "diagnostics": 9
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.Update.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.Update.cs",
+      "sha256": "a09758eee8346d1bb0135ccaaa52e32ef867addd61417b1fac0eafe8e00aa01e",
+      "diagnostics": 9
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.cs",
+      "sha256": "5dd1c20e7e6b235048cfdc0dda1bdc9fc21d9796f6a98bd1543fbaf263c7e20f",
+      "diagnostics": 13
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigUpdateSqlTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/ReportConfigUpdateSqlTests.cs",
+      "sha256": "c71d4f8dee94fac3b2bd8d30ecafb021947406caf9670852df4f0b9b4a272b48",
+      "diagnostics": 11
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/ReportRepositoryTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/ReportRepositoryTests.cs",
+      "sha256": "d50e84fd76d636181ceed0ae64eaf19bddb9b5d272487dbb387deecc1fb2d8a5",
+      "diagnostics": 11
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+      "sha256": "82910e4fb611615f5551ae72b9ebb3f985c35cbb740e4ad7c96215bda59ddd18",
+      "diagnostics": 3
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressListSqlTests.Http.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressListSqlTests.Http.cs",
+      "sha256": "69611be8923302aad20ddbbc243a2b3e8d84306ec88d9f843022e7cec42d3ca6",
+      "diagnostics": 5
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressListSqlTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressListSqlTests.cs",
+      "sha256": "b60c8548aaf68d313fd72433966c41907d2e4c073fd243d4b198bdd16e7e7da6",
+      "diagnostics": 14
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressReadSqlTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressReadSqlTests.cs",
+      "sha256": "0e59015bbfaa07f0fdae2f156174eafefd6aa0dc1a5af6a4a0b5cb987a608861",
+      "diagnostics": 18
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs",
+      "sha256": "a96eea9e5ce2c1bda7aa8fdf699b2564898528a8bc838f0f67f84d9669882ffd",
+      "diagnostics": 4
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.RequestBinding.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.RequestBinding.cs",
+      "sha256": "48be3756deecd6a76fae101fba6795b763156a2a259d7de1d74accf7d698bd6a",
+      "diagnostics": 8
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.Storage.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.Storage.cs",
+      "sha256": "b83d3c2cd6064a041470c1d653ebec7b7b5900fefae65d5f2a9b058d98ea0c7b",
+      "diagnostics": 1
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+      "sha256": "886af25a710bb591b76236e5ea87b5b0419b164e8dc5574887c5c90f433b5281",
+      "diagnostics": 9
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/SourceChangeReceiptMigrationTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/SourceChangeReceiptMigrationTests.cs",
+      "sha256": "7782b0b4310b0628de2f64c6f438467c4343505b9def8524e8609205da8c276e",
+      "diagnostics": 2
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/StageHttpTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/StageHttpTests.cs",
+      "sha256": "fb1502b0c91e3494e55099874e947e7f97c478759697fd9d384c65da492a5433",
+      "diagnostics": 8
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/StageMigrationTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/StageMigrationTests.cs",
+      "sha256": "07d6f82052f2e4e291e32b6883466ddd8e1dc76e3d1dbf2db8ce5d24ec2ea013",
+      "diagnostics": 2
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/StageRepositoryTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/StageRepositoryTests.cs",
+      "sha256": "b972f11c9a8108675e94f299499c828b1be28e08b911a2ace8b4d478b0019b98",
+      "diagnostics": 15
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/SubmissionHistoryMigrationTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/SubmissionHistoryMigrationTests.cs",
+      "sha256": "55c4eee62d14d06a84fb75f1d49b9574bcbfaaf5ed8c6aac953f5b9939d9b436",
+      "diagnostics": 4
+    },
+    {
+      "original_path": "src/verification/tests/IP.Verification.Sql.Tests/UnlockGrantMigrationTests.cs",
+      "archive_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0004/analyzer-baseline/src/verification/tests/IP.Verification.Sql.Tests/UnlockGrantMigrationTests.cs",
+      "sha256": "23108e1df08a8abe23635a4d1ce23a8bb4a1365e65410741280ea6068a479677",
+      "diagnostics": 1
+    }
+  ]
+}
