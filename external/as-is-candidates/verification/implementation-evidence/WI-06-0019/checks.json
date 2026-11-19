@@ -1,0 +1,17 @@
+{
+  "command": "python3 external/as-is-candidates/verification/local-db/legacy-signature-group-probe.py",
+  "result": {
+    "status": "PASS",
+    "same_requirement_reuploads_retained": true,
+    "latest_submission_selected": true,
+    "delete_can_invalidate_current": true,
+    "prior_upload_content_reference_retained": true,
+    "sandbox_restored": true,
+    "http_acceptance": "NOT_RUN",
+    "physical_file_io": "NOT_RUN",
+    "live_database": "NOT_ACCESSED"
+  },
+  "build": "PASS",
+  "focused_guard_test": "PASS",
+  "initial_fixture_failure": "UK_SYS_B_FILE rejected reused storage path; corrected fixture to allocate distinct path per submission"
+}
