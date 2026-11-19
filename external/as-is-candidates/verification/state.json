@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 142,
+  "state_revision": 143,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T09:13:46.641813+00:00",
+  "updated_at": "2026-11-19T09:18:54.121905+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0014",
+    "active_round_id": "WI-06-0015",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "COMPLETE_MINIMAL_HISTORY_AND_SIGNATURE_SCHEMA",
       "target": "WI-06",
-      "description": "以FORM主從V2為候選，補齊最小歷史與核章證據schema，於隔離庫驗證帶資料升版/回退；現行重複資料待資料單位補正，現行庫唯讀。"
+      "description": "在FORM主從V2候選補RESULT不可變回報/撤回歷史與核章證據最小schema，隔離庫驗證帶資料升版/回退；另須將FORM serial寫入規則接至真實HTTP。現行庫維持唯讀。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2225,7 +2225,11 @@
           "external/as-is-candidates/verification/local-db/legacy-minimal-core-candidate-v2.sql",
           "external/as-is-candidates/verification/local-db/legacy-minimal-core-probe-v2.py",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0014/revision-field-review.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0014/checks.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0014/checks.json",
+          "external/as-is-candidates/verification/local-db/legacy-form-serial-write.sql",
+          "external/as-is-candidates/verification/local-db/legacy-form-serial-probe.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0015/form-serial-write.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0015/checks.json"
         ],
         "review_refs": []
       },
@@ -2258,7 +2262,8 @@
         "WI-06-0011",
         "WI-06-0012",
         "WI-06-0013",
-        "WI-06-0014"
+        "WI-06-0014",
+        "WI-06-0015"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -45652,8 +45657,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0014/checks.json",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "f89390d2d102a466f573d27a4dc15778e461c703",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/local-db/legacy-minimal-core-candidate-v2.sql",
@@ -45688,12 +45693,130 @@
           "sha256": "d27f88c6cd4d6aeb742f50928c998fd8343f06b1fc55609a10f6c3b933536bdc"
         }
       ]
+    },
+    {
+      "round_id": "WI-06-0015",
+      "kind": "LEGACY_FORM_SERIAL_WRITE_CONTRACT",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T09:18:54.121905+00:00",
+      "finished_at": "2026-11-19T09:18:54.121905+00:00",
+      "start_head": "f89390d2d102a466f573d27a4dc15778e461c703",
+      "work_outcome": "COMPLETED",
+      "summary": "依使用者補正，將既有FORM資料修改次數欄改作新API實際FORM更新時必遞增的業務欄；建立參數化同列原子UPDATE契約與隔離SQL探針，驗證兩次寫入各加1、過期rowversion拒絕、舊站漏增仍可偵測、無變更與上限不加1。正式HTTP接線尚未完成。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-01",
+          "WI-05",
+          "WI-06-0014"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0014/revision-field-review.md",
+          "external/as-is-candidates/verification/local-db/legacy-minimal-core-candidate-v2.sql"
+        ],
+        "allowed_actions": [
+          "FORM修改次數與並行控制寫入契約",
+          "固定隔離庫rollback-only合成SQL探針",
+          "相關文件與必要檢查"
+        ],
+        "blocked_actions": [
+          "現行資料庫寫入",
+          "把SQL探針當成正式HTTP接線驗收",
+          "直接推定舊站所有寫入會遞增serial"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "f89390d2d102a466f573d27a4dc15778e461c703"
+        },
+        {
+          "id": "specification-hashes",
+          "status": "PASS",
+          "scope": "12個既有規格輸入SHA-256相符；本輪使用者補正另列待回填正式規格"
+        },
+        {
+          "id": "form-serial-write-rollback-probe",
+          "status": "PASS",
+          "scope": "固定隔離v5庫兩次新式FORM更新各加1；stale及舊式漏增衝突拒絕；無變更與溢位拒絕；rollback後schema指紋不變"
+        },
+        {
+          "id": "normal-solution-build",
+          "status": "PASS",
+          "scope": "Verification.Sql.slnx --no-restore -m:1；0 warning/error"
+        },
+        {
+          "id": "focused-safety-test",
+          "status": "PASS",
+          "scope": "reference database guard單一測試；不代表候選SQL HTTP驗收"
+        },
+        {
+          "id": "current-http-form-writer",
+          "status": "NOT_RUN",
+          "scope": "目前HTTP仍連原型；尚未把所有FORM mutation接到此寫入契約"
+        },
+        {
+          "id": "production-database-write",
+          "status": "NOT_RUN",
+          "scope": "現行資料庫保持唯讀"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0015",
+        "expected_parent": "f89390d2d102a466f573d27a4dc15778e461c703",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/local-db/legacy-form-serial-write.sql",
+          "external/as-is-candidates/verification/local-db/legacy-form-serial-probe.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0015/form-serial-write.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0015/checks.json",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/local-db/legacy-form-serial-write.sql",
+        "external/as-is-candidates/verification/local-db/legacy-form-serial-probe.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0015/form-serial-write.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0015/checks.json",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "將所有新API FORM mutation接到既有serial加1與rowversion並行更新規則，驗HTTP與稽核/冪等",
+        "回報歷史、核章檔墓碑、稽核與冪等的舊表增強schema及帶資料升版/回退",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "去除v5原型FK與純ID Binding，接現行HTTP Repository"
+      ],
+      "next_action": "先在FORM主從V2候選上補RESULT不可變回報/撤回歷史及核章證據的最小schema；保留serial寫入契約待FORM HTTP接線。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-form-serial-write.sql",
+          "sha256": "692a1735775ebb4df599e01feff14951ac825909fdc14c1fa69c982b9954035d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-form-serial-probe.py",
+          "sha256": "f7ce1c705e8bab190948a88332f5d28d2dc344c8e1fe32845b936e9dbb8cae5b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0015/form-serial-write.md",
+          "sha256": "0c37517aa25f6f716e086fdec28e4b7139c61e69fec5b51d7b2233754c257ecf"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0015/checks.json",
+          "sha256": "d173c18f8c2fe4c2286bbb3c3e17c5e409aa12cfc0e5c34d325e5719211f60f3"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "2f2afadfe90ee7f35d915516e610c50e395490c5",
+    "sha": "f89390d2d102a466f573d27a4dc15778e461c703",
     "kind": "round",
-    "round_id": "WI-06-0013"
+    "round_id": "WI-06-0014"
   },
   "completion": {
     "goal_complete": false,
@@ -45852,6 +45975,17 @@
       "scope": "WI-06 FORM 主從與 WI-07 進度查詢",
       "evidence_ref": "external/as-is-candidates/verification/implementation-evidence/WI-06-0013/form-parent-schema.md",
       "implementation_status": "CANDIDATE_DDL_ROLLBACK_ONLY_HTTP_NOT_CONNECTED"
+    },
+    {
+      "id": "FORM-SERIAL-INCREMENT-20261119",
+      "source": "使用者本輪原文：舊程式不一定遞增是過去的事，你可以在本次修好",
+      "confirmed_texts": [
+        "新API實際修改FORM時遞增既有QA_OPENDATA_STAT_SERIAL_KEY"
+      ],
+      "scope": "WI-06 FORM設定/狀態寫入與後續HTTP接線",
+      "status": "EVIDENCE_CAPTURED_PENDING_SPEC_AND_HTTP_IMPLEMENTATION",
+      "evidence_ref": "external/as-is-candidates/verification/implementation-evidence/WI-06-0015/form-serial-write.md",
+      "implementation_status": "ROLLBACK_ONLY_SQL_CONTRACT_HTTP_NOT_CONNECTED"
     }
   ]
 }

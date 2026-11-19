@@ -1,0 +1,33 @@
+{
+  "schema_version": "verification.wi06-form-serial-write-checks.v1",
+  "captured_at_utc": "2026-11-19T09:17:53.017317+00:00",
+  "environment": "VerificationLegacyEnhanced fixed local SQL Server container; rollback-only candidate DDL and synthetic FORM rows",
+  "command": "python3 external/as-is-candidates/verification/local-db/legacy-form-serial-probe.py",
+  "exit_code": 0,
+  "sql_sha256": "692a1735775ebb4df599e01feff14951ac825909fdc14c1fa69c982b9954035d",
+  "probe_sha256": "f7ce1c705e8bab190948a88332f5d28d2dc344c8e1fe32845b936e9dbb8cae5b",
+  "base_v2_sha256": "d43a7ece354b1cbdaf6f56d4340083a87443fa51f5dacde716322ab1b5ec38ea",
+  "result": {
+    "status": "PASS",
+    "new_api_first_write_increments_serial": true,
+    "new_api_second_write_increments_serial": true,
+    "new_api_write_changes_rowversion": true,
+    "stale_version_rejected": true,
+    "old_writer_detected_even_without_serial_increment": true,
+    "no_op_does_not_increment": true,
+    "serial_overflow_rejected": true,
+    "sandbox_restored": true,
+    "live_database": "NOT_ACCESSED",
+    "http_api_acceptance": "NOT_RUN"
+  },
+  "other_checks": {
+    "specification_hashes": "PASS (12 inputs)",
+    "build": "PASS (Verification.Sql.slnx --no-restore -m:1; 0 warnings/errors)",
+    "focused_test": "PASS (reference database guard only)"
+  },
+  "limits": [
+    "SQL contract and rollback-only probe; current HTTP repository is not wired to legacy FORM writes",
+    "legacy writer still may fail to increment serial; ROW_VERSION detects its update",
+    "no live database write; no formal HTTP or migration acceptance"
+  ]
+}
