@@ -11,18 +11,24 @@ namespace IP.Verification.Api.Transport;
 
 internal static class BatchOperationJson
 {
+    public static string Format(BatchOperationView view) => new BatchOperationProjection().Format(view);
+    public static string Format(BatchOperationListPage page) => new BatchOperationProjection().Format(page);
+}
+
+internal sealed class BatchOperationProjection
+{
     private static readonly JsonFormatter Formatter = new(JsonFormatter.Settings.Default.WithFormatDefaultValues(true)
         .WithTypeRegistry(TypeRegistry.FromMessages(P.BatchRespondReportChecksMetadata.Descriptor,
             P.BatchRespondReportChecksResponse.Descriptor, Google.Rpc.ErrorInfo.Descriptor, Google.Rpc.LocalizedMessage.Descriptor)));
 
-    public static string Format(BatchOperationView view) => Formatter.Format(Project(view));
-    public static string Format(BatchOperationListPage page)
+    public string Format(BatchOperationView view) => Formatter.Format(Project(view));
+    public string Format(BatchOperationListPage page)
     {
         var response = new ListOperationsResponse { NextPageToken = page.NextPageToken };
         response.Operations.Add(page.Operations.Select(Project));
         return Formatter.Format(response);
     }
-    private static Operation Project(BatchOperationView view)
+    private Operation Project(BatchOperationView view)
     {
         var metadata = new P.BatchRespondReportChecksMetadata
         {
@@ -66,7 +72,7 @@ internal static class BatchOperationJson
         }
         return operation;
     }
-    private static Google.Rpc.Status ItemError(BatchItemFailure failure) => failure switch
+    private Google.Rpc.Status ItemError(BatchItemFailure failure) => failure switch
     {
         BatchItemFailure.InvalidRequest => Status(3, ApiErrors.InvalidRequest()),
         BatchItemFailure.Denied => Status(7, ApiErrors.PermissionDenied()),
@@ -83,14 +89,14 @@ internal static class BatchOperationJson
         BatchItemFailure.StorageRolledBack => Status(13, ApiErrors.BatchItemStorageRolledBack()),
         _ => throw new InvalidOperationException("Invalid batch item failure.")
     };
-    private static Google.Rpc.Status OperationError(BatchOperationFailureKind kind) => kind switch
+    private Google.Rpc.Status OperationError(BatchOperationFailureKind kind) => kind switch
     {
         BatchOperationFailureKind.Internal => Status(13, ApiErrors.BatchOperationFailed()),
         BatchOperationFailureKind.Unavailable => Status(14, ApiErrors.BatchOperationUnavailable()),
         BatchOperationFailureKind.CorruptJournal => Status(15, ApiErrors.BatchOperationCorrupt()),
         _ => throw new InvalidOperationException("Invalid batch operation failure.")
     };
-    private static Google.Rpc.Status Status(int canonicalCode, ApiErrorEnvelope envelope)
+    private Google.Rpc.Status Status(int canonicalCode, ApiErrorEnvelope envelope)
     {
         var error = envelope.Error;
         var info = error.Details.OfType<ErrorInfo>().Single();

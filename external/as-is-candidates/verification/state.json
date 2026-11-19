@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 180,
+  "state_revision": 181,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T11:31:54.259496+00:00",
+  "updated_at": "2026-11-19T11:34:22.451159+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0052",
+    "active_round_id": "WI-06-0053",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "COMPLETE_MINIMAL_HISTORY_AND_SIGNATURE_SCHEMA",
       "target": "WI-06",
-      "description": "修復Program與BatchOperationJson診斷，查明生成protobuf分析邊界；接續consolidated設定更新。"
+      "description": "接續consolidated FORM設定更新的稽核與serial規則；保留生成protobuf CSR003為未完成條件，不能以修改生成碼或壓制診斷結案。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2412,7 +2412,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0050/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0052/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0052/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0053/README.md"
         ],
         "review_refs": []
       },
@@ -2483,7 +2484,8 @@
         "WI-06-0049",
         "WI-06-0050",
         "WI-06-0051",
-        "WI-06-0052"
+        "WI-06-0052",
+        "WI-06-0053"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -50921,8 +50923,8 @@
           "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0052/sources.json",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "4d1e3d7dae598c68af1f767ab3f28d2fb8714efa",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -50993,9 +50995,155 @@
         "修復WI-06-0049擴大完整API掃描的既有CSR001/CSR003診斷；不得宣稱全專案analyzer通過"
       ],
       "next_action": "修復Program與BatchOperationJson診斷，查明生成protobuf分析邊界；接續consolidated設定更新。"
+    },
+    {
+      "round_id": "WI-06-0053",
+      "kind": "API_HOST_BATCH_ANALYZER_FIX",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T11:32:59.486688+00:00",
+      "finished_at": "2026-11-19T11:34:22.451159+00:00",
+      "start_head": "4d1e3d7dae598c68af1f767ab3f28d2fb8714efa",
+      "work_outcome": "COMPLETED",
+      "summary": "啟動與批次protobuf投影改具名instance邊界；正常建置與身分/批次API回歸通過，全API仍有生成描述符CSR診斷，保留政策查證。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0052"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0052/README.md"
+        ],
+        "allowed_actions": [
+          "既有API分析修復與替身回歸"
+        ],
+        "blocked_actions": [
+          "正式資料寫入",
+          "全API analyzer通過宣稱"
+        ]
+      },
+      "verification": [
+        {
+          "id": "prior-commit-spec-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "solution-build",
+          "status": "PASS"
+        },
+        {
+          "id": "host-batch-handwritten-csr",
+          "status": "PASS"
+        },
+        {
+          "id": "identity-and-batch-api-regression",
+          "status": "PASS"
+        },
+        {
+          "id": "full-api-csr-generated-constructor",
+          "status": "FAIL"
+        },
+        {
+          "id": "real-external-independent-acceptance",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "src/verification/src/IP.Verification.Api/Program.cs",
+        "src/verification/src/IP.Verification.Api/Transport/BatchOperationJson.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0053/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0053/api-analyzer.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0053/api-analyzers.targets",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0053/api-tests.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0053/build.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0053/generated-code-finding.json",
+        "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0053/BatchOperationJson.cs",
+        "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0053/Program.cs",
+        "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0053/sources.json",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0053",
+        "expected_parent": "4d1e3d7dae598c68af1f767ab3f28d2fb8714efa",
+        "allowed_paths": [
+          "src/verification/src/IP.Verification.Api/Program.cs",
+          "src/verification/src/IP.Verification.Api/Transport/BatchOperationJson.cs",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0053/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0053/api-analyzer.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0053/api-analyzers.targets",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0053/api-tests.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0053/build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0053/generated-code-finding.json",
+          "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0053/BatchOperationJson.cs",
+          "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0053/Program.cs",
+          "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0053/sources.json",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "artifact_hashes": [
+        {
+          "path": "src/verification/src/IP.Verification.Api/Program.cs",
+          "sha256": "4d99857612c2c97c3f92320945a0fc9e7fb74a594025f0a35aa72042f902e5a1"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/Transport/BatchOperationJson.cs",
+          "sha256": "64e2f81cba33c207effe589266bb7de3761d1048a3dc6b179c07a1f3136828da"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0053/README.md",
+          "sha256": "8f5c015f0f1044cd6b15cf93e72a19cae71bbd88407a35d8cfb060662766c1c9"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0053/api-analyzer.log",
+          "sha256": "def2c9d9b980fe54bd6a2a0849b36f4b5f4b10b66fb4aa39c99499ac305e23ee"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0053/api-analyzers.targets",
+          "sha256": "d0046082ce17dc14b2eff0b4c0a31fc87be36515ed165fe6b9b1a5d4a5628d53"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0053/api-tests.log",
+          "sha256": "be75a396d5d4f9e9e04f5bb83b550a18f242e450019ad6aa4fa927bb4a7b52a6"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0053/build.log",
+          "sha256": "d538ac5d17527d3503893b26678790bc7004f4d49a8ce18cd75a6b7488746002"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0053/generated-code-finding.json",
+          "sha256": "2df0275fe3c76757eb88dec5e00bd0e1051f4b2a542a86760882c6363b6b14be"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0053/BatchOperationJson.cs",
+          "sha256": "66bd58079e3be77288e40a436878ccf2d66ef8afae5739ca631e7bdc8e518be3"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0053/Program.cs",
+          "sha256": "aa8e33bfe8cc7818454d28c1bf06027caed291e301c563653e7939f8b6741601"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0053/sources.json",
+          "sha256": "97d1216f80cffdeeb31222069af746255b6466db6522d0967a4082e018342631"
+        }
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "將所有新API FORM mutation接到既有serial加1與rowversion並行更新規則，驗HTTP與稽核/冪等",
+        "回報歷史、核章檔墓碑、稽核與冪等的舊表增強schema及帶資料升版/回退",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "去除v5原型FK與純ID Binding，接現行HTTP Repository",
+        "RESULT_LOG append-only權限、舊清理影響及serial分配驗證",
+        "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容",
+        "修復WI-06-0049擴大完整API掃描的既有CSR001/CSR003診斷；不得宣稱全專案analyzer通過"
+      ],
+      "next_action": "接續consolidated FORM設定更新的稽核與serial規則；保留生成protobuf CSR003為未完成條件，不能以修改生成碼或壓制診斷結案。"
     }
   ],
-  "last_verified_commit": "3d87b282f678ce9b9140ffd7b5714a5db87e3c98",
+  "last_verified_commit": "4d1e3d7dae598c68af1f767ab3f28d2fb8714efa",
   "completion": {
     "goal_complete": false,
     "all_work_items_accepted": false,

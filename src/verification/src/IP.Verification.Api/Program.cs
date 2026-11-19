@@ -4,40 +4,50 @@ using IP.Verification.Api.Security;
 using IP.Verification.Api.External;
 using Microsoft.AspNetCore.Mvc;
 
-var builder = WebApplication.CreateBuilder(args);
-// Default request-start logs include the raw query string, which may contain rejected credentials.
-builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.Warning);
-builder.Services.AddVerificationIdentity();
-builder.Services.AddNotificationApiRoutes();
-builder.Services.AddVerificationPersistence();
-builder.Services.AddConfigurationLists();
-builder.Services.AddSchoolProgress();
-builder.Services.AddSummaryDownloads();
-builder.Services.AddSignatureUploads();
-builder.Services.AddUnlockGrants();
-builder.Services.AddReminders();
-builder.Services.AddBatchOperations();
-builder.Services.AddBatchExecution();
-builder.Services.AddInitialSchoolAssignments();
-builder.Services.AddSchoolApplicabilityChanges();
-builder.Services.AddControllers().ConfigureApiBehaviorOptions(options =>
+public partial class Program
 {
-    options.InvalidModelStateResponseFactory = _ => new BadRequestObjectResult(ApiErrors.InvalidRequest());
-});
-var app = builder.Build();
-app.UseMiddleware<ApiExceptionMiddleware>();
-app.UseStatusCodePages(async statusContext =>
-{
-    if (statusContext.HttpContext.Response.StatusCode == StatusCodes.Status404NotFound)
-    {
-        statusContext.HttpContext.Response.Headers.CacheControl = "no-store";
-        await statusContext.HttpContext.Response.WriteAsJsonAsync(ApiErrors.NotFound());
-    }
-});
-app.UseAuthentication();
-app.UseAuthorization();
-app.MapGet("/_health/live", () => Results.Ok(new { status = "alive" })).AllowAnonymous();
-app.MapControllers();
-app.Run();
+    public static void Main(string[] args) => new VerificationHost().Run(args);
+}
 
-public partial class Program { }
+internal sealed class VerificationHost
+{
+    public void Run(string[] args)
+    {
+        var builder = WebApplication.CreateBuilder(args);
+        // Default request-start logs include the raw query string, which may contain rejected credentials.
+        builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.Warning);
+        builder.Services.AddVerificationIdentity();
+        builder.Services.AddNotificationApiRoutes();
+        builder.Services.AddVerificationPersistence();
+        builder.Services.AddConfigurationLists();
+        builder.Services.AddSchoolProgress();
+        builder.Services.AddSummaryDownloads();
+        builder.Services.AddSignatureUploads();
+        builder.Services.AddUnlockGrants();
+        builder.Services.AddReminders();
+        builder.Services.AddBatchOperations();
+        builder.Services.AddBatchExecution();
+        builder.Services.AddInitialSchoolAssignments();
+        builder.Services.AddSchoolApplicabilityChanges();
+        builder.Services.AddControllers().ConfigureApiBehaviorOptions(ConfigureApiBehavior);
+        var app = builder.Build();
+        app.UseMiddleware<ApiExceptionMiddleware>();
+        app.UseStatusCodePages(HandleStatusCode);
+        app.UseAuthentication();
+        app.UseAuthorization();
+        app.MapGet("/_health/live", Health).AllowAnonymous();
+        app.MapControllers();
+        app.Run();
+    }
+
+    private void ConfigureApiBehavior(ApiBehaviorOptions options) =>
+        options.InvalidModelStateResponseFactory = InvalidModel;
+    private IActionResult InvalidModel(ActionContext context) => new BadRequestObjectResult(ApiErrors.InvalidRequest());
+    private IResult Health() => Results.Ok(new { status = "alive" });
+    private async Task HandleStatusCode(Microsoft.AspNetCore.Diagnostics.StatusCodeContext context)
+    {
+        if (context.HttpContext.Response.StatusCode != StatusCodes.Status404NotFound) return;
+        context.HttpContext.Response.Headers.CacheControl = "no-store";
+        await context.HttpContext.Response.WriteAsJsonAsync(ApiErrors.NotFound());
+    }
+}

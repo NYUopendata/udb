@@ -1,0 +1,12 @@
+[
+  {
+    "path": "src/verification/src/IP.Verification.Api/Program.cs",
+    "commit": "4d1e3d7dae598c68af1f767ab3f28d2fb8714efa",
+    "sha256": "aa8e33bfe8cc7818454d28c1bf06027caed291e301c563653e7939f8b6741601"
+  },
+  {
+    "path": "src/verification/src/IP.Verification.Api/Transport/BatchOperationJson.cs",
+    "commit": "4d1e3d7dae598c68af1f767ab3f28d2fb8714efa",
+    "sha256": "66bd58079e3be77288e40a436878ccf2d66ef8afae5739ca631e7bdc8e518be3"
+  }
+]

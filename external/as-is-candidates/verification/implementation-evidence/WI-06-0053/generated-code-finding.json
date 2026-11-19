@@ -1,0 +1,9 @@
+{
+  "research_source": "/home/cys/core/research/src/infrastructure/analyzer-roslyn/RoslynAnalyzerBase.cs",
+  "research_sha256": "b9219471d5d384979b423e4ab0d74e41c674ee854885414c99ffb5f3fecfbdb9",
+  "policy": "GeneratedCodeAnalysisFlags.Analyze | GeneratedCodeAnalysisFlags.ReportDiagnostics",
+  "generated_source": "src/verification/src/IP.Verification.Api/obj/Debug/net10.0/Transport/BatchOperation.cs",
+  "generated_sha256": "0cf959473a4f54e26db8f60a610e171c981ce1954ea25ca6a329807ec041122e",
+  "diagnostic": "CSR003.write.target on BatchOperationReflection static constructor",
+  "disposition": "OPEN; generated source and analyzer policy not changed; no suppression"
+}

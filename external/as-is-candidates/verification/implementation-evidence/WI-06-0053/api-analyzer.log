@@ -1,0 +1,9 @@
+/home/cys/core/projects/udb/src/verification/src/IP.Verification.Api/obj/Debug/net10.0/Transport/BatchOperation.cs(24,12): error CSR003: helper 'symbol:["IP.Verification.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null","M:IP.Verification.Api.Transport.Protobuf.BatchOperationReflection.#cctor"]' 的內部計算檢查未通過：CSR003.write.target [/home/cys/core/projects/udb/src/verification/src/IP.Verification.Api/IP.Verification.Api.csproj]
+
+Build FAILED.
+
+/home/cys/core/projects/udb/src/verification/src/IP.Verification.Api/obj/Debug/net10.0/Transport/BatchOperation.cs(24,12): error CSR003: helper 'symbol:["IP.Verification.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null","M:IP.Verification.Api.Transport.Protobuf.BatchOperationReflection.#cctor"]' 的內部計算檢查未通過：CSR003.write.target [/home/cys/core/projects/udb/src/verification/src/IP.Verification.Api/IP.Verification.Api.csproj]
+    0 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:07.60
