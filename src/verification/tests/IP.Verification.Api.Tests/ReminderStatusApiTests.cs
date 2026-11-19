@@ -30,6 +30,7 @@ public sealed class ReminderStatusApiTests
         Assert.Equal(School + "/reminders/" + ReminderId.ToString("N"), resource.GetProperty("name").GetString());
         Assert.Equal("UNKNOWN", resource.GetProperty("state").GetString());
         Assert.Equal("TIMEOUT", resource.GetProperty("attempts")[0].GetProperty("errorCode").GetString());
+        Assert.Equal("trace-unknown", resource.GetProperty("attempts")[0].GetProperty("providerTraceId").GetString());
         Assert.Equal("team@example.invalid", resource.GetProperty("recipientSnapshot").GetProperty("to").GetString());
         Assert.Equal(1, fixture.Repository.Reads);
     }
@@ -97,7 +98,8 @@ public sealed class ReminderStatusApiTests
             Reads++;
             return Task.FromResult<ReminderStatusFact?>(new(ReminderId, School, Guid.NewGuid(), "etag", 1,
                 "OUTSTANDING_CHECKS", 1, "QUEUED", Now, "{\"to\":\"team@example.invalid\"}", "{}",
-                [new(Guid.NewGuid(), 1, "UNKNOWN", Now.AddMinutes(1), Now.AddMinutes(2), null, "TIMEOUT", null)]));
+                [new(Guid.NewGuid(), 1, "UNKNOWN", Now.AddMinutes(1), Now.AddMinutes(2), null, "TIMEOUT", "<mail@example.invalid>",
+                    Guid.Parse("11111111-1111-4111-8111-111111111111"), "trace-unknown")]));
         }
     }
 

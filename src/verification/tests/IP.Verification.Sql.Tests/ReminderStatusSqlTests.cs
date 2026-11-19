@@ -25,8 +25,9 @@ public sealed class ReminderStatusSqlTests
                     VALUES(@id,@period,'s01',NEWID(),N'issuer',NEWID(),N'etag',1,
                     'OUTSTANDING_CHECKS',1,N'{}',N'{}','QUEUED',DATEADD(minute,-2,SYSUTCDATETIME()));
                 INSERT verification.ReminderAttempt(AttemptId,ReminderId,AttemptOrdinal,State,StartedAtUtc,
-                    FinishedAtUtc,ErrorCode)
-                    VALUES(NEWID(),@id,1,'UNKNOWN',DATEADD(minute,-1,SYSUTCDATETIME()),SYSUTCDATETIME(),'TIMEOUT');
+                    FinishedAtUtc,ErrorCode,ProviderReceiptId,ProviderRequestId,ProviderTraceId)
+                    VALUES(NEWID(),@id,1,'UNKNOWN',DATEADD(minute,-1,SYSUTCDATETIME()),SYSUTCDATETIME(),
+                        'TIMEOUT',REPLICATE(N'm',300),'11111111-1111-4111-8111-111111111111',N'trace-unknown');
                 """);
             var read = new SqlReminderStatusRepository(database);
             var school = $"verificationPeriods/{period}/schoolVerifications/s01";
@@ -35,6 +36,9 @@ public sealed class ReminderStatusSqlTests
             Assert.Equal("QUEUED", fact.IntentState);
             Assert.Equal("UNKNOWN", Assert.Single(fact.Attempts).State);
             Assert.Equal("TIMEOUT", fact.Attempts[0].ErrorCode);
+            Assert.Equal(300, fact.Attempts[0].ProviderReceiptId!.Length);
+            Assert.Equal(Guid.Parse("11111111-1111-4111-8111-111111111111"), fact.Attempts[0].ProviderRequestId);
+            Assert.Equal("trace-unknown", fact.Attempts[0].ProviderTraceId);
             Assert.Null(await read.ReadAsync($"verificationPeriods/{period}/schoolVerifications/s02", id, CancellationToken.None));
         }
         finally

@@ -14,7 +14,7 @@ public sealed class ReminderJournalMigrationTests
     {
         var db = Database(); await new SchemaMigrator(db).ApplyAsync();
         await using var c = await db.OpenAsync();
-        Assert.Equal(16, await Scalar(c, "SELECT MAX(Version) FROM verification.SchemaMigration"));
+        Assert.Equal(17, await Scalar(c, "SELECT MAX(Version) FROM verification.SchemaMigration"));
         var period = "reminder-" + Guid.NewGuid().ToString("N"); var reminder = Guid.NewGuid(); var attempt = Guid.NewGuid();
         await using var t = (SqlTransaction)await c.BeginTransactionAsync();
         try
@@ -56,7 +56,7 @@ public sealed class ReminderJournalMigrationTests
                     N'etag-1',1,'SKIPPED',0,'SKIPPED',SYSUTCDATETIME())
                 """, period, reminder);
             await Assert.ThrowsAsync<InvalidOperationException>(() => migrator.RevertEmptyAsync());
-            Assert.Equal(16, await Scalar(c, "SELECT MAX(Version) FROM verification.SchemaMigration"));
+            Assert.Equal(17, await Scalar(c, "SELECT MAX(Version) FROM verification.SchemaMigration"));
         }
         finally
         {

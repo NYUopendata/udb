@@ -50,4 +50,10 @@
 判讀輸出目前仍是純值物件，尚未接到 `ReminderDelivery` 的持久化或 `POST reminders` 的待辦入列路徑。待 Q07 的收件人、副本、節流及重試規則核定後，需先保存收件與內容快照和本地嘗試 ID，再由受控派送者呼叫 Notification；`Unknown` 的再次派送必須先以 Message-ID／紀錄對帳。此準備不代表 AC12 通過。
 
 來源基準：`../notification` 提交 `95085a688b8953e15cf186613f3b9ec73f418e48`；`core/design/mail-refactor/openapi.json` SHA-256 `ef6be182b07011fa63571daef1f8f6945527d505cd56eeef3c154069e7d7b2c1`、`Applications/Contract/Mail/V2/MailHttpResponse.cs` SHA-256 `1d455def596df363f667de5e046aa44d181d31fcfe50e38823bbb9d181f9e93c`。只讀查證，未修改相鄰專案。
+
+## 回執與追蹤欄位對齊（WI-15-0009）
+
+前向 SQL migration 017 將 `ReminderAttempt.ProviderReceiptId` 從 256 擴至 Notification v2 Message-ID 契約的 320 字元，並增加可空的 `ProviderRequestId`、`ProviderTraceId`。既有欄位及 migration 014 的雜湊不重寫；既有嘗試資料保留。`GET/LIST reminders` 的 attempt 項目新增同名的 requestId／traceId 欄位，未知派送若已有 Message-ID，也會提供它供人工對帳。這些值是追蹤資訊，不能據此推定到信或閱讀。
+
+此輪只補可保存與可查結構，沒有建立 `Queued` 意圖或派送嘗試的正式寫入流程。資料庫隔離案例使用合成嘗試列，驗證 300 字元 Message-ID 與 traceId 可讀回；不代表實際 Notification 呼叫。Q07 和 X05 的實際介接門檻仍在。
 - 之後需核對正式授權映射，接入已核定收件政策下的待辦請求與派送器；使用隔離 sink 驗證，再交由業務與 QA 驗收。

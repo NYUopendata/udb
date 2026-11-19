@@ -52,7 +52,7 @@ public sealed class SqlReminderStatusRepository(IsolatedSqlDatabase database) : 
         var attempts = new List<ReminderAttemptFact>();
         using (var query = new SqlCommand("""
             SELECT AttemptId,AttemptOrdinal,State,StartedAtUtc,FinishedAtUtc,AcceptedAtUtc,
-                ErrorCode,ProviderReceiptId
+                ErrorCode,ProviderReceiptId,ProviderRequestId,ProviderTraceId
             FROM verification.ReminderAttempt WITH(HOLDLOCK)
             WHERE ReminderId=@id ORDER BY AttemptOrdinal
             """, connection, transaction))
@@ -64,7 +64,9 @@ public sealed class SqlReminderStatusRepository(IsolatedSqlDatabase database) : 
                     rows.IsDBNull(4) ? null : Utc(rows.GetDateTime(4)),
                     rows.IsDBNull(5) ? null : Utc(rows.GetDateTime(5)),
                     rows.IsDBNull(6) ? null : rows.GetString(6),
-                    rows.IsDBNull(7) ? null : rows.GetString(7)));
+                    rows.IsDBNull(7) ? null : rows.GetString(7),
+                    rows.IsDBNull(8) ? null : rows.GetGuid(8),
+                    rows.IsDBNull(9) ? null : rows.GetString(9)));
         }
         return new(reminderId, school.Name, requestId, etag, revision, reason, outstanding,
             intent, created, recipient, content, attempts.AsReadOnly());

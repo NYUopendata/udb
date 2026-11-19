@@ -1,0 +1,59 @@
+{
+  "source_commit": "2bc329ed50e2df718f7814075af8000860216d30",
+  "items": [
+    {
+      "source": "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+      "snapshot": "BatchJournalMigrationTests.cs.before-v17.txt",
+      "sha256": "873c9f3b252623b3bbe778a5cd652a6d205052d1636eb4b111a6db1eee17e379",
+      "version_assertions": 1
+    },
+    {
+      "source": "src/verification/tests/IP.Verification.Sql.Tests/ConfigUpdateMigrationTests.cs",
+      "snapshot": "ConfigUpdateMigrationTests.cs.before-v17.txt",
+      "sha256": "d581629ecbac09da0358f6d439a93ff2cd25591f778a7d353ca358bbde44148d",
+      "version_assertions": 1
+    },
+    {
+      "source": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+      "snapshot": "PreUploadCheckCommandTests.SignatureSubmission.cs.before-v17.txt",
+      "sha256": "d4a1827d01683a21c6bfc0dc9ce07b04f70007fe0ea3295878a8f1a167a6f148",
+      "version_assertions": 1
+    },
+    {
+      "source": "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs",
+      "snapshot": "ProgressMigrationTests.cs.before-v17.txt",
+      "sha256": "302baf5d3c968a95f63b75c286422493cce093584523ee547d218f46c63c77b4",
+      "version_assertions": 1
+    },
+    {
+      "source": "src/verification/tests/IP.Verification.Sql.Tests/ReminderJournalMigrationTests.cs",
+      "snapshot": "ReminderJournalMigrationTests.cs.before-v17.txt",
+      "sha256": "caede90850138f732c1c1c0aa20bb8df182eeb3f7b4dc627f0d72b5e55a94131",
+      "version_assertions": 2
+    },
+    {
+      "source": "src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs",
+      "snapshot": "SchoolRosterMigrationTests.cs.before-v17.txt",
+      "sha256": "6f1edfbd6d988f72acdebea0db6f8a42a60bfc84716936f72980a491697b4131",
+      "version_assertions": 1
+    },
+    {
+      "source": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+      "snapshot": "SignatureUploadJournalTests.cs.before-v17.txt",
+      "sha256": "f5073d038af209339a355298adc2e47bb4c80166919d2307a11a5628a74dc803",
+      "version_assertions": 1
+    },
+    {
+      "source": "src/verification/tests/IP.Verification.Sql.Tests/SourceChangeReceiptMigrationTests.cs",
+      "snapshot": "SourceChangeReceiptMigrationTests.cs.before-v17.txt",
+      "sha256": "1fe5996cd9003a09141643836210b5c67ba5402cc4341d037541787968334519",
+      "version_assertions": 3
+    },
+    {
+      "source": "src/verification/tests/IP.Verification.Sql.Tests/SubmissionHistoryMigrationTests.cs",
+      "snapshot": "SubmissionHistoryMigrationTests.cs.before-v17.txt",
+      "sha256": "7cd827841fdd1ccfa84848914962c746a3cb70017abb2014788d3a2faa75cc5a",
+      "version_assertions": 1
+    }
+  ]
+}

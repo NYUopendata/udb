@@ -109,7 +109,8 @@ public sealed class RemindersController(ReminderRuntime runtime) : ControllerBas
 public sealed record ReminderListResponse(IReadOnlyList<ReminderResource> Reminders, string NextPageToken);
 
 public sealed record ReminderAttemptResource(string AttemptId, int AttemptOrdinal, string State,
-    string StartedTime, string? FinishedTime, string? AcceptedTime, string? ErrorCode, string? ProviderReceiptId);
+    string StartedTime, string? FinishedTime, string? AcceptedTime, string? ErrorCode,
+    string? ProviderReceiptId, string? ProviderRequestId, string? ProviderTraceId);
 
 public sealed record ReminderResource(string Name, string RequestId, string ProgressEtag,
     string RequirementRevision, string Reason, int OutstandingCheckCount, string State,
@@ -129,7 +130,7 @@ public sealed record ReminderResource(string Name, string RequestId, string Prog
         view.Attempts.Select(x => new ReminderAttemptResource(x.AttemptId.ToString("D"), x.Ordinal, x.State,
             StageTimestamp.Format(x.StartedAt), x.FinishedAt is { } finished ? StageTimestamp.Format(finished) : null,
             x.AcceptedAt is { } accepted ? StageTimestamp.Format(accepted) : null, x.ErrorCode,
-            x.ProviderReceiptId)).ToArray());
+            x.ProviderReceiptId, x.ProviderRequestId?.ToString("D"), x.ProviderTraceId)).ToArray());
 
     private static JsonElement? Snapshot(string? json)
     {

@@ -8,7 +8,7 @@ namespace IP.Verification.Sql.Tests;
 public sealed class SchoolRosterMigrationTests
 {
     private static IsolatedSqlDatabase Database() => new(Environment.GetEnvironmentVariable("VERIFICATION_SQL_CONNECTION") ?? "", Environment.GetEnvironmentVariable("VERIFICATION_SQL_MACHINE") ?? "");
-    private static async Task Ready(SqlConnection c) => Assert.Equal(16, await Scalar(c, "SELECT MAX(Version) FROM verification.SchemaMigration"));
+    private static async Task Ready(SqlConnection c) => Assert.Equal(17, await Scalar(c, "SELECT MAX(Version) FROM verification.SchemaMigration"));
 
     [Theory]
     [InlineData("none")]

@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-15-0009",
+  "recorded_at": "2026-11-19T01:16:25.191619+00:00",
+  "evidence_level": "ISOLATED_SQL_SCHEMA_AND_API_READ_PROJECTION_NOT_LIVE_DELIVERY",
+  "baseline_commit": "2bc329ed50e2df718f7814075af8000860216d30",
+  "provider_contract": {
+    "notification_commit": "95085a688b8953e15cf186613f3b9ec73f418e48",
+    "openapi_sha256": "ef6be182b07011fa63571daef1f8f6945527d505cd56eeef3c154069e7d7b2c1",
+    "message_id_max_characters": 320
+  },
+  "delivered": [
+    "前向 migration 017 將 ProviderReceiptId 擴至 320 字元並增 ProviderRequestId、ProviderTraceId；舊 migration 014 不改寫",
+    "GET/LIST reminder attempt 可讀回供應者 requestId、traceId 與 300 字元 Message-ID，未知派送仍維持 UNKNOWN",
+    "9 個版號斷言問題測試檔的完整原始碼與雜湊已保存，修改最高版本預期而未刪業務案例"
+  ],
+  "original_test_sources": {
+    "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-15-0009/manifest.json",
+    "sha256": "cca9e0de335996417126d4066bbd6a3086bb799cbb64af150e3e019a855ba503",
+    "files": 9,
+    "hardcoded_version_assertions": 12
+  },
+  "verification": {
+    "focused_sql": "PASS_3_OF_3",
+    "full_sql": "PASS_993_OF_993",
+    "general_suite": "PASS_1804_OF_1804",
+    "sql_solution_build": "PASS_0_WARNINGS_0_ERRORS",
+    "original_source_snapshot": "PASS_9_FILES_BYTE_EQUAL_GIT",
+    "formal_api_acceptance": "NOT_RUN",
+    "live_notification_delivery": "NOT_RUN",
+    "independent_review": "NOT_RUN"
+  },
+  "intermediate_failures": [
+    "第一次聚焦 SQL 執行因同批次 ADD 欄位與約束編譯而失敗；改由動態 SQL 延後約束編譯後 3/3 通過",
+    "第一次完整 SQL 執行發現最高 schema 版號斷言仍為 16；保存原始碼並更新至 17 後重跑 993/993 通過"
+  ],
+  "full_sql_log": {
+    "local_path": "/tmp/verification-wi15-0009-sql-full.log",
+    "sha256": "78f5d8341a4314f8aa9b1ee6285c3ae241fceec43caf84c039b99b67168e05c0"
+  },
+  "remaining_gates": [
+    "Q07 收件人、副本、節流與重試政策",
+    "Queued／Attempt 實際寫入、Notification 身分、隔離 sink 派送及失聯恢復",
+    "正式入口及獨立複核"
+  ],
+  "current_database_accessed": false,
+  "container_database_accessed": true,
+  "provider_send_called": false,
+  "push_performed": false
+}

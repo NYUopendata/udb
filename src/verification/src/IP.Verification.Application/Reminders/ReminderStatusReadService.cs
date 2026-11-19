@@ -56,8 +56,12 @@ public sealed class ReminderStatusReadService(ResourceAuthorizer authorizer, IRe
                 var attempt = fact.Attempts[i];
                 if (attempt.Ordinal != i + 1 || attempt.AttemptId == Guid.Empty
                     || attempt.StartedAt < fact.CreatedAt || attempt.State is not ("DISPATCHING" or "ACCEPTED" or "FAILED" or "UNKNOWN")
+                    || attempt.ProviderRequestId == Guid.Empty
+                    || attempt.ProviderReceiptId is { Length: > 320 }
+                    || attempt.ProviderTraceId is { Length: > 200 }
                     || i < fact.Attempts.Count - 1 && attempt.State is ("DISPATCHING" or "ACCEPTED")
-                    || attempt.State == "DISPATCHING" && (attempt.FinishedAt is not null || attempt.AcceptedAt is not null || attempt.ErrorCode is not null)
+                    || attempt.State == "DISPATCHING" && (attempt.FinishedAt is not null || attempt.AcceptedAt is not null || attempt.ErrorCode is not null
+                        || attempt.ProviderReceiptId is not null || attempt.ProviderRequestId is not null || attempt.ProviderTraceId is not null)
                     || attempt.State == "ACCEPTED" && (attempt.AcceptedAt is null || attempt.FinishedAt is null || attempt.ErrorCode is not null
                         || attempt.AcceptedAt < attempt.StartedAt || attempt.AcceptedAt > attempt.FinishedAt)
                     || attempt.State is ("FAILED" or "UNKNOWN") && (attempt.FinishedAt is null || attempt.AcceptedAt is not null || string.IsNullOrWhiteSpace(attempt.ErrorCode))

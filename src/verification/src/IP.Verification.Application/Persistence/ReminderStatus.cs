@@ -2,7 +2,8 @@ namespace IP.Verification.Application.Persistence;
 
 public sealed record ReminderAttemptFact(Guid AttemptId, int Ordinal, string State,
     DateTimeOffset StartedAt, DateTimeOffset? FinishedAt, DateTimeOffset? AcceptedAt,
-    string? ErrorCode, string? ProviderReceiptId);
+    string? ErrorCode, string? ProviderReceiptId,
+    Guid? ProviderRequestId = null, string? ProviderTraceId = null);
 
 public sealed record ReminderStatusFact(Guid ReminderId, string SchoolName, Guid RequestId,
     string ProgressETag, long RequirementRevision, string Reason, int OutstandingCheckCount,
