@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 148,
+  "state_revision": 149,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T09:30:30.761197+00:00",
+  "updated_at": "2026-11-19T09:32:40.105917+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0020",
+    "active_round_id": "WI-06-0021",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "COMPLETE_MINIMAL_HISTORY_AND_SIGNATURE_SCHEMA",
       "target": "WI-06",
-      "description": "實作可對帳的版本化隔離持久升版及保留資料回退政策，再將FORM完整HTTP交易接至舊表增強結構。"
+      "description": "新增.NET固定隔離庫連線/結構守衛，再將FORM設定與檢核核章完整交易接至持久舊表增強庫。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2249,7 +2249,10 @@
           "external/as-is-candidates/verification/local-db/legacy-consolidated-plan.json",
           "external/as-is-candidates/verification/local-db/legacy-consolidated-probe.py",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0020/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0020/checks.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0020/checks.json",
+          "external/as-is-candidates/verification/local-db/legacy-consolidated.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0021/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0021/checks.json"
         ],
         "review_refs": []
       },
@@ -2288,7 +2291,8 @@
         "WI-06-0017",
         "WI-06-0018",
         "WI-06-0019",
-        "WI-06-0020"
+        "WI-06-0020",
+        "WI-06-0021"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -46290,8 +46294,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0020/checks.json",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "1ae716ab8e72d8c9f6691c2c84fe9cef7f57de0b",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -46321,12 +46325,105 @@
         "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
       ],
       "next_action": "實作可對帳的版本化隔離持久升版及保留資料回退政策，再將FORM完整HTTP交易接至舊表增強結構。"
+    },
+    {
+      "round_id": "WI-06-0021",
+      "kind": "DURABLE_CONSOLIDATED_SANDBOX_VERSION_ONE",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T09:32:40.105917+00:00",
+      "finished_at": "2026-11-19T09:32:40.105917+00:00",
+      "start_head": "1ae716ab8e72d8c9f6691c2c84fe9cef7f57de0b",
+      "work_outcome": "COMPLETED",
+      "summary": "持久建立固定VerificationLegacyConsolidated版本1，31張表0FK；跨連線驗證、重跑辨識、漂移拒絕與v5保留通過。提交後不自動刪欄降版。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0020"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/local-db/legacy-consolidated-plan.json"
+        ],
+        "allowed_actions": [
+          "固定本地隔離庫持久建置與驗證"
+        ],
+        "blocked_actions": [
+          "現行庫寫入",
+          "正式部署或資料清除"
+        ]
+      },
+      "verification": [
+        {
+          "id": "prior-commit-spec-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "durable-apply-replay-drift",
+          "status": "PASS"
+        },
+        {
+          "id": "v5-preserved",
+          "status": "PASS"
+        },
+        {
+          "id": "build-focused-guard",
+          "status": "PASS"
+        },
+        {
+          "id": "http-real-data-restore",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/local-db/legacy-consolidated.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0021/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0021/checks.json",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0021",
+        "expected_parent": "1ae716ab8e72d8c9f6691c2c84fe9cef7f57de0b",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/local-db/legacy-consolidated.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0021/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0021/checks.json",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-consolidated.py",
+          "sha256": "c7310aa16995b4ab95a341f02504ea89ca9e2ba7f8315f77647a2fd54615f643"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0021/README.md",
+          "sha256": "2b11f7170186b636289102033a955874697048753e0b0ccdd561f7672f11e413"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0021/checks.json",
+          "sha256": "202748113277090bddba4cbd082e1699ece215d4d16d0a72d0b03d3f1dcc0412"
+        }
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "將所有新API FORM mutation接到既有serial加1與rowversion並行更新規則，驗HTTP與稽核/冪等",
+        "回報歷史、核章檔墓碑、稽核與冪等的舊表增強schema及帶資料升版/回退",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "去除v5原型FK與純ID Binding，接現行HTTP Repository",
+        "RESULT_LOG append-only權限、舊清理影響及serial分配驗證",
+        "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
+      ],
+      "next_action": "新增.NET固定隔離庫連線/結構守衛，再將FORM設定與檢核核章完整交易接至持久舊表增強庫。"
     }
   ],
   "last_verified_commit": {
-    "sha": "164bedc64a185af59889346aade021be2f2c42c8",
+    "sha": "1ae716ab8e72d8c9f6691c2c84fe9cef7f57de0b",
     "kind": "round",
-    "round_id": "WI-06-0019"
+    "round_id": "WI-06-0020"
   },
   "completion": {
     "goal_complete": false,

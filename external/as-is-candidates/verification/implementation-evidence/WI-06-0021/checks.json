@@ -1,0 +1,20 @@
+{
+  "verify": {
+    "status": "PASS",
+    "database": "VerificationLegacyConsolidated",
+    "version": 1,
+    "tables": 31,
+    "foreign_keys": 0,
+    "schema_sha256": "14886e80970afba37a1218dc8c2898e0b8c5740184108333fbd1a386d6f7764f",
+    "live_database": "NOT_ACCESSED",
+    "http_acceptance": "NOT_RUN"
+  },
+  "reapply": {
+    "status": "ALREADY_APPLIED",
+    "schema_sha256": "14886e80970afba37a1218dc8c2898e0b8c5740184108333fbd1a386d6f7764f"
+  },
+  "schema_drift_rejected": true,
+  "build": "PASS",
+  "focused_guard_test": "PASS",
+  "v5_preserved": "PASS"
+}
