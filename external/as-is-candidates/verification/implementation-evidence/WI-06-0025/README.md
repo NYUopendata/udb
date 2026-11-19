@@ -1,0 +1,7 @@
+# Close成功後外層故障的原子回復
+
+本輪新增單一業務失敗情境：先提交一筆Processing/serial1的合成FORM，再開新交易呼叫真實LegacyFormCloseWriter，確認取得serial2後執行SQL THROW 51099模擬後續處理失敗。結束交易後讀回原FORM，驗證仍為Processing、serial1、原rowversion、無Close時間，且沒有本次FORM_LOG。這排除只驗fixture全未提交所以消失的假象。
+
+SQL測試使用前輪服務帳號，不給測試歷史刪除權限；finally只清理本次精確FORM鍵。執行後查rollback-fixture殘留為0，隔離庫指紋通過。原測試未修改；本輪沒有增加參數窮舉。建置與聚焦SQL測試通過，獨立CSR/CTR範圍零診斷，範圍與log隨附。
+
+此情境驗證元件參與外層交易及SQL失敗回復；尚不是實際IdentityServer稽核/回執寫入故障，也不是HTTP重送、並行或中斷恢復驗收。FORM Close完整現代稽核與冪等仍待實作；WI-06保持PARTIAL，現行庫未寫入。

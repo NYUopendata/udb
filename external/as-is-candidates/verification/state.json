@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 152,
+  "state_revision": 153,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T09:40:12.030446+00:00",
+  "updated_at": "2026-11-19T09:42:25.811991+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0024",
+    "active_round_id": "WI-06-0025",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "COMPLETE_MINIMAL_HISTORY_AND_SIGNATURE_SCHEMA",
       "target": "WI-06",
-      "description": "補FORM Close的IdentityServer完整稽核與冪等持久化，再完成Repository及HTTP接線與故障回復。"
+      "description": "補FORM Close的IdentityServer完整稽核與冪等持久化，完成Repository及HTTP交易接線。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2268,7 +2268,11 @@
           "src/verification/tools/run_consolidated_sql_tests.py",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0024/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0024/analyzer.log",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0024/analyzer-scope.csproj"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0024/analyzer-scope.csproj",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCloseRollbackTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0025/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0025/analyzer.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0025/analyzer-scope.csproj"
         ],
         "review_refs": []
       },
@@ -2311,7 +2315,8 @@
         "WI-06-0021",
         "WI-06-0022",
         "WI-06-0023",
-        "WI-06-0024"
+        "WI-06-0024",
+        "WI-06-0025"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -46723,8 +46728,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0024/analyzer-scope.csproj",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "bb43c306a8bd871e45903ae60ec1c6b7f8ac65da",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -46762,12 +46767,115 @@
         "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
       ],
       "next_action": "補FORM Close的IdentityServer完整稽核與冪等持久化，再完成Repository及HTTP接線與故障回復。"
+    },
+    {
+      "round_id": "WI-06-0025",
+      "kind": "FORM_CLOSE_OUTER_FAILURE_ROLLBACK",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T09:42:25.811991+00:00",
+      "finished_at": "2026-11-19T09:42:25.811991+00:00",
+      "start_head": "bb43c306a8bd871e45903ae60ec1c6b7f8ac65da",
+      "work_outcome": "COMPLETED",
+      "summary": "已提交合成FORM上執行Close後注入SQL故障，驗原狀態/serial/rowversion保留且新LOG回滾；fixture清理及CSR/CTR通過。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0024"
+        ],
+        "evidence_refs": [
+          "src/verification/src/IP.Verification.Infrastructure/LegacyFormCloseWriter.cs"
+        ],
+        "allowed_actions": [
+          "固定隔離庫已提交合成fixture與故障回滾測試"
+        ],
+        "blocked_actions": [
+          "現行庫寫入",
+          "宣稱HTTP重送驗收"
+        ]
+      },
+      "verification": [
+        {
+          "id": "prior-commit-spec-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "solution-build",
+          "status": "PASS"
+        },
+        {
+          "id": "close-then-sql-failure-preserves-original",
+          "status": "PASS"
+        },
+        {
+          "id": "fixture-cleanup-and-schema",
+          "status": "PASS"
+        },
+        {
+          "id": "changed-scope-csr-ctr",
+          "status": "PASS"
+        },
+        {
+          "id": "actual-receipt-http",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCloseRollbackTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0025/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0025/analyzer.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0025/analyzer-scope.csproj",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0025",
+        "expected_parent": "bb43c306a8bd871e45903ae60ec1c6b7f8ac65da",
+        "allowed_paths": [
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCloseRollbackTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0025/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0025/analyzer.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0025/analyzer-scope.csproj",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "artifact_hashes": [
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCloseRollbackTests.cs",
+          "sha256": "67a0f91e5e418f4ce13d6ed4dde063b254c7c17849f5b5fecfdc840c4fd913fd"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0025/README.md",
+          "sha256": "b3a3d89b68be5cc05cfa3896745a602e11328474fa070bcfe1b6c4ce8693b643"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0025/analyzer.log",
+          "sha256": "4643dfc85a938e6e99d9499a44f30cd8eb9b2916bc69da46f7f7abf4491e615d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0025/analyzer-scope.csproj",
+          "sha256": "351aef932b4e6a970ddffc90f9b771a330bab827291f76fbcce42b73433906c1"
+        }
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "將所有新API FORM mutation接到既有serial加1與rowversion並行更新規則，驗HTTP與稽核/冪等",
+        "回報歷史、核章檔墓碑、稽核與冪等的舊表增強schema及帶資料升版/回退",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "去除v5原型FK與純ID Binding，接現行HTTP Repository",
+        "RESULT_LOG append-only權限、舊清理影響及serial分配驗證",
+        "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
+      ],
+      "next_action": "補FORM Close的IdentityServer完整稽核與冪等持久化，完成Repository及HTTP交易接線。"
     }
   ],
   "last_verified_commit": {
-    "sha": "843c2b5b06480a1fa9cb205cea35a9a25d82972d",
+    "sha": "bb43c306a8bd871e45903ae60ec1c6b7f8ac65da",
     "kind": "round",
-    "round_id": "WI-06-0023"
+    "round_id": "WI-06-0024"
   },
   "completion": {
     "goal_complete": false,
