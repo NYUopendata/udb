@@ -1,0 +1,6 @@
+{
+  "path": "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.Configuration.cs",
+  "commit": "265258df105230be85e447eb4bb1964930f0812d",
+  "sha256": "a29c4087e8a33da806cb979f5036d2f2bf6fa84b67bc783620f65945740fa8e3",
+  "classification": "Superseded unsupported-update expectation; original test was valid before feature implementation, not a bad-test pattern."
+}

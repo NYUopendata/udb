@@ -56,6 +56,8 @@ internal static class PersistenceRegistration
         services.TryAddScoped<IReportConfigUpdateRepository>(provider =>
         {
             var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
+            if (options.Mode == "LegacyConsolidatedSql") return new LegacyConsolidatedUpdateRepository(
+                new(options.ConnectionString, options.ExpectedMachine));
             return options.Mode != "IsolatedSql" ? new UnconfiguredReportConfigUpdateRepository()
                 : new SqlReportConfigUpdateRepository(new(options.ConnectionString, options.ExpectedMachine));
         });

@@ -22,7 +22,7 @@ def main():
         +';Encrypt=True;TrustServerCertificate=True;Connect Timeout=5')
     run='WI06_RUN_'+uuid.uuid4().hex
     catalog=uuid.uuid4().hex[:12]
-    guard_periods={name:uuid.uuid4().hex[:12] for name in ("CLOSED","EXPIRED","MISSING","RACE","MIXED","HTTP_CREATE","HTTP_REVOKED","HTTP_FAULT","DI_READ","DI_DISABLED","DI_CREATE","DI_DUPLICATE","HTTP_EXPIRED")}
+    guard_periods={name:uuid.uuid4().hex[:12] for name in ("CLOSED","EXPIRED","MISSING","RACE","MIXED","HTTP_CREATE","HTTP_REVOKED","HTTP_FAULT","DI_READ","DI_DISABLED","DI_CREATE","DI_DUPLICATE","HTTP_EXPIRED","UPDATE_NOOP","UPDATE_RACE","UPDATE_FAULT","UPDATE_BINDING")}
     creation_report=uuid.uuid4().hex[:12]
     http_report=uuid.uuid4().hex[:12]
     concurrent_report=uuid.uuid4().hex[:12]
@@ -61,7 +61,7 @@ def main():
                 if name!='MISSING':
                     cursor.execute("INSERT dbo.QA_OPENDATA_STAT_AUDIT_STAGE_WINDOW(PERIOD_KEY,SECTION,OPEN_AT_UTC,CLOSE_AT_UTC,CLOSED_AT_UTC) VALUES(%s,N'First',DATEADD(day,-2,SYSUTCDATETIME()),DATEADD(day,%s,SYSUTCDATETIME()),CASE WHEN %s=1 THEN DATEADD(hour,-1,SYSUTCDATETIME()) END)",(key,-1 if name.endswith('EXPIRED') else 1,1 if name=='CLOSED' else 0))
             # Identifier and literal are generated here from UUID hex, never external input.
-            cursor.execute(f"CREATE TRIGGER dbo.[{fault_name}] ON dbo.QA_OPENDATA_STAT_AUDIT_FORM_LOG AFTER INSERT AS BEGIN IF EXISTS(SELECT 1 FROM inserted WHERE CLOSE_REASON=N'{fault_name}' OR (TRX_MODE=N'Add' AND RESOURCE_ID=N'{fault_resource}')) BEGIN ;THROW 51036,'wi06-sensitive-fault',1; END; END;")
+            cursor.execute(f"CREATE TRIGGER dbo.[{fault_name}] ON dbo.QA_OPENDATA_STAT_AUDIT_FORM_LOG AFTER INSERT AS BEGIN IF EXISTS(SELECT 1 FROM inserted WHERE CLOSE_REASON=N'{fault_name}' OR (TRX_MODE=N'Add' AND RESOURCE_ID=N'{fault_resource}') OR (TRX_MODE=N'Update' AND CLOSE_REASON IS NULL AND PERIOD_KEY=N'{guard_periods['UPDATE_FAULT']}')) BEGIN ;THROW 51036,'wi06-sensitive-fault',1; END; END;")
             setup.commit()
             catalog_created=True
         return subprocess.run(['dotnet','test','src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj',

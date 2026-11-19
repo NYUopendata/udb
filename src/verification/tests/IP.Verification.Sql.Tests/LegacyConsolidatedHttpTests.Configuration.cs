@@ -33,21 +33,6 @@ public sealed partial class LegacyConsolidatedHttpTests
         Assert.IsType<LegacyConsolidatedConfigurationCatalog>(catalog);
     }
 
-    [Fact]
-    public async Task Unsupported_update_in_consolidated_mode_returns_unavailable_without_changing_form()
-    {
-        var fixture = await SeedConfigured("DI_DISABLED");
-        var before = await fixture.Repository.ReadAsync(fixture.Name) ?? throw new InvalidOperationException("Fixture missing.");
-        await using var host = new Host(new Grants(fixture.Name, allowUpdate: true), fixture.Repository, fixture.User, configured: true);
-        using var client = host.CreateClient();
-        client.DefaultRequestHeaders.Authorization = new("Bearer", host.Token());
-        using var response = await client.PatchAsJsonAsync("/v1/" + fixture.Name + "?updateMask=displayOrder",
-            new { etag = before.ETag, displayOrder = 99 });
-        var after = await fixture.Repository.ReadAsync(fixture.Name);
-        Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
-        Assert.Equal(before, after);
-    }
-
     private async Task<ConfiguredFixture> SeedConfigured(string scenario)
     {
         var database = new LegacyConsolidatedSqlDatabase(CreationVariable("VERIFICATION_CONSOLIDATED_CONNECTION"), CreationVariable("VERIFICATION_SQL_MACHINE"));
