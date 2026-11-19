@@ -7,7 +7,7 @@ using Microsoft.Data.SqlClient;
 
 namespace IP.Verification.Infrastructure;
 
-// Deliberately absent from API registration until historical read roles and retention are approved.
+// Read roles and retention are approved; the API layer enforces current scoped authorization.
 public sealed class SqlSignatureSubmissionHistoryRepository : ISignatureSubmissionHistoryRepository
 {
     private readonly IsolatedSqlDatabase database;

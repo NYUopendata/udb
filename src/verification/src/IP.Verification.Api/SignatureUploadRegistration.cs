@@ -11,7 +11,7 @@ public sealed record SignatureUploadRuntime(SignatureUploadService? Service, Tim
 public sealed record SignatureAttachmentDeletionRuntime(SqlSignatureAttachmentDeletionRepository? Repository,
     TimeSpan OperationTimeout);
 public sealed record SignatureHistoryRuntime(SqlSignatureSubmissionHistoryRepository? Repository,
-    TimeSpan OperationTimeout);
+    TimeSpan OperationTimeout, SignatureHistoryListService? ListService = null);
 internal static class SignatureUploadRegistration
 {
     public static IServiceCollection AddSignatureUploads(this IServiceCollection services)
@@ -50,8 +50,17 @@ internal static class SignatureUploadRegistration
             if (storage.Mode == "Unconfigured") return new(null, TimeSpan.Zero);
             var sql = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
             var timeout = TimeSpan.FromSeconds(storage.DependencyTimeoutSeconds);
-            return new(new(new IsolatedSqlDatabase(sql.ConnectionString, sql.ExpectedMachine),
-                provider.GetRequiredService<ISignatureFileStore>(), timeout), timeout);
+            var repository = new SqlSignatureSubmissionHistoryRepository(
+                new IsolatedSqlDatabase(sql.ConnectionString, sql.ExpectedMachine),
+                provider.GetRequiredService<ISignatureFileStore>(), timeout);
+            var pagination = provider.GetRequiredService<IOptions<ConfigurationListOptions>>().Value;
+            SignatureHistoryListService? list = pagination.Mode == "Unconfigured" ? null : new(
+                provider.GetRequiredService<ResourceAuthorizer>(), repository,
+                new AesPageTokenCodec(Convert.FromBase64String(pagination.TokenKeyBase64)),
+                new(pagination.DefaultPageSize, pagination.MaximumPageSize,
+                    TimeSpan.FromSeconds(pagination.TokenLifetimeSeconds)),
+                provider.GetRequiredService<TimeProvider>());
+            return new(repository, timeout, list);
         });
         services.AddHostedService<SignatureAttachmentCleanupWorker>();
         return services;

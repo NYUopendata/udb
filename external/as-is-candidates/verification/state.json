@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 118,
+  "state_revision": 119,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T05:01:57.294675+00:00",
+  "updated_at": "2026-11-19T05:15:00.855606+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1150,14 +1150,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-11-0022",
+    "active_round_id": "WI-11-0023",
     "active_work_item_id": "WI-11",
     "next_work_item_id": "WI-11",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "IMPLEMENT_SIGNATURE_HISTORY_DISCOVERY_HTTP",
+      "kind": "REVIEW_WI11_FORMAL_GATES_AND_NEXT_API_ITEM",
       "target": "WI-11",
-      "description": "續 WI-11：接公開歷史提交清單與單筆 metadata，讓已授權使用者取得附件識別並依相同讀權下載；先核對內部 cursor 與授權邊界。"
+      "description": "檢視 WI-11 已交付 API 對正式儲存 X05 與身分來源的接合缺口；若仍需外部證據，轉向 WI-12～WI-20 不依賴該證據的 API 與驗收準備成果。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2400,7 +2400,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0019.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0020.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0021/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-11-0022/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0022/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0023/README.md"
         ],
         "review_refs": []
       },
@@ -2437,7 +2438,8 @@
         "WI-11-0019",
         "WI-11-0020",
         "WI-11-0021",
-        "WI-11-0022"
+        "WI-11-0022",
+        "WI-11-0023"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -42027,8 +42029,8 @@
           "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0022/SignatureAttachmentReadHttp.before-ctr-revocation.cs.txt",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "da56f2cd7be437698481a098087aca177d3b1287",
+        "reconciliation_status": "MATCHED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
@@ -42144,12 +42146,180 @@
           "sha256": "74b3203c8ebacd6936bfa37d239c8fa77f558be846fc6af99e297069fbc3dd4f"
         }
       ]
+    },
+    {
+      "round_id": "WI-11-0023",
+      "kind": "SIGNATURE_HISTORY_DISCOVERY_HTTP",
+      "work_item_id": "WI-11",
+      "started_at": "2026-11-19T05:15:00.855606+00:00",
+      "finished_at": "2026-11-19T05:15:00.855606+00:00",
+      "start_head": "da56f2cd7be437698481a098087aca177d3b1287",
+      "work_outcome": "COMPLETED",
+      "summary": "公開核章提交歷史清單與單筆 metadata，提供授權附件識別與保護式分頁；修正新清單服務的 CSR 邊界並保留原碼。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-09",
+          "WI-10",
+          "WI-11"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0022/README.md"
+        ],
+        "allowed_actions": [
+          "隔離 SQL 歷史清單及單筆讀取",
+          "同角色精確校期的 API 授權與分頁"
+        ],
+        "blocked_actions": [
+          "正式資料庫寫入",
+          "宣稱正式 IdentityServer 或正式儲存已驗收"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "da56f2cd7be437698481a098087aca177d3b1287"
+        },
+        {
+          "id": "specification-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "isolated-sql-history-http-scenarios",
+          "status": "PASS"
+        },
+        {
+          "id": "related-upload-and-attachment-regression",
+          "status": "PASS"
+        },
+        {
+          "id": "product-build",
+          "status": "PASS"
+        },
+        {
+          "id": "new-test-ctr-diagnostics",
+          "status": "PASS",
+          "scope": "NEW_TEST_FILE_ONLY"
+        },
+        {
+          "id": "new-source-csr-diagnostics",
+          "status": "PASS",
+          "scope": "NEW_SOURCE_AFTER_REFACTOR"
+        },
+        {
+          "id": "whole-project-csr-rebuild",
+          "status": "FAIL",
+          "reason": "PRE_EXISTING_DIAGNOSTICS"
+        },
+        {
+          "id": "document-links",
+          "status": "PASS"
+        },
+        {
+          "id": "formal-identity-and-storage",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "formal-business-acceptance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-11-0023",
+        "expected_parent": "da56f2cd7be437698481a098087aca177d3b1287",
+        "allowed_paths": [
+          "src/verification/contracts/signature-attachment-read-http.md",
+          "src/verification/src/IP.Verification.Application/SignatureHistoryListService.cs",
+          "src/verification/src/IP.Verification.Api/Controllers/SignatureSubmissionsController.cs",
+          "src/verification/src/IP.Verification.Api/SignatureUploadRegistration.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionHistoryRepository.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentReadHttp.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureHistoryHttp.cs",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0023/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0023/verification-logs.tar.gz",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0023/SignatureHistoryListService.before-csr.cs.txt",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "src/verification/contracts/signature-attachment-read-http.md",
+        "src/verification/src/IP.Verification.Application/SignatureHistoryListService.cs",
+        "src/verification/src/IP.Verification.Api/Controllers/SignatureSubmissionsController.cs",
+        "src/verification/src/IP.Verification.Api/SignatureUploadRegistration.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionHistoryRepository.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentReadHttp.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureHistoryHttp.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-11-0023/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-11-0023/verification-logs.tar.gz",
+        "external/as-is-candidates/verification/implementation-evidence/WI-11-0023/SignatureHistoryListService.before-csr.cs.txt",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "核章歷史檔讀權與保留已裁定；測試以關鍵業務情境為主，不以數量評品質。",
+      "work_finished_at": "2026-11-19T05:15:00.855606+00:00",
+      "remaining_work": [
+        "WI-11 正式 IdentityServer 權限來源與正式同等儲存",
+        "實際容量／備援、網路與程序中斷恢復驗證",
+        "完整業務驗收及獨立複核"
+      ],
+      "next_action": "檢視 WI-11 已交付 API 對正式儲存 X05 與身分來源的接合缺口；若仍需外部證據，轉向 WI-12～WI-20 不依賴該證據的 API 與驗收準備成果。",
+      "artifact_hashes": [
+        {
+          "path": "src/verification/contracts/signature-attachment-read-http.md",
+          "sha256": "7b92363f4f6909536a560ab47d8ba60242a1c0bc18d19602ce4cfedea2e60be6"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/SignatureHistoryListService.cs",
+          "sha256": "77b8460821807369307ff80ce7cde86168b84aa36f1fbea4a3e561e0668e663e"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/Controllers/SignatureSubmissionsController.cs",
+          "sha256": "0cf7e3fe2d48b6fcc8a317a48e8bce3c01b620536325503b802de0ea3b9274aa"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/SignatureUploadRegistration.cs",
+          "sha256": "39b2cef81a3eb07bec52f6b4c6a82eeabb99215d0f1c3c095cdf6d7dd4199c44"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionHistoryRepository.cs",
+          "sha256": "9d5b7375458c7811686d27485aed03e30453ccc8dfd6b93cac65c3eaf57323dd"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentReadHttp.cs",
+          "sha256": "1bd9582e35eb80dc6b86718add5e281a9a0cb8e70460dcb0d9c216866fccaa63"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureHistoryHttp.cs",
+          "sha256": "657e4ec6d841a7a82412e1e8b99cf5ffeef7c5f30c616d1ad82ce1e348e79c4b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-11-0023/README.md",
+          "sha256": "a362a9cd0625254d5858895dd6d8e66a551e6bcb046d7077d5a730edb48f718a"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-11-0023/verification-logs.tar.gz",
+          "sha256": "af5310010bacaef3e575261f57b0edef7b85b26bb31cfc15ec5c5f8c37a02342"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-11-0023/SignatureHistoryListService.before-csr.cs.txt",
+          "sha256": "9d6eb02f1d6088ff49358497e11d6a6a476fa3b85fe484693a764b4c541b779c"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "b589207c0ba5836dea37d303da6f86726fe4a4d2",
+    "sha": "da56f2cd7be437698481a098087aca177d3b1287",
     "kind": "round",
-    "round_id": "WI-11-0021"
+    "round_id": "WI-11-0022"
   },
   "completion": {
     "goal_complete": false,

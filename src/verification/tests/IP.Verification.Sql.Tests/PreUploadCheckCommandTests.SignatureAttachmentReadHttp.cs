@@ -112,13 +112,19 @@ public sealed partial class PreUploadCheckCommandTests
             + "/attachments/" + attachment.ToString("N");
 
     private static HistoryHttpHost SignatureReadHttpHost(UploadAppFixture u, SignatureReadHttpAccess access,
-        ISignatureFileStore? store = null)
+        ISignatureFileStore? store = null, bool enableLists = false)
         => new(u.F, new CommandAccess(u.F.Name), configure: builder =>
         {
             builder.ConfigureAppConfiguration((_, configuration) => configuration.AddInMemoryCollection(new Dictionary<string, string?>
             {
                 ["VerificationSignatures:Mode"] = "IsolatedLocal", ["VerificationSignatures:RootPath"] = u.Root,
-                ["VerificationSignatures:DependencyTimeoutSeconds"] = 5.ToString(CultureInfo.InvariantCulture)
+                ["VerificationSignatures:DependencyTimeoutSeconds"] = 5.ToString(CultureInfo.InvariantCulture),
+                ["VerificationLists:Mode"] = enableLists ? "Enabled" : "Unconfigured",
+                ["VerificationLists:DefaultPageSize"] = enableLists ? "1" : null,
+                ["VerificationLists:MaximumPageSize"] = enableLists ? "10" : null,
+                ["VerificationLists:TokenLifetimeSeconds"] = enableLists ? "300" : null,
+                ["VerificationLists:TokenKeyBase64"] = enableLists
+                    ? Convert.ToBase64String(Enumerable.Repeat((byte)17, 32).ToArray()) : null
             }));
             builder.ConfigureServices(services =>
             {
