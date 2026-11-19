@@ -58,7 +58,7 @@ public sealed class NotificationV2PreviewClient(IHttpClientFactory clients,
                     universityName = request.UniversityName,
                     deadline = request.Deadline,
                     signatureUploaded = request.SignatureUploaded,
-                    reports = request.Reports.Select(report => new { code = report.Code, name = report.Name }).ToArray()
+                    reports = request.Reports.Select(ProjectReport).ToArray()
                 }
             });
         }
@@ -89,6 +89,8 @@ public sealed class NotificationV2PreviewClient(IHttpClientFactory clients,
         catch (Exception error) when (error is HttpRequestException or IOException or OperationCanceledException)
         { return new(NotificationReminderPreviewStatus.Unavailable); }
     }
+
+    private object ProjectReport(NotificationReminderReport report) => new { code = report.Code, name = report.Name };
 
     private static NotificationReminderPreviewResult Parse(string content)
     {

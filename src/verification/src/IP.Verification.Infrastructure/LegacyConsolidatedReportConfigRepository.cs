@@ -46,6 +46,14 @@ public sealed class LegacyConsolidatedReportConfigRepository : IReportConfigRepo
         if (binding is null) return new(ConfigCloseStatus.NotFound);
         await using var connection = await database.OpenAsync(cancellationToken);
         await using var transaction = (SqlTransaction)await connection.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken);
+        // Match Create's lock order before touching FORM or its receipt/audit history.
+        // Otherwise Create can hold a LOG range while Close holds FORM and needs to append LOG.
+        using (var gate = new SqlCommand("SELECT PERIOD_KEY FROM dbo.SYS_B_PERIOD WITH(UPDLOCK,HOLDLOCK) WHERE PERIOD_KEY=@period", connection, transaction))
+        {
+            gate.Parameters.Add("@period", SqlDbType.VarChar, 12).Value = period;
+            if (await gate.ExecuteScalarAsync(cancellationToken) is not string actual || actual != period)
+                return new(ConfigCloseStatus.NotFound);
+        }
         using (var stage = new SqlCommand("SELECT SECTION FROM dbo.QA_OPENDATA_STAT_AUDIT_STAGE_WINDOW WHERE PERIOD_KEY=@period AND SECTION=@section", connection, transaction))
         {
             stage.Parameters.Add("@period", SqlDbType.VarChar, 12).Value = period;

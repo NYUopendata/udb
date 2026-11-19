@@ -1,0 +1,18 @@
+{
+  "source_commit": "de388f0f5be5ddfea8192ccec0be9bca110aab8e",
+  "sources": [
+    {
+      "path": "src/verification/src/IP.Verification.Api/Security/IdentityRegistration.cs",
+      "sha256": "48128dec0245a3d36ea4cca610750d408be33e64b0fe67c4481865292b0b1d19"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/External/NotificationApiRoutes.cs",
+      "sha256": "0c9f06ddf813c8fb01d973c8bddb585a4896aae3d05f593455b9f9e087c4d713"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Api/External/NotificationV2PreviewClient.cs",
+      "sha256": "dc75be7de194540b923e7b3642d87c869f971cd1ffffdc02afb8eaf931423ee9"
+    }
+  ],
+  "diagnostics": "WI-06-0049/api-analyzer.log; CSR001 inline callbacks write.target"
+}

@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 178,
+  "state_revision": 179,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T11:20:06.135456+00:00",
+  "updated_at": "2026-11-19T11:28:50.481859+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0050",
+    "active_round_id": "WI-06-0051",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "COMPLETE_MINIMAL_HISTORY_AND_SIGNATURE_SCHEMA",
       "target": "WI-06",
-      "description": "修復WI-06-0049完整API掃描的既有CSR001/CSR003診斷，保留來源與等價驗證；再續接未完成的consolidated repository。"
+      "description": "修復剩餘控制器CSR診斷並保留原始碼及等價驗證，再接consolidated FORM設定更新；跨期併發鎖定另需代表情境驗證。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2410,7 +2410,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0047/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0048/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0050/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0050/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/README.md"
         ],
         "review_refs": []
       },
@@ -2479,7 +2480,8 @@
         "WI-06-0047",
         "WI-06-0048",
         "WI-06-0049",
-        "WI-06-0050"
+        "WI-06-0050",
+        "WI-06-0051"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -50560,8 +50562,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0050/sql.log",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "de388f0f5be5ddfea8192ccec0be9bca110aab8e",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -50608,9 +50610,222 @@
         "修復WI-06-0049擴大完整API掃描的既有CSR001/CSR003診斷；不得宣稱全專案analyzer通過"
       ],
       "next_action": "修復WI-06-0049完整API掃描的既有CSR001/CSR003診斷，保留來源與等價驗證；再續接未完成的consolidated repository。"
+    },
+    {
+      "round_id": "WI-06-0051",
+      "kind": "API_IDENTITY_NOTIFICATION_ANALYZER_FIX",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T11:22:11.680631+00:00",
+      "finished_at": "2026-11-19T11:28:50.481859+00:00",
+      "start_head": "de388f0f5be5ddfea8192ccec0be9bca110aab8e",
+      "work_outcome": "COMPLETED",
+      "summary": "修復Identity/Notification具名callback邊界；回歸發現Create LOG→FORM與Close FORM→LOG死結，Close採相同期程鎖順序後原案例通過。完整API仍有其他既有診斷。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0047",
+          "WI-06-0049",
+          "WI-06-0050"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0049/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0050/README.md"
+        ],
+        "allowed_actions": [
+          "修復既有API analyzer與隔離SQL交易回歸"
+        ],
+        "blocked_actions": [
+          "正式資料寫入",
+          "正式外部服務及獨立驗收宣稱"
+        ]
+      },
+      "verification": [
+        {
+          "id": "prior-commit-spec-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "solution-build",
+          "status": "PASS"
+        },
+        {
+          "id": "identity-notification-business-regression",
+          "status": "PASS"
+        },
+        {
+          "id": "mixed-create-close-before-fix",
+          "status": "FAIL"
+        },
+        {
+          "id": "mixed-create-close-after-fix",
+          "status": "PASS"
+        },
+        {
+          "id": "consolidated-regression-cleanup-schema",
+          "status": "PASS"
+        },
+        {
+          "id": "sql-scope-csr-ctr",
+          "status": "PASS"
+        },
+        {
+          "id": "identity-notification-csr-diagnostics-cleared",
+          "status": "PASS"
+        },
+        {
+          "id": "full-api-csr",
+          "status": "FAIL"
+        },
+        {
+          "id": "real-identity-independent-acceptance",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "src/verification/src/IP.Verification.Api/Security/IdentityRegistration.cs",
+        "src/verification/src/IP.Verification.Api/Security/IdentityCallbacks.cs",
+        "src/verification/src/IP.Verification.Api/External/NotificationApiRoutes.cs",
+        "src/verification/src/IP.Verification.Api/External/NotificationV2PreviewClient.cs",
+        "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedReportConfigRepository.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/api-analyzer.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/api-analyzers.targets",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/build.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/deadlock.xml",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/identity-notification-tests.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/mixed-deadlock-failure.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/sql-analyzer-scope.csproj",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/sql-analyzer.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/sql.log",
+        "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0051/External/NotificationApiRoutes.cs",
+        "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0051/External/NotificationV2PreviewClient.cs",
+        "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0051/Security/IdentityRegistration.cs",
+        "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0051/sources.json",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0051",
+        "expected_parent": "de388f0f5be5ddfea8192ccec0be9bca110aab8e",
+        "allowed_paths": [
+          "src/verification/src/IP.Verification.Api/Security/IdentityRegistration.cs",
+          "src/verification/src/IP.Verification.Api/Security/IdentityCallbacks.cs",
+          "src/verification/src/IP.Verification.Api/External/NotificationApiRoutes.cs",
+          "src/verification/src/IP.Verification.Api/External/NotificationV2PreviewClient.cs",
+          "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedReportConfigRepository.cs",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/api-analyzer.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/api-analyzers.targets",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/deadlock.xml",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/identity-notification-tests.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/mixed-deadlock-failure.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/sql-analyzer-scope.csproj",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/sql-analyzer.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0051/External/NotificationApiRoutes.cs",
+          "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0051/External/NotificationV2PreviewClient.cs",
+          "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0051/Security/IdentityRegistration.cs",
+          "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0051/sources.json",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "artifact_hashes": [
+        {
+          "path": "src/verification/src/IP.Verification.Api/Security/IdentityRegistration.cs",
+          "sha256": "3e35a3d01dbacbb9d89b1da4d0fe795221fd207b33b79bc96fbe45accf3d6eed"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/Security/IdentityCallbacks.cs",
+          "sha256": "da07f5044af4c6798d6196a4dfe8e7445ce0c35fc83a8fe7e2dfb693e8de3726"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/External/NotificationApiRoutes.cs",
+          "sha256": "2d45e7f3fd608a51bb758e647a74cfd5bf35f7bc226da6d0f1835c92c1da8a3a"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/External/NotificationV2PreviewClient.cs",
+          "sha256": "6c834ced9ce20a579411bdbed23c7c5d44e322ac96155fe61175db6252035694"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedReportConfigRepository.cs",
+          "sha256": "faba588ae70dbdae7aefefbccfdc1ff5d4ff9b6945b2dc3cbce052bbad42fd4b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/README.md",
+          "sha256": "e2eef8fb430e90291f3107d9fbef3e0aa0e31f1ade727a8658b8cd60add74afb"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/api-analyzer.log",
+          "sha256": "3f303ec460ae50b29774ac367accf982ea6bc4ade6175520b571b24f604fc5d8"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/api-analyzers.targets",
+          "sha256": "d0046082ce17dc14b2eff0b4c0a31fc87be36515ed165fe6b9b1a5d4a5628d53"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/build.log",
+          "sha256": "4f68d2d5000cd88e3746864ded996f0a58b0f9b8f6e4f09a0a6188d7cef37223"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/deadlock.xml",
+          "sha256": "98c10331021d4a8bce62f3fb9b401bb510f9798825e474760679d1dbe9a05f7c"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/identity-notification-tests.log",
+          "sha256": "747d3249fde253a86578f38c206a238b87ede38a2a8bf0974570e3aceecf8e50"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/mixed-deadlock-failure.log",
+          "sha256": "b60550848119a46a4301885c9670781b1f56475d2f9db4b89217b9e70f9721e7"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/sql-analyzer-scope.csproj",
+          "sha256": "c1f5362e0e3ec457eef610b53e19f99006e7f857084e44d64bbaf845ecb029ed"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/sql-analyzer.log",
+          "sha256": "caebb4b70c9d993c1e1be10f41fb16d14d86a1e8ad83ddbf747e395fcce9e152"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0051/sql.log",
+          "sha256": "012f865fdf8483a04feb9a9e2268ad9b27559939345ed7fff7b76e04472d6d1a"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0051/External/NotificationApiRoutes.cs",
+          "sha256": "0c9f06ddf813c8fb01d973c8bddb585a4896aae3d05f593455b9f9e087c4d713"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0051/External/NotificationV2PreviewClient.cs",
+          "sha256": "dc75be7de194540b923e7b3642d87c869f971cd1ffffdc02afb8eaf931423ee9"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0051/Security/IdentityRegistration.cs",
+          "sha256": "48128dec0245a3d36ea4cca610750d408be33e64b0fe67c4481865292b0b1d19"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/analyzer-problem-sources/WI-06-0051/sources.json",
+          "sha256": "dbb64e9893aa84cc1ef4ae5c42838f91fda89754cbe24a2aa452b9d4b9b6b4ee"
+        }
+      ],
+      "previous_goal_turn_classification": "NO_PROGRESS_REVALIDATED",
+      "remaining_work": [
+        "將所有新API FORM mutation接到既有serial加1與rowversion並行更新規則，驗HTTP與稽核/冪等",
+        "回報歷史、核章檔墓碑、稽核與冪等的舊表增強schema及帶資料升版/回退",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "去除v5原型FK與純ID Binding，接現行HTTP Repository",
+        "RESULT_LOG append-only權限、舊清理影響及serial分配驗證",
+        "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容",
+        "修復WI-06-0049擴大完整API掃描的既有CSR001/CSR003診斷；不得宣稱全專案analyzer通過"
+      ],
+      "next_action": "修復剩餘控制器CSR診斷並保留原始碼及等價驗證，再接consolidated FORM設定更新；跨期併發鎖定另需代表情境驗證。"
     }
   ],
-  "last_verified_commit": "1b7b7c5e6bec205273e9e7b820b0e19a27ddd0b1",
+  "last_verified_commit": "de388f0f5be5ddfea8192ccec0be9bca110aab8e",
   "completion": {
     "goal_complete": false,
     "all_work_items_accepted": false,

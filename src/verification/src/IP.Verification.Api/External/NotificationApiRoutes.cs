@@ -39,18 +39,26 @@ internal static class NotificationApiRegistration
     {
         services.AddSingleton<IValidateOptions<NotificationApiOptions>, NotificationApiOptionsValidator>();
         services.AddOptions<NotificationApiOptions>().BindConfiguration("NotificationApi").ValidateOnStart();
-        services.AddHttpClient("NotificationV2", (provider, client) =>
-        {
-            var options = provider.GetRequiredService<IOptions<NotificationApiOptions>>().Value;
-            client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds);
-            if (options.Mode == "Configured") client.BaseAddress = new Uri(options.BaseUri);
-        }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
-        {
-            AllowAutoRedirect = false,
-            UseCookies = false
-        }).RemoveAllLoggers();
+        var callbacks = new NotificationHttpConfiguration();
+        services.AddHttpClient("NotificationV2", callbacks.Configure)
+            .ConfigurePrimaryHttpMessageHandler(callbacks.CreateHandler).RemoveAllLoggers();
         services.TryAddSingleton<INotificationBearerSource, UnconfiguredNotificationBearerSource>();
         services.AddTransient<NotificationV2PreviewClient>();
         return services;
     }
+}
+
+internal sealed class NotificationHttpConfiguration
+{
+    public void Configure(IServiceProvider provider, HttpClient client)
+    {
+        var options = provider.GetRequiredService<IOptions<NotificationApiOptions>>().Value;
+        client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds);
+        if (options.Mode == "Configured") client.BaseAddress = new Uri(options.BaseUri);
+    }
+    public HttpMessageHandler CreateHandler() => new HttpClientHandler
+    {
+        AllowAutoRedirect = false,
+        UseCookies = false
+    };
 }

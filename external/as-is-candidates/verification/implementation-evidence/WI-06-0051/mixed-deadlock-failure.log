@@ -1,0 +1,26 @@
+Test run for /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/bin/Debug/net10.0/IP.Verification.Sql.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:07.44]     IP.Verification.Sql.Tests.LegacyConsolidatedCreationRepositoryTests.Closing_one_form_while_creating_another_preserves_both_audit_histories [FAIL]
+  Failed IP.Verification.Sql.Tests.LegacyConsolidatedCreationRepositoryTests.Closing_one_form_while_creating_another_preserves_both_audit_histories [3 s]
+  Error Message:
+   Microsoft.Data.SqlClient.SqlException : Transaction (Process ID 54) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.
+  Stack Trace:
+     at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlDataReader.TryHasMoreRows(Boolean& moreRows)
+   at Microsoft.Data.SqlClient.SqlDataReader.TryReadInternal(Boolean setTimeout, Boolean& more)
+   at Microsoft.Data.SqlClient.SqlDataReader.ReadAsyncExecute(Task task, Object state)
+   at Microsoft.Data.SqlClient.SqlDataReader.InvokeAsyncCall[T](SqlDataReaderBaseAsyncCallContext`1 context)
+--- End of stack trace from previous location ---
+   at IP.Verification.Infrastructure.LegacyConsolidatedCreationRepository.Existing(SqlConnection connection, SqlTransaction transaction, String period, String resource, String report, String stage, String parent, CancellationToken token) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedCreationRepository.cs:line 108
+   at IP.Verification.Infrastructure.LegacyConsolidatedCreationRepository.Existing(SqlConnection connection, SqlTransaction transaction, String period, String resource, String report, String stage, String parent, CancellationToken token) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedCreationRepository.cs:line 111
+   at IP.Verification.Infrastructure.LegacyConsolidatedCreationRepository.CreateAsync(VerificationActor actor, ReportConfigCreationWrite request, String catalogRevision, CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedCreationRepository.cs:line 74
+   at IP.Verification.Infrastructure.LegacyConsolidatedCreationRepository.CreateAsync(VerificationActor actor, ReportConfigCreationWrite request, String catalogRevision, CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedCreationRepository.cs:line 81
+   at IP.Verification.Infrastructure.LegacyConsolidatedCreationRepository.CreateAsync(VerificationActor actor, ReportConfigCreationWrite request, String catalogRevision, CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedCreationRepository.cs:line 81
+   at IP.Verification.Sql.Tests.LegacyConsolidatedCreationRepositoryTests.Closing_one_form_while_creating_another_preserves_both_audit_histories() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCreationRepositoryTests.Mixed.cs:line 31
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     1, Passed:    49, Skipped:     0, Total:    50, Duration: 7 s - IP.Verification.Sql.Tests.dll (net10.0)
+Committed fixtures for this run cleaned; unrelated data untouched.
