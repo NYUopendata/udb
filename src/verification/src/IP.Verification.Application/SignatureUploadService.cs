@@ -34,10 +34,19 @@ public sealed class SignatureUploadService(ResourceAuthorizer authorizer, ISigna
             if (input.Any(x => x is null) || SignatureUploadLimits.Validate(input.Select(x => x.Content).ToArray()) != SignatureUploadLimitFailure.None)
                 return new(SignatureUploadOutcome.InvalidRequest);
             // Own bytes and the ordered list before the first await. Public size/hash declarations are never accepted.
-            input = input.Select(x => x with { Content = x.Content.ToArray() }).ToArray();
+            var owned = new SignatureGroupFile[input.Length];
+            for (var i = 0; i < input.Length; i++)
+                owned[i] = input[i] with { Content = input[i].Content.ToArray() };
+            input = owned;
+            var filePlans = new SignatureUploadFilePlan[input.Length];
+            for (var i = 0; i < input.Length; i++)
+            {
+                var file = input[i];
+                filePlans[i] = new(file.DisplayName, file.ContentType, file.Content.Length,
+                    Convert.ToHexString(SHA256.HashData(file.Content.Span)));
+            }
             var copied = SignatureUploadPlanValidation.Copy(actor, new(Guid.NewGuid(), request.SchoolName,
-                request.SignatureRequirementRevision, request.SummaryEtag, input.Select(x => new SignatureUploadFilePlan(
-                    x.DisplayName, x.ContentType, x.Content.Length, Convert.ToHexString(SHA256.HashData(x.Content.Span)))).ToArray()));
+                request.SignatureRequirementRevision, request.SummaryEtag, filePlans));
             plan = new(copied.SchoolName, copied.RequirementRevision, copied.SummaryEtag, copied.Files, request.RequestId);
         }
         catch (ArgumentException) { return new(SignatureUploadOutcome.InvalidRequest); }
@@ -87,12 +96,22 @@ public sealed class SignatureUploadService(ResourceAuthorizer authorizer, ISigna
     }
 
     private static bool Matches(PreparedSignatureUpload? a, VerificationActor actor, SignatureUploadRequestPlan plan)
-        => a is not null && a.FormatVersion == 1 && a.AttemptId != Guid.Empty && a.SchoolName == plan.SchoolName
-            && a.RequirementRevision == plan.RequirementRevision && a.SummaryEtag == plan.SummaryEtag
-            && a.Actor is not null && a.Actor.Issuer == actor.Issuer && a.Actor.Subject == actor.Subject
-            && !string.IsNullOrWhiteSpace(a.Actor.LegacyUserKey) && a.CreatedAt != default && a.CreatedAt.Offset == TimeSpan.Zero
-            && a.Files is not null && a.Files.Count == plan.Files.Count && a.Files.All(x => x is not null && x.Id != Guid.Empty && x.File is not null)
-            && a.Files.Select(x => x.Id).Distinct().Count() == a.Files.Count && a.Files.Select(x => x.File).SequenceEqual(plan.Files);
+    {
+        if (a is null || a.FormatVersion != 1 || a.AttemptId == Guid.Empty || a.SchoolName != plan.SchoolName
+            || a.RequirementRevision != plan.RequirementRevision || a.SummaryEtag != plan.SummaryEtag
+            || a.Actor is null || a.Actor.Issuer != actor.Issuer || a.Actor.Subject != actor.Subject
+            || string.IsNullOrWhiteSpace(a.Actor.LegacyUserKey) || a.CreatedAt == default || a.CreatedAt.Offset != TimeSpan.Zero
+            || a.Files is null || a.Files.Count != plan.Files.Count) return false;
+
+        var ids = new HashSet<Guid>();
+        for (var i = 0; i < a.Files.Count; i++)
+        {
+            var file = a.Files[i];
+            if (file is null || file.Id == Guid.Empty || file.File is null || !ids.Add(file.Id)
+                || !EqualityComparer<SignatureUploadFilePlan>.Default.Equals(file.File, plan.Files[i])) return false;
+        }
+        return true;
+    }
 
     private static SignatureUploadResult Success(SignatureSubmissionCommitResult result, PreparedSignatureUpload? a, VerificationActor actor)
     {

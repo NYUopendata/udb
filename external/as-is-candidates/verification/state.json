@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 128,
+  "state_revision": 129,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T06:29:02.241813+00:00",
+  "updated_at": "2026-11-19T06:34:32.137227+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1198,14 +1198,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-18-0022",
+    "active_round_id": "WI-18-0023",
     "active_work_item_id": "WI-18",
     "next_work_item_id": "WI-18",
     "completed_work_item_count": 0,
     "next_action": {
       "kind": "REMEDIATE_ANALYZER_FINDINGS",
       "target": "WI-18",
-      "description": "依固定候選掃描的 CSR/CTR 原始位置，先評估高風險違規並保存修改前完整原碼；research 正式發行後對帳升為預設 gate。"
+      "description": "依固定CSR/CTR掃描選取下一個影響授權或核章狀態的違規，保存原始碼並以具體業務情境驗證；不以診斷數量代替驗收。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2819,7 +2819,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0019/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0020/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0021/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0023/README.md"
         ],
         "review_refs": []
       },
@@ -2858,12 +2859,13 @@
         "WI-18-0019",
         "WI-18-0020",
         "WI-18-0021",
-        "WI-18-0022"
+        "WI-18-0022",
+        "WI-18-0023"
       ],
       "completion_round_id": null,
       "last_error": {
         "category": "FORMAL_DEPENDENCIES_AND_ANALYZER_GATE_PENDING",
-        "message": "新版研究候選已固定並完成限時重掃；CSR/CTR 既有規則診斷仍阻擋預設 gate，正式IdentityServer、X09及獨立複核仍未完成。",
+        "message": "核章上傳服務本檔CSR診斷歸零且隔離SQL回歸通過；其他檔案CSR/CTR、正式IdentityServer、X09與獨立複核仍未完成。",
         "blocks_entire_goal": false
       }
     },
@@ -43548,8 +43550,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/ctr/Infrastructure.Analyzer.Roslyn.dll",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "5ef0a7a6466bebf843466e310f53ae9a10a95864",
+        "reconciliation_status": "MATCHED_PARENT_TRAILER_PATHS_AND_STATE"
       },
       "deliverable_paths": [
         "src/verification/Directory.Build.targets",
@@ -43629,12 +43631,135 @@
           "sha256": "3d769b83ed0b811202367fd85bbe0f11e80cd5d6b3f5245b32f3789d43afad30"
         }
       ]
+    },
+    {
+      "round_id": "WI-18-0023",
+      "kind": "SIGNATURE_UPLOAD_CSR_REMEDIATION",
+      "work_item_id": "WI-18",
+      "started_at": "2026-11-19T06:34:32.137227+00:00",
+      "finished_at": "2026-11-19T06:34:32.137227+00:00",
+      "start_head": "5ef0a7a6466bebf843466e310f53ae9a10a95864",
+      "work_outcome": "COMPLETED",
+      "summary": "保留核章上傳服務原始碼，將副本建立與保留上傳紀錄核對改為明確逐檔處理；目標檔CSR零診斷，隔離SQL與API回歸通過。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-11",
+          "WI-18"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/README.md",
+          "src/verification/src/IP.Verification.Application/SignatureUploadService.cs"
+        ],
+        "allowed_actions": [
+          "在既有核章上傳服務修正CSR指認的計算邊界並驗證隔離SQL行為"
+        ],
+        "blocked_actions": [
+          "把目標檔零診斷稱整體gate通過",
+          "把隔離SQL回歸稱正式資料驗收",
+          "以測試數量作為品質指標"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "5ef0a7a6466bebf843466e310f53ae9a10a95864"
+        },
+        {
+          "id": "specification-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "original-source-preserved",
+          "status": "PASS",
+          "scope": "Git HEAD完整原碼與SHA-256快照相符"
+        },
+        {
+          "id": "target-file-csr-scan",
+          "status": "PASS",
+          "diagnostics": 0,
+          "scope": "SignatureUploadService.cs only"
+        },
+        {
+          "id": "whole-application-csr-scan",
+          "status": "FAIL",
+          "reason": "其他應用檔仍有CSR診斷，退出碼1"
+        },
+        {
+          "id": "isolated-sql-upload-scenarios",
+          "status": "PASS",
+          "scope": "核章上傳重送、故障、撤回、並行、取消、輸入快照"
+        },
+        {
+          "id": "api-project-regression-polling",
+          "status": "PASS",
+          "scope": "API方案無失敗，測試數量僅作範圍對帳"
+        },
+        {
+          "id": "formal-identityserver-and-resource-authority",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI18-FORMAL-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-18-0023",
+        "expected_parent": "5ef0a7a6466bebf843466e310f53ae9a10a95864",
+        "allowed_paths": [
+          "src/verification/src/IP.Verification.Application/SignatureUploadService.cs",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0023/SignatureUploadService.before.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0023/verification-logs.tar.gz",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0023/README.md",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "src/verification/src/IP.Verification.Application/SignatureUploadService.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0023/SignatureUploadService.before.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0023/verification-logs.tar.gz",
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0023/README.md",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "research新版分析器須重新套用；關鍵業務情境測試，保留原始碼，測試數量不作品質指標。",
+      "remaining_work": [
+        "其他應用檔CSR與API測試CTR診斷及正式gate",
+        "research正式發行與候選組件對帳",
+        "正式IdentityServer、X09、完整驗收與獨立複核"
+      ],
+      "next_action": "選下一個影響授權或核章狀態的違規，先保存原始碼，再以實際業務情境驗證。",
+      "artifact_hashes": [
+        {
+          "path": "src/verification/src/IP.Verification.Application/SignatureUploadService.cs",
+          "sha256": "600f91b32963a09f7c589417b5ed3ca0d6300f304cafecc7453e6c063bd85395"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0023/SignatureUploadService.before.cs.txt",
+          "sha256": "f37a895ac27af2cb58653b864b53e68ccdc4260289eeece8461d299b369a2a4e"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0023/verification-logs.tar.gz",
+          "sha256": "26091db97833d30a2c2bf4ced9f88e152a590542a070ce054659cbf92e387240"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0023/README.md",
+          "sha256": "f0fe4f84e384cb49e173112d93070131baa96c6855e2411d5bcfbae40202bc36"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "aad124ef5cdc2332d0b6b40aa98b8054e6c3a852",
+    "sha": "5ef0a7a6466bebf843466e310f53ae9a10a95864",
     "kind": "round",
-    "round_id": "WI-18-0021"
+    "round_id": "WI-18-0022"
   },
   "completion": {
     "goal_complete": false,
