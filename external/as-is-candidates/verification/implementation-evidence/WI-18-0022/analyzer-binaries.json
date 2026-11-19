@@ -1,0 +1,39 @@
+{
+  "source_repository": "/home/cys/core/research",
+  "source_commit": "43a18d68eded4ea8287bd26fccf5c78ba42a0364",
+  "source_worktree": "uncommitted local candidate",
+  "files": [
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/csr/CSharpRule.Analyzers.dll",
+      "sha256": "645049348d4e980a2f2a5e9d32c522282461b6c196720aa69d4a537c0dcc2c6f"
+    },
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/csr/CSharpRule.Contracts.dll",
+      "sha256": "26a5ea999954f3c0d81ac2a2aff22fee6c68811818eecb1663274a69d5a654fd"
+    },
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/csr/Infrastructure.Analyzer.dll",
+      "sha256": "abfeca9d44b78dbe7a72073fd0fc236a3a7ab9b016ca4fd5f3db853216bdfa31"
+    },
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/csr/Infrastructure.Analyzer.Roslyn.dll",
+      "sha256": "cea322ab9dba48009477f4c3c75266e623d777b610f22f07cf3ce60cd549d7db"
+    },
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/ctr/CSharpTestRule.Analyzers.dll",
+      "sha256": "191dbe16bbf1ff8ad145ac6361d72fac8675c7544cd8b85233da2fc73710e5da"
+    },
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/ctr/CSharpTestRule.Contracts.dll",
+      "sha256": "e44871e3cbae00443b30372f93df57aab7f0c1dcdc3e27a22a177319c0786a4b"
+    },
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/ctr/Infrastructure.Analyzer.dll",
+      "sha256": "abfeca9d44b78dbe7a72073fd0fc236a3a7ab9b016ca4fd5f3db853216bdfa31"
+    },
+    {
+      "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/ctr/Infrastructure.Analyzer.Roslyn.dll",
+      "sha256": "3d769b83ed0b811202367fd85bbe0f11e80cd5d6b3f5245b32f3789d43afad30"
+    }
+  ]
+}

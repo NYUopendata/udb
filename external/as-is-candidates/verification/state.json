@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 127,
+  "state_revision": 128,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T06:20:35.531262+00:00",
+  "updated_at": "2026-11-19T06:29:02.241813+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1198,14 +1198,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-18-0021",
+    "active_round_id": "WI-18-0022",
     "active_work_item_id": "WI-18",
     "next_work_item_id": "WI-18",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "CONTINUE_API_ACCEPTANCE_PREPARATION",
+      "kind": "REMEDIATE_ANALYZER_FINDINGS",
       "target": "WI-18",
-      "description": "處理剩餘高風險CTR診斷；收到Second粒度及催辦政策後恢復對應產品API實作。"
+      "description": "依固定候選掃描的 CSR/CTR 原始位置，先評估高風險違規並保存修改前完整原碼；research 正式發行後對帳升為預設 gate。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2818,7 +2818,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0018/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0019/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0020/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-18-0021/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0021/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/README.md"
         ],
         "review_refs": []
       },
@@ -2856,12 +2857,13 @@
         "WI-18-0018",
         "WI-18-0019",
         "WI-18-0020",
-        "WI-18-0021"
+        "WI-18-0021",
+        "WI-18-0022"
       ],
       "completion_round_id": null,
       "last_error": {
         "category": "FORMAL_DEPENDENCIES_AND_ANALYZER_GATE_PENDING",
-        "message": "Identity目標測試CTR診斷歸零；其他API測試診斷、正式IdentityServer、X09及獨立複核仍未完成。",
+        "message": "新版研究候選已固定並完成限時重掃；CSR/CTR 既有規則診斷仍阻擋預設 gate，正式IdentityServer、X09及獨立複核仍未完成。",
         "blocks_entire_goal": false
       }
     },
@@ -43409,8 +43411,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0021/README.md",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "aad124ef5cdc2332d0b6b40aa98b8054e6c3a852",
+        "reconciliation_status": "MATCHED_PARENT_TRAILER_PATHS_AND_STATE"
       },
       "deliverable_paths": [
         "src/verification/tests/IP.Verification.Api.Tests/IdentityTests.cs",
@@ -43445,12 +43447,194 @@
           "sha256": "cebe4e3c26807a1a7dc5cd3c443acc68afdbad2162490b4afd8efea768ad17b3"
         }
       ]
+    },
+    {
+      "round_id": "WI-18-0022",
+      "kind": "RESEARCH_ANALYZER_CANDIDATE_REAPPLY",
+      "work_item_id": "WI-18",
+      "started_at": "2026-11-19T06:29:02.241813+00:00",
+      "finished_at": "2026-11-19T06:29:02.241813+00:00",
+      "start_head": "aad124ef5cdc2332d0b6b40aa98b8054e6c3a852",
+      "work_outcome": "COMPLETED",
+      "summary": "固定research新版CSR/CTR候選組件與opt-in掃描入口；限時實測無逾時，保留既有診斷、正常建置及API回歸證據。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-18"
+        ],
+        "evidence_refs": [
+          "/home/cys/core/research/core/progress/csharp-rule/handoff-current.md",
+          "/home/cys/core/research/core/progress/csharp-test-rule/handoff-current.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzer-binaries.json"
+        ],
+        "allowed_actions": [
+          "用研究本機候選組件實際重掃並固定可重跑入口"
+        ],
+        "blocked_actions": [
+          "以未發行候選冒稱正式套件",
+          "以既有診斷未修正的掃描稱正式gate通過",
+          "以測試數量推論品質"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "aad124ef5cdc2332d0b6b40aa98b8054e6c3a852"
+        },
+        {
+          "id": "specification-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "candidate-binary-hashes",
+          "status": "PASS",
+          "scope": "八個組件逐檔SHA-256"
+        },
+        {
+          "id": "bounded-csr-candidate-scan",
+          "status": "PASS",
+          "scope": "4.24秒完成，無載入錯誤或逾時；存在既有CSR診斷"
+        },
+        {
+          "id": "bounded-ctr-candidate-scan",
+          "status": "PASS",
+          "scope": "11.2秒完成，無載入錯誤或逾時；存在既有CTR診斷"
+        },
+        {
+          "id": "formal-analyzer-gate",
+          "status": "FAIL",
+          "reason": "CSR與CTR既有規則診斷，兩掃描退出碼1"
+        },
+        {
+          "id": "normal-solution-build",
+          "status": "PASS",
+          "scope": "Verification.Sql.slnx，0 warning/error"
+        },
+        {
+          "id": "api-project-regression-polling",
+          "status": "PASS",
+          "scope": "Verification.slnx；無失敗，測試數量僅作範圍對帳"
+        },
+        {
+          "id": "research-released-package",
+          "status": "NOT_RUN",
+          "reason": "來源候選未發行且工作樹有未提交變更"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI18-FORMAL-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-18-0022",
+        "expected_parent": "aad124ef5cdc2332d0b6b40aa98b8054e6c3a852",
+        "allowed_paths": [
+          "src/verification/Directory.Build.targets",
+          "src/verification/contracts/external-api-routing.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzer-binaries.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/scan-logs.tar.gz",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/csr/CSharpRule.Analyzers.dll",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/csr/CSharpRule.Contracts.dll",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/csr/Infrastructure.Analyzer.dll",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/csr/Infrastructure.Analyzer.Roslyn.dll",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/ctr/CSharpTestRule.Analyzers.dll",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/ctr/CSharpTestRule.Contracts.dll",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/ctr/Infrastructure.Analyzer.dll",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/ctr/Infrastructure.Analyzer.Roslyn.dll",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "src/verification/Directory.Build.targets",
+        "src/verification/contracts/external-api-routing.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzer-binaries.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/scan-logs.tar.gz",
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/csr/CSharpRule.Analyzers.dll",
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/csr/CSharpRule.Contracts.dll",
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/csr/Infrastructure.Analyzer.dll",
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/csr/Infrastructure.Analyzer.Roslyn.dll",
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/ctr/CSharpTestRule.Analyzers.dll",
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/ctr/CSharpTestRule.Contracts.dll",
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/ctr/Infrastructure.Analyzer.dll",
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/ctr/Infrastructure.Analyzer.Roslyn.dll",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "research 中 csharp analyzer timeout root cause 已解決，重新套用新版；測試數量不可作品質指標。",
+      "remaining_work": [
+        "依原始碼與業務情境修正CSR/CTR診斷並使正式gate通過",
+        "research正式發行版來源與候選二進位對帳",
+        "正式IdentityServer及X09、完整驗收與獨立複核"
+      ],
+      "next_action": "依固定候選掃描位置處理高風險違規；修改測試前保存完整原碼，正式發行後再升預設gate。",
+      "artifact_hashes": [
+        {
+          "path": "src/verification/Directory.Build.targets",
+          "sha256": "bdd480db600320be9d9d36339ed47e844abff8d444001b12250217e320b505ef"
+        },
+        {
+          "path": "src/verification/contracts/external-api-routing.md",
+          "sha256": "43c816cc9642b7fa98f3c93e9ef1e894c3407de74a183d47d8dd343ba50aa428"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/README.md",
+          "sha256": "8c216f01d52b1c948461a53b9ea0959183f92891874b09366e7f07fa4adb4706"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzer-binaries.json",
+          "sha256": "3741891285065b30ac3dcb9ef0d9ae431eec10dbe26e42cd04bef4f25722b989"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/scan-logs.tar.gz",
+          "sha256": "96b58f84f7c6fedfd59d7299f151dc55a6b0e1a953ce200f019a2c957708c293"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/csr/CSharpRule.Analyzers.dll",
+          "sha256": "645049348d4e980a2f2a5e9d32c522282461b6c196720aa69d4a537c0dcc2c6f"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/csr/CSharpRule.Contracts.dll",
+          "sha256": "26a5ea999954f3c0d81ac2a2aff22fee6c68811818eecb1663274a69d5a654fd"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/csr/Infrastructure.Analyzer.dll",
+          "sha256": "abfeca9d44b78dbe7a72073fd0fc236a3a7ab9b016ca4fd5f3db853216bdfa31"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/csr/Infrastructure.Analyzer.Roslyn.dll",
+          "sha256": "cea322ab9dba48009477f4c3c75266e623d777b610f22f07cf3ce60cd549d7db"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/ctr/CSharpTestRule.Analyzers.dll",
+          "sha256": "191dbe16bbf1ff8ad145ac6361d72fac8675c7544cd8b85233da2fc73710e5da"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/ctr/CSharpTestRule.Contracts.dll",
+          "sha256": "e44871e3cbae00443b30372f93df57aab7f0c1dcdc3e27a22a177319c0786a4b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/ctr/Infrastructure.Analyzer.dll",
+          "sha256": "abfeca9d44b78dbe7a72073fd0fc236a3a7ab9b016ca4fd5f3db853216bdfa31"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/ctr/Infrastructure.Analyzer.Roslyn.dll",
+          "sha256": "3d769b83ed0b811202367fd85bbe0f11e80cd5d6b3f5245b32f3789d43afad30"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "0e51d8083caeffcc0fc5f9d7a6f2c9d8f2fdf464",
+    "sha": "aad124ef5cdc2332d0b6b40aa98b8054e6c3a852",
     "kind": "round",
-    "round_id": "WI-18-0020"
+    "round_id": "WI-18-0021"
   },
   "completion": {
     "goal_complete": false,

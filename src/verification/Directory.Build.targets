@@ -1,0 +1,18 @@
+<Project>
+  <!-- Opt-in candidate scan while product diagnostics are being remediated. -->
+  <PropertyGroup>
+    <VerificationAnalyzerEvidenceRoot>$(MSBuildThisFileDirectory)../../external/as-is-candidates/verification/implementation-evidence/WI-18-0022/analyzers/</VerificationAnalyzerEvidenceRoot>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(VerificationAnalyzerKind)' == 'csr'">
+    <Analyzer Include="$(VerificationAnalyzerEvidenceRoot)csr/CSharpRule.Analyzers.dll" />
+    <Analyzer Include="$(VerificationAnalyzerEvidenceRoot)csr/CSharpRule.Contracts.dll" />
+    <Analyzer Include="$(VerificationAnalyzerEvidenceRoot)csr/Infrastructure.Analyzer.dll" />
+    <Analyzer Include="$(VerificationAnalyzerEvidenceRoot)csr/Infrastructure.Analyzer.Roslyn.dll" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(VerificationAnalyzerKind)' == 'ctr' and '$(MSBuildProjectName)' == 'IP.Verification.Api.Tests'">
+    <Analyzer Include="$(VerificationAnalyzerEvidenceRoot)ctr/CSharpTestRule.Analyzers.dll" />
+    <Analyzer Include="$(VerificationAnalyzerEvidenceRoot)ctr/CSharpTestRule.Contracts.dll" />
+    <Analyzer Include="$(VerificationAnalyzerEvidenceRoot)ctr/Infrastructure.Analyzer.dll" />
+    <Analyzer Include="$(VerificationAnalyzerEvidenceRoot)ctr/Infrastructure.Analyzer.Roslyn.dll" />
+  </ItemGroup>
+</Project>

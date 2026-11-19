@@ -22,7 +22,7 @@ k3s manifest 顯示 `account-private` namespace 內三個服務的 HTTPS Service
 
 本 repo 的 `src/cli/src/IPWeb.ReportImport.Cli` 引用 `Infrastructure.Seed` 3.2.0，主要用於匯入 DataPipeline；`src/verification` 沒有引用。相鄰 `kernal/Infrastructure.Seed/Event/EventBus.cs` 的 `PublishAsync` 會在目前程序建立 DI scope，從 `SubscriptionManager` 取得 handler 並逐一 await；目前查到的實作沒有跨程序傳輸、持久化佇列或交付確認。因此不能把這個 EventBus 當成 Notification 跨服務派送及故障復原保證，也無需為了路由設定把 Seed 加進 Verification。若未來選用獨立 broker，需另定 outbox、重複投遞、消費者冪等及故障恢復契約。
 
-`research/src/packages/csharp-analyzer/4.0.2` 提供 CSharpRule analyzer（CSR001～003）；`research/src/rules/csharp-test-rule` 提供測試規則 analyzer（CTR001～005）。目前 Verification 的 `.csproj`、`.props`、`.targets` 都沒有引用兩者。CSharpRule 4.0.2 已有發佈與回歸紀錄；CSharpTestRule 的 README 記載結構掃描、真實樣本驗收尚未完成。使用者已要求兩者套用於 Verification；後續須先保留真實程式與測試的原始診斷基線，辨識 static 職責、測試迴圈及同一方法中動作與斷言交錯造成的多重目的，再修正問題與接入建置。不能以關閉規則、降級嚴重度、純拆成更多測試或提高測試數量代替業務情境品質。
+`research` 的 CSharpRule 與 CSharpTestRule 新候選組件已於 WI-18-0022 固定至 Verification；`Directory.Build.targets` 提供 `VerificationAnalyzerKind=csr` 或 `ctr` 的明確掃描入口。此候選尚非 research 正式發布套件；原始診斷、組件 SHA 及限時實測見 `external/as-is-candidates/verification/implementation-evidence/WI-18-0022/README.md`。目前兩種掃描皆能完成，但既有規則診斷仍使 opt-in gate 失敗；一般建置與 API 回歸通過。後續依保留的問題測試原碼及具體業務情境修正，不能以關閉規則、降級嚴重度、純拆成更多測試或提高測試數量代替業務情境品質。
 
 WI-15-0011 只加入 `NotificationApi` 設定驗證與集中路由：預設 Disabled，Configured 時要求容器注入 HTTPS 根 URI 和有界逾時；不放正式 domain、不呼叫 send。兩個 API 層關鍵測試驗證設定來源與預設停用。
 
