@@ -1,0 +1,175 @@
+{
+  "schema_version": "verification.critical-scenario-rehearsal.v1",
+  "baseline_commit": "7247370c9afd55f3f06f19c596f2695f5f76cb8d",
+  "recorded_at": "2026-11-19T00:33:30.201564+00:00",
+  "environment": {
+    "sql": "isolated container VerificationMigration only",
+    "identity": "synthetic/fixture",
+    "files": "local disposable blobs or none",
+    "formal_dependencies": false
+  },
+  "test_runs": [
+    {
+      "kind": "isolated_sql",
+      "trx_path": "/tmp/verification-wi18-0002/wi18-key-scenarios.trx",
+      "trx_sha256": "9ea6bc2d3cb6d88487a848dd3df09d6e70c935d96ee96837290769923d135bd2",
+      "selected": 11,
+      "executed": 11,
+      "passed": 11
+    },
+    {
+      "kind": "pure_projection",
+      "trx_path": "/tmp/verification-wi18-0002/wi18-second-stage-projection.trx",
+      "trx_sha256": "e55232ee152f5d00db54ccc63de49c75b048ecb0d43d8c2188fa7ccfc55c4352",
+      "selected": 1,
+      "executed": 1,
+      "passed": 1
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "test_name": "IP.Verification.Sql.Tests.InitialSchoolAssignmentSqlTests.Product_http_initializes_150_schools_and_replays_original_summary_during_source_outage",
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.Http.cs",
+      "source_sha256": "587f4637b1bfa8890e71deaccc54dd87df8e17977e5a30d693eb6df2be309104",
+      "layer": "HTTP + isolated SQL",
+      "supported_claim": "150 校初始化與來源失聯重播",
+      "result": {
+        "outcome": "Passed",
+        "duration": "00:00:00.6573383"
+      }
+    },
+    {
+      "id": "S02",
+      "test_name": "IP.Verification.Sql.Tests.InitialSchoolAssignmentSqlTests.Product_http_initialization_response_and_withdrawal_update_get_and_list_red_yellow_states_without_fake_signature",
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.NativeProgress.cs",
+      "source_sha256": "6faa6b35bf0002acfbea8f0203b4066609b786ed7a4d14938d1a2eb54d2fb55e",
+      "layer": "HTTP + isolated SQL",
+      "supported_claim": "學校檢核與撤回使進度同步變化",
+      "result": {
+        "outcome": "Passed",
+        "duration": "00:00:00.6626046"
+      }
+    },
+    {
+      "id": "S03",
+      "test_name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.BatchItem_nine_success_one_version_conflict_keeps_original_index_and_new_request_repairs_only_failure",
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/BatchItemExecutionTests.cs",
+      "source_sha256": "775c314019ba489f8ce3c2d770a9477f8732ee09733640e130b7fc5a347a5a8f",
+      "layer": "isolated SQL",
+      "supported_claim": "九成功一失敗，僅補做失敗項",
+      "result": {
+        "outcome": "Passed",
+        "duration": "00:00:00.3374447"
+      }
+    },
+    {
+      "id": "S04",
+      "test_name": "IP.Verification.Sql.Tests.InitialSchoolAssignmentSqlTests.Source_batch_reopens_only_two_named_pairs_in_150_school_roster_and_replay_is_idempotent",
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.SourceChangeApply.cs",
+      "source_sha256": "94b4df8b48a45f3fa16fbe0353f0aade03c626e22f338baf365786d8d6b031ae",
+      "layer": "isolated SQL",
+      "supported_claim": "150 校只有指定兩個校表配對重開",
+      "result": {
+        "outcome": "Passed",
+        "duration": "00:00:00.1681282"
+      }
+    },
+    {
+      "id": "S04",
+      "test_name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Source_change_reopens_only_affected_check_while_school_can_edit_other_checks_and_resubmit_without_lock",
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeRecheck.cs",
+      "source_sha256": "7c68fced92b980ea0cb7794efa851d0b75ca6c6b8c353e5418cdaf45f12514c3",
+      "layer": "isolated SQL",
+      "supported_claim": "未異動表保留結果但校方可自行修改",
+      "result": {
+        "outcome": "Passed",
+        "duration": "00:00:00.1526569"
+      }
+    },
+    {
+      "id": "S05",
+      "test_name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Summary_sql_nine_of_ten_blocks_even_when_personal_three_are_complete",
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Summary.cs",
+      "source_sha256": "c2a171ee9b9e34990d375eff9fff48276790d32761c6fc47e0ec88fcc14d8a09",
+      "layer": "isolated SQL",
+      "supported_claim": "全校十表只完成九表時拒絕核章總表",
+      "result": {
+        "outcome": "Passed",
+        "duration": "00:00:00.1105926"
+      }
+    },
+    {
+      "id": "S06",
+      "test_name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.School_can_withdraw_and_recheck_after_upload_until_deadline_and_must_reupload_to_complete",
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.PostUploadModification.cs",
+      "source_sha256": "9eb682a67cb93ea408d775f93d1e83acd47ee16b616f5271108f7feba129c7a5",
+      "layer": "isolated SQL",
+      "supported_claim": "上傳後截止前修改使核章失效並重傳",
+      "result": {
+        "outcome": "Passed",
+        "duration": "00:00:00.1481751"
+      }
+    },
+    {
+      "id": "S06",
+      "test_name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Delete_attachment_http_authorizes_before_mutation_and_reports_yellow_with_no_blob",
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentDeletionHttp.cs",
+      "source_sha256": "ec18e16d4a667fe7b1a3b8cf23834c9360e8303686d45b06611e21faa2f0e7f0",
+      "layer": "HTTP + isolated SQL + local blob",
+      "supported_claim": "刪除單檔後退回黃色且內容不可讀",
+      "result": {
+        "outcome": "Passed",
+        "duration": "00:00:00.5631716"
+      }
+    },
+    {
+      "id": "S07",
+      "test_name": "IP.Verification.Sql.Tests.PreUploadCheckCommandTests.Single_check_unlock_allows_only_that_school_check_and_keeps_progress_verifiable",
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.PostUnlock.cs",
+      "source_sha256": "517c0070e93f1a381d02b8b0792dc37f61930768587090520c267758a79d57dc",
+      "layer": "isolated SQL",
+      "supported_claim": "單校單表管理解鎖範圍",
+      "result": {
+        "outcome": "Passed",
+        "duration": "00:00:00.2170875"
+      }
+    },
+    {
+      "id": "S07",
+      "test_name": "IP.Verification.Sql.Tests.PeriodCloseTests.Close_preserves_completed_and_pending_school_records_and_only_blocks_its_first_stage_report",
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/PeriodCloseTests.cs",
+      "source_sha256": "674f8d1b86906d68e25d7df79c6ca0173361a84a12756b9cc5ba6259fd07f2ea",
+      "layer": "isolated SQL",
+      "supported_claim": "提前 Close 保留既有完成與未完成事實",
+      "result": {
+        "outcome": "Passed",
+        "duration": "00:00:00.4007756"
+      }
+    },
+    {
+      "id": "S08",
+      "test_name": "IP.Verification.Sql.Tests.SchoolProgressListSqlTests.Product_http_di_reads_150_sql_schools_and_matches_get_aggregate",
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressListSqlTests.Http.cs",
+      "source_sha256": "69611be8923302aad20ddbbc243a2b3e8d84306ec88d9f843022e7cec42d3ca6",
+      "layer": "HTTP + isolated SQL",
+      "supported_claim": "跨校 150 筆清單與單校聚合一致",
+      "result": {
+        "outcome": "Passed",
+        "duration": "00:00:03.2857002"
+      }
+    },
+    {
+      "id": "S09",
+      "test_name": "IP.Verification.Api.Tests.SecondStageProgressTests.Last_internal_task_completes_readiness_without_signature_or_publication",
+      "source_path": "src/verification/tests/IP.Verification.Api.Tests/SecondStageProgressTests.cs",
+      "source_sha256": "04c4d983e27d56e550910bee8a4c5c953000793d55f2e5bc1d2e2466a4d12fd3",
+      "layer": "pure Application projection",
+      "supported_claim": "最後內部任務完成只進入準備公開且免核章",
+      "result": {
+        "outcome": "Passed",
+        "duration": "00:00:00.0101870"
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-18-0002",
+  "recorded_at": "2026-11-19T00:34:30.110785+00:00",
+  "evidence_level": "ISOLATED_CRITICAL_BUSINESS_SCENARIO_REHEARSAL_NOT_FORMAL_ACCEPTANCE",
+  "baseline_commit": "7247370c9afd55f3f06f19c596f2695f5f76cb8d",
+  "delivered": [
+    "S01–S09 九條業務情境各選代表案例，11 個隔離 SQL 結果與 1 個純投影結果全部通過",
+    "逐案保存名稱、來源 SHA-256、TRX 雜湊及層級，明列未驗正式依賴",
+    "S09 僅純投影，不冒稱作業小組實際寫入；S08 150 校 SQL/HTTP 不冒稱 UI 即時門檻"
+  ],
+  "manifest": {
+    "path": "external/as-is-candidates/verification/implementation-evidence/wi18-critical-scenarios.json",
+    "sha256": "9015ea6f5ad785496b43b4942af2aacf1fc230d84e03556d93da86e01d798f8d"
+  },
+  "readme": {
+    "path": "external/as-is-candidates/verification/implementation-evidence/wi18-critical-scenarios.md",
+    "sha256": "28349788aa565e49108fca5c24f61bae852977f8af71aa33f9b3c4cb6eb68e23"
+  },
+  "verification": {
+    "previous_commit_reconciliation": "PASS_7247370c9afd55f3f06f19c596f2695f5f76cb8d",
+    "isolated_sql": "PASS_11_OF_11",
+    "pure_projection": "PASS_1_OF_1",
+    "sql_solution_build": "PASS_0_WARNINGS_0_ERRORS",
+    "general_solution_build": "PASS_0_WARNINGS_0_ERRORS",
+    "formal_api_acceptance": "NOT_RUN",
+    "independent_review": "NOT_RUN"
+  },
+  "limits": [
+    "各案例使用獨立 fixture，非同一資料的端到端驗收",
+    "Q02/X03、X08、X09、實際 IdentityServer、核章文件／檔案及 UI 尚未完成",
+    "E1–E15、AC01–AC32 尚未逐項正式通過，WI-18 不放行"
+  ],
+  "current_database_accessed": false,
+  "container_database_accessed": true,
+  "push_performed": false
+}
