@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 140,
+  "state_revision": 141,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T08:48:39.688371+00:00",
+  "updated_at": "2026-11-19T09:07:53.702398+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0012",
+    "active_round_id": "WI-06-0013",
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "IMPLEMENT_MINIMAL_LEGACY_EXTENSION_SCHEMA",
+      "kind": "COMPLETE_FORM_CHILD_HISTORY_AND_SIGNATURE_SCHEMA",
       "target": "WI-06",
-      "description": "依已查明舊讀寫限制產出最小 UDB/UK/無 FK 候選 DDL，在隔離庫做帶資料升版、回退與業務情境驗證；維持現行資料庫唯讀。"
+      "description": "在FORM主表及學校子表基礎上補齊最小歷史與核章證據schema，驗證帶資料升版/回退；對未補正的現行重複明確拒絕正式升版，維持現行庫唯讀。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2215,7 +2215,13 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0011/legacy-gap-first.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0011/legacy-gap-first.html",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0012/legacy-compatibility.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0012/legacy-compatibility.html"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0012/legacy-compatibility.html",
+          "external/as-is-candidates/verification/local-db/legacy-minimal-core-candidate.sql",
+          "external/as-is-candidates/verification/local-db/legacy-minimal-core-probe.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0013/form-parent-schema.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0013/form-parent-schema.html",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0013/form-parent-erd.svg",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0013/checks.json"
         ],
         "review_refs": []
       },
@@ -2246,7 +2252,8 @@
         "WI-06-0009",
         "WI-06-0010",
         "WI-06-0011",
-        "WI-06-0012"
+        "WI-06-0012",
+        "WI-06-0013"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -45372,8 +45379,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0012/legacy-compatibility.html",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "97c5eda4bc293eec7a732eedbbc79aae87b44204",
+        "reconciliation_status": "VERIFIED"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/implementation-evidence/WI-06-0012/legacy-compatibility.md",
@@ -45398,12 +45405,167 @@
           "sha256": "8a21ee72c7be0a81a98335d54504bf54ef15ae359d025f6eebb87a75e0830a60"
         }
       ]
+    },
+    {
+      "round_id": "WI-06-0013",
+      "kind": "FORM_PARENT_MINIMAL_SCHEMA_CANDIDATE",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T09:07:53.702398+00:00",
+      "finished_at": "2026-11-19T09:07:53.702398+00:00",
+      "start_head": "97c5eda4bc293eec7a732eedbbc79aae87b44204",
+      "work_outcome": "COMPLETED",
+      "summary": "依補正後FORM主表與RESULT子關聯方向，建立兩張具業務狀態的UDB命名候選表、FORM加欄和有效業務UK；隔離庫驗證舊重複會阻擋新UK、清潔資料可用、一校資料異動只重驗該校，以及10張表冊×150校進度單次彙總與零適用。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-01",
+          "WI-05",
+          "WI-06-0012"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/read-only/snapshot.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0012/legacy-compatibility.md"
+        ],
+        "allowed_actions": [
+          "現行庫固定聚合唯讀查證鍵唯一性",
+          "本地固定隔離庫rollback-only候選DDL與合成情境",
+          "FORM主從與進度查詢設計報告"
+        ],
+        "blocked_actions": [
+          "正式資料修正或資料庫寫入",
+          "把目前含15條原型FK的v5稱為無FK正式schema",
+          "把合成進度計數當成含核章的正式報表驗收"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "97c5eda4bc293eec7a732eedbbc79aae87b44204"
+        },
+        {
+          "id": "specification-hashes",
+          "status": "PASS",
+          "scope": "12 個規格輸入 SHA-256 均相符"
+        },
+        {
+          "id": "current-database-read-only-key-aggregates",
+          "status": "PASS",
+          "scope": "FORM 886/886、PERIOD 35/35、SIGNATURE 1251/1251 各自鍵唯一；無逐筆資料輸出"
+        },
+        {
+          "id": "legacy-duplicate-new-uk-gate",
+          "status": "PASS",
+          "scope": "固定容器合成兩筆同一期階段表冊、不同狀態；舊UK容許，新有效業務UK拒絕"
+        },
+        {
+          "id": "form-parent-candidate-sandbox",
+          "status": "PASS",
+          "scope": "FORM加欄、2張候選業務表自身0 FK、兩階段期程、學校子表唯一性、只異動學校重驗"
+        },
+        {
+          "id": "progress-query-sandbox",
+          "status": "PASS",
+          "scope": "一次FORM→子表聚合；10張×150校及1校零適用計數正確；唯一覆蓋索引存在；本地延遲僅觀察不作SLO"
+        },
+        {
+          "id": "sandbox-rollback",
+          "status": "PASS",
+          "scope": "v5 schema hash 8540a3df... 前後相同；現行庫未寫入"
+        },
+        {
+          "id": "report-html-svg-json",
+          "status": "PASS",
+          "scope": "HTML parser、SVG產生、checks.json與腳本雜湊、pandoc報表"
+        },
+        {
+          "id": "normal-solution-build",
+          "status": "PASS",
+          "scope": "Verification.Sql.slnx --no-restore -m:1；0 warning/error"
+        },
+        {
+          "id": "focused-safety-test",
+          "status": "PASS",
+          "scope": "LegacySqlReportRepositoryTests.Guard_rejects_a_reference_database_before_connecting；僅既有守衛"
+        },
+        {
+          "id": "production-data-correction-and-migration",
+          "status": "NOT_RUN",
+          "scope": "現行FORM兩組重複須資料單位補正，候選DDL未正式套用"
+        },
+        {
+          "id": "signature-progress-http-and-performance-acceptance",
+          "status": "NOT_RUN",
+          "scope": "核章有效性、實際HTTP、一致期別名冊、正式查詢計畫與獨立複核未驗"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0013",
+        "expected_parent": "97c5eda4bc293eec7a732eedbbc79aae87b44204",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/local-db/legacy-minimal-core-candidate.sql",
+          "external/as-is-candidates/verification/local-db/legacy-minimal-core-probe.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0013/form-parent-schema.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0013/form-parent-schema.html",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0013/form-parent-erd.svg",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0013/checks.json",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/local-db/legacy-minimal-core-candidate.sql",
+        "external/as-is-candidates/verification/local-db/legacy-minimal-core-probe.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0013/form-parent-schema.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0013/form-parent-schema.html",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0013/form-parent-erd.svg",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0013/checks.json",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "由資料單位補正現行FORM兩組有效業務鍵重複；不得猜選或以對照表掩蓋",
+        "補RESULT不可變歷史、核章檔墓碑、稽核與冪等之最小schema及帶資料升版／回退",
+        "移除v5原型FK與純ID Binding，將真實HTTP Repository接到舊表主路徑",
+        "WI-07進度須結合有效核章及真實期別學校名冊，另驗索引計畫與效能"
+      ],
+      "next_action": "在FORM主表及學校子表基礎上補齊最小歷史與核章證據schema，驗證帶資料升版/回退；對未補正的現行重複明確拒絕正式升版，維持現行庫唯讀。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-minimal-core-candidate.sql",
+          "sha256": "f5c45e5f9963218be5f311c37d123721517c6d7196ab3969ad663a6e9b64e2de"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-minimal-core-probe.py",
+          "sha256": "76f9ae05f42f165d07482893ce0d0c84e67a5f137c7bd53b9ede86c46b22697b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0013/form-parent-schema.md",
+          "sha256": "3e9e3f97b8f8a167d3552a22a18aa70e593d2cfe72b5bf6d898c25f93f961223"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0013/form-parent-schema.html",
+          "sha256": "362d406f15fb8b12f3144da095890eb3235f70cc604c3b5a210ef0839a6222b9"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0013/form-parent-erd.svg",
+          "sha256": "8720c73976f9455001f5d861bae54fc943b7156b332d41088b36ef643b52a9a0"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0013/checks.json",
+          "sha256": "51d44fc20cef7a7ccf2466839db77b3ecfe44e4c85f073d8a705c7b7e2967349"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "2392887d6f1fa1c53863b22fba5caa7cb89cd581",
+    "sha": "97c5eda4bc293eec7a732eedbbc79aae87b44204",
     "kind": "round",
-    "round_id": "WI-06-0011"
+    "round_id": "WI-06-0012"
   },
   "completion": {
     "goal_complete": false,
@@ -45554,6 +45716,14 @@
       "evidence_ref": "external/as-is-candidates/verification/implementation-evidence/WI-06-0011/legacy-gap-first.md",
       "compatibility_evidence_ref": "external/as-is-candidates/verification/implementation-evidence/WI-06-0012/legacy-compatibility.md",
       "implementation_status": "LEGACY_READ_WRITE_PROOF_ONLY_SCHEMA_AND_HTTP_PENDING"
+    },
+    {
+      "id": "FORM_PARENT_AND_DUPLICATE_CORRECTION-20261119",
+      "source": "User correction after WI-06-0012: 重覆是 legacy 程式及 UK 不足造成；補正後以 FORM 主表延伸 Result 等子表，並考慮進度查詢效能",
+      "status": "BACKFILLED_CANDIDATE_PENDING_FULL_IMPLEMENTATION",
+      "scope": "WI-06 FORM 主從與 WI-07 進度查詢",
+      "evidence_ref": "external/as-is-candidates/verification/implementation-evidence/WI-06-0013/form-parent-schema.md",
+      "implementation_status": "CANDIDATE_DDL_ROLLBACK_ONLY_HTTP_NOT_CONNECTED"
     }
   ]
 }

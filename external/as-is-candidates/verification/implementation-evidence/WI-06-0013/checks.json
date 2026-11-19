@@ -1,0 +1,30 @@
+{
+  "schema_version": "verification.wi06-core-candidate-checks.v1",
+  "captured_at_utc": "2026-11-19T09:06:34.077780+00:00",
+  "environment": "VerificationLegacyEnhanced fixed local SQL Server container; transaction rollback only",
+  "command": "python3 external/as-is-candidates/verification/local-db/legacy-minimal-core-probe.py",
+  "exit_code": 0,
+  "sql_sha256": "f5c45e5f9963218be5f311c37d123721517c6d7196ab3969ad663a6e9b64e2de",
+  "probe_sha256": "76f9ae05f42f165d07482893ce0d0c84e67a5f137c7bd53b9ede86c46b22697b",
+  "result": {
+    "status": "PASS",
+    "old_uk_allows_duplicate_active_scope": true,
+    "new_uk_rejects_existing_duplicate": true,
+    "candidate_tables_have_no_fk": true,
+    "different_stage_windows_allowed": true,
+    "active_form_duplicate_rejected": true,
+    "school_form_duplicate_rejected": true,
+    "only_changed_school_reopened": true,
+    "progress_150_schools_10_forms_correct": true,
+    "progress_covering_uk_present": true,
+    "progress_query_median_ms_isolated": 2.178,
+    "sandbox_restored": true,
+    "live_database": "NOT_ACCESSED",
+    "http_api_acceptance": "NOT_RUN"
+  },
+  "limits": [
+    "v5 prototype tables and FK still exist; candidate DDL itself has no FK",
+    "historical duplicate correction not performed",
+    "HTTP API, signature evidence and production performance not accepted"
+  ]
+}

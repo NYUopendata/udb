@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>資訊公開檢核：FORM 主表與學校子表設計</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+  </style>
+  <style>
+  :root{color-scheme:light}body{font:16px/1.65 system-ui,'Noto Sans CJK TC',sans-serif;color:#183047;background:#f5f8fb;max-width:1200px;margin:auto;padding:2rem}h1{font-size:2rem;color:#123c5a}h2{border-left:5px solid #2d79a3;padding-left:.7rem;margin-top:2.5rem}blockquote{background:#fff2d6;border-left:4px solid #d39016;padding:.6rem 1rem;margin:1rem 0}table{border-collapse:collapse;width:100%;background:#fff;margin:1rem 0 2rem}th,td{padding:.65rem;border:1px solid #d7e0e7;text-align:left;vertical-align:top}th{background:#e7f0f7;position:sticky;top:0}code{font:.88em ui-monospace,monospace;color:#214c6d;overflow-wrap:anywhere}nav#TOC{background:white;padding:1rem;border:1px solid #d7e0e7}a{color:#166899}p{max-width:95ch}strong{color:#143e5c}@media(max-width:760px){body{padding:1rem}table{display:block;overflow-x:auto}}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">資訊公開檢核：FORM 主表與學校子表設計</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#wi-06form-主表學校子表與進度查詢候選">WI-06：FORM 主表、學校子表與進度查詢候選</a>
+<ul>
+<li><a href="#表冊主從關係">表冊主從關係</a></li>
+<li><a href="#重複資料的升版門檻">重複資料的升版門檻</a></li>
+<li><a href="#進度查詢如何避免逐校逐表查詢">進度查詢如何避免逐校逐表查詢</a></li>
+<li><a href="#驗證範圍與後續">驗證範圍與後續</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="wi-06form-主表學校子表與進度查詢候選">WI-06：FORM 主表、學校子表與進度查詢候選</h1>
+<p>本輪依使用者補正方向修正結構：舊有效 FORM 的重複是舊程式與 UK 不足造成的資料問題，不把重複視為合法表冊版本，也不增加 ID 對照表容納它。正式資料庫仍唯讀；本稿和 <a href="../../local-db/legacy-minimal-core-candidate.sql">候選 DDL</a>只在固定隔離庫以交易暫時套用並 rollback，<strong>不是正式升版</strong>。</p>
+<h2 id="表冊主從關係">表冊主從關係</h2>
+<figure><img src="form-parent-erd.svg" alt="FORM 主表、學校適用子表、既有 RESULT 與期程的邏輯關聯" style="display:block;max-width:100%;height:auto;margin:auto"><figcaption>圖中為 UK 邏輯關聯，未建立 FK。</figcaption></figure>
+<p>圖中的線是<strong>邏輯 UK 關係，不是實體 FK</strong>。API 在同一 SQL 交易內驗證期別、FORM、學校、階段及版次；UK 單獨只保證不重複，不能保證引用存在。</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>資料表</th>
+<th>責任</th>
+<th>主業務鍵與新內容</th>
+<th>為何不用既有表單獨承擔</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>既有 <code>QA_OPENDATA_STAT_AUDIT_FORM</code></td>
+<td>一期、一階段、一張表冊的設定主列</td>
+<td>有效列 UK <code>(PERIOD_KEY, SECTION, FORM_KEY)</code>；另以 <code>QA_OPENDATA_STAT_KEY</code> 識別精確列。候選加 <code>API_CONFIG_REVISION</code>、<code>CLOSED_AT_UTC</code>、<code>ROW_VERSION</code></td>
+<td>舊 UK 把 <code>CHECK_STATUS</code> 算進去，會容許同一表冊在不同狀態各有有效列。Close 仍更新舊 FORM，不複製成新主表。</td>
+</tr>
+<tr class="even">
+<td>新候選 <code>QA_OPENDATA_STAT_AUDIT_FORM_UNIVERSITY</code></td>
+<td>FORM 底下某校是否適用及目前檢核狀態</td>
+<td>UK <code>(QA_OPENDATA_STAT_KEY, UNIVERSITY_KEY)</code>；<code>IS_APPLICABLE</code>、<code>CHECK_STATUS</code>、<code>DATA_REVISION</code>、<code>APPLICABILITY_GENERATION</code>、<code>RESPONSE_REVISION</code>、<code>CURRENT_RESULT_KEY</code>、<code>ROW_VERSION</code></td>
+<td>未回報時 RESULT 沒有列；若預先塞 RESULT，舊清單會把 <code>AuditResult.Count&gt;0</code> 當成已開始／已回報。此子表不是純 ID 對照，保存分母、待檢核及只重驗異動學校的事實。期別／階段從 FORM 讀，不在子表重複。</td>
+</tr>
+<tr class="odd">
+<td>既有 <code>QA_OPENDATA_STAT_AUDIT_RESULT</code></td>
+<td>回報資料；以 <code>QA_OPENDATA_STAT_KEY</code> 屬於 FORM</td>
+<td>舊鍵照用，新的目前回報由子表指標決定；歷次意見仍須獨立保存</td>
+<td>舊站一條讀取路徑不過濾 <code>ACTIVE</code>；並行期直接往 RESULT 追加版本會被舊站重複顯示。歷史表仍待後續子輪實作與驗證。</td>
+</tr>
+<tr class="even">
+<td>新候選 <code>QA_OPENDATA_STAT_AUDIT_STAGE_WINDOW</code></td>
+<td>該期第一、二階段的時間與提前結束政策</td>
+<td>UK <code>(PERIOD_KEY, SECTION)</code>；開啟、截止、提前結束及 <code>ROW_VERSION</code></td>
+<td><code>SYS_B_PERIOD</code> 是跨模組共用的學年學期主檔；階段政策有獨立生命週期。</td>
+</tr>
+</tbody>
+</table>
+<p>候選 DDL 僅包含上述兩張新增表及 FORM 加欄／UK；核章歷史、檔案墓碑、稽核、冪等、通知嘗試尚未納入此 SQL。現行 v5 隔離原型的 <code>verification_ext</code> 表及其 FK 仍在庫內；本候選自身 0 條 FK，<strong>不能稱整個隔離庫已達 0 FK</strong>。</p>
+<h2 id="重複資料的升版門檻">重複資料的升版門檻</h2>
+<p>現行唯讀輪廓：FORM 886 列中 <code>QA_OPENDATA_STAT_KEY</code> 各異，但有效 <code>(PERIOD_KEY,SECTION,FORM_KEY)</code> 有 <strong>2 組重複</strong>；現行 UK 是 <code>(PERIOD_KEY,SECTION,FORM_KEY,CHECK_STATUS)</code>。故可區分「每列的識別鍵」與「每張有效表冊的業務唯一性」；只增加前者不能修正重複問題。</p>
+<p>候選 DDL 使用 filtered UK：有效列 <code>(PERIOD_KEY,SECTION,FORM_KEY)</code> 必須唯一。隔離庫先以不同 <code>CHECK_STATUS</code> 造出舊 UK 容許的兩筆有效 FORM，再嘗試建新 UK，SQL Server 正確拒絕；回滾後以無重複資料套候選 DDL，同樣的第二筆新增被拒絕。<strong>正式升版前要由資料單位補正兩組舊重複；不能在遷移程式中任選、覆蓋、刪掉或把它們塞進對照表。</strong>如果補正尚未完成，FORM 主表的正式唯一性門檻不通過，受影響期別不得升格。</p>
+<h2 id="進度查詢如何避免逐校逐表查詢">進度查詢如何避免逐校逐表查詢</h2>
+<p>查詢先用 FORM 的 <code>PERIOD_KEY</code>、<code>SECTION</code>、<code>ACTIVE</code> 找當期有效表冊，再以 <code>QA_OPENDATA_STAT_KEY</code> 連學校子表，只計 <code>IS_APPLICABLE=1</code> 的列，按 <code>UNIVERSITY_KEY</code> 一次 <code>GROUP BY</code> 求應檢核張數與已完成張數。最後從該期學校名冊 <code>LEFT JOIN</code> 彙總，讓零適用學校得到 <code>0/0</code> 並顯示「無需檢核」。候選本地探針暫以 <code>SBRD_UNIVERSITY_MTL</code> 的合成學校列當名冊；<strong>歷史期別的正式學校範圍尚需證明，不能直接拿目前在學校名冊充當所有舊期別名冊</strong>。</p>
+<p>候選 SQL 的重點是單次聚合、避免每校每表的 N+1 查詢。FORM 的有效業務 UK 以 <code>(PERIOD_KEY,SECTION)</code> 為索引前綴，包含精確表冊鍵；子表的唯一索引 <code>(QA_OPENDATA_STAT_KEY,UNIVERSITY_KEY)</code> 同時涵蓋 <code>IS_APPLICABLE</code> 與 <code>CHECK_STATUS</code>，用一個索引支援唯一性及進度連接，避免再建近乎重複的進度索引。隔離庫以 10 張表冊 × 150 校、另 1 校零適用測得 150 校各有分母 10、零適用校 <code>0/0</code>；只讓其中一校完成一張時，僅該校已完成數變成 1。另一個兩校情境只更新異動學校的 <code>DATA_REVISION</code> 與待檢核狀態，另一校維持完成。</p>
+<p>本地短時查詢的耗時會受建表、快取與容器負載影響，多次執行有明顯波動；<strong>這不是正式效能 SLO 或正式資料量驗收</strong>。後續需用帶資料的隔離快照或核准樣本查執行計畫、logical reads、索引選擇與併發讀寫。進度「綠色」仍須有效核章上傳的證據；本輪只有表冊計數，不能以舊 <code>HAVE_FILE=Y</code> 直接算綠色。</p>
+<h2 id="驗證範圍與後續">驗證範圍與後續</h2>
+<p><a href="../../local-db/legacy-minimal-core-probe.py">探針</a>固定連 <code>VerificationLegacyEnhanced</code> v5，確認來源 marker 與 schema 指紋後，分別驗證舊重複阻擋、候選 DDL、兩階段期程、FORM 與學校子表 UK、僅異動學校重驗、10×150 進度與零適用；<a href="checks.json">執行紀錄</a>保存腳本雜湊與結果。全部在交易內執行後 rollback。重驗 v5 指紋不變，現行資料庫 <code>NOT_ACCESSED</code>，HTTP <code>NOT_RUN</code>。新 schema 尚未帶歷史資料升版，也未改接目前 API 所用 Repository。</p>
+<p>下一步在同一 WI-06：補齊 RESULT 歷史、核章／檔案版本與稽核的最小表設計，為資料單位補正後的帶資料升版定明確阻擋；再移除 v5 純 ID Binding 與 FK，接現行 HTTP 讀寫路徑。不能用本輪 150 校合成案例宣稱正式報表效能或整體遷移完成。</p>
+</body>
+</html>
