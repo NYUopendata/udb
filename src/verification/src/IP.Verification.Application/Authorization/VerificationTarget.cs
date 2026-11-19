@@ -34,7 +34,7 @@ public sealed record VerificationTarget
 
     public bool Supports(VerificationOperation operation) => operation switch
     {
-        VerificationOperation.BatchRespondReportChecks or VerificationOperation.ReadBatchOperation or VerificationOperation.ListReportChecks or VerificationOperation.ReadSchoolProgress or VerificationOperation.DownloadSignatureSummary or VerificationOperation.UploadSignature or VerificationOperation.DeleteSignatureAttachment or VerificationOperation.CreateUnlockGrant or VerificationOperation.ReadUnlockGrant or VerificationOperation.ListUnlockGrants or VerificationOperation.CreateReminder or VerificationOperation.ReadReminder
+        VerificationOperation.BatchRespondReportChecks or VerificationOperation.ReadBatchOperation or VerificationOperation.ListReportChecks or VerificationOperation.ReadSchoolProgress or VerificationOperation.DownloadSignatureSummary or VerificationOperation.UploadSignature or VerificationOperation.DeleteSignatureAttachment or VerificationOperation.CreateUnlockGrant or VerificationOperation.ReadUnlockGrant or VerificationOperation.ListUnlockGrants or VerificationOperation.CreateReminder or VerificationOperation.ReadReminder or VerificationOperation.ChangeSchoolApplicability
             => Kind == VerificationTargetKind.SchoolVerification,
         VerificationOperation.ReadReportCheck or VerificationOperation.ReadCheckResponseHistory or VerificationOperation.RespondReportCheck or VerificationOperation.WithdrawReportCheck
             => Kind == VerificationTargetKind.ReportCheck,

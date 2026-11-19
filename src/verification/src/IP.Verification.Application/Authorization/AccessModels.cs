@@ -9,7 +9,7 @@ public enum VerificationOperation
     CreateVerificationStage, ReadVerificationStage, ListVerificationStages, ListReportConfigs, ListSchoolVerifications,
     InitializeSchoolAssignments, ListReportChecks, UpdateReportConfig, ReadCheckResponseHistory,
     BatchRespondReportChecks, ReadBatchOperation, CreateUnlockGrant, ReadUnlockGrant, ListUnlockGrants,
-    CreateReminder, ReadReminder, DeleteSignatureAttachment
+    CreateReminder, ReadReminder, DeleteSignatureAttachment, ChangeSchoolApplicability
 }
 public enum AccessStatus { Allowed, Denied, Unavailable }
 
