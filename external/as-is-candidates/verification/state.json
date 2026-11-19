@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 87,
+  "state_revision": 88,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T00:34:30.110785+00:00",
+  "updated_at": "2026-11-19T00:43:35.268291+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -2528,7 +2528,8 @@
         "status": "PARTIAL",
         "evidence_refs": [
           "external/as-is-candidates/verification/implementation-evidence/WI-18-0001.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-18-0002.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0002.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0003.json"
         ],
         "review_refs": []
       },
@@ -2547,12 +2548,13 @@
       },
       "round_ids": [
         "WI-18-0001",
-        "WI-18-0002"
+        "WI-18-0002",
+        "WI-18-0003"
       ],
       "completion_round_id": null,
       "last_error": {
         "category": "FORMAL_API_ACCEPTANCE_PRECONDITIONS_PENDING",
-        "message": "四個隔離關鍵情境通過；正式入口、完整 E／AC、容量門檻及獨立複核未滿足。",
+        "message": "已精簡 S01 設定更新入口的 30 個重複 HTTP 展開列並保全原始碼；正式入口、E／AC、效能及獨立複核尚未通過。",
         "blocks_entire_goal": false
       }
     },
@@ -36867,7 +36869,7 @@
         "WI18-PERF-01"
       ],
       "commit_checkpoint": {
-        "phase": "PREPARED",
+        "phase": "RECONCILED",
         "trailer": "Verification-Round: WI-18-0002",
         "expected_parent": "7247370c9afd55f3f06f19c596f2695f5f76cb8d",
         "allowed_paths": [
@@ -36876,8 +36878,8 @@
           "external/as-is-candidates/verification/implementation-evidence/wi18-critical-scenarios.md",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "a43a19e3b1b46030166bbaee025b2fbbc9ae4095",
+        "reconciliation_status": "PASS"
       },
       "deliverable_paths": [
         "external/as-is-candidates/verification/implementation-evidence/WI-18-0002.json",
@@ -36907,12 +36909,121 @@
           "sha256": "28349788aa565e49108fca5c24f61bae852977f8af71aa33f9b3c4cb6eb68e23"
         }
       ]
+    },
+    {
+      "round_id": "WI-18-0003",
+      "kind": "BUSINESS_SCENARIO_TEST_PORTFOLIO_REFINEMENT",
+      "work_item_id": "WI-18",
+      "started_at": "2026-11-19T00:43:35.268291+00:00",
+      "finished_at": "2026-11-19T00:43:35.268291+00:00",
+      "start_head": "a43a19e3b1b46030166bbaee025b2fbbc9ae4095",
+      "work_outcome": "COMPLETED",
+      "summary": "以 S01 設定更新入口為例，保全完整原始測試碼，精簡 30 個重複 HTTP 參數展開；業務情境及正式驗收狀態未冒升。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-07",
+          "WI-09"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/test-strategy-business-scenarios.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0002.json"
+        ],
+        "allowed_actions": [
+          "測試組合精簡與隔離回歸"
+        ],
+        "blocked_actions": [
+          "正式 API 放行",
+          "WI-19 正式 UI 驗收",
+          "WI-22 切換"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "a43a19e3b1b46030166bbaee025b2fbbc9ae4095"
+        },
+        {
+          "id": "original-test-source-preservation",
+          "status": "PASS",
+          "sha256": "c3862e5860845e226118a36085f496b4b0a0ef09f97937d7cc40d70f6a65c59a"
+        },
+        {
+          "id": "focused-application-and-http-tests",
+          "status": "PASS",
+          "passed": 102
+        },
+        {
+          "id": "general-suite",
+          "status": "PASS",
+          "passed": 1801
+        },
+        {
+          "id": "formal-api-acceptance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI18-FORMAL-01",
+        "WI18-PERF-01"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-18-0003",
+        "expected_parent": "a43a19e3b1b46030166bbaee025b2fbbc9ae4095",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-18-0003.json",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0003/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0003/ReportConfigUpdateApiTests.before-reduction.cs.txt",
+          "external/as-is-candidates/verification/state.json",
+          "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateApiTests.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateApiTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0003/ReportConfigUpdateApiTests.before-reduction.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0003/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-18-0003.json",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "測試應聚焦業務情境與關鍵案例，不使用窮舉矩陣及總數作品質指標。",
+      "work_finished_at": "2026-11-19T00:43:35.268291+00:00",
+      "remaining_work": [
+        "S01–S09 正式同等依賴與 E／AC 逐項實測",
+        "150 校 UI 更新延遲門檻、失聯恢復與獨立複核"
+      ],
+      "next_action": "持續逐條整合業務情境，清理確定重複的 HTTP／Application 矩陣；正式依賴補齊後才啟動完整驗收。",
+      "artifact_hashes": [
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateApiTests.cs",
+          "sha256": "070f52800b26b5e9ea18923daa57fc8210eed12133cb237c81eddb9f64f9da7b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0003/ReportConfigUpdateApiTests.before-reduction.cs.txt",
+          "sha256": "c3862e5860845e226118a36085f496b4b0a0ef09f97937d7cc40d70f6a65c59a"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0003/README.md",
+          "sha256": "a2861d4e9f6deab059d058b99325d408105c9bdd2c1bb375161a7c212e2432ce"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-18-0003.json",
+          "sha256": "1b05999def9876b0ba20ae65c5b16a409b4d93448c7ea81dc0918ab7aa736551"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "7247370c9afd55f3f06f19c596f2695f5f76cb8d",
+    "sha": "a43a19e3b1b46030166bbaee025b2fbbc9ae4095",
     "kind": "round",
-    "round_id": "WI-13-0010"
+    "round_id": "WI-18-0002"
   },
   "completion": {
     "goal_complete": false,

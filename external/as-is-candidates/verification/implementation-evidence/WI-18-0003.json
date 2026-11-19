@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-18-0003",
+  "recorded_at": "2026-11-19T00:43:10.020577+00:00",
+  "evidence_level": "TEST_PORTFOLIO_REFINEMENT_NOT_FORMAL_ACCEPTANCE",
+  "baseline_commit": "a43a19e3b1b46030166bbaee025b2fbbc9ae4095",
+  "business_scenario": "S01 建立本期作業中的第一、二階段表冊設定更新入口",
+  "source_file": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateApiTests.cs",
+  "original_source": {
+    "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0003/ReportConfigUpdateApiTests.before-reduction.cs.txt",
+    "sha256": "c3862e5860845e226118a36085f496b4b0a0ef09f97937d7cc40d70f6a65c59a"
+  },
+  "rationale": {
+    "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-18-0003/README.md",
+    "sha256": "a2861d4e9f6deab059d058b99325d408105c9bdd2c1bb375161a7c212e2432ce"
+  },
+  "inline_data_before": 62,
+  "inline_data_after": 32,
+  "verification": {
+    "focused_application_and_http": "PASS_102_OF_102",
+    "general_suite": "PASS_1801_OF_1801",
+    "formal_identity_and_data": "NOT_RUN",
+    "independent_review": "NOT_RUN"
+  },
+  "limits": [
+    "精簡的是重複展開的 HTTP 輸入矩陣，未增加或證明 S01 正式端到端結果",
+    "保留原始碼及逐方法精簡理由；正式資料與身份未使用"
+  ],
+  "current_database_accessed": false,
+  "container_database_accessed": false,
+  "push_performed": false
+}
