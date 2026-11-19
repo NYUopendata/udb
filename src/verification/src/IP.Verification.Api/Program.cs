@@ -1,12 +1,14 @@
 using IP.Verification.Api.Transport;
 using IP.Verification.Api;
 using IP.Verification.Api.Security;
+using IP.Verification.Api.External;
 using Microsoft.AspNetCore.Mvc;
 
 var builder = WebApplication.CreateBuilder(args);
 // Default request-start logs include the raw query string, which may contain rejected credentials.
 builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.Warning);
 builder.Services.AddVerificationIdentity();
+builder.Services.AddNotificationApiRoutes();
 builder.Services.AddVerificationPersistence();
 builder.Services.AddConfigurationLists();
 builder.Services.AddSchoolProgress();

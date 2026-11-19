@@ -16,4 +16,14 @@ k3s manifest 顯示 `account-private` namespace 內三個服務的 HTTPS Service
 
 使用者已指定寄信驗證**只能使用測試帳號，不得正式寄信**。介接演練須使用隔離郵件 sink、測試帳號及明確允許的測試收件位址；尚未配置時停止 send，不能退而使用 k3s 的正式收件人或既有正式 SMTP。正式 Notification API 的可用性只作契約與路由查證，不構成寄信授權。
 
+## EventBus、Seed 與分析器查證（WI-15-0011）
+
+外部服務依操作語意選擇邊界。Identity 的登入／session 驗證及需要即時結果的 Account 查詢，須以受控 HTTPS API 取得當次結果；把查詢改成事件會令授權判斷使用過期資料。催辦郵件是可延後執行的副作用：先在本服務的交易中保存 `ReminderRequest`、收件與內容快照及派送意圖，再由可恢復的背景工作者擷取待辦、先落盤嘗試 ID，最後經 Notification v2 API 派送並保存結果。背景工作者尚未實作，`Queued` 仍受 Q07 政策阻擋。事件可作工作者的喚醒訊號，但資料庫待辦才是可恢復的權威；不能因事件已發布就把催辦標成已寄送。`Unknown` 必須先對帳，不自動重試。
+
+本 repo 的 `src/cli/src/IPWeb.ReportImport.Cli` 引用 `Infrastructure.Seed` 3.2.0，主要用於匯入 DataPipeline；`src/verification` 沒有引用。相鄰 `kernal/Infrastructure.Seed/Event/EventBus.cs` 的 `PublishAsync` 會在目前程序建立 DI scope，從 `SubscriptionManager` 取得 handler 並逐一 await；目前查到的實作沒有跨程序傳輸、持久化佇列或交付確認。因此不能把這個 EventBus 當成 Notification 跨服務派送及故障復原保證，也無需為了路由設定把 Seed 加進 Verification。若未來選用獨立 broker，需另定 outbox、重複投遞、消費者冪等及故障恢復契約。
+
+`research/src/packages/csharp-analyzer/4.0.2` 提供 CSharpRule analyzer（CSR001～003）；`research/src/rules/csharp-test-rule` 提供測試規則 analyzer（CTR001～005）。目前 Verification 的 `.csproj`、`.props`、`.targets` 都沒有引用兩者。CSharpRule 4.0.2 已有發佈與回歸紀錄；CSharpTestRule 的 README 記載結構掃描、真實樣本驗收尚未完成。使用者已要求兩者套用於 Verification；後續須先保留真實程式與測試的原始診斷基線，辨識 static 職責、測試迴圈及同一方法中動作與斷言交錯造成的多重目的，再修正問題與接入建置。不能以關閉規則、降級嚴重度、純拆成更多測試或提高測試數量代替業務情境品質。
+
+本輪實作只加入 `NotificationApi` 設定驗證與集中路由：預設 Disabled，Configured 時要求容器注入 HTTPS 根 URI 和有界逾時；不放正式 domain、不呼叫 send。兩個 API 層關鍵測試驗證設定來源與預設停用。
+
 靜態來源：`../ulist/src/web/ulist.web/Infrastructure/Route/API.Notice.cs` SHA-256 `5e91d64ee3e59cbde5a280bbdffb0e619179a08aaad0d91235625ed2f5d8ef9e`；`Infrastructure/API/AbstractAPIService.cs` SHA-256 `8cc804da3409a798a2dea1d89c97f1b25b4f16ca316d718b6b91e85c6ea31cc8`；`Configurations/Registry/ServiceCollectionExtension.cs` SHA-256 `efe7f542a891fe7d65e002d057873340ee851d2d8fb0e2ecf80d38dca335a1cf`；`/home/cys/core/operations/server/k3s/manifests/80-account-private.yaml` SHA-256 `cb9815f7acdffc76e9579ce3cce286ba6e6dae8699f35bb24e643a15e7a91a55`。未讀取 Secret、未呼叫正式寄信端或修改 k3s。
