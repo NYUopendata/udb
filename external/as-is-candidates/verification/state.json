@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 114,
+  "state_revision": 115,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T04:31:16.763842+00:00",
+  "updated_at": "2026-11-19T04:36:04.954094+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1090,14 +1090,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-07-0041",
+    "active_round_id": "WI-07-0042",
     "active_work_item_id": "WI-07",
     "next_work_item_id": "WI-07",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "VERIFY_APPLICABILITY_SIGNATURE_CONCURRENCY",
+      "kind": "INVESTIGATE_FORMAL_APPLICABILITY_SOURCE",
       "target": "WI-07",
-      "description": "以隔離 SQL 驗證核章上傳與管理者調整適用集合並行時的序列化、舊核章失效、重送及故障回復；接續查證正式供數 adapter。"
+      "description": "查證正式可信供數、授權與容器設定來源，建立不寫正式資料庫的適用集合來源 adapter 契約與接合；不猜未裁定的期程調整／重開。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2096,7 +2096,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0038/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0039/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-07-0040/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-07-0041/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0041/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0042/README.md"
         ],
         "review_refs": []
       },
@@ -2153,12 +2154,13 @@
         "WI-07-0038",
         "WI-07-0039",
         "WI-07-0040",
-        "WI-07-0041"
+        "WI-07-0041",
+        "WI-07-0042"
       ],
       "completion_round_id": null,
       "last_error": {
-        "category": "APPLICABILITY_FORMAL_BINDING_AND_CONCURRENCY_PENDING",
-        "message": "管理 HTTP 與隔離 SQL 代表情境已接合；正式可信供數、IdentityServer 部署、並行核章、正式驗收與獨立複核尚未完成。",
+        "category": "APPLICABILITY_FORMAL_SOURCE_AND_REVIEW_PENDING",
+        "message": "管理 HTTP、隔離 SQL 交易與核章並行情境已驗證；正式可信供數、IdentityServer 部署、正式驗收及獨立複核尚未完成。",
         "blocks_entire_goal": false
       }
     },
@@ -41388,8 +41390,8 @@
           "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0041/InitialSchoolAssignmentSqlTests.ApplicabilityHttp.before-ctr002.cs.txt",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "ae3bfaa08d1d8dcc04829e51061a948c3c47f576",
+        "reconciliation_status": "MATCHED"
       },
       "deliverable_paths": [
         "src/verification/src/IP.Verification.Api/Program.cs",
@@ -41470,12 +41472,140 @@
           "sha256": "791b89205f510c49a83d72cf0ab3f89857e228e25e20f9cdf5afdd4ab20b7f22"
         }
       ]
+    },
+    {
+      "round_id": "WI-07-0042",
+      "kind": "APPLICABILITY_SIGNATURE_CONCURRENCY_VERIFICATION",
+      "work_item_id": "WI-07",
+      "started_at": "2026-11-19T04:36:04.954094+00:00",
+      "finished_at": "2026-11-19T04:36:04.954094+00:00",
+      "start_head": "ae3bfaa08d1d8dcc04829e51061a948c3c47f576",
+      "work_outcome": "COMPLETED",
+      "summary": "隔離 SQL 驗證核章提交與單校適用集合異動的兩種校級鎖順序；舊 ETag 或舊核章要求僅一方成功。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-07",
+          "WI-11",
+          "WI-12"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0041/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0040/README.md"
+        ],
+        "allowed_actions": [
+          "本機隔離 SQL 並行情境驗證",
+          "保留測試分析器問題原碼並修正測試"
+        ],
+        "blocked_actions": [
+          "正式資料庫寫入",
+          "正式來源或 IdentityServer 部署接合宣稱",
+          "WI-07 正式驗收或獨立複核"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "ae3bfaa08d1d8dcc04829e51061a948c3c47f576"
+        },
+        {
+          "id": "isolated-sql-upload-wins",
+          "status": "PASS"
+        },
+        {
+          "id": "isolated-sql-applicability-wins",
+          "status": "PASS"
+        },
+        {
+          "id": "related-sql-regression",
+          "status": "PASS",
+          "count_interpretation": "EXECUTION_SCOPE_ONLY_NOT_QUALITY"
+        },
+        {
+          "id": "ctr-new-test-file",
+          "status": "PASS",
+          "diagnostics": 0,
+          "preserved_original": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0042/PreUploadCheckCommandTests.ApplicabilityConcurrency.before-ctr005.cs.txt"
+        },
+        {
+          "id": "ctr-sql-project-build",
+          "status": "FAIL",
+          "classification": "PRE_EXISTING_CTR_DIAGNOSTICS"
+        },
+        {
+          "id": "formal-source-and-identity-deployment",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "formal-business-acceptance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-07-0042",
+        "expected_parent": "ae3bfaa08d1d8dcc04829e51061a948c3c47f576",
+        "allowed_paths": [
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.ApplicabilityConcurrency.cs",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0042/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-07-0042/verification-logs.tar.gz",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0042/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0042/PreUploadCheckCommandTests.ApplicabilityConcurrency.before-ctr005.cs.txt",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.ApplicabilityConcurrency.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-07-0042/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-07-0042/verification-logs.tar.gz",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0042/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0042/PreUploadCheckCommandTests.ApplicabilityConcurrency.before-ctr005.cs.txt",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "重新加入表冊列未開始且歷史不復用；測試以業務關鍵情境驗證，數量不是品質指標。",
+      "work_finished_at": "2026-11-19T04:36:04.954094+00:00",
+      "remaining_work": [
+        "正式可信供數 adapter 與 IdentityServer 部署接合",
+        "期程調整／重開未裁定規則",
+        "WI-07 正式驗收與獨立複核"
+      ],
+      "next_action": "查證正式可信供數、授權與容器設定來源，建立不寫正式資料庫的適用集合來源 adapter 契約與接合；不猜未裁定的期程調整／重開。",
+      "artifact_hashes": [
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.ApplicabilityConcurrency.cs",
+          "sha256": "2fc9482ccfcc762f7e0403e5c0a5f60f9e64d88eb397e8260bbbf4655b0fb830"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-07-0042/README.md",
+          "sha256": "6b4d694552959da28b10276a5c7aef8157111f84531d0997ab5680308da0a8bc"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-07-0042/verification-logs.tar.gz",
+          "sha256": "8e5d3d1dfcec25b3f3b9271a8fabf5b8f2c37f5c3d08a8284dda6201a9fae451"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0042/README.md",
+          "sha256": "1cf0b2fabe0abc532def7c1f99897b9c8701f88f009abce05f0fb4a1fffbc3db"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-07-0042/PreUploadCheckCommandTests.ApplicabilityConcurrency.before-ctr005.cs.txt",
+          "sha256": "e42c125586a7d55f1c6fe21a8942293f9d5cd6825192a6aa2b9f0c5175c648c0"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "7a4775230cb8d8de8b4d09eb18498c65394706e1",
+    "sha": "ae3bfaa08d1d8dcc04829e51061a948c3c47f576",
     "kind": "round",
-    "round_id": "WI-07-0040"
+    "round_id": "WI-07-0041"
   },
   "completion": {
     "goal_complete": false,
