@@ -17,7 +17,7 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace IP.Verification.Sql.Tests;
 
-public sealed class LegacyConsolidatedHttpTests
+public sealed partial class LegacyConsolidatedHttpTests
 {
     [Fact]
     public async Task Revoked_management_grant_blocks_replay_of_a_successful_http_close()
@@ -46,15 +46,17 @@ public sealed class LegacyConsolidatedHttpTests
         Assert.Equal("CLOSED", state.State);
     }
 
-    private async Task<string> Seed(LegacyConsolidatedSqlDatabase database, string catalog)
+    private async Task<string> Seed(LegacyConsolidatedSqlDatabase database, string catalog, string? reportKey = null)
     {
         var key = Guid.NewGuid().ToString("N")[..12];
-        var report = Environment.GetEnvironmentVariable("VERIFICATION_CONSOLIDATED_HTTP_REPORT") ?? throw new InvalidOperationException("HTTP catalog required.");
+        var report = reportKey ?? Environment.GetEnvironmentVariable("VERIFICATION_CONSOLIDATED_HTTP_REPORT") ?? throw new InvalidOperationException("HTTP catalog required.");
         await using var connection = await database.OpenAsync();
         using var seed = connection.CreateCommand();
         seed.CommandText = """
             SET XACT_ABORT ON;
             BEGIN TRANSACTION;
+            IF NOT EXISTS(SELECT 1 FROM dbo.QA_OPENDATA_STAT_AUDIT_STAGE_WINDOW WITH(UPDLOCK,HOLDLOCK)
+                WHERE PERIOD_KEY=@catalog AND SECTION=N'First')
             INSERT dbo.QA_OPENDATA_STAT_AUDIT_STAGE_WINDOW(PERIOD_KEY,SECTION,OPEN_AT_UTC,CLOSE_AT_UTC)
                 VALUES(@catalog,N'First',DATEADD(day,-1,SYSUTCDATETIME()),DATEADD(day,1,SYSUTCDATETIME()));
             INSERT dbo.QA_OPENDATA_STAT_AUDIT_FORM(QA_OPENDATA_STAT_KEY,QA_OPENDATA_STAT_SERIAL_KEY,
