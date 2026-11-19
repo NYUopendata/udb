@@ -20,23 +20,62 @@ public sealed partial class SchoolProgressListSqlTests
     [Fact]
     public async Task Product_http_di_reads_150_sql_schools_and_matches_get_aggregate()
     {
-        await using var f=await Fixture.Create(150);await using var host=new ListHost(f.Grants,f.Verifier);using var client=host.Client();
-        var body=await ReadHttp(client,f.Parent,"?pageSize=200");var rows=body.GetProperty("schoolVerifications").EnumerateArray().ToArray();Assert.Equal(150,rows.Length);
-        Assert.Equal(150,rows.Select(x=>x.GetProperty("name").GetString()).Distinct().Count());Assert.Single(rows.Select(x=>x.GetProperty("snapshotTime").GetString()).Distinct());
-        var states=rows.Select(x=>x.GetProperty("progressState").GetString()).ToArray();Assert.Equal(30,states.Count(x=>x=="NOT_STARTED"));Assert.Equal(60,states.Count(x=>x=="IN_PROGRESS"));Assert.Equal(30,states.Count(x=>x=="COMPLETED"));Assert.Equal(30,states.Count(x=>x=="NOT_REQUIRED"));
-        using var single=await client.GetAsync("/v1/"+f.Name(1));Assert.Equal(HttpStatusCode.OK,single.StatusCode);using var j=JsonDocument.Parse(await single.Content.ReadAsStringAsync());var row=rows.Single(x=>x.GetProperty("name").GetString()==f.Name(1));
-        foreach(var field in new[]{"etag","totalCount","completedCount","pendingCount","progressState","signatureState","signatureRequirementRevision"})Assert.Equal(j.RootElement.GetProperty(field).ToString(),row.GetProperty(field).ToString());
-        Assert.Equal("",body.GetProperty("nextPageToken").GetString());Assert.DoesNotContain("reportChecks",body.ToString());
+        await using var f=await Fixture.Create(150);
+        await using var host=new ListHost(f.Grants,f.Verifier);
+        using var client=host.Client();
+        var body=await ReadHttp(client,f.Parent,"?pageSize=200");
+        using var single=await client.GetAsync("/v1/"+f.Name(1));
+        using var detail=JsonDocument.Parse(await single.Content.ReadAsStringAsync());
+        var rows=body.GetProperty("schoolVerifications").EnumerateArray().ToArray();
+        var states=rows.Select(x=>x.GetProperty("progressState").GetString()).ToArray();
+        var listed=rows.Single(x=>x.GetProperty("name").GetString()==f.Name(1));
+
+        Assert.Equal(HttpStatusCode.OK,single.StatusCode);
+        Assert.Equal(150,rows.Length);
+        Assert.Equal(150,rows.Select(x=>x.GetProperty("name").GetString()).Distinct().Count());
+        Assert.Single(rows.Select(x=>x.GetProperty("snapshotTime").GetString()).Distinct());
+        Assert.Equal(30,states.Count(x=>x=="NOT_STARTED"));
+        Assert.Equal(60,states.Count(x=>x=="IN_PROGRESS"));
+        Assert.Equal(30,states.Count(x=>x=="COMPLETED"));
+        Assert.Equal(30,states.Count(x=>x=="NOT_REQUIRED"));
+        Assert.Equal(Projection(detail.RootElement),Projection(listed));
+        Assert.Equal("",body.GetProperty("nextPageToken").GetString());
+        Assert.DoesNotContain("reportChecks",body.ToString());
     }
+
+    private static ProgressProjection Projection(JsonElement value) => new(
+        value.GetProperty("etag").GetString()!,
+        value.GetProperty("totalCount").GetInt32(),
+        value.GetProperty("completedCount").GetInt32(),
+        value.GetProperty("pendingCount").GetInt32(),
+        value.GetProperty("progressState").GetString()!,
+        value.GetProperty("signatureState").GetString()!,
+        value.GetProperty("signatureRequirementRevision").GetString()!);
+
+    private sealed record ProgressProjection(string ETag,int TotalCount,int CompletedCount,int PendingCount,
+        string ProgressState,string SignatureState,string SignatureRequirementRevision);
     [Fact]
-    public async Task Product_http_sql_pages_resize_filter_and_invalidate_after_roster_change()
+    public async Task Product_http_sql_pages_resize_and_invalidate_after_roster_change()
     {
         await using var f=await Fixture.Create();await using var host=new ListHost(f.Grants,f.Verifier);using var client=host.Client();
-        var a=await ReadHttp(client,f.Parent,"?pageSize=1");var token=a.GetProperty("nextPageToken").GetString();Assert.False(string.IsNullOrEmpty(token));
-        var b=await ReadHttp(client,f.Parent,"?pageSize=200&pageToken="+token);Assert.Equal(4,b.GetProperty("schoolVerifications").GetArrayLength());Assert.Equal("",b.GetProperty("nextPageToken").GetString());
-        var filtered=await ReadHttp(client,f.Parent,"?filter="+Uri.EscapeDataString("state = \"IN_PROGRESS\"")+"&orderBy=name%20desc");Assert.Equal(new[]{f.Name(3),f.Name(2)},filtered.GetProperty("schoolVerifications").EnumerateArray().Select(x=>x.GetProperty("name").GetString()));
+        var first=await ReadHttp(client,f.Parent,"?pageSize=1");var token=first.GetProperty("nextPageToken").GetString();
+        var next=await ReadHttp(client,f.Parent,"?pageSize=200&pageToken="+token);
         await f.Execute("UPDATE verification.PeriodSchoolRosterMember SET StatisticalCode=N'0099' WHERE PeriodId=@p AND SchoolId='s005'");
         await ReadHttp(client,f.Parent,"?pageToken="+token,400,"REQUEST_INVALID");
+
+        Assert.False(string.IsNullOrEmpty(token));
+        Assert.Equal(4,next.GetProperty("schoolVerifications").GetArrayLength());
+        Assert.Equal("",next.GetProperty("nextPageToken").GetString());
+    }
+    [Fact]
+    public async Task Product_http_sql_filters_in_progress_schools_in_name_order()
+    {
+        await using var f=await Fixture.Create();
+        await using var host=new ListHost(f.Grants,f.Verifier);
+        using var client=host.Client();
+        var filtered=await ReadHttp(client,f.Parent,"?filter="+Uri.EscapeDataString("state = \"IN_PROGRESS\"")+"&orderBy=name%20desc");
+
+        Assert.Equal(new[]{f.Name(3),f.Name(2)},filtered.GetProperty("schoolVerifications").EnumerateArray().Select(x=>x.GetProperty("name").GetString()));
     }
     [Fact]
     public async Task Product_http_uses_current_school_scope_and_rechecks_revocation()
@@ -66,10 +105,17 @@ public sealed partial class SchoolProgressListSqlTests
         await using(var c=await f.Db.OpenAsync())await using(var t=(SqlTransaction)await c.BeginTransactionAsync())
         {
             await HoldRoster(c,t,f.Period);
-            try{for(var i=0;i<2;i++)await ReadHttp(client,f.Parent,status:503,reason:"PERSISTENCE_UNAVAILABLE");}
+            try
+            {
+                await ReadHttp(client,f.Parent,status:503,reason:"PERSISTENCE_UNAVAILABLE");
+                await ReadHttp(client,f.Parent,status:503,reason:"PERSISTENCE_UNAVAILABLE");
+            }
             finally{await t.RollbackAsync();}
         }
-        Assert.Equal(0,f.Verifier.Calls);Assert.Equal(5,(await ReadHttp(client,f.Parent,"?pageSize=200")).GetProperty("schoolVerifications").GetArrayLength());
+        var callsAfterFailures=f.Verifier.Calls;
+        var recovered=await ReadHttp(client,f.Parent,"?pageSize=200");
+        Assert.Equal(0,callsAfterFailures);
+        Assert.Equal(5,recovered.GetProperty("schoolVerifications").GetArrayLength());
     }
     private static async Task<JsonElement> ReadHttp(HttpClient client,string parent,string query="",int status=200,string? reason=null)
     {
