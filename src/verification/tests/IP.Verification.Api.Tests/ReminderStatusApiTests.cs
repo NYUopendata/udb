@@ -23,9 +23,9 @@ public sealed class ReminderStatusApiTests
     {
         await using var fixture = new Fixture();
         using var response = await fixture.Client.GetAsync(Path);
+        using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
         Assert.Equal(200, (int)response.StatusCode);
         Assert.True(response.Headers.CacheControl?.NoStore);
-        using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
         var resource = json.RootElement;
         Assert.Equal(School + "/reminders/" + ReminderId.ToString("N"), resource.GetProperty("name").GetString());
         Assert.Equal("UNKNOWN", resource.GetProperty("state").GetString());
@@ -35,35 +35,34 @@ public sealed class ReminderStatusApiTests
         Assert.Equal(1, fixture.Repository.Reads);
     }
 
-    [Fact]
-    public async Task School_role_and_cross_school_grant_cannot_read_reminder()
+    [Theory]
+    [InlineData(BusinessRole.School, false)]
+    [InlineData(BusinessRole.Workgroup, true)]
+    public async Task School_role_or_cross_school_grant_cannot_read_reminder(BusinessRole role, bool crossSchool)
     {
         await using var fixture = new Fixture();
-        foreach (var grant in new[]
-        {
-            new ResourceGrant(BusinessRole.School, VerificationOperation.ReadReminder, School, true),
-            new ResourceGrant(BusinessRole.Workgroup, VerificationOperation.ReadReminder,
-                School.Replace("s01", "s02", StringComparison.Ordinal), true)
-        })
-        {
-            fixture.Source.Grants = [grant];
-            using var response = await fixture.Client.GetAsync(Path);
-            Assert.Equal(403, (int)response.StatusCode);
-            using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
-            Assert.Contains(json.RootElement.GetProperty("error").GetProperty("details").EnumerateArray(),
-                x => x.TryGetProperty("reason", out var reason) && reason.GetString() == "ACCESS_DENIED");
-        }
+        var resource = crossSchool ? School.Replace("s01", "s02", StringComparison.Ordinal) : School;
+        fixture.Source.Grants = [new ResourceGrant(role, VerificationOperation.ReadReminder, resource, true)];
+        using var response = await fixture.Client.GetAsync(Path);
+        using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        Assert.Equal(403, (int)response.StatusCode);
+        Assert.Contains(json.RootElement.GetProperty("error").GetProperty("details").EnumerateArray(),
+            x => x.TryGetProperty("reason", out var reason) && reason.GetString() == "ACCESS_DENIED");
         Assert.Equal(0, fixture.Repository.Reads);
     }
 
     [Fact]
-    public async Task Unconfigured_persistence_and_query_parameters_fail_without_reading()
+    public async Task Unconfigured_reminder_runtime_is_unavailable_without_storage_read()
     {
         await using var unconfigured = new Fixture(useRuntime: false);
         using var unavailable = await unconfigured.Client.GetAsync(Path);
         Assert.Equal(503, (int)unavailable.StatusCode);
         Assert.Equal(0, unconfigured.Repository.Reads);
+    }
 
+    [Fact]
+    public async Task Unsupported_query_is_rejected_without_storage_read()
+    {
         await using var configured = new Fixture();
         using var invalid = await configured.Client.GetAsync(Path + "?recipientSnapshot=ignored");
         Assert.Equal(400, (int)invalid.StatusCode);
@@ -71,23 +70,30 @@ public sealed class ReminderStatusApiTests
     }
 
     [Fact]
-    public async Task List_route_returns_bounded_page_and_rejects_unsupported_filter()
+    public async Task List_route_returns_bounded_page_and_next_page()
     {
         await using var fixture = new Fixture(includeList: true);
         using var first = await fixture.Client.GetAsync("/v1/" + School + "/reminders?pageSize=1");
-        Assert.Equal(200, (int)first.StatusCode);
         using var page = JsonDocument.Parse(await first.Content.ReadAsStringAsync());
-        Assert.Single(page.RootElement.GetProperty("reminders").EnumerateArray());
         var token = page.RootElement.GetProperty("nextPageToken").GetString();
-        Assert.False(string.IsNullOrWhiteSpace(token));
-        using var second = await fixture.Client.GetAsync("/v1/" + School + "/reminders?pageSize=1&pageToken=" + Uri.EscapeDataString(token));
-        Assert.Equal(200, (int)second.StatusCode);
+        using var second = await fixture.Client.GetAsync("/v1/" + School + "/reminders?pageSize=1&pageToken=" + Uri.EscapeDataString(token ?? throw new InvalidOperationException("The first page did not issue a cursor.")));
         using var last = JsonDocument.Parse(await second.Content.ReadAsStringAsync());
+        Assert.Equal(200, (int)first.StatusCode);
+        Assert.Single(page.RootElement.GetProperty("reminders").EnumerateArray());
+        Assert.False(string.IsNullOrWhiteSpace(token));
+        Assert.Equal(200, (int)second.StatusCode);
         Assert.Single(last.RootElement.GetProperty("reminders").EnumerateArray());
         Assert.Equal("", last.RootElement.GetProperty("nextPageToken").GetString());
+        Assert.Equal(2, fixture.ListRepository.Reads);
+    }
+
+    [Fact]
+    public async Task List_route_rejects_unsupported_filter_before_storage()
+    {
+        await using var fixture = new Fixture(includeList: true);
         using var invalid = await fixture.Client.GetAsync("/v1/" + School + "/reminders?filter=state%3DFAILED");
         Assert.Equal(400, (int)invalid.StatusCode);
-        Assert.Equal(2, fixture.ListRepository.Reads);
+        Assert.Equal(0, fixture.ListRepository.Reads);
     }
 
     private sealed class Repository : IReminderStatusRepository

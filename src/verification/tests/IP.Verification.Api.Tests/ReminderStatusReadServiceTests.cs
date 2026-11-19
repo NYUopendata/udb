@@ -24,9 +24,7 @@ public sealed class ReminderStatusReadServiceTests
     public async Task Unknown_attempt_remains_distinct_from_failure_and_delivery()
     {
         var id = Guid.NewGuid();
-        var fact = new ReminderStatusFact(id, School, Guid.NewGuid(), "etag", 1, "OUTSTANDING_CHECKS", 1,
-            "QUEUED", Now, "{}", "{}", [new(Guid.NewGuid(), 1, "UNKNOWN", Now.AddMinutes(1),
-                Now.AddMinutes(2), null, "TIMEOUT", null)]);
+        var fact = UnknownFact(id);
         var store = new Store(fact);
         var service = new ReminderStatusReadService(new(new Grants(BusinessRole.Workgroup)), store);
         var result = await service.GetAsync(Actor, School + "/reminders/" + id.ToString("N"));
@@ -34,12 +32,22 @@ public sealed class ReminderStatusReadServiceTests
         Assert.Equal("UNKNOWN", result.Resource!.Status);
         Assert.Equal("TIMEOUT", Assert.Single(result.Resource.Attempts).ErrorCode);
         Assert.Equal(1, store.Reads);
+    }
 
+    [Fact]
+    public async Task Invalid_recipient_snapshot_is_not_returned_as_a_reminder()
+    {
+        var id = Guid.NewGuid();
+        var fact = UnknownFact(id);
         var corrupt = new ReminderStatusReadService(new(new Grants(BusinessRole.Workgroup)),
             new Store(fact with { RecipientSnapshotJson = "[]" }));
         Assert.Equal(ReminderStatusReadOutcome.DataUnavailable,
             (await corrupt.GetAsync(Actor, School + "/reminders/" + id.ToString("N"))).Outcome);
     }
+
+    private static ReminderStatusFact UnknownFact(Guid id) => new(id, School, Guid.NewGuid(), "etag", 1,
+        "OUTSTANDING_CHECKS", 1, "QUEUED", Now, "{}", "{}",
+        [new(Guid.NewGuid(), 1, "UNKNOWN", Now.AddMinutes(1), Now.AddMinutes(2), null, "TIMEOUT", null)]);
 
     private sealed class Grants(BusinessRole role) : IAccessGrantSource
     {
