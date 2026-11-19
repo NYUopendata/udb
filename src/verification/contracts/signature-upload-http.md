@@ -6,7 +6,7 @@ WI-11-0009；接合[完整上傳應用](signature-upload-application.md)。本�
 
 `POST /v1/verificationPeriods/{period}/schoolVerifications/{school}/signatureSubmissions`
 
-依[AIP-133](https://google.aip.dev/133)，parent位於路徑，body直接是資源，不再包一層signatureSubmission；成功200回SignatureSubmission。可選UUIDv4 requestId放query，依[AIP-155](https://google.aip.dev/155)綁定目前主體、校期及完整語意內容。未提供時不承諾一般重送去重，但已上傳鎖定及核章要求唯一性仍有效。
+依[AIP-133](https://google.aip.dev/133)，parent位於路徑，body直接是資源，不再包一層signatureSubmission；成功200回SignatureSubmission。可選UUIDv4 requestId放query，依[AIP-155](https://google.aip.dev/155)綁定目前主體、校期及完整語意內容。未提供時不承諾一般重送去重；截止前以新完整組再次提交會切換目前有效核章，原組留歷史。
 
 | 位置 | 欄位 | 規則 |
 |---|---|---|
@@ -38,7 +38,7 @@ DependencyTimeoutSeconds用於完整應用操作期限及原有檔案／觀察�
 |---|---|---|
 | 400 | REQUEST_INVALID、REQUEST_ID_REUSED | 欄位／檔案限制不符，或相同識別用於不同內容 |
 | 400 | CHECKS_INCOMPLETE、SIGNATURE_NOT_APPLICABLE、SUMMARY_OUTDATED | 全校資格或核章快照不符 |
-| 400 | PERIOD_NOT_OPEN、PERIOD_CLOSED、SIGNATURE_LOCKED | 期程或已上傳狀態不允許新提交 |
+| 400 | PERIOD_NOT_OPEN、PERIOD_CLOSED、SIGNATURE_LOCKED | 期程或其他實際鎖定條件拒絕提交；不能只因曾上傳而拒絕截止前重傳 |
 | 401／403 | IDENTITY_REQUIRED／ACCESS_DENIED | 沿用身分及精確校期授權 |
 | 404 | RESOURCE_NOT_FOUND | 已驗權範圍內找不到校期／嘗試 |
 | 413／415 | SIGNATURE_REQUEST_TOO_LARGE／SIGNATURE_MEDIA_TYPE_UNSUPPORTED | HTTP容量或傳輸格式不符 |
@@ -46,7 +46,7 @@ DependencyTimeoutSeconds用於完整應用操作期限及原有檔案／觀察�
 | 503 | PERSISTENCE_UNAVAILABLE、ACCESS_SOURCE_UNAVAILABLE、SIGNATURE_FILE_CLEANUP_REQUIRED | 既有依賴不可用或需對帳 |
 | 500 | SIGNATURE_FILES_INVALID、INTERNAL_ERROR | 檔案完整性異常或未預期故障；不揭露SQL訊息、儲存路徑或檔案內容 |
 
-所有入口回應no-store。成功後立即鎖定；Withdraw回CHECK_LOCKED。當前進度經原生證據與實體檔校驗才轉COMPLETED；成功重送回原資源，不等於保證目前證據仍有效。正式完整錯誤／傳輸壓力量測與歷史資源狀態仍須後續驗收。
+所有入口回應no-store。成功後立即形成目前有效核章；截止前仍可依權限修改檢核、再次上傳或刪除目前組內單檔，狀態依有效證據重算。[後續裁定](../../../external/as-is-candidates/verification/review/decisions-signature-replacement.md)取代本文件原先的上傳即鎖定規則。成功重送回原資源不等於目前證據仍有效。正式完整錯誤／傳輸壓力量測與歷史資源狀態仍須後續驗收。
 
 ## 證據邊界
 

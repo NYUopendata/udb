@@ -1,0 +1,16 @@
+{
+  "source_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentReadHttp.cs",
+  "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0022/SignatureAttachmentReadHttp.before-ctr-split.cs.txt",
+  "source_sha256": "c16b4525a1648abf72cd9af93834be7e5f2be6af8ce1bb5a212109356753f9c9",
+  "source_git_status": "UNTRACKED_NEW_FILE",
+  "base_head": "b589207c0ba5836dea37d303da6f86726fe4a4d2",
+  "diagnostic": "CTR002",
+  "location": "Original_school_can_read_saved_attachment_but_deleted_content_is_unavailable",
+  "preservation": "Full source before splitting action/assert phases; snapshot must not be overwritten",
+  "additional_snapshot": {
+    "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0022/SignatureAttachmentReadHttp.before-ctr-revocation.cs.txt",
+    "source_sha256": "74b3203c8ebacd6936bfa37d239c8fa77f558be846fc6af99e297069fbc3dd4f",
+    "diagnostic": "CTR002",
+    "location": "Revoked_access_during_file_read_does_not_return_attachment_bytes"
+  }
+}

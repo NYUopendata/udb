@@ -8,8 +8,50 @@ using Microsoft.AspNetCore.Mvc;
 namespace IP.Verification.Api.Controllers;
 
 [ApiController]
-public sealed class SignatureAttachmentsController(SignatureAttachmentDeletionRuntime runtime) : ControllerBase
+public sealed class SignatureAttachmentsController(SignatureAttachmentDeletionRuntime runtime,
+    SignatureHistoryRuntime history, ResourceAuthorizer authorizer) : ControllerBase
 {
+    [HttpGet("/v1/verificationPeriods/{period}/schoolVerifications/{school}/signatureSubmissions/{submission}/attachments/{attachment}")]
+    [VerificationAccess(VerificationOperation.ReadSignatureAttachment)]
+    public async Task<IActionResult> Get(string period, string school, string submission, string attachment,
+        CancellationToken cancellationToken)
+    {
+        if (Request.Query.Count != 0 || !Guid.TryParseExact(submission, "N", out var submissionId)
+            || submissionId == Guid.Empty || !Guid.TryParseExact(attachment, "N", out var attachmentId)
+            || attachmentId == Guid.Empty) return BadRequest(ApiErrors.InvalidRequest());
+        if (history.Repository is null) return StatusCode(503, ApiErrors.SignatureUploadUnavailable());
+        var name = $"verificationPeriods/{period}/schoolVerifications/{school}";
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        timeout.CancelAfter(history.OperationTimeout);
+        SignatureAttachmentContentResult result;
+        try { result = await history.Repository.ReadAttachmentAsync(name, submissionId, attachmentId, timeout.Token); }
+        catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+        { return StatusCode(503, ApiErrors.SignatureFilesUnavailable()); }
+        if (result.Status == SignatureAttachmentContentStatus.Found)
+        {
+            var actor = HttpContext.Features.Get<VerificationActor>() ?? throw new InvalidOperationException("Missing verified actor.");
+            var target = VerificationTarget.TryParse(name, out var schoolTarget) ? schoolTarget! :
+                throw new InvalidOperationException("Invalid verified school target.");
+            AccessDecision currentAccess;
+            try { currentAccess = await authorizer.AuthorizeAsync(actor, VerificationOperation.ReadSignatureAttachment,
+                target, timeout.Token); }
+            catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+            { return StatusCode(503, ApiErrors.AccessUnavailable()); }
+            if (currentAccess.Status == AccessStatus.Unavailable) return StatusCode(503, ApiErrors.AccessUnavailable());
+            if (currentAccess.Status != AccessStatus.Allowed) return StatusCode(403, ApiErrors.PermissionDenied());
+        }
+        return result.Status switch
+        {
+            SignatureAttachmentContentStatus.Found => File(result.Content!, "application/octet-stream",
+                attachmentId.ToString("N") + ".bin"),
+            SignatureAttachmentContentStatus.NotFound or SignatureAttachmentContentStatus.Deleted =>
+                NotFound(ApiErrors.ResourceNotFound()),
+            SignatureAttachmentContentStatus.FilesUnavailable => StatusCode(503, ApiErrors.SignatureFilesUnavailable()),
+            SignatureAttachmentContentStatus.IntegrityMismatch => StatusCode(500, ApiErrors.SignatureFilesInvalid()),
+            _ => StatusCode(503, ApiErrors.SignatureDataUnavailable())
+        };
+    }
+
     [HttpDelete("/v1/verificationPeriods/{period}/schoolVerifications/{school}/signatureSubmissions/{submission}/attachments/{attachment}")]
     [VerificationAccess(VerificationOperation.DeleteSignatureAttachment)]
     public async Task<IActionResult> Delete(string period, string school, string submission, string attachment,

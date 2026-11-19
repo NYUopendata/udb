@@ -1,15 +1,15 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 117,
+  "state_revision": 118,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T04:48:10.945473+00:00",
+  "updated_at": "2026-11-19T05:01:57.294675+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
   "specification": {
     "plan_path": "external/as-is-candidates/verification/work-items/items.json",
     "plan_status": "candidate/pending-review",
-    "decision_revision": "M01-M20+SIGNATURE-REPLACEMENT-20261119+PHYSICAL-DELETE-APPLICABILITY-READD-20261119",
+    "decision_revision": "M01-M20+SIGNATURE-REPLACEMENT-20261119+PHYSICAL-DELETE-APPLICABILITY-READD-20261119+Q05-HISTORY-READ-RETENTION-20261119",
     "rules_count": 18,
     "acceptance_case_count": 32,
     "work_item_count": 23,
@@ -29,7 +29,7 @@
       },
       {
         "path": "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
-        "sha256": "3a3ce5ce1d5daae748afafded64bc56180b0f9f55b5017ec8c987e78a38fb275"
+        "sha256": "cc273c80af4f7821598522f0028dc1cef97b14e9c24f513b2a63bf3d610f544a"
       },
       {
         "path": "external/as-is-candidates/verification/review/03-api-contract.md",
@@ -41,7 +41,7 @@
       },
       {
         "path": "external/as-is-candidates/verification/review/05-review-decisions.md",
-        "sha256": "2f98b0e286c12d3cf89757d9ab42322f8cc5973e3dd56731e9b0b4d8b4778234"
+        "sha256": "ee980539ac1902afc60184ad6655196c7c9b18975b94b930552d1d4f3b90004b"
       },
       {
         "path": "external/as-is-candidates/verification/review/06-ui-and-progress.md",
@@ -49,7 +49,7 @@
       },
       {
         "path": "external/as-is-candidates/verification/review/decisions-signature-upload.md",
-        "sha256": "a5a65a6d5d2e426cf0125365b31afa44cfdbb082939543750366d82b3551160b"
+        "sha256": "d9d6897d254fb422e678feee752ebae73d9a7c91087356efa71e61b855826d20"
       },
       {
         "path": "external/as-is-candidates/verification/review/decisions-admin-unlock.md",
@@ -57,7 +57,7 @@
       },
       {
         "path": "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
-        "sha256": "98ccc5a4aee5d6b19cc8bc90af2b6712546047dcaf8bc7f0de557c1bb8ca505f"
+        "sha256": "5c2855104dab82cff8cdb3b2acadc9f6fcc7eead09a3c2102f9dd6a257ba0a90"
       },
       {
         "path": "external/as-is-candidates/verification/review/decisions-applicability-changes.md",
@@ -1010,6 +1010,66 @@
           "WI-19",
           "WI-20"
         ]
+      },
+      {
+        "round_id": "WI-11-0022",
+        "recorded_at": "2026-11-19T05:01:57.294675+00:00",
+        "path": "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+        "previous_sha256": "3a3ce5ce1d5daae748afafded64bc56180b0f9f55b5017ec8c987e78a38fb275",
+        "sha256": "cc273c80af4f7821598522f0028dc1cef97b14e9c24f513b2a63bf3d610f544a",
+        "user_statement": "原校學校、作業小組、系統管理者可讀；未刪歷史核章檔永久保存，直到另訂清理規則。",
+        "reason": "回填核章歷史讀權與保留裁定，修正 Q05 待裁定文字。",
+        "impact": "WI-11 歷史附件 API、WI-18 正式授權與儲存驗收、WI-19 UI 歷史入口；不更動正式資料庫唯讀限制。",
+        "affected_items": [
+          "WI-11",
+          "WI-18",
+          "WI-19"
+        ]
+      },
+      {
+        "round_id": "WI-11-0022",
+        "recorded_at": "2026-11-19T05:01:57.294675+00:00",
+        "path": "external/as-is-candidates/verification/review/05-review-decisions.md",
+        "previous_sha256": "2f98b0e286c12d3cf89757d9ab42322f8cc5973e3dd56731e9b0b4d8b4778234",
+        "sha256": "ee980539ac1902afc60184ad6655196c7c9b18975b94b930552d1d4f3b90004b",
+        "user_statement": "原校學校、作業小組、系統管理者可讀；未刪歷史核章檔永久保存，直到另訂清理規則。",
+        "reason": "回填核章歷史讀權與保留裁定，修正 Q05 待裁定文字。",
+        "impact": "WI-11 歷史附件 API、WI-18 正式授權與儲存驗收、WI-19 UI 歷史入口；不更動正式資料庫唯讀限制。",
+        "affected_items": [
+          "WI-11",
+          "WI-18",
+          "WI-19"
+        ]
+      },
+      {
+        "round_id": "WI-11-0022",
+        "recorded_at": "2026-11-19T05:01:57.294675+00:00",
+        "path": "external/as-is-candidates/verification/review/decisions-signature-upload.md",
+        "previous_sha256": "a5a65a6d5d2e426cf0125365b31afa44cfdbb082939543750366d82b3551160b",
+        "sha256": "d9d6897d254fb422e678feee752ebae73d9a7c91087356efa71e61b855826d20",
+        "user_statement": "原校學校、作業小組、系統管理者可讀；未刪歷史核章檔永久保存，直到另訂清理規則。",
+        "reason": "回填核章歷史讀權與保留裁定，修正 Q05 待裁定文字。",
+        "impact": "WI-11 歷史附件 API、WI-18 正式授權與儲存驗收、WI-19 UI 歷史入口；不更動正式資料庫唯讀限制。",
+        "affected_items": [
+          "WI-11",
+          "WI-18",
+          "WI-19"
+        ]
+      },
+      {
+        "round_id": "WI-11-0022",
+        "recorded_at": "2026-11-19T05:01:57.294675+00:00",
+        "path": "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+        "previous_sha256": "98ccc5a4aee5d6b19cc8bc90af2b6712546047dcaf8bc7f0de557c1bb8ca505f",
+        "sha256": "5c2855104dab82cff8cdb3b2acadc9f6fcc7eead09a3c2102f9dd6a257ba0a90",
+        "user_statement": "原校學校、作業小組、系統管理者可讀；未刪歷史核章檔永久保存，直到另訂清理規則。",
+        "reason": "回填核章歷史讀權與保留裁定，修正 Q05 待裁定文字。",
+        "impact": "WI-11 歷史附件 API、WI-18 正式授權與儲存驗收、WI-19 UI 歷史入口；不更動正式資料庫唯讀限制。",
+        "affected_items": [
+          "WI-11",
+          "WI-18",
+          "WI-19"
+        ]
       }
     ]
   },
@@ -1090,14 +1150,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-11-0021",
+    "active_round_id": "WI-11-0022",
     "active_work_item_id": "WI-11",
     "next_work_item_id": "WI-11",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "REVIEW_SIGNATURE_REMAINING_GAPS",
+      "kind": "IMPLEMENT_SIGNATURE_HISTORY_DISCOVERY_HTTP",
       "target": "WI-11",
-      "description": "檢視 WI-11 現有上傳與刪除交易的剩餘業務風險及正式儲存接合條件；不重複增加同型測試。"
+      "description": "續 WI-11：接公開歷史提交清單與單筆 metadata，讓已授權使用者取得附件識別並依相同讀權下載；先核對內部 cursor 與授權邊界。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2339,7 +2399,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0018.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0019.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0020.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-11-0021/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0021/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0022/README.md"
         ],
         "review_refs": []
       },
@@ -2375,7 +2436,8 @@
         "WI-11-0018",
         "WI-11-0019",
         "WI-11-0020",
-        "WI-11-0021"
+        "WI-11-0021",
+        "WI-11-0022"
       ],
       "completion_round_id": null,
       "last_error": null
@@ -41818,8 +41880,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-11-0021/verification-logs.tar.gz",
           "external/as-is-candidates/verification/state.json"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "b589207c0ba5836dea37d303da6f86726fe4a4d2",
+        "reconciliation_status": "MATCHED"
       },
       "deliverable_paths": [
         "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureReplacementFailure.cs",
@@ -41850,12 +41912,244 @@
           "sha256": "241af9d7101833f9adaea44b6e8a499f6ec01057d97cc32cb5f2a4dcfce88470"
         }
       ]
+    },
+    {
+      "round_id": "WI-11-0022",
+      "kind": "SIGNATURE_ATTACHMENT_AUTHORIZED_HTTP_READ",
+      "work_item_id": "WI-11",
+      "started_at": "2026-11-19T05:01:57.294675+00:00",
+      "finished_at": "2026-11-19T05:01:57.294675+00:00",
+      "start_head": "b589207c0ba5836dea37d303da6f86726fe4a4d2",
+      "work_outcome": "COMPLETED",
+      "summary": "回填核章歷史讀權與保留裁定，提供精確校期授權的歷史附件 GET；刪除後不可讀，讀取期間撤權不返回內容。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-09",
+          "WI-11"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0021/README.md"
+        ],
+        "allowed_actions": [
+          "隔離 SQL 與私有檔案讀取",
+          "API 契約及授權實作"
+        ],
+        "blocked_actions": [
+          "正式資料庫寫入",
+          "正式同等儲存或 IdentityServer 驗收宣稱"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "b589207c0ba5836dea37d303da6f86726fe4a4d2"
+        },
+        {
+          "id": "specification-input-reconciliation",
+          "status": "PASS",
+          "changed_paths": [
+            "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+            "external/as-is-candidates/verification/review/05-review-decisions.md",
+            "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+            "external/as-is-candidates/verification/review/decisions-signature-upload.md"
+          ]
+        },
+        {
+          "id": "product-build",
+          "status": "PASS"
+        },
+        {
+          "id": "isolated-sql-http-business-scenarios",
+          "status": "PASS"
+        },
+        {
+          "id": "new-test-ctr-diagnostics",
+          "status": "PASS",
+          "scope": "NEW_TEST_FILE_ONLY"
+        },
+        {
+          "id": "whole-project-ctr-rebuild",
+          "status": "FAIL",
+          "reason": "PRE_EXISTING_DIAGNOSTICS"
+        },
+        {
+          "id": "original-test-source-hashes",
+          "status": "PASS"
+        },
+        {
+          "id": "document-links",
+          "status": "PASS"
+        },
+        {
+          "id": "formal-identity-and-storage",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "public-history-discovery",
+          "status": "NOT_IMPLEMENTED"
+        },
+        {
+          "id": "formal-business-acceptance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-11-0022",
+        "expected_parent": "b589207c0ba5836dea37d303da6f86726fe4a4d2",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+          "external/as-is-candidates/verification/review/decisions-signature-upload.md",
+          "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+          "external/as-is-candidates/verification/review/05-review-decisions.md",
+          "src/verification/contracts/signature-attachment-read-http.md",
+          "src/verification/contracts/signature-upload-application.md",
+          "src/verification/contracts/signature-upload-http.md",
+          "src/verification/contracts/signature-submission-transaction.md",
+          "src/verification/src/IP.Verification.Application/Authorization/AccessModels.cs",
+          "src/verification/src/IP.Verification.Application/Authorization/VerificationTarget.cs",
+          "src/verification/src/IP.Verification.Application/Authorization/ResourceAuthorizer.cs",
+          "src/verification/src/IP.Verification.Api/SignatureUploadRegistration.cs",
+          "src/verification/src/IP.Verification.Api/Controllers/SignatureAttachmentsController.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentReadHttp.cs",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0022/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-11-0022/verification-logs.tar.gz",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0022/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0022/source.json",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0022/SignatureAttachmentReadHttp.before-ctr-split.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0022/SignatureAttachmentReadHttp.before-ctr-revocation.cs.txt",
+          "external/as-is-candidates/verification/state.json"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+        "external/as-is-candidates/verification/review/decisions-signature-upload.md",
+        "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+        "external/as-is-candidates/verification/review/05-review-decisions.md",
+        "src/verification/contracts/signature-attachment-read-http.md",
+        "src/verification/contracts/signature-upload-application.md",
+        "src/verification/contracts/signature-upload-http.md",
+        "src/verification/contracts/signature-submission-transaction.md",
+        "src/verification/src/IP.Verification.Application/Authorization/AccessModels.cs",
+        "src/verification/src/IP.Verification.Application/Authorization/VerificationTarget.cs",
+        "src/verification/src/IP.Verification.Application/Authorization/ResourceAuthorizer.cs",
+        "src/verification/src/IP.Verification.Api/SignatureUploadRegistration.cs",
+        "src/verification/src/IP.Verification.Api/Controllers/SignatureAttachmentsController.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentReadHttp.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-11-0022/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-11-0022/verification-logs.tar.gz",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0022/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0022/source.json",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0022/SignatureAttachmentReadHttp.before-ctr-split.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0022/SignatureAttachmentReadHttp.before-ctr-revocation.cs.txt",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "原校學校、作業小組、系統管理者可讀歷史核章檔；未刪內容永久保存直到另訂清理規則。",
+      "work_finished_at": "2026-11-19T05:01:57.294675+00:00",
+      "remaining_work": [
+        "公開歷史清單與單筆 metadata、分頁 token",
+        "正式 IdentityServer 資源授權來源及正式同等儲存",
+        "WI-11 業務驗收與獨立複核"
+      ],
+      "next_action": "續 WI-11：接公開歷史提交清單與單筆 metadata，讓已授權使用者取得附件識別並依相同讀權下載；先核對內部 cursor 與授權邊界。",
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/review/decisions-signature-replacement.md",
+          "sha256": "5c2855104dab82cff8cdb3b2acadc9f6fcc7eead09a3c2102f9dd6a257ba0a90"
+        },
+        {
+          "path": "external/as-is-candidates/verification/review/decisions-signature-upload.md",
+          "sha256": "d9d6897d254fb422e678feee752ebae73d9a7c91087356efa71e61b855826d20"
+        },
+        {
+          "path": "external/as-is-candidates/verification/review/02-requirements-and-flow.md",
+          "sha256": "cc273c80af4f7821598522f0028dc1cef97b14e9c24f513b2a63bf3d610f544a"
+        },
+        {
+          "path": "external/as-is-candidates/verification/review/05-review-decisions.md",
+          "sha256": "ee980539ac1902afc60184ad6655196c7c9b18975b94b930552d1d4f3b90004b"
+        },
+        {
+          "path": "src/verification/contracts/signature-attachment-read-http.md",
+          "sha256": "a28fb348063eb029f54fc2c6162d7a7557c763457043941d3e05de36496cbd3d"
+        },
+        {
+          "path": "src/verification/contracts/signature-upload-application.md",
+          "sha256": "df5c0a386827686311cc4a09387bb9e11436deb3ed970643670406c32b1d0da4"
+        },
+        {
+          "path": "src/verification/contracts/signature-upload-http.md",
+          "sha256": "37ab607f602b0501fefaf8ea1ac51eb3bf88927fd2fc675d4cb6a8b573602df2"
+        },
+        {
+          "path": "src/verification/contracts/signature-submission-transaction.md",
+          "sha256": "15eb925dc54c06e504408e69b096f9b432c382f214e2ac38643c985a8a8d891e"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/Authorization/AccessModels.cs",
+          "sha256": "d20f3088185fbfd21638d8138c069253c3d83ac19eed1351d8e2ca4e183a4c21"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/Authorization/VerificationTarget.cs",
+          "sha256": "2a7776e6e6aff6a3e57407f0a39c282e8f151425ee88e526de4499a0e08b1c05"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/Authorization/ResourceAuthorizer.cs",
+          "sha256": "23280b7b67f89c8d29d4b5b8297f1ab6bb673b4835a07666ad946ed18c518ea4"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/SignatureUploadRegistration.cs",
+          "sha256": "8aa8cdee7bdf5fdea8e7fb3a504566329190978e2f0490daac4e6ceccc4706c2"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/Controllers/SignatureAttachmentsController.cs",
+          "sha256": "fc4e392bfb5581d734433bbcf257d7776425d59c9bc9c3b2bcdccafd2692dfb6"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentReadHttp.cs",
+          "sha256": "1f3c198b621a217f3466259a553ae39336a19daaca4e66b902136c4dba3b2b95"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-11-0022/README.md",
+          "sha256": "f2567e3b7fdf2453db91998cd7522d2ad97e80ebe697a27f874b5105314b7abb"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-11-0022/verification-logs.tar.gz",
+          "sha256": "f654789e3102553aaacbe74d11f3c92df28c2e9dc2dec1ab505a7a222a4e1709"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0022/README.md",
+          "sha256": "c3fd47e1e0e8a88cc982890bc3f371559d4e579bd1cc2b2de1d90a76c36eac62"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0022/source.json",
+          "sha256": "90d2a9261dbc13dc63d47203b186ca4c6f1ff0dd40f78af7c4a0b18cecb1042b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0022/SignatureAttachmentReadHttp.before-ctr-split.cs.txt",
+          "sha256": "c16b4525a1648abf72cd9af93834be7e5f2be6af8ce1bb5a212109356753f9c9"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/development/WI-11-0022/SignatureAttachmentReadHttp.before-ctr-revocation.cs.txt",
+          "sha256": "74b3203c8ebacd6936bfa37d239c8fa77f558be846fc6af99e297069fbc3dd4f"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "46fc27d5bb03a386569cbaf2ec802e97010f7438",
+    "sha": "b589207c0ba5836dea37d303da6f86726fe4a4d2",
     "kind": "round",
-    "round_id": "WI-07-0043"
+    "round_id": "WI-11-0021"
   },
   "completion": {
     "goal_complete": false,
@@ -41968,6 +42262,18 @@
         "WI-11-0015",
         "WI-11-0016"
       ]
+    },
+    {
+      "id": "Q05-HISTORY-READ-RETENTION-20261119",
+      "source": "User answers to call_fa48c731f7fd44a19ede3833c710cfe6 items 0/1",
+      "confirmed_texts": [
+        "原校學校、作業小組、系統管理者可讀（建議）",
+        "永久保存，直到另訂清理規則"
+      ],
+      "scope": "第一階段核章歷史附件讀權與未刪內容保留；被刪內容仍只留摘要與紀錄",
+      "status": "BACKFILLED_PARTIAL_IMPLEMENTATION",
+      "applied_round": "WI-11-0022",
+      "evidence_ref": "external/as-is-candidates/verification/review/decisions-signature-replacement.md"
     }
   ]
 }

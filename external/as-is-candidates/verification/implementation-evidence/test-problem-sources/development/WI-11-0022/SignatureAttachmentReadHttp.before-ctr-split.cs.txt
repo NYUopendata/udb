@@ -1,0 +1,106 @@
+using System.Globalization;
+using System.Net;
+using IP.Verification.Application.Authorization;
+using IP.Verification.Application.Persistence;
+using IP.Verification.Infrastructure;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+
+namespace IP.Verification.Sql.Tests;
+
+public sealed partial class PreUploadCheckCommandTests
+{
+    [Fact]
+    public async Task Original_school_can_read_saved_attachment_but_deleted_content_is_unavailable()
+    {
+        await using var u = await UploadAppFixture.Create();
+        var uploaded = await u.Service().UploadAsync(u.F.Actor, await u.Request());
+        var submission = Guid.ParseExact(uploaded.Receipt!.Name.Split('/')[^1], "N");
+        var file = uploaded.Files![0];
+        var access = new SignatureReadHttpAccess(u.F, BusinessRole.School);
+        await using var host = SignatureReadHttpHost(u, access);
+        using var client = host.Client();
+        var url = SignatureReadUrl(u, submission, file.Id);
+
+        using (var response = await client.GetAsync(url))
+        {
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            Assert.Equal("application/octet-stream", response.Content.Headers.ContentType!.MediaType);
+            Assert.Equal("no-store", response.Headers.CacheControl!.ToString());
+            Assert.Equal(new byte[] { 1, 2 }, await response.Content.ReadAsByteArrayAsync());
+        }
+        var deleting = new SqlSignatureAttachmentDeletionRepository(u.F.Db,
+            new ResourceAuthorizer(new SignatureReadHttpAccess(u.F, BusinessRole.School)), u.Disk,
+            TimeSpan.FromSeconds(5));
+        Assert.Equal(SignatureAttachmentDeletionStatus.Deleted,
+            (await deleting.DeleteAsync(u.F.Actor,
+                new(SummaryParent(u.F), submission, file.Id, Guid.NewGuid()))).Status);
+        using var deleted = await client.GetAsync(url);
+        Assert.Equal(HttpStatusCode.NotFound, deleted.StatusCode);
+    }
+
+    [Fact]
+    public async Task Workgroup_can_read_only_granted_school_attachment()
+    {
+        await using var u = await UploadAppFixture.Create();
+        var uploaded = await u.Service().UploadAsync(u.F.Actor, await u.Request());
+        var submission = Guid.ParseExact(uploaded.Receipt!.Name.Split('/')[^1], "N");
+        var file = uploaded.Files![0];
+        await using var host = SignatureReadHttpHost(u, new SignatureReadHttpAccess(u.F, BusinessRole.Workgroup));
+        using var client = host.Client();
+        using var allowed = await client.GetAsync(SignatureReadUrl(u, submission, file.Id));
+        using var other = await client.GetAsync(SignatureReadUrl(u, submission, file.Id).Replace("/s1/", "/s2/", StringComparison.Ordinal));
+
+        Assert.Equal(HttpStatusCode.OK, allowed.StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, other.StatusCode);
+    }
+
+    [Fact]
+    public async Task System_administrator_can_read_attachment_but_data_provider_cannot()
+    {
+        await using var u = await UploadAppFixture.Create();
+        var uploaded = await u.Service().UploadAsync(u.F.Actor, await u.Request());
+        var submission = Guid.ParseExact(uploaded.Receipt!.Name.Split('/')[^1], "N");
+        var file = uploaded.Files![0];
+        var access = new SignatureReadHttpAccess(u.F, BusinessRole.SystemAdministrator);
+        await using var host = SignatureReadHttpHost(u, access);
+        using var client = host.Client();
+        var url = SignatureReadUrl(u, submission, file.Id);
+        using var allowed = await client.GetAsync(url);
+        access.Role = BusinessRole.DataProvider;
+        using var denied = await client.GetAsync(url);
+
+        Assert.Equal(HttpStatusCode.OK, allowed.StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, denied.StatusCode);
+    }
+
+    private static string SignatureReadUrl(UploadAppFixture u, Guid submission, Guid attachment)
+        => "/v1/" + SummaryParent(u.F) + "/signatureSubmissions/" + submission.ToString("N")
+            + "/attachments/" + attachment.ToString("N");
+
+    private static HistoryHttpHost SignatureReadHttpHost(UploadAppFixture u, SignatureReadHttpAccess access)
+        => new(u.F, new CommandAccess(u.F.Name), configure: builder =>
+        {
+            builder.ConfigureAppConfiguration((_, configuration) => configuration.AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["VerificationSignatures:Mode"] = "IsolatedLocal", ["VerificationSignatures:RootPath"] = u.Root,
+                ["VerificationSignatures:DependencyTimeoutSeconds"] = 5.ToString(CultureInfo.InvariantCulture)
+            }));
+            builder.ConfigureServices(services =>
+            {
+                services.RemoveAll<IAccessGrantSource>();
+                services.AddSingleton<IAccessGrantSource>(access);
+            });
+        });
+
+    private sealed class SignatureReadHttpAccess(Fixture fixture, BusinessRole role) : IAccessGrantSource
+    {
+        public BusinessRole Role { get; set; } = role;
+        public Task<AccessSnapshot?> ReadAsync(VerificationActor actor, CancellationToken cancellationToken)
+            => Task.FromResult<AccessSnapshot?>(new(actor, true, ["s1"],
+            [new(Role, VerificationOperation.ReadSignatureAttachment, SummaryParent(fixture), true),
+             new(BusinessRole.School, VerificationOperation.DeleteSignatureAttachment, SummaryParent(fixture), true)]));
+    }
+}

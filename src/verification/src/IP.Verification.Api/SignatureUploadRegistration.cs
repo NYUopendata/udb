@@ -10,6 +10,8 @@ namespace IP.Verification.Api;
 public sealed record SignatureUploadRuntime(SignatureUploadService? Service, TimeSpan OperationTimeout);
 public sealed record SignatureAttachmentDeletionRuntime(SqlSignatureAttachmentDeletionRepository? Repository,
     TimeSpan OperationTimeout);
+public sealed record SignatureHistoryRuntime(SqlSignatureSubmissionHistoryRepository? Repository,
+    TimeSpan OperationTimeout);
 internal static class SignatureUploadRegistration
 {
     public static IServiceCollection AddSignatureUploads(this IServiceCollection services)
@@ -41,6 +43,15 @@ internal static class SignatureUploadRegistration
             if (deleter is UnconfiguredSignatureFileContentDeleter) return new(null, timeout);
             return new(new(database, provider.GetRequiredService<ResourceAuthorizer>(),
                 deleter, timeout), timeout);
+        });
+        services.AddScoped<SignatureHistoryRuntime>(provider =>
+        {
+            var storage = provider.GetRequiredService<IOptions<SignatureEvidenceOptions>>().Value;
+            if (storage.Mode == "Unconfigured") return new(null, TimeSpan.Zero);
+            var sql = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
+            var timeout = TimeSpan.FromSeconds(storage.DependencyTimeoutSeconds);
+            return new(new(new IsolatedSqlDatabase(sql.ConnectionString, sql.ExpectedMachine),
+                provider.GetRequiredService<ISignatureFileStore>(), timeout), timeout);
         });
         services.AddHostedService<SignatureAttachmentCleanupWorker>();
         return services;

@@ -1,6 +1,6 @@
 # 核章整組最終提交交易
 
-WI-11-0005，BR05／BR12／BR15與WI-11-A01／A02的內部持久入口。接續[整組保存](signature-group-storage.md)，此輪完成第一次原生核章提交、鎖定及與撤回的序列化；未接公開HTTP、requestId映射或解鎖後再上傳。
+WI-11-0005 當輪的內部持久入口與驗證紀錄。接續[整組保存](signature-group-storage.md)，當輪先完成第一次原生核章提交與撤回序列化；公開 HTTP、重傳與單檔刪除由後續輪次接合。[後續裁定](../../../external/as-is-candidates/verification/review/decisions-signature-replacement.md)已取代本文「上傳即鎖定」預期；以下當輪文字不得作為目前重傳與修改的拒絕依據。
 
 ## 交易的必要條件
 
