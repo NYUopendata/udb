@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "round_id": "WI-15-0008",
+  "recorded_at": "2026-11-19T00:48:33.250759+00:00",
+  "evidence_level": "STATIC_PROVIDER_CONTRACT_AND_SYNTHETIC_RESPONSE_TEST_NOT_LIVE_DELIVERY",
+  "baseline_commit": "8d7c92c4f9ef881bb1eb14cde40878650c69fe88",
+  "provider_source": {
+    "repository": "../notification",
+    "commit": "95085a688b8953e15cf186613f3b9ec73f418e48",
+    "openapi_sha256": "ef6be182b07011fa63571daef1f8f6945527d505cd56eeef3c154069e7d7b2c1",
+    "mail_http_response_sha256": "1d455def596df363f667de5e046aa44d181d31fcfe50e38823bbb9d181f9e93c"
+  },
+  "delivered": [
+    "Notification v2 回應純判讀，僅完整 200 submitted 收據標 Accepted",
+    "明確 notAttempted 標 Failed；unknown、失聯與無效成功收據標 Unknown",
+    "保留 provider requestId、Message-ID、traceId，供日後派送持久化與對帳"
+  ],
+  "artifacts": [
+    {
+      "path": "src/verification/src/IP.Verification.Application/Reminders/NotificationV2SubmissionResult.cs",
+      "sha256": "907d7db629d546c72c47c7a59294ac8745b58b2cc670bfd14255f17ef33c0fb1"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Api.Tests/NotificationV2SubmissionResultTests.cs",
+      "sha256": "beee80f5fe85c15c94e00c404a595f0bd76c93f270323d40dfd70bd44da1590f"
+    },
+    {
+      "path": "src/verification/contracts/reminder-intent-and-delivery.md",
+      "sha256": "015b2d671170d04aa7f2c8975b914cd3869ce5d888981ef40028e16d2c4d6a1e"
+    }
+  ],
+  "verification": {
+    "focused_reminder_tests": "PASS_6_OF_6",
+    "general_suite": "PASS_1804_OF_1804",
+    "sql_solution_build": "PASS_0_WARNINGS_0_ERRORS",
+    "provider_live_preview": "NOT_RUN",
+    "isolated_sink_send": "NOT_RUN",
+    "formal_acceptance": "NOT_RUN",
+    "independent_review": "NOT_RUN"
+  },
+  "remaining_gates": [
+    "Q07 收件人、副本、節流及重試政策",
+    "X05 實際 IdentityServer/Notification 認證、隔離 sink 與失聯恢復介接",
+    "收件與內容快照、嘗試持久化及可查詢派送紀錄"
+  ],
+  "current_database_accessed": false,
+  "provider_send_called": false,
+  "push_performed": false
+}

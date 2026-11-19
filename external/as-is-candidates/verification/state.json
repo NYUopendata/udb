@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 88,
+  "state_revision": 89,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T00:43:35.268291+00:00",
+  "updated_at": "2026-11-19T00:49:21.978410+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -2420,7 +2420,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-15-0004.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-15-0005.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-15-0006.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-15-0007.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0007.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0008.json"
         ],
         "review_refs": []
       },
@@ -2436,7 +2437,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-15-0003.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-15-0004.json",
           "external/as-is-candidates/verification/implementation-evidence/WI-15-0005.json",
-          "external/as-is-candidates/verification/implementation-evidence/WI-15-0006.json"
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0006.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0008.json"
         ]
       },
       "round_ids": [
@@ -2446,10 +2448,15 @@
         "WI-15-0004",
         "WI-15-0005",
         "WI-15-0006",
-        "WI-15-0007"
+        "WI-15-0007",
+        "WI-15-0008"
       ],
       "completion_round_id": null,
-      "last_error": null
+      "last_error": {
+        "category": "Q07_AND_X05_LIVE_INTEGRATION_PENDING",
+        "message": "已定位 Notification v2 靜態契約並實作純回應判讀；收件／節流／重試未核定，實際身分、隔離 sink、派送持久化及獨立複核未完成。",
+        "blocks_entire_goal": false
+      }
     },
     {
       "id": "WI-16",
@@ -36972,7 +36979,7 @@
         "WI18-PERF-01"
       ],
       "commit_checkpoint": {
-        "phase": "PREPARED",
+        "phase": "RECONCILED",
         "trailer": "Verification-Round: WI-18-0003",
         "expected_parent": "a43a19e3b1b46030166bbaee025b2fbbc9ae4095",
         "allowed_paths": [
@@ -36982,8 +36989,8 @@
           "external/as-is-candidates/verification/state.json",
           "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateApiTests.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "8d7c92c4f9ef881bb1eb14cde40878650c69fe88",
+        "reconciliation_status": "PASS"
       },
       "deliverable_paths": [
         "src/verification/tests/IP.Verification.Api.Tests/ReportConfigUpdateApiTests.cs",
@@ -37018,12 +37025,133 @@
           "sha256": "1b05999def9876b0ba20ae65c5b16a409b4d93448c7ea81dc0918ab7aa736551"
         }
       ]
+    },
+    {
+      "round_id": "WI-15-0008",
+      "kind": "PROVIDER_RESPONSE_CONTRACT_PREPARATION",
+      "work_item_id": "WI-15",
+      "started_at": "2026-11-19T00:49:21.978410+00:00",
+      "finished_at": "2026-11-19T00:49:21.978410+00:00",
+      "start_head": "8d7c92c4f9ef881bb1eb14cde40878650c69fe88",
+      "work_outcome": "COMPLETED",
+      "summary": "核對相鄰 Notification v2 提醒郵件契約，新增保守的 Accepted／Failed／Unknown 回應判讀與三條關鍵合成情境；未寄送郵件。",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-07",
+          "WI-11",
+          "WI-14"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0007.json",
+          "../notification/core/design/mail-refactor/openapi.json"
+        ],
+        "allowed_actions": [
+          "靜態供應者契約對照",
+          "純回應判讀與合成測試"
+        ],
+        "blocked_actions": [
+          "實際派送",
+          "正式收件人決定",
+          "WI-15 正式驗收"
+        ]
+      },
+      "verification": [
+        {
+          "id": "previous-commit-reconciliation",
+          "status": "PASS",
+          "commit": "8d7c92c4f9ef881bb1eb14cde40878650c69fe88"
+        },
+        {
+          "id": "notification-v2-static-contract",
+          "status": "PASS",
+          "provider_commit": "95085a688b8953e15cf186613f3b9ec73f418e48"
+        },
+        {
+          "id": "focused-reminder-tests",
+          "status": "PASS",
+          "passed": 6
+        },
+        {
+          "id": "general-suite",
+          "status": "PASS",
+          "passed": 1804
+        },
+        {
+          "id": "sql-solution-build",
+          "status": "PASS",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "id": "isolated-sink-send",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "formal-api-acceptance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "independent-review",
+          "status": "NOT_RUN"
+        }
+      ],
+      "blocker_ids": [
+        "WI15-Q07",
+        "WI15-X05"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-15-0008",
+        "expected_parent": "8d7c92c4f9ef881bb1eb14cde40878650c69fe88",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-15-0008.json",
+          "external/as-is-candidates/verification/state.json",
+          "src/verification/contracts/reminder-intent-and-delivery.md",
+          "src/verification/src/IP.Verification.Application/Reminders/NotificationV2SubmissionResult.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/NotificationV2SubmissionResultTests.cs"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "deliverable_paths": [
+        "src/verification/src/IP.Verification.Application/Reminders/NotificationV2SubmissionResult.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/NotificationV2SubmissionResultTests.cs",
+        "src/verification/contracts/reminder-intent-and-delivery.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-15-0008.json",
+        "external/as-is-candidates/verification/state.json"
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "user_steering": "測試依業務情境和關鍵失敗模式，不以大規模參數窮舉當完成率。",
+      "work_finished_at": "2026-11-19T00:49:21.978410+00:00",
+      "remaining_work": [
+        "Q07 收件人、副本、節流與重試政策核定",
+        "Notification v2 受控派送、內容與收件快照、嘗試持久化、隔離 sink 故障演練與獨立複核"
+      ],
+      "next_action": "取得 Q07 政策後，先實作收件／內容快照與入列，再接隔離 sink 派送；未核定前可繼續其他獨立 API 工作。",
+      "artifact_hashes": [
+        {
+          "path": "src/verification/src/IP.Verification.Application/Reminders/NotificationV2SubmissionResult.cs",
+          "sha256": "907d7db629d546c72c47c7a59294ac8745b58b2cc670bfd14255f17ef33c0fb1"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/NotificationV2SubmissionResultTests.cs",
+          "sha256": "beee80f5fe85c15c94e00c404a595f0bd76c93f270323d40dfd70bd44da1590f"
+        },
+        {
+          "path": "src/verification/contracts/reminder-intent-and-delivery.md",
+          "sha256": "015b2d671170d04aa7f2c8975b914cd3869ce5d888981ef40028e16d2c4d6a1e"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-15-0008.json",
+          "sha256": "8e2fde9ed4281262798b87c836983b55c24847db57bde98ce4c4891b367b05c3"
+        }
+      ]
     }
   ],
   "last_verified_commit": {
-    "sha": "a43a19e3b1b46030166bbaee025b2fbbc9ae4095",
+    "sha": "8d7c92c4f9ef881bb1eb14cde40878650c69fe88",
     "kind": "round",
-    "round_id": "WI-18-0002"
+    "round_id": "WI-18-0003"
   },
   "completion": {
     "goal_complete": false,
