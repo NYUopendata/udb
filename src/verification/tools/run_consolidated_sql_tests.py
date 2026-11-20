@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 import uuid
+from consolidated_school_check_fixtures import SchoolCheckFixtures
 
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT/'external/as-is-candidates/verification/local-db'))
@@ -31,13 +32,16 @@ def main():
     fault_resource=fault_name.lower().replace('_','-')
     recovery=Path("/tmp")/("verification-consolidated-"+run+".json")
     sequence="WI06SEQ_"+uuid.uuid4().hex[:12]
+    school_checks=SchoolCheckFixtures(catalog)
+    env_school=school_checks.environment()
     catalog_created=False
     database=importlib.import_module('legacy-consolidated')
     env=dict(os.environ,VERIFICATION_CONSOLIDATED_CREATION_REPORT=creation_report,VERIFICATION_CONSOLIDATED_FAULT_RESOURCE=fault_resource,VERIFICATION_CONSOLIDATED_SEQUENCE=sequence,VERIFICATION_CONSOLIDATED_FAULT_REPORT=fault_report,VERIFICATION_CONSOLIDATED_FAULT_REASON=fault_name,VERIFICATION_CONSOLIDATED_CONCURRENT_REPORT=concurrent_report,VERIFICATION_CONSOLIDATED_HTTP_REPORT=http_report,VERIFICATION_CONSOLIDATED_CATALOG=catalog,VERIFICATION_CONSOLIDATED_RUN=run,VERIFICATION_CONSOLIDATED_CONNECTION=connection,
              VERIFICATION_SQL_MACHINE=info['Config']['Hostname'])
+    env.update(env_school)
     env.update({"VERIFICATION_CONSOLIDATED_PERIOD_"+name:key for name,key in guard_periods.items()})
     recovery.write_text(json.dumps(dict(database="VerificationLegacyConsolidated",run=run,catalog=catalog,guard_periods=guard_periods,
-        reports=[http_report,concurrent_report,fault_report,creation_report],trigger=fault_name,sequence=sequence,owned_fixed_sequence="SEQ_RPT")))
+        reports=[http_report,concurrent_report,fault_report,creation_report],trigger=fault_name,sequence=sequence,owned_fixed_sequence="SEQ_RPT",school_checks=school_checks.cases)))
     try:
         with database.connect() as setup:
             setup.autocommit(False)
@@ -62,6 +66,7 @@ def main():
                     cursor.execute("INSERT dbo.QA_OPENDATA_STAT_AUDIT_STAGE_WINDOW(PERIOD_KEY,SECTION,OPEN_AT_UTC,CLOSE_AT_UTC,CLOSED_AT_UTC) VALUES(%s,N'First',DATEADD(day,-2,SYSUTCDATETIME()),DATEADD(day,%s,SYSUTCDATETIME()),CASE WHEN %s=1 THEN DATEADD(hour,-1,SYSUTCDATETIME()) END)",(key,-1 if name.endswith('EXPIRED') else 1,1 if name=='CLOSED' else 0))
             # Identifier and literal are generated here from UUID hex, never external input.
             cursor.execute(f"CREATE TRIGGER dbo.[{fault_name}] ON dbo.QA_OPENDATA_STAT_AUDIT_FORM_LOG AFTER INSERT AS BEGIN IF EXISTS(SELECT 1 FROM inserted WHERE CLOSE_REASON=N'{fault_name}' OR (TRX_MODE=N'Add' AND RESOURCE_ID=N'{fault_resource}') OR (TRX_MODE=N'Update' AND CLOSE_REASON IS NULL AND PERIOD_KEY=N'{guard_periods['UPDATE_FAULT']}')) BEGIN ;THROW 51036,'wi06-sensitive-fault',1; END; END;")
+            school_checks.seed(cursor)
             setup.commit()
             catalog_created=True
         return subprocess.run(['dotnet','test','src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj',
@@ -73,6 +78,7 @@ def main():
             cleanup.autocommit(False)
             cursor=cleanup.cursor()
             try:
+                school_checks.cleanup(cursor)
                 if catalog_created:
                     cursor.execute(f"DROP TRIGGER dbo.[{fault_name}]")
                 cursor.execute('DELETE l FROM dbo.QA_OPENDATA_STAT_AUDIT_FORM_LOG l JOIN dbo.QA_OPENDATA_STAT_AUDIT_FORM f ON f.QA_OPENDATA_STAT_KEY=l.QA_OPENDATA_STAT_KEY WHERE (f.FORM_KEY=%s AND f.TRX_USER_KEY=%s) OR (f.PERIOD_KEY=%s AND f.TRX_USER_KEY=%s)',(run,'WI06',catalog,catalog))

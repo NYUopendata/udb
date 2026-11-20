@@ -75,6 +75,9 @@ def verify_cursor(cursor,digest):
     update_hash=property_value(cursor,MARKER+'.form-update-audit')
     if update_hash is not None and update_hash != hashlib.sha256(Path(__file__).with_name('legacy-form-update-audit.sql').read_bytes()).hexdigest():
         raise RuntimeError('FORM update audit migration input drift')
+    scope_hash=property_value(cursor,MARKER+'.school-scope')
+    if scope_hash is not None and scope_hash != hashlib.sha256(Path(__file__).with_name('legacy-school-scope.sql').read_bytes()).hexdigest():
+        raise RuntimeError('School scope migration input drift')
     actual=fingerprint(cursor)
     if property_value(cursor,MARKER+'.schema') != actual:
         raise RuntimeError('Schema drift; refusing automatic repair')
