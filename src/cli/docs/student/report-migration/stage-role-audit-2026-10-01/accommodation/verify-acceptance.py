@@ -177,7 +177,7 @@ def main():
     manifests=sorted([read_json(x) for x in (w/'normalized').glob('*.manifest.json')],key=lambda m:m['configId']);pins=read_json(Path(__file__).with_name('source-manifests.json'));assert len(manifests)==len(pins)==2
     refs=read_json(w/'reference-snapshot.json');universities={x['UNIVERSITY_ID']:x['UNIVERSITY_KEY'] for x in refs};assert len(universities)==len(refs)==150
     cityrows=read_json(w/'city-snapshot.json');counties={x['DATA_NAME']:x['DATA_ID'] for x in cityrows};assert len(counties)==len(cityrows)==22
-    repo=next(p for p in Path(__file__).resolve().parents if (p/'CHARTER.md').exists());fixture=read_json(repo/'src/cli/docs/student/report-migration/stat-accommodation-status/simulated-city-reference.json');assert fixture['mode']=='simulated';assert counties=={x['data_name']:x['data_id'] for x in fixture['rows']}
+    repo=next(p for p in Path(__file__).resolve().parents if (p/'IP_Web.sln').exists());fixture=read_json(repo/'src/cli/docs/student/report-migration/stat-accommodation-status/simulated-city-reference.json');assert fixture['mode']=='simulated';assert counties=={x['data_name']:x['data_id'] for x in fixture['rows']}
     masters=[x for x in read_json(w/'master-snapshot.json') if x['YEAR']==114 and x['SEMESTER']==1 and x['ACTIVE']=='Y'];assert len(masters)==1 and masters[0]['RPT_MST_KEY']=='RPTMST1141'
     planned=[];subtotalChecks=0;formulaExceptions=[]
     for m,pin in zip(manifests,pins):

@@ -4,7 +4,7 @@ from pathlib import Path
 from datetime import datetime
 from decimal import Decimal
 from openpyxl import Workbook,load_workbook
-ROOT=next(p for p in Path(__file__).resolve().parents if (p/"CHARTER.md").exists())
+ROOT=next(p for p in Path(__file__).resolve().parents if (p/"IP_Web.sln").exists())
 TABLE='MOE_TUITION_AND_MISCELLANEOUS_FEES_EXEMPTION'
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def save(p,x):

@@ -1,5 +1,5 @@
 from pathlib import Path
-r=Path.cwd();d=r/'src/cli/docs/school/report-migration/member-of-the-board-relatives-by-blood/physical-projection/reproduce';d.mkdir(parents=True,exist_ok=True);s=(r/'src/cli/tools/acceptance/school_member_of_the_board_relatives_by_blood_acceptance.py').read_text().replace('ROOT=Path(__file__).resolve().parents[4]','ROOT=next(p for p in Path(__file__).resolve().parents if (p/"CHARTER.md").exists())')
+r=Path.cwd();d=r/'src/cli/docs/school/report-migration/member-of-the-board-relatives-by-blood/physical-projection/reproduce';d.mkdir(parents=True,exist_ok=True);s=(r/'src/cli/tools/acceptance/school_member_of_the_board_relatives_by_blood_acceptance.py').read_text().replace('ROOT=Path(__file__).resolve().parents[4]','ROOT=next(p for p in Path(__file__).resolve().parents if (p/"IP_Web.sln").exists())')
 s=s.replace("result.append({h:str(c.value).strip()if c.value is not None else ''for h,c in zip(headers,cells)})","result.append({h:(format(c.value,',.0f')if c.data_type=='n'and c.number_format=='#,##0'else str(c.value)).strip()if c.value is not None else ''for h,c in zip(headers,cells)})")
 a=s.index('def manifests(a):');z=s.index('class LocalSql:',a)
 s=s[:a]+'''def manifests(a):

@@ -1,5 +1,5 @@
 from pathlib import Path
-r=Path.cwd();d=r/'src/cli/docs/school/report-migration/sird-opendata-website-list/physical-projection/reproduce';d.mkdir(parents=True,exist_ok=True);s=(r/'src/cli/tools/acceptance/school_sird_opendata_website_list_acceptance.py').read_text().replace('ROOT=Path(__file__).resolve().parents[4]','ROOT=next(p for p in Path(__file__).resolve().parents if (p/"CHARTER.md").exists())')
+r=Path.cwd();d=r/'src/cli/docs/school/report-migration/sird-opendata-website-list/physical-projection/reproduce';d.mkdir(parents=True,exist_ok=True);s=(r/'src/cli/tools/acceptance/school_sird_opendata_website_list_acceptance.py').read_text().replace('ROOT=Path(__file__).resolve().parents[4]','ROOT=next(p for p in Path(__file__).resolve().parents if (p/"IP_Web.sln").exists())')
 a=s.index('def manifests(a):');z=s.index('class LocalSql:',a);s=s[:a]+'''def manifests(a):
  import importlib.util
  spec=importlib.util.spec_from_file_location('original_ooxml',ROOT/'src/cli/docs/student/report-migration/stage-role-audit-2026-10-01/accommodation/verify-acceptance.py');original=importlib.util.module_from_spec(spec);spec.loader.exec_module(original)

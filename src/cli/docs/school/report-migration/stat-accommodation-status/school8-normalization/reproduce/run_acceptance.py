@@ -4,7 +4,7 @@ from pathlib import Path
 from datetime import datetime
 from decimal import Decimal
 from openpyxl import Workbook
-ROOT=next(p for p in Path(__file__).resolve().parents if (p/'CHARTER.md').exists())
+ROOT=next(p for p in Path(__file__).resolve().parents if (p/'IP_Web.sln').exists())
 ORACLE=ROOT/'src/cli/docs/student/report-migration/stage-role-audit-2026-10-01/accommodation/verify-acceptance.py'
 spec=importlib.util.spec_from_file_location('approved_accommodation_oracle',ORACLE);oracle=importlib.util.module_from_spec(spec);spec.loader.exec_module(oracle)
 TABLE='STAT_ACCOMMODATION_STATUS'

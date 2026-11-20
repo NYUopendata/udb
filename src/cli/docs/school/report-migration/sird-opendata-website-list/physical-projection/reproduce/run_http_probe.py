@@ -3,7 +3,7 @@ import argparse,hashlib,json,os,subprocess,threading,time,sys
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from openpyxl import Workbook,load_workbook
-ROOT=next(p for p in Path(__file__).resolve().parents if (p/"CHARTER.md").exists())
+ROOT=next(p for p in Path(__file__).resolve().parents if (p/"IP_Web.sln").exists())
 HEADERS=['學年度','學校代碼','學校名稱','課程資訊公開網址','採購案件公告網址2','採購案件公告網址','學校資訊公開網址']
 def save(p,x):p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n')
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()

@@ -5,7 +5,7 @@ from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
 from openpyxl import Workbook,load_workbook
-ROOT=next(p for p in Path(__file__).resolve().parents if (p/'CHARTER.md').exists())
+ROOT=next(p for p in Path(__file__).resolve().parents if (p/'IP_Web.sln').exists())
 sys.path.insert(0,str(ROOT/'src/cli/tools/acceptance'))
 from school_sird_assistances_acceptance import LocalSql,target,save,sha,TABLE
 import importlib.util

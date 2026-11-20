@@ -3,15 +3,15 @@
 ## Metadata
 
 - item_type: `issue`
-- status: `open`
-- priority: `high`（已造成 Python 測試收集失敗）
+- status: `resolved`
+- priority: `high`
 - owner: `尚待確認`
 - source: `2026-11-20 commit 74a6b67a0（以 research AGENTS.md 取代原治理文件）後的引用檢查`
 - related_artifacts:
   - `src/cli/docs/school/report-migration/**/reproduce/*.py`
   - `src/cli/docs/student/report-migration/stage-role-audit-2026-10-01/*/verify-acceptance.py`
   - `src/cli/tests/python/test_school{10,11,12}_raw_oracle_losslessness.py`
-- decision_pending: 使用者決定刪除或重寫這批腳本
+- resolution: 2026-11-20 依使用者決定採「重寫」，根目錄標記改為 `IP_Web.sln`
 
 ## Problem
 
@@ -69,3 +69,11 @@ HEAD~1 那 1 個失敗是 `test_bootstrap_acceptance_db.py::...foreign_student_s
 ## 暫行狀態
 
 使用者 2026-11-20 指示「暫時不管，但寫 issue 後查」。這段期間 `src/cli/tests/python` 會有 3 個收集錯誤。
+
+## 處置結果（2026-11-20）
+
+使用者決定採「重寫」，並同意以 `IP_Web.sln` 作為根目錄標記。理由：主方案檔固定位於 repo 根目錄；`AGENTS.md` 屬治理文件，可能再更動；`git archive` 匯出的複本沒有 `.git`；固定 `parents[n]` 會因檔案搬移而失效。
+
+- 25 支腳本各改 1 行，把標記 `CHARTER.md` 換成 `IP_Web.sln`。
+- `school13/14/15/16` 的 `*-author.py` 寫入產出檔的字串一併改掉，重新產生時不會再寫回 CHARTER.md。
+- 驗證：25 支皆語法正確，從各自位置解析出的根目錄都是 repo root。`src/cli/tests/python` 全套 1102 passed，原本 3 個收集錯誤已消除。

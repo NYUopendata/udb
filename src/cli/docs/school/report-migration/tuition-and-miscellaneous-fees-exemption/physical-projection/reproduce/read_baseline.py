@@ -2,7 +2,7 @@
 from pathlib import Path
 from types import SimpleNamespace
 import sys,json,tarfile
-ROOT=next(p for p in Path(__file__).resolve().parents if (p/'CHARTER.md').exists());sys.path.insert(0,str(ROOT/'src/cli/tools/acceptance'))
+ROOT=next(p for p in Path(__file__).resolve().parents if (p/'IP_Web.sln').exists());sys.path.insert(0,str(ROOT/'src/cli/tools/acceptance'))
 from school_tuition_and_miscellaneous_fees_exemption_acceptance import LocalSql,save,sha
 b=ROOT/'src/cli/.local/school12-normalization';out=b/'db-baseline';out.mkdir(exist_ok=False)
 a=SimpleNamespace(output=out,settings=ROOT/'src/cli/.local/udb-acceptance-school12-20261006/appsettings.local.json',endpoint='127.0.0.1,14376',database='IPWEB_SCHOOL12_20261006',container='udb-acceptance-school12-20261006');sql=LocalSql(a);assert sql.container=='a6210410e06b9bcadd939ae9099706daade760437769491a9e0a20539feb3fae';x=sql.state();assert len(x['rows'])==4351 and x['sequence']==4351;historical=ROOT/'src/cli/docs/school/report-migration/tuition-and-miscellaneous-fees-exemption/evidence/school12-evidence.tar.gz'

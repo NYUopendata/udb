@@ -1,5 +1,5 @@
 from pathlib import Path
-r=Path.cwd();d=r/'src/cli/docs/school/report-migration/foreign-language-teacher-and-student/physical-projection/reproduce';d.mkdir(parents=True,exist_ok=True);s=(r/'src/cli/tools/acceptance/school_foreign_language_teacher_and_student_acceptance.py').read_text().replace('ROOT=Path(__file__).resolve().parents[4]','ROOT=next(p for p in Path(__file__).resolve().parents if (p/"CHARTER.md").exists())')
+r=Path.cwd();d=r/'src/cli/docs/school/report-migration/foreign-language-teacher-and-student/physical-projection/reproduce';d.mkdir(parents=True,exist_ok=True);s=(r/'src/cli/tools/acceptance/school_foreign_language_teacher_and_student_acceptance.py').read_text().replace('ROOT=Path(__file__).resolve().parents[4]','ROOT=next(p for p in Path(__file__).resolve().parents if (p/"IP_Web.sln").exists())')
 a=s.index('def manifests(a):');z=s.index('class LocalSql:',a)
 s=s[:a]+'''def manifests(a):
  import importlib.util

@@ -143,7 +143,7 @@ def main():
     refs=read_json(w/'reference-snapshot.json');universities={x['UNIVERSITY_ID']:x['UNIVERSITY_KEY'] for x in refs};assert len(universities)==len(refs)==150
     masters=[x for x in read_json(w/'master-snapshot.json') if x['YEAR']==113 and x['SEMESTER']==1 and x['ACTIVE']=='Y'];assert len(masters)==1;master=masters[0]['RPT_MST_KEY'];assert master=='RPTMST1131'
     planned=expected_rows(raw,m['headers'],universities,master)
-    ddl=canonical_schema(next(p for p in Path(__file__).resolve().parents if (p/'CHARTER.md').exists())/'Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_ASSISTANCES_FOR_STUDENT.md')
+    ddl=canonical_schema(next(p for p in Path(__file__).resolve().parents if (p/'IP_Web.sln').exists())/'Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_ASSISTANCES_FOR_STUDENT.md')
     phases=['before','after'] if a.phase=='both' else [a.phase]
     for phase in phases:
         artifact=read_json(w/f'{phase}-plan.json');verify_plan(artifact,planned)

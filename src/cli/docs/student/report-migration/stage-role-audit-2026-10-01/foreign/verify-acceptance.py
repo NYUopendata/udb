@@ -177,7 +177,7 @@ def main():
         validate_manifest_pin(m,pin);assert m['appliedDataRowTransforms']==[];matrix=literal_rows(m)
         packed=worksheet(w/'normalized-bundle.xlsx',m['sourceSheet'],len(m['headers']));assert packed[1]==m['headers'];assert [r for i,r in sorted(packed.items()) if i>1]==matrix
         sources.append((matrix,m['headers'],kind))
-    repo=next(p for p in Path(__file__).resolve().parents if (p/'CHARTER.md').exists());ddl=canonical_schema(repo/'Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_FOREIGN_STUDENT_STATISTICS.md');assert len(ddl)==25
+    repo=next(p for p in Path(__file__).resolve().parents if (p/'IP_Web.sln').exists());ddl=canonical_schema(repo/'Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_FOREIGN_STUDENT_STATISTICS.md');assert len(ddl)==25
     phases=['before','after'] if a.phase=='both' else [a.phase];facts=[]
     for phase in phases:
         artifact=read_json(w/f'{phase}-plan.json');verify_envelope(artifact,488766,(w/f'{phase}-plan.json').resolve());planned=artifact['writePlan']['rows'];assert len(planned)==488766

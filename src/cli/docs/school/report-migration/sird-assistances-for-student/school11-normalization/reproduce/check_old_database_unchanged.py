@@ -2,7 +2,7 @@
 from pathlib import Path
 from types import SimpleNamespace
 import sys,json
-ROOT=next(p for p in Path(__file__).resolve().parents if (p/'CHARTER.md').exists());sys.path.insert(0,str(ROOT/'src/cli/tools/acceptance'))
+ROOT=next(p for p in Path(__file__).resolve().parents if (p/'IP_Web.sln').exists());sys.path.insert(0,str(ROOT/'src/cli/tools/acceptance'))
 from school_sird_assistances_acceptance import LocalSql,save
 out=ROOT/'src/cli/.local/school11-normalization/old-db-after';out.mkdir(exist_ok=False)
 a=SimpleNamespace(output=out,settings=ROOT/'src/cli/.local/udb-acceptance-school1011-correction-20261006/appsettings.local.json',endpoint='127.0.0.1,14382',database='IPWEB_SCHOOL1011_CORRECTION_20261006',container='udb-acceptance-school1011-correction-20261006');sql=LocalSql(a);assert sql.container=='9162c26e934a2f34f50a69086be98a8269feb0c116397a05782155ef7ca53e56'
