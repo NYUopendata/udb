@@ -1,0 +1,57 @@
+{
+  "source": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.Storage.cs",
+  "original_source": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/SignatureUploadJournalTests.Storage.cs.original",
+  "original_sha256": "b83d3c2cd6064a041470c1d653ebec7b7b5900fefae65d5f2a9b058d98ea0c7b",
+  "original_verified_against_commit": "ca2d66ed29d993982e8d42df1b70dff9fdfc7859",
+  "cases": [
+    {
+      "original": "Storage_second_file_failure_is_recorded_and_retry_reuses_original_files_without_completing_school",
+      "features": [
+        "失敗結果斷言後再次呼叫 StoreAsync",
+        "同時檢查立即失敗與重試恢復兩種狀態"
+      ],
+      "replacement": [
+        "Storage_second_file_failure_retains_partial_files_without_completing_school",
+        "Storage_retry_after_partial_failure_reuses_reserved_files_without_completing_school"
+      ]
+    },
+    {
+      "original": "Storage_observation_replay_keeps_original_event_and_rejects_rebinding_its_run_id",
+      "features": [
+        "首次紀錄、重送與衝突請求穿插斷言",
+        "原事件保留與執行識別不得重綁為不同目的"
+      ],
+      "replacement": [
+        "Storage_observation_replay_preserves_original_event_after_school_revision_changes",
+        "Storage_observation_run_id_cannot_be_rebound_to_a_different_outcome"
+      ]
+    },
+    {
+      "original": "Storage_audit_insert_failure_cannot_return_verified_and_retry_preserves_saved_files",
+      "features": [
+        "錯誤斷言後移除 trigger，再執行重試及斷言"
+      ],
+      "replacement": [
+        "Storage_audit_failure_keeps_saved_files_but_does_not_report_verified",
+        "Storage_retry_after_audit_failure_verifies_original_saved_files"
+      ]
+    },
+    {
+      "original": "Storage_cancel_after_file_save_keeps_evidence_and_records_cancelled_before_retry",
+      "features": [
+        "取消斷言後再次寫入並斷言恢復"
+      ],
+      "replacement": [
+        "Storage_cancellation_after_save_preserves_files_and_records_cancellation",
+        "Storage_retry_after_cancellation_reuses_files_without_submitting_signature"
+      ]
+    }
+  ],
+  "validation": {
+    "build": "PASS",
+    "sql_http_regression": "PASS",
+    "full_sql_tests_ctr": "FAIL",
+    "storage_file_ctr_diagnostics": "NONE",
+    "limit": "整體 analyzer 與遷移尚未通過；情境拆分不是以測試數量證明品質。"
+  }
+}

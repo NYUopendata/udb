@@ -1,0 +1,15 @@
+{
+  "original": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/PreUploadCheckCommandTests.SignatureSubmission.cs.original",
+  "sha256": "8111a737d9ead49c5a900becbc11a4bf88ba8445a8b84e68e06eb61cad26e292",
+  "case": "Signature_v10_forward_upgrade_failure_preserves_manifest_and_retries_without_fabricating_submissions",
+  "defect": "退至 v10 時漏刪 v18 SchoolApplicabilityChange，卻刪除 Version>=11 紀錄；finally 的 Apply 被可信 schema 指紋保護拒絕。",
+  "recovery": "只移除已證明為空的殘留表；交易內驗證完整 schema hash 等於既有 v10 紀錄才提交；其後原升版入口回到 v18。",
+  "fix": "降版前對所有目標表取得鎖並拒絕非空表；在同一交易刪除已知後續空表與升版紀錄，納入 v18 表。",
+  "evidence": [
+    "manifest-failure-detail.log",
+    "recovery-test-v10.log",
+    "recovery-final-state.json",
+    "manifest-sql-after-recovery.log"
+  ],
+  "remaining": "該舊案例仍混合故障及恢復目的，CTR 拆分仍待處理。"
+}

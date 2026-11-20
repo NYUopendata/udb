@@ -1,0 +1,43 @@
+{
+  "original": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/SignatureUploadJournalTests.RequestBinding.cs.original",
+  "sha256": "48be3756deecd6a76fae101fba6795b763156a2a259d7de1d74accf7d698bd6a",
+  "source_verified_against_head": "ca2d66ed29d993982e8d42df1b70dff9fdfc7859",
+  "corrected_features": [
+    {
+      "original_case": "RequestBinding_expired_but_retained_mapping_still_resumes_and_corrupt_receipt_cannot_create_another_group",
+      "problem": "過期重送、變更摘要衝突與損毀回執拒絕混在同一方法且穿插斷言",
+      "resolution": "各自建立前置的重送、衝突、損毀拒絕情境；檢查不新增預約與紀錄。"
+    },
+    {
+      "original_case": "RequestBinding_invalid_id_and_missing_school_leave_no_reservation",
+      "problem": "不同 requestId 錯誤與學校不存在混在同一流程",
+      "resolution": "同一 UUIDv4 輸入規則用明確案例資料；不存在學校另成單一情境。"
+    },
+    {
+      "original_case": "RequestBinding_concurrent_requests_and_partial_file_retry_recover_one_committed_manifest",
+      "problem": "並行預約結果斷言後改做檔案重試；本體內逐檔操作並斷言。",
+      "resolution": "並行請求只驗證一組已提交 manifest；獨立部分檔案恢復情境使用原固定兩檔，所有操作與讀取完成後才斷言。不以迴圈藏入 helper。",
+      "replacements": [
+        "RequestBinding_concurrent_requests_reserve_one_committed_manifest",
+        "RequestBinding_partial_file_retry_preserves_group_after_legacy_user_key_changes"
+      ]
+    },
+    {
+      "original_case": "RequestBinding_changed_semantic_payload_cannot_replace_the_reserved_group",
+      "problem": "同一方法逐欄位變更、斷言後再操作，最後又驗證大小寫正規化。",
+      "resolution": "原有單欄位衝突資料保留為相同 invariant 的獨立 theory 執行；digest 大小寫正規化另成一個案例。未增加欄位組合，並加上原 manifest 不被覆寫的讀取判準。"
+    },
+    {
+      "original_case": "RequestBinding_scope_includes_issuer_subject_school_and_absent_id_does_not_promise_replay",
+      "problem": "跨身分／學校的 requestId 範圍、無 requestId 與他人讀取限制混合。",
+      "resolution": "相同 requestId 在不同範圍獨立保留組別；未提供 requestId 每次建立；跨 subject 不可讀分開驗證。"
+    },
+    {
+      "original_case": "RequestBinding_insert_failure_rolls_back_both_binding_and_manifest_then_retry_succeeds",
+      "problem": "故障斷言後移除 trigger，再建立與重送並斷言。",
+      "resolution": "回滾狀態與解除故障後恢復分開。恢復前仍驗證實際觀察到預定 SQL 錯誤；已建立組別的冪等重送由並行、過期重送及部分檔案重試案例覆蓋，不再於恢復測試重複驗證。"
+    }
+  ],
+  "remaining_features": [],
+  "validation": "本檔在完整 SQL CTR 掃描無診斷；build 與 journal／UploadApplication／UploadHttp 回歸 PASS；完整 SQL 測試專案仍 FAIL，不代表全專案 gate 通過。"
+}

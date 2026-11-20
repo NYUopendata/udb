@@ -10,93 +10,189 @@ namespace IP.Verification.Sql.Tests;
 public sealed partial class SignatureUploadJournalTests
 {
     [Fact]
-    public async Task Storage_second_file_failure_is_recorded_and_retry_reuses_original_files_without_completing_school()
+    public async Task Storage_second_file_failure_retains_partial_files_without_completing_school()
     {
-        await using var f = await Fixture.Create(); var before = await f.SchoolState();
-        var root = Path.Combine(Path.GetTempPath(), "verification-group-" + Guid.NewGuid().ToString("N"));
-        try
-        {
-            var disk = new LocalSignatureFileStore(root);
-            var failed = await Service(f, new StorageFault(disk, failSecond: true)).StoreAsync(f.Actor, Request(f));
-            Assert.Equal(SignatureGroupStorageOutcome.FileUnavailable, failed.Outcome); Assert.Null(failed.VerifiedAttempt);
-            var original = await f.Journal.FindAsync(f.Actor, f.School, f.Plan.AttemptId, default); Assert.NotNull(original);
-            Assert.Equal(f.Bytes[0], await disk.ReadAsync(Receipt(original.Files[0]), default));
-            Assert.Null(await disk.ReadAsync(Receipt(original.Files[1]), default));
-            var first = Assert.Single(await Observations(f)); Assert.Equal("Unavailable", first.GetProperty("outcome").GetString());
-            Assert.Equal(original.Files[1].Id, first.GetProperty("failedFileId").GetGuid());
-            var recovered = await Service(f, new LocalSignatureFileStore(root)).StoreAsync(f.Actor, Request(f));
-            Assert.Equal(SignatureGroupStorageOutcome.FilesVerified, recovered.Outcome);
-            Assert.Equal(original.Files.Select(x => x.Id), recovered.VerifiedAttempt!.Files.Select(x => x.Id));
-            Assert.Equal(new[] { "Unavailable", "FilesVerified" }, (await Observations(f)).Select(x => x.GetProperty("outcome").GetString()));
-            Assert.Equal(before, await f.SchoolState()); Assert.Equal(1, await f.Count());
-            Assert.Equal(0, await f.Scalar("SELECT COUNT(*) FROM verification.SchoolSignatureEvidence WHERE PeriodId=@period"));
-        }
-        finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
+        await using var f = await Fixture.Create();
+        using var files = new StorageDirectory();
+        var before = await f.SchoolState();
+
+        var failed = await Service(f, new StorageFault(files.Store, failSecond: true)).StoreAsync(f.Actor, Request(f));
+        var original = (await f.Journal.FindAsync(f.Actor, f.School, f.Plan.AttemptId, default))!;
+        var firstFile = await files.Store.ReadAsync(Receipt(original.Files[0]), default);
+        var secondFile = await files.Store.ReadAsync(Receipt(original.Files[1]), default);
+        var events = await Observations(f);
+        var after = await f.SchoolState();
+        var evidenceCount = await f.Scalar("SELECT COUNT(*) FROM verification.SchoolSignatureEvidence WHERE PeriodId=@period");
+
+        Assert.Equal(SignatureGroupStorageOutcome.FileUnavailable, failed.Outcome);
+        Assert.Null(failed.VerifiedAttempt);
+        Assert.Equal(f.Bytes[0], firstFile);
+        Assert.Null(secondFile);
+        var observation = Assert.Single(events);
+        Assert.Equal("Unavailable", observation.GetProperty("outcome").GetString());
+        Assert.Equal(original.Files[1].Id, observation.GetProperty("failedFileId").GetGuid());
+        Assert.Equal(before, after);
+        Assert.Equal(0, evidenceCount);
     }
 
     [Fact]
-    public async Task Storage_observation_replay_keeps_original_event_and_rejects_rebinding_its_run_id()
+    public async Task Storage_retry_after_partial_failure_reuses_reserved_files_without_completing_school()
     {
-        await using var f = await Fixture.Create(); var prepared = (await f.Journal.PrepareAsync(f.Actor, f.Plan, default)).Attempt!;
+        await using var f = await Fixture.Create();
+        using var files = new StorageDirectory();
+        var before = await f.SchoolState();
+        await Service(f, new StorageFault(files.Store, failSecond: true)).StoreAsync(f.Actor, Request(f));
+        var original = (await f.Journal.FindAsync(f.Actor, f.School, f.Plan.AttemptId, default))!;
+
+        var recovered = await Service(f, files.Store).StoreAsync(f.Actor, Request(f));
+        var events = await Observations(f);
+        var after = await f.SchoolState();
+        var attemptCount = await f.Count();
+        var evidenceCount = await f.Scalar("SELECT COUNT(*) FROM verification.SchoolSignatureEvidence WHERE PeriodId=@period");
+
+        Assert.Equal(SignatureGroupStorageOutcome.FilesVerified, recovered.Outcome);
+        Assert.Equal(original.Files.Select(x => x.Id), recovered.VerifiedAttempt!.Files.Select(x => x.Id));
+        Assert.Equal(new[] { "Unavailable", "FilesVerified" }, events.Select(x => x.GetProperty("outcome").GetString()));
+        Assert.Equal(before, after);
+        Assert.Equal(1, attemptCount);
+        Assert.Equal(0, evidenceCount);
+    }
+
+    [Fact]
+    public async Task Storage_observation_replay_preserves_original_event_after_school_revision_changes()
+    {
+        await using var f = await Fixture.Create();
+        var prepared = (await f.Journal.PrepareAsync(f.Actor, f.Plan, default)).Attempt!;
         var observation = new SignatureStorageObservation(Guid.NewGuid(), SignatureStorageOutcome.FilesVerified);
-        Assert.Equal(SignatureStorageRecordStatus.Stored, await f.Journal.RecordStorageAsync(f.Actor, prepared, observation, default));
+        await f.Journal.RecordStorageAsync(f.Actor, prepared, observation, default);
         var original = (await Observations(f))[0].GetRawText();
         await f.Execute("UPDATE verification.SchoolVerification SET RequirementRevision=RequirementRevision+1 WHERE PeriodId=@period AND SchoolId='s1'");
-        Assert.Equal(SignatureStorageRecordStatus.Existing, await f.Journal.RecordStorageAsync(f.Actor, prepared, observation, default));
-        Assert.Equal(original, Assert.Single(await Observations(f)).GetRawText());
-        var altered = observation with { Outcome = SignatureStorageOutcome.Unavailable, FailedFileId = prepared.Files[0].Id };
-        Assert.Equal(SignatureStorageRecordStatus.Conflict, await f.Journal.RecordStorageAsync(f.Actor, prepared, altered, default));
-        Assert.Single(await Observations(f));
+
+        var replay = await f.Journal.RecordStorageAsync(f.Actor, prepared, observation, default);
+        var events = await Observations(f);
+
+        Assert.Equal(SignatureStorageRecordStatus.Existing, replay);
+        Assert.Equal(original, Assert.Single(events).GetRawText());
     }
 
     [Fact]
-    public async Task Storage_audit_insert_failure_cannot_return_verified_and_retry_preserves_saved_files()
+    public async Task Storage_observation_run_id_cannot_be_rebound_to_a_different_outcome()
     {
-        await using var f = await Fixture.Create(); var before = await f.SchoolState();
-        var root = Path.Combine(Path.GetTempPath(), "verification-group-" + Guid.NewGuid().ToString("N"));
-        try
+        await using var f = await Fixture.Create();
+        var prepared = (await f.Journal.PrepareAsync(f.Actor, f.Plan, default)).Attempt!;
+        var observation = new SignatureStorageObservation(Guid.NewGuid(), SignatureStorageOutcome.FilesVerified);
+        await f.Journal.RecordStorageAsync(f.Actor, prepared, observation, default);
+        var original = (await Observations(f))[0].GetRawText();
+        var altered = observation with { Outcome = SignatureStorageOutcome.Unavailable, FailedFileId = prepared.Files[0].Id };
+
+        var conflict = await f.Journal.RecordStorageAsync(f.Actor, prepared, altered, default);
+        var events = await Observations(f);
+
+        Assert.Equal(SignatureStorageRecordStatus.Conflict, conflict);
+        Assert.Equal(original, Assert.Single(events).GetRawText());
+    }
+
+    [Fact]
+    public async Task Storage_audit_failure_keeps_saved_files_but_does_not_report_verified()
+    {
+        await using var f = await Fixture.Create();
+        using var files = new StorageDirectory();
+        await using var fault = await StorageAuditFault.Create(f);
+        var before = await f.SchoolState();
+
+        var error = await Record.ExceptionAsync(() => Service(f, files.Store).StoreAsync(f.Actor, Request(f)));
+        var events = await Observations(f);
+        var after = await f.SchoolState();
+        var prepared = (await f.Journal.FindAsync(f.Actor, f.School, f.Plan.AttemptId, default))!;
+        var saved = await files.Store.ReadAsync(Receipt(prepared.Files[1]), default);
+
+        var sql = Assert.IsType<SqlException>(error);
+        Assert.Contains(sql.Errors.Cast<SqlError>(), x => x.Number == 51045);
+        Assert.Empty(events);
+        Assert.Equal(before, after);
+        Assert.Equal(f.Bytes[1], saved);
+    }
+
+    [Fact]
+    public async Task Storage_retry_after_audit_failure_verifies_original_saved_files()
+    {
+        await using var f = await Fixture.Create();
+        using var files = new StorageDirectory();
+        await using (var fault = await StorageAuditFault.Create(f))
+            await Record.ExceptionAsync(() => Service(f, files.Store).StoreAsync(f.Actor, Request(f)));
+        var prepared = (await f.Journal.FindAsync(f.Actor, f.School, f.Plan.AttemptId, default))!;
+
+        var retried = await Service(f, files.Store).StoreAsync(f.Actor, Request(f));
+        var events = await Observations(f);
+
+        Assert.Equal(SignatureGroupStorageOutcome.FilesVerified, retried.Outcome);
+        Assert.Equal(prepared.Files.Select(x => x.Id), retried.VerifiedAttempt!.Files.Select(x => x.Id));
+        Assert.Equal("FilesVerified", Assert.Single(events).GetProperty("outcome").GetString());
+    }
+
+    [Fact]
+    public async Task Storage_cancellation_after_save_preserves_files_and_records_cancellation()
+    {
+        await using var f = await Fixture.Create();
+        using var stop = new CancellationTokenSource();
+        using var files = new StorageDirectory();
+
+        var error = await Record.ExceptionAsync(() => Service(f, new StorageFault(files.Store, cancelAfterSecond: stop.Cancel))
+            .StoreAsync(f.Actor, Request(f), stop.Token));
+        var events = await Observations(f);
+        var original = (await f.Journal.FindAsync(f.Actor, f.School, f.Plan.AttemptId, default))!;
+        var saved = await files.Store.ReadAsync(Receipt(original.Files[1]), default);
+
+        Assert.IsAssignableFrom<OperationCanceledException>(error);
+        Assert.Equal("Cancelled", Assert.Single(events).GetProperty("outcome").GetString());
+        Assert.Equal(f.Bytes[1], saved);
+    }
+
+    [Fact]
+    public async Task Storage_retry_after_cancellation_reuses_files_without_submitting_signature()
+    {
+        await using var f = await Fixture.Create();
+        using var stop = new CancellationTokenSource();
+        using var files = new StorageDirectory();
+        await Record.ExceptionAsync(() => Service(f, new StorageFault(files.Store, cancelAfterSecond: stop.Cancel))
+            .StoreAsync(f.Actor, Request(f), stop.Token));
+        var original = (await f.Journal.FindAsync(f.Actor, f.School, f.Plan.AttemptId, default))!;
+
+        var retried = await Service(f, files.Store).StoreAsync(f.Actor, Request(f));
+        var events = await Observations(f);
+        var submitted = await f.Scalar("SELECT HasSubmittedSignature FROM verification.SchoolVerification WHERE PeriodId=@period AND SchoolId='s1'");
+
+        Assert.Equal(SignatureGroupStorageOutcome.FilesVerified, retried.Outcome);
+        Assert.Equal(original.Files.Select(x => x.Id), retried.VerifiedAttempt!.Files.Select(x => x.Id));
+        Assert.Equal(new[] { "Cancelled", "FilesVerified" }, events.Select(x => x.GetProperty("outcome").GetString()));
+        Assert.Equal(false, submitted);
+    }
+
+    private sealed class StorageDirectory : IDisposable
+    {
+        private readonly string root = Path.Combine(Path.GetTempPath(), "verification-group-" + Guid.NewGuid().ToString("N"));
+        public LocalSignatureFileStore Store { get; }
+        public StorageDirectory() => Store = new(root);
+        public void Dispose()
         {
-            var disk = new LocalSignatureFileStore(root);
-            await f.Execute("""
+            if (Directory.Exists(root)) Directory.Delete(root, true);
+        }
+    }
+
+    private sealed class StorageAuditFault(Fixture fixture) : IAsyncDisposable
+    {
+        public static async Task<StorageAuditFault> Create(Fixture fixture)
+        {
+            await fixture.Execute("""
                 CREATE TRIGGER verification.wi11_storage_audit_fault ON verification.AuditEvent AFTER INSERT AS
                 BEGIN
                     IF EXISTS(SELECT 1 FROM inserted WHERE Operation='StoreSignatureFiles')
                         THROW 51045,'Synthetic storage observation fault',1;
                 END
                 """);
-            try
-            {
-                Assert.Contains((await Assert.ThrowsAsync<SqlException>(() => Service(f, disk).StoreAsync(f.Actor, Request(f)))).Errors.Cast<SqlError>(), x => x.Number == 51045);
-                Assert.Empty(await Observations(f)); Assert.Equal(before, await f.SchoolState());
-            }
-            finally { await f.Execute("DROP TRIGGER verification.wi11_storage_audit_fault"); }
-            var prepared = await f.Journal.FindAsync(f.Actor, f.School, f.Plan.AttemptId, default); Assert.NotNull(prepared);
-            Assert.Equal(f.Bytes[1], await disk.ReadAsync(Receipt(prepared.Files[1]), default));
-            var retried = await Service(f, disk).StoreAsync(f.Actor, Request(f));
-            Assert.Equal(SignatureGroupStorageOutcome.FilesVerified, retried.Outcome);
-            Assert.Equal(prepared.Files.Select(x => x.Id), retried.VerifiedAttempt!.Files.Select(x => x.Id));
+            return new(fixture);
         }
-        finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
-    }
-
-    [Fact]
-    public async Task Storage_cancel_after_file_save_keeps_evidence_and_records_cancelled_before_retry()
-    {
-        await using var f = await Fixture.Create(); using var stop = new CancellationTokenSource();
-        var root = Path.Combine(Path.GetTempPath(), "verification-group-" + Guid.NewGuid().ToString("N"));
-        try
-        {
-            var disk = new LocalSignatureFileStore(root);
-            await Assert.ThrowsAnyAsync<OperationCanceledException>(() => Service(f, new StorageFault(disk, cancelAfterSecond: stop.Cancel)).StoreAsync(f.Actor, Request(f), stop.Token));
-            Assert.Equal("Cancelled", Assert.Single(await Observations(f)).GetProperty("outcome").GetString());
-            var original = await f.Journal.FindAsync(f.Actor, f.School, f.Plan.AttemptId, default); Assert.NotNull(original);
-            Assert.Equal(f.Bytes[1], await disk.ReadAsync(Receipt(original.Files[1]), default));
-            var retried = await Service(f, disk).StoreAsync(f.Actor, Request(f));
-            Assert.Equal(SignatureGroupStorageOutcome.FilesVerified, retried.Outcome);
-            Assert.Equal(original.Files.Select(x => x.Id), retried.VerifiedAttempt!.Files.Select(x => x.Id));
-            Assert.Equal(false, await f.Scalar("SELECT HasSubmittedSignature FROM verification.SchoolVerification WHERE PeriodId=@period AND SchoolId='s1'"));
-        }
-        finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
+        public async ValueTask DisposeAsync() => await fixture.Execute("DROP TRIGGER verification.wi11_storage_audit_fault");
     }
 
     private static SignatureGroupStorageRequest Request(Fixture f) => new(f.Plan.AttemptId, f.School, f.Plan.RequirementRevision,

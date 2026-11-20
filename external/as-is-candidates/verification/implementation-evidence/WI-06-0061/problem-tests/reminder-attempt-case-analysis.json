@@ -1,0 +1,16 @@
+{
+  "source": "src/verification/tests/IP.Verification.Sql.Tests/ReminderAttemptResultJournalSqlTests.cs",
+  "original": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/ReminderAttemptResultJournalSqlTests.cs.original",
+  "original_sha256": "342bc7cc54a1cc5fdb689579f7bdb0de310bf277f87bda6629d5a31285cc267b",
+  "issues": [
+    "未知結果保存與終態覆寫混在同一案例",
+    "錯誤嘗試與成功回執混在同一案例",
+    "斷言中執行非同步動作，且斷言後繼續操作",
+    "fixture 讀取含隱藏斷言"
+  ],
+  "correction": [
+    "分為未知保存、終態不可覆寫、成功回執、錯誤嘗試四項具體目的",
+    "動作與讀取完成後才斷言",
+    "fixture 改 instance 初始化與直接讀取，不隱藏斷言"
+  ]
+}

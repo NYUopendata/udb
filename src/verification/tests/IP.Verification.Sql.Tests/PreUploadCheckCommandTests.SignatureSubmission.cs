@@ -161,7 +161,29 @@ public sealed partial class PreUploadCheckCommandTests
         var prior = await s.F.Scalar("SELECT CONCAT(ScriptHash,SchemaHash) FROM verification.SchemaMigration WHERE Version=10");
         try
         {
-            await s.F.Execute("DROP TABLE verification.ReminderAttempt; DROP TABLE verification.ReminderRequest; DROP TABLE verification.SourceChangePair; DROP TABLE verification.SourceChangeReceipt; DROP TABLE verification.UnlockGrant; DROP TABLE verification.SignatureAttachmentDeletion; DROP TABLE verification.SignatureSubmission; DELETE verification.SchemaMigration WHERE Version>=11");
+            await s.F.Execute("""
+                SET XACT_ABORT ON;
+                BEGIN TRANSACTION;
+                IF EXISTS(SELECT 1 FROM verification.SchoolApplicabilityChange WITH(TABLOCKX,HOLDLOCK))
+                    OR EXISTS(SELECT 1 FROM verification.ReminderAttempt WITH(TABLOCKX,HOLDLOCK))
+                    OR EXISTS(SELECT 1 FROM verification.ReminderRequest WITH(TABLOCKX,HOLDLOCK))
+                    OR EXISTS(SELECT 1 FROM verification.SourceChangePair WITH(TABLOCKX,HOLDLOCK))
+                    OR EXISTS(SELECT 1 FROM verification.SourceChangeReceipt WITH(TABLOCKX,HOLDLOCK))
+                    OR EXISTS(SELECT 1 FROM verification.UnlockGrant WITH(TABLOCKX,HOLDLOCK))
+                    OR EXISTS(SELECT 1 FROM verification.SignatureAttachmentDeletion WITH(TABLOCKX,HOLDLOCK))
+                    OR EXISTS(SELECT 1 FROM verification.SignatureSubmission WITH(TABLOCKX,HOLDLOCK))
+                    THROW 51048,'Migration fixture refuses to remove nonempty tables',1;
+                DROP TABLE verification.SchoolApplicabilityChange;
+                DROP TABLE verification.ReminderAttempt;
+                DROP TABLE verification.ReminderRequest;
+                DROP TABLE verification.SourceChangePair;
+                DROP TABLE verification.SourceChangeReceipt;
+                DROP TABLE verification.UnlockGrant;
+                DROP TABLE verification.SignatureAttachmentDeletion;
+                DROP TABLE verification.SignatureSubmission;
+                DELETE verification.SchemaMigration WHERE Version>=11;
+                COMMIT;
+                """);
             await s.F.Execute("""
                 CREATE TRIGGER verification_wi11_submission_ddl_fault ON DATABASE FOR CREATE_TABLE AS
                 BEGIN IF EVENTDATA().value('(/EVENT_INSTANCE/SchemaName)[1]','nvarchar(128)')='verification'

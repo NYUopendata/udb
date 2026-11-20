@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 185,
+  "state_revision": 206,
   "path_base": "repository-root",
-  "updated_at": "2026-11-19T12:34:21.398768+00:00",
+  "updated_at": "2026-11-20T00:49:22.597537+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1222,14 +1222,14 @@
   "execution": {
     "phase": "API",
     "status": "IN_PROGRESS",
-    "active_round_id": "WI-06-0060",
+    "active_round_id": null,
     "active_work_item_id": "WI-06",
     "next_work_item_id": "WI-06",
     "completed_work_item_count": 0,
     "next_action": {
-      "kind": "COMPLETE_MINIMAL_HISTORY_AND_SIGNATURE_SCHEMA",
+      "kind": "CONTINUE_INFRASTRUCTURE_CSR_AND_WI06_WIRING",
       "target": "WI-06",
-      "description": "以FORM／RESULT既有表增強接實際學校檢核讀寫與核章證據入口，核對DI與容器SQL交易，不以候選Repository替代完整接線。"
+      "description": "開WI-06-0062：先核對WI-06-0061 commit trailer並回填resolved_commit，再依remaining-infrastructure-at-boundary.json從SqlSchoolApplicabilityChangeRepository接續CSR003。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -52691,8 +52691,8 @@
           "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionRepository.cs",
           "src/verification/tests/IP.Verification.Api.Tests/VerificationWorkSignatureDeletionTests.cs"
         ],
-        "resolved_commit": null,
-        "reconciliation_status": "NOT_CHECKED"
+        "resolved_commit": "ca2d66ed29d993982e8d42df1b70dff9fdfc7859",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -52785,9 +52785,1382 @@
         "root_identity": "一期表冊檢核作業",
         "user_reply": "是 aggregate控制生命週期，從開始，檢核，列印核章檔，上傳，截止日期關閉等，而裡面的都是不同model 組合，協作整個生命週期，所以aggregate 對外是提供幾個核心業務行為，將流程封裝在內部"
       }
+    },
+    {
+      "round_id": "WI-06-0061",
+      "kind": "LEGACY_SCHOOL_CHECK_READ_HTTP",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-19T12:37:56.709677+00:00",
+      "finished_at": "2026-11-20T00:49:22.597537+00:00",
+      "start_head": "ca2d66ed29d993982e8d42df1b70dff9fdfc7859",
+      "work_outcome": "COMPLETED",
+      "summary": "FORM_UNIVERSITY/RESULT_LOG接真實學校檢核GET並補適用集合證據；SQL存取責任整理（期程、解鎖、核章提交/歷史/刪檔、檢核寫入、journal、讀取器），拆分已保存原碼的問題測試；完整CSR/CTR仍FAIL",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0059"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/aggregate-design/responsibility-map.md"
+        ],
+        "allowed_actions": [
+          "已確認一期聚合的領域搬移與既有入口接線"
+        ],
+        "blocked_actions": [
+          "正式資料寫入",
+          "完整生命週期或全專案analyzer通過宣稱"
+        ]
+      },
+      "verification": [
+        {
+          "scope": "Verification.Sql.slnx build",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/build.log"
+        },
+        {
+          "scope": "local consolidated HTTP scenarios after fixture repair",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/consolidated.log"
+        },
+        {
+          "scope": "full Infrastructure CSR",
+          "status": "FAIL",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers.log"
+        },
+        {
+          "scope": "final build after initialization persistence refactor",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/assignment-build.log"
+        },
+        {
+          "scope": "initialization and dependent SQL HTTP scenarios",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/assignment-sql.log"
+        },
+        {
+          "scope": "full Infrastructure CSR after initialization fix",
+          "status": "FAIL",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-assignment.log"
+        },
+        {
+          "scope": "full SQL tests CTR; new school GET file has no diagnostics",
+          "status": "FAIL",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-analyzers.log"
+        },
+        {
+          "scope": "journal refactor build",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/journal-build.log"
+        },
+        {
+          "scope": "journal and signature upload application HTTP regression",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/journal-sql.log"
+        },
+        {
+          "scope": "full Infrastructure CSR after journal refactor",
+          "status": "FAIL",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-journal.log"
+        },
+        {
+          "scope": "full SQL tests CTR after observation scenario split",
+          "status": "FAIL",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-analyzers-after-journal.log"
+        },
+        {
+          "scope": "storage scenario split build",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/storage-scenarios-build.log"
+        },
+        {
+          "scope": "storage split journal and upload HTTP regression",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/storage-scenarios-sql.log"
+        },
+        {
+          "scope": "full SQL tests CTR after storage scenario split; Storage.cs has no diagnostics",
+          "status": "FAIL",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-analyzers-after-storage-split.log"
+        },
+        {
+          "scope": "manifest store refactor build",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/manifest-build.log"
+        },
+        {
+          "scope": "initial expanded regression blocked by old downgrade fixture schema drift",
+          "status": "FAIL",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/manifest-failure-detail.log"
+        },
+        {
+          "scope": "guarded empty remnant recovery equals trusted v10 fingerprint",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/recovery-test-v10.log"
+        },
+        {
+          "scope": "manifest affected SQL HTTP and migration recovery regression",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/manifest-sql-after-recovery.log"
+        },
+        {
+          "scope": "full Infrastructure CSR after manifest store; journal/store have no diagnostics",
+          "status": "FAIL",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-manifest.log"
+        },
+        {
+          "scope": "request journal refactor and scenario split build",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/request-binding-build.log"
+        },
+        {
+          "scope": "request journal and signature upload SQL HTTP regression",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/request-binding-sql.log"
+        },
+        {
+          "scope": "full Infrastructure CSR; RequestJournal has no diagnostics",
+          "status": "FAIL",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-request.log"
+        },
+        {
+          "scope": "full SQL tests CTR; split expiry corruption and invalid request cases have no diagnostics",
+          "status": "FAIL",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-analyzers-after-request.log"
+        },
+        {
+          "scope": "request concurrency and partial file recovery split build",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/request-concurrency-build.log"
+        },
+        {
+          "scope": "request concurrency split SQL HTTP regression",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/request-concurrency-sql.log"
+        },
+        {
+          "scope": "full SQL tests CTR after concurrency split; changed cases have no diagnostics",
+          "status": "FAIL",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-analyzers-after-concurrency.log"
+        },
+        {
+          "scope": "remaining RequestBinding scenario split build",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/request-scope-build.log"
+        },
+        {
+          "scope": "full RequestBinding plus journal upload SQL HTTP regression",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/request-scope-sql.log"
+        },
+        {
+          "scope": "full SQL CTR; RequestBinding.cs has no diagnostics",
+          "status": "FAIL",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-analyzers-after-binding-split.log"
+        },
+        {
+          "scope": "real local signature file storage regression",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/file-store-tests.log"
+        },
+        {
+          "scope": "file store refactor build",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/file-store-build.log"
+        },
+        {
+          "scope": "signature deletion cleanup retry replacement and history SQL regression",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/file-store-deletion-sql.log"
+        },
+        {
+          "scope": "full Infrastructure CSR; LocalSignatureFileStore has no diagnostics",
+          "status": "FAIL",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-file-store.log"
+        },
+        {
+          "scope": "response history and unlock read repository refactor build",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/read-scope-build.log"
+        },
+        {
+          "scope": "history and unlock SQL HTTP scope paging cancellation revocation regression",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/read-scope-sql.log"
+        },
+        {
+          "scope": "full Infrastructure CSR; response history and unlock readers have no diagnostics",
+          "status": "FAIL",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-read-scope.log"
+        },
+        {
+          "scope": "single report check read SQL ownership refactor build",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/check-read-build.log"
+        },
+        {
+          "scope": "check GET LIST summary and command SQL HTTP regression",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/check-read-sql.log"
+        },
+        {
+          "scope": "full Infrastructure CSR; SqlReportCheckReadRepository has no diagnostics",
+          "status": "FAIL",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-check-read.log"
+        },
+        {
+          "scope": "report check list SQL and ordering mapping refactor build",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/check-list-build.log"
+        },
+        {
+          "scope": "report check list SQL HTTP scope cursor catalog and consistency regression",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/check-list-sql.log"
+        },
+        {
+          "scope": "full Infrastructure CSR; SqlReportCheckListRepository has no diagnostics",
+          "status": "FAIL",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-check-list.log"
+        },
+        {
+          "scope": "summary SQL parameter ownership build",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/summary-bindings-build.log"
+        },
+        {
+          "scope": "report check / summary / product HTTP SQL regression",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/summary-bindings-sql.log"
+        },
+        {
+          "scope": "full Infrastructure CSR; summary Checks/Membership/Responses still fail CSR003",
+          "status": "FAIL",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-summary-bindings.log"
+        },
+        {
+          "scope": "summary transaction reader build",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/summary-reader-build.log"
+        },
+        {
+          "scope": "summary / report read / signature submission SQL and HTTP regression",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/summary-reader-sql.log"
+        },
+        {
+          "scope": "UploadApplication and UploadHttp regression",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/summary-reader-upload-sql.log"
+        },
+        {
+          "scope": "full Infrastructure CSR; summary repository and transaction reader have no diagnostics",
+          "status": "FAIL",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-summary-reader.log"
+        },
+        {
+          "scope": "progress query parameter ownership build",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/progress-bindings-build.log"
+        },
+        {
+          "scope": "school progress GET/list/HTTP and native signature evidence SQL regression",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/progress-bindings-sql.log"
+        },
+        {
+          "scope": "full Infrastructure CSR; progress transaction readers still require correction",
+          "status": "FAIL",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-progress-bindings.log"
+        },
+        {
+          "scope": "progress transaction reader build",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/progress-reader-build.log"
+        },
+        {
+          "scope": "progress GET/list/HTTP, applicability, reminder, unlock, signature deletion SQL regression",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/progress-reader-sql.log"
+        },
+        {
+          "scope": "full Infrastructure CSR; progress repository and scoped reader have no diagnostics",
+          "status": "FAIL",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-progress-reader.log"
+        },
+        {
+          "scope": "reminder receipt query ownership build",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/reminder-journal-build.log"
+        },
+        {
+          "scope": "reminder skip receipt, stale snapshot, status and list SQL regression",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/reminder-journal-sql.log"
+        },
+        {
+          "scope": "full Infrastructure CSR; SqlReminderRequestJournal has no diagnostics",
+          "status": "FAIL",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-reminder-journal.log"
+        },
+        {
+          "scope": "reminder read and split test build",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/reminder-read-build.log"
+        },
+        {
+          "scope": "reminder receipt/status/list SQL regression after scenario split",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/reminder-read-sql.log"
+        },
+        {
+          "scope": "full Infrastructure CSR; reminder status/list repositories and reader have no diagnostics",
+          "status": "FAIL",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-reminder-read.log"
+        },
+        {
+          "scope": "full SQL test CTR; ReminderListSqlTests has no diagnostics",
+          "status": "FAIL",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-analyzers-after-reminder-list.log"
+        },
+        {
+          "scope": "reminder attempt SQL ownership and scenario split build",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/reminder-attempt-build.log"
+        },
+        {
+          "scope": "reminder attempt terminal/receipt/scope and request/status/list SQL regression",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/reminder-attempt-sql.log"
+        },
+        {
+          "scope": "full Infrastructure CSR; SqlReminderAttemptResultJournal has no diagnostics",
+          "status": "FAIL",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-reminder-attempt.log"
+        },
+        {
+          "scope": "full SQL test CTR; ReminderAttemptResultJournalSqlTests has no diagnostics",
+          "status": "FAIL",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-analyzers-after-reminder-attempt.log"
+        },
+        {
+          "scope": "SqlStageRepository build",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/stage-build.log"
+        },
+        {
+          "scope": "stage repository and HTTP: concurrency, replay, requestId reuse, rollback retry, expired receipt, cross-subject isolation",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/stage-sql.log"
+        },
+        {
+          "scope": "StagePayload record serializes byte-identical to previous anonymous payload (stored PayloadHash compatible)",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/README.md"
+        },
+        {
+          "scope": "StageMigrationTests V3 upgrade requires empty schema; retained non-owned data refused by RevertEmptyAsync guard; schema verified v18/25 tables unchanged",
+          "status": "ENVIRONMENT_PRECONDITION_NOT_MET",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/stage-sql.log"
+        },
+        {
+          "scope": "boundary Verification.Sql.slnx build",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/boundary-build.log"
+        },
+        {
+          "scope": "boundary SQL/HTTP regression: PreUploadCheckCommandTests, InitialSchoolAssignment, SchoolProgressRead, Stage",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/boundary-sql.log"
+        },
+        {
+          "scope": "Verification.slnx tests",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/boundary-unit-tests.log"
+        },
+        {
+          "scope": "full Infrastructure CSR at boundary; Stage/UnlockGrantCreation/SignatureSubmission/History/AttachmentDeletion/PreUploadCheck have no diagnostics",
+          "status": "FAIL",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-at-boundary.log"
+        },
+        {
+          "scope": "full SQL test CTR at boundary; round-touched test files clean except pre-existing SignatureSubmission diagnostics (fixture guard only change)",
+          "status": "FAIL",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-analyzers-at-boundary.log"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/analyzer-diagnostics.json",
+        "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedCheckReadRepository.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.SchoolCheck.cs",
+        "src/verification/tools/consolidated_school_check_fixtures.py",
+        "src/verification/src/IP.Verification.Infrastructure/SqlInitialSchoolAssignmentRepository.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-diagnostics.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-diagnostics.json",
+        "src/verification/src/IP.Verification.Infrastructure/SqlSignatureUploadJournal.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlSignatureUploadJournal.StorageObservations.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.Storage.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/SignatureUploadJournalTests.Storage.cs.original",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/storage-case-analysis.json",
+        "src/verification/src/IP.Verification.Infrastructure/SqlSignatureUploadManifestStore.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlSignatureUploadRequestJournal.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionRepository.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlSignatureAttachmentDeletionRepository.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionHistoryRepository.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlNativeSignatureEvidenceVerifier.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/migration-fixture-analysis.json",
+        "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.RequestBinding.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/request-binding-case-analysis.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/SignatureUploadJournalTests.RequestBinding.cs.original",
+        "src/verification/src/IP.Verification.Infrastructure/LocalSignatureFileStore.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-file-store.json",
+        "src/verification/src/IP.Verification.Infrastructure/SqlCheckResponseReadRepository.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlUnlockGrantReadRepository.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-read-scope.json",
+        "src/verification/src/IP.Verification.Infrastructure/SqlReportCheckReadRepository.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-check-read.json",
+        "src/verification/src/IP.Verification.Infrastructure/SqlReportCheckListRepository.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-check-list.json",
+        "src/verification/src/IP.Verification.Infrastructure/SqlVerificationSummaryReadRepository.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlVerificationSummarySnapshotReader.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-summary-reader.json",
+        "src/verification/src/IP.Verification.Infrastructure/SqlSchoolProgressReadRepository.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlSchoolProgressReadRepository.List.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-progress-bindings.json",
+        "src/verification/src/IP.Verification.Infrastructure/SqlSchoolProgressSnapshotReader.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlReminderRequestJournal.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlUnlockGrantCreationRepository.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlSchoolApplicabilityChangeRepository.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-progress-reader.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-reminder-journal.json",
+        "src/verification/src/IP.Verification.Infrastructure/SqlReminderStatusRepository.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlReminderListRepository.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlReminderStatusReader.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/ReminderListSqlTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/ReminderListSqlTests.cs.original",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/reminder-list-case-analysis.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-reminder-read.json",
+        "src/verification/src/IP.Verification.Infrastructure/SqlReminderAttemptResultJournal.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/ReminderAttemptResultJournalSqlTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/ReminderAttemptResultJournalSqlTests.cs.original",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/reminder-attempt-case-analysis.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-reminder-attempt.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/stage-build.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/stage-sql.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/stage-sql-runner.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/boundary-build.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/boundary-sql.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/boundary-sql-runner.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/boundary-unit-tests.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-stage.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-at-boundary.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-at-boundary.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-analyzers-at-boundary.log"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0061",
+        "expected_parent": "6b00dffc95eb90a8453957d4f8a0e29f7c8aca3d",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/handoff/2026-11-20-claude/claude-prompt.md",
+          "external/as-is-candidates/verification/handoff/2026-11-20-claude/goal.md",
+          "external/as-is-candidates/verification/handoff/2026-11-20-claude/handoff.md",
+          "external/as-is-candidates/verification/handoff/2026-11-20-claude/worklog.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/analyzer-diagnostics.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/assignment-build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/assignment-sql-runner.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/assignment-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/boundary-build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/boundary-sql-runner.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/boundary-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/boundary-unit-tests.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/check-list-build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/check-list-sql-runner.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/check-list-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/check-read-build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/check-read-sql-runner.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/check-read-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/consolidated-before-fixture-fix.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/consolidated.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/file-store-build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/file-store-deletion-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/file-store-tests.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-assignment.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-check-list.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-check-read.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-file-store.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-journal.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-manifest.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-progress-bindings.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-progress-reader.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-read-scope.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-reminder-attempt.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-reminder-journal.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-reminder-read.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-request.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-stage.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-summary-bindings.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-summary-reader.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-at-boundary.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/journal-build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/journal-sql-runner.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/journal-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/manifest-build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/manifest-failure-detail.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/manifest-sql-after-recovery.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/manifest-sql-runner.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/manifest-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/migration-repeat.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/migration.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/LegacyConsolidatedHttpTests.SchoolCheck.cs.original",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/PreUploadCheckCommandTests.SignatureSubmission.cs.original",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/ReminderAttemptResultJournalSqlTests.cs.original",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/ReminderListSqlTests.cs.original",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/SignatureUploadJournalTests.RequestBinding.cs.original",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/SignatureUploadJournalTests.Storage.cs.original",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/migration-fixture-analysis.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/reminder-attempt-case-analysis.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/reminder-list-case-analysis.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/request-binding-case-analysis.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/run_consolidated_sql_tests.py.original",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/storage-case-analysis.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/progress-bindings-build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/progress-bindings-sql-runner.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/progress-bindings-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/progress-reader-build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/progress-reader-sql-runner.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/progress-reader-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/read-scope-build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/read-scope-sql-runner.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/read-scope-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/recover-test-v10.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/recovery-final-state.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/recovery-test-v10.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-check-list.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-check-read.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-file-store.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-journal.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-progress-bindings.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-progress-reader.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-read-scope.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-reminder-attempt.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-reminder-journal.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-reminder-read.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-summary-reader.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-at-boundary.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-diagnostics.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-sql-tests-after-journal.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/reminder-attempt-build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/reminder-attempt-sql-runner.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/reminder-attempt-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/reminder-journal-build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/reminder-journal-sql-runner.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/reminder-journal-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/reminder-read-build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/reminder-read-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/request-binding-build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/request-binding-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/request-concurrency-build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/request-concurrency-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/request-scope-build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/request-scope-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-analyzers-after-binding-split.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-analyzers-after-concurrency.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-analyzers-after-journal.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-analyzers-after-reminder-attempt.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-analyzers-after-reminder-list.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-analyzers-after-request.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-analyzers-after-storage-split.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-analyzers-at-boundary.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-analyzers.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-diagnostics.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/stage-build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/stage-sql-runner.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/stage-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/storage-scenarios-build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/storage-scenarios-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/summary-bindings-build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/summary-bindings-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/summary-reader-build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/summary-reader-sql-runner.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/summary-reader-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/summary-reader-upload-sql-runner.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/summary-reader-upload-sql.log",
+          "external/as-is-candidates/verification/local-db/legacy-consolidated.py",
+          "external/as-is-candidates/verification/local-db/legacy-school-scope-upgrade.py",
+          "external/as-is-candidates/verification/local-db/legacy-school-scope.sql",
+          "external/as-is-candidates/verification/state.json",
+          "src/verification/src/IP.Verification.Api/PersistenceRegistration.cs",
+          "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedCheckReadRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/LocalSignatureFileStore.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlCheckResponseReadRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlInitialSchoolAssignmentRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlNativeSignatureEvidenceVerifier.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlPreUploadCheckRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlReminderAttemptResultJournal.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlReminderListRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlReminderRequestJournal.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlReminderStatusReader.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlReminderStatusRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlReportCheckListRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlReportCheckReadRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlSchoolApplicabilityChangeRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlSchoolProgressReadRepository.List.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlSchoolProgressReadRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlSchoolProgressSnapshotReader.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlSignatureAttachmentDeletionRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionHistoryRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlSignatureUploadJournal.StorageObservations.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlSignatureUploadJournal.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlSignatureUploadManifestStore.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlSignatureUploadRequestJournal.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlStageRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlUnlockGrantCreationRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlUnlockGrantReadRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlVerificationSummaryReadRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlVerificationSummarySnapshotReader.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.SchoolCheck.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/ReminderAttemptResultJournalSqlTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/ReminderListSqlTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.RequestBinding.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.Storage.cs",
+          "src/verification/tools/consolidated_school_check_fixtures.py",
+          "src/verification/tools/run_consolidated_sql_tests.py"
+        ],
+        "resolved_commit": null,
+        "reconciliation_status": "NOT_CHECKED"
+      },
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/handoff/2026-11-20-claude/claude-prompt.md",
+          "sha256": "b963fdd9e8ac669d3c055621ed6b0fe55e421203f9bf3ef992b45a2823ed7268"
+        },
+        {
+          "path": "external/as-is-candidates/verification/handoff/2026-11-20-claude/goal.md",
+          "sha256": "4431ea2256c6fe55528beab8d5b4b971fd6bae22655a347d55149fa2a5c056e4"
+        },
+        {
+          "path": "external/as-is-candidates/verification/handoff/2026-11-20-claude/handoff.md",
+          "sha256": "2699e8abb5b61cda959d0906f3c11ff421ef93e0fa4ad51b8756ee58cc82ba82"
+        },
+        {
+          "path": "external/as-is-candidates/verification/handoff/2026-11-20-claude/worklog.md",
+          "sha256": "993f559641cf21561677921f27aad32fbf1a89fe356474ecc3199c74aa00dd92"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/README.md",
+          "sha256": "272ecf5bd489a9b549c15eaebabadf311f18fde7784533517ff61e584d1b0561"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/analyzer-diagnostics.json",
+          "sha256": "ed78b14b472f5f4403e9f7c2c2502920ed6d9c38e8eadbe2d0f907e3487b29fe"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/assignment-build.log",
+          "sha256": "1f62cd9912c970e6a1b5c944e02ff155ecda08c5a47e4a3cb1064b197909688a"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/assignment-sql-runner.py",
+          "sha256": "ed7dd5241c3ac1ccbf29d494e18729ff1080183b777bb4dd6bfc2bacbacc2ce1"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/assignment-sql.log",
+          "sha256": "25cd7e17a7add4f6db20772184de06227da0ec705bb047cf7f5e3059c10ecded"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/boundary-build.log",
+          "sha256": "0047eba23d81705717b25bed7bf4708e047e1d2d0d98e67023937b5a256ad11f"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/boundary-sql-runner.py",
+          "sha256": "8d6362d22537554f68cfa4dac89b2dd260c3fa603e3f062a35e123fe62300222"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/boundary-sql.log",
+          "sha256": "fe2fb5182dbfbd843236e6cb7b537fce8eee59dc5a7f0a454c4a40edf4c89514"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/boundary-unit-tests.log",
+          "sha256": "1f6ac96b81c85366e89479b8009f6ee37080d3fd21bf78b7be01cf69f96b4d10"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/build.log",
+          "sha256": "73a90a0792a33a09eacfb56fb66f4cc1432006cf32ae47864a0d51ebe04cfb43"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/check-list-build.log",
+          "sha256": "4be09c7c3cd3efdb3c93d1ab582b23be52a9166fbff086852aad9d0c41be1bab"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/check-list-sql-runner.py",
+          "sha256": "5a5105419bbb872a20d0704eef2210fe1e7dc2345ccd1df11fb91c0d2ff9feb5"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/check-list-sql.log",
+          "sha256": "45c3a0dd178631344fa349e146dcf9f18d880c160d38cde9caef3d13def255fd"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/check-read-build.log",
+          "sha256": "4a4380251be334e2cde43e6ce04fcc6ecd47f89ffadeb08c1f44897f4971e31e"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/check-read-sql-runner.py",
+          "sha256": "30953832b3e6b1082693f02da3377cd49947a13b3eb480033c4dfe276c02406a"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/check-read-sql.log",
+          "sha256": "61e3167b81e8a3996dc1231b2d6ccdf1a8b1a23adb21f5fa3558ba4473e384bd"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/consolidated-before-fixture-fix.log",
+          "sha256": "347a4f0cb313ded356bc20051cb7976d33c6b592bf9b7d9b67b9d106ebc101d2"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/consolidated.log",
+          "sha256": "6abd6d4796bdebc2649d310ef0fb608a4e57f99d1296f6430ea8fed10d0f844d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/file-store-build.log",
+          "sha256": "0a047da7c95556a18b86da7ac061c3b62b5f1c0dac76c9058b2e5638068a2d41"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/file-store-deletion-sql.log",
+          "sha256": "b35464d9a482ea14816dc2366bbcd36a764b8099a1699834f22fddd27f7fcbb0"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/file-store-tests.log",
+          "sha256": "e01e728d2b1146b3e2bb3489c61f5051e728c0b69641ae662f43799ef520cb25"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-assignment.log",
+          "sha256": "833a048f26c6f1cb36b4be4fad8466f1422c4d5564d492bfab28a4d88fd3f44f"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-check-list.log",
+          "sha256": "6d92f32b49e502a837322527bb123d3c0357d57d7398001e8efff0ddc6f98c62"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-check-read.log",
+          "sha256": "5d1f4e440560a53bcc5babe6a32ca5ffa53c77b82d02bfdf3326b16544b55cae"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-file-store.log",
+          "sha256": "8a9e2273c97f533e858236534cb2ece2f4f8f4d5b95e893c9ab0a9e7ebcfc64e"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-journal.log",
+          "sha256": "395acf82704f74eba799ebc68b96fa2af56ca22aa9a3c973946f9d8390f0b86b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-manifest.log",
+          "sha256": "861d498b77e36272e77a2efbb960b37affaf9ad3cef4c68941adbe5b37f4a3f3"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-progress-bindings.log",
+          "sha256": "f754e605c556eb4653a7393a43e878789b14688299a1d60f66886e59d055216b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-progress-reader.log",
+          "sha256": "8a16054b474f4880dcdb175cc28c164444590ef5ae1895b885040f4a5cb779cc"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-read-scope.log",
+          "sha256": "ad3da21b46e2fe7ce7997255649468c44ae59b5440b5a3e8307f696d60de06b8"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-reminder-attempt.log",
+          "sha256": "da5459436ee36d17c0b31af07243c7032979f696720383220963b580f64042a6"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-reminder-journal.log",
+          "sha256": "08c41d412315a3adfcf51de8d2327d8c3c8290c792aeea042610a57652218ea9"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-reminder-read.log",
+          "sha256": "f5f736fa1b5f4f71b1eb70a96dbcbb20ed2a2d7b3278b2a73a2fab39b2c74ff9"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-request.log",
+          "sha256": "b25060221d1ecbf6fe8836456178b8cec6872e6b32a94108bb5709a350aa4b44"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-stage.log",
+          "sha256": "39ebbc366792a5f49ee79902dc669d9ec03097cb88e1419e09770025bfdb862d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-summary-bindings.log",
+          "sha256": "3de514ebe9f4fdcd3cf93ee372f68d22a3f6dce3de803c3a7db8585a62fe0181"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-after-summary-reader.log",
+          "sha256": "e6d7eb277f39caf5a30719eb92ce11a37f3fe69ab3c46bb4dd8020364c352bb9"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers-at-boundary.log",
+          "sha256": "3b713fa35d20d7eccb8462613f560e31e3ef341ee0bfd51df4d1ab9a74b7b515"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/infra-analyzers.log",
+          "sha256": "2ba59acc813d59abc4e01da8bdc8d0af6a19ef89fd43ffbfe2ed3d9119fd72d6"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/journal-build.log",
+          "sha256": "05e293bac2700bd7cf65a3ece7ad88f2707e92c4d7bb0c5a2e305df0d47450a8"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/journal-sql-runner.py",
+          "sha256": "fcd9711b2fdf0f42871f582428beded4f95f44bf980a17f2867816961e808df0"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/journal-sql.log",
+          "sha256": "c1bf66bedb7a243dd04ba05c86177c79dd747063f15e7d51853b9f44039e0db0"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/manifest-build.log",
+          "sha256": "9b1dea471d707f0fa09347da57583994e8f916887fc1d5d7f8effcd8a275a0b9"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/manifest-failure-detail.log",
+          "sha256": "168615daf6a494a723af0eb5880a58865d2172ec24e5914718744f27a6d9f7fb"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/manifest-sql-after-recovery.log",
+          "sha256": "919e6cdd0be11656b28267722fd06ca64fd8cbc3a94d4a10abe421ca8b153fdd"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/manifest-sql-runner.py",
+          "sha256": "49ba314db6a9408ccaef588eb730d8e18736da17a821aa2750561ea9524cefc3"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/manifest-sql.log",
+          "sha256": "dd1a547fe6e628654811ed74bef990ec722534a384a8ee49f3598197af33f636"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/migration-repeat.log",
+          "sha256": "a5e56fe64502cf8baebd24ac06c0fdcfb822e161bc6fd90484c65cd8d49a87bf"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/migration.log",
+          "sha256": "f4fd8cea3606b267aa568fc1a0f261e276f8e371317715c3ad5b4e1f676b5cfb"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/LegacyConsolidatedHttpTests.SchoolCheck.cs.original",
+          "sha256": "5f778109624eba65233c75262ecd188c443076e379ea3a1e1c075f3c7f04395e"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/PreUploadCheckCommandTests.SignatureSubmission.cs.original",
+          "sha256": "8111a737d9ead49c5a900becbc11a4bf88ba8445a8b84e68e06eb61cad26e292"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/ReminderAttemptResultJournalSqlTests.cs.original",
+          "sha256": "342bc7cc54a1cc5fdb689579f7bdb0de310bf277f87bda6629d5a31285cc267b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/ReminderListSqlTests.cs.original",
+          "sha256": "9e4777875ff4e66ce45dada7ff287383d0a9c4e696700f5672342deaf06e277a"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/SignatureUploadJournalTests.RequestBinding.cs.original",
+          "sha256": "48be3756deecd6a76fae101fba6795b763156a2a259d7de1d74accf7d698bd6a"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/SignatureUploadJournalTests.Storage.cs.original",
+          "sha256": "b83d3c2cd6064a041470c1d653ebec7b7b5900fefae65d5f2a9b058d98ea0c7b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/migration-fixture-analysis.json",
+          "sha256": "0a46a9e12b1672fd59dcfb3f6bce34d3129063add684b5412dbd97cc916e292b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/reminder-attempt-case-analysis.json",
+          "sha256": "5a81a4ca2e81201866f06f5bf85692ca4dbccbc3c3164ffddacb62e93056a22b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/reminder-list-case-analysis.json",
+          "sha256": "4a39aeff80d180ee675a43c85f1486ae483e0a95e186089a2a3c233e44390d2e"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/request-binding-case-analysis.json",
+          "sha256": "10bf52e90f220ec121d0b5f2111d890ae17a37d19da241ea6db8fd43c4afd6f6"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/run_consolidated_sql_tests.py.original",
+          "sha256": "f4efa9ee9b87ad5581f746f60b4f855f25f151e92309ce74691cf07aecd0fee3"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/storage-case-analysis.json",
+          "sha256": "3c0a1ba045e80271d48f7c86c05293cd52006b479121cfca2c89674d401df361"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/progress-bindings-build.log",
+          "sha256": "a03226c142df4671aaec20964e4307a5a4a469e69c329447c34238cb143caa6e"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/progress-bindings-sql-runner.py",
+          "sha256": "f0f1b197f518ae4abc24f05b7bf5fa85018d37df502f3503cde6035dfb8845b4"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/progress-bindings-sql.log",
+          "sha256": "6f6fddae1fc9559a4938cacf57c196c5f9224c55f6de609e01579cf7b4c1bd71"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/progress-reader-build.log",
+          "sha256": "17cff3df18a2a2ebd4ff4ac8625bf2032774ed4afb6807e21507be8aa52a8ace"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/progress-reader-sql-runner.py",
+          "sha256": "cdfaa750818b0fb758898346fd0b2223d46c4c6d1c82dd58a57fd9b5393d3ed0"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/progress-reader-sql.log",
+          "sha256": "030f72247ce24ad427356db7197acc0c0318fc746de2fb26d234c61d7f5c7856"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/read-scope-build.log",
+          "sha256": "1c617b258a84a59ee104e34b45497b8b606e1c49d7ed9569e064df861c0832c8"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/read-scope-sql-runner.py",
+          "sha256": "a7e0417417ef95e7287f2c3f1227ed34a76219bac37224ef909aad664f5b7282"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/read-scope-sql.log",
+          "sha256": "919e6cdd0be11656b28267722fd06ca64fd8cbc3a94d4a10abe421ca8b153fdd"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/recover-test-v10.py",
+          "sha256": "8da4ebd73558b199721ce4a777f55eb61f2f761601151d13aaf472250f1376d8"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/recovery-final-state.json",
+          "sha256": "a1e91e45aea253376585dcf10bffff2d41aa97392cc7f744c487151dc3c85a2d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/recovery-test-v10.log",
+          "sha256": "e9c57eb5402117979051bd09655345168c78f7cfb3a1a9ef8a068148b5c49a5c"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-check-list.json",
+          "sha256": "d051395015acd804f0c5514be2e3cd777e703049df0050a7e32d2b99bd8f1eab"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-check-read.json",
+          "sha256": "48b24ad7ae8c4c7478a6cc1ac0e88503765b19cc461794391bdcfb9366286cb6"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-file-store.json",
+          "sha256": "1794577bf908bc20babbac1885e8047b5007b6940456d5879b36ef0ac99422e7"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-journal.json",
+          "sha256": "70151784cf43a16f1fdc90bd05783e2ca86e49198c6e97baff4c33acbc44d822"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-progress-bindings.json",
+          "sha256": "78766d7b03ae6bcafaa02d102a7270dfd1e21c6adaaa9841be822aa6775de233"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-progress-reader.json",
+          "sha256": "977c4f1dad950ee34543000e82679e45187c1230cb842adc4086972ce450a8b5"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-read-scope.json",
+          "sha256": "4ab0bac7366d7354eea75c139f3550cb732be953d841248c1c5d63865f3271eb"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-reminder-attempt.json",
+          "sha256": "97b89097996370e068a7da0defb0ffc7d21f0980e60fc2b3d2d802e3b210725c"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-reminder-journal.json",
+          "sha256": "8f7e276a091ed254d480a4f7037aa3a0a13f3e8f58685260d78c03ccbe6a947b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-reminder-read.json",
+          "sha256": "8754bdcc87bc5de5882c185afb55d2bdaf8fbd8712f3de39c2b33d2bcc018508"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-after-summary-reader.json",
+          "sha256": "63144bd48396b790ef9a4fa4012844e8fb6b97e27c25337d30b1245ef95be6b6"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-at-boundary.json",
+          "sha256": "d058ea7fd8e13eeab6caa65448342a60db9eeae63d12c6adf8b90acb076a8e24"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-infrastructure-diagnostics.json",
+          "sha256": "498318937746094015bb9e8931aec60b9ae5e3c390cb3314401a697db6ce3a64"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/remaining-sql-tests-after-journal.json",
+          "sha256": "2a480cd8f0fb212059babbedf87c8863bda4db6276bfde03723bda15e27b3ac5"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/reminder-attempt-build.log",
+          "sha256": "6e551d8ad38aa771bb88ec277bcc1d661a1bc3b32af937b3e130de707ac4798a"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/reminder-attempt-sql-runner.py",
+          "sha256": "d0af439d991f98b7da37bbefa1d32aaa5397cedaadab741206799eed11d296a7"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/reminder-attempt-sql.log",
+          "sha256": "01807422ec8e7f10bbe08c40db66fee316e06587445902183f802a003b6b13e1"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/reminder-journal-build.log",
+          "sha256": "b007399afcbdec925018e737052eb1f678d8f832f296b6103703d22584da931f"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/reminder-journal-sql-runner.py",
+          "sha256": "1c6b0c0a981c5ae1d8d49df90feef74c5ef92155f4277412a566bbe4dc127d32"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/reminder-journal-sql.log",
+          "sha256": "9918af4e69a3c577874d9e2d07b2aa13deb9bcc22ba79d1599112cef1e667b32"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/reminder-read-build.log",
+          "sha256": "c0a27afedc408ef494b25c7b9a2919362dbc30c2e4ada054f60b38c6416a9838"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/reminder-read-sql.log",
+          "sha256": "1157323247dc22f48753f4fe98b98781a815e9e81d9dc665b6414a76f79bd97b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/request-binding-build.log",
+          "sha256": "f55bce4a0a59bdf6ad02380af99db1700de2e646aa40adea2a66f72ebfd70c8c"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/request-binding-sql.log",
+          "sha256": "e0fec311077564f08557370acf9984948d8f69c97c1cc01648ab20292647acb4"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/request-concurrency-build.log",
+          "sha256": "6112810a035a5be58ae6736088f76593cc6672349842de1d810206330e7f59e5"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/request-concurrency-sql.log",
+          "sha256": "b58e447d134c3b89b5f69229b62fdf9eb343da08e06292ccc858c3c6b23104aa"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/request-scope-build.log",
+          "sha256": "6112810a035a5be58ae6736088f76593cc6672349842de1d810206330e7f59e5"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/request-scope-sql.log",
+          "sha256": "c60d1950d652d1539b1f027bbd4ca497ec20709623f04d5009a82378c244622c"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-analyzers-after-binding-split.log",
+          "sha256": "47ed49c425f5fd475c6691860135f22aa0eda8cde6bed152fe9a4963d5f5b497"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-analyzers-after-concurrency.log",
+          "sha256": "80fe3241860a4232d5784dd447566ac3f31c0168cab08e777f691f4136ec020b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-analyzers-after-journal.log",
+          "sha256": "b05c7f2ea93290d1bfc7ea9cc42fd6969b49cddba8f48b2d6f3ab7e464e38b3c"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-analyzers-after-reminder-attempt.log",
+          "sha256": "34c68fe3c7363557362bb7caad277eb81cd51fbcdab32463248e44051478b8fa"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-analyzers-after-reminder-list.log",
+          "sha256": "660c1c0ef7ad956d230deb8e1d4c5b6b91e41fa256658a1d4171c879f530750e"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-analyzers-after-request.log",
+          "sha256": "e18de446eafc2dc1b237a674890c96b337243b856d3fbad7769838b118696e8e"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-analyzers-after-storage-split.log",
+          "sha256": "66b4b51b2697a338bef2a3ac2eb164ca8f8719fa4d701d58ca674c2086938bca"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-analyzers-at-boundary.log",
+          "sha256": "4c1893b39ad79eb2ce635b0f599167d585644fd7a3818ce7c69c0e7a7fea101b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-analyzers.log",
+          "sha256": "5bbd78f766f83165a28c374d560289041c5f90c989dfddb99c51f4ee6345e0de"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/sql-test-diagnostics.json",
+          "sha256": "a72061ae19bdb9e5834d6fea8df87290fb5a40fbc53ec2c8ac613c1fcffbadcd"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/stage-build.log",
+          "sha256": "82d7ad06eb35ebf412bc3c3f1ba368d29390f2297e3baf3739339dc82ed2aeff"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/stage-sql-runner.py",
+          "sha256": "385521292b4e91ee06f2d650a5716543375d0e0b9d70730e1406c1c27301172c"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/stage-sql.log",
+          "sha256": "80d534dc75720f9dc1f48536c66425af1c7b4c78cfc14d65d468b82137ca6809"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/storage-scenarios-build.log",
+          "sha256": "4fa62e5693a09b0bc7f8a2c98a8bd905819a6c8e206273b76908b9f4226ec2e9"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/storage-scenarios-sql.log",
+          "sha256": "4b0a9df876038191e9f66e795287f36030006e349600c2422a482820b4c37024"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/summary-bindings-build.log",
+          "sha256": "48352bfe42673e0c020d1149dd20940ed6191a63be0d8f2be32420ab80eb338d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/summary-bindings-sql.log",
+          "sha256": "c0a6604abe8b0610ccfecc307ceb284d3ef803f05f8aefae40c636e6b2336d9a"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/summary-reader-build.log",
+          "sha256": "cafb6c64c5c26e8bf4c0b1ac7f7c471be6c7da739b0d02c1b5dcf9f05371d6e2"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/summary-reader-sql-runner.py",
+          "sha256": "a901ba2fbb7226b4264ef0d4761e16e956959fbc3880ee725fb7950b0c9d7797"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/summary-reader-sql.log",
+          "sha256": "fb0be4eecab571ec6adda8e69f1d620dd9a2dcc3abfa93f6085470359b4597d3"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/summary-reader-upload-sql-runner.py",
+          "sha256": "18de65db0b7d17ae744b7c1a78c5885a3aa7605bd4a0a5ef16d4be4fb1496c57"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/summary-reader-upload-sql.log",
+          "sha256": "be8e6122078d9e01adb49d4e1867c83b6caf106b54f3dac00075c92fcae755c2"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-consolidated.py",
+          "sha256": "9de01b08f48d6476149504f050a14f0b8362d5c318100ac46721198a2f019cd8"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-school-scope-upgrade.py",
+          "sha256": "71e8c93734874257e40dc25db1a83f5e9236cbbaa81f7ef56f359f32d03d731a"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-school-scope.sql",
+          "sha256": "47680f799486257fe8cf6447231da4d6f363bb592bfd9963e89025f1a6fec395"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/PersistenceRegistration.cs",
+          "sha256": "2f6d2ffcfcea009dd2b06ffffe126fa397f94533bd8e8531f23a46c8bd68fd33"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedCheckReadRepository.cs",
+          "sha256": "699494e0b9787ed2c29cb974796a7b3566f7ade688f97f2a595569c274199068"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/LocalSignatureFileStore.cs",
+          "sha256": "1e03df36a2e8eae01a167240f3995220f1af88186ba2990cb5d3ff877da97c62"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlCheckResponseReadRepository.cs",
+          "sha256": "1ecedc75bcb298dd674d46e8cbafe28b978e0b97724f0dd4364bccc71143dcec"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlInitialSchoolAssignmentRepository.cs",
+          "sha256": "fc88b5185c0d2b3cd3e0d944437c4e9c9dd550dc7bb5e1a801bac19503e8c04c"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlNativeSignatureEvidenceVerifier.cs",
+          "sha256": "39b2da6618a08dc6c30630a214e6ed9bdd257b21fc9f5db0b1f98130c7269c50"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlPreUploadCheckRepository.cs",
+          "sha256": "2c20498dfca75e6b17317130c82fa285e5c6cad646c0cbdc25b15b81999f2a90"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlReminderAttemptResultJournal.cs",
+          "sha256": "e9dde32e0f82920b658045bd083a3afa7d32a3d8c725c9f08c2c7033e9be1872"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlReminderListRepository.cs",
+          "sha256": "1d8681f2f7203e5d6184b22faeade2904376cf7f5aebfcce8cda495335779706"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlReminderRequestJournal.cs",
+          "sha256": "9e461a1d3168262b6a813eca968f5d6c07460544c0f597d52d62bac68d3ed8a6"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlReminderStatusReader.cs",
+          "sha256": "be3186ec95eb1f297cf020b69e2dde8dd4c151b08b1dcb7a5767a3f75eaeb102"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlReminderStatusRepository.cs",
+          "sha256": "8c3c0315a75ff95ca994e5087925799c91b0a57076088ecb5f27850090f01e75"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportCheckListRepository.cs",
+          "sha256": "e9f74cf6794e0ca27ef4f5187f6f747627b30ff9bb202f189bc3fdeb328c4bf0"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportCheckReadRepository.cs",
+          "sha256": "5a0fda546545cfac89284dd2e28e226b0a82ea3d8d3fdabc882b9e10aa0e71f4"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolApplicabilityChangeRepository.cs",
+          "sha256": "533e1a99707ac9c9f48db26755dad887a618857f1262548f8d10cc9ab649a080"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolProgressReadRepository.List.cs",
+          "sha256": "0dd74caa7842d3578c6da26464c52934f02db1fc35daaf21b722ee55dc3f26fc"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolProgressReadRepository.cs",
+          "sha256": "d0067518f444cf8dd7f7cd3fa55653f24d6754d1864106c322b0da1d14e179d6"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolProgressSnapshotReader.cs",
+          "sha256": "aee21a267dad97b1c315feae5c82adacdbdec4dc2adf8ea5d62943e2159f2316"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureAttachmentDeletionRepository.cs",
+          "sha256": "502b3b6074811f2133c68fd520405dc5dafa2aecd9b0c3480a304ac2909971d3"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionHistoryRepository.cs",
+          "sha256": "0f30cddcb992add4cb3ac54ad5aa1241ebf0ee17debf7ecbb7254f119343963d"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionRepository.cs",
+          "sha256": "e9d37909b8c8f11741b0ca9d3991a54fb9ca69fa3284a35ef7992ba4e004d6fb"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureUploadJournal.StorageObservations.cs",
+          "sha256": "cd0f060229d24495a3a05e9a36bda4fdb0f3c3d22141151f21fcd5fc31f7e2b4"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureUploadJournal.cs",
+          "sha256": "7b91f8d52eb24d22ea127dde0ee0af2019502b808dab6fd1259221e17ade14b7"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureUploadManifestStore.cs",
+          "sha256": "1011278a5aa1051f4d7260b0047b118b1cfc3b089d59007e09add5358c7780e8"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureUploadRequestJournal.cs",
+          "sha256": "ac298c302fa9ad5a8e397ebcde80f0867a0f68d719985e3d3414388cc652bb91"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlStageRepository.cs",
+          "sha256": "9374a5305821ac353936d5f0b5fc8a6b7a6908832787afd3abeae34690063111"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlUnlockGrantCreationRepository.cs",
+          "sha256": "8e37ca7b3176a4639ea31681ef019d94dde5028ced7368d50f3347bf953af4fd"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlUnlockGrantReadRepository.cs",
+          "sha256": "1dbbc8b9d39c075d9e08e1edd7825787745534b7a82f7ee12a13cfaf20d76972"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlVerificationSummaryReadRepository.cs",
+          "sha256": "19565b485eb96bed6a74a45dd0c3ec3fdebbcb724ddbf9a2cd291e3de84419be"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlVerificationSummarySnapshotReader.cs",
+          "sha256": "4553571c5492d2f6bf2fc118e7d25aec69456f27937f85768b7b0a526d0e408b"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.SchoolCheck.cs",
+          "sha256": "db64a27a313a19bf014df289209e8ce8b713df6cd4debfc6ae9d76a94825052c"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+          "sha256": "de34998a07630ee7bbe3c7adaac9f42b4457a63f2d203113258e2367156a6ffe"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/ReminderAttemptResultJournalSqlTests.cs",
+          "sha256": "29958b27b9c30d40ae9a33c43b04acdf60f4e47e7275bd0b756bdc6d1e98481d"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/ReminderListSqlTests.cs",
+          "sha256": "5b324c225bd2e8ce7e4c09a42c2ff5945182ddf5473f52b436458a55c0908198"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.RequestBinding.cs",
+          "sha256": "bf394494e8f18e0b222c12cb770f63b0d9200873a771d20dbbec93b42937a76d"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.Storage.cs",
+          "sha256": "b5d4914bdccef5b8a140ceaf60138aa376868b1c65e281b5c5914b0dfe8307fe"
+        },
+        {
+          "path": "src/verification/tools/consolidated_school_check_fixtures.py",
+          "sha256": "9eaf0cafd0cfe796901c6496e8bc721e6dc622e012239d084ea80253dca31c5c"
+        },
+        {
+          "path": "src/verification/tools/run_consolidated_sql_tests.py",
+          "sha256": "49ab0fc572e1cb875324e7ec0b0e1bd7c80012c57c1a3c0771bafb95ea4a3980"
+        }
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "remaining_work": [
+        "依remaining-infrastructure-at-boundary.json修正其餘41項CSR003：SqlSchoolApplicabilityChangeRepository、SqlReportRepository、SqlReportConfigCreationRepository、SqlSourceChange*、SqlBatch*",
+        "完整SQL測試CTR既有診斷：先保存原碼與雜湊，依業務目的拆分",
+        "StageMigrationTests等需空schema的升降版測試：需專屬空隔離庫或經授權的fixture策略，不刪除非自有資料",
+        "將所有新API FORM mutation接到既有serial加1與rowversion並行更新規則，驗HTTP與稽核/冪等",
+        "回報歷史、核章檔墓碑、稽核與冪等的舊表增強schema及帶資料升版/回退",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "去除v5原型FK與純ID Binding，接現行HTTP Repository",
+        "RESULT_LOG append-only權限、舊清理影響及serial分配驗證",
+        "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
+      ],
+      "next_action": "開WI-06-0062：先核對WI-06-0061 commit trailer並回填resolved_commit，再依remaining-infrastructure-at-boundary.json從SqlSchoolApplicabilityChangeRepository接續CSR003。",
+      "architecture_correction": {
+        "source": "使用者：應該就只有一個aggregate 搭配內部很多不同職責的domain model 控制表冊檢核",
+        "status": "CONFIRMED",
+        "uncommitted_local_side_effect": "已驗證空結構並交易回復stage-audit-1；schema精確回到WI-06-0054",
+        "responsibility_map": "external/as-is-candidates/verification/review/aggregate-design/responsibility-map.md",
+        "pending_question": null,
+        "draft_disposition": "草稿已歸檔，不參與產品建置與升版；正式程式與schema verifier恢復本輪前版本。",
+        "root_identity": "一期表冊檢核作業",
+        "user_reply": "是 aggregate控制生命週期，從開始，檢核，列印核章檔，上傳，截止日期關閉等，而裡面的都是不同model 組合，協作整個生命週期，所以aggregate 對外是提供幾個核心業務行為，將流程封裝在內部"
+      },
+      "recovery_note": "初次 fixture 失敗原碼與日誌已保存；guarded runner 接管建立／清理後 HTTP 通過。完整 Infrastructure analyzer 失敗仍待自行修復，非外部阻擋。",
+      "commit_gate": {
+        "decision": "使用者2026-11-20要求「做到一個乾淨的邊界停下來，到目前為止都沒有commit，累積很多未變更」",
+        "applied_gate": "建置PASS、相關SQL/HTTP與Verification.slnx測試PASS、本輪修改檔無新增CSR/CTR診斷；沿用WI-18-0022 analyzer opt-in及WI-06-0055～0060提交方式",
+        "not_claimed": [
+          "完整Infrastructure CSR通過",
+          "完整SQL測試CTR通過",
+          "WI-06驗收",
+          "正式資料或IdentityServer接合"
+        ]
+      },
+      "commit_series": {
+        "reason": "使用者要求將原單一提交拆為五個可各自建置的提交；原提交56b2f42689635a69b2c22150c37664956b0a427a未push，已由本系列取代",
+        "base": "ca2d66ed29d993982e8d42df1b70dff9fdfc7859",
+        "preceding_commits": [
+          "a37ba6057a839171c15cb533ccc8b3cae111fb8b",
+          "962b9018c1e52d5e8ae6824da411fd776c5f8867",
+          "0fb3ea7e0544c97887d543687b4a2275ec80513a",
+          "6b00dffc95eb90a8453957d4f8a0e29f7c8aca3d"
+        ],
+        "trailer_commit": "本系列最後一個提交（帶Verification-Round: WI-06-0061）",
+        "superseded_unpushed_commit": "56b2f42689635a69b2c22150c37664956b0a427a"
+      }
     }
   ],
-  "last_verified_commit": "075c7925e37ab89444cfa651ef22fea7bfa409cb",
+  "last_verified_commit": "ca2d66ed29d993982e8d42df1b70dff9fdfc7859",
   "completion": {
     "goal_complete": false,
     "all_work_items_accepted": false,

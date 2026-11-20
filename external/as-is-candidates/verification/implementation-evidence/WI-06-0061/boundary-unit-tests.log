@@ -1,0 +1,10 @@
+  IP.Verification.Contracts -> /home/cys/core/projects/udb/src/verification/src/IP.Verification.Contracts/bin/Debug/net10.0/IP.Verification.Contracts.dll
+  IP.Verification.Domain -> /home/cys/core/projects/udb/src/verification/src/IP.Verification.Domain/bin/Debug/net10.0/IP.Verification.Domain.dll
+  IP.Verification.Application -> /home/cys/core/projects/udb/src/verification/src/IP.Verification.Application/bin/Debug/net10.0/IP.Verification.Application.dll
+  IP.Verification.Infrastructure -> /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/bin/Debug/net10.0/IP.Verification.Infrastructure.dll
+  IP.Verification.Api -> /home/cys/core/projects/udb/src/verification/src/IP.Verification.Api/bin/Debug/net10.0/IP.Verification.Api.dll
+  IP.Verification.Api.Tests -> /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Api.Tests/bin/Debug/net10.0/IP.Verification.Api.Tests.dll
+Test run for /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Api.Tests/bin/Debug/net10.0/IP.Verification.Api.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:  1888, Skipped:     0, Total:  1888, Duration: 24 s - IP.Verification.Api.Tests.dll (net10.0)

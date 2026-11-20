@@ -1,0 +1,2796 @@
+{
+  "status": "FAIL",
+  "source_log": "sql-test-analyzers-after-journal.log",
+  "diagnostics": [
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchExecutionCoordinationTests.cs",
+      "line": 102,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchCoordination_unknown_sql_fault_is_not_reclassified_as_confirmed_storage_failure' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchExecutionCoordinationTests.cs",
+      "line": 112,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchCoordination_cancellation_after_domain_write_does_not_manufacture_storage_failure' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchExecutionCoordinationTests.cs",
+      "line": 120,
+      "rule": "CTR005",
+      "diagnostic": "測試 'BatchCoordination_cancellation_after_domain_write_does_not_manufacture_storage_failure' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchExecutionCoordinationTests.cs",
+      "line": 132,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchCoordination_preexisting_unknown_running_item_is_never_reset_by_runner' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchExecutionCoordinationTests.cs",
+      "line": 142,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchCoordination_lost_response_after_actual_commit_then_withdraw_and_new_service_never_redoes_success' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchExecutionCoordinationTests.cs",
+      "line": 156,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchCoordination_current_permission_and_period_changes_after_first_commit_control_remaining_item' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchExecutionCoordinationTests.cs",
+      "line": 30,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchCoordination_fourth_storage_fault_preserves_nine_successes_and_new_request_repairs_only_failure' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchExecutionCoordinationTests.cs",
+      "line": 33,
+      "rule": "CTR005",
+      "diagnostic": "測試 'BatchCoordination_fourth_storage_fault_preserves_nine_successes_and_new_request_repairs_only_failure' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchExecutionCoordinationTests.cs",
+      "line": 35,
+      "rule": "CTR005",
+      "diagnostic": "測試 'BatchCoordination_fourth_storage_fault_preserves_nine_successes_and_new_request_repairs_only_failure' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchExecutionCoordinationTests.cs",
+      "line": 59,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchCoordination_recognized_storage_fault_is_recorded_only_after_fenced_no_commit_proof' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchExecutionCoordinationTests.cs",
+      "line": 75,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchCoordination_real_command_timeout_releases_single_pool_connection_then_records_confirmed_failure' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchExecutionCoordinationTests.cs",
+      "line": 91,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchCoordination_failure_to_persist_reconciliation_never_recurses_or_claims_terminal_failure' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchHostSqlTests.cs",
+      "line": 25,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchHost_http_admission_executes_and_replay_preserves_original_operation' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchHostSqlTests.cs",
+      "line": 34,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchHost_fourth_storage_failure_returns_nine_successes_and_failed_only_repair' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchHostSqlTests.cs",
+      "line": 37,
+      "rule": "CTR005",
+      "diagnostic": "測試 'BatchHost_fourth_storage_failure_returns_nine_successes_and_failed_only_repair' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchHostSqlTests.cs",
+      "line": 39,
+      "rule": "CTR005",
+      "diagnostic": "測試 'BatchHost_fourth_storage_failure_returns_nine_successes_and_failed_only_repair' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchHostSqlTests.cs",
+      "line": 53,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchHost_shutdown_after_commit_then_withdraw_and_new_host_rechecks_remaining' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchHostSqlTests.cs",
+      "line": 75,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchHost_untrusted_or_unavailable_current_actor_defers_then_recovers' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchHostSqlTests.cs",
+      "line": 82,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchHost_two_hosts_execute_each_item_once' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchHostSqlTests.cs",
+      "line": 88,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchHost_unknown_running_is_retained_while_pending_sibling_completes' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchHostSqlTests.cs",
+      "line": 96,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchDiscovery_bounded_cursor_bypasses_corruption_without_writes_or_skipping_later_valid_work' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchHttpProcessRecoveryTests.cs",
+      "line": 105,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchHttpProcess_harness_rejects_nonfixture_or_missing_opt_in_before_listening' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchHttpProcessRecoveryTests.cs",
+      "line": 22,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchHttpProcess_admission_committed_without_http_response_survives_kill_and_replays_original_operation' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchHttpProcessRecoveryTests.cs",
+      "line": 36,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchHttpProcess_kill_during_uncommitted_write_retains_admission_and_new_host_completes_once' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchHttpProcessRecoveryTests.cs",
+      "line": 53,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchHttpProcess_kill_after_first_commit_then_withdraw_and_restart_uses_current_conditions' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchHttpProcessRecoveryTests.cs",
+      "line": 71,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchHttpProcess_final_commit_survives_kill_and_polling_or_replay_never_undoes_later_withdrawal' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchHttpProcessRecoveryTests.cs",
+      "line": 79,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchHttpProcess_two_independent_http_hosts_after_kill_commit_remaining_item_only_once' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchHttpProcessRecoveryTests.cs",
+      "line": 95,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchHttpProcess_current_actor_unavailable_defers_durable_work_until_new_host_can_resolve' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchItemExecutionTests.cs",
+      "line": 103,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchItem_execution_fences_do_not_change_any_facts' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchItemExecutionTests.cs",
+      "line": 117,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchItem_concurrent_same_index_commits_once_and_different_index_requires_fresh_revision' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchItemExecutionTests.cs",
+      "line": 129,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchItem_shares_single_receipt_without_reapplying_withdrawn_check' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchItemExecutionTests.cs",
+      "line": 142,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchItem_late_sql_failure_rolls_back_every_effect_and_fresh_fenced_call_can_recover' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchItemExecutionTests.cs",
+      "line": 157,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchItem_journal_write_crossing_deadline_rolls_back_domain_but_records_period_closed' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchItemExecutionTests.cs",
+      "line": 16,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchItem_two_real_commits_finish_operation_and_preserve_original_receipts_after_withdrawal' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchItemExecutionTests.cs",
+      "line": 168,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchItem_cancelled_lock_wait_leaves_pending_and_releases_transaction' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchItemExecutionTests.cs",
+      "line": 180,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchItem_missing_operation_and_out_of_range_index_have_no_effects' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchItemExecutionTests.cs",
+      "line": 37,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchItem_nine_success_one_version_conflict_keeps_original_index_and_new_request_repairs_only_failure' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchItemExecutionTests.cs",
+      "line": 40,
+      "rule": "CTR005",
+      "diagnostic": "測試 'BatchItem_nine_success_one_version_conflict_keeps_original_index_and_new_request_repairs_only_failure' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchItemExecutionTests.cs",
+      "line": 42,
+      "rule": "CTR005",
+      "diagnostic": "測試 'BatchItem_nine_success_one_version_conflict_keeps_original_index_and_new_request_repairs_only_failure' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchItemExecutionTests.cs",
+      "line": 46,
+      "rule": "CTR005",
+      "diagnostic": "測試 'BatchItem_nine_success_one_version_conflict_keeps_original_index_and_new_request_repairs_only_failure' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchItemExecutionTests.cs",
+      "line": 60,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchItem_individual_invalid_input_is_durable_failure_without_domain_effects' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchItemExecutionTests.cs",
+      "line": 76,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchItem_rechecks_current_business_preconditions_without_mutating_domain' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchItemExecutionTests.cs",
+      "line": 92,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchItem_trusted_current_access_rejection_is_persisted_without_command' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+      "line": 15,
+      "rule": "CTR002",
+      "diagnostic": "測試 'V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+      "line": 184,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Populated_journal_prevents_empty_rollback_and_empty_round_trip_recreates_all_constraints' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+      "line": 22,
+      "rule": "CTR005",
+      "diagnostic": "測試 'V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+      "line": 26,
+      "rule": "CTR005",
+      "diagnostic": "測試 'V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+      "line": 71,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Unstarted_and_terminal_items_preserve_original_payload_index_and_missing_target_without_creating_checks' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+      "line": 94,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Request_id_guarantee_and_result_retention_are_explicit_and_not_tied_to_temporary_single_receipts' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchOperationApiSqlTests.cs",
+      "line": 23,
+      "rule": "CTR002",
+      "diagnostic": "測試 'ProductBatchOperation_http_reads_actual_admission_without_executing_or_admitting' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchOperationApiSqlTests.cs",
+      "line": 34,
+      "rule": "CTR002",
+      "diagnostic": "測試 'ProductBatchOperation_http_partial_result_remains_historical_after_real_withdrawal' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchOperationApiSqlTests.cs",
+      "line": 47,
+      "rule": "CTR002",
+      "diagnostic": "測試 'ProductBatchOperation_http_corrupt_journal_is_not_empty_or_terminal_operation' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchOperationApiSqlTests.cs",
+      "line": 64,
+      "rule": "CTR002",
+      "diagnostic": "測試 'ProductBatchOperation_http_timeout_then_poll_recovers_without_writes' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchOperationListSqlTests.cs",
+      "line": 18,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchListSql_equal_timestamp_ordinal_paging_excludes_newer_admissions_and_other_schools' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchOperationListSqlTests.cs",
+      "line": 20,
+      "rule": "CTR005",
+      "diagnostic": "測試 'BatchListSql_equal_timestamp_ordinal_paging_excludes_newer_admissions_and_other_schools' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchOperationListSqlTests.cs",
+      "line": 32,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchListSql_filters_completed_and_failed_as_done_with_full_journal_projection' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchOperationListSqlTests.cs",
+      "line": 41,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchListSql_corrupt_returned_or_lookahead_journal_fails_entire_page' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchOperationListSqlTests.cs",
+      "line": 48,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchListSql_known_empty_is_distinct_from_missing_parent' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchOperationListSqlTests.cs",
+      "line": 62,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchListSql_http_real_di_pagination_and_filter_return_standard_operations_without_writes' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchOperationListSqlTests.cs",
+      "line": 64,
+      "rule": "CTR005",
+      "diagnostic": "測試 'BatchListSql_http_real_di_pagination_and_filter_return_standard_operations_without_writes' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchOperationListSqlTests.cs",
+      "line": 85,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchListSql_http_timeout_and_cancellation_release_read_without_writes' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchProcessRecoveryTests.cs",
+      "line": 109,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchProcess_corrupt_journal_after_crash_stops_restart_without_erasing_committed_facts' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchProcessRecoveryTests.cs",
+      "line": 120,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchProcess_test_harness_rejects_missing_opt_in_or_nonfixture_scope_without_work' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchProcessRecoveryTests.cs",
+      "line": 17,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchProcess_kill_during_uncommitted_domain_write_rolls_back_before_new_process_resumes' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchProcessRecoveryTests.cs",
+      "line": 26,
+      "rule": "CTR005",
+      "diagnostic": "測試 'BatchProcess_kill_during_uncommitted_domain_write_rolls_back_before_new_process_resumes' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchProcessRecoveryTests.cs",
+      "line": 50,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchProcess_kill_after_first_commit_then_withdraw_and_restart_uses_current_conditions' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchProcessRecoveryTests.cs",
+      "line": 73,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchProcess_kill_after_final_commit_before_application_response_retains_done_after_withdrawal' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchProcessRecoveryTests.cs",
+      "line": 84,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchProcess_two_new_processes_after_crash_commit_remaining_item_only_once' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchProcessRecoveryTests.cs",
+      "line": 97,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchProcess_restart_never_guesses_preexisting_unknown_running_item_committed_or_rolled_back' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchRespondApplicationTests.cs",
+      "line": 12,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchApplication_real_admission_replay_and_shared_read_do_not_execute_items' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchRespondApplicationTests.cs",
+      "line": 35,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchApplication_real_sql_read_wait_rechecks_revocation_even_for_absence' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchRespondApplicationTests.cs",
+      "line": 48,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchApplication_known_real_commit_survives_late_cancellation_and_revocation' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchRespondRepositoryTests.cs",
+      "line": 111,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchAdmission_original_success_receipt_survives_real_withdrawal_and_replay_does_not_complete_it_again' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchRespondRepositoryTests.cs",
+      "line": 126,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchAdmission_corrupt_journal_is_unavailable_for_read_and_replay_and_never_overwritten' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchRespondRepositoryTests.cs",
+      "line": 149,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchAdmission_running_unknown_and_failed_items_and_operation_error_remain_distinct' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchRespondRepositoryTests.cs",
+      "line": 159,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchAdmission_cancelled_sql_wait_releases_connection_and_no_partial_rows_survive' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchRespondRepositoryTests.cs",
+      "line": 169,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchAdmission_real_timeouts_are_not_reported_as_rollback_and_pool_can_recover' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchRespondRepositoryTests.cs",
+      "line": 174,
+      "rule": "CTR005",
+      "diagnostic": "測試 'BatchAdmission_real_timeouts_are_not_reported_as_rollback_and_pool_can_recover' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchRespondRepositoryTests.cs",
+      "line": 178,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchAdmission_missing_parent_and_operation_are_known_absence_without_journal_side_effects' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchRespondRepositoryTests.cs",
+      "line": 194,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchAdmission_policy_and_guard_and_pre_cancel_are_not_bypassed' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchRespondRepositoryTests.cs",
+      "line": 34,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchAdmission_atomically_preserves_selected_order_and_invalid_item_fields_without_executing_checks' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchRespondRepositoryTests.cs",
+      "line": 49,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchAdmission_concurrent_same_request_has_one_operation_and_no_duplicate_items' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchRespondRepositoryTests.cs",
+      "line": 58,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchAdmission_same_id_changed_semantics_is_rejected_without_touching_original' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchRespondRepositoryTests.cs",
+      "line": 73,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchAdmission_retained_operation_replays_after_guarantee_expiry_and_lower_new_limit_without_renewal' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchRespondRepositoryTests.cs",
+      "line": 96,
+      "rule": "CTR002",
+      "diagnostic": "測試 'BatchAdmission_late_write_fault_or_missing_item_rolls_back_whole_admission_then_same_request_recovers' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ConfigUpdateMigrationTests.cs",
+      "line": 128,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Known_creation_history_does_not_require_order_and_update_time_preserves_utc_precision' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ConfigUpdateMigrationTests.cs",
+      "line": 17,
+      "rule": "CTR002",
+      "diagnostic": "測試 'V6_nonempty_upgrade_preserves_all_facts_and_versions_and_can_retry_after_each_ddl_fault' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ConfigUpdateMigrationTests.cs",
+      "line": 26,
+      "rule": "CTR005",
+      "diagnostic": "測試 'V6_nonempty_upgrade_preserves_all_facts_and_versions_and_can_retry_after_each_ddl_fault' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ConfigUpdateMigrationTests.cs",
+      "line": 31,
+      "rule": "CTR005",
+      "diagnostic": "測試 'V6_nonempty_upgrade_preserves_all_facts_and_versions_and_can_retry_after_each_ddl_fault' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ConfigUpdateMigrationTests.cs",
+      "line": 90,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Unknown_creation_history_allows_explicit_order_without_fabricated_metadata' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ConfigurationListHttpTests.cs",
+      "line": 21,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Http_lists_use_real_scoped_sql_and_same_resources_as_get_without_writes' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ConfigurationListHttpTests.cs",
+      "line": 41,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Restart_with_shared_key_continues_token_but_replacement_key_invalidates_it' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ConfigurationListHttpTests.cs",
+      "line": 54,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Saved_token_does_not_bypass_scope_changes' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ConfigurationListHttpTests.cs",
+      "line": 65,
+      "rule": "CTR002",
+      "diagnostic": "測試 'School_gets_only_first_stage_and_cannot_list_management_configs' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ConfigurationListSqlTests.cs",
+      "line": 11,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Exact_names_and_parent_limit_sql_rows_and_preserve_unknown_metadata' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ConfigurationListSqlTests.cs",
+      "line": 28,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Repository_rejects_scope_mismatch_before_query' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ConfigurationListSqlTests.cs",
+      "line": 40,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Application_sql_and_encrypted_cursor_page_only_current_authorized_configs' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ConfigurationListSqlTests.cs",
+      "line": 56,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Stages_can_page_with_same_codec_but_not_reuse_report_config_token' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.Http.cs",
+      "line": 22,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Product_http_initializes_150_schools_and_replays_original_summary_during_source_outage' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.Http.cs",
+      "line": 58,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Product_http_configuration_conflict_and_invalid_body_leave_no_partial_rows' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.Http.cs",
+      "line": 67,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Product_http_receipt_fault_rolls_back_and_original_request_recovers' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.Http.cs",
+      "line": 83,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Product_http_two_real_timeouts_return_503_then_same_client_initializes' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.NativeProgress.cs",
+      "line": 103,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Native_reader_waits_for_atomic_signature_fact_change_and_never_combines_old_absence_with_new_submission' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.NativeProgress.cs",
+      "line": 120,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Product_http_initialization_response_and_withdrawal_update_get_and_list_red_yellow_states_without_fake_signature' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.NativeProgress.cs",
+      "line": 130,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Product_http_initialization_response_and_withdrawal_update_get_and_list_red_yellow_states_without_fake_signature' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.NativeProgress.cs",
+      "line": 136,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Product_http_initialization_response_and_withdrawal_update_get_and_list_red_yellow_states_without_fake_signature' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.NativeProgress.cs",
+      "line": 149,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Product_http_lists_all_150_new_schools_with_known_zero_applicability_and_no_external_signature_adapter' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.NativeProgress.cs",
+      "line": 28,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Native_absence_proves_red_or_yellow_without_external_signature_observation' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.NativeProgress.cs",
+      "line": 51,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Native_absence_conflicting_with_any_submission_history_is_not_red_yellow_or_green' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.NativeProgress.cs",
+      "line": 68,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Legacy_or_submitted_history_still_requires_exact_external_current_evidence' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.NativeProgress.cs",
+      "line": 98,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Native_absence_does_not_replace_complete_applicability_evidence' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.SourceChangeApply.cs",
+      "line": 11,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Source_batch_reopens_only_two_named_pairs_in_150_school_roster_and_replay_is_idempotent' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.SourceChangeApply.cs",
+      "line": 66,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Failure_on_second_pair_rolls_back_first_school_receipt_check_evidence_and_audit' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.SourceChangeCurrent.cs",
+      "line": 10,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Current_source_change_snapshot_reads_all_150_schools_but_selects_only_named_two_pairs' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.SourceChangeCurrent.cs",
+      "line": 38,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Incomplete_current_applicability_rejects_entire_source_change_snapshot' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.SourceChangePreflight.cs",
+      "line": 10,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Transaction_preflight_selects_only_two_named_pairs_from_150_schools_without_writing' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.SourceChangePreflight.cs",
+      "line": 33,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Transaction_preflight_rejects_stale_or_incomplete_pairs_as_one_batch' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.SubmissionHistory.cs",
+      "line": 12,
+      "rule": "CTR002",
+      "diagnostic": "測試 'New_initialization_establishes_never_submitted_only_for_actual_new_school_roots' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.SubmissionHistory.cs",
+      "line": 25,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Initialization_replay_and_new_request_preserve_current_submission_fact_and_root_version' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.SubmissionHistory.cs",
+      "line": 41,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Initialization_fact_rolls_back_with_audit_or_receipt_failure_then_can_retry' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.SubmissionHistory.cs",
+      "line": 61,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Existing_unknown_school_is_not_adopted_as_never_submitted' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.cs",
+      "line": 100,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Expired_receipt_never_allows_reinitialization' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.cs",
+      "line": 113,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Existing_partial_or_historical_facts_are_preserved' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.cs",
+      "line": 158,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Initialization_before_open_does_not_open_period_or_touch_second_stage' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.cs",
+      "line": 174,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Failure_at_each_write_boundary_rolls_back_everything_and_same_request_recovers' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.cs",
+      "line": 188,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Waiting_for_stage_lock_rechecks_database_deadline_and_source_age' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.cs",
+      "line": 19,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Application_atomically_initializes_complete_roster_pending_checks_and_audit_without_fake_signature' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.cs",
+      "line": 201,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Source_expiring_during_insert_rolls_back_all_rows_before_commit' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.cs",
+      "line": 213,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Cancellation_and_two_real_sql_timeouts_release_locks_and_pool_then_recover' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.cs",
+      "line": 218,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Cancellation_and_two_real_sql_timeouts_release_locks_and_pool_then_recover' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.cs",
+      "line": 253,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Receipt_integrity_failure_is_not_replayed_or_overwritten' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.cs",
+      "line": 48,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Explicit_zero_school_roster_is_committed_and_replayed_without_invented_schools' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.cs",
+      "line": 60,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Concurrent_requests_produce_one_initialization_and_no_duplicate_history' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.cs",
+      "line": 72,
+      "rule": "CTR002",
+      "diagnostic": "測試 'No_request_id_still_protects_existing_state_and_other_period_is_independent' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.cs",
+      "line": 83,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Receipt_is_historical_scoped_and_survives_changed_source_and_removed_stage' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PeriodCloseTests.cs",
+      "line": 114,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Concurrent_identical_close_commits_once' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PeriodCloseTests.cs",
+      "line": 127,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Concurrent_close_and_response_serialize_without_post_close_success' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PeriodCloseTests.cs",
+      "line": 148,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Invalid_close_request_has_no_writes' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PeriodCloseTests.cs",
+      "line": 15,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Close_preserves_completed_and_pending_school_records_and_only_blocks_its_first_stage_report' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PeriodCloseTests.cs",
+      "line": 37,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Closing_second_does_not_close_first_or_create_school_completion' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PeriodCloseTests.cs",
+      "line": 47,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Closed_report_does_not_erase_a_previous_response_receipt' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PeriodCloseTests.cs",
+      "line": 64,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Non_open_or_missing_policy_rejects_response_without_any_business_write' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PeriodCloseTests.cs",
+      "line": 79,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Close_replay_reuse_other_actor_and_stale_versions_are_distinct' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PeriodCloseTests.cs",
+      "line": 96,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Close_failure_rolls_back_config_audit_receipt_and_allows_same_request_retry' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Application.cs",
+      "line": 11,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Authorized_application_preserves_problem_comment_and_withdrawal_history_in_real_sql' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Application.cs",
+      "line": 30,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Revocation_blocks_real_receipt_replay_and_restored_permission_returns_original_result' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Application.cs",
+      "line": 46,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Application_rejection_leaves_real_database_facts_unchanged' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.History.cs",
+      "line": 111,
+      "rule": "CTR002",
+      "diagnostic": "測試 'History_sequence_rollback_does_not_turn_continuation_into_false_end' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.History.cs",
+      "line": 138,
+      "rule": "CTR005",
+      "diagnostic": "測試 'History_reader_waits_for_real_response_transaction_commit_or_rollback' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.History.cs",
+      "line": 14,
+      "rule": "CTR002",
+      "diagnostic": "測試 'History_reader_preserves_actual_authors_problem_text_versions_and_time_after_withdrawal' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.History.cs",
+      "line": 161,
+      "rule": "CTR002",
+      "diagnostic": "測試 'History_revocation_during_blocked_sql_read_hides_rows_or_absence' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.History.cs",
+      "line": 172,
+      "rule": "CTR002",
+      "diagnostic": "測試 'History_sql_timeouts_release_single_connection_pool_and_recover_without_implicit_retry' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.History.cs",
+      "line": 178,
+      "rule": "CTR005",
+      "diagnostic": "測試 'History_sql_timeouts_release_single_connection_pool_and_recover_without_implicit_retry' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.History.cs",
+      "line": 183,
+      "rule": "CTR002",
+      "diagnostic": "測試 'History_cancellation_while_waiting_for_school_lock_releases_transaction_and_can_retry' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.History.cs",
+      "line": 34,
+      "rule": "CTR002",
+      "diagnostic": "測試 'History_is_not_filtered_by_current_work_completion_applicability_or_signature' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.History.cs",
+      "line": 55,
+      "rule": "CTR002",
+      "diagnostic": "測試 'History_pages_are_bounded_numeric_and_keep_first_page_upper_revision_across_real_appends' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.History.cs",
+      "line": 57,
+      "rule": "CTR005",
+      "diagnostic": "測試 'History_pages_are_bounded_numeric_and_keep_first_page_upper_revision_across_real_appends' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.History.cs",
+      "line": 61,
+      "rule": "CTR005",
+      "diagnostic": "測試 'History_pages_are_bounded_numeric_and_keep_first_page_upper_revision_across_real_appends' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.History.cs",
+      "line": 71,
+      "rule": "CTR002",
+      "diagnostic": "測試 'History_sql_filters_exact_period_school_and_check_and_gets_only_requested_revision' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.History.cs",
+      "line": 83,
+      "rule": "CTR002",
+      "diagnostic": "測試 'History_known_empty_missing_parent_and_future_response_are_distinct' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.History.cs",
+      "line": 96,
+      "rule": "CTR002",
+      "diagnostic": "測試 'History_unknown_ownership_or_corrupt_retained_rows_are_unavailable_not_successful_empty' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.HistoryHttp.cs",
+      "line": 23,
+      "rule": "CTR002",
+      "diagnostic": "測試 'ProductHistory_http_real_response_and_withdrawal_preserve_original_authors_and_removed_history' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.HistoryHttp.cs",
+      "line": 41,
+      "rule": "CTR002",
+      "diagnostic": "測試 'ProductHistory_http_pagination_keeps_first_boundary_after_new_http_response' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.HistoryHttp.cs",
+      "line": 44,
+      "rule": "CTR005",
+      "diagnostic": "測試 'ProductHistory_http_pagination_keeps_first_boundary_after_new_http_response' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.HistoryHttp.cs",
+      "line": 90,
+      "rule": "CTR005",
+      "diagnostic": "測試 'ProductHistory_http_real_timeouts_release_pool_then_same_client_recovers' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.HistoryHttp.cs",
+      "line": 94,
+      "rule": "CTR002",
+      "diagnostic": "測試 'ProductHistory_http_cancelled_sql_wait_recovers_without_mutating_history' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Http.cs",
+      "line": 23,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Product_http_problem_response_shared_school_withdrawal_and_historical_replay_preserve_actual_actors' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Http.cs",
+      "line": 44,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Product_http_revocation_blocks_real_success_replay_then_restored_grant_returns_same_result' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Http.cs",
+      "line": 65,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Product_http_receipt_fault_rolls_back_and_same_request_recovers' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Http.cs",
+      "line": 78,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Product_http_real_sql_timeouts_preserve_facts_then_same_request_recovers' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Http.cs",
+      "line": 86,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Product_http_real_sql_timeouts_preserve_facts_then_same_request_recovers' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.NativeSignatureEvidence.cs",
+      "line": 55,
+      "rule": "CTR002",
+      "diagnostic": "測試 'NativeEvidence_binds_exact_immutable_observation_without_substituting_new_school_state' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.NativeSignatureEvidence.cs",
+      "line": 70,
+      "rule": "CTR002",
+      "diagnostic": "測試 'NativeEvidence_corrupt_durable_binding_never_confirms_signature' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.NativeSignatureEvidence.cs",
+      "line": 83,
+      "rule": "CTR002",
+      "diagnostic": "測試 'NativeEvidence_bounds_dependency_wait_preserves_cancellation_and_does_not_hide_wrong_database_guard' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.PostUnlock.cs",
+      "line": 12,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Single_check_unlock_allows_only_that_school_check_and_keeps_progress_verifiable' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.PostUnlock.cs",
+      "line": 56,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Batch_items_use_same_unlock_scope_and_keep_partial_success' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.PostUnlock.cs",
+      "line": 85,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Forged_pending_unlock_evidence_without_matching_audit_cannot_authorize_edit' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.PostUploadModification.cs",
+      "line": 10,
+      "rule": "CTR002",
+      "diagnostic": "測試 'School_can_withdraw_and_recheck_after_upload_until_deadline_and_must_reupload_to_complete' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.PostUploadModification.cs",
+      "line": 39,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Forged_post_upload_change_evidence_does_not_turn_incomplete_into_verified_progress' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Reseal.cs",
+      "line": 105,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Reupload_failure_rolls_back_new_signature_and_grant_consumption' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Reseal.cs",
+      "line": 13,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Reupload_http_returns_each_new_submission_with_current_progress' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Reseal.cs",
+      "line": 40,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Reupload_without_current_unlock_replaces_current_group_and_keeps_history' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Reseal.cs",
+      "line": 57,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Reupload_consumes_unlock_but_allows_further_check_changes_before_deadline' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentDeletion.cs",
+      "line": 11,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Deleting_current_attachment_removes_content_and_turns_green_to_yellow_until_complete_reupload' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentDeletion.cs",
+      "line": 52,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Failed_content_cleanup_stays_pending_and_replay_finishes_without_reopening_signature' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentDeletion.cs",
+      "line": 77,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Delete_rejects_wrong_group_lost_access_and_closed_period_without_writes' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentDeletionHttp.cs",
+      "line": 18,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Delete_attachment_http_authorizes_before_mutation_and_reports_yellow_with_no_blob' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentDeletionHttp.cs",
+      "line": 59,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Pending_http_delete_is_reconciled_without_original_request' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureHistory.cs",
+      "line": 10,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Internal_history_reads_immutable_submission_metadata_and_verified_bytes_after_replacement' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureHistory.cs",
+      "line": 44,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Internal_history_never_returns_deleted_content_even_when_cleanup_is_pending' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureHistory.cs",
+      "line": 71,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Internal_history_rejects_corrupt_manifest_and_blob_without_serving_bytes' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureHistory.cs",
+      "line": 89,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Internal_history_discards_bytes_when_deletion_commits_during_file_read' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureHistoryList.cs",
+      "line": 10,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Internal_history_list_uses_a_stable_school_bound_checkpoint_across_replacement' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureHistoryList.cs",
+      "line": 16,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Internal_history_list_uses_a_stable_school_bound_checkpoint_across_replacement' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureHistoryList.cs",
+      "line": 42,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Internal_history_list_retains_deleted_digest_but_fails_closed_on_corrupt_page' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureReplayState.cs",
+      "line": 10,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Replaying_signature_after_check_withdrawal_returns_superseded_without_restoring_completion' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureReplayState.cs",
+      "line": 32,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Replaying_replaced_signature_reports_its_current_status_without_changing_new_group' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+      "line": 109,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Signature_audit_crossing_deadline_rolls_back_all_completion_facts' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+      "line": 129,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Signature_revalidates_actual_school_snapshot_after_files_were_saved' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+      "line": 13,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Signature_commit_persists_whole_group_and_replay_does_not_restore_after_withdrawal' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+      "line": 144,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Signature_missing_file_or_revoked_authorization_never_commits_even_with_prior_verified_storage' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+      "line": 158,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Signature_v10_forward_upgrade_failure_preserves_manifest_and_retries_without_fabricating_submissions' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+      "line": 37,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Signature_and_withdraw_serialize_both_commit_orders_without_two_effective_results' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+      "line": 68,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Signature_and_withdraw_serialize_both_commit_orders_without_two_effective_results' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+      "line": 83,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Signature_late_audit_failure_rolls_back_receipt_evidence_and_lock_but_retry_keeps_files' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureSubmission.cs",
+      "line": 93,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Signature_late_audit_failure_rolls_back_receipt_evidence_and_lock_but_retry_keeps_files' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadApplication.cs",
+      "line": 107,
+      "rule": "CTR002",
+      "diagnostic": "測試 'UploadApplication_concurrent_same_request_has_one_submission_and_both_receive_the_same_receipt' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadApplication.cs",
+      "line": 129,
+      "rule": "CTR002",
+      "diagnostic": "測試 'UploadApplication_cancellation_after_first_file_is_recorded_and_new_call_resumes_the_group' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadApplication.cs",
+      "line": 14,
+      "rule": "CTR002",
+      "diagnostic": "測試 'UploadApplication_replay_ignores_later_deadline_but_new_upload_requires_open_period_and_current_access' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadApplication.cs",
+      "line": 143,
+      "rule": "CTR002",
+      "diagnostic": "測試 'UploadApplication_owns_original_bytes_before_first_authorization_await' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadApplication.cs",
+      "line": 35,
+      "rule": "CTR002",
+      "diagnostic": "測試 'UploadApplication_second_file_failure_keeps_one_tracked_group_and_retry_finishes_original_ids' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadApplication.cs",
+      "line": 49,
+      "rule": "CTR002",
+      "diagnostic": "測試 'UploadApplication_final_audit_fault_rolls_back_completion_and_retry_uses_saved_files' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadApplication.cs",
+      "line": 67,
+      "rule": "CTR002",
+      "diagnostic": "測試 'UploadApplication_preflight_rejections_never_reserve_or_write_files' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadApplication.cs",
+      "line": 91,
+      "rule": "CTR002",
+      "diagnostic": "測試 'UploadApplication_withdraw_during_file_save_prevents_completion_and_retry_does_not_write_more_files' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadHttp.cs",
+      "line": 105,
+      "rule": "CTR005",
+      "diagnostic": "測試 'UploadHttp_authorization_precedes_body_parsing_and_ingress_bounds_apply_without_content_length' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadHttp.cs",
+      "line": 116,
+      "rule": "CTR002",
+      "diagnostic": "測試 'UploadHttp_second_file_failure_stays_yellow_and_same_request_retry_commits_original_group' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadHttp.cs",
+      "line": 131,
+      "rule": "CTR002",
+      "diagnostic": "測試 'UploadHttp_final_sql_failure_is_sanitized_and_retry_recovers_after_confirmed_rollback' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadHttp.cs",
+      "line": 148,
+      "rule": "CTR002",
+      "diagnostic": "測試 'UploadHttp_unconfigured_storage_and_stale_summary_do_not_fabricate_success' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadHttp.cs",
+      "line": 160,
+      "rule": "CTR002",
+      "diagnostic": "測試 'UploadHttp_dependency_deadline_is_unavailable_without_completion_and_same_request_recovers' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadHttp.cs",
+      "line": 21,
+      "rule": "CTR002",
+      "diagnostic": "測試 'UploadHttp_create_ignores_output_fields_returns_actual_actor_and_metadata_locks_and_replays_original_resource' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadHttp.cs",
+      "line": 27,
+      "rule": "CTR005",
+      "diagnostic": "測試 'UploadHttp_create_ignores_output_fields_returns_actual_actor_and_metadata_locks_and_replays_original_resource' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadHttp.cs",
+      "line": 52,
+      "rule": "CTR002",
+      "diagnostic": "測試 'UploadHttp_optional_request_id_accepts_exact_legacy_group_limit_five_files_and_int64_requirement' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadHttp.cs",
+      "line": 70,
+      "rule": "CTR002",
+      "diagnostic": "測試 'UploadHttp_malformed_or_oversized_decoded_groups_are_rejected_before_any_reservation' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadHttp.cs",
+      "line": 85,
+      "rule": "CTR005",
+      "diagnostic": "測試 'UploadHttp_malformed_or_oversized_decoded_groups_are_rejected_before_any_reservation' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadHttp.cs",
+      "line": 90,
+      "rule": "CTR002",
+      "diagnostic": "測試 'UploadHttp_authorization_precedes_body_parsing_and_ingress_bounds_apply_without_content_length' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadHttp.cs",
+      "line": 97,
+      "rule": "CTR005",
+      "diagnostic": "測試 'UploadHttp_authorization_precedes_body_parsing_and_ingress_bounds_apply_without_content_length' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadProcess.cs",
+      "line": 12,
+      "rule": "CTR002",
+      "diagnostic": "測試 'UploadProcess_kill_after_first_blob_restarts_with_original_manifest_and_completes_exactly_once' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadProcess.cs",
+      "line": 40,
+      "rule": "CTR002",
+      "diagnostic": "測試 'UploadProcess_kill_after_sql_commit_before_response_replays_original_submission_without_new_effects' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadProcess.cs",
+      "line": 68,
+      "rule": "CTR002",
+      "diagnostic": "測試 'UploadProcess_kestrel_rejects_known_and_chunked_oversize_bodies_but_accepts_legacy_group_boundary' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadProcess.cs",
+      "line": 75,
+      "rule": "CTR005",
+      "diagnostic": "測試 'UploadProcess_kestrel_rejects_known_and_chunked_oversize_bodies_but_accepts_legacy_group_boundary' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeApply.cs",
+      "line": 12,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Source_change_invalidates_only_affected_sealed_check_and_preserves_original_submission' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeContinuous.cs",
+      "line": 12,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Source_change_waiting_on_signature_commit_reopens_only_new_check_after_upload' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeContinuous.cs",
+      "line": 74,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Consecutive_source_batches_keep_both_changed_checks_open_until_school_reseals' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeReceipt.cs",
+      "line": 47,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Source_change_committed_before_stale_signature_attempt_rejects_old_manifest' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SourceChangeRecheck.cs",
+      "line": 12,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Source_change_reopens_only_affected_check_while_school_can_edit_other_checks_and_resubmit_without_lock' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Summary.cs",
+      "line": 122,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Summary_sql_reauthorizes_after_wait_and_releases_cancelled_transaction' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Summary.cs",
+      "line": 13,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Summary_sql_reads_all_ten_current_responses_and_exact_comments_without_mutation' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Summary.cs",
+      "line": 139,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Summary_sql_timeout_releases_single_connection_pool_and_retry_reads_fresh_snapshot' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Summary.cs",
+      "line": 145,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Summary_sql_timeout_releases_single_connection_pool_and_retry_reads_fresh_snapshot' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Summary.cs",
+      "line": 151,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Summary_sql_known_absence_differs_from_existing_school_with_unknown_assignment' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Summary.cs",
+      "line": 16,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Summary_sql_reads_all_ten_current_responses_and_exact_comments_without_mutation' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Summary.cs",
+      "line": 168,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Summary_sql_does_not_hide_guard_failure_and_honors_pre_cancelled_token' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Summary.cs",
+      "line": 176,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Summary_sql_keeps_school_version_locked_until_last_history_read_finishes' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Summary.cs",
+      "line": 35,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Summary_sql_nine_of_ten_blocks_even_when_personal_three_are_complete' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Summary.cs",
+      "line": 42,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Summary_sql_withdraw_or_data_change_invalidates_and_recompletion_issues_new_version' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Summary.cs",
+      "line": 70,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Summary_sql_distinguishes_incomplete_evidence_from_known_empty_and_read_only_closed_state' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Summary.cs",
+      "line": 98,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Summary_sql_waits_for_atomic_school_update_and_observes_commit_or_rollback' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SummaryDownloadHttp.cs",
+      "line": 16,
+      "rule": "CTR002",
+      "diagnostic": "測試 'ProductSummaryDownload_http_renders_complete_sql_content_without_mutating_school_facts' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SummaryDownloadHttp.cs",
+      "line": 35,
+      "rule": "CTR002",
+      "diagnostic": "測試 'ProductSummaryDownload_http_rereads_sql_after_render_and_rejects_withdrawn_or_old_summary' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SummaryHttp.cs",
+      "line": 14,
+      "rule": "CTR002",
+      "diagnostic": "測試 'ProductSummary_http_uses_full_school_sql_assignment_and_returns_complete_current_content' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SummaryHttp.cs",
+      "line": 17,
+      "rule": "CTR005",
+      "diagnostic": "測試 'ProductSummary_http_uses_full_school_sql_assignment_and_returns_complete_current_content' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SummaryHttp.cs",
+      "line": 34,
+      "rule": "CTR002",
+      "diagnostic": "測試 'ProductSummary_http_reads_current_state_after_withdrawal_and_new_response' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SummaryHttp.cs",
+      "line": 48,
+      "rule": "CTR002",
+      "diagnostic": "測試 'ProductSummary_http_revocation_during_sql_read_prevents_summary_disclosure' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockAfterSignatureDeletion.cs",
+      "line": 12,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Deleted_signature_attachment_cannot_be_used_as_the_basis_for_admin_unlock' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockBoundaries.cs",
+      "line": 11,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Post_unlock_response_crossing_deadline_rolls_back_every_school_change' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockBoundaries.cs",
+      "line": 49,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Post_unlock_manager_cannot_respond_or_admit_batch_for_school' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockEvidence.cs",
+      "line": 9,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Native_unlock_evidence_changes_signed_school_to_awaiting_signature_only_with_a_matching_grant' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockGrantCreate.cs",
+      "line": 123,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Concurrent_same_unlock_request_creates_one_grant_and_one_new_requirement' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockGrantCreate.cs",
+      "line": 143,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Admin_unlock_crossing_deadline_rolls_back_new_requirement_and_grant' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockGrantCreate.cs",
+      "line": 171,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Admin_unlock_audit_failure_rolls_back_grant_requirement_and_pending_evidence' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockGrantCreate.cs",
+      "line": 18,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Admin_unlock_http_requires_management_scope_and_returns_actual_actor' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockGrantCreate.cs",
+      "line": 73,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Admin_unlock_commits_new_requirement_audit_and_yellow_progress_once' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockGrantReads.cs",
+      "line": 15,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Unlock_reads_reject_inconsistent_pending_evidence_instead_of_reporting_active' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockGrantReads.cs",
+      "line": 33,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Unlock_list_pages_history_and_filters_current_state_with_exact_school_access' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockGrantReads.cs",
+      "line": 65,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Unlock_get_reflects_current_deadline_and_consumption_without_mutating_history' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+      "line": 100,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Concurrent_same_check_has_one_commit_and_never_two_histories' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+      "line": 109,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Concurrent_different_checks_keep_both_results_and_increment_shared_requirement_twice' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+      "line": 122,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Late_failure_rolls_back_history_pointer_requirement_audit_and_receipt_then_same_request_recovers' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+      "line": 132,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Audit_delay_crossing_deadline_rolls_back_pending_mutation' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+      "line": 143,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Cancellation_while_waiting_for_school_lock_releases_transaction_and_allows_retry' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+      "line": 154,
+      "rule": "CTR002",
+      "diagnostic": "測試 'No_request_id_uses_etag_without_receipt_and_expired_receipt_does_not_reapply_old_request' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+      "line": 166,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Incompatible_or_corrupt_receipt_is_not_overwritten_or_executed_again' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+      "line": 17,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Respond_withdraw_respond_appends_history_invalidates_summary_and_preserves_other_targets' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+      "line": 174,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Same_request_id_is_separated_by_operation_subject_issuer_and_target' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+      "line": 188,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Source_change_requires_new_response_and_old_completion_cannot_be_withdrawn' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+      "line": 200,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Real_sql_timeouts_release_transaction_and_pool_and_recover_without_retrying_implicitly' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+      "line": 209,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Real_sql_timeouts_release_transaction_and_pool_and_recover_without_retrying_implicitly' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+      "line": 214,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Cancellation_after_observed_pending_updates_rolls_back_before_audit_commit' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+      "line": 223,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Cancellation_after_observed_pending_updates_rolls_back_before_audit_commit' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+      "line": 260,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Receipt_expiring_while_waiting_for_its_lock_cannot_replay_using_pre_wait_time' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+      "line": 58,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Every_failed_precondition_preserves_all_facts' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+      "line": 85,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Historical_receipt_replays_after_withdraw_close_deadline_and_later_signature_without_overwriting_current_facts' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs",
+      "line": 17,
+      "rule": "CTR002",
+      "diagnostic": "測試 'V4_upgrade_preserves_existing_facts_and_unknowns_and_failure_rolls_back' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs",
+      "line": 25,
+      "rule": "CTR005",
+      "diagnostic": "測試 'V4_upgrade_preserves_existing_facts_and_unknowns_and_failure_rolls_back' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs",
+      "line": 72,
+      "rule": "CTR002",
+      "diagnostic": "測試 'New_applicability_revision_changes_current_set_without_deleting_old_members_or_responses' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ProgressMigrationTests.cs",
+      "line": 92,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Signature_unknown_no_submission_and_observed_submission_are_distinct_and_keep_old_evidence' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReminderAttemptResultJournalSqlTests.cs",
+      "line": 11,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Unknown_provider_result_is_durable_and_cannot_be_rewritten_as_accepted' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReminderAttemptResultJournalSqlTests.cs",
+      "line": 36,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Complete_provider_receipt_is_recorded_once_for_the_exact_attempt' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReminderJournalMigrationTests.cs",
+      "line": 13,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Queued_intent_and_unknown_attempt_are_durable_without_a_delivery_claim' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReminderListSqlTests.cs",
+      "line": 23,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Same_time_rows_page_by_canonical_id_and_exclude_newer_insert' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReminderRequestJournalSqlTests.cs",
+      "line": 14,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Skip_request_is_atomic_audited_and_replayed_without_an_attempt' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReminderRequestJournalSqlTests.cs",
+      "line": 34,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Stale_progress_snapshot_cannot_create_a_skip_record' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.Http.cs",
+      "line": 25,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Product_http_uses_actual_sql_di_and_current_projection_without_writes' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.Http.cs",
+      "line": 47,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Product_http_distinguishes_known_removal_from_unknown_current_set' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.Http.cs",
+      "line": 66,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Product_http_two_timeouts_return_safe_errors_and_same_client_recovers' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.Http.cs",
+      "line": 74,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Product_http_two_timeouts_return_safe_errors_and_same_client_recovers' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.List.cs",
+      "line": 114,
+      "rule": "CTR002",
+      "diagnostic": "測試 'List_sql_catalog_runs_after_connection_and_locks_release_and_uses_captured_display_order' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.List.cs",
+      "line": 129,
+      "rule": "CTR002",
+      "diagnostic": "測試 'List_sql_cursor_rejects_changed_order_or_membership' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.List.cs",
+      "line": 148,
+      "rule": "CTR002",
+      "diagnostic": "測試 'List_sql_writer_commit_or_rollback_yields_one_complete_current_revision' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.List.cs",
+      "line": 166,
+      "rule": "CTR002",
+      "diagnostic": "測試 'List_sql_timeout_and_cancellation_release_pool_and_reader_recovers' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.List.cs",
+      "line": 17,
+      "rule": "CTR002",
+      "diagnostic": "測試 'List_sql_uses_complete_membership_and_target_display_order_with_versioned_catalog_groups' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.List.cs",
+      "line": 172,
+      "rule": "CTR005",
+      "diagnostic": "測試 'List_sql_timeout_and_cancellation_release_pool_and_reader_recovers' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.List.cs",
+      "line": 195,
+      "rule": "CTR002",
+      "diagnostic": "測試 'List_sql_guard_absence_and_pre_cancel_remain_distinct' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.List.cs",
+      "line": 205,
+      "rule": "CTR002",
+      "diagnostic": "測試 'List_sql_external_source_failures_and_cancellation_are_not_absence' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.List.cs",
+      "line": 28,
+      "rule": "CTR005",
+      "diagnostic": "測試 'List_sql_uses_complete_membership_and_target_display_order_with_versioned_catalog_groups' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.List.cs",
+      "line": 33,
+      "rule": "CTR002",
+      "diagnostic": "測試 'List_sql_personal_scope_does_not_shrink_full_membership_or_query_other_school_and_period' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.List.cs",
+      "line": 53,
+      "rule": "CTR002",
+      "diagnostic": "測試 'List_sql_unknown_or_incomplete_facts_fail_closed_before_filter' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.List.cs",
+      "line": 73,
+      "rule": "CTR002",
+      "diagnostic": "測試 'List_sql_known_zero_or_empty_read_scope_works_without_catalog_but_unknown_does_not' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.ListHttp.cs",
+      "line": 21,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Product_list_http_uses_sql_di_and_get_resources_with_resize_and_filter' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.ListHttp.cs",
+      "line": 27,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Product_list_http_uses_sql_di_and_get_resources_with_resize_and_filter' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.ListHttp.cs",
+      "line": 35,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Product_list_http_unknown_sources_are_safe_errors_not_empty_success' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.ListHttp.cs",
+      "line": 53,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Product_list_http_known_zero_keeps_history_and_needs_no_catalog' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.ListHttp.cs",
+      "line": 87,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Product_list_http_two_sql_timeouts_and_same_client_recovery' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.cs",
+      "line": 106,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Removed_check_uses_current_manifest_and_keeps_both_old_members_and_response_history' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.cs",
+      "line": 126,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Known_physical_absence_is_null_only_inside_exact_period_school_and_check' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.cs",
+      "line": 135,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Same_school_and_report_in_other_period_and_second_stage_do_not_override_first' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.cs",
+      "line": 15,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Real_snapshot_contains_complete_applicability_and_exact_current_history_without_signature_lookup' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.cs",
+      "line": 152,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Before_open_expiry_and_close_preserve_actual_check_state' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.cs",
+      "line": 189,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Two_actual_timeouts_release_single_connection_pool_and_same_reader_recovers' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.cs",
+      "line": 197,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Two_actual_timeouts_release_single_connection_pool_and_same_reader_recovers' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.cs",
+      "line": 203,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Cancellation_during_blocked_root_remains_cancellation_and_releases_reader_locks' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.cs",
+      "line": 220,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Atomic_writer_commit_or_rollback_yields_one_complete_revision' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.cs",
+      "line": 42,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Initial_and_withdrawn_pending_keep_distinct_counters_without_current_history' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.cs",
+      "line": 58,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Data_change_only_marks_target_school_report_for_recheck' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.cs",
+      "line": 81,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Missing_or_inconsistent_real_evidence_is_not_current_completion' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigCreationTests.cs",
+      "line": 108,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Same_request_id_changed_target_is_reuse_and_other_actor_does_not_receive_receipt' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigCreationTests.cs",
+      "line": 119,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Creation_receipt_remains_original_after_close_while_get_returns_current_metadata' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigCreationTests.cs",
+      "line": 15,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Application_creates_config_with_real_sql_audit_metadata_and_no_school_completion' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigCreationTests.cs",
+      "line": 37,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Duplicate_concurrent_create_has_one_config_audit_and_receipt' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigCreationTests.cs",
+      "line": 49,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Duplicate_id_or_report_is_conflict_and_other_stage_can_use_same_report' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigCreationTests.cs",
+      "line": 65,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Missing_policy_expired_window_or_unbound_checks_do_not_create' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigCreationTests.cs",
+      "line": 76,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Period_before_open_can_be_configured_without_opening_school_work' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigCreationTests.cs",
+      "line": 85,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Last_step_sql_fault_rolls_back_config_audit_and_receipt_then_original_request_retries' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigCreationTests.cs",
+      "line": 97,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Expired_receipt_does_not_override_unique_setting_or_repeat_creation' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.Update.cs",
+      "line": 106,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Patch_known_missing_target_returns_404_without_creating_it' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.Update.cs",
+      "line": 114,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Cancelled_patch_after_pending_update_does_not_commit_without_audit' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.Update.cs",
+      "line": 126,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Cancelled_patch_after_pending_update_does_not_commit_without_audit' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.Update.cs",
+      "line": 17,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Patch_uses_real_di_sql_and_get_returns_same_time_version_and_school_facts' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.Update.cs",
+      "line": 39,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Patch_empty_and_reset_masks_preserve_their_meaning_in_real_sql' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.Update.cs",
+      "line": 51,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Patch_immutable_conflict_and_stale_noop_leave_committed_state_unchanged' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.Update.cs",
+      "line": 68,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Concurrent_patch_requests_with_one_etag_have_one_success_and_one_conflict' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.Update.cs",
+      "line": 72,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Patch_audit_failure_returns_safe_error_and_rolls_back_before_manual_retry' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.Update.cs",
+      "line": 93,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Patch_identity_and_reauthorization_failures_cannot_write' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.cs",
+      "line": 109,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Create_real_http_sql_failure_rolls_back_and_same_id_retries_once' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.cs",
+      "line": 130,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Get_then_close_uses_server_version_and_reads_current_closed_state' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.cs",
+      "line": 157,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Get_denial_or_absence_leaves_real_sql_unchanged' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.cs",
+      "line": 173,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Real_close_http_preserves_school_results_and_serializes_first_and_second_resource_outputs' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.cs",
+      "line": 209,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Authorization_failures_on_real_endpoint_leave_all_sql_rows_unchanged' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.cs",
+      "line": 225,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Duplicate_http_request_returns_same_resource_without_duplicate_audit_and_changed_payload_is_rejected' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.cs",
+      "line": 241,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Real_sql_failure_returns_safe_http_error_rolls_back_and_same_request_can_retry' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.cs",
+      "line": 258,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Authorized_missing_config_returns_resource_not_found' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.cs",
+      "line": 26,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Create_get_close_http_uses_real_di_repository_and_preserves_school_facts' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.cs",
+      "line": 48,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Create_duplicate_report_checks_read_permission_of_actual_existing_config_not_requested_id' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.cs",
+      "line": 59,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Create_concurrent_replay_ignores_unavailable_catalog_after_success_and_rejects_changed_target' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.cs",
+      "line": 79,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Create_denied_real_http_request_does_not_write_or_lookup_catalog' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.cs",
+      "line": 96,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Create_dependency_and_policy_failures_preserve_sql' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigUpdateSqlTests.cs",
+      "line": 107,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Mutation_or_audit_fault_rolls_back_version_time_and_audit_then_retry_succeeds' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigUpdateSqlTests.cs",
+      "line": 122,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Cancel_or_timeout_while_waiting_for_stage_has_no_write_and_can_recover' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigUpdateSqlTests.cs",
+      "line": 141,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Cancellation_after_observed_uncommitted_update_rolls_back_time_version_and_audit' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigUpdateSqlTests.cs",
+      "line": 153,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Cancellation_after_observed_uncommitted_update_rolls_back_time_version_and_audit' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigUpdateSqlTests.cs",
+      "line": 190,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Create_update_close_and_reads_share_true_times_while_replays_remain_historical' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigUpdateSqlTests.cs",
+      "line": 23,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Update_changes_only_order_time_version_with_actor_audit_and_consistent_reads' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigUpdateSqlTests.cs",
+      "line": 52,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Noop_preserves_entire_config_version_time_and_audit' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigUpdateSqlTests.cs",
+      "line": 65,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Stale_etag_is_rejected_even_for_noop_or_equal_value' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigUpdateSqlTests.cs",
+      "line": 76,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Immutable_assertions_are_checked_under_lock_even_without_a_mutation' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigUpdateSqlTests.cs",
+      "line": 85,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Missing_target_does_not_adopt_same_config_from_another_period' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigUpdateSqlTests.cs",
+      "line": 95,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Concurrent_same_version_writers_have_one_commit_and_one_conflict' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportRepositoryTests.cs",
+      "line": 109,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Concurrent_reads_observe_one_check_and_school_version_snapshot' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportRepositoryTests.cs",
+      "line": 114,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Concurrent_reads_observe_one_check_and_school_version_snapshot' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportRepositoryTests.cs",
+      "line": 119,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Concurrent_reads_observe_one_check_and_school_version_snapshot' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportRepositoryTests.cs",
+      "line": 134,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Late_write_failure_rolls_back_every_write_and_retry_commits_once' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportRepositoryTests.cs",
+      "line": 14,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Two_responses_preserve_history_and_atomically_advance_check_school_and_audit' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportRepositoryTests.cs",
+      "line": 164,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Without_request_id_stale_retries_do_not_create_a_second_response' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportRepositoryTests.cs",
+      "line": 173,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Expired_receipt_does_not_bypass_current_version_checks' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportRepositoryTests.cs",
+      "line": 38,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Retry_returns_original_receipt_even_after_a_later_success' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportRepositoryTests.cs",
+      "line": 53,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Request_id_reuse_with_changed_payload_is_rejected_before_stale_etag' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportRepositoryTests.cs",
+      "line": 64,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Other_subject_or_issuer_cannot_reuse_success_receipt' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportRepositoryTests.cs",
+      "line": 77,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Same_request_id_for_another_target_is_independent' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+      "line": 145,
+      "rule": "CTR002",
+      "diagnostic": "測試 'V1_forward_upgrade_preserves_existing_rows_and_v1_record_even_after_v2_ddl_failure' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+      "line": 239,
+      "rule": "CTR005",
+      "diagnostic": "測試 'V2_upgrade_preserves_config_versions_and_unknown_history_even_after_ddl_failure' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+      "line": 34,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Apply_is_repeatable_and_empty_schema_can_round_trip' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressListSqlTests.cs",
+      "line": 119,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Roster_revision_changes_for_metadata_but_not_progress_and_invalidates_encrypted_cursor' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressListSqlTests.cs",
+      "line": 131,
+      "rule": "CTR002",
+      "diagnostic": "測試 'All_sql_facts_are_captured_before_external_verification_and_locks_and_connection_are_released' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressListSqlTests.cs",
+      "line": 165,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Concurrent_atomic_roster_and_school_changes_never_mix_versions' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressListSqlTests.cs",
+      "line": 17,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Complete_sql_roster_includes_unstarted_and_zero_applicability_with_same_get_facts_and_etags' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressListSqlTests.cs",
+      "line": 175,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Concurrent_atomic_roster_and_school_changes_never_mix_versions' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressListSqlTests.cs",
+      "line": 185,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Real_sql_timeout_releases_pool_and_recovers_without_partial_snapshot' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressListSqlTests.cs",
+      "line": 192,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Real_sql_timeout_releases_pool_and_recovers_without_partial_snapshot' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressListSqlTests.cs",
+      "line": 199,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Cancellation_of_blocked_list_remains_cancellation_then_reader_recovers' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressListSqlTests.cs",
+      "line": 213,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Cancellation_during_external_verification_stops_remaining_schools' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressListSqlTests.cs",
+      "line": 24,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Complete_sql_roster_includes_unstarted_and_zero_applicability_with_same_get_facts_and_etags' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressListSqlTests.cs",
+      "line": 43,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Unknown_or_invalid_complete_roster_is_never_an_empty_or_partial_success' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressListSqlTests.cs",
+      "line": 64,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Established_empty_roster_or_empty_authorized_intersection_is_a_known_empty_page' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressListSqlTests.cs",
+      "line": 72,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Current_read_scope_is_intersected_with_complete_roster_without_reading_hidden_school_progress' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressListSqlTests.cs",
+      "line": 95,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Other_period_and_second_stage_do_not_enter_first_stage_list' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressReadSqlTests.cs",
+      "line": 110,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Same_school_in_other_period_does_not_leak_into_snapshot' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressReadSqlTests.cs",
+      "line": 126,
+      "rule": "CTR002",
+      "diagnostic": "測試 'External_evidence_confirmation_occurs_after_sql_locks_are_released' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressReadSqlTests.cs",
+      "line": 135,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Aggregate_etag_changes_when_config_or_evidence_changes_without_school_version_change' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressReadSqlTests.cs",
+      "line": 150,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Concurrent_atomic_writer_and_reader_never_mix_school_response_and_signature_revisions' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressReadSqlTests.cs",
+      "line": 165,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Concurrent_atomic_writer_and_reader_never_mix_school_response_and_signature_revisions' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressReadSqlTests.cs",
+      "line": 176,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Existing_response_writer_and_progress_reader_preserve_revision_consistency_and_reject_stale_signature_evidence' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressReadSqlTests.cs",
+      "line": 186,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Existing_response_writer_and_progress_reader_preserve_revision_consistency_and_reject_stale_signature_evidence' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressReadSqlTests.cs",
+      "line": 222,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Product_http_reads_real_sql_school_snapshot_without_mutations' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressReadSqlTests.cs",
+      "line": 239,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Product_http_never_treats_unknown_signature_as_valid_submission' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressReadSqlTests.cs",
+      "line": 251,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Real_sql_command_timeout_becomes_unavailable_and_reader_recovers_without_writes' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressReadSqlTests.cs",
+      "line": 267,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Product_http_timeout_releases_single_connection_pool_and_same_client_recovers' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressReadSqlTests.cs",
+      "line": 279,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Product_http_timeout_releases_single_connection_pool_and_same_client_recovers' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressReadSqlTests.cs",
+      "line": 28,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Sql_snapshot_and_application_project_full_school_matrix' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressReadSqlTests.cs",
+      "line": 293,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Cancellation_with_blocked_sql_stays_cancellation_and_reader_can_be_reused' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressReadSqlTests.cs",
+      "line": 306,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Unexpected_external_verifier_fault_is_not_mislabeled_as_sql_unavailability' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressReadSqlTests.cs",
+      "line": 316,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Sql_machine_guard_failure_remains_safe_internal_error' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressReadSqlTests.cs",
+      "line": 82,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Completed_response_for_old_data_revision_requires_recheck' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressReadSqlTests.cs",
+      "line": 90,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Removed_check_is_not_in_current_denominator_but_history_remains' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs",
+      "line": 17,
+      "rule": "CTR002",
+      "diagnostic": "測試 'V5_upgrade_keeps_existing_progress_and_does_not_infer_roster_and_faults_roll_back' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs",
+      "line": 25,
+      "rule": "CTR005",
+      "diagnostic": "測試 'V5_upgrade_keeps_existing_progress_and_does_not_infer_roster_and_faults_roll_back' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs",
+      "line": 76,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Missing_unknown_and_established_empty_rosters_are_distinct_without_fabricated_sources' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolRosterMigrationTests.cs",
+      "line": 91,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Roster_includes_unstarted_and_zero_applicable_schools_and_preserves_codes_and_old_members' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.RequestBinding.cs",
+      "line": 110,
+      "rule": "CTR002",
+      "diagnostic": "測試 'RequestBinding_expired_but_retained_mapping_still_resumes_and_corrupt_receipt_cannot_create_another_group' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.RequestBinding.cs",
+      "line": 12,
+      "rule": "CTR002",
+      "diagnostic": "測試 'RequestBinding_concurrent_requests_and_partial_file_retry_recover_one_committed_manifest' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.RequestBinding.cs",
+      "line": 124,
+      "rule": "CTR002",
+      "diagnostic": "測試 'RequestBinding_invalid_id_and_missing_school_leave_no_reservation' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.RequestBinding.cs",
+      "line": 30,
+      "rule": "CTR005",
+      "diagnostic": "測試 'RequestBinding_concurrent_requests_and_partial_file_retry_recover_one_committed_manifest' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.RequestBinding.cs",
+      "line": 45,
+      "rule": "CTR002",
+      "diagnostic": "測試 'RequestBinding_changed_semantic_payload_cannot_replace_the_reserved_group' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.RequestBinding.cs",
+      "line": 57,
+      "rule": "CTR005",
+      "diagnostic": "測試 'RequestBinding_changed_semantic_payload_cannot_replace_the_reserved_group' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.RequestBinding.cs",
+      "line": 68,
+      "rule": "CTR002",
+      "diagnostic": "測試 'RequestBinding_scope_includes_issuer_subject_school_and_absent_id_does_not_promise_replay' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.RequestBinding.cs",
+      "line": 87,
+      "rule": "CTR002",
+      "diagnostic": "測試 'RequestBinding_insert_failure_rolls_back_both_binding_and_manifest_then_retry_succeeds' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+      "line": 13,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Committed_manifest_survives_new_repository_and_binds_actual_files_without_completing_school' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+      "line": 22,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Committed_manifest_survives_new_repository_and_binds_actual_files_without_completing_school' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+      "line": 30,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Committed_manifest_survives_new_repository_and_binds_actual_files_without_completing_school' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+      "line": 42,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Concurrent_preparation_of_one_attempt_returns_the_same_reserved_file_identities' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+      "line": 55,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Same_attempt_with_changed_content_is_rejected_without_replacing_original_manifest' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+      "line": 66,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Other_actor_or_school_cannot_read_or_rebind_an_existing_attempt' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+      "line": 79,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Valid_json_with_altered_file_metadata_cannot_be_recovered_as_trusted_evidence' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SignatureUploadJournalTests.cs",
+      "line": 89,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Insert_failure_rolls_back_reservation_and_retry_can_prepare_without_changing_school' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SourceChangeReceiptMigrationTests.cs",
+      "line": 13,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Source_batch_is_unique_and_each_pair_references_an_existing_check' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SourceChangeReceiptMigrationTests.cs",
+      "line": 39,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Nonempty_source_receipt_blocks_empty_schema_rollback_and_cleanup_restores_it' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/StageHttpTests.cs",
+      "line": 101,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Duplicate_fixed_stage_never_overwrites_and_conflict_requires_read' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/StageHttpTests.cs",
+      "line": 114,
+      "rule": "CTR002",
+      "diagnostic": "測試 'School_can_read_only_granted_first_stage_without_mutation' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/StageHttpTests.cs",
+      "line": 127,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Invalid_time_never_writes_sql' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/StageHttpTests.cs",
+      "line": 142,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Catalog_outage_on_new_create_does_not_write_and_authorized_missing_get_is_404' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/StageHttpTests.cs",
+      "line": 26,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Http_initial_stage_then_report_creation_get_and_close_work_without_seeded_stage' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/StageHttpTests.cs",
+      "line": 54,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Unauthorized_http_create_leaves_real_sql_empty' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/StageHttpTests.cs",
+      "line": 68,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Concurrent_http_retry_returns_original_resource_during_catalog_outage_and_changed_policy_is_rejected' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/StageHttpTests.cs",
+      "line": 83,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Receipt_sql_fault_is_safe_500_and_rolls_back_before_original_request_retry' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/StageMigrationTests.cs",
+      "line": 15,
+      "rule": "CTR002",
+      "diagnostic": "測試 'V3_upgrade_preserves_stage_dates_versions_and_migration_history_with_failure_retry' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/StageMigrationTests.cs",
+      "line": 21,
+      "rule": "CTR005",
+      "diagnostic": "測試 'V3_upgrade_preserves_stage_dates_versions_and_migration_history_with_failure_retry' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/StageRepositoryTests.cs",
+      "line": 111,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Expired_receipt_and_omitted_request_id_never_recreate_or_reopen_existing_stage' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/StageRepositoryTests.cs",
+      "line": 118,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Expired_receipt_and_omitted_request_id_never_recreate_or_reopen_existing_stage' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/StageRepositoryTests.cs",
+      "line": 127,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Other_subject_or_issuer_never_receives_original_receipt' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/StageRepositoryTests.cs",
+      "line": 130,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Other_subject_or_issuer_never_receives_original_receipt' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/StageRepositoryTests.cs",
+      "line": 139,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Authorized_missing_stage_has_no_default_dates' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/StageRepositoryTests.cs",
+      "line": 15,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Application_creates_and_reads_stage_with_actual_actor_revision_and_no_school_changes' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/StageRepositoryTests.cs",
+      "line": 150,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Invalid_repository_input_never_writes' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/StageRepositoryTests.cs",
+      "line": 34,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Concurrent_same_request_commits_once_and_replays_original_resource' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/StageRepositoryTests.cs",
+      "line": 44,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Concurrent_different_requests_cannot_overwrite_the_same_fixed_stage' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/StageRepositoryTests.cs",
+      "line": 55,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Same_parent_request_id_cannot_create_another_stage_even_concurrently' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/StageRepositoryTests.cs",
+      "line": 64,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Two_stages_and_another_period_keep_separate_policies_and_receipts' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/StageRepositoryTests.cs",
+      "line": 69,
+      "rule": "CTR005",
+      "diagnostic": "測試 'Two_stages_and_another_period_keep_separate_policies_and_receipts' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/StageRepositoryTests.cs",
+      "line": 76,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Equivalent_offsets_replay_but_changed_policy_is_request_id_reuse' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/StageRepositoryTests.cs",
+      "line": 86,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Historical_receipt_works_during_catalog_outage_but_current_revocation_denies' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/StageRepositoryTests.cs",
+      "line": 98,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Sql_failure_rolls_back_stage_and_audit_then_original_request_retries' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SubmissionHistoryMigrationTests.cs",
+      "line": 15,
+      "rule": "CTR002",
+      "diagnostic": "測試 'V7_upgrade_preserves_every_existing_fact_and_unknown_history_and_retries_after_ddl_failure' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SubmissionHistoryMigrationTests.cs",
+      "line": 23,
+      "rule": "CTR005",
+      "diagnostic": "測試 'V7_upgrade_preserves_every_existing_fact_and_unknown_history_and_retries_after_ddl_failure' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SubmissionHistoryMigrationTests.cs",
+      "line": 27,
+      "rule": "CTR005",
+      "diagnostic": "測試 'V7_upgrade_preserves_every_existing_fact_and_unknown_history_and_retries_after_ddl_failure' 的本體內有迴圈"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/SubmissionHistoryMigrationTests.cs",
+      "line": 73,
+      "rule": "CTR002",
+      "diagnostic": "測試 'Unknown_never_submitted_and_previously_submitted_are_distinct_and_evidence_changes_do_not_reset_fact' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    },
+    {
+      "path": "src/verification/tests/IP.Verification.Sql.Tests/UnlockGrantMigrationTests.cs",
+      "line": 9,
+      "rule": "CTR002",
+      "diagnostic": "測試 'V12_grant_is_scoped_to_first_stage_school_and_optional_exact_check' 出現「動作 → 斷言 → 動作 → 斷言」，不只一個目的"
+    }
+  ]
+}

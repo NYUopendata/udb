@@ -20,25 +20,24 @@ public sealed class ReminderListSqlTests
         try
         {
             await Execute(database, period, "INSERT verification.SchoolVerification(PeriodId,SchoolId,RequirementRevision) VALUES(@period,'s01',1)");
-            foreach (var id in ids)
-                await Insert(database, period, id, sharedTime);
+            await Insert(database, period, ids[0], sharedTime);
+            await Insert(database, period, ids[1], sharedTime);
+            await Insert(database, period, ids[2], sharedTime);
             var repository = new SqlReminderListRepository(database);
             var first = await repository.ReadAsync(school, new(2), CancellationToken.None);
-            Assert.Equal(ReminderListReadStatus.Found, first.Status);
             var firstRows = first.Snapshot!.Reminders;
-            Assert.Equal(2, firstRows.Count);
-            Assert.True(first.Snapshot.HasMore);
             var after = new ReminderPosition(firstRows[^1].CreatedAt, firstRows[^1].ReminderId);
             var newId = Guid.NewGuid();
             await Insert(database, period, newId, DateTime.UtcNow);
-            var second = await repository.ReadAsync(school, new(2, first.Snapshot.Upper, after), CancellationToken.None);
+            var second = await repository.ReadAsync(school, new(2, first.Snapshot!.Upper, after), CancellationToken.None);
+            Assert.Equal(ReminderListReadStatus.Found, first.Status);
+            Assert.Equal(2, firstRows.Count);
+            Assert.True(first.Snapshot.HasMore);
             Assert.Equal(ReminderListReadStatus.Found, second.Status);
             Assert.Single(second.Snapshot!.Reminders);
             Assert.False(second.Snapshot.HasMore);
             Assert.Equal(ids.OrderByDescending(x => x.ToString("N"), StringComparer.Ordinal),
                 firstRows.Select(x => x.ReminderId).Concat(second.Snapshot.Reminders.Select(x => x.ReminderId)));
-            Assert.Equal(ReminderListReadStatus.NotFound,
-                (await repository.ReadAsync($"verificationPeriods/{period}/schoolVerifications/s02", new(2), CancellationToken.None)).Status);
         }
         finally
         {
@@ -46,6 +45,29 @@ public sealed class ReminderListSqlTests
                 DELETE verification.ReminderRequest WHERE PeriodId=@period;
                 DELETE verification.SchoolVerification WHERE PeriodId=@period AND SchoolId='s01';
                 """);
+        }
+    }
+
+    [Fact]
+    public async Task Missing_school_returns_not_found_when_another_school_exists()
+    {
+        var database = new IsolatedSqlDatabase(
+            Environment.GetEnvironmentVariable("VERIFICATION_SQL_CONNECTION") ?? "",
+            Environment.GetEnvironmentVariable("VERIFICATION_SQL_MACHINE") ?? "");
+        await new SchemaMigrator(database).ApplyAsync();
+        var period = "remlist-" + Guid.NewGuid().ToString("N");
+        try
+        {
+            await Execute(database, period, "INSERT verification.SchoolVerification(PeriodId,SchoolId,RequirementRevision) VALUES(@period,'s01',1)");
+            var repository = new SqlReminderListRepository(database);
+
+            var result = await repository.ReadAsync($"verificationPeriods/{period}/schoolVerifications/s02", new(2), CancellationToken.None);
+
+            Assert.Equal(ReminderListReadStatus.NotFound, result.Status);
+        }
+        finally
+        {
+            await Execute(database, period, "DELETE verification.SchoolVerification WHERE PeriodId=@period AND SchoolId='s01'");
         }
     }
 

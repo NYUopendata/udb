@@ -8,41 +8,53 @@ namespace IP.Verification.Sql.Tests;
 public sealed class ReminderAttemptResultJournalSqlTests
 {
     [Fact]
-    public async Task Unknown_provider_result_is_durable_and_cannot_be_rewritten_as_accepted()
+    public async Task Unknown_provider_result_preserves_receipt_without_claiming_acceptance()
     {
-        await using var fixture = await Fixture.CreateAsync();
+        await using var fixture = new Fixture();
+        await fixture.InitializeAsync();
         var journal = new SqlReminderAttemptResultJournal(fixture.Database);
         var messageId = new string('m', 300);
-        var unknown = NotificationV2SubmissionResult.FromResponse(502, $$"""
-            {"type":"about:blank","title":"Interrupted","status":502,"code":"smtp_unknown",
-             "traceId":"trace-unknown","submissionState":"unknown","messageId":"{{messageId}}"}
-            """);
+        var unknown = Unknown(messageId);
 
-        Assert.Equal(ReminderAttemptRecordStatus.Recorded,
-            await journal.RecordAsync(fixture.ReminderId, fixture.AttemptId, unknown, DateTimeOffset.UtcNow));
+        var result = await journal.RecordAsync(fixture.ReminderId, fixture.AttemptId, unknown, DateTimeOffset.UtcNow);
         var stored = await fixture.ReadAsync();
+
+        Assert.Equal(ReminderAttemptRecordStatus.Recorded, result);
         Assert.Equal("UNKNOWN", stored.State);
         Assert.Null(stored.AcceptedAt);
         Assert.Equal(messageId, stored.ProviderReceiptId);
         Assert.Equal("trace-unknown", stored.ProviderTraceId);
-
-        var accepted = Accepted();
-        Assert.Equal(ReminderAttemptRecordStatus.AlreadyTerminal,
-            await journal.RecordAsync(fixture.ReminderId, fixture.AttemptId, accepted, DateTimeOffset.UtcNow));
-        Assert.Equal("UNKNOWN", (await fixture.ReadAsync()).State);
     }
 
     [Fact]
-    public async Task Complete_provider_receipt_is_recorded_once_for_the_exact_attempt()
+    public async Task Unknown_terminal_result_cannot_be_overwritten_by_later_acceptance()
     {
-        await using var fixture = await Fixture.CreateAsync();
+        await using var fixture = new Fixture();
+        await fixture.InitializeAsync();
         var journal = new SqlReminderAttemptResultJournal(fixture.Database);
-        Assert.Equal(ReminderAttemptRecordStatus.NotFound,
-            await journal.RecordAsync(fixture.ReminderId, Guid.NewGuid(), Accepted(), DateTimeOffset.UtcNow));
-        Assert.Equal(ReminderAttemptRecordStatus.Recorded,
-            await journal.RecordAsync(fixture.ReminderId, fixture.AttemptId, Accepted(), DateTimeOffset.UtcNow));
+        var original = await journal.RecordAsync(fixture.ReminderId, fixture.AttemptId, Unknown("original"), DateTimeOffset.UtcNow);
 
+        var result = await journal.RecordAsync(fixture.ReminderId, fixture.AttemptId, Accepted(), DateTimeOffset.UtcNow);
         var stored = await fixture.ReadAsync();
+
+        Assert.Equal(ReminderAttemptRecordStatus.Recorded, original);
+        Assert.Equal(ReminderAttemptRecordStatus.AlreadyTerminal, result);
+        Assert.Equal("UNKNOWN", stored.State);
+        Assert.Equal("original", stored.ProviderReceiptId);
+        Assert.Null(stored.AcceptedAt);
+    }
+
+    [Fact]
+    public async Task Accepted_provider_result_preserves_complete_receipt()
+    {
+        await using var fixture = new Fixture();
+        await fixture.InitializeAsync();
+        var journal = new SqlReminderAttemptResultJournal(fixture.Database);
+
+        var result = await journal.RecordAsync(fixture.ReminderId, fixture.AttemptId, Accepted(), DateTimeOffset.UtcNow);
+        var stored = await fixture.ReadAsync();
+
+        Assert.Equal(ReminderAttemptRecordStatus.Recorded, result);
         Assert.Equal("ACCEPTED", stored.State);
         Assert.NotNull(stored.AcceptedAt);
         Assert.Equal("<mail-accepted@example.invalid>", stored.ProviderReceiptId);
@@ -50,7 +62,29 @@ public sealed class ReminderAttemptResultJournalSqlTests
         Assert.Null(stored.ErrorCode);
     }
 
-    private static NotificationV2SubmissionResult Accepted()
+    [Fact]
+    public async Task Unrelated_attempt_does_not_change_dispatching_attempt()
+    {
+        await using var fixture = new Fixture();
+        await fixture.InitializeAsync();
+        var journal = new SqlReminderAttemptResultJournal(fixture.Database);
+
+        var result = await journal.RecordAsync(fixture.ReminderId, Guid.NewGuid(), Accepted(), DateTimeOffset.UtcNow);
+        var stored = await fixture.ReadAsync();
+
+        Assert.Equal(ReminderAttemptRecordStatus.NotFound, result);
+        Assert.Equal("DISPATCHING", stored.State);
+        Assert.Null(stored.AcceptedAt);
+        Assert.Null(stored.ProviderReceiptId);
+    }
+
+    private NotificationV2SubmissionResult Unknown(string messageId)
+        => NotificationV2SubmissionResult.FromResponse(502, $$"""
+            {"type":"about:blank","title":"Interrupted","status":502,"code":"smtp_unknown",
+             "traceId":"trace-unknown","submissionState":"unknown","messageId":"{{messageId}}"}
+            """);
+
+    private NotificationV2SubmissionResult Accepted()
         => NotificationV2SubmissionResult.FromResponse(200, """
             {"requestId":"11111111-1111-4111-8111-111111111111",
              "messageId":"<mail-accepted@example.invalid>","status":"submitted",
@@ -67,11 +101,10 @@ public sealed class ReminderAttemptResultJournalSqlTests
             Environment.GetEnvironmentVariable("VERIFICATION_SQL_CONNECTION") ?? "",
             Environment.GetEnvironmentVariable("VERIFICATION_SQL_MACHINE") ?? "");
 
-        public static async Task<Fixture> CreateAsync()
+        public async Task InitializeAsync()
         {
-            var fixture = new Fixture();
-            await new SchemaMigrator(fixture.Database).ApplyAsync();
-            await fixture.ExecuteAsync("""
+            await new SchemaMigrator(Database).ApplyAsync();
+            await ExecuteAsync("""
                 INSERT verification.SchoolVerification(PeriodId,SchoolId) VALUES(@period,'s01');
                 INSERT verification.ReminderRequest(ReminderId,PeriodId,SchoolId,RequestId,ActorIssuer,ActorSubject,
                     ProgressETag,RequirementRevision,Reason,OutstandingCheckCount,RecipientSnapshotJson,
@@ -82,14 +115,13 @@ public sealed class ReminderAttemptResultJournalSqlTests
                 INSERT verification.ReminderAttempt(AttemptId,ReminderId,AttemptOrdinal,State,StartedAtUtc)
                 VALUES(@attempt,@reminder,1,'DISPATCHING',DATEADD(minute,-1,SYSUTCDATETIME()));
                 """);
-            return fixture;
         }
 
         public async Task<ReminderAttemptFact> ReadAsync()
         {
             var fact = await new SqlReminderStatusRepository(Database).ReadAsync(
                 $"verificationPeriods/{Period}/schoolVerifications/s01", ReminderId, CancellationToken.None);
-            return Assert.Single(fact!.Attempts);
+            return fact!.Attempts.Single();
         }
 
         private async Task ExecuteAsync(string sql)

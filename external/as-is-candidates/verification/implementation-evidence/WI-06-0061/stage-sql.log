@@ -1,0 +1,6 @@
+Test run for /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/bin/Debug/net10.0/IP.Verification.Sql.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.91]     IP.Verification.Sql.Tests.StageMigrationTests.V3_upgrade_preserves_stage_dates_versions_and_migration_history_with_failure_retry(injectFailure: False) [FAIL]
+[xUnit.net 00:00:00.97]     IP.Verification.Sql.Tests.StageMigrationTests.V3_upgrade_preserves_stage_dates_versions_and_migration_history_with_failure_retry(injectFailure: True) [FAIL]
+
+Failed!  - Failed:     2, Passed:    44, Skipped:     0, Total:    46, Duration: 8 s - IP.Verification.Sql.Tests.dll (net10.0)

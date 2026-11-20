@@ -1,0 +1,636 @@
+{
+  "status": "FAIL",
+  "source_log": "infra-analyzers-after-read-scope.log",
+  "diagnostics": [
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlBatchItemExecutor.cs",
+      "line": 159,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlBatchItemExecutor.Publish(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationOperationName,IP.Verification.Application.Persistence.BatchOperationSnapshot,System.Int32,System.Nullable{System.Guid},IP.Verification.Application.Persistence.PersistedCheckMutation,System.Nullable{IP.Verification.Application.Persistence.BatchItemFailure},System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target; CSR003.escape.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlBatchItemExecutor.cs",
+      "line": 207,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlBatchItemExecutor.Item(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationOperationName,System.Int32,System.String)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlBatchItemExecutor.cs",
+      "line": 209,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlBatchItemExecutor.Put(Microsoft.Data.SqlClient.SqlCommand,System.String,System.Data.SqlDbType,System.Object,System.Int32)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlBatchItemExecutor.cs",
+      "line": 58,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlBatchItemExecutor.RecognizedStorageFault(Microsoft.Data.SqlClient.SqlException)\"]' 的內部計算檢查未通過：CSR003.escape.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlBatchOperationListRepository.cs",
+      "line": 71,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlBatchOperationListRepository.Bound(Microsoft.Data.SqlClient.SqlCommand,System.String,IP.Verification.Application.Persistence.BatchOperationPosition)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlBatchRespondRepository.cs",
+      "line": 241,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlBatchRespondRepository.Unavailable(Microsoft.Data.SqlClient.SqlException)\"]' 的內部計算檢查未通過：CSR003.escape.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlBatchRespondRepository.cs",
+      "line": 255,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlBatchRespondRepository.Scope(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,System.String,System.String)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlBatchRespondRepository.cs",
+      "line": 260,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlBatchRespondRepository.Put(Microsoft.Data.SqlClient.SqlCommand,System.String,System.Data.SqlDbType,System.Object,System.Int32)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlPreUploadCheckRepository.cs",
+      "line": 261,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlPreUploadCheckRepository.Root(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlPreUploadCheckRepository.cs",
+      "line": 316,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlPreUploadCheckRepository.ReadReceipt(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Application.Authorization.VerificationActor,IP.Verification.Application.Persistence.PreUploadCheckWrite,System.String,System.Byte[],System.Byte[],System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlPreUploadCheckRepository.cs",
+      "line": 397,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlPreUploadCheckRepository.Identity(Microsoft.Data.SqlClient.SqlCommand,IP.Verification.Application.Authorization.VerificationActor)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlPreUploadCheckRepository.cs",
+      "line": 399,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlPreUploadCheckRepository.Command(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,System.String)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlPreUploadCheckRepository.cs",
+      "line": 401,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlPreUploadCheckRepository.Put(Microsoft.Data.SqlClient.SqlCommand,System.String,System.Data.SqlDbType,System.Object,System.Int32)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReminderAttemptResultJournal.cs",
+      "line": 86,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlReminderAttemptResultJournal.BindIds(Microsoft.Data.SqlClient.SqlCommand,System.Guid,System.Guid)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReminderAttemptResultJournal.cs",
+      "line": 92,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlReminderAttemptResultJournal.Put(Microsoft.Data.SqlClient.SqlCommand,System.String,System.Data.SqlDbType,System.Object,System.Int32)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReminderListRepository.cs",
+      "line": 72,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlReminderListRepository.Scope(Microsoft.Data.SqlClient.SqlCommand,IP.Verification.Contracts.VerificationResourceName)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReminderListRepository.cs",
+      "line": 77,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlReminderListRepository.Position(Microsoft.Data.SqlClient.SqlCommand,System.String,IP.Verification.Application.Persistence.ReminderPosition)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReminderRequestJournal.cs",
+      "line": 141,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlReminderRequestJournal.Unavailable(Microsoft.Data.SqlClient.SqlException)\"]' 的內部計算檢查未通過：CSR003.escape.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReminderRequestJournal.cs",
+      "line": 143,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlReminderRequestJournal.Put(Microsoft.Data.SqlClient.SqlCommand,System.String,System.Data.SqlDbType,System.Object,System.Int32)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReminderRequestJournal.cs",
+      "line": 98,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlReminderRequestJournal.Lookup(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Application.Authorization.VerificationActor,IP.Verification.Application.Persistence.CreateReminderRequest,IP.Verification.Contracts.VerificationResourceName,System.Boolean)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReminderStatusRepository.cs",
+      "line": 76,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlReminderStatusRepository.Scope(Microsoft.Data.SqlClient.SqlCommand,IP.Verification.Contracts.VerificationResourceName,System.Guid)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportCheckListRepository.cs",
+      "line": 112,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlReportCheckListRepository.Membership(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,System.Int64,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportCheckListRepository.cs",
+      "line": 134,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlReportCheckListRepository.Responses(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,System.Collections.Generic.IReadOnlyList{IP.Verification.Application.Persistence.ReportSnapshot},System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target; CSR003.escape.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportCheckListRepository.cs",
+      "line": 139,
+      "rule": "CSR001",
+      "diagnostic": "內嵌函式 'site:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"symbol:[\\u0022IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\\u0022,\\u0022M:IP.Verification.Infrastructure.SqlReportCheckListRepository.Responses(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,System.Collections.Generic.IReadOnlyList{IP.Verification.Application.Persistence.ReportSnapshot},System.Threading.CancellationToken)\\u0022]\",\"SqlReportCheckListRepository.cs\",9689,81]' 的契約能力邊界檢查未通過：CSR001.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportCheckListRepository.cs",
+      "line": 157,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlReportCheckListRepository.Command(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,System.String)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportCheckListRepository.cs",
+      "line": 81,
+      "rule": "CSR001",
+      "diagnostic": "內嵌函式 'site:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"symbol:[\\u0022IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\\u0022,\\u0022M:IP.Verification.Infrastructure.SqlReportCheckListRepository.ReadAsync(System.String,System.Collections.Generic.IReadOnlyList{System.String},System.Threading.CancellationToken)\\u0022]\",\"SqlReportCheckListRepository.cs\",5697,155]' 的契約能力邊界檢查未通過：CSR001.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportCheckListRepository.cs",
+      "line": 86,
+      "rule": "CSR001",
+      "diagnostic": "內嵌函式 'site:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"symbol:[\\u0022IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\\u0022,\\u0022M:IP.Verification.Infrastructure.SqlReportCheckListRepository.ReadAsync(System.String,System.Collections.Generic.IReadOnlyList{System.String},System.Threading.CancellationToken)\\u0022]\",\"SqlReportCheckListRepository.cs\",6028,66]' 的契約能力邊界檢查未通過：CSR001.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportCheckListRepository.cs",
+      "line": 90,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlReportCheckListRepository.Root(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportCheckListRepository.cs",
+      "line": 96,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlReportCheckListRepository.Checks(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,System.Int64,System.Collections.Generic.HashSet{System.String},System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportCheckReadRepository.cs",
+      "line": 125,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlReportCheckReadRepository.Command(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,System.String,IP.Verification.Contracts.VerificationResourceName)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportCheckReadRepository.cs",
+      "line": 76,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlReportCheckReadRepository.Root(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportConfigCreationRepository.cs",
+      "line": 130,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlReportConfigCreationRepository.ReadReceipt(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Application.Authorization.VerificationActor,IP.Verification.Application.Persistence.ReportConfigCreationWrite,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportConfigCreationRepository.cs",
+      "line": 151,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlReportConfigCreationRepository.Bind(Microsoft.Data.SqlClient.SqlCommand,IP.Verification.Contracts.ReportConfigName,IP.Verification.Application.Persistence.ReportConfigCreationWrite)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportConfigCreationRepository.cs",
+      "line": 158,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlReportConfigCreationRepository.Identity(Microsoft.Data.SqlClient.SqlCommand,IP.Verification.Application.Authorization.VerificationActor)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportConfigCreationRepository.cs",
+      "line": 165,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlReportConfigCreationRepository.Payload(IP.Verification.Application.Persistence.ReportConfigCreationWrite)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportRepository.cs",
+      "line": 190,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlReportRepository.ReadWritePolicy(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,System.String,System.String,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportRepository.cs",
+      "line": 210,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlReportRepository.AddActor(Microsoft.Data.SqlClient.SqlCommand,IP.Verification.Application.Authorization.VerificationActor)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportRepository.cs",
+      "line": 236,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlReportRepository.Command(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,System.String,IP.Verification.Contracts.VerificationResourceName)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportRepository.cs",
+      "line": 245,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlReportRepository.SchoolRevision(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,System.Boolean,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportRepository.cs",
+      "line": 255,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlReportRepository.ReadCheck(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,System.Int64,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolApplicabilityChangeRepository.cs",
+      "line": 239,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSchoolApplicabilityChangeRepository.Root(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolApplicabilityChangeRepository.cs",
+      "line": 249,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSchoolApplicabilityChangeRepository.Members(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,System.Nullable{System.Int64},System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolApplicabilityChangeRepository.cs",
+      "line": 272,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSchoolApplicabilityChangeRepository.InsertCheck(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,IP.Verification.Application.Catalog.SchoolApplicabilityReportSource,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolApplicabilityChangeRepository.cs",
+      "line": 284,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSchoolApplicabilityChangeRepository.ResetCheck(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,System.String,System.String,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolApplicabilityChangeRepository.cs",
+      "line": 298,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSchoolApplicabilityChangeRepository.Manifest(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,System.Int64,System.String[],IP.Verification.Application.Catalog.SchoolApplicabilitySourceSnapshot,System.DateTimeOffset,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolApplicabilityChangeRepository.cs",
+      "line": 323,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSchoolApplicabilityChangeRepository.PendingEvidence(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,System.Guid,System.Int64,System.Guid,System.DateTimeOffset,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolApplicabilityChangeRepository.cs",
+      "line": 338,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSchoolApplicabilityChangeRepository.AuditAndProvenance(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Application.Authorization.VerificationActor,IP.Verification.Application.Persistence.ChangeSchoolApplicability,IP.Verification.Application.Catalog.SchoolApplicabilitySourceSnapshot,IP.Verification.Domain.SchoolApplicabilityDelta,IP.Verification.Contracts.VerificationResourceName,IP.Verification.Infrastructure.SqlSchoolApplicabilityChangeRepository.SchoolRoot,System.Int64,System.Int64,System.Guid,System.Nullable{System.Guid},System.Byte[],System.DateTimeOffset,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolApplicabilityChangeRepository.cs",
+      "line": 391,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSchoolApplicabilityChangeRepository.Replay(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Application.Authorization.VerificationActor,IP.Verification.Application.Persistence.ChangeSchoolApplicability,System.DateTimeOffset,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolApplicabilityChangeRepository.cs",
+      "line": 442,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSchoolApplicabilityChangeRepository.Validate(IP.Verification.Application.Authorization.VerificationActor,IP.Verification.Application.Persistence.ChangeSchoolApplicability)\"]' 的內部計算檢查未通過：CSR003.escape.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolApplicabilityChangeRepository.cs",
+      "line": 461,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSchoolApplicabilityChangeRepository.Command(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,System.String)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolApplicabilityChangeRepository.cs",
+      "line": 464,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSchoolApplicabilityChangeRepository.Identity(Microsoft.Data.SqlClient.SqlCommand,IP.Verification.Application.Authorization.VerificationActor)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolApplicabilityChangeRepository.cs",
+      "line": 467,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSchoolApplicabilityChangeRepository.Put(Microsoft.Data.SqlClient.SqlCommand,System.String,System.Data.SqlDbType,System.Object,System.Int32)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolApplicabilityChangeRepository.cs",
+      "line": 469,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSchoolApplicabilityChangeRepository.Unavailable(Microsoft.Data.SqlClient.SqlException)\"]' 的內部計算檢查未通過：CSR003.escape.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolProgressReadRepository.List.cs",
+      "line": 84,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSchoolProgressReadRepository.Roster(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,System.String,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolProgressReadRepository.List.cs",
+      "line": 97,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSchoolProgressReadRepository.RosterMembers(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,System.String,System.Int64,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolProgressReadRepository.cs",
+      "line": 117,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSchoolProgressReadRepository.Snapshot(IP.Verification.Infrastructure.SqlSchoolProgressReadRepository.SchoolCapture,IP.Verification.Application.Persistence.StageSnapshot,System.DateTimeOffset)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolProgressReadRepository.cs",
+      "line": 163,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSchoolProgressReadRepository.IsSourceUnavailable(Microsoft.Data.SqlClient.SqlException)\"]' 的內部計算檢查未通過：CSR003.escape.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolProgressReadRepository.cs",
+      "line": 169,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSchoolProgressReadRepository.Stage(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,System.String,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolProgressReadRepository.cs",
+      "line": 177,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSchoolProgressReadRepository.Configs(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,System.String,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolProgressReadRepository.cs",
+      "line": 185,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSchoolProgressReadRepository.Root(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,System.Threading.CancellationToken,System.Boolean)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolProgressReadRepository.cs",
+      "line": 192,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSchoolProgressReadRepository.Manifest(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,System.Int64,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolProgressReadRepository.cs",
+      "line": 198,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSchoolProgressReadRepository.Evidence(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,System.Guid,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolProgressReadRepository.cs",
+      "line": 204,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSchoolProgressReadRepository.Command(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,System.String,IP.Verification.Contracts.VerificationResourceName)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSchoolProgressReadRepository.cs",
+      "line": 64,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSchoolProgressReadRepository.CaptureSchool(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,System.Collections.Generic.Dictionary{System.String,IP.Verification.Infrastructure.SqlSchoolProgressReadRepository.ConfigRow},System.Threading.CancellationToken,System.Boolean)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureAttachmentDeletionRepository.cs",
+      "line": 282,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSignatureAttachmentDeletionRepository.IsCurrentGroup(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Application.Authorization.VerificationTarget,System.Guid,System.Guid,System.Int64,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureAttachmentDeletionRepository.cs",
+      "line": 307,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSignatureAttachmentDeletionRepository.Find(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Application.Authorization.VerificationTarget,System.String,System.String,System.Data.SqlDbType,System.Object,System.Threading.CancellationToken,System.Nullable{System.Guid})\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureAttachmentDeletionRepository.cs",
+      "line": 334,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSignatureAttachmentDeletionRepository.Unavailable(Microsoft.Data.SqlClient.SqlException)\"]' 的內部計算檢查未通過：CSR003.escape.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureAttachmentDeletionRepository.cs",
+      "line": 335,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSignatureAttachmentDeletionRepository.Command(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Application.Authorization.VerificationTarget,System.String)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureAttachmentDeletionRepository.cs",
+      "line": 337,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSignatureAttachmentDeletionRepository.Identity(Microsoft.Data.SqlClient.SqlCommand,IP.Verification.Application.Authorization.VerificationActor)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureAttachmentDeletionRepository.cs",
+      "line": 339,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSignatureAttachmentDeletionRepository.Put(Microsoft.Data.SqlClient.SqlCommand,System.String,System.Data.SqlDbType,System.Object,System.Int32)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionHistoryRepository.cs",
+      "line": 261,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSignatureSubmissionHistoryRepository.Command(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Application.Authorization.VerificationTarget,System.String)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionHistoryRepository.cs",
+      "line": 268,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSignatureSubmissionHistoryRepository.Put(Microsoft.Data.SqlClient.SqlCommand,System.String,System.Data.SqlDbType,System.Object,System.Int32)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionRepository.cs",
+      "line": 215,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSignatureSubmissionRepository.Current(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Application.Authorization.VerificationTarget,IP.Verification.Application.Persistence.SignatureSubmissionReceipt,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionRepository.cs",
+      "line": 248,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSignatureSubmissionRepository.Receipt(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Application.Persistence.PreparedSignatureUpload,System.Byte[],System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionRepository.cs",
+      "line": 287,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSignatureSubmissionRepository.Command(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Application.Authorization.VerificationTarget,System.String)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionRepository.cs",
+      "line": 289,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSignatureSubmissionRepository.Identity(Microsoft.Data.SqlClient.SqlCommand,IP.Verification.Application.Authorization.VerificationActor)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionRepository.cs",
+      "line": 291,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSignatureSubmissionRepository.Put(Microsoft.Data.SqlClient.SqlCommand,System.String,System.Data.SqlDbType,System.Object,System.Int32)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeApplyRepository.cs",
+      "line": 194,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSourceChangeApplyRepository.ReadSchool(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,System.String,System.String,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeApplyRepository.cs",
+      "line": 209,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSourceChangeApplyRepository.SubmissionConsistent(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,System.String,System.String,IP.Verification.Infrastructure.SqlSourceChangeApplyRepository.School,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeApplyRepository.cs",
+      "line": 238,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSourceChangeApplyRepository.ChangeCheck(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,IP.Verification.Application.Catalog.ValidatedSourceChangePair,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeApplyRepository.cs",
+      "line": 274,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSourceChangeApplyRepository.Receipt(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,System.String,System.String,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeApplyRepository.cs",
+      "line": 294,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSourceChangeApplyRepository.Put(Microsoft.Data.SqlClient.SqlCommand,System.String,System.Data.SqlDbType,System.Object,System.Nullable{System.Int32})\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeCurrentRepository.cs",
+      "line": 104,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSourceChangeCurrentRepository.ReadChecks(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,System.Int64,System.Collections.Generic.Dictionary{System.String,System.Int32},System.Collections.Generic.Dictionary{System.String,IP.Verification.Application.Persistence.ReportConfigSnapshot},System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target; CSR003.escape.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeCurrentRepository.cs",
+      "line": 144,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSourceChangeCurrentRepository.Command(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,System.String,System.String)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeCurrentRepository.cs",
+      "line": 60,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSourceChangeCurrentRepository.ReadRoster(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,System.String,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeCurrentRepository.cs",
+      "line": 76,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSourceChangeCurrentRepository.ReadSchools(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,System.Int64,System.DateTimeOffset,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeRecheckAuthorization.cs",
+      "line": 101,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSourceChangeRecheckAuthorization.IsChangedCheckAsync(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Application.Authorization.VerificationTarget,System.String,System.Int64,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target; CSR003.escape.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlSourceChangeRecheckAuthorization.cs",
+      "line": 139,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlSourceChangeRecheckAuthorization.VerifyCheckAuditAsync(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Application.Persistence.SignatureEvidenceObservation,IP.Verification.Application.Authorization.VerificationTarget,System.String,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlStageRepository.cs",
+      "line": 119,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlStageRepository.ReadStage(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationStageName,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlStageRepository.cs",
+      "line": 132,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlStageRepository.ReadReceipt(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Application.Authorization.VerificationActor,IP.Verification.Application.Persistence.StageCreationWrite,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlStageRepository.cs",
+      "line": 154,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlStageRepository.Bind(Microsoft.Data.SqlClient.SqlCommand,IP.Verification.Contracts.VerificationStageName)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlStageRepository.cs",
+      "line": 159,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlStageRepository.Identity(Microsoft.Data.SqlClient.SqlCommand,IP.Verification.Application.Authorization.VerificationActor)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlStageRepository.cs",
+      "line": 166,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlStageRepository.Payload(IP.Verification.Application.Persistence.StageCreationWrite)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlUnlockGrantCreationRepository.cs",
+      "line": 179,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlUnlockGrantCreationRepository.CurrentCheck(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,System.String,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlUnlockGrantCreationRepository.cs",
+      "line": 202,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlUnlockGrantCreationRepository.Replay(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Application.Authorization.VerificationActor,IP.Verification.Application.Persistence.CreateUnlockGrant,System.DateTimeOffset,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlUnlockGrantCreationRepository.cs",
+      "line": 223,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlUnlockGrantCreationRepository.RemoveExpired(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Application.Authorization.VerificationActor,IP.Verification.Application.Persistence.CreateUnlockGrant,System.DateTimeOffset,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlUnlockGrantCreationRepository.cs",
+      "line": 241,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlUnlockGrantCreationRepository.Command(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,System.String)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlUnlockGrantCreationRepository.cs",
+      "line": 244,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlUnlockGrantCreationRepository.Identity(Microsoft.Data.SqlClient.SqlCommand,IP.Verification.Application.Authorization.VerificationActor)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlUnlockGrantCreationRepository.cs",
+      "line": 247,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlUnlockGrantCreationRepository.Put(Microsoft.Data.SqlClient.SqlCommand,System.String,System.Data.SqlDbType,System.Object,System.Int32)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlUnlockGrantCreationRepository.cs",
+      "line": 249,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlUnlockGrantCreationRepository.Unavailable(Microsoft.Data.SqlClient.SqlException)\"]' 的內部計算檢查未通過：CSR003.escape.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlVerificationSummaryReadRepository.cs",
+      "line": 114,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlVerificationSummaryReadRepository.Responses(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,System.Collections.Generic.IReadOnlyList{IP.Verification.Application.Persistence.ReportSnapshot},System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target; CSR003.escape.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlVerificationSummaryReadRepository.cs",
+      "line": 119,
+      "rule": "CSR001",
+      "diagnostic": "內嵌函式 'site:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"symbol:[\\u0022IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\\u0022,\\u0022M:IP.Verification.Infrastructure.SqlVerificationSummaryReadRepository.Responses(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,System.Collections.Generic.IReadOnlyList{IP.Verification.Application.Persistence.ReportSnapshot},System.Threading.CancellationToken)\\u0022]\",\"SqlVerificationSummaryReadRepository.cs\",7944,81]' 的契約能力邊界檢查未通過：CSR001.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlVerificationSummaryReadRepository.cs",
+      "line": 138,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlVerificationSummaryReadRepository.Command(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,System.String)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlVerificationSummaryReadRepository.cs",
+      "line": 78,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlVerificationSummaryReadRepository.Checks(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,System.Int64,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    },
+    {
+      "path": "src/verification/src/IP.Verification.Infrastructure/SqlVerificationSummaryReadRepository.cs",
+      "line": 92,
+      "rule": "CSR003",
+      "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlVerificationSummaryReadRepository.Membership(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationResourceName,System.Int64,System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target"
+    }
+  ]
+}

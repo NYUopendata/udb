@@ -1,0 +1,7 @@
+{
+  "version": 18,
+  "fault_trigger_remaining": 0,
+  "retained_manifest_rows": 0,
+  "retained_data": "not deleted without owned fixture key",
+  "live_database": "NOT_ACCESSED"
+}

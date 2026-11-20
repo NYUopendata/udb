@@ -1,0 +1,15 @@
+{
+  "source": "src/verification/tests/IP.Verification.Sql.Tests/ReminderListSqlTests.cs",
+  "original": "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/problem-tests/ReminderListSqlTests.cs.original",
+  "original_sha256": "9e4777875ff4e66ce45dada7ff287383d0a9c4e696700f5672342deaf06e277a",
+  "issues": [
+    "分頁與不存在學校共用案例",
+    "斷言後繼續新增資料與查詢",
+    "測試方法內用迴圈建立固定資料"
+  ],
+  "correction": [
+    "分頁案例所有操作先完成，最後驗證固定上界下的排序與不重漏頁",
+    "不存在學校獨立案例",
+    "固定資料明確建立，保留原始測試供後續特徵分析"
+  ]
+}
