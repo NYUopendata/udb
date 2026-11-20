@@ -28,7 +28,8 @@ public sealed class SqlReminderAttemptResultJournal(IsolatedSqlDatabase database
                 WHERE r.ReminderId=@reminder AND a.AttemptId=@attempt
                 """, connection, transaction))
             {
-                BindIds(read, reminderId, attemptId);
+                read.Parameters.Add("@reminder", SqlDbType.UniqueIdentifier).Value = reminderId;
+                read.Parameters.Add("@attempt", SqlDbType.UniqueIdentifier).Value = attemptId;
                 await using var row = await read.ExecuteReaderAsync(cancellationToken);
                 if (!await row.ReadAsync(cancellationToken)) return ReminderAttemptRecordStatus.NotFound;
                 state = row.GetString(0); started = row.GetDateTime(1); intent = row.GetString(2);
@@ -49,13 +50,14 @@ public sealed class SqlReminderAttemptResultJournal(IsolatedSqlDatabase database
                 WHERE ReminderId=@reminder AND AttemptId=@attempt AND State='DISPATCHING'
                 """, connection, transaction))
             {
-                BindIds(update, reminderId, attemptId);
-                Put(update, "@state", SqlDbType.VarChar, result.State.ToString().ToUpperInvariant(), 16);
-                Put(update, "@finished", SqlDbType.DateTime2, observedAt.UtcDateTime);
-                Put(update, "@error", SqlDbType.VarChar, result.ErrorCode, 128);
-                Put(update, "@message", SqlDbType.NVarChar, result.MessageId, 320);
-                Put(update, "@providerRequest", SqlDbType.UniqueIdentifier, result.ProviderRequestId);
-                Put(update, "@trace", SqlDbType.NVarChar, result.TraceId, 200);
+                update.Parameters.Add("@reminder", SqlDbType.UniqueIdentifier).Value = reminderId;
+                update.Parameters.Add("@attempt", SqlDbType.UniqueIdentifier).Value = attemptId;
+                update.Parameters.Add("@state", SqlDbType.VarChar, 16).Value = result.State.ToString().ToUpperInvariant();
+                update.Parameters.Add("@finished", SqlDbType.DateTime2).Value = observedAt.UtcDateTime;
+                update.Parameters.Add("@error", SqlDbType.VarChar, 128).Value = (object?)result.ErrorCode ?? DBNull.Value;
+                update.Parameters.Add("@message", SqlDbType.NVarChar, 320).Value = (object?)result.MessageId ?? DBNull.Value;
+                update.Parameters.Add("@providerRequest", SqlDbType.UniqueIdentifier).Value = (object?)result.ProviderRequestId ?? DBNull.Value;
+                update.Parameters.Add("@trace", SqlDbType.NVarChar, 200).Value = (object?)result.TraceId ?? DBNull.Value;
                 if (await update.ExecuteNonQueryAsync(cancellationToken) != 1)
                     throw new InvalidOperationException("Reminder attempt changed during locked update.");
             }
@@ -83,15 +85,4 @@ public sealed class SqlReminderAttemptResultJournal(IsolatedSqlDatabase database
             throw new ArgumentException("Inconsistent reminder attempt result.");
     }
 
-    private static void BindIds(SqlCommand command, Guid reminderId, Guid attemptId)
-    {
-        command.Parameters.Add("@reminder", SqlDbType.UniqueIdentifier).Value = reminderId;
-        command.Parameters.Add("@attempt", SqlDbType.UniqueIdentifier).Value = attemptId;
-    }
-
-    private static void Put(SqlCommand command, string name, SqlDbType type, object? value, int size = 0)
-    {
-        var parameter = size == 0 ? command.Parameters.Add(name, type) : command.Parameters.Add(name, type, size);
-        parameter.Value = value ?? DBNull.Value;
-    }
 }

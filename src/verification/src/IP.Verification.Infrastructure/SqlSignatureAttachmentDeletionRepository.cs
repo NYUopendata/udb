@@ -76,7 +76,7 @@ public sealed class SqlSignatureAttachmentDeletionRepository : ISignatureAttachm
         }
         catch (SqlException) when (cancellationToken.IsCancellationRequested)
         { throw new OperationCanceledException(cancellationToken); }
-        catch (SqlException e) when (Unavailable(e))
+        catch (SqlException e) when (e.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20))
         { return new(SignatureAttachmentDeletionStatus.DataUnavailable); }
     }
 
@@ -107,10 +107,11 @@ public sealed class SqlSignatureAttachmentDeletionRepository : ISignatureAttachm
         if (now < stage.OpenTime) return new(SignatureAttachmentDeletionStatus.PeriodNotOpen);
         if (now >= stage.CloseTime) return new(SignatureAttachmentDeletionStatus.PeriodClosed);
         long requirement; byte[] before; Guid? current; bool? submitted;
-        using (var root = Command(c, t, target,
-            "SELECT RequirementRevision,Version,CurrentSignatureEvidenceId,HasSubmittedSignature FROM verification.SchoolVerification WHERE PeriodId=@period AND SchoolId=@school"))
-        await using (var rows = await root.ExecuteReaderAsync(ct))
+        using (var root = new SqlCommand("SELECT RequirementRevision,Version,CurrentSignatureEvidenceId,HasSubmittedSignature FROM verification.SchoolVerification WHERE PeriodId=@period AND SchoolId=@school", c, t))
         {
+            root.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = target.Period;
+            root.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = target.School!;
+            await using var rows = await root.ExecuteReaderAsync(ct);
             if (!await rows.ReadAsync(ct)) return new(SignatureAttachmentDeletionStatus.NotFound);
             requirement = rows.GetInt64(0); before = (byte[])rows[1]; current = rows.IsDBNull(2) ? null : rows.GetGuid(2);
             submitted = rows.IsDBNull(3) ? null : rows.GetBoolean(3);
@@ -120,13 +121,15 @@ public sealed class SqlSignatureAttachmentDeletionRepository : ISignatureAttachm
         if (!await IsCurrentGroup(c, t, target, request.SubmissionId, current.Value, requirement, ct))
             return new(SignatureAttachmentDeletionStatus.NotCurrent);
         Guid attempt; VerificationActor original;
-        using (var submission = Command(c, t, target, """
+        using (var submission = new SqlCommand("""
             SELECT AttemptId,ActorIssuer,ActorSubject,LegacyUserKey,RequirementRevision
             FROM verification.SignatureSubmission
             WHERE PeriodId=@period AND SchoolId=@school AND SubmissionId=@submission
-            """))
+            """, c, t))
         {
-            Put(submission, "@submission", SqlDbType.UniqueIdentifier, request.SubmissionId);
+            submission.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = target.Period;
+            submission.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = target.School!;
+            submission.Parameters.Add("@submission", SqlDbType.UniqueIdentifier).Value = request.SubmissionId;
             await using var rows = await submission.ExecuteReaderAsync(ct);
             if (!await rows.ReadAsync(ct)) return new(SignatureAttachmentDeletionStatus.DataUnavailable);
             if (rows.GetInt64(4) != requirement) return new(SignatureAttachmentDeletionStatus.NotCurrent);
@@ -137,9 +140,11 @@ public sealed class SqlSignatureAttachmentDeletionRepository : ISignatureAttachm
         var matches = manifest.Value.Attempt.Files.Where(x => x.Id == request.AttachmentId).ToArray();
         if (matches.Length != 1) return new(SignatureAttachmentDeletionStatus.NotFound);
         var deletedFiles = new HashSet<Guid>();
-        using (var deleted = Command(c, t, target, "SELECT AttachmentId FROM verification.SignatureAttachmentDeletion WHERE PeriodId=@period AND SchoolId=@school AND SubmissionId=@submission"))
+        using (var deleted = new SqlCommand("SELECT AttachmentId FROM verification.SignatureAttachmentDeletion WHERE PeriodId=@period AND SchoolId=@school AND SubmissionId=@submission", c, t))
         {
-            Put(deleted, "@submission", SqlDbType.UniqueIdentifier, request.SubmissionId);
+            deleted.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = target.Period;
+            deleted.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = target.School!;
+            deleted.Parameters.Add("@submission", SqlDbType.UniqueIdentifier).Value = request.SubmissionId;
             await using var rows = await deleted.ExecuteReaderAsync(ct);
             while (await rows.ReadAsync(ct)) deletedFiles.Add(rows.GetGuid(0));
         }
@@ -160,69 +165,83 @@ public sealed class SqlSignatureAttachmentDeletionRepository : ISignatureAttachm
         var schoolState = work.ObserveSchool(target.Name);
         var file = matches[0];
         var deletion = Guid.NewGuid(); var pending = Guid.NewGuid();
-        using (var evidence = Command(c, t, target, """
+        using (var evidence = new SqlCommand("""
             INSERT verification.SchoolSignatureEvidence(PeriodId,SchoolId,EvidenceId,ObservedRequirementRevision,
                 SubmittedRequirementRevision,SubmissionReference,VerifiedAtUtc,SourceRevision)
             VALUES(@period,@school,@pending,@revision,@submitted,NULL,@now,@source)
-            """))
+            """, c, t))
         {
-            Put(evidence, "@pending", SqlDbType.UniqueIdentifier, pending); Put(evidence, "@revision", SqlDbType.BigInt, schoolState.RequirementRevision);
-            Put(evidence, "@submitted", SqlDbType.BigInt, (object?)schoolState.SubmittedRequirementRevision ?? DBNull.Value);
-            Put(evidence, "@now", SqlDbType.DateTime2, now.UtcDateTime);
-            Put(evidence, "@source", SqlDbType.NVarChar, "native-signature-delete-v1:" + deletion.ToString("N"), -1);
+            evidence.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = target.Period;
+            evidence.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = target.School!;
+            evidence.Parameters.Add("@pending", SqlDbType.UniqueIdentifier).Value = pending; evidence.Parameters.Add("@revision", SqlDbType.BigInt).Value = schoolState.RequirementRevision;
+            evidence.Parameters.Add("@submitted", SqlDbType.BigInt).Value = (object?)schoolState.SubmittedRequirementRevision ?? DBNull.Value;
+            evidence.Parameters.Add("@now", SqlDbType.DateTime2).Value = now.UtcDateTime;
+            evidence.Parameters.Add("@source", SqlDbType.NVarChar, -1).Value = "native-signature-delete-v1:" + deletion.ToString("N");
             await evidence.ExecuteNonQueryAsync(ct);
         }
-        using (var insert = Command(c, t, target, """
+        using (var insert = new SqlCommand("""
             INSERT verification.SignatureAttachmentDeletion(PeriodId,SchoolId,DeletionId,SubmissionId,AttachmentId,
                 PreviousEvidenceId,PendingEvidenceId,RequirementRevision,FileSizeBytes,FileSha256,
                 ActorIssuer,ActorSubject,LegacyUserKey,RequestKey,RequestId,CreatedAtUtc)
             VALUES(@period,@school,@deletion,@submission,@attachment,@previous,@pending,@revision,@size,@hash,
                 @issuer,@subject,@user,@key,@request,@now)
-            """))
+            """, c, t))
         {
-            Put(insert, "@deletion", SqlDbType.UniqueIdentifier, deletion);
-            Put(insert, "@submission", SqlDbType.UniqueIdentifier, request.SubmissionId);
-            Put(insert, "@attachment", SqlDbType.UniqueIdentifier, request.AttachmentId);
-            Put(insert, "@previous", SqlDbType.UniqueIdentifier, current.Value);
-            Put(insert, "@pending", SqlDbType.UniqueIdentifier, pending);
-            Put(insert, "@revision", SqlDbType.BigInt, requirement);
-            Put(insert, "@size", SqlDbType.Int, file.File.SizeBytes);
-            Put(insert, "@hash", SqlDbType.Char, file.File.Sha256, 64);
-            Identity(insert, actor); Put(insert, "@key", SqlDbType.Binary, key, 32);
-            Put(insert, "@request", SqlDbType.UniqueIdentifier, request.RequestId);
-            Put(insert, "@now", SqlDbType.DateTime2, now.UtcDateTime);
+            insert.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = target.Period;
+            insert.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = target.School!;
+            insert.Parameters.Add("@deletion", SqlDbType.UniqueIdentifier).Value = deletion;
+            insert.Parameters.Add("@submission", SqlDbType.UniqueIdentifier).Value = request.SubmissionId;
+            insert.Parameters.Add("@attachment", SqlDbType.UniqueIdentifier).Value = request.AttachmentId;
+            insert.Parameters.Add("@previous", SqlDbType.UniqueIdentifier).Value = current.Value;
+            insert.Parameters.Add("@pending", SqlDbType.UniqueIdentifier).Value = pending;
+            insert.Parameters.Add("@revision", SqlDbType.BigInt).Value = requirement;
+            insert.Parameters.Add("@size", SqlDbType.Int).Value = file.File.SizeBytes;
+            insert.Parameters.Add("@hash", SqlDbType.Char, 64).Value = file.File.Sha256;
+            insert.Parameters.Add("@issuer", SqlDbType.NVarChar, -1).Value = actor.Issuer;
+            insert.Parameters.Add("@subject", SqlDbType.UniqueIdentifier).Value = actor.Subject;
+            insert.Parameters.Add("@user", SqlDbType.NVarChar, -1).Value = actor.LegacyUserKey;
+            insert.Parameters.Add("@key", SqlDbType.Binary, 32).Value = key;
+            insert.Parameters.Add("@request", SqlDbType.UniqueIdentifier).Value = request.RequestId;
+            insert.Parameters.Add("@now", SqlDbType.DateTime2).Value = now.UtcDateTime;
             await insert.ExecuteNonQueryAsync(ct);
         }
         byte[] after;
-        using (var update = Command(c, t, target, """
+        using (var update = new SqlCommand("""
             UPDATE verification.SchoolVerification SET CurrentSignatureEvidenceId=@pending
             WHERE PeriodId=@period AND SchoolId=@school AND Version=@before AND RequirementRevision=@revision
               AND HasSubmittedSignature=1 AND CurrentSignatureEvidenceId=@previous;
             IF @@ROWCOUNT<>1 THROW 51055,'School changed during signature attachment deletion',1;
             SELECT Version FROM verification.SchoolVerification WHERE PeriodId=@period AND SchoolId=@school;
-            """))
+            """, c, t))
         {
-            Put(update, "@pending", SqlDbType.UniqueIdentifier, pending);
-            Put(update, "@before", SqlDbType.Binary, before, 8);
-            Put(update, "@revision", SqlDbType.BigInt, requirement);
-            Put(update, "@previous", SqlDbType.UniqueIdentifier, current.Value);
+            update.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = target.Period;
+            update.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = target.School!;
+            update.Parameters.Add("@pending", SqlDbType.UniqueIdentifier).Value = pending;
+            update.Parameters.Add("@before", SqlDbType.Binary, 8).Value = before;
+            update.Parameters.Add("@revision", SqlDbType.BigInt).Value = requirement;
+            update.Parameters.Add("@previous", SqlDbType.UniqueIdentifier).Value = current.Value;
             after = (byte[])(await update.ExecuteScalarAsync(ct))!;
         }
-        using (var audit = Command(c, t, target, """
+        using (var audit = new SqlCommand("""
             INSERT verification.AuditEvent(AuditId,ActorIssuer,ActorSubject,LegacyUserKey,Operation,ResourceName,
                 BeforeVersion,AfterVersion,Reason,RequestId,OccurredAtUtc)
             VALUES(@deletion,@issuer,@subject,@user,'DeleteSignatureAttachment',@schoolName,
                 @before,@after,@reason,@request,@now)
-            """))
+            """, c, t))
         {
-            Put(audit, "@deletion", SqlDbType.UniqueIdentifier, deletion); Identity(audit, actor);
-            Put(audit, "@schoolName", SqlDbType.VarChar, target.Name, 256);
-            Put(audit, "@before", SqlDbType.Binary, before, 8); Put(audit, "@after", SqlDbType.Binary, after, 8);
-            Put(audit, "@reason", SqlDbType.NVarChar, JsonSerializer.Serialize(new { formatVersion = 1,
+            audit.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = target.Period;
+            audit.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = target.School!;
+            audit.Parameters.Add("@deletion", SqlDbType.UniqueIdentifier).Value = deletion;
+            audit.Parameters.Add("@issuer", SqlDbType.NVarChar, -1).Value = actor.Issuer;
+            audit.Parameters.Add("@subject", SqlDbType.UniqueIdentifier).Value = actor.Subject;
+            audit.Parameters.Add("@user", SqlDbType.NVarChar, -1).Value = actor.LegacyUserKey;
+            audit.Parameters.Add("@schoolName", SqlDbType.VarChar, 256).Value = target.Name;
+            audit.Parameters.Add("@before", SqlDbType.Binary, 8).Value = before; audit.Parameters.Add("@after", SqlDbType.Binary, 8).Value = after;
+            audit.Parameters.Add("@reason", SqlDbType.NVarChar, -1).Value = JsonSerializer.Serialize(new { formatVersion = 1,
                 submissionId = request.SubmissionId, attachmentId = request.AttachmentId, pendingEvidenceId = pending,
-                fileSizeBytes = file.File.SizeBytes, fileSha256 = file.File.Sha256 }), -1);
-            Put(audit, "@request", SqlDbType.UniqueIdentifier, request.RequestId);
-            Put(audit, "@now", SqlDbType.DateTime2, now.UtcDateTime);
+                fileSizeBytes = file.File.SizeBytes, fileSha256 = file.File.Sha256 });
+            audit.Parameters.Add("@request", SqlDbType.UniqueIdentifier).Value = request.RequestId;
+            audit.Parameters.Add("@now", SqlDbType.DateTime2).Value = now.UtcDateTime;
             await audit.ExecuteNonQueryAsync(ct);
         }
         var denied = await Access(actor, target, ct);
@@ -266,9 +285,9 @@ public sealed class SqlSignatureAttachmentDeletionRepository : ISignatureAttachm
                 WHERE PeriodId=@period AND SchoolId=@school AND DeletionId=@deletion;
                 """, c);
             VerificationResourceName.TryParse(receipt.SchoolName, out var name);
-            Put(mark, "@period", SqlDbType.VarChar, name!.Period, 63);
-            Put(mark, "@school", SqlDbType.VarChar, name.School!, 63);
-            Put(mark, "@deletion", SqlDbType.UniqueIdentifier, receipt.DeletionId);
+            mark.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = name!.Period;
+            mark.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = name.School!;
+            mark.Parameters.Add("@deletion", SqlDbType.UniqueIdentifier).Value = receipt.DeletionId;
             var value = await mark.ExecuteScalarAsync(budget.Token);
             if (value is not DateTime date) return new(SignatureAttachmentDeletionStatus.CleanupPending, receipt);
             var done = receipt with { ContentDeletedAt = new(DateTime.SpecifyKind(date, DateTimeKind.Utc)) };
@@ -279,10 +298,10 @@ public sealed class SqlSignatureAttachmentDeletionRepository : ISignatureAttachm
         { return new(SignatureAttachmentDeletionStatus.CleanupPending, receipt); }
     }
 
-    private static async Task<bool> IsCurrentGroup(SqlConnection c, SqlTransaction t, VerificationTarget school,
+    private async Task<bool> IsCurrentGroup(SqlConnection c, SqlTransaction t, VerificationTarget school,
         Guid submission, Guid current, long requirement, CancellationToken ct)
     {
-        using var query = Command(c, t, school, """
+        using var query = new SqlCommand("""
             SELECT CASE WHEN EXISTS (
                 SELECT 1 FROM verification.SignatureSubmission s
                 JOIN verification.SchoolSignatureEvidence e ON e.PeriodId=s.PeriodId AND e.SchoolId=s.SchoolId AND e.EvidenceId=s.SubmissionId
@@ -297,25 +316,29 @@ public sealed class SqlSignatureAttachmentDeletionRepository : ISignatureAttachm
                   AND e.SubmittedRequirementRevision IS NULL AND e.SubmissionReference IS NULL
                   AND e.SourceRevision=CONCAT(N'native-signature-delete-v1:',REPLACE(CONVERT(nvarchar(36),d.DeletionId),N'-',N''))
             ) THEN 1 ELSE 0 END
-            """);
-        Put(query, "@submission", SqlDbType.UniqueIdentifier, submission);
-        Put(query, "@current", SqlDbType.UniqueIdentifier, current);
-        Put(query, "@revision", SqlDbType.BigInt, requirement);
+            """, c, t);
+        query.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+        query.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+        query.Parameters.Add("@submission", SqlDbType.UniqueIdentifier).Value = submission;
+        query.Parameters.Add("@current", SqlDbType.UniqueIdentifier).Value = current;
+        query.Parameters.Add("@revision", SqlDbType.BigInt).Value = requirement;
         return Convert.ToInt32(await query.ExecuteScalarAsync(ct)) == 1;
     }
 
-    private static async Task<SignatureAttachmentDeletionReceipt?> Find(SqlConnection c, SqlTransaction t,
+    private async Task<SignatureAttachmentDeletionReceipt?> Find(SqlConnection c, SqlTransaction t,
         VerificationTarget school, string predicate, string parameterName, SqlDbType type, object value, CancellationToken ct,
         Guid? attachment = null)
     {
-        using var query = Command(c, t, school, $"""
+        using var query = new SqlCommand($"""
             SELECT DeletionId,SubmissionId,AttachmentId,FileSizeBytes,FileSha256,ActorIssuer,ActorSubject,LegacyUserKey,
                 CreatedAtUtc,ContentDeletedAtUtc
             FROM verification.SignatureAttachmentDeletion WITH(UPDLOCK,HOLDLOCK)
             WHERE PeriodId=@period AND SchoolId=@school AND {predicate}
-            """);
-        Put(query, parameterName, type, value, type == SqlDbType.Binary ? 32 : 0);
-        if (attachment is { } id) Put(query, "@attachment", SqlDbType.UniqueIdentifier, id);
+            """, c, t);
+        query.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+        query.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+        query.Parameters.Add(parameterName, type, type == SqlDbType.Binary ? 32 : 0).Value = value;
+        if (attachment is { } id) query.Parameters.Add("@attachment", SqlDbType.UniqueIdentifier).Value = id;
         await using var rows = await query.ExecuteReaderAsync(ct);
         return await rows.ReadAsync(ct) ? new(rows.GetGuid(0), school.Name, rows.GetGuid(1), rows.GetGuid(2),
             rows.GetInt32(3), rows.GetString(4), new(rows.GetString(5), rows.GetGuid(6), rows.GetString(7)),
@@ -331,11 +354,4 @@ public sealed class SqlSignatureAttachmentDeletionRepository : ISignatureAttachm
     private static DateTimeOffset Utc(DateTime value) => new(DateTime.SpecifyKind(value, DateTimeKind.Utc));
     private static async Task<DateTimeOffset> Now(SqlConnection c, SqlTransaction t, CancellationToken ct)
     { using var cmd = new SqlCommand("SELECT SYSUTCDATETIME()", c, t); return Utc((DateTime)(await cmd.ExecuteScalarAsync(ct))!); }
-    private static bool Unavailable(SqlException e) => e.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20);
-    private static SqlCommand Command(SqlConnection c, SqlTransaction t, VerificationTarget school, string sql)
-    { var cmd = new SqlCommand(sql, c, t); Put(cmd, "@period", SqlDbType.VarChar, school.Period, 63); Put(cmd, "@school", SqlDbType.VarChar, school.School!, 63); return cmd; }
-    private static void Identity(SqlCommand cmd, VerificationActor actor)
-    { Put(cmd, "@issuer", SqlDbType.NVarChar, actor.Issuer, -1); Put(cmd, "@subject", SqlDbType.UniqueIdentifier, actor.Subject); Put(cmd, "@user", SqlDbType.NVarChar, actor.LegacyUserKey, -1); }
-    private static void Put(SqlCommand cmd, string name, SqlDbType type, object value, int size = 0)
-        => (size == 0 ? cmd.Parameters.Add(name, type) : cmd.Parameters.Add(name, type, size)).Value = value;
 }

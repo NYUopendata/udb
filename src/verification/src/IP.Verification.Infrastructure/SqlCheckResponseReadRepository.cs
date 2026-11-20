@@ -21,16 +21,23 @@ public sealed class SqlCheckResponseReadRepository(IsolatedSqlDatabase database)
             // Preserve response/Close lock order. Window/completion/applicability are not history visibility rules.
             await SqlReportCheckReadRepository.Stage(connection, transaction, resource.Period, cancellationToken);
             var configs = await SqlReportCheckReadRepository.Configs(connection, transaction, resource.Period, cancellationToken);
-            using (var root = Command(connection, transaction, """
+            using (var root = new SqlCommand("""
                 SELECT Version FROM verification.SchoolVerification WHERE PeriodId=@period AND SchoolId=@school
-                """, resource))
+                """, connection, transaction))
+            {
+                root.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = resource.Period;
+                root.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = resource.School!;
                 if (await root.ExecuteScalarAsync(cancellationToken) is null) return null;
+            }
             string report; long lastRevision;
-            using (var check = Command(connection, transaction, """
+            using (var check = new SqlCommand("""
                 SELECT ReportId,ResponseRevision FROM verification.ReportCheck
                 WHERE PeriodId=@period AND SchoolId=@school AND CheckId=@check
-                """, resource))
+                """, connection, transaction))
             {
+                check.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = resource.Period;
+                check.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = resource.School!;
+                check.Parameters.Add("@check", SqlDbType.VarChar, 63).Value = resource.Check!;
                 await using var reader = await check.ExecuteReaderAsync(cancellationToken);
                 if (!await reader.ReadAsync(cancellationToken)) return null;
                 report = reader.GetString(0); lastRevision = reader.GetInt64(1);
@@ -40,11 +47,14 @@ public sealed class SqlCheckResponseReadRepository(IsolatedSqlDatabase database)
                 ? "AND ResponseRevision<=@upper AND (@after IS NULL OR ResponseRevision<@after)"
                 : "AND ResponseRevision<=@upper AND (@after IS NULL OR ResponseRevision>@after)";
             var order = window.Descending ? "DESC" : "ASC";
-            using var history = Command(connection, transaction, """
+            using var history = new SqlCommand("""
                 SELECT TOP(@limit) ResponseRevision,Comment,DataRevision,ActorIssuer,ActorSubject,LegacyUserKey,RecordedAtUtc
                 FROM verification.CheckResponseHistory
                 WHERE PeriodId=@period AND SchoolId=@school AND CheckId=@check
-                """ + " " + predicate + " ORDER BY ResponseRevision " + order, resource);
+                """ + " " + predicate + " ORDER BY ResponseRevision " + order, connection, transaction);
+            history.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = resource.Period;
+            history.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = resource.School!;
+            history.Parameters.Add("@check", SqlDbType.VarChar, 63).Value = resource.Check!;
             history.Parameters.Add("@limit", SqlDbType.Int).Value = window.Limit;
             if (window.ExactRevision is { } exact) history.Parameters.Add("@exact", SqlDbType.BigInt).Value = exact;
             else
@@ -88,13 +98,5 @@ public sealed class SqlCheckResponseReadRepository(IsolatedSqlDatabase database)
         if (window.AfterRevision is not { } after) return true;
         return window.UpperRevision is { } upper && after > 0 && after <= upper
             && (window.Descending ? after > 1 : after < upper);
-    }
-    private static SqlCommand Command(SqlConnection connection, SqlTransaction transaction, string sql, VerificationResourceName resource)
-    {
-        var command = new SqlCommand(sql, connection, transaction);
-        command.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = resource.Period;
-        command.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = resource.School!;
-        command.Parameters.Add("@check", SqlDbType.VarChar, 63).Value = resource.Check!;
-        return command;
     }
 }

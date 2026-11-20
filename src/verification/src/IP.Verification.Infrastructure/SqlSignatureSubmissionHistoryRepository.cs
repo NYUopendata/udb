@@ -45,17 +45,19 @@ public sealed class SqlSignatureSubmissionHistoryRepository : ISignatureSubmissi
         {
             await using var c = await database.OpenAsync(cancellationToken);
             await using var t = (SqlTransaction)await c.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken);
-            using (var root = Command(c, t, school!,
-                "SELECT HasSubmittedSignature FROM verification.SchoolVerification WITH(HOLDLOCK) WHERE PeriodId=@period AND SchoolId=@school"))
+            using (var root = new SqlCommand("SELECT HasSubmittedSignature FROM verification.SchoolVerification WITH(HOLDLOCK) WHERE PeriodId=@period AND SchoolId=@school", c, t))
             {
+                root.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school!.Period;
+                root.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school!.School!;
                 var value = await root.ExecuteScalarAsync(cancellationToken);
                 if (value is null) return new(SignatureSubmissionHistoryStatus.NotFound);
                 if (value is DBNull) return new(SignatureSubmissionHistoryStatus.DataUnavailable);
             }
             if (upper is null)
             {
-                using var newest = Command(c, t, school!,
-                    "SELECT MAX(SchoolVersion) FROM verification.SignatureSubmission WITH(HOLDLOCK) WHERE PeriodId=@period AND SchoolId=@school");
+                using var newest = new SqlCommand("SELECT MAX(SchoolVersion) FROM verification.SignatureSubmission WITH(HOLDLOCK) WHERE PeriodId=@period AND SchoolId=@school", c, t);
+                newest.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school!.Period;
+                newest.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school!.School!;
                 var value = await newest.ExecuteScalarAsync(cancellationToken);
                 if (value is null or DBNull)
                 {
@@ -64,19 +66,21 @@ public sealed class SqlSignatureSubmissionHistoryRepository : ISignatureSubmissi
                 }
                 upper = (byte[])value;
             }
-            using (var query = Command(c, t, school!, """
+            using (var query = new SqlCommand("""
                 SELECT TOP (@take) SubmissionId,SchoolVersion
                 FROM verification.SignatureSubmission WITH(HOLDLOCK)
                 WHERE PeriodId=@period AND SchoolId=@school AND SchoolVersion<=@upper
                     AND (@after IS NULL OR SchoolVersion>@after
                         OR (SchoolVersion=@after AND SubmissionId>@afterId))
                 ORDER BY SchoolVersion,SubmissionId
-                """))
+                """, c, t))
             {
-                Put(query, "@take", SqlDbType.Int, pageSize + 1);
-                Put(query, "@upper", SqlDbType.Binary, upper, 8);
-                Put(query, "@after", SqlDbType.Binary, (object?)after ?? DBNull.Value, 8);
-                Put(query, "@afterId", SqlDbType.UniqueIdentifier, cursor?.AfterSubmissionId ?? Guid.Empty);
+                query.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school!.Period;
+                query.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school!.School!;
+                query.Parameters.Add("@take", SqlDbType.Int).Value = pageSize + 1;
+                query.Parameters.Add("@upper", SqlDbType.Binary, 8).Value = upper;
+                query.Parameters.Add("@after", SqlDbType.Binary, 8).Value = (object?)after ?? DBNull.Value;
+                query.Parameters.Add("@afterId", SqlDbType.UniqueIdentifier).Value = cursor?.AfterSubmissionId ?? Guid.Empty;
                 await using var reader = await query.ExecuteReaderAsync(cancellationToken);
                 while (await reader.ReadAsync(cancellationToken))
                     page.Add((reader.GetGuid(0), (byte[])reader[1]));
@@ -130,10 +134,11 @@ public sealed class SqlSignatureSubmissionHistoryRepository : ISignatureSubmissi
             await using var c = await database.OpenAsync(cancellationToken);
             await using var t = (SqlTransaction)await c.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken);
             long rootRevision; Guid? currentEvidence; bool? submitted;
-            using (var root = Command(c, t, school,
-                "SELECT RequirementRevision,CurrentSignatureEvidenceId,HasSubmittedSignature FROM verification.SchoolVerification WITH(HOLDLOCK) WHERE PeriodId=@period AND SchoolId=@school"))
-            await using (var r = await root.ExecuteReaderAsync(cancellationToken))
+            using (var root = new SqlCommand("SELECT RequirementRevision,CurrentSignatureEvidenceId,HasSubmittedSignature FROM verification.SchoolVerification WITH(HOLDLOCK) WHERE PeriodId=@period AND SchoolId=@school", c, t))
             {
+                root.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+                root.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+                await using var r = await root.ExecuteReaderAsync(cancellationToken);
                 if (!await r.ReadAsync(cancellationToken)) return new(SignatureSubmissionHistoryStatus.NotFound);
                 rootRevision = r.GetInt64(0);
                 currentEvidence = r.IsDBNull(1) ? null : r.GetGuid(1);
@@ -144,7 +149,7 @@ public sealed class SqlSignatureSubmissionHistoryRepository : ISignatureSubmissi
             Guid attemptId; int format; long revision; string summary; byte[] hash;
             VerificationActor actor; DateTimeOffset created; long observed; long? evidenceRevision;
             string? reference; DateTimeOffset verified; string source;
-            using (var query = Command(c, t, school, """
+            using (var query = new SqlCommand("""
                 SELECT n.AttemptId,n.FormatVersion,n.RequirementRevision,n.SummaryEtag,n.ManifestHash,
                     n.ActorIssuer,n.ActorSubject,n.LegacyUserKey,n.CreatedAtUtc,
                     e.ObservedRequirementRevision,e.SubmittedRequirementRevision,e.SubmissionReference,
@@ -153,9 +158,11 @@ public sealed class SqlSignatureSubmissionHistoryRepository : ISignatureSubmissi
                 LEFT JOIN verification.SchoolSignatureEvidence e ON e.PeriodId=n.PeriodId AND e.SchoolId=n.SchoolId
                     AND e.EvidenceId=n.SubmissionId
                 WHERE n.PeriodId=@period AND n.SchoolId=@school AND n.SubmissionId=@submission
-                """))
+                """, c, t))
             {
-                Put(query, "@submission", SqlDbType.UniqueIdentifier, submissionId);
+                query.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+                query.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+                query.Parameters.Add("@submission", SqlDbType.UniqueIdentifier).Value = submissionId;
                 await using var r = await query.ExecuteReaderAsync(cancellationToken);
                 if (!await r.ReadAsync(cancellationToken)) return new(SignatureSubmissionHistoryStatus.NotFound);
                 if (r.IsDBNull(9) || r.IsDBNull(12) || r.IsDBNull(13))
@@ -184,13 +191,15 @@ public sealed class SqlSignatureSubmissionHistoryRepository : ISignatureSubmissi
 
             var declared = manifest.Value.Attempt.Files.ToDictionary(x => x.Id);
             var deleted = new HashSet<Guid>();
-            using (var query = Command(c, t, school, """
+            using (var query = new SqlCommand("""
                 SELECT AttachmentId,FileSizeBytes,FileSha256
                 FROM verification.SignatureAttachmentDeletion
                 WHERE PeriodId=@period AND SchoolId=@school AND SubmissionId=@submission
-                """))
+                """, c, t))
             {
-                Put(query, "@submission", SqlDbType.UniqueIdentifier, submissionId);
+                query.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+                query.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+                query.Parameters.Add("@submission", SqlDbType.UniqueIdentifier).Value = submissionId;
                 await using var r = await query.ExecuteReaderAsync(cancellationToken);
                 while (await r.ReadAsync(cancellationToken))
                 {
@@ -258,13 +267,4 @@ public sealed class SqlSignatureSubmissionHistoryRepository : ISignatureSubmissi
         return school!;
     }
     private static DateTimeOffset Utc(DateTime value) => new(DateTime.SpecifyKind(value, DateTimeKind.Utc));
-    private static SqlCommand Command(SqlConnection c, SqlTransaction t, VerificationTarget school, string sql)
-    {
-        var command = new SqlCommand(sql, c, t);
-        Put(command, "@period", SqlDbType.VarChar, school.Period, 63);
-        Put(command, "@school", SqlDbType.VarChar, school.School!, 63);
-        return command;
-    }
-    private static void Put(SqlCommand command, string name, SqlDbType type, object value, int size = 0)
-        => (size == 0 ? command.Parameters.Add(name, type) : command.Parameters.Add(name, type, size)).Value = value;
 }

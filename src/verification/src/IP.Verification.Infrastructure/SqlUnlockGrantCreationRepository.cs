@@ -22,7 +22,8 @@ public sealed class SqlUnlockGrantCreationRepository(IsolatedSqlDatabase databas
             return await Replay(c, null, actor, request, await Now(c, null, cancellationToken), cancellationToken);
         }
         catch (SqlException) when (cancellationToken.IsCancellationRequested) { throw new OperationCanceledException(cancellationToken); }
-        catch (SqlException error) when (Unavailable(error)) { throw new VerificationPersistenceUnavailableException(); }
+        catch (SqlException error) when (error.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20))
+        { throw new VerificationPersistenceUnavailableException(); }
     }
 
     public async Task<UnlockGrantWriteResult> CreateAsync(VerificationActor actor, CreateUnlockGrant request,
@@ -53,12 +54,14 @@ public sealed class SqlUnlockGrantCreationRepository(IsolatedSqlDatabase databas
             if (now >= snapshot.FirstStage.CloseTime) return new(UnlockGrantStatus.PeriodClosed);
             var revision = snapshot.Facts.RequirementRevision;
             Guid? currentEvidence; bool? submitted; byte[] before;
-            using (var root = Command(c, t, school, """
+            using (var root = new SqlCommand("""
                 SELECT CurrentSignatureEvidenceId,HasSubmittedSignature,Version
                 FROM verification.SchoolVerification WHERE PeriodId=@period AND SchoolId=@school
-                """))
-            await using (var reader = await root.ExecuteReaderAsync(cancellationToken))
+                """, c, t))
             {
+                root.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+                root.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+                await using var reader = await root.ExecuteReaderAsync(cancellationToken);
                 if (!await reader.ReadAsync(cancellationToken)) return new(UnlockGrantStatus.NotFound);
                 currentEvidence = reader.IsDBNull(0) ? null : reader.GetGuid(0);
                 submitted = reader.IsDBNull(1) ? null : reader.GetBoolean(1);
@@ -66,15 +69,17 @@ public sealed class SqlUnlockGrantCreationRepository(IsolatedSqlDatabase databas
             }
             if (submitted is null) return new(UnlockGrantStatus.DataUnavailable);
             if (submitted is false || currentEvidence is null) return new(UnlockGrantStatus.NotSigned);
-            using (var proof = Command(c, t, school, """
+            using (var proof = new SqlCommand("""
                 SELECT COUNT(*) FROM verification.SchoolSignatureEvidence e
                 JOIN verification.SignatureSubmission n ON n.PeriodId=e.PeriodId AND n.SchoolId=e.SchoolId AND n.SubmissionId=e.EvidenceId
                 WHERE e.PeriodId=@period AND e.SchoolId=@school AND e.EvidenceId=@evidence
                   AND e.ObservedRequirementRevision=@revision AND e.SubmittedRequirementRevision=@revision
-                """))
+                """, c, t))
             {
-                Put(proof, "@evidence", SqlDbType.UniqueIdentifier, currentEvidence.Value);
-                Put(proof, "@revision", SqlDbType.BigInt, revision);
+                proof.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+                proof.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+                proof.Parameters.Add("@evidence", SqlDbType.UniqueIdentifier).Value = currentEvidence.Value;
+                proof.Parameters.Add("@revision", SqlDbType.BigInt).Value = revision;
                 if ((int)(await proof.ExecuteScalarAsync(cancellationToken))! != 1) return new(UnlockGrantStatus.NotSigned);
             }
             if (request.Scope == "REPORT_CHECK" && !await CurrentCheck(c, t, school, request.ReportCheck!, cancellationToken))
@@ -84,85 +89,105 @@ public sealed class SqlUnlockGrantCreationRepository(IsolatedSqlDatabase databas
             var grantId = Guid.NewGuid(); var evidenceId = Guid.NewGuid();
             var source = "native-unlock-v1:" + grantId.ToString("N");
             var grantName = school.Name + "/unlockGrants/" + grantId.ToString("N");
-            using (var grant = Command(c, t, school, """
+            using (var grant = new SqlCommand("""
                 INSERT verification.UnlockGrant(PeriodId,SchoolId,GrantId,Stage,Scope,CheckId,Reason,
                     CreatedRequirementRevision,ActorIssuer,ActorSubject,LegacyUserKey,CreatedAtUtc)
                 VALUES(@period,@school,@grant,'first',@scope,@check,@reason,@revision,@issuer,@subject,@user,@now);
                 SELECT Version FROM verification.UnlockGrant WHERE PeriodId=@period AND SchoolId=@school AND GrantId=@grant;
-                """))
+                """, c, t))
             {
-                Put(grant, "@grant", SqlDbType.UniqueIdentifier, grantId); Put(grant, "@scope", SqlDbType.VarChar, request.Scope, 16);
-                Put(grant, "@check", SqlDbType.VarChar, request.ReportCheck is null ? DBNull.Value : CheckId(request.ReportCheck), 63);
-                Put(grant, "@reason", SqlDbType.NVarChar, request.Reason, -1); Put(grant, "@revision", SqlDbType.BigInt, revision);
-                Identity(grant, actor); Put(grant, "@now", SqlDbType.DateTime2, now.UtcDateTime);
+                grant.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+                grant.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+                grant.Parameters.Add("@grant", SqlDbType.UniqueIdentifier).Value = grantId;
+                grant.Parameters.Add("@scope", SqlDbType.VarChar, 16).Value = request.Scope;
+                grant.Parameters.Add("@check", SqlDbType.VarChar, 63).Value = request.ReportCheck is null ? DBNull.Value : CheckId(request.ReportCheck);
+                grant.Parameters.Add("@reason", SqlDbType.NVarChar, -1).Value = request.Reason;
+                grant.Parameters.Add("@revision", SqlDbType.BigInt).Value = revision;
+                grant.Parameters.Add("@issuer", SqlDbType.NVarChar, -1).Value = actor.Issuer;
+                grant.Parameters.Add("@subject", SqlDbType.UniqueIdentifier).Value = actor.Subject;
+                grant.Parameters.Add("@user", SqlDbType.NVarChar, -1).Value = actor.LegacyUserKey;
+                grant.Parameters.Add("@now", SqlDbType.DateTime2).Value = now.UtcDateTime;
                 _ = (byte[])(await grant.ExecuteScalarAsync(cancellationToken))!;
             }
-            using (var evidence = Command(c, t, school, """
+            using (var evidence = new SqlCommand("""
                 INSERT verification.SchoolSignatureEvidence(PeriodId,SchoolId,EvidenceId,ObservedRequirementRevision,
                     SubmittedRequirementRevision,SubmissionReference,VerifiedAtUtc,SourceRevision)
                 VALUES(@period,@school,@evidence,@revision,NULL,NULL,@now,@source)
-                """))
+                """, c, t))
             {
-                Put(evidence, "@evidence", SqlDbType.UniqueIdentifier, evidenceId);
-                Put(evidence, "@revision", SqlDbType.BigInt, checked(revision + 1));
-                Put(evidence, "@now", SqlDbType.DateTime2, now.UtcDateTime);
-                Put(evidence, "@source", SqlDbType.NVarChar, source, -1);
+                evidence.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+                evidence.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+                evidence.Parameters.Add("@evidence", SqlDbType.UniqueIdentifier).Value = evidenceId;
+                evidence.Parameters.Add("@revision", SqlDbType.BigInt).Value = checked(revision + 1);
+                evidence.Parameters.Add("@now", SqlDbType.DateTime2).Value = now.UtcDateTime;
+                evidence.Parameters.Add("@source", SqlDbType.NVarChar, -1).Value = source;
                 await evidence.ExecuteNonQueryAsync(cancellationToken);
             }
             byte[] after;
-            using (var update = Command(c, t, school, """
+            using (var update = new SqlCommand("""
                 UPDATE verification.SchoolVerification
                 SET RequirementRevision=@next,CurrentSignatureEvidenceId=@evidence
                 OUTPUT INSERTED.Version
                 WHERE PeriodId=@period AND SchoolId=@school AND Version=@before
                   AND RequirementRevision=@previous AND HasSubmittedSignature=1
                   AND CurrentSignatureEvidenceId=@oldEvidence
-                """))
+                """, c, t))
             {
-                Put(update, "@next", SqlDbType.BigInt, checked(revision + 1));
-                Put(update, "@previous", SqlDbType.BigInt, revision);
-                Put(update, "@evidence", SqlDbType.UniqueIdentifier, evidenceId);
-                Put(update, "@oldEvidence", SqlDbType.UniqueIdentifier, currentEvidence.Value);
-                Put(update, "@before", SqlDbType.Binary, before, 8);
+                update.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+                update.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+                update.Parameters.Add("@next", SqlDbType.BigInt).Value = checked(revision + 1);
+                update.Parameters.Add("@previous", SqlDbType.BigInt).Value = revision;
+                update.Parameters.Add("@evidence", SqlDbType.UniqueIdentifier).Value = evidenceId;
+                update.Parameters.Add("@oldEvidence", SqlDbType.UniqueIdentifier).Value = currentEvidence.Value;
+                update.Parameters.Add("@before", SqlDbType.Binary, 8).Value = before;
                 after = await update.ExecuteScalarAsync(cancellationToken) as byte[]
                     ?? throw new InvalidOperationException("School changed during unlock.");
             }
             byte[] grantVersion;
-            using (var version = Command(c, t, school, "SELECT Version FROM verification.UnlockGrant WHERE PeriodId=@period AND SchoolId=@school AND GrantId=@grant"))
+            using (var version = new SqlCommand("SELECT Version FROM verification.UnlockGrant WHERE PeriodId=@period AND SchoolId=@school AND GrantId=@grant", c, t))
             {
-                Put(version, "@grant", SqlDbType.UniqueIdentifier, grantId);
+                version.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+                version.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+                version.Parameters.Add("@grant", SqlDbType.UniqueIdentifier).Value = grantId;
                 grantVersion = (byte[])(await version.ExecuteScalarAsync(cancellationToken))!;
             }
             var response = new UnlockGrantSnapshot(grantName, request.Scope, request.ReportCheck, request.Reason,
                 UnlockGrantRepresentationVersion.Compute(SqlReportConfigRepository.ETag(grantVersion),
                     snapshot.FirstStage.ETag, "ACTIVE"), now, snapshot.FirstStage.CloseTime, actor);
-            using (var audit = Command(c, t, school, """
+            using (var audit = new SqlCommand("""
                 INSERT verification.AuditEvent(AuditId,ActorIssuer,ActorSubject,LegacyUserKey,Operation,ResourceName,
                     BeforeVersion,AfterVersion,Reason,RequestId,OccurredAtUtc)
                 VALUES(@audit,@issuer,@subject,@user,'CreateUnlockGrant',@name,@before,@after,@reason,@trace,@now)
-                """))
+                """, c, t))
             {
-                Put(audit, "@audit", SqlDbType.UniqueIdentifier, Guid.NewGuid()); Identity(audit, actor);
-                Put(audit, "@name", SqlDbType.VarChar, grantName, 256); Put(audit, "@before", SqlDbType.Binary, before, 8);
-                Put(audit, "@after", SqlDbType.Binary, after, 8); Put(audit, "@reason", SqlDbType.NVarChar, request.Reason, -1);
-                Put(audit, "@trace", SqlDbType.UniqueIdentifier, request.RequestId ?? Guid.NewGuid());
-                Put(audit, "@now", SqlDbType.DateTime2, now.UtcDateTime);
+                audit.Parameters.Add("@audit", SqlDbType.UniqueIdentifier).Value = Guid.NewGuid();
+                audit.Parameters.Add("@issuer", SqlDbType.NVarChar, -1).Value = actor.Issuer;
+                audit.Parameters.Add("@subject", SqlDbType.UniqueIdentifier).Value = actor.Subject;
+                audit.Parameters.Add("@user", SqlDbType.NVarChar, -1).Value = actor.LegacyUserKey;
+                audit.Parameters.Add("@name", SqlDbType.VarChar, 256).Value = grantName;
+                audit.Parameters.Add("@before", SqlDbType.Binary, 8).Value = before;
+                audit.Parameters.Add("@after", SqlDbType.Binary, 8).Value = after;
+                audit.Parameters.Add("@reason", SqlDbType.NVarChar, -1).Value = request.Reason;
+                audit.Parameters.Add("@trace", SqlDbType.UniqueIdentifier).Value = request.RequestId ?? Guid.NewGuid();
+                audit.Parameters.Add("@now", SqlDbType.DateTime2).Value = now.UtcDateTime;
                 await audit.ExecuteNonQueryAsync(cancellationToken);
             }
             if (request.RequestId is Guid requestId)
             {
-                using var receipt = Command(c, t, school, """
+                using var receipt = new SqlCommand("""
                     INSERT verification.IdempotencyRecord(KeyHash,ActorIssuer,ActorSubject,Operation,ResourceName,
                         RequestId,PayloadHash,ResponseJson,CreatedAtUtc,ExpiresAtUtc)
                     VALUES(@key,@issuer,@subject,'CreateUnlockGrant',@name,@request,@payload,@response,@now,@expires)
-                    """);
-                Put(receipt, "@key", SqlDbType.Binary, Key(actor, request), 32); Identity(receipt, actor);
-                Put(receipt, "@name", SqlDbType.VarChar, request.SchoolName, 256);
-                Put(receipt, "@request", SqlDbType.UniqueIdentifier, requestId);
-                Put(receipt, "@payload", SqlDbType.Binary, Payload(request), 32);
-                Put(receipt, "@response", SqlDbType.NVarChar, JsonSerializer.Serialize(response), -1);
-                Put(receipt, "@now", SqlDbType.DateTime2, now.UtcDateTime);
-                Put(receipt, "@expires", SqlDbType.DateTime2, now.Add(retention).UtcDateTime);
+                    """, c, t);
+                receipt.Parameters.Add("@key", SqlDbType.Binary, 32).Value = Key(actor, request);
+                receipt.Parameters.Add("@issuer", SqlDbType.NVarChar, -1).Value = actor.Issuer;
+                receipt.Parameters.Add("@subject", SqlDbType.UniqueIdentifier).Value = actor.Subject;
+                receipt.Parameters.Add("@name", SqlDbType.VarChar, 256).Value = request.SchoolName;
+                receipt.Parameters.Add("@request", SqlDbType.UniqueIdentifier).Value = requestId;
+                receipt.Parameters.Add("@payload", SqlDbType.Binary, 32).Value = Payload(request);
+                receipt.Parameters.Add("@response", SqlDbType.NVarChar, -1).Value = JsonSerializer.Serialize(response);
+                receipt.Parameters.Add("@now", SqlDbType.DateTime2).Value = now.UtcDateTime;
+                receipt.Parameters.Add("@expires", SqlDbType.DateTime2).Value = now.Add(retention).UtcDateTime;
                 await receipt.ExecuteNonQueryAsync(cancellationToken);
             }
             denied = await Access(actor, school, cancellationToken);
@@ -173,21 +198,24 @@ public sealed class SqlUnlockGrantCreationRepository(IsolatedSqlDatabase databas
             return new(UnlockGrantStatus.Committed, response);
         }
         catch (SqlException) when (cancellationToken.IsCancellationRequested) { throw new OperationCanceledException(cancellationToken); }
-        catch (SqlException error) when (Unavailable(error)) { throw new VerificationPersistenceUnavailableException(); }
+        catch (SqlException error) when (error.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20))
+        { throw new VerificationPersistenceUnavailableException(); }
     }
 
-    private static async Task<bool> CurrentCheck(SqlConnection c, SqlTransaction t, VerificationResourceName school,
+    private async Task<bool> CurrentCheck(SqlConnection c, SqlTransaction t, VerificationResourceName school,
         string reportCheck, CancellationToken ct)
     {
-        using var query = Command(c, t, school, """
+        using var query = new SqlCommand("""
             SELECT COUNT(*) FROM verification.SchoolVerification s
             JOIN verification.SchoolApplicabilityMember m ON m.PeriodId=s.PeriodId AND m.SchoolId=s.SchoolId
                 AND m.ApplicabilityRevision=s.CurrentApplicabilityRevision
             JOIN verification.ReportCheck r ON r.PeriodId=m.PeriodId AND r.SchoolId=m.SchoolId AND r.CheckId=m.CheckId
             JOIN verification.ReportConfig f ON f.PeriodId=r.PeriodId AND f.ReportId=r.ReportId AND f.Stage='first'
             WHERE s.PeriodId=@period AND s.SchoolId=@school AND m.CheckId=@check
-            """);
-        Put(query, "@check", SqlDbType.VarChar, CheckId(reportCheck), 63);
+            """, c, t);
+        query.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+        query.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+        query.Parameters.Add("@check", SqlDbType.VarChar, 63).Value = CheckId(reportCheck);
         return (int)(await query.ExecuteScalarAsync(ct))! == 1;
     }
 
@@ -199,7 +227,7 @@ public sealed class SqlUnlockGrantCreationRepository(IsolatedSqlDatabase databas
             ? UnlockGrantStatus.AccessUnavailable : UnlockGrantStatus.Denied;
     }
 
-    private static async Task<UnlockGrantWriteResult?> Replay(SqlConnection c, SqlTransaction? t,
+    private async Task<UnlockGrantWriteResult?> Replay(SqlConnection c, SqlTransaction? t,
         VerificationActor actor, CreateUnlockGrant request, DateTimeOffset now, CancellationToken ct)
     {
         if (request.RequestId is null) return null;
@@ -207,7 +235,7 @@ public sealed class SqlUnlockGrantCreationRepository(IsolatedSqlDatabase databas
             SELECT ActorIssuer,ActorSubject,Operation,ResourceName,RequestId,PayloadHash,ResponseJson,ExpiresAtUtc
             FROM verification.IdempotencyRecord WITH(UPDLOCK,HOLDLOCK) WHERE KeyHash=@key
             """, c, t);
-        Put(query, "@key", SqlDbType.Binary, Key(actor, request), 32);
+        query.Parameters.Add("@key", SqlDbType.Binary, 32).Value = Key(actor, request);
         await using var reader = await query.ExecuteReaderAsync(ct);
         if (!await reader.ReadAsync(ct)) return null;
         if (reader.GetString(0) != actor.Issuer || reader.GetGuid(1) != actor.Subject || reader.GetString(2) != "CreateUnlockGrant"
@@ -220,12 +248,12 @@ public sealed class SqlUnlockGrantCreationRepository(IsolatedSqlDatabase databas
             ?? throw new InvalidOperationException("Unlock replay receipt is invalid."));
     }
 
-    private static async Task RemoveExpired(SqlConnection c, SqlTransaction t, VerificationActor actor,
+    private async Task RemoveExpired(SqlConnection c, SqlTransaction t, VerificationActor actor,
         CreateUnlockGrant request, DateTimeOffset now, CancellationToken ct)
     {
         using var remove = new SqlCommand("DELETE verification.IdempotencyRecord WHERE KeyHash=@key AND ExpiresAtUtc<=@now", c, t);
-        Put(remove, "@key", SqlDbType.Binary, Key(actor, request), 32);
-        Put(remove, "@now", SqlDbType.DateTime2, now.UtcDateTime);
+        remove.Parameters.Add("@key", SqlDbType.Binary, 32).Value = Key(actor, request);
+        remove.Parameters.Add("@now", SqlDbType.DateTime2).Value = now.UtcDateTime;
         await remove.ExecuteNonQueryAsync(ct);
     }
 
@@ -238,14 +266,4 @@ public sealed class SqlUnlockGrantCreationRepository(IsolatedSqlDatabase databas
     private static DateTimeOffset Utc(DateTime value) => new(DateTime.SpecifyKind(value, DateTimeKind.Utc));
     private static async Task<DateTimeOffset> Now(SqlConnection c, SqlTransaction? t, CancellationToken ct)
     { using var clock = new SqlCommand("SELECT SYSUTCDATETIME()", c, t); return Utc((DateTime)(await clock.ExecuteScalarAsync(ct))!); }
-    private static SqlCommand Command(SqlConnection c, SqlTransaction t, VerificationResourceName school, string sql)
-    { var command = new SqlCommand(sql, c, t); Put(command, "@period", SqlDbType.VarChar, school.Period, 63);
-        Put(command, "@school", SqlDbType.VarChar, school.School!, 63); return command; }
-    private static void Identity(SqlCommand cmd, VerificationActor actor)
-    { Put(cmd, "@issuer", SqlDbType.NVarChar, actor.Issuer, -1); Put(cmd, "@subject", SqlDbType.UniqueIdentifier, actor.Subject);
-        Put(cmd, "@user", SqlDbType.NVarChar, actor.LegacyUserKey, -1); }
-    private static void Put(SqlCommand cmd, string name, SqlDbType type, object value, int size = 0)
-        => (size == 0 ? cmd.Parameters.Add(name, type) : cmd.Parameters.Add(name, type, size)).Value = value;
-    private static bool Unavailable(SqlException error)
-        => error.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20);
 }

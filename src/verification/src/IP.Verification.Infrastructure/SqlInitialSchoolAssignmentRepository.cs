@@ -26,21 +26,25 @@ public sealed class SqlInitialSchoolAssignmentRepository : IInitialSchoolAssignm
     {
         cancellationToken.ThrowIfCancellationRequested(); Validate(actor, request);
         if (request.RequestId is null) return null;
-        return await SqlBoundary(async () =>
+        try
         {
             await using var c = await database.OpenAsync(cancellationToken);
             return await ReadReceipt(c, null, actor, request, cancellationToken);
-        }, cancellationToken);
+        }
+        catch (SqlException) when (cancellationToken.IsCancellationRequested)
+        { throw new OperationCanceledException(cancellationToken); }
+        catch (SqlException error) when (error.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20))
+        { throw new VerificationPersistenceUnavailableException(); }
     }
 
-    public Task<InitialSchoolAssignmentResult> CreateAsync(VerificationActor actor,
+    public async Task<InitialSchoolAssignmentResult> CreateAsync(VerificationActor actor,
         InitialSchoolAssignmentWrite write, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested(); ArgumentNullException.ThrowIfNull(write);
         var parent = Validate(actor, write.Request);
         var plan = InitialSchoolAssignmentValidation.CopyValidated(write.Plan, parent.Name);
         if (plan is null || write.MaximumSourceAge <= TimeSpan.Zero) throw new ArgumentException("A complete initial assignment plan and explicit source age are required.");
-        return SqlBoundary(async () =>
+        try
         {
             await using var c = await database.OpenAsync(cancellationToken);
             await using var t = (SqlTransaction)await c.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken);
@@ -64,12 +68,13 @@ public sealed class SqlInitialSchoolAssignmentRepository : IInitialSchoolAssignm
             }
             // The First-stage key/range serializes initialization and matches response/Close lock order.
             DateTimeOffset? close = null; string? stageETag = null;
-            using (var stage = Command(c, t, parent.Period, """
+            using (var stage = new SqlCommand("""
                 SET XACT_ABORT ON;
                 SELECT CloseTimeUtc,Version FROM verification.VerificationStage WITH(XLOCK,HOLDLOCK)
                 WHERE PeriodId=@period AND Stage='first'
-                """))
+                """, c, t))
             {
+                stage.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = parent.Period;
                 await using var r = await stage.ExecuteReaderAsync(cancellationToken);
                 if (await r.ReadAsync(cancellationToken)) { close = Utc(r.GetDateTime(0)); stageETag = ETag((byte[])r[1]); }
             }
@@ -87,13 +92,18 @@ public sealed class SqlInitialSchoolAssignmentRepository : IInitialSchoolAssignm
             var condition = TimeCondition(now, close.Value, plan, write.MaximumSourceAge);
             if (condition is not null) return new(condition.Value);
             var expires = now.Add(retention);
-            var schoolsJson = JsonSerializer.Serialize(plan.Schools.Select(s => new
+            var schools = new List<SchoolPayload>();
+            foreach (var school in plan.Schools)
             {
-                SchoolId = s.Name[(s.Name.LastIndexOf('/') + 1)..], s.StatisticalCode, s.ExpectedReportCount,
-                Reports = s.Reports.Select(r => new { r.ReportId, r.DataRevision })
-            }));
+                var reports = new List<ReportPayload>();
+                foreach (var report in school.Reports)
+                    reports.Add(new(report.ReportId, report.DataRevision));
+                schools.Add(new(school.Name[(school.Name.LastIndexOf('/') + 1)..],
+                    school.StatisticalCode, school.ExpectedReportCount, reports));
+            }
+            var schoolsJson = JsonSerializer.Serialize(schools);
             byte[] version;
-            using (var insert = Command(c, t, parent.Period, """
+            using (var insert = new SqlCommand("""
                 INSERT verification.SchoolVerification(PeriodId,SchoolId,RequirementRevision,HasSubmittedSignature)
                     SELECT @period,SchoolId,1,0 FROM OPENJSON(@schools) WITH(SchoolId varchar(63));
                 INSERT verification.ReportCheck(PeriodId,SchoolId,CheckId,ReportId,DataRevision,ResponseRevision,State)
@@ -112,12 +122,13 @@ public sealed class SqlInitialSchoolAssignmentRepository : IInitialSchoolAssignm
                 INSERT verification.PeriodSchoolRosterMember(PeriodId,RosterRevision,SchoolId,StatisticalCode)
                     SELECT @period,1,SchoolId,StatisticalCode FROM OPENJSON(@schools) WITH(SchoolId varchar(63),StatisticalCode nvarchar(max));
                 UPDATE verification.PeriodSchoolRoster SET CurrentRosterRevision=1 OUTPUT INSERTED.Version WHERE PeriodId=@period;
-                """))
+                """, c, t))
             {
-                Put(insert, "@schools", SqlDbType.NVarChar, schoolsJson, -1);
-                Put(insert, "@source", SqlDbType.NVarChar, plan.SourceRevision, -1);
-                Put(insert, "@count", SqlDbType.Int, plan.ExpectedSchoolCount);
-                Put(insert, "@now", SqlDbType.DateTime2, now.UtcDateTime);
+                insert.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = parent.Period;
+                insert.Parameters.Add("@schools", SqlDbType.NVarChar, -1).Value = schoolsJson;
+                insert.Parameters.Add("@source", SqlDbType.NVarChar, -1).Value = plan.SourceRevision;
+                insert.Parameters.Add("@count", SqlDbType.Int).Value = plan.ExpectedSchoolCount;
+                insert.Parameters.Add("@now", SqlDbType.DateTime2).Value = now.UtcDateTime;
                 version = (byte[])(await insert.ExecuteScalarAsync(cancellationToken))!;
             }
             var summary = new InitializedSchoolAssignments(parent.Name, 1, plan.ExpectedSchoolCount,
@@ -130,29 +141,38 @@ public sealed class SqlInitialSchoolAssignmentRepository : IInitialSchoolAssignm
             if (condition is not null) return new(condition.Value); // Dispose rolls back every row, including receipt/audit.
             await t.CommitAsync(cancellationToken);
             return new(InitialSchoolAssignmentStatus.Committed, summary);
-        }, cancellationToken);
+        }
+        catch (SqlException) when (cancellationToken.IsCancellationRequested)
+        { throw new OperationCanceledException(cancellationToken); }
+        catch (SqlException error) when (error.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20))
+        { throw new VerificationPersistenceUnavailableException(); }
     }
 
+    private sealed record InitializationPayload(string Parent);
+    private sealed record ReportPayload(string ReportId, string DataRevision);
+    private sealed record SchoolPayload(string SchoolId, string StatisticalCode, int ExpectedReportCount, IReadOnlyList<ReportPayload> Reports);
     private sealed record Configuration(string ReportId, string State, string ETag);
-    private static async Task<Dictionary<string, Configuration>> Configurations(SqlConnection c, SqlTransaction t, string period, CancellationToken ct)
+    private async Task<Dictionary<string, Configuration>> Configurations(SqlConnection c, SqlTransaction t, string period, CancellationToken ct)
     {
-        using var cmd = Command(c, t, period, "SELECT ConfigId,ReportId,State,Version FROM verification.ReportConfig WITH(HOLDLOCK) WHERE PeriodId=@period AND Stage='first' ORDER BY ConfigId");
+        using var cmd = new SqlCommand("SELECT ConfigId,ReportId,State,Version FROM verification.ReportConfig WITH(HOLDLOCK) WHERE PeriodId=@period AND Stage='first' ORDER BY ConfigId", c, t);
+        cmd.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = period;
         var result = new Dictionary<string, Configuration>(StringComparer.Ordinal);
         await using var r = await cmd.ExecuteReaderAsync(ct);
         while (await r.ReadAsync(ct)) result.Add("verificationPeriods/" + period + "/reportConfigs/" + r.GetString(0), new(r.GetString(1), r.GetString(2), ETag((byte[])r[3])));
         return result;
     }
-    private static async Task<bool> HasExistingFacts(SqlConnection c, SqlTransaction t, VerificationResourceName parent, CancellationToken ct)
+    private async Task<bool> HasExistingFacts(SqlConnection c, SqlTransaction t, VerificationResourceName parent, CancellationToken ct)
     {
         // Child/history FKs require these roots. Independent audit/receipt facts also prohibit reinitialization.
-        using var cmd = Command(c, t, parent.Period, """
+        using var cmd = new SqlCommand("""
             SELECT CASE WHEN EXISTS(SELECT 1 FROM verification.PeriodSchoolRoster WITH(UPDLOCK,HOLDLOCK) WHERE PeriodId=@period)
                 OR EXISTS(SELECT 1 FROM verification.SchoolVerification WITH(UPDLOCK,HOLDLOCK) WHERE PeriodId=@period)
                 OR EXISTS(SELECT 1 FROM verification.AuditEvent WHERE (ResourceName=@parent AND Operation='InitializeSchoolAssignments') OR ResourceName LIKE @prefix)
                 OR EXISTS(SELECT 1 FROM verification.IdempotencyRecord WHERE ResourceName=@parent AND Operation='InitializeSchoolAssignments')
                 THEN 1 ELSE 0 END
-            """);
-        Put(cmd, "@parent", SqlDbType.VarChar, parent.Name, 256); Put(cmd, "@prefix", SqlDbType.VarChar, parent.Name + "/schoolVerifications/%", 256);
+            """, c, t);
+        cmd.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = parent.Period;
+        cmd.Parameters.Add("@parent", SqlDbType.VarChar, 256).Value = parent.Name; cmd.Parameters.Add("@prefix", SqlDbType.VarChar, 256).Value = parent.Name + "/schoolVerifications/%";
         return (int)(await cmd.ExecuteScalarAsync(ct))! == 1;
     }
     private static InitialSchoolAssignmentStatus? TimeCondition(DateTimeOffset now, DateTimeOffset close,
@@ -167,31 +187,37 @@ public sealed class SqlInitialSchoolAssignmentRepository : IInitialSchoolAssignm
         using var cmd = new SqlCommand("SELECT SYSUTCDATETIME()", c, t);
         return Utc((DateTime)(await cmd.ExecuteScalarAsync(ct))!);
     }
-    private static async Task Audit(SqlConnection c, SqlTransaction t, VerificationActor actor, InitializeSchoolAssignments request,
+    private async Task Audit(SqlConnection c, SqlTransaction t, VerificationActor actor, InitializeSchoolAssignments request,
         InitialSchoolAssignmentPlan plan, byte[] version, DateTimeOffset now, CancellationToken ct)
     {
         using var cmd = new SqlCommand("""
             INSERT verification.AuditEvent(AuditId,ActorIssuer,ActorSubject,LegacyUserKey,Operation,ResourceName,BeforeVersion,AfterVersion,Reason,RequestId,OccurredAtUtc)
             VALUES(@id,@issuer,@subject,@user,'InitializeSchoolAssignments',@parent,NULL,@version,@reason,@request,@now)
             """, c, t);
-        Identity(cmd, actor, request); Put(cmd, "@id", SqlDbType.UniqueIdentifier, Guid.NewGuid());
-        Put(cmd, "@user", SqlDbType.NVarChar, actor.LegacyUserKey, -1); Put(cmd, "@version", SqlDbType.Binary, version, 8);
-        Put(cmd, "@reason", SqlDbType.NVarChar, JsonSerializer.Serialize(new { plan.SourceRevision, plan.ObservedAt, plan.FirstStageETag, plan.ExpectedSchoolCount }), -1);
-        Put(cmd, "@now", SqlDbType.DateTime2, now.UtcDateTime); await cmd.ExecuteNonQueryAsync(ct);
+        cmd.Parameters.Add("@issuer", SqlDbType.NVarChar, -1).Value = actor.Issuer;
+        cmd.Parameters.Add("@subject", SqlDbType.UniqueIdentifier).Value = actor.Subject;
+        cmd.Parameters.Add("@parent", SqlDbType.VarChar, 256).Value = request.Parent;
+        cmd.Parameters.Add("@request", SqlDbType.UniqueIdentifier).Value = request.RequestId ?? Guid.NewGuid(); cmd.Parameters.Add("@id", SqlDbType.UniqueIdentifier).Value = Guid.NewGuid();
+        cmd.Parameters.Add("@user", SqlDbType.NVarChar, -1).Value = actor.LegacyUserKey; cmd.Parameters.Add("@version", SqlDbType.Binary, 8).Value = version;
+        cmd.Parameters.Add("@reason", SqlDbType.NVarChar, -1).Value = JsonSerializer.Serialize(new { plan.SourceRevision, plan.ObservedAt, plan.FirstStageETag, plan.ExpectedSchoolCount });
+        cmd.Parameters.Add("@now", SqlDbType.DateTime2).Value = now.UtcDateTime; await cmd.ExecuteNonQueryAsync(ct);
     }
-    private static async Task Receipt(SqlConnection c, SqlTransaction t, VerificationActor actor, InitializeSchoolAssignments request,
+    private async Task Receipt(SqlConnection c, SqlTransaction t, VerificationActor actor, InitializeSchoolAssignments request,
         InitializedSchoolAssignments summary, DateTimeOffset now, DateTimeOffset expires, CancellationToken ct)
     {
         using var cmd = new SqlCommand("""
             INSERT verification.IdempotencyRecord(KeyHash,ActorIssuer,ActorSubject,Operation,ResourceName,RequestId,PayloadHash,ResponseJson,CreatedAtUtc,ExpiresAtUtc)
             VALUES(@key,@issuer,@subject,'InitializeSchoolAssignments',@parent,@request,@payload,@response,@now,@expires)
             """, c, t);
-        Identity(cmd, actor, request); Put(cmd, "@key", SqlDbType.Binary, Key(actor, request), 32);
-        Put(cmd, "@payload", SqlDbType.Binary, Payload(request), 32); Put(cmd, "@response", SqlDbType.NVarChar, JsonSerializer.Serialize(summary), -1);
-        Put(cmd, "@now", SqlDbType.DateTime2, now.UtcDateTime); Put(cmd, "@expires", SqlDbType.DateTime2, expires.UtcDateTime);
+        cmd.Parameters.Add("@issuer", SqlDbType.NVarChar, -1).Value = actor.Issuer;
+        cmd.Parameters.Add("@subject", SqlDbType.UniqueIdentifier).Value = actor.Subject;
+        cmd.Parameters.Add("@parent", SqlDbType.VarChar, 256).Value = request.Parent;
+        cmd.Parameters.Add("@request", SqlDbType.UniqueIdentifier).Value = request.RequestId ?? Guid.NewGuid(); cmd.Parameters.Add("@key", SqlDbType.Binary, 32).Value = Key(actor, request);
+        cmd.Parameters.Add("@payload", SqlDbType.Binary, 32).Value = Payload(request); cmd.Parameters.Add("@response", SqlDbType.NVarChar, -1).Value = JsonSerializer.Serialize(summary);
+        cmd.Parameters.Add("@now", SqlDbType.DateTime2).Value = now.UtcDateTime; cmd.Parameters.Add("@expires", SqlDbType.DateTime2).Value = expires.UtcDateTime;
         await cmd.ExecuteNonQueryAsync(ct);
     }
-    private static async Task<InitialSchoolAssignmentResult?> ReadReceipt(SqlConnection c, SqlTransaction? t,
+    private async Task<InitialSchoolAssignmentResult?> ReadReceipt(SqlConnection c, SqlTransaction? t,
         VerificationActor actor, InitializeSchoolAssignments request, CancellationToken ct)
     {
         if (request.RequestId is null) return null;
@@ -199,7 +225,7 @@ public sealed class SqlInitialSchoolAssignmentRepository : IInitialSchoolAssignm
         var sql = t is null
             ? "SELECT ActorIssuer,ActorSubject,Operation,ResourceName,RequestId,PayloadHash,ResponseJson FROM verification.IdempotencyRecord WHERE KeyHash=@key AND ExpiresAtUtc>SYSUTCDATETIME()"
             : "SELECT ActorIssuer,ActorSubject,Operation,ResourceName,RequestId,PayloadHash,ResponseJson FROM verification.IdempotencyRecord WITH(UPDLOCK,HOLDLOCK) WHERE KeyHash=@key AND ExpiresAtUtc>SYSUTCDATETIME()";
-        using var cmd = new SqlCommand(sql, c, t); Put(cmd, "@key", SqlDbType.Binary, Key(actor, request), 32);
+        using var cmd = new SqlCommand(sql, c, t); cmd.Parameters.Add("@key", SqlDbType.Binary, 32).Value = Key(actor, request);
         await using var r = await cmd.ExecuteReaderAsync(ct);
         if (!await r.ReadAsync(ct)) return null;
         if (r.GetString(0) != actor.Issuer || r.GetGuid(1) != actor.Subject || r.GetString(2) != Operation
@@ -221,26 +247,10 @@ public sealed class SqlInitialSchoolAssignmentRepository : IInitialSchoolAssignm
             || !ReportConfigCreationWrite.ValidRequestId(request.RequestId)) throw new ArgumentException("Invalid initialization identity or request.");
         return parent;
     }
-    private static SqlCommand Command(SqlConnection c, SqlTransaction t, string period, string sql)
-    { var cmd = new SqlCommand(sql, c, t); Put(cmd, "@period", SqlDbType.VarChar, period, 63); return cmd; }
-    private static void Identity(SqlCommand cmd, VerificationActor actor, InitializeSchoolAssignments request)
-    {
-        Put(cmd, "@issuer", SqlDbType.NVarChar, actor.Issuer, -1); Put(cmd, "@subject", SqlDbType.UniqueIdentifier, actor.Subject);
-        Put(cmd, "@parent", SqlDbType.VarChar, request.Parent, 256); Put(cmd, "@request", SqlDbType.UniqueIdentifier, request.RequestId ?? Guid.NewGuid());
-    }
-    private static void Put(SqlCommand cmd, string name, SqlDbType type, object value, int size = 0)
-        => (size == 0 ? cmd.Parameters.Add(name, type) : cmd.Parameters.Add(name, type, size)).Value = value;
     private static string ETag(byte[] version) => "\"" + Convert.ToBase64String(version) + "\"";
     private static DateTimeOffset Utc(DateTime value) => new(DateTime.SpecifyKind(value, DateTimeKind.Utc));
     private static byte[] Key(VerificationActor actor, InitializeSchoolAssignments request) => SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(
         new[] { actor.Issuer, actor.Subject.ToString("D"), Operation, request.Parent, request.RequestId!.Value.ToString("D") }));
     // The client payload is only the period. Changed source versions do not change the original idempotent request.
-    private static byte[] Payload(InitializeSchoolAssignments request) => SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(new { request.Parent }));
-    private static async Task<T> SqlBoundary<T>(Func<Task<T>> operation, CancellationToken ct)
-    {
-        try { return await operation(); }
-        catch (SqlException) when (ct.IsCancellationRequested) { throw new OperationCanceledException(ct); }
-        catch (SqlException e) when (e.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20))
-        { throw new VerificationPersistenceUnavailableException(); }
-    }
+    private static byte[] Payload(InitializeSchoolAssignments request) => SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(new InitializationPayload(request.Parent)));
 }

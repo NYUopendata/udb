@@ -72,7 +72,8 @@ public sealed class SqlStageRepository : IStageRepository
             OUTPUT INSERTED.Version VALUES(@period,@stage,@open,@close,@now,@catalog)
             """, c, t))
         {
-            Bind(insert, name!);
+            insert.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = name!.Period;
+            insert.Parameters.Add("@stage", SqlDbType.VarChar, 6).Value = name.Stage;
             insert.Parameters.Add("@open", SqlDbType.DateTime2).Value = created.Open.UtcDateTime;
             insert.Parameters.Add("@close", SqlDbType.DateTime2).Value = created.Close.UtcDateTime;
             insert.Parameters.Add("@now", SqlDbType.DateTime2).Value = now;
@@ -87,7 +88,9 @@ public sealed class SqlStageRepository : IStageRepository
             VALUES(@audit,@issuer,@subject,@user,'CreateVerificationStage',@name,NULL,@version,@reason,@request,@now)
             """, c, t))
         {
-            audit.Parameters.Add("@audit", SqlDbType.UniqueIdentifier).Value = Guid.NewGuid(); Identity(audit, actor);
+            audit.Parameters.Add("@audit", SqlDbType.UniqueIdentifier).Value = Guid.NewGuid();
+            audit.Parameters.Add("@issuer", SqlDbType.NVarChar, -1).Value = actor.Issuer;
+            audit.Parameters.Add("@subject", SqlDbType.UniqueIdentifier).Value = actor.Subject;
             audit.Parameters.Add("@user", SqlDbType.NVarChar, -1).Value = actor.LegacyUserKey;
             audit.Parameters.Add("@name", SqlDbType.VarChar, 256).Value = request.Name;
             audit.Parameters.Add("@version", SqlDbType.Binary, 8).Value = version;
@@ -103,7 +106,9 @@ public sealed class SqlStageRepository : IStageRepository
                 INSERT verification.IdempotencyRecord(KeyHash,ActorIssuer,ActorSubject,Operation,ResourceName,RequestId,PayloadHash,ResponseJson,CreatedAtUtc,ExpiresAtUtc)
                 VALUES(@key,@issuer,@subject,'CreateVerificationStage',@parent,@request,@payload,@response,@now,@expires)
                 """, c, t);
-            Identity(receipt, actor); receipt.Parameters.Add("@key", SqlDbType.Binary, 32).Value = Key(actor, request);
+            receipt.Parameters.Add("@issuer", SqlDbType.NVarChar, -1).Value = actor.Issuer;
+            receipt.Parameters.Add("@subject", SqlDbType.UniqueIdentifier).Value = actor.Subject;
+            receipt.Parameters.Add("@key", SqlDbType.Binary, 32).Value = Key(actor, request);
             receipt.Parameters.Add("@parent", SqlDbType.VarChar, 256).Value = request.Parent;
             receipt.Parameters.Add("@request", SqlDbType.UniqueIdentifier).Value = trace;
             receipt.Parameters.Add("@payload", SqlDbType.Binary, 32).Value = Payload(request);
@@ -116,20 +121,22 @@ public sealed class SqlStageRepository : IStageRepository
         return new(StageCreateStatus.Committed, response);
     }
 
-    private static async Task<StageSnapshot?> ReadStage(SqlConnection c, SqlTransaction? t, VerificationStageName name, CancellationToken cancellationToken)
+    private async Task<StageSnapshot?> ReadStage(SqlConnection c, SqlTransaction? t, VerificationStageName name, CancellationToken cancellationToken)
     {
         // When creating, keep the stage/key range locked through audit and receipt commit.
         var sql = t is null
             ? "SELECT OpenTimeUtc,CloseTimeUtc,Version,CreatedAtUtc FROM verification.VerificationStage WHERE PeriodId=@period AND Stage=@stage"
             : "SELECT OpenTimeUtc,CloseTimeUtc,Version,CreatedAtUtc FROM verification.VerificationStage WITH(UPDLOCK,HOLDLOCK) WHERE PeriodId=@period AND Stage=@stage";
-        using var cmd = new SqlCommand(sql, c, t); Bind(cmd, name);
+        using var cmd = new SqlCommand(sql, c, t);
+        cmd.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = name.Period;
+        cmd.Parameters.Add("@stage", SqlDbType.VarChar, 6).Value = name.Stage;
         await using var reader = await cmd.ExecuteReaderAsync(cancellationToken);
         if (!await reader.ReadAsync(cancellationToken)) return null;
         return new(name.Name, Utc(reader.GetDateTime(0)), Utc(reader.GetDateTime(1)),
             "\"" + Convert.ToBase64String((byte[])reader[2]) + "\"", reader.IsDBNull(3) ? null : Utc(reader.GetDateTime(3)));
     }
 
-    private static async Task<StageCreateResult?> ReadReceipt(SqlConnection c, SqlTransaction? t,
+    private async Task<StageCreateResult?> ReadReceipt(SqlConnection c, SqlTransaction? t,
         VerificationActor actor, StageCreationWrite request, CancellationToken cancellationToken)
     {
         if (request.RequestId is null) return null;
@@ -151,18 +158,10 @@ public sealed class SqlStageRepository : IStageRepository
         if (!request.IsValid() || actor.Subject == Guid.Empty || string.IsNullOrWhiteSpace(actor.Issuer) || string.IsNullOrWhiteSpace(actor.LegacyUserKey))
             throw new ArgumentException("Invalid stage creation request or audit identity.");
     }
-    private static void Bind(SqlCommand command, VerificationStageName name)
-    {
-        command.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = name.Period;
-        command.Parameters.Add("@stage", SqlDbType.VarChar, 6).Value = name.Stage;
-    }
-    private static void Identity(SqlCommand command, VerificationActor actor)
-    {
-        command.Parameters.Add("@issuer", SqlDbType.NVarChar, -1).Value = actor.Issuer;
-        command.Parameters.Add("@subject", SqlDbType.UniqueIdentifier).Value = actor.Subject;
-    }
     private static byte[] Key(VerificationActor actor, StageCreationWrite request)
         => SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(new[] { actor.Issuer, actor.Subject.ToString("D"), "CreateVerificationStage", request.Parent, request.RequestId!.Value.ToString("D") }));
+    // Property names and order are part of the stored PayloadHash contract for existing receipts.
+    private sealed record StagePayload(string Name, DateTimeOffset OpenTime, DateTimeOffset CloseTime);
     private static byte[] Payload(StageCreationWrite request)
-        => SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(new { request.Name, OpenTime = request.OpenTime.ToUniversalTime(), CloseTime = request.CloseTime.ToUniversalTime() }));
+        => SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(new StagePayload(request.Name, request.OpenTime.ToUniversalTime(), request.CloseTime.ToUniversalTime())));
 }

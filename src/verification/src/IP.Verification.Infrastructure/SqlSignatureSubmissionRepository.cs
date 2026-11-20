@@ -80,8 +80,10 @@ public sealed class SqlSignatureSubmissionRepository : ISignatureSubmissionRepos
             }
         }
         bool? submitted; byte[] before; Guid? priorEvidence;
-        using (var root = Command(c, t, target, "SELECT HasSubmittedSignature,Version,CurrentSignatureEvidenceId FROM verification.SchoolVerification WHERE PeriodId=@period AND SchoolId=@school"))
+        using (var root = new SqlCommand("SELECT HasSubmittedSignature,Version,CurrentSignatureEvidenceId FROM verification.SchoolVerification WHERE PeriodId=@period AND SchoolId=@school", c, t))
         {
+            root.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = target.Period;
+            root.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = target.School!;
             await using var reader = await root.ExecuteReaderAsync(ct);
             if (!await reader.ReadAsync(ct)) return new(SignatureSubmissionCommitStatus.NotFound);
             submitted = reader.IsDBNull(0) ? null : reader.GetBoolean(0); before = (byte[])reader[1];
@@ -93,13 +95,19 @@ public sealed class SqlSignatureSubmissionRepository : ISignatureSubmissionRepos
         if (submitted.Value)
         {
             if (priorEvidence is null) return new(SignatureSubmissionCommitStatus.DataUnavailable);
-            using (var history = Command(c, t, target, "SELECT COUNT(*) FROM verification.SignatureSubmission WHERE PeriodId=@period AND SchoolId=@school"))
+            using (var history = new SqlCommand("SELECT COUNT(*) FROM verification.SignatureSubmission WHERE PeriodId=@period AND SchoolId=@school", c, t))
+            {
+                history.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = target.Period;
+                history.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = target.School!;
                 if ((int)(await history.ExecuteScalarAsync(ct))! == 0) return new(SignatureSubmissionCommitStatus.DataUnavailable);
+            }
             grant = await SqlPreUploadCheckRepository.ActiveGrant(c, t, school!, snapshot.RequirementRevision, priorEvidence.Value, ct);
         }
         else
         {
-            using var history = Command(c, t, target, "SELECT COUNT(*) FROM verification.SchoolSignatureEvidence WHERE PeriodId=@period AND SchoolId=@school AND SubmittedRequirementRevision IS NOT NULL");
+            using var history = new SqlCommand("SELECT COUNT(*) FROM verification.SchoolSignatureEvidence WHERE PeriodId=@period AND SchoolId=@school AND SubmittedRequirementRevision IS NOT NULL", c, t);
+            history.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = target.Period;
+            history.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = target.School!;
             if ((int)(await history.ExecuteScalarAsync(ct))! != 0) return new(SignatureSubmissionCommitStatus.DataUnavailable);
         }
         var summary = VerificationSummaryReadService.Project(target, snapshot, snapshot.SnapshotTime, TimeSpan.Zero);
@@ -138,57 +146,69 @@ public sealed class SqlSignatureSubmissionRepository : ISignatureSubmissionRepos
             ?? throw new InvalidOperationException("Aggregate accepted upload without a submitted requirement.");
         var name = target.Name + "/signatureSubmissions/" + id.ToString("N");
         var now = await Now(c, t, ct); var source = "native-signature-v1:" + Convert.ToHexString(hash);
-        using (var evidence = Command(c, t, target, """
+        using (var evidence = new SqlCommand("""
             INSERT verification.SchoolSignatureEvidence(PeriodId,SchoolId,EvidenceId,ObservedRequirementRevision,
                 SubmittedRequirementRevision,SubmissionReference,VerifiedAtUtc,SourceRevision)
             VALUES(@period,@school,@id,@revision,@revision,@name,@now,@source)
-            """))
+            """, c, t))
         {
-            Put(evidence, "@id", SqlDbType.UniqueIdentifier, id); Put(evidence, "@revision", SqlDbType.BigInt, acceptedRevision);
-            Put(evidence, "@name", SqlDbType.NVarChar, name, -1); Put(evidence, "@now", SqlDbType.DateTime2, now.UtcDateTime);
-            Put(evidence, "@source", SqlDbType.NVarChar, source, -1); await evidence.ExecuteNonQueryAsync(ct);
+            evidence.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = target.Period;
+            evidence.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = target.School!;
+            evidence.Parameters.Add("@id", SqlDbType.UniqueIdentifier).Value = id; evidence.Parameters.Add("@revision", SqlDbType.BigInt).Value = acceptedRevision;
+            evidence.Parameters.Add("@name", SqlDbType.NVarChar, -1).Value = name; evidence.Parameters.Add("@now", SqlDbType.DateTime2).Value = now.UtcDateTime;
+            evidence.Parameters.Add("@source", SqlDbType.NVarChar, -1).Value = source; await evidence.ExecuteNonQueryAsync(ct);
         }
         byte[] after;
-        using (var update = Command(c, t, target, """
+        using (var update = new SqlCommand("""
             UPDATE verification.SchoolVerification SET HasSubmittedSignature=@submitted,CurrentSignatureEvidenceId=@id
             WHERE PeriodId=@period AND SchoolId=@school AND Version=@before AND RequirementRevision=@revision
               AND ((HasSubmittedSignature=0) OR
                    (HasSubmittedSignature=1 AND CurrentSignatureEvidenceId=@priorEvidence));
             IF @@ROWCOUNT<>1 THROW 51048,'School changed during signature submission',1;
             SELECT Version FROM verification.SchoolVerification WHERE PeriodId=@period AND SchoolId=@school;
-            """))
+            """, c, t))
         {
-            Put(update, "@submitted", SqlDbType.Bit, schoolState.HasSignatureHistory);
-            Put(update, "@id", SqlDbType.UniqueIdentifier, id); Put(update, "@before", SqlDbType.Binary, before, 8);
-            Put(update, "@revision", SqlDbType.BigInt, acceptedRevision);
-            Put(update, "@priorEvidence", SqlDbType.UniqueIdentifier, (object?)priorEvidence ?? DBNull.Value);
+            update.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = target.Period;
+            update.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = target.School!;
+            update.Parameters.Add("@submitted", SqlDbType.Bit).Value = schoolState.HasSignatureHistory;
+            update.Parameters.Add("@id", SqlDbType.UniqueIdentifier).Value = id; update.Parameters.Add("@before", SqlDbType.Binary, 8).Value = before;
+            update.Parameters.Add("@revision", SqlDbType.BigInt).Value = acceptedRevision;
+            update.Parameters.Add("@priorEvidence", SqlDbType.UniqueIdentifier).Value = (object?)priorEvidence ?? DBNull.Value;
             after = (byte[])(await update.ExecuteScalarAsync(ct))!;
         }
         var receipt = new SignatureSubmissionReceipt(name, attempt.AttemptId, acceptedRevision, attempt.SummaryEtag,
             Convert.ToHexString(hash), actor, now, ETag(after));
-        using (var save = Command(c, t, target, """
+        using (var save = new SqlCommand("""
             INSERT verification.SignatureSubmission(PeriodId,SchoolId,SubmissionId,AttemptId,FormatVersion,RequirementRevision,
                 SummaryEtag,ManifestHash,ActorIssuer,ActorSubject,LegacyUserKey,CreatedAtUtc,SchoolVersion)
             VALUES(@period,@school,@id,@attempt,1,@revision,@summary,@hash,@issuer,@subject,@user,@now,@after)
-            """))
+            """, c, t))
         {
-            Put(save, "@id", SqlDbType.UniqueIdentifier, id); Put(save, "@attempt", SqlDbType.UniqueIdentifier, attempt.AttemptId);
-            Put(save, "@revision", SqlDbType.BigInt, acceptedRevision); Put(save, "@summary", SqlDbType.NVarChar, attempt.SummaryEtag, -1);
-            Put(save, "@hash", SqlDbType.Binary, hash, 32); Identity(save, actor); Put(save, "@now", SqlDbType.DateTime2, now.UtcDateTime);
-            Put(save, "@after", SqlDbType.Binary, after, 8); await save.ExecuteNonQueryAsync(ct);
+            save.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = target.Period;
+            save.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = target.School!;
+            save.Parameters.Add("@id", SqlDbType.UniqueIdentifier).Value = id; save.Parameters.Add("@attempt", SqlDbType.UniqueIdentifier).Value = attempt.AttemptId;
+            save.Parameters.Add("@revision", SqlDbType.BigInt).Value = acceptedRevision; save.Parameters.Add("@summary", SqlDbType.NVarChar, -1).Value = attempt.SummaryEtag;
+            save.Parameters.Add("@hash", SqlDbType.Binary, 32).Value = hash;
+            save.Parameters.Add("@issuer", SqlDbType.NVarChar, -1).Value = actor.Issuer;
+            save.Parameters.Add("@subject", SqlDbType.UniqueIdentifier).Value = actor.Subject;
+            save.Parameters.Add("@user", SqlDbType.NVarChar, -1).Value = actor.LegacyUserKey;
+            save.Parameters.Add("@now", SqlDbType.DateTime2).Value = now.UtcDateTime;
+            save.Parameters.Add("@after", SqlDbType.Binary, 8).Value = after; await save.ExecuteNonQueryAsync(ct);
         }
         if (grant is { } activeGrant)
         {
-            using var consume = Command(c, t, target, """
+            using var consume = new SqlCommand("""
                 UPDATE verification.UnlockGrant SET ConsumedSubmissionId=@submission,ConsumedAtUtc=@now
                 WHERE PeriodId=@period AND SchoolId=@school AND GrantId=@grant AND ConsumedSubmissionId IS NULL
                   AND CreatedRequirementRevision<@revision;
                 IF @@ROWCOUNT<>1 THROW 51050,'Unlock changed during signature submission',1;
-                """);
-            Put(consume, "@submission", SqlDbType.UniqueIdentifier, id);
-            Put(consume, "@now", SqlDbType.DateTime2, now.UtcDateTime);
-            Put(consume, "@grant", SqlDbType.UniqueIdentifier, activeGrant);
-            Put(consume, "@revision", SqlDbType.BigInt, acceptedRevision);
+                """, c, t);
+            consume.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = target.Period;
+            consume.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = target.School!;
+            consume.Parameters.Add("@submission", SqlDbType.UniqueIdentifier).Value = id;
+            consume.Parameters.Add("@now", SqlDbType.DateTime2).Value = now.UtcDateTime;
+            consume.Parameters.Add("@grant", SqlDbType.UniqueIdentifier).Value = activeGrant;
+            consume.Parameters.Add("@revision", SqlDbType.BigInt).Value = acceptedRevision;
             await consume.ExecuteNonQueryAsync(ct);
         }
         using (var audit = new SqlCommand("""
@@ -197,12 +217,15 @@ public sealed class SqlSignatureSubmissionRepository : ISignatureSubmissionRepos
             VALUES(@id,@issuer,@subject,@user,'CreateSignatureSubmission',@schoolName,@before,@after,@reason,@attempt,@now)
             """, c, t))
         {
-            Put(audit, "@id", SqlDbType.UniqueIdentifier, Guid.NewGuid()); Identity(audit, actor);
-            Put(audit, "@schoolName", SqlDbType.VarChar, target.Name, 256); Put(audit, "@before", SqlDbType.Binary, before, 8);
-            Put(audit, "@after", SqlDbType.Binary, after, 8); Put(audit, "@attempt", SqlDbType.UniqueIdentifier, attempt.AttemptId);
-            Put(audit, "@now", SqlDbType.DateTime2, now.UtcDateTime);
-            Put(audit, "@reason", SqlDbType.NVarChar, JsonSerializer.Serialize(new { formatVersion = 1, submission = name,
-                attemptId = attempt.AttemptId, requirementRevision = acceptedRevision, manifestHash = receipt.ManifestHash }), -1);
+            audit.Parameters.Add("@id", SqlDbType.UniqueIdentifier).Value = Guid.NewGuid();
+            audit.Parameters.Add("@issuer", SqlDbType.NVarChar, -1).Value = actor.Issuer;
+            audit.Parameters.Add("@subject", SqlDbType.UniqueIdentifier).Value = actor.Subject;
+            audit.Parameters.Add("@user", SqlDbType.NVarChar, -1).Value = actor.LegacyUserKey;
+            audit.Parameters.Add("@schoolName", SqlDbType.VarChar, 256).Value = target.Name; audit.Parameters.Add("@before", SqlDbType.Binary, 8).Value = before;
+            audit.Parameters.Add("@after", SqlDbType.Binary, 8).Value = after; audit.Parameters.Add("@attempt", SqlDbType.UniqueIdentifier).Value = attempt.AttemptId;
+            audit.Parameters.Add("@now", SqlDbType.DateTime2).Value = now.UtcDateTime;
+            audit.Parameters.Add("@reason", SqlDbType.NVarChar, -1).Value = JsonSerializer.Serialize(new { formatVersion = 1, submission = name,
+                attemptId = attempt.AttemptId, requirementRevision = acceptedRevision, manifestHash = receipt.ManifestHash });
             await audit.ExecuteNonQueryAsync(ct);
         }
         // Denial, late deadline, cancellation or any failed write disposes this uncommitted transaction.
@@ -212,17 +235,19 @@ public sealed class SqlSignatureSubmissionRepository : ISignatureSubmissionRepos
         return new(SignatureSubmissionCommitStatus.Committed, receipt, true);
     }
 
-    private static async Task<bool> Current(SqlConnection c, SqlTransaction t, VerificationTarget school,
+    private async Task<bool> Current(SqlConnection c, SqlTransaction t, VerificationTarget school,
         SignatureSubmissionReceipt receipt, CancellationToken ct)
     {
-        using var query = Command(c, t, school, """
+        using var query = new SqlCommand("""
             SELECT CASE WHEN HasSubmittedSignature=1 AND RequirementRevision=@requirement
                 AND CurrentSignatureEvidenceId=@submission THEN 1 ELSE 0 END
             FROM verification.SchoolVerification WITH(HOLDLOCK)
             WHERE PeriodId=@period AND SchoolId=@school
-            """);
-        Put(query, "@requirement", SqlDbType.BigInt, receipt.RequirementRevision);
-        Put(query, "@submission", SqlDbType.UniqueIdentifier, Guid.ParseExact(receipt.Name.Split('/')[^1], "N"));
+            """, c, t);
+        query.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+        query.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+        query.Parameters.Add("@requirement", SqlDbType.BigInt).Value = receipt.RequirementRevision;
+        query.Parameters.Add("@submission", SqlDbType.UniqueIdentifier).Value = Guid.ParseExact(receipt.Name.Split('/')[^1], "N");
         return Convert.ToInt32(await query.ExecuteScalarAsync(ct)) == 1;
     }
 
@@ -245,14 +270,14 @@ public sealed class SqlSignatureSubmissionRepository : ISignatureSubmissionRepos
         return null;
     }
 
-    private static async Task<SignatureSubmissionReceipt?> Receipt(SqlConnection c, SqlTransaction t, PreparedSignatureUpload a, byte[] hash, CancellationToken ct)
+    private async Task<SignatureSubmissionReceipt?> Receipt(SqlConnection c, SqlTransaction t, PreparedSignatureUpload a, byte[] hash, CancellationToken ct)
     {
         using var query = new SqlCommand("""
             SELECT PeriodId,SchoolId,SubmissionId,FormatVersion,RequirementRevision,SummaryEtag,ManifestHash,
                 ActorIssuer,ActorSubject,LegacyUserKey,CreatedAtUtc,SchoolVersion
             FROM verification.SignatureSubmission WHERE AttemptId=@attempt
             """, c, t);
-        Put(query, "@attempt", SqlDbType.UniqueIdentifier, a.AttemptId);
+        query.Parameters.Add("@attempt", SqlDbType.UniqueIdentifier).Value = a.AttemptId;
         await using var r = await query.ExecuteReaderAsync(ct);
         if (!await r.ReadAsync(ct)) return null;
         var school = $"verificationPeriods/{r.GetString(0)}/schoolVerifications/{r.GetString(1)}";
@@ -284,10 +309,4 @@ public sealed class SqlSignatureSubmissionRepository : ISignatureSubmissionRepos
     };
     private static async Task<DateTimeOffset> Now(SqlConnection c, SqlTransaction t, CancellationToken ct)
     { using var cmd = new SqlCommand("SELECT SYSUTCDATETIME()", c, t); return Utc((DateTime)(await cmd.ExecuteScalarAsync(ct))!); }
-    private static SqlCommand Command(SqlConnection c, SqlTransaction t, VerificationTarget school, string sql)
-    { var cmd = new SqlCommand(sql, c, t); Put(cmd, "@period", SqlDbType.VarChar, school.Period, 63); Put(cmd, "@school", SqlDbType.VarChar, school.School!, 63); return cmd; }
-    private static void Identity(SqlCommand cmd, VerificationActor actor)
-    { Put(cmd, "@issuer", SqlDbType.NVarChar, actor.Issuer, -1); Put(cmd, "@subject", SqlDbType.UniqueIdentifier, actor.Subject); Put(cmd, "@user", SqlDbType.NVarChar, actor.LegacyUserKey, -1); }
-    private static void Put(SqlCommand cmd, string name, SqlDbType type, object value, int size = 0)
-        => (size == 0 ? cmd.Parameters.Add(name, type) : cmd.Parameters.Add(name, type, size)).Value = value;
 }

@@ -25,7 +25,8 @@ public sealed class SqlUnlockGrantReadRepository(IsolatedSqlDatabase database) :
                 FROM verification.SchoolVerification WITH(HOLDLOCK) WHERE PeriodId=@period AND SchoolId=@school
                 """, c, t))
             {
-                Scope(root, school);
+                root.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+                root.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
                 await using var row = await root.ExecuteReaderAsync(cancellationToken);
                 if (!await row.ReadAsync(cancellationToken)) return null;
                 requirement = row.GetInt64(0); submitted = row.IsDBNull(1) ? null : row.GetBoolean(1);
@@ -39,7 +40,8 @@ public sealed class SqlUnlockGrantReadRepository(IsolatedSqlDatabase database) :
                 WHERE PeriodId=@period AND SchoolId=@school ORDER BY GrantId
                 """, c, t))
             {
-                Scope(query, school);
+                query.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+                query.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
                 await using var rows = await query.ExecuteReaderAsync(cancellationToken);
                 while (await rows.ReadAsync(cancellationToken))
                 {
@@ -70,9 +72,4 @@ public sealed class SqlUnlockGrantReadRepository(IsolatedSqlDatabase database) :
         { throw new VerificationPersistenceUnavailableException(); }
     }
 
-    private static void Scope(SqlCommand cmd, VerificationResourceName school)
-    {
-        cmd.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
-        cmd.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
-    }
 }
