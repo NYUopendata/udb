@@ -174,7 +174,7 @@ public sealed class SqlSignatureSubmissionHistoryRepository : ISignatureSubmissi
                 || string.IsNullOrWhiteSpace(actor.Issuer) || string.IsNullOrWhiteSpace(actor.LegacyUserKey)
                 || source != "native-signature-v1:" + Convert.ToHexString(hash))
                 return new(SignatureSubmissionHistoryStatus.DataUnavailable);
-            var manifest = await SqlSignatureUploadJournal.LoadForVerificationAsync(c, t, actor, school,
+            var manifest = await new SqlSignatureUploadManifestStore(c, t).LoadForVerificationAsync(actor, school,
                 attemptId, cancellationToken);
             if (manifest is null || !CryptographicOperations.FixedTimeEquals(manifest.Value.Hash, hash)
                 || manifest.Value.Attempt.RequirementRevision != revision

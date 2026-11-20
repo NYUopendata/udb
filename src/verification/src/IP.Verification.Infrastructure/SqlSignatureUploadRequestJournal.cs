@@ -12,7 +12,7 @@ namespace IP.Verification.Infrastructure;
 public sealed class SqlSignatureUploadRequestJournal : ISignatureUploadRequestJournal
 {
     private const string Operation = "PrepareSignatureUpload";
-    private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)
+    private readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)
         { UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow };
     private readonly IsolatedSqlDatabase database;
     private readonly TimeSpan minimumRetention;
@@ -52,10 +52,11 @@ public sealed class SqlSignatureUploadRequestJournal : ISignatureUploadRequestJo
         {
             await using var c = await database.OpenAsync(cancellationToken);
             await using var t = (SqlTransaction)await c.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken);
+            var manifests = new SqlSignatureUploadManifestStore(c, t);
             // Same root -> binding -> manifest order for every request; no file I/O inside this transaction.
             using (var root = new SqlCommand("SET XACT_ABORT ON; SELECT 1 FROM verification.SchoolVerification WITH(HOLDLOCK) WHERE PeriodId=@period AND SchoolId=@school", c, t))
             {
-                Put(root, "@period", SqlDbType.VarChar, school.Period, 63); Put(root, "@school", SqlDbType.VarChar, school.School!, 63);
+                root.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period; root.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
                 if (await root.ExecuteScalarAsync(cancellationToken) is null)
                     return create ? new(SignatureUploadPrepareStatus.SchoolNotFound) : null;
             }
@@ -65,7 +66,7 @@ public sealed class SqlSignatureUploadRequestJournal : ISignatureUploadRequestJo
                 FROM verification.IdempotencyRecord WITH(UPDLOCK,HOLDLOCK) WHERE KeyHash=@key
                 """, c, t))
             {
-                Put(lookup, "@key", SqlDbType.Binary, key, 32);
+                lookup.Parameters.Add("@key", SqlDbType.Binary, 32).Value = key;
                 await using var r = await lookup.ExecuteReaderAsync(cancellationToken);
                 if (await r.ReadAsync(cancellationToken))
                 {
@@ -78,7 +79,7 @@ public sealed class SqlSignatureUploadRequestJournal : ISignatureUploadRequestJo
             if (binding is not null)
             {
                 // An expired but retained mapping still owns its attempt. Expiry alone does not license duplication.
-                var stored = await SqlSignatureUploadJournal.LoadForSubmissionAsync(c, t, actor, school, binding.AttemptId, cancellationToken);
+                var stored = await manifests.LoadForSubmissionAsync(actor, school, binding.AttemptId, cancellationToken);
                 if (stored is null || binding.ManifestHash != Convert.ToHexString(stored.Value.Hash)) throw Corrupt();
                 var a = stored.Value.Attempt;
                 if (!CryptographicOperations.FixedTimeEquals(payload, Payload(new(a.AttemptId, a.SchoolName,
@@ -86,10 +87,10 @@ public sealed class SqlSignatureUploadRequestJournal : ISignatureUploadRequestJo
                 return new(SignatureUploadPrepareStatus.Existing, a);
             }
             if (!create) return null;
-            var prepared = await SqlSignatureUploadJournal.PrepareWithinTransactionAsync(c, t, actor, plan, school, cancellationToken);
+            var prepared = await manifests.PrepareAsync(actor, plan, school, cancellationToken);
             if (prepared.Status != SignatureUploadPrepareStatus.Created || prepared.Attempt is null)
                 throw new InvalidOperationException("Unable to reserve a new server-owned signature attempt.");
-            var manifest = await SqlSignatureUploadJournal.LoadForSubmissionAsync(c, t, actor, school, plan.AttemptId, cancellationToken)
+            var manifest = await manifests.LoadForSubmissionAsync(actor, school, plan.AttemptId, cancellationToken)
                 ?? throw Corrupt();
             using (var insert = new SqlCommand("""
                 INSERT verification.IdempotencyRecord(KeyHash,ActorIssuer,ActorSubject,Operation,ResourceName,RequestId,
@@ -97,13 +98,13 @@ public sealed class SqlSignatureUploadRequestJournal : ISignatureUploadRequestJo
                 VALUES(@key,@issuer,@subject,@operation,@school,@request,@payload,@response,@now,@expires)
                 """, c, t))
             {
-                Put(insert, "@key", SqlDbType.Binary, key, 32); Put(insert, "@issuer", SqlDbType.NVarChar, actor.Issuer, -1);
-                Put(insert, "@subject", SqlDbType.UniqueIdentifier, actor.Subject); Put(insert, "@operation", SqlDbType.VarChar, Operation, 64);
-                Put(insert, "@school", SqlDbType.VarChar, plan.SchoolName, 256); Put(insert, "@request", SqlDbType.UniqueIdentifier, request.RequestId.Value);
-                Put(insert, "@payload", SqlDbType.Binary, payload, 32);
-                Put(insert, "@response", SqlDbType.NVarChar, JsonSerializer.Serialize(new Binding(1, plan.AttemptId, Convert.ToHexString(manifest.Hash)), Json), -1);
-                Put(insert, "@now", SqlDbType.DateTime2, prepared.Attempt.CreatedAt.UtcDateTime);
-                Put(insert, "@expires", SqlDbType.DateTime2, prepared.Attempt.CreatedAt.Add(minimumRetention).UtcDateTime);
+                insert.Parameters.Add("@key", SqlDbType.Binary, 32).Value = key; insert.Parameters.Add("@issuer", SqlDbType.NVarChar, -1).Value = actor.Issuer;
+                insert.Parameters.Add("@subject", SqlDbType.UniqueIdentifier).Value = actor.Subject; insert.Parameters.Add("@operation", SqlDbType.VarChar, 64).Value = Operation;
+                insert.Parameters.Add("@school", SqlDbType.VarChar, 256).Value = plan.SchoolName; insert.Parameters.Add("@request", SqlDbType.UniqueIdentifier).Value = request.RequestId.Value;
+                insert.Parameters.Add("@payload", SqlDbType.Binary, 32).Value = payload;
+                insert.Parameters.Add("@response", SqlDbType.NVarChar, -1).Value = JsonSerializer.Serialize(new Binding(1, plan.AttemptId, Convert.ToHexString(manifest.Hash)), Json);
+                insert.Parameters.Add("@now", SqlDbType.DateTime2).Value = prepared.Attempt.CreatedAt.UtcDateTime;
+                insert.Parameters.Add("@expires", SqlDbType.DateTime2).Value = prepared.Attempt.CreatedAt.Add(minimumRetention).UtcDateTime;
                 await insert.ExecuteNonQueryAsync(cancellationToken);
             }
             await t.CommitAsync(cancellationToken);
@@ -115,7 +116,7 @@ public sealed class SqlSignatureUploadRequestJournal : ISignatureUploadRequestJo
     }
 
     private sealed record Binding(int FormatVersion, Guid AttemptId, string ManifestHash);
-    private static Binding Decode(string json)
+    private Binding Decode(string json)
     {
         try
         {
@@ -125,9 +126,7 @@ public sealed class SqlSignatureUploadRequestJournal : ISignatureUploadRequestJo
         }
         catch (JsonException) { throw Corrupt(); }
     }
-    private static byte[] Payload(SignatureUploadPlan plan) => SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(
+    private byte[] Payload(SignatureUploadPlan plan) => SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(
         new { plan.SchoolName, plan.RequirementRevision, plan.SummaryEtag, plan.Files }, Json));
     private static InvalidOperationException Corrupt() => new("Signature request binding integrity failure.");
-    private static void Put(SqlCommand c, string name, SqlDbType type, object value, int size = 0)
-    { var p = size == 0 ? c.Parameters.Add(name, type) : c.Parameters.Add(name, type, size); p.Value = value; }
 }

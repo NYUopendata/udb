@@ -58,8 +58,15 @@ public sealed class LocalSignatureFileStore : ISignatureFileStore, ISignatureFil
             // A hard link publishes the fully flushed staging inode only if the name is
             // still absent. File.Move(overwrite: false) can race between its existence
             // check and rename on Unix, replacing another writer's published content.
-            try { PublishOnce(temporaryPath, finalPath); }
-            catch (IOException) when (EntryExists(finalPath)) { collided = true; }
+            try
+            {
+                if (OperatingSystem.IsWindows()) File.Move(temporaryPath, finalPath, overwrite: false);
+                // Both names belong to this store's private directory and filesystem.
+                else if (Link(temporaryPath, finalPath) != 0)
+                    throw new IOException("Signature storage publication failed.",
+                        new Win32Exception(Marshal.GetLastPInvokeError()));
+            }
+            catch (IOException) when (EntryExists(id)) { collided = true; }
             try
             {
                 if (await ReadAsync(receipt, cancellationToken) is null)
@@ -132,7 +139,7 @@ public sealed class LocalSignatureFileStore : ISignatureFileStore, ISignatureFil
             if ((attributes & FileAttributes.Directory) != 0) throw new IOException("A signature file cannot be a directory.");
             cancellationToken.ThrowIfCancellationRequested();
             File.Delete(path);
-            if (EntryExists(path)) throw new IOException("Signature content remains after deletion.");
+            if (EntryExists(expected.Id)) throw new IOException("Signature content remains after deletion.");
             return Task.CompletedTask;
         }
         catch (UnauthorizedAccessException e) { throw new IOException("Signature storage access failed.", e); }
@@ -140,26 +147,12 @@ public sealed class LocalSignatureFileStore : ISignatureFileStore, ISignatureFil
 
     private string BlobPath(Guid id) => Path.Combine(rootDirectory, id.ToString("N") + ".blob");
 
-    private static void PublishOnce(string temporaryPath, string finalPath)
-    {
-        if (OperatingSystem.IsWindows())
-        {
-            File.Move(temporaryPath, finalPath, overwrite: false);
-            return;
-        }
-
-        // POSIX link(2) creates the final name atomically and fails if it exists.
-        // Both paths are in the same private directory, so they share one filesystem.
-        if (Link(temporaryPath, finalPath) != 0)
-            throw new IOException("Signature storage publication failed.",
-                new Win32Exception(Marshal.GetLastPInvokeError()));
-    }
-
     [DllImport("libc", EntryPoint = "link", SetLastError = true)]
     private static extern int Link(string existingPath, string newPath);
 
-    private static bool EntryExists(string path)
+    private bool EntryExists(Guid id)
     {
+        var path = BlobPath(id);
         try { _ = File.GetAttributes(path); return true; }
         catch (FileNotFoundException) { return false; }
     }

@@ -64,7 +64,7 @@ public sealed class SqlSignatureSubmissionRepository : ISignatureSubmissionRepos
         PreparedSignatureUpload? candidate = null; byte[]? candidateHash = null;
         if (attemptId is Guid idToInspect)
         {
-            var prepared = await SqlSignatureUploadJournal.LoadForSubmissionAsync(c, t, actor, target, idToInspect, ct);
+            var prepared = await new SqlSignatureUploadManifestStore(c, t).LoadForSubmissionAsync(actor, target, idToInspect, ct);
             if (prepared is null) return new(SignatureSubmissionCommitStatus.NotFound);
             (candidate, candidateHash) = prepared.Value;
             if (inspection is not null && (inspection.RequirementRevision != candidate.RequirementRevision || inspection.SummaryEtag != candidate.SummaryEtag))

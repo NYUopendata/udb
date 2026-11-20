@@ -132,7 +132,7 @@ public sealed class SqlSignatureAttachmentDeletionRepository : ISignatureAttachm
             if (rows.GetInt64(4) != requirement) return new(SignatureAttachmentDeletionStatus.NotCurrent);
             attempt = rows.GetGuid(0); original = new(rows.GetString(1), rows.GetGuid(2), rows.GetString(3));
         }
-        var manifest = await SqlSignatureUploadJournal.LoadForVerificationAsync(c, t, original, target, attempt, ct);
+        var manifest = await new SqlSignatureUploadManifestStore(c, t).LoadForVerificationAsync(original, target, attempt, ct);
         if (manifest is null) return new(SignatureAttachmentDeletionStatus.DataUnavailable);
         var matches = manifest.Value.Attempt.Files.Where(x => x.Id == request.AttachmentId).ToArray();
         if (matches.Length != 1) return new(SignatureAttachmentDeletionStatus.NotFound);

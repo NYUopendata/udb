@@ -71,7 +71,7 @@ public sealed class SqlNativeSignatureEvidenceVerifier : ISignatureEvidenceVerif
                     || string.IsNullOrWhiteSpace(header.Actor.Issuer) || string.IsNullOrWhiteSpace(header.Actor.LegacyUserKey)
                     || observation.SubmissionReference != school.Name + "/signatureSubmissions/" + observation.EvidenceId.ToString("N")
                     || observation.SourceRevision != "native-signature-v1:" + Convert.ToHexString(header.Hash)) return false;
-                var prepared = await SqlSignatureUploadJournal.LoadForVerificationAsync(c, t, header.Actor, school, header.Attempt, ct);
+                var prepared = await new SqlSignatureUploadManifestStore(c, t).LoadForVerificationAsync(header.Actor, school, header.Attempt, ct);
                 if (prepared is null || !CryptographicOperations.FixedTimeEquals(prepared.Value.Hash, header.Hash)) return false;
                 manifest = prepared.Value.Attempt;
                 if (manifest.RequirementRevision != header.Requirement || manifest.SummaryEtag != header.SummaryEtag || manifest.CreatedAt > header.CreatedAt) return false;
@@ -170,7 +170,7 @@ public sealed class SqlNativeSignatureEvidenceVerifier : ISignatureEvidenceVerif
             { return false; }
             var attempt = r.GetGuid(17);
             await r.DisposeAsync();
-            var prepared = await SqlSignatureUploadJournal.LoadForVerificationAsync(c, t, original, school,
+            var prepared = await new SqlSignatureUploadManifestStore(c, t).LoadForVerificationAsync(original, school,
                 attempt, budget.Token);
             return prepared is not null && prepared.Value.Attempt.Files.Count(x => x.Id == attachment
                 && x.File.SizeBytes == size && x.File.Sha256 == hash) == 1;
