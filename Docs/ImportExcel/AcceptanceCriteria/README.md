@@ -255,8 +255,6 @@ AcceptanceCriteria/
 
 ## References
 
-- **CHARTER.md**: Organizational commitment to quality and reliability
-- **PRINCIPLES.md**: Engineering principle #2 (Tests Must Pass)
 - **ADR-002**: ImportExcel refactoring strategy
 - **Work Item**: Project tracking (status, assignment)
 - **Specification**: Technical design (contracts, behavior)

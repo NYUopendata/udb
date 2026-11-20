@@ -1,6 +1,6 @@
 # ImportExcel/ExportExcel - Implementation Details
 
-> **Parent Document**: [CLAUDE.md](../../CLAUDE.md)
+> **Parent Document**: [README.md](../../README.md)
 > **Purpose**: Detailed implementation guide for Excel import/export functionality
 
 ---

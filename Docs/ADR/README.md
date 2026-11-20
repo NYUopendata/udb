@@ -188,9 +188,8 @@ Share the ADR with relevant stakeholders for feedback before marking as "Accepte
 
 ### Related Project Documentation
 
-- `CLAUDE.md` - IP_Web architecture overview
-- `PRINCIPLES.md` - Engineering principles
-- `Implementation-principle.md` - Detailed implementation guidance
+- `AGENTS.md` - Agent and contributor guidelines
+- `Docs/Architecture/` - IP_Web architecture details
 - `CHECKLIST.md` - Pre-commit verification checklist
 
 ---

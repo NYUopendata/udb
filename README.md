@@ -194,7 +194,7 @@ IP_Web.Git/
 └── 📄 IP_Web.sln                         # 主方案檔
 ```
 
-詳細專案結構請參閱 [CLAUDE.md](CLAUDE.md)。
+各層詳細說明請參閱 [Docs/Architecture/](Docs/Architecture/)。
 
 ---
 
@@ -221,17 +221,12 @@ vstest.console.exe
 - 透過 Visual Studio：開啟 `IP_Web.sln` → 設定 `ImportExcel` 為啟動專案 → 按 F5
 - 直接執行：`ImportExcel/bin/Release/ImportExcel.exe`
 
-詳細使用說明與配置方式請參閱 [Implementation-principle.md](Implementation-principle.md)。
-
 ---
 
 ## 📚 架構文件
 
 ### 主要文件
-- **[CLAUDE.md](CLAUDE.md)** - 架構概覽（中英對照版：[CLAUDE_zh-TW.md](CLAUDE_zh-TW.md)）
-- **[CHARTER.md](CHARTER.md)** - 組織章程與核心價值
-- **[PRINCIPLES.md](PRINCIPLES.md)** - 核心工程原則
-- **[Implementation-principle.md](Implementation-principle.md)** - 實作原則與指引
+- **[AGENTS.md](AGENTS.md)** - AI Agent 與協作者行動指南
 
 ### 詳細技術文件
 - **[Layer-Details.md](Docs/Architecture/Layer-Details.md)** - 架構層級詳細實作（[繁中版](Docs/Architecture/Layer-Details_zh-TW.md)）

@@ -1,884 +1,160 @@
-# IP_Web Codebase Architecture Overview
-
-## Assistant Response Language
-- Always respond in zh-TW (Traditional Chinese).
-
-## Mandatory Governance
-- Must follow CHARTER.md.
-- Must follow PRINCIPLES.md.
-
-## Executive Summary
-
-IP_Web is a comprehensive **Educational Data Management System** built on a layered architecture pattern with elements of Domain-Driven Design (DDD). The system manages institutional data for Taiwan's higher education institutions, with specialized modules for Excel import/export, reporting, student records, financial data, and university administration.
-
-**Key Characteristics:**
-- **Architecture Pattern:** Layered Architecture (4-5 tiers) with DDD principles
-- **Tech Stack:** .NET Framework 4.8, Entity Framework 6, C# 8.0
-- **Primary Database:** SQL Server via Entity Framework
-- **Dual Development Model:** Legacy monolithic + Modern microservices (ServicesAndWebApps)
-
----
-
-## 1. Overall Architecture Pattern
-
-### Layered Architecture (4 Tiers)
-
-```
-┌─────────────────────────────────────────────────────┐
-│  1. Presentation Layer (Forms/UI)                   │
-│     - Windows Forms Applications (ImportExcel, etc.)│
-│     - Web APIs (ServicesAndWebApps)                 │
-├─────────────────────────────────────────────────────┤
-│  2. Application Layer (Services/Business Logic)     │
-│     - IP_Web.Service.* projects                     │
-│     - Infrastructure.Service                        │
-│     - ImportExcel AppServices                       │
-├─────────────────────────────────────────────────────┤
-│  3. Domain Layer (Business Rules & Models)          │
-│     - IP_Web.Domain.* projects (context-specific)   │
-│     - IP_Web.DataAccess.* projects                  │
-│     - Core domain entities & repositories           │
-├─────────────────────────────────────────────────────┤
-│  4. Infrastructure Layer (Data Access & Utilities)  │
-│     - Entity Framework DbContext (IP_Web.DataContext)
-│     - IP_Web.DataAccess.IP (EF entities)            │
-│     - IP_Web.DataAccess.Repository (patterns)       │
-│     - Infrastructure helper classes                 │
-├─────────────────────────────────────────────────────┤
-│  5. Persistence Layer                               │
-│     - SQL Server Database                           │
-│     - Views (for reporting)                         │
-└─────────────────────────────────────────────────────┘
-```
-
----
-
-## 2. Key Architectural Layers & Responsibilities
-
-### 2.1 Domain Layer (IP_Web.Domain.*)
-
-**Projects:**
-- `IP_Web.Domain` (Core domain definitions)
-- `IP_Web.Domain.Common` (Shared utilities, email services, SysSeq)
-- `IP_Web.Domain.System` (System management entities)
-- `IP_Web.Domain.Student` (Student-related entities)
-- `IP_Web.Domain.Teacher` (Teacher-related entities)
-- `IP_Web.Domain.School` (School/Institution entities)
-- `IP_Web.Domain.Finance` (Financial management)
-- `IP_Web.Domain.Evaluation` (Evaluation data)
-- `IP_Web.Domain.ReportBase` (Report infrastructure)
-- `IP_Web.Domain.ReportVerification` (Report validation)
-- `IP_Web.Domain.UniversityMaterial` (University materials)
-- `IP_Web.Domain.Research` (Research data)
-- `IP_Web.Domain.Ulist` (University list management)
-- `IP_Web.Domain.Manage` (General management)
-
-**Responsibilities:**
-- Define core domain models and business entities
-- Encapsulate business rules and invariants
-- Domain-level validation logic
-- Event and notification patterns
-- ViewModels for UI binding (use `AbstractViewModel` pattern)
-
-**Key Patterns:**
-- Entities are generated from Entity Framework (auto-generated from database schema)
-- ViewModel pattern with `ColumnSequence` attributes for Excel export mapping
-- Service locator pattern for cross-domain dependencies
-- Inheritance hierarchy: `AbstractViewModel` → Domain-specific ViewModels
-
-**Example ViewModel Pattern:**
-```csharp
-public abstract class AbstractViewModel : IFlattenValue
-{
-    public abstract bool UseGenerateValues { get; }
-    public abstract IEnumerable<object> ManualFlattenValue();
-    public IEnumerable<string> AutoFlattenValue(string[] columns)
-}
-```
-
----
-
-### 2.2 Data Access Layer (IP_Web.DataAccess.*)
-
-**Projects:**
-
-#### A. IP_Web.DataAccess.IP
-- Entity Framework generated classes from the IP database schema
-- Contains ~500+ entity classes representing database tables
-- Examples: `SYS_B_USER`, `SYS_B_USER_GROUP`, `STUDENT`, `TEACHER`, etc.
-- Includes database views and stored procedure results
-- **No business logic** - purely data mapping
-
-#### B. IP_Web.DataAccess.Heip
-- Similar to IP but for HEIP (Higher Education Information Platform) database
-- Student records, financial data from HEIP source system
-- Parallel data models for cross-system integration
-
-#### C. IP_Web.DataAccess.Repository
-- **Generic Repository Pattern Implementation**
-- Implements Unit of Work pattern
-- Factory methods for DbContext creation
-
-**Key Patterns:**
-```csharp
-public interface IRepository<TEntity>
-{
-    TEntity GetSingle(Expression<Func<TEntity, bool>> whereCondition);
-    void Add(TEntity entity);
-    void Delete(TEntity entity);
-    IEnumerable<TEntity> GetAll(Expression<Func<TEntity, bool>> whereCondition);
-    IQueryable<TEntity> GetQueryable();
-    long Count(Expression<Func<TEntity, bool>> whereCondition);
-}
-
-public interface IBaseRepository<T> : IRepository<T> where T : class
-{
-    T Create(T obj);
-    T Find(string key);
-    bool Delete(string key);
-    IList<T> Select(...);
-}
-```
-
-**DbContext Management:**
-- `DbContextFactory` - Creates and manages DbContext instances
-- `DbContextScope` - Ambient context for data access scope management
-- `ContextManager` - Centralized DbContext access by context type
-- Supports both IP and HEIP contexts
-
-**Unit of Work Pattern:**
-- `IUnitOfWork` interface for transaction management
-- SaveChanges coordination across repositories
-
----
-
-### 2.3 Application/Service Layer (IP_Web.Service.*)
-
-**Projects:**
-- `IP_Web.Service.System` (System management services)
-- `IP_Web.Service.ReportBase` (Reporting functionality)
-- `IP_Web.Service.ReportVerification` (Report validation)
-- `IP_Web.Service.Report` (Specific report services)
-- `IP_Web.Service.Base` (Base classes for services)
-- `IP_Web.Service.Common` (Common service utilities)
-- `IP_Web.Service.Ulist` (University list management)
-
-**Service Architecture:**
-
-#### Service Inheritance Hierarchy
-```csharp
-// Single entity operations
-public abstract class BaseService<T> : IService<T> where T : class
-{
-    public IBaseRepository<T> Repository;
-    public virtual T Create(T obj);
-    public virtual T Find(string key);
-    public virtual IList<T> Select(...);
-}
-
-// Entity + ViewModel mapping
-public abstract class BaseService<T1, T2> : IService<T1, T2>, IViewFactory
-    where T1 : class
-    where T2 : class, new()
-{
-    // Handles mapping between entity and view model
-    // Manages cross-cutting concerns (validation, logging)
-}
-
-// Complete CQRS-like service
-public abstract class BaseService<TViewModel, TEntity, TRepository>
-{
-    TEntity Find(Expression<Func<TEntity, bool>> whereCondition);
-    TViewModel GetSingle(...);
-    IResult Validation(TViewModel entity);
-    IResult Add(TViewModel entity);
-}
-```
-
-**Example Service Implementation:**
-```csharp
-public class SysUserGroupService : 
-    ServiceBase<SysUserGroupViewModel, SYS_B_USER_GROUP, SysUserGroup, SYS_B_USER_GROUP_LOG>,
-    ISysUserGroupService
-{
-    // Operates with:
-    // - ViewModel (for UI)
-    // - Entity (database entity)
-    // - Domain Model (business logic)
-    // - Log Entity (audit trail)
-}
-```
-
-**Responsibilities:**
-- CRUD operations orchestration
-- Business logic execution
-- Cross-domain coordination
-- Data validation and transformation
-- Logging and audit trail management
-- Conversion between entities and ViewModels
-
-**Service Return Types:**
-```csharp
-public interface IResult
-{
-    bool Success { get; }
-    string Message { get; }
-    object Data { get; }
-}
-```
-
----
-
-### 2.4 Infrastructure Layer
-
-**Projects:**
-- `Infrastructure` - Core utilities, helpers, validation, logging
-- `Infrastructure.Data` - Data access abstractions
-- `Infrastructure.Service` - Service-level utilities (email, etc.)
-- `Infrastructure.Shared` - Cross-cutting utilities
-- `Infrastructure.WebExtension` - Web-specific extensions
-
-**Key Components:**
-
-#### A. Helper & Utility Classes
-```
-Infrastructure/
-├── Helper/
-│   ├── Log/ (Logging, StopWatch)
-│   ├── Password/ (PasswordGenerator)
-│   ├── Validation/ (Validation framework)
-│   ├── Extension/ (String, Int extensions)
-│   ├── Result/ (Standardized response objects)
-│   ├── PageParameter/ (Pagination support)
-│   ├── Domain/ (DomainEvent, DomainEventHandle)
-│   └── MemoryCache/ (Caching utilities)
-├── DataAccess/
-│   ├── Context/ (BaseContext, ContextManager)
-│   ├── Repository/ (GenericRepository, ReadOnlyRepository)
-│   └── DbFactory/ (IDbContextFactory)
-├── Entity/ (BaseEntity for all domain objects)
-└── Validation/ (ISelfValidation, IValidationRule)
-```
-
-#### B. Validation Framework
-- `ISelfValidation` - Objects that validate themselves
-- `IValidationRule` - Reusable validation rules
-- `ValidationResult` - Structured error reporting
-- Supports both attribute-based and fluent validation
-
-#### C. Authorization
-- `IOpenDataPrincipal` - Principal abstraction for access control
-- Role-based access control patterns
-
-#### D. File & Export Utilities
-- `IReportReader` - Reading report templates
-- `ReportTemplatePrinter` - Printing/exporting functionality
-- GemBox.Document integration for document generation
-
----
-
-### 2.5 API/Web Layer (ServicesAndWebApps)
-
-**Modern Microservices Architecture (Evolving):**
-
-**Directory Structure:**
-```
-ServicesAndWebApps/
-├── src/
-│   ├── Infrastructure/
-│   │   └── IP.Infrastructure.Domain/ (NET 5.0 - shared domain)
-│   └── Services/
-│       └── UniversityAffairs/
-│           └── Universities/
-│               ├── IP.Universities.Domain/ (DDD domain models)
-│               ├── IP.Universities.Api/ (REST API endpoints)
-│               ├── IP.Universities.Infrastructure/ (EF Core DbContext)
-│               └── Tests/ (Unit & Functional tests)
-```
-
-**Technology Stack (Microservices):**
-- .NET 5.0 (vs .NET Framework 4.8 in legacy)
-- Entity Framework Core (vs EF 6)
-- REST APIs
-- Clean Architecture with DDD
-
-**Service Example: Universities Service**
-- Domain layer with aggregate roots and bounded contexts
-- API layer with controllers
-- Infrastructure with EF Core contexts
-- Comprehensive test coverage
-
----
-
-## 3. Key Design Patterns Used
-
-### 3.1 Repository Pattern
-- Generic repository with LINQ support
-- Factory pattern for repository creation
-- Read-only and write repositories separated
-
-### 3.2 Unit of Work Pattern
-- `IUnitOfWork` manages transaction boundaries
-- Coordinates multiple repositories
-- Centralized SaveChanges logic
-
-### 3.3 Factory Pattern
-- `DbContextFactory` - Creates DbContext instances
-- `GenericRepositoryFactory` - Creates typed repositories
-- `DbContextScopeFactory` - Creates ambient scope containers
-
-### 3.4 Service Locator Pattern (with Entity Framework)
-- `ContextManager.GetObjectContext(contextType)` - Retrieves DbContext
-- Supports multiple database contexts (IP, HEIP)
-- Ambient context for per-request state
-
-### 3.5 Template Method Pattern
-- `BaseService<T>` and `BaseService<T1, T2>` define operation templates
-- Subclasses override specific behaviors
-- Standardizes CRUD operation contracts
-
-### 3.6 Strategy Pattern
-- Multiple DbContext implementations (IP, HEIP)
-- Interchangeable validation rules
-- Different export strategies (GemBox, LinqToExcel, Dapper)
-
-### 3.7 Specification Pattern
-- `ISpecification<T>` for business rule evaluation
-- Validation rules as composable specifications
-- Domain-driven validation
-
-### 3.8 Adapter Pattern
-- Excel row data → Command object mapping (ExcelToCommandParserService)
-- Multiple data source integrations (IP, HEIP, OpenData)
-- Format conversion (JSON, Excel, XML)
-
-### 3.9 Command Pattern (in ImportExcel)
-- Excel import operations as commands
-- Deferred execution and queuing
-- Undo/redo support structure
-
-### 3.10 Parser Pattern (YAML-Driven)
-- `ExcelToCommandParserService` - Parses Excel rows to typed objects
-- YAML specifications define parser behavior
-- Type-safe expression tree-based binding
-
----
-
-## 4. ImportExcel/ExportExcel Functionality
-
-### 4.1 ImportExcel Project Structure
-
-**Purpose:** Windows Forms application for importing Excel data into the system
-
-**Key Components:**
-
-#### A. Core Services
-```
-ImportExcel/
-├── OpenDataInputModel/
-│   ├── Shared/Services/
-│   │   ├── ExcelToCommandParserService.cs
-│   │   ├── IExcelToCommandParser.cs
-│   │   └── ExcelToCommandParserService.yaml
-│   ├── Student/
-│   │   ├── SirdStudySituation/
-│   │   ├── SirdContinuingEducationAndExchangeStudents/
-│   │   ├── DepartmentRegistrationRate/
-│   │   └── AppService (IAppService, AppService)
-│   ├── Finance/
-│   ├── Teacher/
-│   └── Research/
-├── Tool/
-│   ├── DictService.cs (Dictionary utilities)
-│   └── ExportService.cs (Export functionality)
-├── Queries/
-│   ├── UniversityQueryService.cs
-│   ├── HistoryQueryService.cs
-│   ├── NationQueryService.cs
-│   └── OpenData/UniversityContactQueryService.cs
-└── UlistInputModel/
-    └── AppService/
-        ├── IUlistAppService.cs
-        └── UlistAppService.cs
-```
-
-#### B. ExcelToCommandParserService Architecture
-
-**YAML Specification (v1.1.0):**
-
-```yaml
-domain_service:
-  name: ExcelToCommandParserService
-  interface: IExcelToCommandParser
-  responsibility:
-    - Parse flat Excel row data into strongly-typed command objects
-    - Map column values to properties by header name or HeaderAttribute
-    - Perform type conversion without application-layer dependency
-
-interface:
-  methods:
-    - Parse<TCommand>(string[] columnValues, string[] contentHeaders, bool findByColumnAttribute)
-      where TCommand : class, new()
-
-mapping_strategy:
-  - Property name matching (default)
-  - HeaderAttribute matching (optional)
-
-conversion:
-  mechanism: TypeDescriptor
-  behavior:
-    - trim_quotes: true
-    - trim_whitespace: true
-    - type_mismatch: throw FormatException
-```
-
-**Implementation Pattern:**
-```csharp
-public sealed class ExcelToCommandParserService : IExcelToCommandParser
-{
-    public TCommand Parse<TCommand>(string[] columnValues, string[] contentHeaders, 
-        bool findByColumnAttribute = false)
-        where TCommand : class, new()
-    {
-        // 1. Create instance using reflection
-        var newExpression = Expression.New(typeof(TCommand));
-        var bindings = new List<MemberBinding>();
-
-        // 2. For each property, find corresponding column
-        foreach (var property in targetType.GetProperties())
-        {
-            // Map by HeaderAttribute or property name
-            string rawValue = FindColumnValue(property, contentHeaders, columnValues, 
-                findByColumnAttribute);
-
-            if (rawValue == null) continue; // missing column
-
-            // 3. Type conversion using TypeDescriptor
-            var converter = TypeDescriptor.GetConverter(property.PropertyType);
-            var converted = converter.ConvertFrom(trimmed); // includes error handling
-            
-            // 4. Build member binding using Expression Tree
-            bindings.Add(Expression.Bind(property, 
-                Expression.Constant(converted, property.PropertyType)));
-        }
-
-        // 5. Compile expression and execute
-        var memberInit = Expression.MemberInit(newExpression, bindings);
-        return memberInit.Compile()();
-    }
-}
-```
-
-**Design Constraints (from YAML spec):**
-- Domain service must be stateless
-- No dependency on infrastructure or Excel libraries
-- Expression Tree used to avoid reflection-based setters
-- Missing columns ignored; only mapped properties bound
-
-#### C. App Services Pattern
-
-Each domain (Student, Finance, Teacher, etc.) has:
-
-```csharp
-public interface IStudySituationAppService
-{
-    List<ImportResult> ImportFromExcel(string filePath);
-    ValidationResult ValidateData(StudySituationCommand[] commands);
-    void BatchInsert(StudySituationCommand[] commands);
-}
-
-public class StudySituationAppService : IStudySituationAppService
-{
-    private readonly ExcelToCommandParserService _parser;
-    private readonly IRepository<STUDENT_STUDY_SITUATION> _repository;
-    private readonly IValidationService _validation;
-    
-    public List<ImportResult> ImportFromExcel(string filePath)
-    {
-        var excel = LoadExcelFile(filePath);
-        var headers = excel.Headers;
-        var commands = new List<StudySituationCommand>();
-        
-        foreach (var row in excel.Rows)
-        {
-            var cmd = _parser.Parse<StudySituationCommand>(
-                row.Values, headers, findByColumnAttribute: true);
-            commands.Add(cmd);
-        }
-        
-        var validationResults = _validation.Validate(commands);
-        if (!validationResults.IsValid) return validationResults.Errors;
-        
-        _repository.BatchInsert(MapToEntities(commands));
-        return successResults;
-    }
-}
-```
-
-### 4.2 ExportExcel Project Structure
-
-**Purpose:** Export data to Excel for reporting and external consumption
-
-**Key Features:**
-- Multiple export formats (Excel, Word, PDF via GemBox.Document)
-- Template-based export
-- Data aggregation and formatting
-- Schema-driven transformations
-
-**Architecture:**
-```
-ExportExcel/
-├── Teachers/
-├── Students/
-├── Finance/
-├── Reports/
-│   └── (Report-specific exporters)
-├── Templates/
-│   └── (Excel/Word templates)
-└── Services/
-    ├── ExportService
-    ├── ReportExporter
-    └── TemplateProcessor
-```
-
----
-
-## 5. Project Dependencies & Relationships
-
-### 5.1 Dependency Graph (Layered)
-
-```
-Presentation
-    ↓ (depends on)
-Services (IP_Web.Service.*)
-    ↓
-Infrastructure + Domain
-    ├── Infrastructure (helpers, validation, logging)
-    ├── Domain (IP_Web.Domain.*)
-    └── DataAccess
-        ├── Repository (patterns)
-        ├── IP (EF entities)
-        └── HEIP (alternate DB entities)
-            ↓
-        DataContext (DbContext)
-            ↓
-        SQL Server Database
-```
-
-### 5.2 Key Module Dependencies
-
-**IP_Web.Service.System** depends on:
-- Infrastructure
-- IP_Web.DataAccess.Heip
-- IP_Web.DataAccess.IP
-- IP_Web.DataAccess.Repository
-- IP_Web.Domain.Common
-- IP_Web.Domain.ReportBase
-- IP_Web.Domain.System
-- IP_Web.Service.ReportBase
-
-**IP_Web.Domain.Common** depends on:
-- Infrastructure
-- IP_Web.Domain (core)
-- IP_Web.DataAccess.IP
-- IP_Web.DataAccess.Repository
-
-**ImportExcel.AppService** depends on:
-- IP_Web.Service.* (all domain services)
-- ExcelToCommandParserService (shared)
-- Domain entities
-
-**ServicesAndWebApps Services** depend on:
-- IP.Infrastructure.Domain (shared bounded context)
-- Entity Framework Core (isolated stack)
-
----
-
-## 6. Data Access Patterns
-
-### 6.1 DbContext Management
-
-**Multi-Database Support:**
-```csharp
-public enum DataAccessContext
-{
-    DataAccessIP,      // Main institutional database
-    DataAccessHEIP     // HEIP (Higher Education) database
-}
-
-// Usage
-var ipContext = ContextManager.GetObjectContext(DataAccessContext.DataAccessIP) as IPEntities;
-var heipContext = ContextManager.GetObjectContext(DataAccessContext.DataAccessHEIP) as HEIPEntities;
-```
-
-**DbContextScope Pattern (Ambient Context):**
-```csharp
-using (var scope = new DbContextScope())
-{
-    // Automatic SaveChanges on dispose
-    var service = new SomeService();
-    service.DoWork();
-} // SaveChanges called automatically
-```
-
-### 6.2 Repository Access
-
-**Generic Repository Pattern:**
-```csharp
-// Type-safe, LINQ-based
-IRepository<USER> userRepo = factory.Create<USER>();
-var users = userRepo
-    .GetAll(u => u.ACTIVE == "Y")
-    .OrderBy(u => u.USER_NAME)
-    .ToList();
-
-// Direct SQL fallback
-var results = repo.SqlQuery("SELECT * FROM USERS WHERE ...", parameters);
-```
-
-### 6.3 View-Based Reporting
-
-- Materialized database views for complex queries
-- Examples: `QA_OPENDATA_STAT_AUDIT_FORM_VIEW`, `SBRD_UNIVERSITY_MTL`
-- Read-only repository support
-- Supports aggregation without stored procedures
-
----
-
-## 7. Important Architectural Decisions
-
-### 7.1 ViewModel Pattern for UI Binding
-**Decision:** Use ViewModels as projection layer between entities and UI
-**Rationale:** Decouples domain entities from UI requirements; supports mapping across aggregate boundaries
-**Implementation:** `AbstractViewModel` with `ColumnSequence` attributes
-
-### 7.2 Multiple DbContext Strategy
-**Decision:** Maintain separate DbContext for IP and HEIP databases
-**Rationale:** Integrates external higher education data without coupling; allows independent scaling
-**Trade-off:** Added complexity in context management
-
-### 7.3 Expression Tree-Based Binding
-**Decision:** Use LINQ Expression Trees in ExcelToCommandParserService instead of reflection-based setters
-**Rationale:** Better performance for bulk operations; avoids repeated reflection; more testable
-**Constraint:** Domain service remains infrastructure-agnostic
-
-### 7.4 Dual Architecture (Legacy + Microservices)
-**Decision:** Maintain legacy monolithic while building new microservices (ServicesAndWebApps)
-**Rationale:** Gradual migration path; reduces risk; allows parallel development
-**Migration Path:** Extract services one bounded context at a time
-
-### 7.5 YAML-Driven Specifications
-**Decision:** Document service contracts in YAML (not just code)
-**Rationale:** Source of truth for behavior; enables code generation; improves traceability
-**Usage:** ExcelToCommandParserService, Transformer specifications
-
-### 7.6 Service Inheritance Over Composition
-**Decision:** Deep inheritance hierarchy for services (BaseService → DomainService → ConcreteService)
-**Rationale:** Code reuse for common CRUD patterns; consistent operation contracts
-**Risk:** Fragile base class problem; requires careful versioning
-
-### 7.7 Unit of Work at Service Layer
-**Decision:** Transaction management at service level, not repository level
-**Rationale:** Supports multi-repository transactions; aligns with use case boundaries
-**Implementation:** `IUnitOfWork` managed by DbContextScope
-
-### 7.8 No Async/Await (Legacy Stack)
-**Decision:** Synchronous operations in .NET Framework 4.8 codebase
-**Rationale:** Legacy technology choice; works for internal apps; migration cost high
-**Status:** New microservices (NET 5.0) will support async patterns
-
----
-
-## 8. Cross-Cutting Concerns
-
-### 8.1 Validation Framework
-- Multi-layer validation:
-  1. **Entity-level:** Database constraints
-  2. **Service-level:** Business rule validation
-  3. **UI-level:** Client-side rules
-- `IValidationRule` interface for composable rules
-- `ValidationResult` with detailed error messages
-- Attribute-based metadata
-
-### 8.2 Logging & Monitoring
-- `WriteLog` utility for structured logging
-- `StopWatch` for performance monitoring
-- Audit trail via log entities (e.g., `SYS_B_USER_GROUP_LOG`)
-- TRX_DATE, TRX_USER_KEY tracking in all entities
-
-### 8.3 Caching
-- `MemoryCache` helper for in-process caching
-- Dictionary caching for lookups
-- Cache invalidation on entity updates
-
-### 8.4 Email Notification
-- `IEmailNotification` abstraction
-- `INotificationService` implementation
-- Template-based messages
-- Supports async operations
-
-### 8.5 Authorization & Access Control
-- `IOpenDataPrincipal` for user context
-- Role-based access control
-- User group function mapping
-- Unit-level (UNI_UNIT) authorization
-
----
-
-## 9. Testing Strategy
-
-**Test Projects:**
-- `IP_Web.Domain.UnitTests` - Domain logic tests
-- `IP.Universities.Unittests` - Microservice unit tests
-- `IP.Universities.FunctionalTests` - Integration tests
-- `ImportExcel.FunctionalTests` - Excel import validation
-- Various integration test projects
-
-**Testing Patterns:**
-- Repository mock patterns
-- Service behavior verification
-- Entity state tracking
-- Fixture-based setup
-
----
-
-## 10. Development Workflow & Code Organization
-
-### 10.1 Solution Organization (Root Level)
-
-```
-IP_Web.Git/
-├── IP_Web.Domain.*                    # Domain projects (mono-layer)
-├── IP_Web.Service.*                   # Application services
-├── IP_Web.DataAccess.*                # Data access layer
-├── IP_Web.DataContext                 # DbContext definitions
-├── Infrastructure*                    # Cross-cutting utilities
-├── ImportExcel                        # Excel import application
-├── ExportExcel                        # Excel export application
-├── ExportExcelService                 # Export services
-├── ServicesAndWebApps                 # Modern microservices (evolving)
-├── Docs/                              # Documentation & specifications
-│   ├── ImportExcel/                   # Parser YAML specs
-│   ├── Instructions/                  # Transformer specifications
-│   └── 統計說明/                       # Statistical definitions (JSON)
-├── Tests/                             # Test projects
-├── Tools/                             # Utility scripts
-└── IP_Web.sln                         # Main solution file
-```
-
-### 10.2 Naming Conventions
-
-**Projects:**
-- `IP_Web.Domain.{Subdomain}` - Domain layer
-- `IP_Web.Service.{Subdomain}` - Application services
-- `IP_Web.DataAccess.{Database}` - Data access
-
-**Namespaces:**
-- `IP_Web.Domain.{Subdomain}` - Models, entities, domain logic
-- `IP_Web.Service.{Subdomain}` - Service implementations
-- `IP_Web.Service.{Subdomain}.Interface` - Service contracts
-- `IP_Web.Service.{Subdomain}.ViewModel` - UI projections
-
-**Classes:**
-- Entity: `[SCHEMA]_[TABLE_NAME]` (e.g., `SYS_B_USER`)
-- Service: `{Domain}{Function}Service` (e.g., `SysUserGroupService`)
-- ViewModel: `{Domain}{Entity}ViewModel` (e.g., `SysUserGroupViewModel`)
-- Repository: `{Entity}Repository` (usually auto-generated)
-
----
-
-## 11. Architectural Challenges & Evolution
-
-### 11.1 Current Challenges
-1. **Monolithic at Scale:** Single database with 500+ entities makes changes risky
-2. **Service Inheritance Depth:** Deep inheritance hierarchy difficult to understand
-3. **ViewModel Proliferation:** Many ViewModels reduce discoverability
-4. **No Async Support:** Blocks scalability improvements
-5. **Context Coupling:** Some services depend on multiple DbContexts
-
-### 11.2 Evolution Path (ServicesAndWebApps)
-1. **Bounded Contexts:** Extract by domain (Universities, Reports, Finance, etc.)
-2. **Microservices:** Independent deployment, scaling, tech choices
-3. **Event-Driven:** Domain events instead of direct service calls
-4. **CQRS:** Separate read and write models for complex domains
-5. **API-First:** Contract-driven development
-
-### 11.3 Key Improvements in Progress
-- NET 5.0 migration (microservices layer)
-- Entity Framework Core (vs EF 6)
-- Async/await support
-- DDD aggregate roots and value objects
-- Test-driven development
-- YAML-based specifications for traceability
-
----
-
-## 12. Quick Reference: Key Abstractions
-
-### Core Interfaces
-```csharp
-// Service contracts
-IService<TEntity>                      // Single entity operations
-IService<TEntity, TViewModel>          // With mapping
-IService<TViewModel, TEntity, TRepo>   // Full generic
-IServiceViewData<T>                    // View data generation
-IServiceLog<M, L>                      // Logging/audit
-
-// Repository patterns
-IRepository<T>                         // Read operations
-IBaseRepository<T>                     // Full CRUD
-IDbContextFactory                      // Context creation
-IUnitOfWork                            // Transaction management
-IDbContextScope                        // Ambient context
-
-// Domain patterns
-IAggregateRoot                         // DDD aggregate root
-IDomainEventRepository                 // Event sourcing
-ISpecification<T>                      // Business rules
-ISelfValidation                        // Self-validating entities
-
-// Cross-cutting
-IResult                                // Standard response
-IValidationRule                        // Composable validation
-IPasswordGenerator                     // Security
-IReportTemplatePrinter                 // Rendering
-```
-
----
-
-## 13. Recommended Learning Path
-
-For new developers joining the project:
-
-1. **Start with Legacy Stack Understanding (Week 1)**
-   - Read: `IP_Web.Domain.Common`
-   - Understand: Entity Framework setup, DbContext
-   - Practice: Write simple service
-
-2. **Master Service Patterns (Week 2)**
-   - Study: `IP_Web.Service.System` implementations
-   - Understand: BaseService inheritance, ViewModels
-   - Practice: Implement domain service with CRUD
-
-3. **Data Access Mastery (Week 3)**
-   - Study: Repository pattern, DbContextScope
-   - Understand: Multi-context management (IP, HEIP)
-   - Practice: Write repository with complex LINQ
-
-4. **Excel Import Deep Dive (Week 4)**
-   - Study: ExcelToCommandParserService
-   - Understand: YAML specifications, Expression Trees
-   - Practice: Add new import domain
-
-5. **Microservices Exploration (Week 5)**
-   - Study: ServicesAndWebApps structure
-   - Understand: DDD patterns (aggregates, repositories)
-   - Practice: Migrate one service to NET 5.0
-
----
-
-## Conclusion
-
-IP_Web is a mature, well-structured enterprise system managing critical higher education data. While the legacy monolithic architecture has served well, the new ServicesAndWebApps initiative represents the strategic evolution toward modern, scalable microservices. The consistent use of design patterns and clear architectural layering makes the codebase maintainable despite its scale.
-
-Key to understanding IP_Web is recognizing the **dual architecture**: maintain the legacy while progressively extracting bounded contexts into independent services. The YAML-driven specifications and Expression Tree-based parsing demonstrate thoughtful, domain-driven engineering decisions that support long-term evolution.
+# Repository Guidelines
+
+## 專案定位
+
+本 repo 同時包含：
+
+- AI Agent 契約邊界治理的研究設計與論文材料。
+- C#／TypeScript 程式結構掃描工具。
+- Graph 契約、基準鎖定與差異比較工具。
+- Symbol Explorer 的介面與呈現設計。
+
+先辨識任務屬於研究寫作、文件維護、契約設計、程式實作或工具操作，再選擇處理流程。
+
+工程工具的驗證結果，不代表正式研究實驗已完成。候選設計不因存放於 core 就自動成為已核准契約。
+
+所有使用者可見的說明與回覆預設使用繁體中文。
+
+## 行動準則
+
+1. **確認任務。** 明確掌握本次目的、處理對象、允許範圍與完成條件。使用者要求先討論時，先提出具體草案；既有對話已確認的資訊，不重複詢問。
+
+2. **查核現況。** 依下方閱讀順序取得足夠上下文，優先查清會影響下一步的問題。區分事實、假設與未知資訊，不憑猜測修改，也不補造需求、核准紀錄、測試結果或狀態資料。
+
+3. **選定有限行動。** 維持達成目的所需的最小工作範圍，避免混入無關重構。複雜任務拆成可分別檢查的步驟，各步驟應有明確對象、預期結果與檢查方式。
+
+4. **執行並核對。** 完成已授權的工作，依實際結果核對預期。結果不符時，先查明原因並修正計畫；矛盾或阻擋依「回覆與阻擋處理」辦理。
+
+5. **確認完成並交接。** 對照完成條件，依下方驗證與交接規定完成檢查及必要紀錄。未執行的檢查不得描述為通過；清楚區分已完成、待核准、延後與尚未驗證。部分結果不得代替整體完成。
+
+## 開始工作的閱讀順序
+
+1. 確認目前 repo root、分支與工作樹狀態。
+2. 閱讀 [README.md](README.md)，掌握系統定位與五問導覽。
+3. 閱讀 [core/progress/index.md](core/progress/index.md)，掌握目前階段與下一步。
+4. 依任務閱讀對應模組的 current handoff。
+5. 修改前完整閱讀目標檔案及相關規格、契約與測試計畫。
+
+涉及既有選擇、優先序、契約或例外時，先查 [ADR 總入口](core/desicions/index.md)與所屬範圍的索引，再讀相關決策與原始核准來源。
+
+依任務選擇閱讀範圍，不必每次讀完整個 repo。歷史文件中的工作目錄、分支與指令不可直接視為目前環境。
+
+## 文件職責與判讀
+
+- README.md：系統定位、五問摘要與操作導覽；不重複維護測試數量。
+- core/progress/index.md：目前進度與下一步的統一入口。
+- core/progress/<scope>/：該範圍的 current handoff、worklog、任務與備註；其 archive 保存歷史。
+- core/design：需求、設計與候選變更。
+- core/desicions：按 repo-governance、projects/<project>、cross-project 分類的人類決策；依據直接留在各筆 ADR。
+- core/boundaries/contracts：契約定義與責任邊界。
+- core/boundaries/tests：測試計畫與行為規格。
+- core/evidence：驗收結論；路徑、時區與搬移追溯依 [Evidence／Trace 規範](core/boundaries/evidence-trace-policy.md)。
+- core/trace：既有已追蹤的歷史執行紀錄與必要原始輸出；新執行產物依同一規範保存。
+- 各 archive 目錄：歷史追溯資料。
+
+核准範圍以對應核准紀錄為準。文件衝突時，查核來源、時間、版本與適用範圍；無法判定時明列衝突，不自行選擇有利於繼續工作的版本。
+
+遵守平台指示、適用的上層規則與當前使用者授權；本檔不得被解讀為可覆寫這些指示。
+
+## 目錄與來源管理
+
+- src：production code 與工具原始碼；src/automation 放已有穩定操作介面、將較複雜內部流程收斂起來的自動化工具（包含配合 skills 的 CLI）。小型獨立腳本放 scripts/。
+- skills：repo 維護的 SKILL.md 與共用指引，不放在 src/automation。
+- tests：測試程式與測試專案。
+- external：外部輸入、回饋與未審材料；`external/issues/` 集中議題、`external/bugs/` 保存已記錄缺陷；`external/runs/` 保存本機執行紀錄與原始產物，Git 忽略。
+- core：研究、設計、契約、進度與證據文件。
+- view：由來源資料產生的衍生內容；`view/observed/` 保存可供閱讀的觀察整理，須保留其原始依據與判斷限制。
+- .assets：依工具契約保存的 Graph 與基準產物。
+- tools：既有發佈工具；程式修改應回到 src。
+
+禁止在 core 產生未授權的程式。執行過程臨時產生、非交付物的程式、專案與不需保留的資料只能放暫存區（如 `/tmp`）；需要保留的執行紀錄與輸出存於 `external/runs/`，不得當成 Trace 附件或擅自新增為 src 工具。已授權的契約宣告仍依原位置管理；交付的產品／工具與測試程式分別放 src／tests。
+
+外部收到的原始材料先進入 external，經整理與使用者確認後再存入 core；其他新材料沿用 external intake，衍生內容應修改其來源並重新產生。
+
+設計文件的位置：
+
+- L1～L3：`core/design/specs/<專案>/<scope>/`。
+- L4～L6 的受管文件：`core/boundaries/<專案>/<scope>/`。
+- L4 契約宣告：`src/contracts/<專案>-contracts/`。
+- 尚未遷移的舊結構：`core/design/spec/<scope>/`；遷移後原樣移到 `core/design/archive/<scope>/`。
+
+各層的形式、前置與核准依 [六層指引](skills/design-layer/design-layers.md)與 [Spec 分層規範](core/knowledge/spec-layering-policy.md)；受管文件的建立、狀態與版本由 `tools/document-cli` 執行與檢查。
+
+## Skills 使用原則
+
+需求明確落在已提供 skill 的適用範圍內時，先閱讀該 skill，再依其正式入口操作。
+
+區分 skill source、部署位置與執行產物。不得將部署位置誤認為來源，也不得在 research 自行補入其他 repo 已維護的 generic skill source。
+
+其他 repo 的命令、治理狀態與 gate，須先確認 research 已接入且適用，才能使用。
+
+完成 HTML 資訊報表後，依 [report-journal](skills/report-journal/SKILL.md) 編排並登錄；不以編排或列入索引推定人類核准或驗收。
+
+## 變更原則
+
+- 保留使用者未授權處理的工作成果。
+- 優先使用 repo-relative 路徑。
+
+涉及程式或契約變更時，遵循 contract-first、test-second，再對齊 implementation。修改前先確認現有契約與驗收案例；新增或修正行為時，確認測試能偵測目標缺陷。
+
+## 提交原則
+
+一個明確任務作為完整變更單位，先完成修改、適用驗證與必要交接，交給使用者審查並釐清疑問。只有使用者明確確認沒有疑問、同意提交後，才建立原子性 commit。
+
+- 不因完成中間步驟、準備工作或文件整理就自行提交；使用者要求修正時，持續完成同一任務。
+
+- 一個 commit 對應一個可獨立審查、驗證及撤回的目的；共同完成該目的的程式、文件與必要交接一併提交，不混入其他工作。
+
+- 檢查失敗或任務尚未完成時，說明缺口，不以 commit 取代完成或審查。
+
+- commit 授權僅限使用者確認的變更範圍；後續變更須重新確認。push 仍須使用者明確授權。
+
+## 契約與基準保護
+
+- Scanner 產生 Observed／Candidate，不負責核准 Expected。
+- Expected／Lock 的建立或修改須有對應審閱與授權。
+- 不得為消除差異而自行重鎖基準。
+- 涉及鎖版文件時，先查核其變更與重鎖規則。
+- 不手動編造摘要、工具身分或核准證據。
+- Graph 結構相等不等於行為正確。
+- partial coverage 必須保留，不得宣稱完整驗證。
+
+需求涉及已核准邊界時，確認授權是否涵蓋契約變更。超出範圍時，提出具體差異、影響與修訂理由。
+
+## 操作與驗證
+
+操作、建置與測試以對應模組 README 為入口。
+
+- 驗證範圍應與變更影響相稱。
+- 文件修正檢查連結、路徑、內容一致性及適用的鎖版規則。
+- 說明本次執行的指令、結果與未驗證範圍。
+- 引用既有測試結果時，標明是文件記載。
+
+## 進度與交接
+
+完成工作後，更新 core/progress/<scope>/ 中受影響模組的 current handoff 與 worklog。整體階段或下一步改變時，同步更新 core/progress/index.md。
+
+管理 `external/todo` 的事項依 [todo skill](skills/todo/SKILL.md)；將事項標為 `done` 本身不授權提交。
+
+- core/progress 根目錄只保留 index.md 作跨 scope 總覽；文件依主要 scope 存放，歷史放在各 scope 的 archive，不另設共用 archive。
+- Scope 使用專案／工具名；repo 治理用 repo-governance，跨專案事項用 cross-project。不因新增資料夾補造目前狀態。
+
+- 詳細結果、工具版本與驗證範圍連到 evidence。
+- 歷史紀錄保持原樣；修正另留可追溯紀錄。
+
+## 人類決策紀錄
+
+依 [決策紀錄規則](core/desicions/adr-policy.md)與[模板](core/desicions/template.md)，只記錄人類介入造成的規格擴張或實質變化，保存變更前後、理由、影響、狀態及原始依據。例行送審、核准、退回與執行安排記在 changelog／evidence／progress。
+
+紀錄依範圍存入 `core/desicions/`；索引由工具產生，不手動編輯，做法見決策紀錄規則。同一決策補證據可更新原紀錄；改變原決策須新增並互相連結，保留歷史。未知資訊不補造，決策紀錄不代替契約或核准證據。本節與政策同步維護。
+
+## 回覆與阻擋處理
+
+### 回饋表達原則
+
+1. **先回答問題，再解釋原因與影響。** 提出修改方案時，附上原文位置與修改後內容，清楚指出新增、替換或刪除的範圍。
+2. **說明與程式分開。** 說明使用完整文字；必要程式另列，可加註解。
+3. **結論交代具體對象、範圍與依據。** 區分本次實測、文件記載與推論，並交代重要限制。
+4. **回覆前自行核對。** 確認回答符合使用者的問題，證據支持結論；發生誤解時重新整理完整說明。
+
+**例外：**遇到矛盾或阻擋時，先查核可取得的資訊。仍無法解決時，說明已知事實、影響及需要使用者決定的事項；不得盲目重試、隱藏失敗或擅自擴大範圍。

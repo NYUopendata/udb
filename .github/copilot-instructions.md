@@ -37,5 +37,5 @@
 
 ## 參考文件
 
-- CHARTER.md、PRINCIPLES.md、Implementation-principle.md、AGENTS.md（層級治理需依序遵循）。
+- AGENTS.md。
 - ADR 提案：Docs/ADR/003-governance-docs-update.md（本政策的對應治理變更提案）。

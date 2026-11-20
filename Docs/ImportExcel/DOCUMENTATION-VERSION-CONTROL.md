@@ -231,8 +231,6 @@ metadata:
 
 ## Related Documents
 
-- **PRINCIPLES.md** - Core engineering principles (includes documentation standards)
-- **Implementation-principle.md** - Implementation guidelines
 - **ADR-002** - Command/Handler pattern refactoring (references versioned specs)
 
 ---

@@ -1,6 +1,6 @@
 # Architectural Layers - Detailed Implementation
 
-> **Parent Document**: [CLAUDE.md](../../CLAUDE.md)
+> **Parent Document**: [README.md](../../README.md)
 > **Purpose**: Detailed implementation specifications for each architectural layer
 
 ---

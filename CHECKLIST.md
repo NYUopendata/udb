@@ -43,8 +43,8 @@
 
 - [ ] **Public APIs documented** - XML doc comments for public methods
 - [ ] **Complex logic explained** - Comments explain "why" for non-obvious code
-- [ ] **Architecture docs updated** - CLAUDE.md updated if architectural changes made
-- [ ] **Governance docs reviewed** - If CHARTER/PRINCIPLES/Implementation-principle changed, ADR created, overlap check recorded, PR review planned
+- [ ] **Architecture docs updated** - Docs/Architecture updated if architectural changes made
+- [ ] **Governance docs reviewed** - If AGENTS.md changed, ADR created, overlap check recorded, PR review planned
 - [ ] **Commit message clear** - Descriptive message following format guidelines
 
 ## Verification Questions (Ask Before Committing)
@@ -116,4 +116,4 @@ These items can be automated via pre-commit hooks:
 
 *Version: 1.0*
 *Last Updated: 2026-01-04*
-*Related: PRINCIPLES.md, Implementation-principle.md*
+*Related: AGENTS.md*

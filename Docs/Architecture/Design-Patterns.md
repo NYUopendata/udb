@@ -1,6 +1,6 @@
 # Design Patterns - Detailed Implementation
 
-> **Parent Document**: [CLAUDE.md](../../CLAUDE.md)
+> **Parent Document**: [README.md](../../README.md)
 > **Purpose**: Comprehensive guide to design patterns used throughout the codebase
 
 ---

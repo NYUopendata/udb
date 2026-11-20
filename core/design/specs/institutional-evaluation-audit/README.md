@@ -47,8 +47,6 @@
 
 ## 參考來源
 
-- [組織憲章](../../../../CHARTER.md)：稽核軌跡與資料完整性之組織承諾。
-- [核心工程原則](../../../../PRINCIPLES.md)：資料完整性、交易與稽核紀錄要求。
 - [校務評鑑認可結果資料庫作業](../../../operations/database/institutional-evaluation/README.md)：本規格所對應之作業資產。
 - [`IE-20260713-14-OPERATION` 重建證據](../../../evidence/institutional-evaluation/2026-07-13-14-institutional-evaluation-operation/README.md)：2026-07-13 至 2026-07-14 執行事實與缺口；不得作為目前資料庫狀態證明。
 - [`IE-20260831-1150626-TVEDB-CYCLE2-01`](../../../evidence/institutional-evaluation/IE-20260831-1150626-TVEDB-CYCLE2-01/README.md)：100 個差異業務鍵、View 有效列篩選、G2 候選寫入、production rollback preview 及 G3／G4 正式 100／100／200 原子替換證據；新連線驗證通過。

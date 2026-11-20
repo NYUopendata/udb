@@ -37,7 +37,7 @@
 
 開始任何校務評鑑匯入工作時，依序完整閱讀：
 
-1. [`CHARTER.md`](../../../CHARTER.md) 與 [`PRINCIPLES.md`](../../../PRINCIPLES.md)。
+1. [`AGENTS.md`](../../../AGENTS.md)。
 2. 本 workflow。
 3. [CLI contract](../../../src/cli/docs/contracts/institutional-evaluation.contract.yaml)、[敘事](../../../src/cli/docs/contracts/narratives/institutional-evaluation.md)與[測試設計](../../../src/cli/docs/evaluation-institutional-evaluation/test-design.md)。
 4. [稽核規格](../../design/specs/institutional-evaluation-audit/README.md)與[資料庫作業說明](../database/institutional-evaluation/README.md)。

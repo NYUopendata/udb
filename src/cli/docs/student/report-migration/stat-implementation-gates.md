@@ -41,7 +41,7 @@ Document metadata:
 
 2. **Baseline**
    - 檢查 worktree，辨識既有未提交變更，不混入非本 slice 變更。
-   - 讀 `CHARTER.md`、`PRINCIPLES.md`、`src/cli/docs/shared-workbook-normalization/migration-sop.md`、本文件、`student-migration-checklist.md`、legacy form、ERD DDL。
+   - 讀 `AGENTS.md`、`src/cli/docs/shared-workbook-normalization/migration-sop.md`、本文件、`student-migration-checklist.md`、legacy form、ERD DDL。
    - 跑相關 solution / tests 作 failure baseline，記錄既有失敗與本 slice 無關項。
 
 3. **Legacy reverse analysis**

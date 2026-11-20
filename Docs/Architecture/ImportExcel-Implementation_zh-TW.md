@@ -1,6 +1,6 @@
 # ImportExcel/ExportExcel - 實作詳情
 
-> **父文件**：[CLAUDE.md](../../CLAUDE.md)
+> **父文件**：[README.md](../../README.md)
 > **目的**：Excel 匯入/匯出功能的詳細實作指南
 
 ---
