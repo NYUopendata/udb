@@ -59,7 +59,7 @@ public sealed class SqlSignatureSubmissionRepository : ISignatureSubmissionRepos
         await using var c = await database.OpenAsync(ct);
         await using var t = (SqlTransaction)await c.BeginTransactionAsync(IsolationLevel.Serializable, ct);
         using (var setup = new SqlCommand("SET XACT_ABORT ON", c, t)) await setup.ExecuteNonQueryAsync(ct);
-        var snapshot = await SqlVerificationSummaryReadRepository.ReadWithinTransactionAsync(c, t, school!, commit, ct);
+        var snapshot = await new SqlVerificationSummarySnapshotReader(c, t).ReadAsync(school!, commit, ct);
         if (snapshot is null) return new(SignatureSubmissionCommitStatus.NotFound);
         PreparedSignatureUpload? candidate = null; byte[]? candidateHash = null;
         if (attemptId is Guid idToInspect)

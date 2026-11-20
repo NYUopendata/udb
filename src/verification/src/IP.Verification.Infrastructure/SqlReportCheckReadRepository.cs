@@ -21,11 +21,20 @@ public sealed class SqlReportCheckReadRepository(IsolatedSqlDatabase database) :
             // is permitted in the current membership count, even for a single-check request.
             var stage = await Stage(connection, transaction, resource.Period, cancellationToken);
             var configs = await Configs(connection, transaction, resource.Period, cancellationToken);
-            var root = await Root(connection, transaction, resource, cancellationToken);
-            if (root is null) return null;
-            var check = await Check(connection, transaction, resource, root.Requirement, cancellationToken);
+            long requirement;
+            long? applicabilityRevision;
+            using (var root = new SqlCommand("SELECT RequirementRevision,CurrentApplicabilityRevision FROM verification.SchoolVerification WHERE PeriodId=@period AND SchoolId=@school", connection, transaction))
+            {
+                root.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = resource.Period;
+                root.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = resource.School!;
+                await using var row = await root.ExecuteReaderAsync(cancellationToken);
+                if (!await row.ReadAsync(cancellationToken)) return null;
+                requirement = row.GetInt64(0);
+                applicabilityRevision = row.IsDBNull(1) ? null : row.GetInt64(1);
+            }
+            var check = await Check(connection, transaction, resource, requirement, cancellationToken);
             if (check is null) return null;
-            var applicability = root.Applicability is { } revision
+            var applicability = applicabilityRevision is { } revision
                 ? await Applicability(connection, transaction, resource, revision, cancellationToken) : null;
             var response = check.CurrentResponseRevision is { } current
                 ? await Response(connection, transaction, resource, current, cancellationToken) : null;
@@ -49,7 +58,6 @@ public sealed class SqlReportCheckReadRepository(IsolatedSqlDatabase database) :
         }
     }
 
-    private sealed record SchoolRoot(long Requirement, long? Applicability);
     internal static async Task<StageSnapshot?> Stage(SqlConnection c, SqlTransaction t, string period, CancellationToken token)
     {
         using var cmd = new SqlCommand("SELECT OpenTimeUtc,CloseTimeUtc,Version,CreatedAtUtc FROM verification.VerificationStage WHERE PeriodId=@period AND Stage='first'", c, t);
@@ -73,18 +81,15 @@ public sealed class SqlReportCheckReadRepository(IsolatedSqlDatabase database) :
         }
         return rows;
     }
-    private static async Task<SchoolRoot?> Root(SqlConnection c, SqlTransaction t, VerificationResourceName resource, CancellationToken token)
-    {
-        using var cmd = Command(c, t, "SELECT RequirementRevision,CurrentApplicabilityRevision FROM verification.SchoolVerification WHERE PeriodId=@period AND SchoolId=@school", resource);
-        await using var r = await cmd.ExecuteReaderAsync(token);
-        return await r.ReadAsync(token) ? new(r.GetInt64(0), r.IsDBNull(1) ? null : r.GetInt64(1)) : null;
-    }
     internal static async Task<ReportSnapshot?> Check(SqlConnection c, SqlTransaction t, VerificationResourceName resource, long requirement, CancellationToken token)
     {
-        using var cmd = Command(c, t, """
+        using var cmd = new SqlCommand("""
             SELECT ReportId,DataRevision,ResponseRevision,CurrentResponseRevision,State,Version
             FROM verification.ReportCheck WHERE PeriodId=@period AND SchoolId=@school AND CheckId=@check
-            """, resource);
+            """, c, t);
+        cmd.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = resource.Period;
+        cmd.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = resource.School!;
+        cmd.Parameters.Add("@check", SqlDbType.VarChar, 63).Value = resource.Check!;
         await using var r = await cmd.ExecuteReaderAsync(token);
         return await r.ReadAsync(token) ? new(resource.Name, r.GetString(0), r.GetString(1), r.GetInt64(2),
             r.IsDBNull(3) ? null : r.GetInt64(3), r.GetString(4), ETag((byte[])r[5]), requirement) : null;
@@ -92,21 +97,26 @@ public sealed class SqlReportCheckReadRepository(IsolatedSqlDatabase database) :
     internal static async Task<ReportCheckApplicability?> Applicability(SqlConnection c, SqlTransaction t, VerificationResourceName resource, long revision, CancellationToken token)
     {
         int expected; DateTimeOffset establishedAt; string source;
-        using (var cmd = Command(c, t, """
+        using (var cmd = new SqlCommand("""
             SELECT ExpectedReportCount,EstablishedAtUtc,SourceRevision FROM verification.SchoolApplicabilityRevision
             WHERE PeriodId=@period AND SchoolId=@school AND ApplicabilityRevision=@revision
-            """, resource))
+            """, c, t))
         {
+            cmd.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = resource.Period;
+            cmd.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = resource.School!;
             cmd.Parameters.Add("@revision", SqlDbType.BigInt).Value = revision;
             await using var r = await cmd.ExecuteReaderAsync(token);
             if (!await r.ReadAsync(token)) return null;
             expected = r.GetInt32(0); establishedAt = Utc(r.GetDateTime(1)); source = r.GetString(2);
         }
-        using var count = Command(c, t, """
+        using var count = new SqlCommand("""
             SELECT COUNT(*),COALESCE(MAX(CASE WHEN CheckId=@check THEN 1 ELSE 0 END),0)
             FROM verification.SchoolApplicabilityMember
             WHERE PeriodId=@period AND SchoolId=@school AND ApplicabilityRevision=@revision
-            """, resource);
+            """, c, t);
+        count.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = resource.Period;
+        count.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = resource.School!;
+        count.Parameters.Add("@check", SqlDbType.VarChar, 63).Value = resource.Check!;
         count.Parameters.Add("@revision", SqlDbType.BigInt).Value = revision;
         await using var members = await count.ExecuteReaderAsync(token); await members.ReadAsync(token);
         return new("verificationPeriods/" + resource.Period + "/schoolVerifications/" + resource.School,
@@ -114,21 +124,16 @@ public sealed class SqlReportCheckReadRepository(IsolatedSqlDatabase database) :
     }
     internal static async Task<CurrentCheckResponse?> Response(SqlConnection c, SqlTransaction t, VerificationResourceName resource, long revision, CancellationToken token)
     {
-        using var cmd = Command(c, t, """
+        using var cmd = new SqlCommand("""
             SELECT ResponseRevision,DataRevision,RecordedAtUtc FROM verification.CheckResponseHistory
             WHERE PeriodId=@period AND SchoolId=@school AND CheckId=@check AND ResponseRevision=@revision
-            """, resource);
-        cmd.Parameters.Add("@revision", SqlDbType.BigInt).Value = revision;
-        await using var r = await cmd.ExecuteReaderAsync(token);
-        return await r.ReadAsync(token) ? new(resource.Name, r.GetInt64(0), r.GetString(1), Utc(r.GetDateTime(2))) : null;
-    }
-    private static SqlCommand Command(SqlConnection c, SqlTransaction t, string sql, VerificationResourceName resource)
-    {
-        var cmd = new SqlCommand(sql, c, t);
+            """, c, t);
         cmd.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = resource.Period;
         cmd.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = resource.School!;
         cmd.Parameters.Add("@check", SqlDbType.VarChar, 63).Value = resource.Check!;
-        return cmd;
+        cmd.Parameters.Add("@revision", SqlDbType.BigInt).Value = revision;
+        await using var r = await cmd.ExecuteReaderAsync(token);
+        return await r.ReadAsync(token) ? new(resource.Name, r.GetInt64(0), r.GetString(1), Utc(r.GetDateTime(2))) : null;
     }
     internal static string ETag(byte[] version) => "\"" + Convert.ToBase64String(version) + "\"";
     internal static DateTimeOffset Utc(DateTime value) => new(DateTime.SpecifyKind(value, DateTimeKind.Utc));

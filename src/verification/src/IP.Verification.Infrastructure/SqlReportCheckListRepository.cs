@@ -1,6 +1,7 @@
 using System.Data;
 using System.Security.Cryptography;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using IP.Verification.Application;
 using IP.Verification.Application.Catalog;
 using IP.Verification.Application.Persistence;
@@ -34,17 +35,26 @@ public sealed class SqlReportCheckListRepository(IsolatedSqlDatabase database, I
             // Membership is read in full, independently of the caller's check scope.
             var stage = await Stage(connection, transaction, school.Period, cancellationToken);
             var configs = await Configs(connection, transaction, school.Period, cancellationToken);
-            var root = await Root(connection, transaction, school, cancellationToken);
-            if (root is null) return null;
-            var checks = await Checks(connection, transaction, school, root.Requirement, scope, cancellationToken);
-            var membership = root.Applicability is { } revision
+            long requirement;
+            long? applicabilityRevision;
+            using (var root = new SqlCommand("SELECT RequirementRevision,CurrentApplicabilityRevision FROM verification.SchoolVerification WHERE PeriodId=@period AND SchoolId=@school", connection, transaction))
+            {
+                root.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+                root.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+                await using var row = await root.ExecuteReaderAsync(cancellationToken);
+                if (!await row.ReadAsync(cancellationToken)) return null;
+                requirement = row.GetInt64(0);
+                applicabilityRevision = row.IsDBNull(1) ? null : row.GetInt64(1);
+            }
+            var checks = await Checks(connection, transaction, school, requirement, scope, cancellationToken);
+            var membership = applicabilityRevision is { } revision
                 ? await Membership(connection, transaction, school, revision, cancellationToken) : null;
             var currentNames = membership?.Names?.ToHashSet(StringComparer.Ordinal) ?? [];
             var visible = checks.Where(x => currentNames.Contains(x.Name)).ToArray();
             var responses = await Responses(connection, transaction, school, visible, cancellationToken);
             using var time = new SqlCommand("SELECT SYSUTCDATETIME()", connection, transaction);
             var observedAt = Utc((DateTime)(await time.ExecuteScalarAsync(cancellationToken))!);
-            snapshot = new(parent, root.Requirement, stage, membership, null, observedAt,
+            snapshot = new(parent, requirement, stage, membership, null, observedAt,
                 visible.Select(x => new ReportCheckListEntry(x, configs.GetValueOrDefault(x.ReportId), responses.GetValueOrDefault(x.Name), null,
                     configs.GetValueOrDefault(x.ReportId)?.DisplayOrder)).ToArray());
             await transaction.CommitAsync(cancellationToken);
@@ -76,75 +86,86 @@ public sealed class SqlReportCheckListRepository(IsolatedSqlDatabase database, I
         foreach (var entry in source.Entries)
             if (entry is null || entry.GroupOrder is null || !reports.Contains(entry.Report, StringComparer.Ordinal)
                 || !groups.TryAdd(entry.Report, entry.GroupOrder.Value)) return snapshot;
-        var effectiveRevision = Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(new {
-            source.Period, source.Revision,
-            orders = rows.OrderBy(x => x.Check.Name, StringComparer.Ordinal).Select(x => new {
-                x.Check.Name, Config = x.Config!.Name, x.Check.ReportId, Group = groups["reports/" + x.Check.ReportId], Report = x.ReportOrder })
-        })));
+        var orderEntries = new List<OrderingEntry>();
+        foreach (var row in rows.OrderBy(x => x.Check.Name, StringComparer.Ordinal))
+            orderEntries.Add(new(row.Check.Name, row.Config!.Name, row.Check.ReportId,
+                groups["reports/" + row.Check.ReportId], row.ReportOrder));
+        var effectiveRevision = Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(
+            new OrderingEvidence(source.Period, source.Revision, orderEntries))));
         cancellationToken.ThrowIfCancellationRequested();
-        return snapshot with { OrderingRevision = effectiveRevision,
-            Checks = rows.Select(x => x with { GroupOrder = groups["reports/" + x.Check.ReportId] }).ToArray() };
+        var orderedChecks = new List<ReportCheckListEntry>();
+        foreach (var row in rows)
+            orderedChecks.Add(row with { GroupOrder = groups["reports/" + row.Check.ReportId] });
+        return snapshot with { OrderingRevision = effectiveRevision, Checks = orderedChecks.ToArray() };
     }
 
-    private sealed record SchoolRoot(long Requirement, long? Applicability);
-    private static async Task<SchoolRoot?> Root(SqlConnection c, SqlTransaction t, VerificationResourceName school, CancellationToken token)
-    {
-        using var cmd = Command(c,t,school,"SELECT RequirementRevision,CurrentApplicabilityRevision FROM verification.SchoolVerification WHERE PeriodId=@period AND SchoolId=@school");
-        await using var r = await cmd.ExecuteReaderAsync(token);
-        return await r.ReadAsync(token) ? new(r.GetInt64(0),r.IsDBNull(1) ? null : r.GetInt64(1)) : null;
-    }
-    private static async Task<List<ReportSnapshot>> Checks(SqlConnection c, SqlTransaction t, VerificationResourceName school,
+    private sealed record OrderingEntry(string Name, string Config, string ReportId, int Group, int? Report);
+    private sealed record OrderingEvidence(string Period, string Revision,
+        [property: JsonPropertyName("orders")] IReadOnlyList<OrderingEntry> Orders);
+    private sealed record ResponsePointer(string CheckId, long Revision);
+
+    private async Task<List<ReportSnapshot>> Checks(SqlConnection c, SqlTransaction t, VerificationResourceName school,
         long requirement, HashSet<string> scope, CancellationToken token)
     {
         var rows = new List<ReportSnapshot>();
         if (scope.Count == 0) return rows;
-        using var cmd = Command(c,t,school,"""
+        using var cmd = new SqlCommand("""
             SELECT CheckId,ReportId,DataRevision,ResponseRevision,CurrentResponseRevision,State,Version
             FROM verification.ReportCheck WHERE PeriodId=@period AND SchoolId=@school
             AND CheckId IN (SELECT value FROM OPENJSON(@checks)) ORDER BY CheckId
-            """);
+            """, c, t);
+        cmd.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+        cmd.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
         cmd.Parameters.Add("@checks",SqlDbType.NVarChar,-1).Value = JsonSerializer.Serialize(scope.Order(StringComparer.Ordinal));
         await using var r = await cmd.ExecuteReaderAsync(token);
         while (await r.ReadAsync(token)) rows.Add(new(school.Name + "/reportChecks/" + r.GetString(0),r.GetString(1),r.GetString(2),r.GetInt64(3),
             r.IsDBNull(4) ? null : r.GetInt64(4),r.GetString(5),ETag((byte[])r[6]),requirement));
         return rows;
     }
-    private static async Task<ReportCheckListMembership?> Membership(SqlConnection c, SqlTransaction t, VerificationResourceName school, long revision, CancellationToken token)
+    private async Task<ReportCheckListMembership?> Membership(SqlConnection c, SqlTransaction t, VerificationResourceName school, long revision, CancellationToken token)
     {
         int expected; DateTimeOffset establishedAt; string source;
-        using (var cmd = Command(c,t,school,"""
+        using (var cmd = new SqlCommand("""
             SELECT ExpectedReportCount,EstablishedAtUtc,SourceRevision FROM verification.SchoolApplicabilityRevision
             WHERE PeriodId=@period AND SchoolId=@school AND ApplicabilityRevision=@revision
-            """))
+            """, c, t))
         {
+            cmd.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+            cmd.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
             cmd.Parameters.Add("@revision",SqlDbType.BigInt).Value = revision;
             await using var r = await cmd.ExecuteReaderAsync(token);
             if (!await r.ReadAsync(token)) return null;
             expected=r.GetInt32(0); establishedAt=Utc(r.GetDateTime(1)); source=r.GetString(2);
         }
-        using var members = Command(c,t,school,"""
+        using var members = new SqlCommand("""
             SELECT CheckId FROM verification.SchoolApplicabilityMember
             WHERE PeriodId=@period AND SchoolId=@school AND ApplicabilityRevision=@revision ORDER BY CheckId
-            """);
+            """, c, t);
+        members.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+        members.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
         members.Parameters.Add("@revision",SqlDbType.BigInt).Value = revision;
         var names = new List<string>(); await using var reader = await members.ExecuteReaderAsync(token);
         while (await reader.ReadAsync(token)) names.Add(school.Name + "/reportChecks/" + reader.GetString(0));
         return new(revision,expected,names.ToArray(),source,establishedAt);
     }
-    private static async Task<Dictionary<string,CurrentCheckResponse>> Responses(SqlConnection c, SqlTransaction t, VerificationResourceName school,
+    private async Task<Dictionary<string,CurrentCheckResponse>> Responses(SqlConnection c, SqlTransaction t, VerificationResourceName school,
         IReadOnlyList<ReportSnapshot> checks, CancellationToken token)
     {
         var rows = new Dictionary<string,CurrentCheckResponse>(StringComparer.Ordinal);
-        var pointers = checks.Where(x => x.CurrentResponseRevision is not null)
-            .Select(x => new { CheckId = x.Name.Split('/')[5], Revision = x.CurrentResponseRevision }).ToArray();
-        if (pointers.Length == 0) return rows;
-        using var cmd = Command(c,t,school,"""
+        var pointers = new List<ResponsePointer>();
+        foreach (var check in checks)
+            if (check.CurrentResponseRevision is { } revision)
+                pointers.Add(new(check.Name.Split('/')[5], revision));
+        if (pointers.Count == 0) return rows;
+        using var cmd = new SqlCommand("""
             SELECT h.CheckId,h.ResponseRevision,h.DataRevision,h.RecordedAtUtc
             FROM verification.CheckResponseHistory h
             JOIN OPENJSON(@pointers) WITH(CheckId varchar(63) '$.CheckId',Revision bigint '$.Revision') p
               ON p.CheckId=h.CheckId AND p.Revision=h.ResponseRevision
             WHERE h.PeriodId=@period AND h.SchoolId=@school ORDER BY h.CheckId
-            """);
+            """, c, t);
+        cmd.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+        cmd.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
         cmd.Parameters.Add("@pointers",SqlDbType.NVarChar,-1).Value = JsonSerializer.Serialize(pointers);
         await using var r = await cmd.ExecuteReaderAsync(token);
         while (await r.ReadAsync(token))
@@ -153,12 +174,5 @@ public sealed class SqlReportCheckListRepository(IsolatedSqlDatabase database, I
             rows.Add(name,new(name,r.GetInt64(1),r.GetString(2),Utc(r.GetDateTime(3))));
         }
         return rows;
-    }
-    private static SqlCommand Command(SqlConnection c, SqlTransaction t, VerificationResourceName school, string sql)
-    {
-        var cmd = new SqlCommand(sql,c,t);
-        cmd.Parameters.Add("@period",SqlDbType.VarChar,63).Value = school.Period;
-        cmd.Parameters.Add("@school",SqlDbType.VarChar,63).Value = school.School!;
-        return cmd;
     }
 }

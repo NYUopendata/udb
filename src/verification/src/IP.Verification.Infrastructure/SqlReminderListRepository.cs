@@ -24,7 +24,8 @@ public sealed class SqlReminderListRepository(IsolatedSqlDatabase database) : IR
                 WHERE PeriodId=@period AND SchoolId=@school
                 """, connection, transaction))
             {
-                Scope(root, school);
+                root.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+                root.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
                 if (await root.ExecuteScalarAsync(cancellationToken) is null) return new(ReminderListReadStatus.NotFound);
             }
             var ids = new List<ReminderPosition>();
@@ -41,10 +42,15 @@ public sealed class SqlReminderListRepository(IsolatedSqlDatabase database) : IR
                 ORDER BY CreatedAtUtc DESC,CONVERT(char(36),ReminderId) COLLATE Latin1_General_100_BIN2 DESC
                 """, connection, transaction))
             {
-                Scope(query, school);
+                query.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+                query.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
                 query.Parameters.Add("@limit", SqlDbType.Int).Value = window.Limit + 1;
-                Position(query, "upper", window.Upper);
-                Position(query, "after", window.After);
+                query.Parameters.Add("@upperTime", SqlDbType.DateTime2).Value =
+                    window.Upper is null ? DBNull.Value : window.Upper.CreateTime.UtcDateTime;
+                query.Parameters.Add("@upperId", SqlDbType.UniqueIdentifier).Value = window.Upper?.ReminderId ?? Guid.Empty;
+                query.Parameters.Add("@afterTime", SqlDbType.DateTime2).Value =
+                    window.After is null ? DBNull.Value : window.After.CreateTime.UtcDateTime;
+                query.Parameters.Add("@afterId", SqlDbType.UniqueIdentifier).Value = window.After?.ReminderId ?? Guid.Empty;
                 await using var rows = await query.ExecuteReaderAsync(cancellationToken);
                 while (await rows.ReadAsync(cancellationToken))
                     ids.Add(new(new DateTimeOffset(DateTime.SpecifyKind(rows.GetDateTime(1), DateTimeKind.Utc)), rows.GetGuid(0)));
@@ -52,10 +58,10 @@ public sealed class SqlReminderListRepository(IsolatedSqlDatabase database) : IR
             var upper = window.Upper ?? ids.FirstOrDefault();
             var hasMore = ids.Count > window.Limit;
             var facts = new List<ReminderStatusFact>();
+            var reader = new SqlReminderStatusReader(connection, transaction);
             foreach (var position in ids.Take(window.Limit))
             {
-                var fact = await SqlReminderStatusRepository.ReadWithinTransactionAsync(connection, transaction,
-                    school, position.ReminderId, cancellationToken);
+                var fact = await reader.ReadAsync(school, position.ReminderId, cancellationToken);
                 if (fact is null || fact.CreatedAt != position.CreateTime)
                     return new(ReminderListReadStatus.DataUnavailable);
                 facts.Add(fact);
@@ -69,15 +75,4 @@ public sealed class SqlReminderListRepository(IsolatedSqlDatabase database) : IR
         { throw new VerificationPersistenceUnavailableException(); }
     }
 
-    private static void Scope(SqlCommand command, VerificationResourceName school)
-    {
-        command.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
-        command.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
-    }
-    private static void Position(SqlCommand command, string prefix, ReminderPosition? position)
-    {
-        command.Parameters.Add("@" + prefix + "Time", SqlDbType.DateTime2).Value =
-            position is null ? DBNull.Value : position.CreateTime.UtcDateTime;
-        command.Parameters.Add("@" + prefix + "Id", SqlDbType.UniqueIdentifier).Value = position?.ReminderId ?? Guid.Empty;
-    }
 }

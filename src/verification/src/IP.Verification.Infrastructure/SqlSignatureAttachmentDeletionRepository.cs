@@ -87,7 +87,7 @@ public sealed class SqlSignatureAttachmentDeletionRepository : ISignatureAttachm
         await using var c = await database.OpenAsync(ct);
         await using var t = (SqlTransaction)await c.BeginTransactionAsync(IsolationLevel.Serializable, ct);
         using (var setup = new SqlCommand("SET XACT_ABORT ON", c, t)) await setup.ExecuteNonQueryAsync(ct);
-        var snapshot = await SqlSchoolProgressReadRepository.ReadWithinTransactionAsync(c, t, school!, ct);
+        var snapshot = await new SqlSchoolProgressSnapshotReader(c, t).ReadForWriteAsync(school!, ct);
         if (snapshot is null) return new(SignatureAttachmentDeletionStatus.NotFound);
         var key = SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(new[] { actor.Issuer, actor.Subject.ToString("D"),
             target.Name, request.RequestId.ToString("D") }));

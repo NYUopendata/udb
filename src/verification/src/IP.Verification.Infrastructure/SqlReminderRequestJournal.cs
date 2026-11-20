@@ -17,11 +17,10 @@ public sealed class SqlReminderRequestJournal(IsolatedSqlDatabase database) : IR
         try
         {
             await using var connection = await database.OpenAsync(cancellationToken);
-            using var command = Lookup(connection, null, actor, request, school, false);
-            return await ReadAsync(command, request, cancellationToken);
+            return await FindReceiptAsync(connection, null, actor, request, school, false, cancellationToken);
         }
         catch (SqlException) when (cancellationToken.IsCancellationRequested) { throw new OperationCanceledException(cancellationToken); }
-        catch (SqlException error) when (Unavailable(error)) { throw new VerificationPersistenceUnavailableException(); }
+        catch (SqlException error) when (error.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20)) { throw new VerificationPersistenceUnavailableException(); }
     }
 
     public async Task<ReminderJournalResult> RecordSkippedAsync(VerificationActor actor, CreateReminderRequest request,
@@ -39,20 +38,17 @@ public sealed class SqlReminderRequestJournal(IsolatedSqlDatabase database) : IR
             await using var connection = await database.OpenAsync(cancellationToken);
             await using var transaction = (SqlTransaction)await connection.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken);
             // Match the existing stage -> configs -> school lock order before touching the reminder journal.
-            var current = await SqlSchoolProgressReadRepository.ReadWithinTransactionAsync(connection, transaction, school, cancellationToken);
+            var current = await new SqlSchoolProgressSnapshotReader(connection, transaction).ReadForWriteAsync(school, cancellationToken);
             if (current is null) return new(ReminderJournalStatus.NotFound);
             if (current.ETag != snapshot.ETag || current.Facts.RequirementRevision != snapshot.Facts.RequirementRevision)
                 return new(ReminderJournalStatus.VersionConflict);
-            using (var lookup = Lookup(connection, transaction, actor, request, school, true))
+            var existing = await FindReceiptAsync(connection, transaction, actor, request, school, true, cancellationToken);
+            if (existing is not null)
             {
-                var existing = await ReadAsync(lookup, request, cancellationToken);
-                if (existing is not null)
-                {
-                    if (existing.ProgressETag != snapshot.ETag || existing.RequirementRevision != snapshot.Facts.RequirementRevision
-                        || existing.Reason != "SKIPPED") return new(ReminderJournalStatus.RequestIdReused);
-                    await transaction.CommitAsync(cancellationToken);
-                    return new(ReminderJournalStatus.Replayed, existing);
-                }
+                if (existing.ProgressETag != snapshot.ETag || existing.RequirementRevision != snapshot.Facts.RequirementRevision
+                    || existing.Reason != "SKIPPED") return new(ReminderJournalStatus.RequestIdReused);
+                await transaction.CommitAsync(cancellationToken);
+                return new(ReminderJournalStatus.Replayed, existing);
             }
 
             var reminderId = Guid.NewGuid(); DateTime created; byte[] version;
@@ -63,12 +59,14 @@ public sealed class SqlReminderRequestJournal(IsolatedSqlDatabase database) : IR
                 VALUES(@id,@period,@school,@request,@issuer,@subject,@etag,@revision,'SKIPPED',0,'SKIPPED',SYSUTCDATETIME())
                 """, connection, transaction))
             {
-                Put(insert,"@id",SqlDbType.UniqueIdentifier,reminderId);
-                Put(insert,"@period",SqlDbType.VarChar,school.Period,63); Put(insert,"@school",SqlDbType.VarChar,school.School!,63);
-                Put(insert,"@request",SqlDbType.UniqueIdentifier,request.RequestId);
-                Put(insert,"@issuer",SqlDbType.NVarChar,actor.Issuer,128); Put(insert,"@subject",SqlDbType.UniqueIdentifier,actor.Subject);
-                Put(insert,"@etag",SqlDbType.NVarChar,snapshot.ETag,256);
-                Put(insert,"@revision",SqlDbType.BigInt,snapshot.Facts.RequirementRevision);
+                insert.Parameters.Add("@id", SqlDbType.UniqueIdentifier).Value = reminderId;
+                insert.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+                insert.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+                insert.Parameters.Add("@request", SqlDbType.UniqueIdentifier).Value = request.RequestId;
+                insert.Parameters.Add("@issuer", SqlDbType.NVarChar, 128).Value = actor.Issuer;
+                insert.Parameters.Add("@subject", SqlDbType.UniqueIdentifier).Value = actor.Subject;
+                insert.Parameters.Add("@etag", SqlDbType.NVarChar, 256).Value = snapshot.ETag;
+                insert.Parameters.Add("@revision", SqlDbType.BigInt).Value = snapshot.Facts.RequirementRevision;
                 await using var reader = await insert.ExecuteReaderAsync(cancellationToken);
                 if (!await reader.ReadAsync(cancellationToken)) throw new InvalidOperationException("Reminder insert returned no receipt.");
                 created = reader.GetDateTime(0); version = (byte[])reader[1];
@@ -79,12 +77,14 @@ public sealed class SqlReminderRequestJournal(IsolatedSqlDatabase database) : IR
                 VALUES(@audit,@issuer,@subject,@legacy,'CreateReminder',@resource,@version,N'SKIPPED',@request,@created)
                 """, connection, transaction))
             {
-                Put(audit,"@audit",SqlDbType.UniqueIdentifier,Guid.NewGuid());
-                Put(audit,"@issuer",SqlDbType.NVarChar,actor.Issuer,-1); Put(audit,"@subject",SqlDbType.UniqueIdentifier,actor.Subject);
-                Put(audit,"@legacy",SqlDbType.NVarChar,actor.LegacyUserKey,-1);
-                Put(audit,"@resource",SqlDbType.VarChar,request.SchoolName+"/reminders/"+reminderId.ToString("N"),256);
-                Put(audit,"@version",SqlDbType.Binary,version,8); Put(audit,"@request",SqlDbType.UniqueIdentifier,request.RequestId);
-                Put(audit,"@created",SqlDbType.DateTime2,created);
+                audit.Parameters.Add("@audit", SqlDbType.UniqueIdentifier).Value = Guid.NewGuid();
+                audit.Parameters.Add("@issuer", SqlDbType.NVarChar, -1).Value = actor.Issuer;
+                audit.Parameters.Add("@subject", SqlDbType.UniqueIdentifier).Value = actor.Subject;
+                audit.Parameters.Add("@legacy", SqlDbType.NVarChar, -1).Value = actor.LegacyUserKey;
+                audit.Parameters.Add("@resource", SqlDbType.VarChar, 256).Value = request.SchoolName+"/reminders/"+reminderId.ToString("N");
+                audit.Parameters.Add("@version", SqlDbType.Binary, 8).Value = version;
+                audit.Parameters.Add("@request", SqlDbType.UniqueIdentifier).Value = request.RequestId;
+                audit.Parameters.Add("@created", SqlDbType.DateTime2).Value = created;
                 await audit.ExecuteNonQueryAsync(cancellationToken);
             }
             await transaction.CommitAsync(cancellationToken);
@@ -92,27 +92,23 @@ public sealed class SqlReminderRequestJournal(IsolatedSqlDatabase database) : IR
                 snapshot.ETag, snapshot.Facts.RequirementRevision, "SKIPPED", Utc(created)));
         }
         catch (SqlException) when (cancellationToken.IsCancellationRequested) { throw new OperationCanceledException(cancellationToken); }
-        catch (SqlException error) when (Unavailable(error)) { throw new VerificationPersistenceUnavailableException(); }
+        catch (SqlException error) when (error.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20)) { throw new VerificationPersistenceUnavailableException(); }
     }
 
-    private static SqlCommand Lookup(SqlConnection connection, SqlTransaction? transaction, VerificationActor actor,
-        CreateReminderRequest request, VerificationResourceName school, bool lockRow)
+    private async Task<ReminderRequestReceipt?> FindReceiptAsync(SqlConnection connection, SqlTransaction? transaction, VerificationActor actor,
+        CreateReminderRequest request, VerificationResourceName school, bool lockRow, CancellationToken cancellationToken)
     {
         var table = lockRow ? "verification.ReminderRequest WITH(UPDLOCK,HOLDLOCK)" : "verification.ReminderRequest";
-        var command = new SqlCommand($"""
+        using var command = new SqlCommand($"""
             SELECT ReminderId,ProgressETag,RequirementRevision,Reason,CreatedAtUtc,IntentState
             FROM {table} WHERE ActorIssuer=@issuer AND ActorSubject=@subject
                 AND PeriodId=@period AND SchoolId=@school AND RequestId=@request
             """, connection, transaction);
-        Put(command,"@issuer",SqlDbType.NVarChar,actor.Issuer,128); Put(command,"@subject",SqlDbType.UniqueIdentifier,actor.Subject);
-        Put(command,"@period",SqlDbType.VarChar,school.Period,63); Put(command,"@school",SqlDbType.VarChar,school.School!,63);
-        Put(command,"@request",SqlDbType.UniqueIdentifier,request.RequestId);
-        return command;
-    }
-
-    private static async Task<ReminderRequestReceipt?> ReadAsync(SqlCommand command, CreateReminderRequest request,
-        CancellationToken cancellationToken)
-    {
+        command.Parameters.Add("@issuer", SqlDbType.NVarChar, 128).Value = actor.Issuer;
+        command.Parameters.Add("@subject", SqlDbType.UniqueIdentifier).Value = actor.Subject;
+        command.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+        command.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+        command.Parameters.Add("@request", SqlDbType.UniqueIdentifier).Value = request.RequestId;
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
         if (!await reader.ReadAsync(cancellationToken)) return null;
         var reason = reader.GetString(3); var state = reader.GetString(5);
@@ -138,8 +134,4 @@ public sealed class SqlReminderRequestJournal(IsolatedSqlDatabase database) : IR
         return school;
     }
     private static DateTimeOffset Utc(DateTime value) => new(DateTime.SpecifyKind(value, DateTimeKind.Utc));
-    private static bool Unavailable(SqlException error)
-        => error.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20);
-    private static void Put(SqlCommand command,string name,SqlDbType type,object value,int size=0)
-    { var p=size==0?command.Parameters.Add(name,type):command.Parameters.Add(name,type,size);p.Value=value; }
 }

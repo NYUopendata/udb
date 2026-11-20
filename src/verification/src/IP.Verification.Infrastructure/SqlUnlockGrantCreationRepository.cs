@@ -36,7 +36,7 @@ public sealed class SqlUnlockGrantCreationRepository(IsolatedSqlDatabase databas
             await using var t = (SqlTransaction)await c.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken);
             using (var setup = new SqlCommand("SET XACT_ABORT ON", c, t)) await setup.ExecuteNonQueryAsync(cancellationToken);
             // Stage -> configs -> school -> evidence -> idempotency, matching existing school write order.
-            var snapshot = await SqlSchoolProgressReadRepository.ReadWithinTransactionAsync(c, t, school, cancellationToken);
+            var snapshot = await new SqlSchoolProgressSnapshotReader(c, t).ReadForWriteAsync(school, cancellationToken);
             if (snapshot is null) return new(UnlockGrantStatus.NotFound);
             var now = await Now(c, t, cancellationToken);
             if (request.RequestId is not null)

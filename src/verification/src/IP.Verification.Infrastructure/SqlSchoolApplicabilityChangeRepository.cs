@@ -47,7 +47,8 @@ public sealed class SqlSchoolApplicabilityChangeRepository(IsolatedSqlDatabase d
             await using var t = (SqlTransaction)await c.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken);
             using (var setup = new SqlCommand("SET XACT_ABORT ON", c, t)) await setup.ExecuteNonQueryAsync(cancellationToken);
             // The progress capture owns the established stage -> configs -> school lock order.
-            var snapshot = await SqlSchoolProgressReadRepository.ReadWithinTransactionAsync(c, t, school, cancellationToken);
+            var progress = new SqlSchoolProgressSnapshotReader(c, t);
+            var snapshot = await progress.ReadForWriteAsync(school, cancellationToken);
             if (snapshot is null) return new(SchoolApplicabilityChangeStatus.NotFound);
             var now = await Now(c, t, cancellationToken);
             var replay = await Replay(c, t, actor, request, now, cancellationToken);
@@ -145,7 +146,7 @@ public sealed class SqlSchoolApplicabilityChangeRepository(IsolatedSqlDatabase d
             }
             await AuditAndProvenance(c, t, actor, request, source, delta, school, root, nextApplicability,
                 nextRequirement, changeId, pendingEvidence, after, now, cancellationToken);
-            var changed = await SqlSchoolProgressReadRepository.ReadWithinTransactionAsync(c, t, school, cancellationToken);
+            var changed = await progress.ReadForWriteAsync(school, cancellationToken);
             if (changed is null || changed.Facts.Reports is null || changed.Facts.ExpectedReportCount != desired.Count)
                 throw new InvalidOperationException("Applicability result is inconsistent.");
             var response = new SchoolApplicabilityChangeSnapshot(school.Name, nextApplicability,
