@@ -28,7 +28,8 @@ public sealed class SqlSchoolApplicabilityChangeRepository(IsolatedSqlDatabase d
             return await Replay(c, null, actor, request, await Now(c, null, cancellationToken), cancellationToken);
         }
         catch (SqlException) when (cancellationToken.IsCancellationRequested) { throw new OperationCanceledException(cancellationToken); }
-        catch (SqlException error) when (Unavailable(error)) { throw new VerificationPersistenceUnavailableException(); }
+        catch (SqlException e) when (e.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20))
+        { throw new VerificationPersistenceUnavailableException(); }
     }
 
     public async Task<SchoolApplicabilityChangeResult> ChangeAsync(VerificationActor actor,
@@ -126,21 +127,23 @@ public sealed class SqlSchoolApplicabilityChangeRepository(IsolatedSqlDatabase d
             if (pendingEvidence is { } evidence)
                 await PendingEvidence(c, t, school, evidence, nextRequirement, changeId, now, cancellationToken);
             byte[] after;
-            using (var update = Command(c, t, school, """
+            using (var update = new SqlCommand("""
                 UPDATE verification.SchoolVerification
                 SET CurrentApplicabilityRevision=@applicability,RequirementRevision=@requirement,
                     CurrentSignatureEvidenceId=COALESCE(@evidence,CurrentSignatureEvidenceId)
                 OUTPUT INSERTED.Version
                 WHERE PeriodId=@period AND SchoolId=@school AND Version=@before
                     AND CurrentApplicabilityRevision=@priorApplicability AND RequirementRevision=@priorRequirement
-                """))
+                """, c, t))
             {
-                Put(update, "@applicability", SqlDbType.BigInt, nextApplicability);
-                Put(update, "@requirement", SqlDbType.BigInt, nextRequirement);
-                Put(update, "@evidence", SqlDbType.UniqueIdentifier, (object?)pendingEvidence ?? DBNull.Value);
-                Put(update, "@before", SqlDbType.Binary, root.Version, 8);
-                Put(update, "@priorApplicability", SqlDbType.BigInt, root.Applicability.Value);
-                Put(update, "@priorRequirement", SqlDbType.BigInt, root.Requirement);
+                update.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+                update.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+                update.Parameters.Add("@applicability", SqlDbType.BigInt).Value = nextApplicability;
+                update.Parameters.Add("@requirement", SqlDbType.BigInt).Value = nextRequirement;
+                update.Parameters.Add("@evidence", SqlDbType.UniqueIdentifier).Value = (object?)pendingEvidence ?? DBNull.Value;
+                update.Parameters.Add("@before", SqlDbType.Binary, 8).Value = root.Version;
+                update.Parameters.Add("@priorApplicability", SqlDbType.BigInt).Value = root.Applicability.Value;
+                update.Parameters.Add("@priorRequirement", SqlDbType.BigInt).Value = root.Requirement;
                 after = await update.ExecuteScalarAsync(cancellationToken) as byte[]
                     ?? throw new InvalidOperationException("School changed during applicability transaction.");
             }
@@ -163,7 +166,8 @@ public sealed class SqlSchoolApplicabilityChangeRepository(IsolatedSqlDatabase d
             return new(SchoolApplicabilityChangeStatus.Committed, response);
         }
         catch (SqlException) when (cancellationToken.IsCancellationRequested) { throw new OperationCanceledException(cancellationToken); }
-        catch (SqlException error) when (Unavailable(error)) { throw new VerificationPersistenceUnavailableException(); }
+        catch (SqlException e) when (e.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20))
+        { throw new VerificationPersistenceUnavailableException(); }
     }
 
     private sealed record SchoolRoot(long Requirement, long? Applicability, Guid? Evidence, bool? HasSubmitted, byte[] Version);
@@ -203,10 +207,10 @@ public sealed class SqlSchoolApplicabilityChangeRepository(IsolatedSqlDatabase d
             WHERE x.ChangeId=@change AND x.PeriodId=@period AND x.SchoolId=@school
                 AND x.PendingEvidenceId=@evidence
             """, c, t);
-        Put(cmd, "@change", SqlDbType.UniqueIdentifier, change);
-        Put(cmd, "@period", SqlDbType.VarChar, school.Period, 63);
-        Put(cmd, "@school", SqlDbType.VarChar, school.School!, 63);
-        Put(cmd, "@evidence", SqlDbType.UniqueIdentifier, observation.EvidenceId);
+        cmd.Parameters.Add("@change", SqlDbType.UniqueIdentifier).Value = change;
+        cmd.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+        cmd.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+        cmd.Parameters.Add("@evidence", SqlDbType.UniqueIdentifier).Value = observation.EvidenceId;
         await using var r = await cmd.ExecuteReaderAsync(ct);
         if (!await r.ReadAsync(ct)) return false;
         string? auditReason;
@@ -237,9 +241,11 @@ public sealed class SqlSchoolApplicabilityChangeRepository(IsolatedSqlDatabase d
             && r.GetGuid(28) == (r.IsDBNull(27) ? change : r.GetGuid(27))
             && r.GetString(29) == auditReason;
     }
-    private static async Task<SchoolRoot?> Root(SqlConnection c, SqlTransaction t, VerificationResourceName school, CancellationToken ct)
+    private async Task<SchoolRoot?> Root(SqlConnection c, SqlTransaction t, VerificationResourceName school, CancellationToken ct)
     {
-        using var cmd = Command(c, t, school, "SELECT RequirementRevision,CurrentApplicabilityRevision,CurrentSignatureEvidenceId,HasSubmittedSignature,Version FROM verification.SchoolVerification WITH(UPDLOCK,HOLDLOCK) WHERE PeriodId=@period AND SchoolId=@school");
+        using var cmd = new SqlCommand("SELECT RequirementRevision,CurrentApplicabilityRevision,CurrentSignatureEvidenceId,HasSubmittedSignature,Version FROM verification.SchoolVerification WITH(UPDLOCK,HOLDLOCK) WHERE PeriodId=@period AND SchoolId=@school", c, t);
+        cmd.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+        cmd.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
         await using var r = await cmd.ExecuteReaderAsync(ct);
         return await r.ReadAsync(ct) ? new(r.GetInt64(0), r.IsDBNull(1) ? null : r.GetInt64(1),
             r.IsDBNull(2) ? null : r.GetGuid(2), r.IsDBNull(3) ? null : r.GetBoolean(3), (byte[])r[4]) : null;
@@ -247,16 +253,18 @@ public sealed class SqlSchoolApplicabilityChangeRepository(IsolatedSqlDatabase d
 
     // Null revision reads the distinct historical universe; current revision reads the active set.
     private sealed record Member(string CheckId, string DataRevision, string Version, long ResponseRevision, long? CurrentResponseRevision, bool Completed);
-    private static async Task<Dictionary<string, Member?>> Members(SqlConnection c, SqlTransaction t,
+    private async Task<Dictionary<string, Member?>> Members(SqlConnection c, SqlTransaction t,
         VerificationResourceName school, long? revision, CancellationToken ct)
     {
-        using var cmd = Command(c, t, school, """
+        using var cmd = new SqlCommand("""
             SELECT DISTINCT x.ReportId,x.CheckId,x.DataRevision,x.Version,x.ResponseRevision,x.CurrentResponseRevision,x.State, r.DataRevision AS ResponseDataRevision FROM verification.SchoolApplicabilityMember m
             LEFT JOIN verification.ReportCheck x ON x.PeriodId=m.PeriodId AND x.SchoolId=m.SchoolId AND x.CheckId=m.CheckId
             LEFT JOIN verification.CheckResponseHistory r ON r.PeriodId=x.PeriodId AND r.SchoolId=x.SchoolId AND r.CheckId=x.CheckId AND r.ResponseRevision=x.CurrentResponseRevision
             WHERE m.PeriodId=@period AND m.SchoolId=@school AND (@revision IS NULL OR m.ApplicabilityRevision=@revision)
-            """);
-        Put(cmd, "@revision", SqlDbType.BigInt, (object?)revision ?? DBNull.Value);
+            """, c, t);
+        cmd.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+        cmd.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+        cmd.Parameters.Add("@revision", SqlDbType.BigInt).Value = (object?)revision ?? DBNull.Value;
         var rows = new Dictionary<string, Member?>(StringComparer.Ordinal);
         await using var r = await cmd.ExecuteReaderAsync(ct);
         while (await r.ReadAsync(ct))
@@ -270,97 +278,117 @@ public sealed class SqlSchoolApplicabilityChangeRepository(IsolatedSqlDatabase d
         return rows;
     }
 
-    private static async Task InsertCheck(SqlConnection c, SqlTransaction t, VerificationResourceName school,
+    private async Task InsertCheck(SqlConnection c, SqlTransaction t, VerificationResourceName school,
         SchoolApplicabilityReportSource item, CancellationToken ct)
     {
-        using var cmd = Command(c, t, school, """
+        using var cmd = new SqlCommand("""
             INSERT verification.ReportCheck(PeriodId,SchoolId,CheckId,ReportId,DataRevision,ResponseRevision,State)
             VALUES(@period,@school,@report,@report,@data,0,'PENDING')
-            """);
-        Put(cmd, "@report", SqlDbType.VarChar, item.ReportId, 63);
-        Put(cmd, "@data", SqlDbType.NVarChar, item.DataRevision, -1);
+            """, c, t);
+        cmd.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+        cmd.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+        cmd.Parameters.Add("@report", SqlDbType.VarChar, 63).Value = item.ReportId;
+        cmd.Parameters.Add("@data", SqlDbType.NVarChar, -1).Value = item.DataRevision;
         await cmd.ExecuteNonQueryAsync(ct);
     }
 
-    private static async Task ResetCheck(SqlConnection c, SqlTransaction t, VerificationResourceName school,
+    private async Task ResetCheck(SqlConnection c, SqlTransaction t, VerificationResourceName school,
         string check, string data, CancellationToken ct)
     {
-        using var cmd = Command(c, t, school, """
+        using var cmd = new SqlCommand("""
             UPDATE verification.ReportCheck SET State='PENDING',CurrentResponseRevision=NULL,DataRevision=@data
             WHERE PeriodId=@period AND SchoolId=@school AND CheckId=@check;
             SELECT @@ROWCOUNT;
-            """);
-        Put(cmd, "@check", SqlDbType.VarChar, check, 63);
-        Put(cmd, "@data", SqlDbType.NVarChar, data, -1);
+            """, c, t);
+        cmd.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+        cmd.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+        cmd.Parameters.Add("@check", SqlDbType.VarChar, 63).Value = check;
+        cmd.Parameters.Add("@data", SqlDbType.NVarChar, -1).Value = data;
         if (Convert.ToInt32(await cmd.ExecuteScalarAsync(ct)) != 1)
             throw new InvalidOperationException("Historical check is missing during reintroduction.");
     }
 
-    private static async Task Manifest(SqlConnection c, SqlTransaction t, VerificationResourceName school,
+    private async Task Manifest(SqlConnection c, SqlTransaction t, VerificationResourceName school,
         long revision, string[] checks, SchoolApplicabilitySourceSnapshot source, DateTimeOffset now, CancellationToken ct)
     {
-        using (var cmd = Command(c, t, school, """
+        using (var cmd = new SqlCommand("""
             INSERT verification.SchoolApplicabilityRevision(PeriodId,SchoolId,ApplicabilityRevision,ExpectedReportCount,EstablishedAtUtc,SourceRevision)
             VALUES(@period,@school,@revision,@count,@now,@source)
-            """))
+            """, c, t))
         {
-            Put(cmd, "@revision", SqlDbType.BigInt, revision); Put(cmd, "@count", SqlDbType.Int, checks.Length);
-            Put(cmd, "@now", SqlDbType.DateTime2, now.UtcDateTime);
-            Put(cmd, "@source", SqlDbType.NVarChar, source.SourceRevision, -1);
+            cmd.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+            cmd.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+            cmd.Parameters.Add("@revision", SqlDbType.BigInt).Value = revision;
+            cmd.Parameters.Add("@count", SqlDbType.Int).Value = checks.Length;
+            cmd.Parameters.Add("@now", SqlDbType.DateTime2).Value = now.UtcDateTime;
+            cmd.Parameters.Add("@source", SqlDbType.NVarChar, -1).Value = source.SourceRevision;
             await cmd.ExecuteNonQueryAsync(ct);
         }
         foreach (var check in checks.Order(StringComparer.Ordinal))
         {
-            using var cmd = Command(c, t, school, """
+            using var cmd = new SqlCommand("""
                 INSERT verification.SchoolApplicabilityMember(PeriodId,SchoolId,ApplicabilityRevision,CheckId)
                 VALUES(@period,@school,@revision,@report)
-                """);
-            Put(cmd, "@revision", SqlDbType.BigInt, revision);
-            Put(cmd, "@report", SqlDbType.VarChar, check, 63);
+                """, c, t);
+            cmd.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+            cmd.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+            cmd.Parameters.Add("@revision", SqlDbType.BigInt).Value = revision;
+            cmd.Parameters.Add("@report", SqlDbType.VarChar, 63).Value = check;
             await cmd.ExecuteNonQueryAsync(ct);
         }
     }
 
-    private static async Task PendingEvidence(SqlConnection c, SqlTransaction t, VerificationResourceName school,
+    private async Task PendingEvidence(SqlConnection c, SqlTransaction t, VerificationResourceName school,
         Guid evidence, long requirement, Guid change, DateTimeOffset now, CancellationToken ct)
     {
-        using var cmd = Command(c, t, school, """
+        using var cmd = new SqlCommand("""
             INSERT verification.SchoolSignatureEvidence(PeriodId,SchoolId,EvidenceId,ObservedRequirementRevision,
                 SubmittedRequirementRevision,SubmissionReference,VerifiedAtUtc,SourceRevision)
             VALUES(@period,@school,@evidence,@revision,NULL,NULL,@now,@source)
-            """);
-        Put(cmd, "@evidence", SqlDbType.UniqueIdentifier, evidence);
-        Put(cmd, "@revision", SqlDbType.BigInt, requirement);
-        Put(cmd, "@now", SqlDbType.DateTime2, now.UtcDateTime);
-        Put(cmd, "@source", SqlDbType.NVarChar, "native-applicability-change-v1:" + change.ToString("N"), -1);
+            """, c, t);
+        cmd.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+        cmd.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+        cmd.Parameters.Add("@evidence", SqlDbType.UniqueIdentifier).Value = evidence;
+        cmd.Parameters.Add("@revision", SqlDbType.BigInt).Value = requirement;
+        cmd.Parameters.Add("@now", SqlDbType.DateTime2).Value = now.UtcDateTime;
+        cmd.Parameters.Add("@source", SqlDbType.NVarChar, -1).Value = "native-applicability-change-v1:" + change.ToString("N");
         await cmd.ExecuteNonQueryAsync(ct);
     }
 
-    private static async Task AuditAndProvenance(SqlConnection c, SqlTransaction t, VerificationActor actor,
+    // Property names and order are the stored audit Reason contract; pending-evidence verification reads Reason back.
+    private sealed record AuditReason(string Reason, long? beforeApplicabilityRevision, long afterApplicabilityRevision,
+        long beforeRequirementRevision, long afterRequirementRevision, Guid? previousEvidenceId, Guid? pendingEvidenceId,
+        IReadOnlyList<string> RetainedReportIds, IReadOnlyList<string> NewPendingReportIds,
+        IReadOnlyList<string> ReintroducedPendingReportIds, IReadOnlyList<string> RemovedReportIds, string SourceRevision);
+    private async Task AuditAndProvenance(SqlConnection c, SqlTransaction t, VerificationActor actor,
         ChangeSchoolApplicability request, SchoolApplicabilitySourceSnapshot source, SchoolApplicabilityDelta delta,
         VerificationResourceName school, SchoolRoot root, long nextApplicability, long nextRequirement,
         Guid change, Guid? pending, byte[] after, DateTimeOffset now, CancellationToken ct)
     {
-        var reason = JsonSerializer.Serialize(new { request.Reason, beforeApplicabilityRevision = root.Applicability,
-            afterApplicabilityRevision = nextApplicability, beforeRequirementRevision = root.Requirement,
-            afterRequirementRevision = nextRequirement, previousEvidenceId = root.Evidence,
-            pendingEvidenceId = pending, delta.RetainedReportIds, delta.NewPendingReportIds,
-            delta.ReintroducedPendingReportIds, delta.RemovedReportIds, source.SourceRevision });
-        using (var cmd = Command(c, t, school, """
+        var reason = JsonSerializer.Serialize(new AuditReason(request.Reason, root.Applicability, nextApplicability,
+            root.Requirement, nextRequirement, root.Evidence, pending, delta.RetainedReportIds, delta.NewPendingReportIds,
+            delta.ReintroducedPendingReportIds, delta.RemovedReportIds, source.SourceRevision));
+        using (var cmd = new SqlCommand("""
             INSERT verification.AuditEvent(AuditId,ActorIssuer,ActorSubject,LegacyUserKey,Operation,ResourceName,
                 BeforeVersion,AfterVersion,Reason,RequestId,OccurredAtUtc)
             VALUES(@change,@issuer,@subject,@user,'ChangeSchoolApplicability',@name,@before,@after,@reason,@request,@now)
-            """))
+            """, c, t))
         {
-            Put(cmd, "@change", SqlDbType.UniqueIdentifier, change); Identity(cmd, actor);
-            Put(cmd, "@name", SqlDbType.VarChar, school.Name, 256);
-            Put(cmd, "@before", SqlDbType.Binary, root.Version, 8); Put(cmd, "@after", SqlDbType.Binary, after, 8);
-            Put(cmd, "@reason", SqlDbType.NVarChar, reason, -1);
-            Put(cmd, "@request", SqlDbType.UniqueIdentifier, request.RequestId ?? change);
-            Put(cmd, "@now", SqlDbType.DateTime2, now.UtcDateTime);
+            cmd.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+            cmd.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+            cmd.Parameters.Add("@change", SqlDbType.UniqueIdentifier).Value = change;
+            cmd.Parameters.Add("@issuer", SqlDbType.NVarChar, -1).Value = actor.Issuer;
+            cmd.Parameters.Add("@subject", SqlDbType.UniqueIdentifier).Value = actor.Subject;
+            cmd.Parameters.Add("@user", SqlDbType.NVarChar, -1).Value = actor.LegacyUserKey;
+            cmd.Parameters.Add("@name", SqlDbType.VarChar, 256).Value = school.Name;
+            cmd.Parameters.Add("@before", SqlDbType.Binary, 8).Value = root.Version;
+            cmd.Parameters.Add("@after", SqlDbType.Binary, 8).Value = after;
+            cmd.Parameters.Add("@reason", SqlDbType.NVarChar, -1).Value = reason;
+            cmd.Parameters.Add("@request", SqlDbType.UniqueIdentifier).Value = request.RequestId ?? change;
+            cmd.Parameters.Add("@now", SqlDbType.DateTime2).Value = now.UtcDateTime;
             await cmd.ExecuteNonQueryAsync(ct);
         }
-        using var provenance = Command(c, t, school, """
+        using var provenance = new SqlCommand("""
             INSERT verification.SchoolApplicabilityChange(ChangeId,PeriodId,SchoolId,BeforeApplicabilityRevision,
                 AfterApplicabilityRevision,BeforeRequirementRevision,AfterRequirementRevision,BeforeSchoolVersion,
                 AfterSchoolVersion,PreviousEvidenceId,PendingEvidenceId,HasSubmittedAtChange,SourceRevision,
@@ -368,28 +396,33 @@ public sealed class SqlSchoolApplicabilityChangeRepository(IsolatedSqlDatabase d
             VALUES(@change,@period,@school,@oldApplicability,@newApplicability,@oldRequirement,@newRequirement,
                 @before,@after,@previous,@pending,@submitted,@source,@observed,@hash,@issuer,@subject,@user,
                 @reason,@request,@now)
-            """);
-        Put(provenance, "@change", SqlDbType.UniqueIdentifier, change); Identity(provenance, actor);
-        Put(provenance, "@oldApplicability", SqlDbType.BigInt, root.Applicability!.Value);
-        Put(provenance, "@newApplicability", SqlDbType.BigInt, nextApplicability);
-        Put(provenance, "@oldRequirement", SqlDbType.BigInt, root.Requirement);
-        Put(provenance, "@newRequirement", SqlDbType.BigInt, nextRequirement);
-        Put(provenance, "@before", SqlDbType.Binary, root.Version, 8);
-        Put(provenance, "@after", SqlDbType.Binary, after, 8);
-        Put(provenance, "@previous", SqlDbType.UniqueIdentifier, (object?)root.Evidence ?? DBNull.Value);
-        Put(provenance, "@pending", SqlDbType.UniqueIdentifier, (object?)pending ?? DBNull.Value);
-        Put(provenance, "@submitted", SqlDbType.Bit, root.HasSubmitted!.Value);
-        Put(provenance, "@source", SqlDbType.NVarChar, source.SourceRevision, -1);
-        Put(provenance, "@observed", SqlDbType.DateTime2, source.ObservedAt.UtcDateTime);
-        Put(provenance, "@hash", SqlDbType.Binary, SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(
-            request.DesiredReportConfigs.Order(StringComparer.Ordinal).ToArray())), 32);
-        Put(provenance, "@reason", SqlDbType.NVarChar, request.Reason, -1);
-        Put(provenance, "@request", SqlDbType.UniqueIdentifier, (object?)request.RequestId ?? DBNull.Value);
-        Put(provenance, "@now", SqlDbType.DateTime2, now.UtcDateTime);
+            """, c, t);
+        provenance.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = school.Period;
+        provenance.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = school.School!;
+        provenance.Parameters.Add("@change", SqlDbType.UniqueIdentifier).Value = change;
+        provenance.Parameters.Add("@issuer", SqlDbType.NVarChar, -1).Value = actor.Issuer;
+        provenance.Parameters.Add("@subject", SqlDbType.UniqueIdentifier).Value = actor.Subject;
+        provenance.Parameters.Add("@user", SqlDbType.NVarChar, -1).Value = actor.LegacyUserKey;
+        provenance.Parameters.Add("@oldApplicability", SqlDbType.BigInt).Value = root.Applicability!.Value;
+        provenance.Parameters.Add("@newApplicability", SqlDbType.BigInt).Value = nextApplicability;
+        provenance.Parameters.Add("@oldRequirement", SqlDbType.BigInt).Value = root.Requirement;
+        provenance.Parameters.Add("@newRequirement", SqlDbType.BigInt).Value = nextRequirement;
+        provenance.Parameters.Add("@before", SqlDbType.Binary, 8).Value = root.Version;
+        provenance.Parameters.Add("@after", SqlDbType.Binary, 8).Value = after;
+        provenance.Parameters.Add("@previous", SqlDbType.UniqueIdentifier).Value = (object?)root.Evidence ?? DBNull.Value;
+        provenance.Parameters.Add("@pending", SqlDbType.UniqueIdentifier).Value = (object?)pending ?? DBNull.Value;
+        provenance.Parameters.Add("@submitted", SqlDbType.Bit).Value = root.HasSubmitted!.Value;
+        provenance.Parameters.Add("@source", SqlDbType.NVarChar, -1).Value = source.SourceRevision;
+        provenance.Parameters.Add("@observed", SqlDbType.DateTime2).Value = source.ObservedAt.UtcDateTime;
+        provenance.Parameters.Add("@hash", SqlDbType.Binary, 32).Value = SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(
+            request.DesiredReportConfigs.Order(StringComparer.Ordinal).ToArray()));
+        provenance.Parameters.Add("@reason", SqlDbType.NVarChar, -1).Value = request.Reason;
+        provenance.Parameters.Add("@request", SqlDbType.UniqueIdentifier).Value = (object?)request.RequestId ?? DBNull.Value;
+        provenance.Parameters.Add("@now", SqlDbType.DateTime2).Value = now.UtcDateTime;
         await provenance.ExecuteNonQueryAsync(ct);
     }
 
-    private static async Task<SchoolApplicabilityChangeResult?> Replay(SqlConnection c, SqlTransaction? t,
+    private async Task<SchoolApplicabilityChangeResult?> Replay(SqlConnection c, SqlTransaction? t,
         VerificationActor actor, ChangeSchoolApplicability request, DateTimeOffset now, CancellationToken ct)
     {
         if (request.RequestId is null) return null;
@@ -397,7 +430,7 @@ public sealed class SqlSchoolApplicabilityChangeRepository(IsolatedSqlDatabase d
             SELECT ActorIssuer,ActorSubject,Operation,ResourceName,RequestId,PayloadHash,ResponseJson,ExpiresAtUtc
             FROM verification.IdempotencyRecord WITH(UPDLOCK,HOLDLOCK) WHERE KeyHash=@key
             """, c, t);
-        Put(cmd, "@key", SqlDbType.Binary, Key(actor, request), 32);
+        cmd.Parameters.Add("@key", SqlDbType.Binary, 32).Value = Key(actor, request);
         await using var r = await cmd.ExecuteReaderAsync(ct);
         if (!await r.ReadAsync(ct)) return null;
         if (r.GetString(0) != actor.Issuer || r.GetGuid(1) != actor.Subject || r.GetString(2) != Operation
@@ -420,13 +453,16 @@ public sealed class SqlSchoolApplicabilityChangeRepository(IsolatedSqlDatabase d
                 RequestId,PayloadHash,ResponseJson,CreatedAtUtc,ExpiresAtUtc)
             VALUES(@key,@issuer,@subject,'ChangeSchoolApplicability',@name,@request,@payload,@response,@now,@expires)
             """, c, t);
-        Put(cmd, "@key", SqlDbType.Binary, Key(actor, request), 32); Identity(cmd, actor);
-        Put(cmd, "@name", SqlDbType.VarChar, request.SchoolName, 256);
-        Put(cmd, "@request", SqlDbType.UniqueIdentifier, request.RequestId!.Value);
-        Put(cmd, "@payload", SqlDbType.Binary, Payload(request), 32);
-        Put(cmd, "@response", SqlDbType.NVarChar, JsonSerializer.Serialize(response), -1);
-        Put(cmd, "@now", SqlDbType.DateTime2, now.UtcDateTime);
-        Put(cmd, "@expires", SqlDbType.DateTime2, now.Add(retention).UtcDateTime);
+        cmd.Parameters.Add("@key", SqlDbType.Binary, 32).Value = Key(actor, request);
+        cmd.Parameters.Add("@issuer", SqlDbType.NVarChar, -1).Value = actor.Issuer;
+        cmd.Parameters.Add("@subject", SqlDbType.UniqueIdentifier).Value = actor.Subject;
+        cmd.Parameters.Add("@user", SqlDbType.NVarChar, -1).Value = actor.LegacyUserKey;
+        cmd.Parameters.Add("@name", SqlDbType.VarChar, 256).Value = request.SchoolName;
+        cmd.Parameters.Add("@request", SqlDbType.UniqueIdentifier).Value = request.RequestId!.Value;
+        cmd.Parameters.Add("@payload", SqlDbType.Binary, 32).Value = Payload(request);
+        cmd.Parameters.Add("@response", SqlDbType.NVarChar, -1).Value = JsonSerializer.Serialize(response);
+        cmd.Parameters.Add("@now", SqlDbType.DateTime2).Value = now.UtcDateTime;
+        cmd.Parameters.Add("@expires", SqlDbType.DateTime2).Value = now.Add(retention).UtcDateTime;
         await cmd.ExecuteNonQueryAsync(ct);
     }
 
@@ -447,8 +483,10 @@ public sealed class SqlSchoolApplicabilityChangeRepository(IsolatedSqlDatabase d
             || school.Check is not null || actor.Subject == Guid.Empty || string.IsNullOrWhiteSpace(actor.Issuer)
             || string.IsNullOrWhiteSpace(actor.LegacyUserKey) || string.IsNullOrWhiteSpace(request.Reason)
             || !ReportConfigCreationWrite.ValidRequestId(request.RequestId)
-            || request.DesiredReportConfigs is null || request.DesiredReportConfigs.Any(x => !ReportConfigName.TryParse(x, out var config)
-                || config!.Period != school.Period)) throw new ArgumentException("Invalid applicability request or actor.");
+            || request.DesiredReportConfigs is null) throw new ArgumentException("Invalid applicability request or actor.");
+        foreach (var desired in request.DesiredReportConfigs)
+            if (!ReportConfigName.TryParse(desired, out var config) || config!.Period != school.Period)
+                throw new ArgumentException("Invalid applicability request or actor.");
         return school;
     }
 
@@ -459,14 +497,4 @@ public sealed class SqlSchoolApplicabilityChangeRepository(IsolatedSqlDatabase d
     private static byte[] Digest(string[] parts) => SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(parts));
     private static async Task<DateTimeOffset> Now(SqlConnection c, SqlTransaction? t, CancellationToken ct)
     { using var cmd = new SqlCommand("SELECT SYSUTCDATETIME()", c, t); return SqlReportCheckReadRepository.Utc((DateTime)(await cmd.ExecuteScalarAsync(ct))!); }
-    private static SqlCommand Command(SqlConnection c, SqlTransaction t, VerificationResourceName school, string sql)
-    { var cmd = new SqlCommand(sql, c, t); Put(cmd, "@period", SqlDbType.VarChar, school.Period, 63);
-        Put(cmd, "@school", SqlDbType.VarChar, school.School!, 63); return cmd; }
-    private static void Identity(SqlCommand cmd, VerificationActor actor)
-    { Put(cmd, "@issuer", SqlDbType.NVarChar, actor.Issuer, -1); Put(cmd, "@subject", SqlDbType.UniqueIdentifier, actor.Subject);
-        Put(cmd, "@user", SqlDbType.NVarChar, actor.LegacyUserKey, -1); }
-    private static void Put(SqlCommand cmd, string name, SqlDbType type, object value, int size = 0)
-        => (size == 0 ? cmd.Parameters.Add(name, type) : cmd.Parameters.Add(name, type, size)).Value = value;
-    private static bool Unavailable(SqlException error)
-        => error.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20);
 }
