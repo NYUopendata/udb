@@ -39,7 +39,10 @@ public sealed class SqlBatchOperationListRepository(IsolatedSqlDatabase database
                 query.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = scope.Period;
                 query.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = scope.School!;
                 query.Parameters.Add("@done", SqlDbType.Bit).Value = (object?)window.Done ?? DBNull.Value;
-                Bound(query, "upper", window.Upper); Bound(query, "after", window.After);
+                query.Parameters.Add("@upperTime", SqlDbType.DateTime2).Value = (object?)window.Upper?.CreateTime.UtcDateTime ?? DBNull.Value;
+                query.Parameters.Add("@upperId", SqlDbType.VarChar, 63).Value = (object?)window.Upper?.Name.Split('/')[^1] ?? DBNull.Value;
+                query.Parameters.Add("@afterTime", SqlDbType.DateTime2).Value = (object?)window.After?.CreateTime.UtcDateTime ?? DBNull.Value;
+                query.Parameters.Add("@afterId", SqlDbType.VarChar, 63).Value = (object?)window.After?.Name.Split('/')[^1] ?? DBNull.Value;
                 await using var reader = await query.ExecuteReaderAsync(cancellationToken);
                 while (await reader.ReadAsync(cancellationToken))
                 {
@@ -67,10 +70,5 @@ public sealed class SqlBatchOperationListRepository(IsolatedSqlDatabase database
         catch (SqlException) when (cancellationToken.IsCancellationRequested) { throw new OperationCanceledException(cancellationToken); }
         catch (SqlException error) when (error.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20))
         { throw new VerificationPersistenceUnavailableException(); }
-    }
-    private static void Bound(SqlCommand query, string prefix, BatchOperationPosition? position)
-    {
-        query.Parameters.Add("@" + prefix + "Time", SqlDbType.DateTime2).Value = (object?)position?.CreateTime.UtcDateTime ?? DBNull.Value;
-        query.Parameters.Add("@" + prefix + "Id", SqlDbType.VarChar, 63).Value = (object?)position?.Name.Split('/')[^1] ?? DBNull.Value;
     }
 }

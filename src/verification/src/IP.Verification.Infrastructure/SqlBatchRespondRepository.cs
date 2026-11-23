@@ -34,7 +34,8 @@ public sealed class SqlBatchRespondRepository(IsolatedSqlDatabase database, Batc
         if (normalized is null) return new(BatchAdmissionStatus.InvalidRequest);
         try { return await AdmitTransaction(actor, normalized, cancellationToken); }
         catch (SqlException) when (cancellationToken.IsCancellationRequested) { throw new OperationCanceledException(cancellationToken); }
-        catch (SqlException e) when (Unavailable(e)) { throw new VerificationPersistenceUnavailableException(); }
+        catch (SqlException e) when (e.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20))
+        { throw new VerificationPersistenceUnavailableException(); }
     }
     public async Task<BatchJournalReadResult> ReadAsync(string name, CancellationToken cancellationToken = default)
     {
@@ -49,7 +50,8 @@ public sealed class SqlBatchRespondRepository(IsolatedSqlDatabase database, Batc
             await t.CommitAsync(cancellationToken); return result;
         }
         catch (SqlException) when (cancellationToken.IsCancellationRequested) { throw new OperationCanceledException(cancellationToken); }
-        catch (SqlException e) when (Unavailable(e)) { throw new VerificationPersistenceUnavailableException(); }
+        catch (SqlException e) when (e.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20))
+        { throw new VerificationPersistenceUnavailableException(); }
     }
 
     private async Task<BatchAdmissionResult> AdmitTransaction(VerificationActor actor, BatchRespondRequest request, CancellationToken ct)
@@ -58,6 +60,7 @@ public sealed class SqlBatchRespondRepository(IsolatedSqlDatabase database, Batc
         await using var t = (SqlTransaction)await c.BeginTransactionAsync(IsolationLevel.Serializable, ct);
         using (var setup = new SqlCommand("SET XACT_ABORT ON", c, t)) await setup.ExecuteNonQueryAsync(ct);
         var exists = await School(c, t, request.Parent, true, ct);
+        var scope = SchoolOf(request.Parent);
         var json = JsonSerializer.Serialize(request, Json); var payload = SHA256.HashData(Encoding.UTF8.GetBytes(json));
         byte[]? key = request.RequestId is { } id ? RequestKey(actor, request.Parent, id) : null;
         if (key is not null)
@@ -65,14 +68,17 @@ public sealed class SqlBatchRespondRepository(IsolatedSqlDatabase database, Batc
             // Scope lookup also detects a damaged key hash: do not create a second operation just
             // because its original hash was corrupted. Compare issuer ordinally after SQL filtering.
             var candidates = new List<string>();
-            using (var find = Scope(c, t, request.Parent, """
+            using (var find = new SqlCommand("""
                 SELECT OperationId,ActorIssuer FROM verification.BatchRespondOperation WITH(UPDLOCK,HOLDLOCK)
                 WHERE PeriodId=@period AND SchoolId=@school AND RequestId=@request AND ActorSubject=@subject
                     AND ActorIssuer COLLATE Latin1_General_100_BIN2=@issuer COLLATE Latin1_General_100_BIN2
-                """))
+                """, c, t))
             {
-                Put(find, "@request", SqlDbType.UniqueIdentifier, request.RequestId!.Value);
-                Put(find, "@subject", SqlDbType.UniqueIdentifier, actor.Subject); Put(find, "@issuer", SqlDbType.NVarChar, actor.Issuer, -1);
+                find.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = scope.Period;
+                find.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = scope.School!;
+                find.Parameters.Add("@request", SqlDbType.UniqueIdentifier).Value = request.RequestId!.Value;
+                find.Parameters.Add("@subject", SqlDbType.UniqueIdentifier).Value = actor.Subject;
+                find.Parameters.Add("@issuer", SqlDbType.NVarChar, -1).Value = actor.Issuer;
                 await using var rows = await find.ExecuteReaderAsync(ct);
                 while (await rows.ReadAsync(ct)) if (rows.GetString(1) == actor.Issuer) candidates.Add(rows.GetString(0));
             }
@@ -88,37 +94,47 @@ public sealed class SqlBatchRespondRepository(IsolatedSqlDatabase database, Batc
                 return new(BatchAdmissionStatus.Replayed, saved.Operation);
             }
             using var collision = new SqlCommand("SELECT COUNT(*) FROM verification.BatchRespondOperation WITH(UPDLOCK,HOLDLOCK) WHERE RequestKeyHash=@key", c, t);
-            Put(collision, "@key", SqlDbType.Binary, key, 32);
+            collision.Parameters.Add("@key", SqlDbType.Binary, 32).Value = key;
             if ((int)(await collision.ExecuteScalarAsync(ct))! != 0) return new(BatchAdmissionStatus.DataUnavailable);
         }
         if (request.Requests.Count > policy.MaximumItems) return new(BatchAdmissionStatus.InvalidRequest);
         if (!exists) return new(BatchAdmissionStatus.ParentNotFound);
         var operationId = Guid.NewGuid().ToString("N"); var now = await Now(c, t, ct);
         var expires = key is null ? (DateTimeOffset?)null : now.Add(policy.RequestIdRetention);
-        using (var insert = Scope(c, t, request.Parent, """
+        using (var insert = new SqlCommand("""
             INSERT verification.BatchRespondOperation(PeriodId,SchoolId,OperationId,ActorIssuer,ActorSubject,LegacyUserKey,
                 RequestId,RequestKeyHash,RequestIdExpiresAtUtc,PayloadHash,RequestJson,TotalCount,CreatedAtUtc)
             VALUES(@period,@school,@operation,@issuer,@subject,@user,@request,@key,@expires,@payload,@json,@total,@now)
-            """))
+            """, c, t))
         {
-            Put(insert, "@operation", SqlDbType.VarChar, operationId, 63); Put(insert, "@issuer", SqlDbType.NVarChar, actor.Issuer, -1);
-            Put(insert, "@subject", SqlDbType.UniqueIdentifier, actor.Subject); Put(insert, "@user", SqlDbType.NVarChar, actor.LegacyUserKey, -1);
-            Put(insert, "@request", SqlDbType.UniqueIdentifier, (object?)request.RequestId ?? DBNull.Value);
-            Put(insert, "@key", SqlDbType.Binary, (object?)key ?? DBNull.Value, 32);
-            Put(insert, "@expires", SqlDbType.DateTime2, (object?)expires?.UtcDateTime ?? DBNull.Value);
-            Put(insert, "@payload", SqlDbType.Binary, payload, 32); Put(insert, "@json", SqlDbType.NVarChar, json, -1);
-            Put(insert, "@total", SqlDbType.Int, request.Requests.Count); Put(insert, "@now", SqlDbType.DateTime2, now.UtcDateTime);
+            insert.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = scope.Period;
+            insert.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = scope.School!;
+            insert.Parameters.Add("@operation", SqlDbType.VarChar, 63).Value = operationId;
+            insert.Parameters.Add("@issuer", SqlDbType.NVarChar, -1).Value = actor.Issuer;
+            insert.Parameters.Add("@subject", SqlDbType.UniqueIdentifier).Value = actor.Subject;
+            insert.Parameters.Add("@user", SqlDbType.NVarChar, -1).Value = actor.LegacyUserKey;
+            insert.Parameters.Add("@request", SqlDbType.UniqueIdentifier).Value = (object?)request.RequestId ?? DBNull.Value;
+            insert.Parameters.Add("@key", SqlDbType.Binary, 32).Value = (object?)key ?? DBNull.Value;
+            insert.Parameters.Add("@expires", SqlDbType.DateTime2).Value = (object?)expires?.UtcDateTime ?? DBNull.Value;
+            insert.Parameters.Add("@payload", SqlDbType.Binary, 32).Value = payload;
+            insert.Parameters.Add("@json", SqlDbType.NVarChar, -1).Value = json;
+            insert.Parameters.Add("@total", SqlDbType.Int).Value = request.Requests.Count;
+            insert.Parameters.Add("@now", SqlDbType.DateTime2).Value = now.UtcDateTime;
             await insert.ExecuteNonQueryAsync(ct);
         }
         for (var i = 0; i < request.Requests.Count; i++)
         {
             VerificationResourceName.TryParse(request.Requests[i].Command.Name, out var check);
-            using var insert = Scope(c, t, request.Parent, """
+            using var insert = new SqlCommand("""
                 INSERT verification.BatchRespondItem(PeriodId,SchoolId,OperationId,ItemIndex,CheckId)
                 VALUES(@period,@school,@operation,@index,@check)
-                """);
-            Put(insert, "@operation", SqlDbType.VarChar, operationId, 63); Put(insert, "@index", SqlDbType.Int, i);
-            Put(insert, "@check", SqlDbType.VarChar, check!.Check!, 63); await insert.ExecuteNonQueryAsync(ct);
+                """, c, t);
+            insert.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = scope.Period;
+            insert.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = scope.School!;
+            insert.Parameters.Add("@operation", SqlDbType.VarChar, 63).Value = operationId;
+            insert.Parameters.Add("@index", SqlDbType.Int).Value = i;
+            insert.Parameters.Add("@check", SqlDbType.VarChar, 63).Value = check!.Check!;
+            await insert.ExecuteNonQueryAsync(ct);
         }
         VerificationOperationName.TryParse(request.Parent + "/operations/" + operationId, out var name);
         var read = await ReadLocked(c, t, name!, true, ct);
@@ -136,13 +152,17 @@ public sealed class SqlBatchRespondRepository(IsolatedSqlDatabase database, Batc
     internal static async Task<BatchJournalReadResult> ReadLocked(SqlConnection c, SqlTransaction t,
         VerificationOperationName operation, bool schoolExists, CancellationToken ct)
     {
+        var scope = SchoolOf(operation.Parent);
         Header? header = null;
-        using (var query = Operation(c, t, operation, """
+        using (var query = new SqlCommand("""
             SELECT FormatVersion,Revision,ActorIssuer,ActorSubject,LegacyUserKey,RequestId,RequestKeyHash,RequestIdExpiresAtUtc,
                 PayloadHash,RequestJson,TotalCount,State,ErrorJson,CreatedAtUtc,CompletedAtUtc,RetainUntilUtc
             FROM verification.BatchRespondOperation WHERE PeriodId=@period AND SchoolId=@school AND OperationId=@operation
-            """))
+            """, c, t))
         {
+            query.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = scope.Period;
+            query.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = scope.School!;
+            query.Parameters.Add("@operation", SqlDbType.VarChar, 63).Value = operation.OperationId;
             await using var row = await query.ExecuteReaderAsync(ct);
             if (await row.ReadAsync(ct)) header = new(row.GetInt32(0), row.GetInt64(1), new(row.GetString(2), row.GetGuid(3), row.GetString(4)),
                 row.IsDBNull(5) ? null : row.GetGuid(5), row.IsDBNull(6) ? null : (byte[])row[6], Date(row, 7), (byte[])row[8], row.GetString(9),
@@ -161,14 +181,22 @@ public sealed class SqlBatchRespondRepository(IsolatedSqlDatabase database, Batc
                 || !CryptographicOperations.FixedTimeEquals(RequestKey(header.Actor, operation.Parent, requestId), header.Key)) return Corrupt();
         }
         else if (header.Key is not null || header.Expires is not null) return Corrupt();
-        using (var count = Operation(c, t, operation, "SELECT COUNT_BIG(*) FROM verification.BatchRespondItem WHERE PeriodId=@period AND SchoolId=@school AND OperationId=@operation"))
+        using (var count = new SqlCommand("SELECT COUNT_BIG(*) FROM verification.BatchRespondItem WHERE PeriodId=@period AND SchoolId=@school AND OperationId=@operation", c, t))
+        {
+            count.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = scope.Period;
+            count.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = scope.School!;
+            count.Parameters.Add("@operation", SqlDbType.VarChar, 63).Value = operation.OperationId;
             if ((long)(await count.ExecuteScalarAsync(ct))! != header.Total) return Corrupt();
+        }
         var items = new List<BatchItemJournal>(); var completionTimes = new List<DateTimeOffset?>();
-        using (var query = Operation(c, t, operation, """
+        using (var query = new SqlCommand("""
             SELECT ItemIndex,CheckId,State,AttemptId,SuccessJson,FailureCode,CompletedAtUtc FROM verification.BatchRespondItem
             WHERE PeriodId=@period AND SchoolId=@school AND OperationId=@operation ORDER BY ItemIndex
-            """))
+            """, c, t))
         {
+            query.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = scope.Period;
+            query.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = scope.School!;
+            query.Parameters.Add("@operation", SqlDbType.VarChar, 63).Value = operation.OperationId;
             await using var rows = await query.ExecuteReaderAsync(ct);
             while (await rows.ReadAsync(ct))
             {
@@ -238,25 +266,21 @@ public sealed class SqlBatchRespondRepository(IsolatedSqlDatabase database, Batc
     private static byte[] RequestKey(VerificationActor actor, string parent, Guid requestId)
         => SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(new[] { "BatchRespondReportChecks", actor.Issuer, actor.Subject.ToString("D"), parent, requestId.ToString("D") }, Json));
     internal static string FailureCode(BatchItemFailure failure) => Failures.Single(x => x.Value == failure).Key;
-    private static bool Unavailable(SqlException e) => e.Errors.Cast<SqlError>().Any(x => x.Number is -2 or 1205 or 1222 || x.Class >= 20);
     private static BatchJournalReadResult Corrupt() => new(BatchJournalReadStatus.DataUnavailable);
     private static DateTimeOffset? Date(SqlDataReader row, int index) => row.IsDBNull(index) ? null : SqlReportCheckReadRepository.Utc(row.GetDateTime(index));
     internal static async Task<DateTimeOffset> Now(SqlConnection c, SqlTransaction t, CancellationToken ct)
     { using var cmd = new SqlCommand("SELECT SYSUTCDATETIME()", c, t); return SqlReportCheckReadRepository.Utc((DateTime)(await cmd.ExecuteScalarAsync(ct))!); }
     internal static async Task<bool> School(SqlConnection c, SqlTransaction t, string parent, bool write, CancellationToken ct)
     {
-        using var cmd = Scope(c, t, parent, write
+        var scope = SchoolOf(parent);
+        using var cmd = new SqlCommand(write
             ? "SELECT COUNT(*) FROM verification.SchoolVerification WITH(XLOCK,HOLDLOCK) WHERE PeriodId=@period AND SchoolId=@school"
-            : "SELECT COUNT(*) FROM verification.SchoolVerification WITH(HOLDLOCK) WHERE PeriodId=@period AND SchoolId=@school");
+            : "SELECT COUNT(*) FROM verification.SchoolVerification WITH(HOLDLOCK) WHERE PeriodId=@period AND SchoolId=@school", c, t);
+        cmd.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = scope.Period;
+        cmd.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = scope.School!;
         return (int)(await cmd.ExecuteScalarAsync(ct))! == 1;
     }
-    internal static SqlCommand Operation(SqlConnection c, SqlTransaction t, VerificationOperationName name, string sql)
-    { var cmd = Scope(c, t, name.Parent, sql); Put(cmd, "@operation", SqlDbType.VarChar, name.OperationId, 63); return cmd; }
-    private static SqlCommand Scope(SqlConnection c, SqlTransaction t, string parent, string sql)
-    {
-        VerificationResourceName.TryParse(parent, out var scope); var cmd = new SqlCommand(sql, c, t);
-        Put(cmd, "@period", SqlDbType.VarChar, scope!.Period, 63); Put(cmd, "@school", SqlDbType.VarChar, scope.School!, 63); return cmd;
-    }
-    private static void Put(SqlCommand cmd, string name, SqlDbType type, object value, int size = 0)
-        => (size == 0 ? cmd.Parameters.Add(name, type) : cmd.Parameters.Add(name, type, size)).Value = value;
+    // Batch parents are canonical school names; every batch command binds this period/school pair itself.
+    internal static VerificationResourceName SchoolOf(string parent)
+        => VerificationResourceName.TryParse(parent, out var scope) ? scope! : throw new ArgumentException("A canonical school is required.");
 }

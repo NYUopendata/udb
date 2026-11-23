@@ -47,7 +47,8 @@ public sealed class SqlBatchItemExecutor : IBatchItemExecutor, IBatchItemRunner
         var observation = reconcileStorageFault ? new ExecutionObservation() : null;
         try { return await ExecuteTransaction(actor, request, operation, observation, ct); }
         catch (SqlException e) when (!ct.IsCancellationRequested && observation?.CommandStarted == true
-            && observation.Before is not null && RecognizedStorageFault(e))
+            && observation.Before is not null && e.Errors.Cast<SqlError>().Any(x =>
+                x.Number is -2 or 1205 or 1222 or 1101 or 1105 or 9002 or 40501 or 50000 || x.Class >= 20))
         {
             // ExecuteTransaction's connection/transaction scopes have exited. A NEW school X lock
             // must still fence all surviving writers before the complete journal proves the outcome.
@@ -55,8 +56,6 @@ public sealed class SqlBatchItemExecutor : IBatchItemExecutor, IBatchItemRunner
             return await ReconcileStorageFault(actor, request, operation, observation.Before, ct);
         }
     }
-    private static bool RecognizedStorageFault(SqlException error) => error.Errors.Cast<SqlError>().Any(x =>
-        x.Number is -2 or 1205 or 1222 or 1101 or 1105 or 9002 or 40501 or 50000 || x.Class >= 20);
 
     private async Task<BatchItemExecutionResult> ReconcileStorageFault(VerificationActor actor, BatchItemExecutionRequest request,
         VerificationOperationName operation, BatchOperationSnapshot before, CancellationToken ct)
@@ -123,12 +122,20 @@ public sealed class SqlBatchItemExecutor : IBatchItemExecutor, IBatchItemRunner
         {
             if (observation is not null) { observation.Before = saved; observation.CommandStarted = true; }
             attempt = Guid.NewGuid();
-            using (var claim = Item(c, t, operation, request.Index, """
+            var scope = SqlBatchRespondRepository.SchoolOf(operation.Parent);
+            using (var claim = new SqlCommand("""
                 UPDATE verification.BatchRespondItem SET State='RUNNING',AttemptId=@attempt
                 WHERE PeriodId=@period AND SchoolId=@school AND OperationId=@operation AND ItemIndex=@index AND State='PENDING';
                 IF @@ROWCOUNT<>1 THROW 51052,'Batch item claim changed',1;
-                """))
-            { Put(claim, "@attempt", SqlDbType.UniqueIdentifier, attempt.Value); await claim.ExecuteNonQueryAsync(ct); }
+                """, c, t))
+            {
+                claim.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = scope.Period;
+                claim.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = scope.School!;
+                claim.Parameters.Add("@operation", SqlDbType.VarChar, 63).Value = operation.OperationId;
+                claim.Parameters.Add("@index", SqlDbType.Int).Value = request.Index;
+                claim.Parameters.Add("@attempt", SqlDbType.UniqueIdentifier).Value = attempt.Value;
+                await claim.ExecuteNonQueryAsync(ct);
+            }
             var result = await commands.ExecuteWithinTransactionAsync(c, t, actor, write!, ct);
             if (result.Status is PreUploadCheckWriteStatus.Committed or PreUploadCheckWriteStatus.Replayed)
             { receipt = result.Receipt; newMutation = result.Status == PreUploadCheckWriteStatus.Committed; }
@@ -156,12 +163,13 @@ public sealed class SqlBatchItemExecutor : IBatchItemExecutor, IBatchItemRunner
         return new(BatchItemExecutionStatus.Applied, after);
     }
 
-    private static async Task<BatchOperationSnapshot> Publish(SqlConnection c, SqlTransaction t, VerificationOperationName operation,
+    private async Task<BatchOperationSnapshot> Publish(SqlConnection c, SqlTransaction t, VerificationOperationName operation,
         BatchOperationSnapshot before, int index, Guid? attempt, PersistedCheckMutation? receipt, BatchItemFailure? failure, CancellationToken ct)
     {
         if ((receipt is null) == (failure is null)) throw new InvalidOperationException("Batch result must have exactly one outcome.");
         var now = await SqlBatchRespondRepository.Now(c, t, ct);
-        using (var update = Item(c, t, operation, index, """
+        var scope = SqlBatchRespondRepository.SchoolOf(operation.Parent);
+        using (var update = new SqlCommand("""
             UPDATE verification.BatchRespondItem SET State=@state,AttemptId=NULL,SuccessJson=@receipt,FailureCode=@failure,CompletedAtUtc=@now
             WHERE PeriodId=@period AND SchoolId=@school AND OperationId=@operation AND ItemIndex=@index
               AND ((@attempt IS NULL AND State='PENDING' AND AttemptId IS NULL) OR (State='RUNNING' AND AttemptId=@attempt));
@@ -171,13 +179,19 @@ public sealed class SqlBatchItemExecutor : IBatchItemExecutor, IBatchItemRunner
               CompletedAtUtc=CASE WHEN EXISTS(SELECT 1 FROM verification.BatchRespondItem WHERE PeriodId=@period AND SchoolId=@school AND OperationId=@operation AND State IN ('PENDING','RUNNING')) THEN NULL ELSE @now END
             WHERE PeriodId=@period AND SchoolId=@school AND OperationId=@operation AND Revision=@revision AND State='RUNNING';
             IF @@ROWCOUNT<>1 THROW 51054,'Batch operation revision changed',1;
-            """))
+            """, c, t))
         {
-            Put(update, "@state", SqlDbType.VarChar, receipt is null ? "FAILED" : "SUCCEEDED", 16);
-            Put(update, "@receipt", SqlDbType.NVarChar, receipt is null ? DBNull.Value : JsonSerializer.Serialize(receipt, Json), -1);
-            Put(update, "@failure", SqlDbType.VarChar, failure is { } f ? SqlBatchRespondRepository.FailureCode(f) : DBNull.Value, 32);
-            Put(update, "@now", SqlDbType.DateTime2, now.UtcDateTime); Put(update, "@revision", SqlDbType.BigInt, before.Journal.Revision);
-            Put(update, "@attempt", SqlDbType.UniqueIdentifier, (object?)attempt ?? DBNull.Value); await update.ExecuteNonQueryAsync(ct);
+            update.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = scope.Period;
+            update.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = scope.School!;
+            update.Parameters.Add("@operation", SqlDbType.VarChar, 63).Value = operation.OperationId;
+            update.Parameters.Add("@index", SqlDbType.Int).Value = index;
+            update.Parameters.Add("@state", SqlDbType.VarChar, 16).Value = receipt is null ? "FAILED" : "SUCCEEDED";
+            update.Parameters.Add("@receipt", SqlDbType.NVarChar, -1).Value = receipt is null ? DBNull.Value : JsonSerializer.Serialize(receipt, Json);
+            update.Parameters.Add("@failure", SqlDbType.VarChar, 32).Value = failure is { } f ? SqlBatchRespondRepository.FailureCode(f) : DBNull.Value;
+            update.Parameters.Add("@now", SqlDbType.DateTime2).Value = now.UtcDateTime;
+            update.Parameters.Add("@revision", SqlDbType.BigInt).Value = before.Journal.Revision;
+            update.Parameters.Add("@attempt", SqlDbType.UniqueIdentifier).Value = (object?)attempt ?? DBNull.Value;
+            await update.ExecuteNonQueryAsync(ct);
         }
         var read = await SqlBatchRespondRepository.ReadLocked(c, t, operation, true, ct); var after = read.Operation;
         if (read.Status != BatchJournalReadStatus.Found || after is null || after.Journal.Revision != before.Journal.Revision + 1
@@ -204,8 +218,4 @@ public sealed class SqlBatchItemExecutor : IBatchItemExecutor, IBatchItemRunner
         PreUploadCheckWriteStatus.PostUploadPolicyRequired => BatchItemFailure.PostUploadPolicyRequired,
         _ => throw new InvalidOperationException("Unexpected batch item command outcome.")
     };
-    private static SqlCommand Item(SqlConnection c, SqlTransaction t, VerificationOperationName operation, int index, string sql)
-    { var cmd = SqlBatchRespondRepository.Operation(c, t, operation, sql); Put(cmd, "@index", SqlDbType.Int, index); return cmd; }
-    private static void Put(SqlCommand cmd, string name, SqlDbType type, object value, int size = 0)
-        => (size == 0 ? cmd.Parameters.Add(name, type) : cmd.Parameters.Add(name, type, size)).Value = value;
 }

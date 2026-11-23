@@ -1,0 +1,174 @@
+Test run for /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/bin/Debug/net10.0/IP.Verification.Sql.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+/home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/bin/Debug/net10.0/IP.Verification.Sql.Tests.dll
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.13)
+[xUnit.net 00:00:00.12]   Discovering: IP.Verification.Sql.Tests
+[xUnit.net 00:00:00.35]   Discovered:  IP.Verification.Sql.Tests
+[xUnit.net 00:00:00.40]   Starting:    IP.Verification.Sql.Tests
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "issuer", expected: 547) [402 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "early-retain", expected: 547) [61 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "failed-no-code", expected: 547) [47 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "delete-operation", expected: 547) [68 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "success-no-time", expected: 547) [56 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "success-no-receipt", expected: 547) [48 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "request-key-only", expected: 547) [56 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "json", expected: 547) [45 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "missing-operation", expected: 547) [49 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "failed-array-error", expected: 547) [66 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "op-id", expected: 547) [55 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "failed-unknown-code", expected: 547) [42 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "failed-no-error", expected: 547) [48 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "terminal-attempt", expected: 547) [53 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "subject", expected: 547) [51 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "duplicate-index", expected: 2627) [51 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "format", expected: 547) [56 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "request-id-only", expected: 547) [50 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "delete-school", expected: 547) [70 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "op-space", expected: 547) [53 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "success-array", expected: 547) [56 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "duplicate-request-key", expected: 2601) [53 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "expiry", expected: 547) [53 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "retain-running", expected: 547) [51 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "check-id", expected: 547) [59 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "user", expected: 547) [61 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "school", expected: 547) [57 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "pending-time", expected: 547) [54 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "running-no-attempt", expected: 547) [62 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "duplicate-attempt", expected: 2601) [58 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "complete-no-time", expected: 547) [52 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "empty-attempt", expected: 547) [53 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "negative-index", expected: 547) [48 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "op-state", expected: 547) [52 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "pending-success", expected: 547) [48 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "short-retain", expected: 547) [57 ms]
+[xUnit.net 00:00:03.38]     IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(fault: "operation") [FAIL]
+[xUnit.net 00:00:03.38]       System.InvalidOperationException : Rollback refused: verification business data exists. Preserve data and use a forward migration.
+[xUnit.net 00:00:03.38]       Stack Trace:
+[xUnit.net 00:00:03.38]         /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs(48,0): at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:03.38]         /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs(80,0): at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:03.38]         /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs(80,0): at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:03.38]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs(24,0): at IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(String fault)
+[xUnit.net 00:00:03.38]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs(67,0): at IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(String fault)
+[xUnit.net 00:00:03.38]         --- End of stack trace from previous location ---
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "complete-error", expected: 547) [54 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "duplicate-check", expected: 2627) [57 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "count", expected: 547) [54 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "revision", expected: 547) [59 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "check-space", expected: 547) [50 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "failed-with-success", expected: 547) [50 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "request-version", expected: 547) [54 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "array", expected: 547) [58 ms]
+  Failed IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(fault: "operation") [135 ms]
+  Error Message:
+   System.InvalidOperationException : Rollback refused: verification business data exists. Preserve data and use a forward migration.
+  Stack Trace:
+     at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs:line 48
+   at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs:line 80
+   at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs:line 80
+   at IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(String fault) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs:line 24
+   at IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(String fault) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs:line 67
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:03.47]     IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(fault: "request-index") [FAIL]
+[xUnit.net 00:00:03.47]       System.InvalidOperationException : Rollback refused: verification business data exists. Preserve data and use a forward migration.
+[xUnit.net 00:00:03.47]       Stack Trace:
+[xUnit.net 00:00:03.47]         /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs(48,0): at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:03.47]         /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs(80,0): at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:03.47]         /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs(80,0): at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:03.47]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs(24,0): at IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(String fault)
+[xUnit.net 00:00:03.47]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs(67,0): at IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(String fault)
+[xUnit.net 00:00:03.47]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:03.57]     IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(fault: "item") [FAIL]
+[xUnit.net 00:00:03.57]       System.InvalidOperationException : Rollback refused: verification business data exists. Preserve data and use a forward migration.
+[xUnit.net 00:00:03.57]       Stack Trace:
+[xUnit.net 00:00:03.57]         /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs(48,0): at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:03.57]         /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs(80,0): at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:03.57]         /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs(80,0): at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:03.57]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs(24,0): at IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(String fault)
+[xUnit.net 00:00:03.57]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs(67,0): at IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(String fault)
+[xUnit.net 00:00:03.57]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:03.68]     IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(fault: "none") [FAIL]
+[xUnit.net 00:00:03.68]       System.InvalidOperationException : Rollback refused: verification business data exists. Preserve data and use a forward migration.
+[xUnit.net 00:00:03.68]       Stack Trace:
+[xUnit.net 00:00:03.68]         /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs(48,0): at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:03.68]         /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs(80,0): at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:03.68]         /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs(80,0): at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:03.68]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs(24,0): at IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(String fault)
+[xUnit.net 00:00:03.68]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs(67,0): at IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(String fault)
+[xUnit.net 00:00:03.68]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:03.79]     IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(fault: "attempt-index") [FAIL]
+[xUnit.net 00:00:03.79]       System.InvalidOperationException : Rollback refused: verification business data exists. Preserve data and use a forward migration.
+[xUnit.net 00:00:03.79]       Stack Trace:
+[xUnit.net 00:00:03.79]         /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs(48,0): at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:03.79]         /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs(80,0): at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:03.79]         /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs(80,0): at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:03.79]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs(24,0): at IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(String fault)
+[xUnit.net 00:00:03.79]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs(67,0): at IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(String fault)
+[xUnit.net 00:00:03.79]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:03.96]     IP.Verification.Sql.Tests.BatchJournalMigrationTests.Populated_journal_prevents_empty_rollback_and_empty_round_trip_recreates_all_constraints [FAIL]
+[xUnit.net 00:00:03.96]       System.InvalidOperationException : Rollback refused: verification business data exists. Preserve data and use a forward migration.
+[xUnit.net 00:00:03.96]       Stack Trace:
+[xUnit.net 00:00:03.96]         /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs(48,0): at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:03.96]         /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs(80,0): at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:03.96]         /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs(80,0): at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:03.96]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs(195,0): at IP.Verification.Sql.Tests.BatchJournalMigrationTests.Populated_journal_prevents_empty_rollback_and_empty_round_trip_recreates_all_constraints()
+[xUnit.net 00:00:03.96]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs(196,0): at IP.Verification.Sql.Tests.BatchJournalMigrationTests.Populated_journal_prevents_empty_rollback_and_empty_round_trip_recreates_all_constraints()
+[xUnit.net 00:00:03.96]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:04.10]   Finished:    IP.Verification.Sql.Tests
+  Failed IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(fault: "request-index") [96 ms]
+  Error Message:
+   System.InvalidOperationException : Rollback refused: verification business data exists. Preserve data and use a forward migration.
+  Stack Trace:
+     at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs:line 48
+   at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs:line 80
+   at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs:line 80
+   at IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(String fault) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs:line 24
+   at IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(String fault) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs:line 67
+--- End of stack trace from previous location ---
+  Failed IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(fault: "item") [103 ms]
+  Error Message:
+   System.InvalidOperationException : Rollback refused: verification business data exists. Preserve data and use a forward migration.
+  Stack Trace:
+     at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs:line 48
+   at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs:line 80
+   at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs:line 80
+   at IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(String fault) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs:line 24
+   at IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(String fault) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs:line 67
+--- End of stack trace from previous location ---
+  Failed IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(fault: "none") [105 ms]
+  Error Message:
+   System.InvalidOperationException : Rollback refused: verification business data exists. Preserve data and use a forward migration.
+  Stack Trace:
+     at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs:line 48
+   at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs:line 80
+   at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs:line 80
+   at IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(String fault) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs:line 24
+   at IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(String fault) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs:line 67
+--- End of stack trace from previous location ---
+  Failed IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(fault: "attempt-index") [109 ms]
+  Error Message:
+   System.InvalidOperationException : Rollback refused: verification business data exists. Preserve data and use a forward migration.
+  Stack Trace:
+     at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs:line 48
+   at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs:line 80
+   at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs:line 80
+   at IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(String fault) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs:line 24
+   at IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(String fault) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs:line 67
+--- End of stack trace from previous location ---
+  Failed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Populated_journal_prevents_empty_rollback_and_empty_round_trip_recreates_all_constraints [167 ms]
+  Error Message:
+   System.InvalidOperationException : Rollback refused: verification business data exists. Preserve data and use a forward migration.
+  Stack Trace:
+     at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs:line 48
+   at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs:line 80
+   at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs:line 80
+   at IP.Verification.Sql.Tests.BatchJournalMigrationTests.Populated_journal_prevents_empty_rollback_and_empty_round_trip_recreates_all_constraints() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs:line 195
+   at IP.Verification.Sql.Tests.BatchJournalMigrationTests.Populated_journal_prevents_empty_rollback_and_empty_round_trip_recreates_all_constraints() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs:line 196
+--- End of stack trace from previous location ---
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Request_id_guarantee_and_result_retention_are_explicit_and_not_tied_to_temporary_single_receipts [60 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Unstarted_and_terminal_items_preserve_original_payload_index_and_missing_target_without_creating_checks [74 ms]
+
+Test Run Failed.
+Total tests: 52
+     Passed: 46
+     Failed: 6
+ Total time: 4.6357 Seconds
