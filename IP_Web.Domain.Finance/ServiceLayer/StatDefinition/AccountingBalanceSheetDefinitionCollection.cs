@@ -62,7 +62,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityFinancialTypeDescription),
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root, "學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
                 new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root,"負債金額：","係指【負債金額】，亦即負債總額。112年度以前：負債總額扣除應付代管資產。"),
-                new OpenDataDefinition().BuildRootNode(6,DefinitionNodeType.Root, "總資產金額：","係指【總資產金額】，亦即資產總額。112年度以前：負債總額扣除代管資產淨額。"),
+                new OpenDataDefinition().BuildRootNode(6,DefinitionNodeType.Root, "總資產金額：","係指【總資產金額】，亦即資產總額。112年度以前：資產總額扣除代管資產淨額。"),
                 new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Root, "負債占總資產比率(%)：","")
                 .AddSubDefinition(8,DefinitionNodeType.Sub,"1.112年度以前負債占總資產比率＝（負債總額－應付代管資產）／（資產總額－代管資產淨額）")
                 .AddSubDefinition(9,DefinitionNodeType.Sub,"2.113年度起負債占總資產比率＝負債總額／資產總額（依行政院主計總處112年5月29日主會金字第1120500552C號函修正作業基金採企業會計準則適用平衡表科目，爰配合修正。）")
