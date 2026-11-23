@@ -58,7 +58,10 @@ public sealed class SqlReportConfigCreationRepository : IReportConfigCreationRep
         }
         using (var existing = new SqlCommand("SELECT TOP(1) ConfigId,ReportId,Stage,State,Version,ClosedAtUtc,DisplayOrder,CreatedAtUtc,UpdatedAtUtc FROM verification.ReportConfig WITH(UPDLOCK,HOLDLOCK) WHERE PeriodId=@period AND (ConfigId=@config OR (Stage=@stage AND ReportId=@report)) ORDER BY CASE WHEN ConfigId=@config THEN 0 ELSE 1 END", c, t))
         {
-            Bind(existing, name!, request);
+            existing.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = name!.Period;
+            existing.Parameters.Add("@config", SqlDbType.VarChar, 63).Value = name.Config;
+            existing.Parameters.Add("@report", SqlDbType.VarChar, 63).Value = request.ReportId;
+            existing.Parameters.Add("@stage", SqlDbType.VarChar, 6).Value = request.Section;
             await using var reader = await existing.ExecuteReaderAsync(cancellationToken);
             if (await reader.ReadAsync(cancellationToken))
                 return new(ConfigCreateStatus.AlreadyExists, new(request.Parent + "/reportConfigs/" + reader.GetString(0),
@@ -85,7 +88,11 @@ public sealed class SqlReportConfigCreationRepository : IReportConfigCreationRep
             OUTPUT INSERTED.Version VALUES(@period,@config,@report,@stage,@order,@now,@catalog,@now)
             """, c, t))
         {
-            Bind(insert, name!, request); insert.Parameters.Add("@order", SqlDbType.Int).Value = request.DisplayOrder;
+            insert.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = name!.Period;
+            insert.Parameters.Add("@config", SqlDbType.VarChar, 63).Value = name.Config;
+            insert.Parameters.Add("@report", SqlDbType.VarChar, 63).Value = request.ReportId;
+            insert.Parameters.Add("@stage", SqlDbType.VarChar, 6).Value = request.Section;
+            insert.Parameters.Add("@order", SqlDbType.Int).Value = request.DisplayOrder;
             insert.Parameters.Add("@now", SqlDbType.DateTime2).Value = now;
             insert.Parameters.Add("@catalog", SqlDbType.NVarChar, -1).Value = catalogRevision;
             version = (byte[])(await insert.ExecuteScalarAsync(cancellationToken))!;
@@ -99,7 +106,9 @@ public sealed class SqlReportConfigCreationRepository : IReportConfigCreationRep
             """, c, t))
         {
             audit.Parameters.Add("@audit", SqlDbType.UniqueIdentifier).Value = Guid.NewGuid();
-            Identity(audit, actor); audit.Parameters.Add("@user", SqlDbType.NVarChar, -1).Value = actor.LegacyUserKey;
+            audit.Parameters.Add("@issuer", SqlDbType.NVarChar, -1).Value = actor.Issuer;
+            audit.Parameters.Add("@subject", SqlDbType.UniqueIdentifier).Value = actor.Subject;
+            audit.Parameters.Add("@user", SqlDbType.NVarChar, -1).Value = actor.LegacyUserKey;
             audit.Parameters.Add("@name", SqlDbType.VarChar, 256).Value = request.Name;
             audit.Parameters.Add("@version", SqlDbType.Binary, 8).Value = version;
             audit.Parameters.Add("@reason", SqlDbType.NVarChar, -1).Value = "Catalog revision: " + catalogRevision;
@@ -114,7 +123,9 @@ public sealed class SqlReportConfigCreationRepository : IReportConfigCreationRep
                 INSERT verification.IdempotencyRecord(KeyHash,ActorIssuer,ActorSubject,Operation,ResourceName,RequestId,PayloadHash,ResponseJson,CreatedAtUtc,ExpiresAtUtc)
                 VALUES(@key,@issuer,@subject,'CreateReportConfig',@parent,@request,@payload,@response,@now,@expires)
                 """, c, t);
-            Identity(receipt, actor); receipt.Parameters.Add("@key", SqlDbType.Binary, 32).Value = Key(actor, request);
+            receipt.Parameters.Add("@issuer", SqlDbType.NVarChar, -1).Value = actor.Issuer;
+            receipt.Parameters.Add("@subject", SqlDbType.UniqueIdentifier).Value = actor.Subject;
+            receipt.Parameters.Add("@key", SqlDbType.Binary, 32).Value = Key(actor, request);
             receipt.Parameters.Add("@parent", SqlDbType.VarChar, 256).Value = request.Parent;
             receipt.Parameters.Add("@request", SqlDbType.UniqueIdentifier).Value = trace;
             receipt.Parameters.Add("@payload", SqlDbType.Binary, 32).Value = Payload(request);
@@ -127,7 +138,7 @@ public sealed class SqlReportConfigCreationRepository : IReportConfigCreationRep
         return new(ConfigCreateStatus.Committed, response);
     }
 
-    private static async Task<ConfigCreateResult?> ReadReceipt(SqlConnection c, SqlTransaction? t,
+    private async Task<ConfigCreateResult?> ReadReceipt(SqlConnection c, SqlTransaction? t,
         VerificationActor actor, ReportConfigCreationWrite request, CancellationToken cancellationToken)
     {
         if (request.RequestId is null) return null;
@@ -148,20 +159,10 @@ public sealed class SqlReportConfigCreationRepository : IReportConfigCreationRep
         if (!request.IsValid() || actor.Subject == Guid.Empty || string.IsNullOrWhiteSpace(actor.Issuer) || string.IsNullOrWhiteSpace(actor.LegacyUserKey))
             throw new ArgumentException("Invalid configuration creation request or audit identity.");
     }
-    private static void Bind(SqlCommand command, ReportConfigName name, ReportConfigCreationWrite request)
-    {
-        command.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = name.Period;
-        command.Parameters.Add("@config", SqlDbType.VarChar, 63).Value = name.Config;
-        command.Parameters.Add("@report", SqlDbType.VarChar, 63).Value = request.ReportId;
-        command.Parameters.Add("@stage", SqlDbType.VarChar, 6).Value = request.Section;
-    }
-    private static void Identity(SqlCommand command, VerificationActor actor)
-    {
-        command.Parameters.Add("@issuer", SqlDbType.NVarChar, -1).Value = actor.Issuer;
-        command.Parameters.Add("@subject", SqlDbType.UniqueIdentifier).Value = actor.Subject;
-    }
     private static byte[] Key(VerificationActor actor, ReportConfigCreationWrite request)
         => SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(new[] { actor.Issuer, actor.Subject.ToString("D"), "CreateReportConfig", request.Parent, request.RequestId!.Value.ToString("D") }));
+    // Property names and order are part of the stored PayloadHash contract for existing receipts.
+    private sealed record ConfigPayload(string Name, string ReportId, string Section, int DisplayOrder);
     private static byte[] Payload(ReportConfigCreationWrite request)
-        => SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(new { request.Name, request.ReportId, request.Section, request.DisplayOrder }));
+        => SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(new ConfigPayload(request.Name, request.ReportId, request.Section, request.DisplayOrder)));
 }

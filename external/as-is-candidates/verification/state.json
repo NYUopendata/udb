@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 207,
+  "state_revision": 208,
   "path_base": "repository-root",
-  "updated_at": "2026-11-23T10:23:19.431815+00:00",
+  "updated_at": "2026-11-23T10:26:41.339577+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1229,7 +1229,7 @@
     "next_action": {
       "kind": "CONTINUE_INFRASTRUCTURE_CSR_AND_WI06_WIRING",
       "target": "WI-06",
-      "description": "開WI-06-0063：回填WI-06-0062 SHA，依remaining-infrastructure-after-applicability.json修SqlReportRepository與SqlReportConfigCreationRepository的CSR003，每組驗證後單獨提交。"
+      "description": "開WI-06-0064：回填WI-06-0063 SHA，依remaining-infrastructure-after-report.json修SqlSourceChange*（Apply 5、Current 4、RecheckAuthorization 2）的CSR003，驗證後單獨提交。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2422,7 +2422,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0059/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0060/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0061/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0062/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0062/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0063/README.md"
         ],
         "review_refs": []
       },
@@ -2503,7 +2504,8 @@
         "WI-06-0059",
         "WI-06-0060",
         "WI-06-0061",
-        "WI-06-0062"
+        "WI-06-0062",
+        "WI-06-0063"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -54247,7 +54249,8 @@
           "external/as-is-candidates/verification/state.json",
           "src/verification/src/IP.Verification.Infrastructure/SqlSchoolApplicabilityChangeRepository.cs"
         ],
-        "resolved_commit": null
+        "resolved_commit": "9968ab661b9efcca9a4e17da2d1d600dacd68e45",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -54313,9 +54316,166 @@
           "正式資料或IdentityServer接合"
         ]
       }
+    },
+    {
+      "round_id": "WI-06-0063",
+      "kind": "INFRASTRUCTURE_SQL_RESPONSIBILITY",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-23T10:26:41.339577+00:00",
+      "finished_at": "2026-11-23T10:26:41.339577+00:00",
+      "start_head": "9968ab661b9efcca9a4e17da2d1d600dacd68e45",
+      "work_outcome": "COMPLETED",
+      "summary": "檢核回覆與表冊設定建立Repository的SQL參數改由各命令自行綁定、讀取/鎖定改instance方法、設定回執Payload改具名record保留雜湊契約；兩檔9項CSR003清零，全Infrastructure由28降為19項仍FAIL",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0059"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/aggregate-design/responsibility-map.md"
+        ],
+        "allowed_actions": [
+          "已確認一期聚合的領域搬移與既有入口接線"
+        ],
+        "blocked_actions": [
+          "正式資料寫入",
+          "完整生命週期或全專案analyzer通過宣稱"
+        ]
+      },
+      "verification": [
+        {
+          "scope": "Infrastructure CSR（SqlReportRepository、SqlReportConfigCreationRepository）",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0063/infra-analyzers-after-report.log"
+        },
+        {
+          "scope": "full Infrastructure CSR",
+          "status": "FAIL",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0063/remaining-infrastructure-after-report.json"
+        },
+        {
+          "scope": "Verification.Sql.slnx build",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0063/report-build.log"
+        },
+        {
+          "scope": "isolated SQL: ReportRepository/LegacySqlReportRepository/ReportConfigCreation/Update/Http/PeriodClose/ReportCheckRead/SchoolProgressRead/StageRepository",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0063/report-sql.log"
+        },
+        {
+          "scope": "Verification.slnx build and tests",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0063/report-unit-tests.log"
+        },
+        {
+          "scope": "SchemaMigrationTests/StageMigrationTests（需空schema）",
+          "status": "NOT_RUN",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0063/README.md"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0063/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0063/infra-analyzers-after-report.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0063/remaining-infrastructure-after-report.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0063/report-build.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0063/report-sql-runner.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0063/report-sql.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0063/report-unit-tests.log",
+        "src/verification/src/IP.Verification.Infrastructure/SqlReportConfigCreationRepository.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlReportRepository.cs"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0063",
+        "expected_parent": "9968ab661b9efcca9a4e17da2d1d600dacd68e45",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0063/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0063/infra-analyzers-after-report.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0063/remaining-infrastructure-after-report.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0063/report-build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0063/report-sql-runner.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0063/report-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0063/report-unit-tests.log",
+          "external/as-is-candidates/verification/state.json",
+          "src/verification/src/IP.Verification.Infrastructure/SqlReportConfigCreationRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlReportRepository.cs"
+        ],
+        "resolved_commit": null
+      },
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0063/README.md",
+          "sha256": "d1f95cd654d1068d625e9e1885c46d4d7e69c4393ed0dad0d856705f36474629"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0063/infra-analyzers-after-report.log",
+          "sha256": "9dce2f2a57f0b03651d0c03516c52ef4871e28b586c6b2a773936566505b7d03"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0063/remaining-infrastructure-after-report.json",
+          "sha256": "d1f3bddb4bcd67f46efb25e0fd465c48fbaaf8ff9ea6050dd0924e864364d609"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0063/report-build.log",
+          "sha256": "09032d1a26beeebd22c3340459985bde8f4a17bdfe0f20489ac1215411c99569"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0063/report-sql-runner.py",
+          "sha256": "2e62a956d99c101393522ab8d3de27553904d36053cadf62b3e439e804de9dfb"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0063/report-sql.log",
+          "sha256": "79f51a592df134aa5817ed32888e0938df5a1cc1f5a7e161ad6b5c81176e5e0d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0063/report-unit-tests.log",
+          "sha256": "7f19365fc3dbae3519974171706cee10f0937445d952de32df9e16107fde58b5"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportConfigCreationRepository.cs",
+          "sha256": "ea553c1c9f562e956c97fb9f1116d3031ecdb6fef2773daa8c46b62dab1e0993"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlReportRepository.cs",
+          "sha256": "2c7d9fed813ccd9c43a6aa3bd7454e518c3b7649f75647f61043c9715b7cca30"
+        }
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "previous_round_reconciliation": {
+        "round_id": "WI-06-0062",
+        "commit": "9968ab661b9efcca9a4e17da2d1d600dacd68e45",
+        "status": "VERIFIED",
+        "basis": "唯一trailer提交9968ab661，父提交20832fd37符合expected_parent；變更路徑與allowed_paths一致"
+      },
+      "remaining_work": [
+        "依remaining-infrastructure-after-report.json修正其餘19項CSR003：SqlSourceChangeApplyRepository 5、SqlBatchItemExecutor 4、SqlSourceChangeCurrentRepository 4、SqlBatchRespondRepository 3、SqlSourceChangeRecheckAuthorization 2、SqlBatchOperationListRepository 1",
+        "補適用表冊異動拒絕分支的SQL情境：期程未開始/截止（含提交前重查）、來源逾期、設定變動、requestId改內容、寫入中撤權",
+        "完整SQL測試CTR既有診斷：先保存原碼與雜湊，依業務目的拆分",
+        "StageMigrationTests等需空schema的升降版測試：需專屬空隔離庫或經授權的fixture策略，不刪除非自有資料",
+        "將所有新API FORM mutation接到既有serial加1與rowversion並行更新規則，驗HTTP與稽核/冪等",
+        "回報歷史、核章檔墓碑、稽核與冪等的舊表增強schema及帶資料升版/回退",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "去除v5原型FK與純ID Binding，接現行HTTP Repository",
+        "RESULT_LOG append-only權限、舊清理影響及serial分配驗證",
+        "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
+      ],
+      "next_action": "開WI-06-0064：回填WI-06-0063 SHA，依remaining-infrastructure-after-report.json修SqlSourceChange*（Apply 5、Current 4、RecheckAuthorization 2）的CSR003，驗證後單獨提交。",
+      "commit_gate": {
+        "decision": "沿用WI-06-0061：使用者要求每完成一組、驗證通過即提交，不整輪累積",
+        "applied_gate": "建置PASS、相關隔離SQL與Verification.slnx測試PASS、本輪修改檔CSR診斷清零且無新增；WI-18-0022 analyzer opt-in",
+        "not_claimed": [
+          "完整Infrastructure CSR通過",
+          "完整SQL測試CTR通過",
+          "WI-06驗收",
+          "正式資料或IdentityServer接合"
+        ]
+      }
     }
   ],
-  "last_verified_commit": "20832fd371a73b6f4acb8f77b635349ba5168735",
+  "last_verified_commit": "9968ab661b9efcca9a4e17da2d1d600dacd68e45",
   "completion": {
     "goal_complete": false,
     "all_work_items_accepted": false,

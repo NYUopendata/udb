@@ -126,7 +126,7 @@ public sealed class SqlReportRepository : IReportRepository
         var revision = checked(current.ResponseRevision + 1);
         byte[] version;
         long requirementRevision;
-        using (var update = Command(connection, transaction, """
+        using (var update = new SqlCommand("""
             INSERT verification.CheckResponseHistory(PeriodId,SchoolId,CheckId,ResponseRevision,DataRevision,Comment,ActorIssuer,ActorSubject,LegacyUserKey,RecordedAtUtc)
                 VALUES(@period,@school,@check,@revision,@data,@comment,@issuer,@subject,@user,@now);
             UPDATE verification.ReportCheck SET ResponseRevision=@revision,CurrentResponseRevision=@revision,State='COMPLETED'
@@ -136,9 +136,14 @@ public sealed class SqlReportRepository : IReportRepository
             SELECT c.Version,s.RequirementRevision FROM verification.ReportCheck c
                 JOIN verification.SchoolVerification s ON s.PeriodId=c.PeriodId AND s.SchoolId=c.SchoolId
                 WHERE c.PeriodId=@period AND c.SchoolId=@school AND c.CheckId=@check;
-            """, resource))
+            """, connection, transaction))
         {
-            AddActor(update, actor);
+            update.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = resource.Period;
+            update.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = resource.School!;
+            update.Parameters.Add("@check", SqlDbType.VarChar, 63).Value = resource.Check!;
+            update.Parameters.Add("@issuer", SqlDbType.NVarChar, -1).Value = actor.Issuer;
+            update.Parameters.Add("@subject", SqlDbType.UniqueIdentifier).Value = actor.Subject;
+            update.Parameters.Add("@user", SqlDbType.NVarChar, -1).Value = actor.LegacyUserKey;
             update.Parameters.Add("@revision", SqlDbType.BigInt).Value = revision;
             update.Parameters.Add("@data", SqlDbType.NVarChar, -1).Value = request.DataRevision;
             update.Parameters.Add("@comment", SqlDbType.NVarChar, -1).Value = request.Comment;
@@ -153,7 +158,9 @@ public sealed class SqlReportRepository : IReportRepository
                 VALUES(@audit,@issuer,@subject,@user,@operation,@name,@before,@after,@request,@now)
             """, connection, transaction))
         {
-            AddActor(audit, actor);
+            audit.Parameters.Add("@issuer", SqlDbType.NVarChar, -1).Value = actor.Issuer;
+            audit.Parameters.Add("@subject", SqlDbType.UniqueIdentifier).Value = actor.Subject;
+            audit.Parameters.Add("@user", SqlDbType.NVarChar, -1).Value = actor.LegacyUserKey;
             audit.Parameters.Add("@audit", SqlDbType.UniqueIdentifier).Value = Guid.NewGuid();
             audit.Parameters.Add("@operation", SqlDbType.VarChar, 64).Value = Operation;
             audit.Parameters.Add("@name", SqlDbType.VarChar, 256).Value = resource.Name;
@@ -187,7 +194,7 @@ public sealed class SqlReportRepository : IReportRepository
         return new(ResponseWriteStatus.Committed, response);
     }
 
-    private static async Task<(FixedPeriod? Period, bool? ReportClosed)> ReadWritePolicy(
+    private async Task<(FixedPeriod? Period, bool? ReportClosed)> ReadWritePolicy(
         SqlConnection connection, SqlTransaction transaction, string period, string report, CancellationToken token)
     {
         FixedPeriod? window = null;
@@ -206,13 +213,6 @@ public sealed class SqlReportRepository : IReportRepository
     }
 
     private static byte[] Digest(string[] values) => SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(values, Json));
-
-    private static void AddActor(SqlCommand command, VerificationActor actor)
-    {
-        command.Parameters.Add("@issuer", SqlDbType.NVarChar, -1).Value = actor.Issuer;
-        command.Parameters.Add("@subject", SqlDbType.UniqueIdentifier).Value = actor.Subject;
-        command.Parameters.Add("@user", SqlDbType.NVarChar, -1).Value = actor.LegacyUserKey;
-    }
 
     private static VerificationResourceName Parse(string name)
     {
@@ -233,32 +233,29 @@ public sealed class SqlReportRepository : IReportRepository
         return bytes.ToArray();
     }
 
-    private static SqlCommand Command(SqlConnection connection, SqlTransaction transaction, string sql, VerificationResourceName resource)
-    {
-        var command = new SqlCommand(sql, connection, transaction);
-        command.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = resource.Period;
-        command.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = resource.School!;
-        command.Parameters.Add("@check", SqlDbType.VarChar, 63).Value = resource.Check!;
-        return command;
-    }
-
-    private static async Task<long?> SchoolRevision(SqlConnection connection, SqlTransaction transaction,
+    private async Task<long?> SchoolRevision(SqlConnection connection, SqlTransaction transaction,
         VerificationResourceName resource, bool write, CancellationToken cancellation)
     {
         // All readers/writers lock the school aggregate first, then its check, in the same order.
-        using var command = Command(connection, transaction,
+        using var command = new SqlCommand(
             "SELECT RequirementRevision FROM verification.SchoolVerification " + (write ? "WITH(XLOCK,HOLDLOCK) " : "") +
-            "WHERE PeriodId=@period AND SchoolId=@school", resource);
+            "WHERE PeriodId=@period AND SchoolId=@school", connection, transaction);
+        command.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = resource.Period;
+        command.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = resource.School!;
+        command.Parameters.Add("@check", SqlDbType.VarChar, 63).Value = resource.Check!;
         return await command.ExecuteScalarAsync(cancellation) is long value ? value : null;
     }
 
-    private static async Task<ReportSnapshot?> ReadCheck(SqlConnection connection, SqlTransaction transaction,
+    private async Task<ReportSnapshot?> ReadCheck(SqlConnection connection, SqlTransaction transaction,
         VerificationResourceName resource, long schoolRevision, CancellationToken cancellation)
     {
-        using var command = Command(connection, transaction, """
+        using var command = new SqlCommand("""
             SELECT ReportId,DataRevision,ResponseRevision,CurrentResponseRevision,State,Version
             FROM verification.ReportCheck WHERE PeriodId=@period AND SchoolId=@school AND CheckId=@check
-            """, resource);
+            """, connection, transaction);
+        command.Parameters.Add("@period", SqlDbType.VarChar, 63).Value = resource.Period;
+        command.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = resource.School!;
+        command.Parameters.Add("@check", SqlDbType.VarChar, 63).Value = resource.Check!;
         await using var reader = await command.ExecuteReaderAsync(cancellation);
         if (!await reader.ReadAsync(cancellation)) return null;
         return new(resource.Name, reader.GetString(0), reader.GetString(1), reader.GetInt64(2),
