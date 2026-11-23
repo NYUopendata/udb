@@ -1,0 +1,34 @@
+Test run for /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/bin/Debug/net10.0/IP.Verification.Sql.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+/home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/bin/Debug/net10.0/IP.Verification.Sql.Tests.dll
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.13)
+[xUnit.net 00:00:00.10]   Discovering: IP.Verification.Sql.Tests
+[xUnit.net 00:00:00.28]   Discovered:  IP.Verification.Sql.Tests
+[xUnit.net 00:00:00.30]   Starting:    IP.Verification.Sql.Tests
+[xUnit.net 00:00:00.75]     IP.Verification.Sql.Tests.SourceChangeReceiptMigrationTests.Nonempty_source_receipt_blocks_empty_schema_rollback_and_cleanup_restores_it [FAIL]
+[xUnit.net 00:00:00.75]       System.InvalidOperationException : Rollback refused: verification business data exists. Preserve data and use a forward migration.
+[xUnit.net 00:00:00.75]       Stack Trace:
+[xUnit.net 00:00:00.76]         /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs(48,0): at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:00.76]         /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs(80,0): at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:00.76]         /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs(80,0): at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:00.76]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SourceChangeReceiptMigrationTests.cs(56,0): at IP.Verification.Sql.Tests.SourceChangeReceiptMigrationTests.Nonempty_source_receipt_blocks_empty_schema_rollback_and_cleanup_restores_it()
+[xUnit.net 00:00:00.76]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SourceChangeReceiptMigrationTests.cs(58,0): at IP.Verification.Sql.Tests.SourceChangeReceiptMigrationTests.Nonempty_source_receipt_blocks_empty_schema_rollback_and_cleanup_restores_it()
+[xUnit.net 00:00:00.76]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:00.82]   Finished:    IP.Verification.Sql.Tests
+  Failed IP.Verification.Sql.Tests.SourceChangeReceiptMigrationTests.Nonempty_source_receipt_blocks_empty_schema_rollback_and_cleanup_restores_it [418 ms]
+  Error Message:
+   System.InvalidOperationException : Rollback refused: verification business data exists. Preserve data and use a forward migration.
+  Stack Trace:
+     at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs:line 48
+   at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs:line 80
+   at IP.Verification.Infrastructure.SchemaMigrator.RevertEmptyAsync(CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/SchemaMigrator.cs:line 80
+   at IP.Verification.Sql.Tests.SourceChangeReceiptMigrationTests.Nonempty_source_receipt_blocks_empty_schema_rollback_and_cleanup_restores_it() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SourceChangeReceiptMigrationTests.cs:line 56
+   at IP.Verification.Sql.Tests.SourceChangeReceiptMigrationTests.Nonempty_source_receipt_blocks_empty_schema_rollback_and_cleanup_restores_it() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SourceChangeReceiptMigrationTests.cs:line 58
+--- End of stack trace from previous location ---
+  Passed IP.Verification.Sql.Tests.SourceChangeReceiptMigrationTests.Source_batch_is_unique_and_each_pair_references_an_existing_check [57 ms]
+
+Test Run Failed.
+Total tests: 2
+     Passed: 1
+     Failed: 1
+ Total time: 1.2419 Seconds

@@ -302,7 +302,7 @@ public sealed class SqlNativeSignatureEvidenceVerifier : ISignatureEvidenceVerif
         {
             await using var c = await database.OpenAsync(budget.Token);
             await using var t = (SqlTransaction)await c.BeginTransactionAsync(IsolationLevel.Serializable, budget.Token);
-            return await SqlSourceChangeRecheckAuthorization.VerifyPendingAsync(c, t, observation, school, null, budget.Token) is not null;
+            return await new SqlSourceChangeRecheckAuthorization(c, t).VerifyPendingAsync(observation, school, null, budget.Token) is not null;
         }
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested) { return false; }
         catch (SqlException) when (budget.IsCancellationRequested)

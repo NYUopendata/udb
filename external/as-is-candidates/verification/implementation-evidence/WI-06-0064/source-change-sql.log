@@ -1,0 +1,5 @@
+Test run for /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/bin/Debug/net10.0/IP.Verification.Sql.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:26.04]     IP.Verification.Sql.Tests.SourceChangeReceiptMigrationTests.Nonempty_source_receipt_blocks_empty_schema_rollback_and_cleanup_restores_it [FAIL]
+
+Failed!  - Failed:     1, Passed:   534, Skipped:     0, Total:   535, Duration: 3 m 3 s - IP.Verification.Sql.Tests.dll (net10.0)

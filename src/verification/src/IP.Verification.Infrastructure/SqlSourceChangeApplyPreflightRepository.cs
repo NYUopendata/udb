@@ -46,8 +46,7 @@ public sealed class SqlSourceChangeApplyPreflightRepository(IsolatedSqlDatabase 
     {
         if (transaction.IsolationLevel != IsolationLevel.Serializable)
             throw new ArgumentException("Source-change preflight requires a serializable transaction.", nameof(transaction));
-        var current = await SqlSourceChangeCurrentRepository.ReadWithinTransactionAsync(connection, transaction,
-            period, cancellationToken);
+        var current = await new SqlSourceChangeCurrentReader(connection, transaction).ReadAsync(period, cancellationToken);
         return current is null ? null : SourceChangePairValidation.CopyValidated(period.Name,
             current.Checks, changes, expectedPairCount);
     }

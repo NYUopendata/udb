@@ -9,12 +9,13 @@ using Microsoft.Data.SqlClient;
 namespace IP.Verification.Infrastructure;
 
 // Source receipts reopen only the exact changed checks. They are never administrator unlock grants.
-internal static class SqlSourceChangeRecheckAuthorization
+// Borrows the caller's serializable transaction; callers retain commit/rollback and connection ownership.
+internal sealed class SqlSourceChangeRecheckAuthorization(SqlConnection c, SqlTransaction t)
 {
     private const string Change = "native-source-change-v1:";
     private const string Check = "native-source-check-v1:";
 
-    internal static async Task<Guid?> FindAsync(SqlConnection c, SqlTransaction t, VerificationResourceName resource,
+    internal async Task<Guid?> FindAsync(VerificationResourceName resource,
         long requirement, Guid evidenceId, CancellationToken ct)
     {
         using var cmd = new SqlCommand("""
@@ -44,12 +45,11 @@ internal static class SqlSourceChangeRecheckAuthorization
             history.Parameters.Add("@school", SqlDbType.VarChar, 63).Value = resource.School!;
             if ((int)(await history.ExecuteScalarAsync(ct))! == 0) return null;
         }
-        return await VerifyPendingAsync(c, t, observation, school!, resource.Check, ct);
+        return await VerifyPendingAsync(observation, school!, resource.Check, ct);
     }
 
     // A null check is school-level reseal or progress confirmation; a check ID requires exact pair membership.
-    internal static async Task<Guid?> VerifyPendingAsync(SqlConnection c, SqlTransaction t,
-        SignatureEvidenceObservation observation, VerificationTarget school, string? checkId, CancellationToken ct)
+    internal async Task<Guid?> VerifyPendingAsync(SignatureEvidenceObservation observation, VerificationTarget school, string? checkId, CancellationToken ct)
     {
         if (observation.SubmittedRequirementRevision is not null || observation.SubmissionReference is not null) return null;
         var source = observation.SourceRevision;
@@ -89,17 +89,16 @@ internal static class SqlSourceChangeRecheckAuthorization
         if (!valid) return null;
         if (later)
         {
-            var auditCheck = await VerifyCheckAuditAsync(c, t, observation, school, parts[1], ct);
-            if (auditCheck is null || !await IsChangedCheckAsync(c, t, school, auditCheck,
+            var auditCheck = await VerifyCheckAuditAsync(observation, school, parts[1], ct);
+            if (auditCheck is null || !await IsChangedCheckAsync(school, auditCheck,
                 observation.ObservedRequirementRevision, ct)) return null;
         }
-        if (checkId is not null && !await IsChangedCheckAsync(c, t, school, checkId,
+        if (checkId is not null && !await IsChangedCheckAsync(school, checkId,
             observation.ObservedRequirementRevision, ct)) return null;
         return receipt;
     }
 
-    private static async Task<bool> IsChangedCheckAsync(SqlConnection c, SqlTransaction t,
-        VerificationTarget school, string checkId, long observedRequirement, CancellationToken ct)
+    private async Task<bool> IsChangedCheckAsync(VerificationTarget school, string checkId, long observedRequirement, CancellationToken ct)
     {
         using var cmd = new SqlCommand("""
             SELECT TOP (1) p.NewDataRevision,x.DataRevision,r.SourceEvidenceHash,r.ExpectedPairCount,
@@ -136,8 +135,7 @@ internal static class SqlSourceChangeRecheckAuthorization
             && rows.GetInt32(3) == rows.GetInt32(4) && rows.GetInt32(5) == 1;
     }
 
-    private static async Task<string?> VerifyCheckAuditAsync(SqlConnection c, SqlTransaction t,
-        SignatureEvidenceObservation observation, VerificationTarget school, string auditText, CancellationToken ct)
+    private async Task<string?> VerifyCheckAuditAsync(SignatureEvidenceObservation observation, VerificationTarget school, string auditText, CancellationToken ct)
     {
         if (!Guid.TryParseExact(auditText, "N", out var audit)) return null;
         using var cmd = new SqlCommand("""

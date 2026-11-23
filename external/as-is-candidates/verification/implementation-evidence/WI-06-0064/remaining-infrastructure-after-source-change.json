@@ -1,0 +1,53 @@
+{
+ "status": "FAIL",
+ "diagnostics": [
+  {
+   "path": "src/verification/src/IP.Verification.Infrastructure/SqlBatchOperationListRepository.cs",
+   "line": 71,
+   "rule": "CSR003",
+   "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlBatchOperationListRepository.Bound(Microsoft.Data.SqlClient.SqlCommand,System.String,IP.Verification.Application.Persistence.BatchOperationPosition)\"]' 的內部計算檢查未通過：CSR003.write.target"
+  },
+  {
+   "path": "src/verification/src/IP.Verification.Infrastructure/SqlBatchItemExecutor.cs",
+   "line": 58,
+   "rule": "CSR003",
+   "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlBatchItemExecutor.RecognizedStorageFault(Microsoft.Data.SqlClient.SqlException)\"]' 的內部計算檢查未通過：CSR003.escape.target"
+  },
+  {
+   "path": "src/verification/src/IP.Verification.Infrastructure/SqlBatchItemExecutor.cs",
+   "line": 209,
+   "rule": "CSR003",
+   "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlBatchItemExecutor.Put(Microsoft.Data.SqlClient.SqlCommand,System.String,System.Data.SqlDbType,System.Object,System.Int32)\"]' 的內部計算檢查未通過：CSR003.write.target"
+  },
+  {
+   "path": "src/verification/src/IP.Verification.Infrastructure/SqlBatchItemExecutor.cs",
+   "line": 207,
+   "rule": "CSR003",
+   "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlBatchItemExecutor.Item(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationOperationName,System.Int32,System.String)\"]' 的內部計算檢查未通過：CSR003.write.target"
+  },
+  {
+   "path": "src/verification/src/IP.Verification.Infrastructure/SqlBatchItemExecutor.cs",
+   "line": 159,
+   "rule": "CSR003",
+   "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlBatchItemExecutor.Publish(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,IP.Verification.Contracts.VerificationOperationName,IP.Verification.Application.Persistence.BatchOperationSnapshot,System.Int32,System.Nullable{System.Guid},IP.Verification.Application.Persistence.PersistedCheckMutation,System.Nullable{IP.Verification.Application.Persistence.BatchItemFailure},System.Threading.CancellationToken)\"]' 的內部計算檢查未通過：CSR003.write.target; CSR003.escape.target"
+  },
+  {
+   "path": "src/verification/src/IP.Verification.Infrastructure/SqlBatchRespondRepository.cs",
+   "line": 241,
+   "rule": "CSR003",
+   "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlBatchRespondRepository.Unavailable(Microsoft.Data.SqlClient.SqlException)\"]' 的內部計算檢查未通過：CSR003.escape.target"
+  },
+  {
+   "path": "src/verification/src/IP.Verification.Infrastructure/SqlBatchRespondRepository.cs",
+   "line": 260,
+   "rule": "CSR003",
+   "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlBatchRespondRepository.Put(Microsoft.Data.SqlClient.SqlCommand,System.String,System.Data.SqlDbType,System.Object,System.Int32)\"]' 的內部計算檢查未通過：CSR003.write.target"
+  },
+  {
+   "path": "src/verification/src/IP.Verification.Infrastructure/SqlBatchRespondRepository.cs",
+   "line": 255,
+   "rule": "CSR003",
+   "diagnostic": "helper 'symbol:[\"IP.Verification.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null\",\"M:IP.Verification.Infrastructure.SqlBatchRespondRepository.Scope(Microsoft.Data.SqlClient.SqlConnection,Microsoft.Data.SqlClient.SqlTransaction,System.String,System.String)\"]' 的內部計算檢查未通過：CSR003.write.target"
+  }
+ ]
+}

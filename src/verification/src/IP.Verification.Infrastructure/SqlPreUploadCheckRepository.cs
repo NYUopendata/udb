@@ -85,7 +85,7 @@ public sealed class SqlPreUploadCheckRepository : IPreUploadCheckRepository
         var grant = root.HasSubmitted is true && root.CurrentEvidence is { } currentEvidence
             ? await ActiveGrant(c, t, resource, root.Requirement, currentEvidence, ct) : null;
         var sourceReceipt = root.HasSubmitted is true && root.CurrentEvidence is { } sourceEvidence
-            ? await SqlSourceChangeRecheckAuthorization.FindAsync(c, t, resource, root.Requirement, sourceEvidence, ct) : null;
+            ? await new SqlSourceChangeRecheckAuthorization(c, t).FindAsync(resource, root.Requirement, sourceEvidence, ct) : null;
         if (root.HasSubmitted is true)
         {
             if (root.CurrentEvidence is not { } priorEvidence) return new(PreUploadCheckWriteStatus.DataUnavailable);
@@ -257,8 +257,8 @@ public sealed class SqlPreUploadCheckRepository : IPreUploadCheckRepository
             return await SqlNativeSignatureEvidenceVerifier.VerifyUnlockWithinTransactionAsync(
                 c, t, observation, school!, ct);
         if (observation.SourceRevision.StartsWith("native-source-check-v1:", StringComparison.Ordinal))
-            return await SqlSourceChangeRecheckAuthorization.VerifyPendingAsync(
-                c, t, observation, school!, null, ct) is not null;
+            return await new SqlSourceChangeRecheckAuthorization(c, t).VerifyPendingAsync(
+                observation, school!, null, ct) is not null;
         if (observation.SourceRevision.StartsWith("native-source-change-v1:", StringComparison.Ordinal))
             return await SqlNativeSignatureEvidenceVerifier.VerifySourceChangeWithinTransactionAsync(
                 c, t, observation, school!, ct);
