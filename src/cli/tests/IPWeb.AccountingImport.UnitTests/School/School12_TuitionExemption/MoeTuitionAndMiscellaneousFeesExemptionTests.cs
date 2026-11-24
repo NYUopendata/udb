@@ -115,29 +115,29 @@ public sealed class MoeTuitionAndMiscellaneousFeesExemptionTests : IDisposable
     [InlineData("會計處-教育部.xlsx", "ACCOUNTING")]
     [InlineData("教育部.xlsx", "")]
     public void Read_classifies_original_path_not_normalized_filename(string original, string expected)
-    { var q = Workbook(original); var source = new MoeTuitionAndMiscellaneousFeesExemptionReadSourceStage(new(q)).Execute(q); Assert.Equal(expected, source.DataSource); Assert.Equal(2,source.Rows.Count); Assert.Equal("113", source.Rows[0].Cells[0].Value); }
+    { var q = Workbook(original); var source = new MoeTuitionAndMiscellaneousFeesExemptionReadSourceStage(new(q), new MoeTuitionAndMiscellaneousFeesExemptionSourceProfile("ministry")).Execute(q); Assert.Equal(expected, source.DataSource); Assert.Equal(2,source.Rows.Count); Assert.Equal("113", source.Rows[0].Cells[0].Value); }
     [Theory]
     [InlineData("hash")]
     [InlineData("path")]
     [InlineData("symlink")]
     [InlineData("missing")]
     public void Manifest_hash_path_and_symlink_fail_before_source_read(string mode)
-    { var q = Workbook("高教.xlsx"); if (mode == "hash") File.AppendAllText(q.FilePath, "bad"); if (mode == "path") q = q with { FilePath = q.SourceManifestPath! }; if (mode == "symlink") { var link = Path.Combine(dir, "linked.xlsx"); File.CreateSymbolicLink(link, q.FilePath); q = q with { FilePath = link }; } if (mode == "missing") q = q with { SourceManifestPath = null }; Assert.Throws<AccountingImportException>(() => new MoeTuitionAndMiscellaneousFeesExemptionReadSourceStage(new(q)).Execute(q)); }
+    { var q = Workbook("高教.xlsx"); if (mode == "hash") File.AppendAllText(q.FilePath, "bad"); if (mode == "path") q = q with { FilePath = q.SourceManifestPath! }; if (mode == "symlink") { var link = Path.Combine(dir, "linked.xlsx"); File.CreateSymbolicLink(link, q.FilePath); q = q with { FilePath = link }; } if (mode == "missing") q = q with { SourceManifestPath = null }; Assert.Throws<AccountingImportException>(() => new MoeTuitionAndMiscellaneousFeesExemptionReadSourceStage(new(q), new MoeTuitionAndMiscellaneousFeesExemptionSourceProfile("ministry")).Execute(q)); }
     [Theory]
     [InlineData("formula")]
     [InlineData("merged")]
     [InlineData("numericformat")]
     public void Unsupported_workbook_shape_fails(string mode)
-    { var q = Workbook("高教.xlsx", mode); Assert.Throws<AccountingImportException>(() => new MoeTuitionAndMiscellaneousFeesExemptionReadSourceStage(new(q)).Execute(q)); }
+    { var q = Workbook("高教.xlsx", mode); Assert.Throws<AccountingImportException>(() => new MoeTuitionAndMiscellaneousFeesExemptionReadSourceStage(new(q), new MoeTuitionAndMiscellaneousFeesExemptionSourceProfile("ministry")).Execute(q)); }
     [Fact]
     public void Physical_missing_cell_and_explicit_blank_remain_distinguishable()
-    { var q = Workbook("高教.xlsx", "missingblank"); var row = new MoeTuitionAndMiscellaneousFeesExemptionReadSourceStage(new(q)).Execute(q).Rows[0]; Assert.DoesNotContain(row.Cells, c => c.Column == 7); Assert.Equal("",Assert.Single(row.Cells.Where(c => c.Column == 8)).Value); }
+    { var q = Workbook("高教.xlsx", "missingblank"); var row = new MoeTuitionAndMiscellaneousFeesExemptionReadSourceStage(new(q), new MoeTuitionAndMiscellaneousFeesExemptionSourceProfile("ministry")).Execute(q).Rows[0]; Assert.DoesNotContain(row.Cells, c => c.Column == 7); Assert.Equal("",Assert.Single(row.Cells.Where(c => c.Column == 8)).Value); }
     [Fact]
     public void Python_formatted_integer_text_is_used_without_numeric_display()
-    { var q = Workbook("高教.xlsx", "exponent"); var row = new MoeTuitionAndMiscellaneousFeesExemptionReadSourceStage(new(q)).Execute(q).Rows[0]; Assert.Equal("100", row.Cells.Single(c => c.Column == 4).Value); }
+    { var q = Workbook("高教.xlsx", "exponent"); var row = new MoeTuitionAndMiscellaneousFeesExemptionReadSourceStage(new(q), new MoeTuitionAndMiscellaneousFeesExemptionSourceProfile("ministry")).Execute(q).Rows[0]; Assert.Equal("100", row.Cells.Single(c => c.Column == 4).Value); }
     [Fact]
     public void Empty_physical_row_terminates_source()
-    { var q = Workbook("高教.xlsx", "stop"); Assert.Equal(2,new MoeTuitionAndMiscellaneousFeesExemptionReadSourceStage(new(q)).Execute(q).Rows.Count); }
+    { var q = Workbook("高教.xlsx", "stop"); Assert.Equal(2,new MoeTuitionAndMiscellaneousFeesExemptionReadSourceStage(new(q), new MoeTuitionAndMiscellaneousFeesExemptionSourceProfile("ministry")).Execute(q).Rows.Count); }
     internal ImportRequest Workbook(string originalName,string mode="value") { Directory.CreateDirectory(dir); return IPWeb.AccountingImport.Tests.School12NormalizedFixture.Create(originalName,mode); }
     [Theory]
     [InlineData("raw", "  U  ", "U")]

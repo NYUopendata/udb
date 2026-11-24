@@ -16,7 +16,7 @@ public static class MoeTuitionAndMiscellaneousFeesExemptionCommand
     {
         if (args.Contains("--help"))
         {
-            output.WriteLine($"Usage: ipweb-import {Name} import --file <normalized.xlsx> --manifest <manifest.json> [--target json|mssql] [--output <artifact.json>] [--format json] [--dry-run]");
+            output.WriteLine($"Usage: ipweb-import {Name} import --file <normalized.xlsx> --manifest <manifest.json> --source-profile ministry|schooldb [--target json|mssql] [--output <artifact.json>] [--format json] [--dry-run]");
             return 0;
         }
 
@@ -35,7 +35,7 @@ public static class MoeTuitionAndMiscellaneousFeesExemptionCommand
                 continue;
             }
 
-            if (args[i] is not ("--file" or "--manifest" or "--target" or "--output" or "--format") || i + 1 >= args.Length || args[i + 1].StartsWith("--", StringComparison.Ordinal))
+            if (args[i] is not ("--file" or "--manifest" or "--target" or "--output" or "--format" or "--source-profile") || i + 1 >= args.Length || args[i + 1].StartsWith("--", StringComparison.Ordinal))
             {
                 error.WriteLine("Unknown option or missing option value.");
                 return 64;
@@ -58,6 +58,10 @@ public static class MoeTuitionAndMiscellaneousFeesExemptionCommand
             return Fail("FileRequired", "Normalized workbook is required.");
         if (string.IsNullOrWhiteSpace(values.GetValueOrDefault("--manifest")))
             return Fail("InvalidSourceManifest", "Normalization manifest is required.");
+        // 同一表冊有兩種格式不同的來源，必須明確指定（2026-11-24）。
+        var sourceProfile = values.GetValueOrDefault("--source-profile");
+        if (sourceProfile is not (MoeTuitionAndMiscellaneousFeesExemptionSourceProfile.Ministry or MoeTuitionAndMiscellaneousFeesExemptionSourceProfile.SchoolDb))
+            return Fail("SourceProfileRequired", "--source-profile ministry|schooldb is required.");
         if (target == ReportPersistenceTarget.Json && string.IsNullOrWhiteSpace(values.GetValueOrDefault("--output")))
             return Fail("MissingOutputPath", "JSON requires an output path.");
         var connection = CliSettings.LoadDefault().GetConnectionString("Opendata");
@@ -65,9 +69,9 @@ public static class MoeTuitionAndMiscellaneousFeesExemptionCommand
             return Fail("UniversityLookupUnavailable", "Opendata connection is required for readonly lookup.");
         var reportConnection = CliSettings.LoadDefault().GetConnectionString("Ulist");
         var query = new DapperMoeTuitionAndMiscellaneousFeesExemptionQueryService(new SqlConnectionFactory(connection), new SqlConnectionFactory(string.IsNullOrWhiteSpace(reportConnection) ? connection : reportConnection));
-        IMoeTuitionAndMiscellaneousFeesExemptionPersistence persistence = target == ReportPersistenceTarget.Json ? new JsonMoeTuitionAndMiscellaneousFeesExemptionPersistence() : new SqlMoeTuitionAndMiscellaneousFeesExemptionPersistence(new SqlAccountingDbContextFactory(connection), new DapperSysSequenceService());
+        IMoeTuitionAndMiscellaneousFeesExemptionPersistence persistence = target == ReportPersistenceTarget.Json ? new JsonMoeTuitionAndMiscellaneousFeesExemptionPersistence() : new SqlMoeTuitionAndMiscellaneousFeesExemptionPersistence(new SqlAccountingDbContextFactory(connection), new DapperSysSequenceService(), null, new IPWeb.ReportImport.Cli.Infrastructure.Batch.SqlReportBatchService(IPWeb.ReportImport.Cli.Infrastructure.Batch.ReportBatchCatalog.LoadDefault()));
         var request = new ImportRequest(file, values.GetValueOrDefault("--sheet"), target == ReportPersistenceTarget.Json, "json", values.GetValueOrDefault("--manifest"), target, values.GetValueOrDefault("--output"));
-        var outcome = new MoeTuitionAndMiscellaneousFeesExemptionImporter(query, persistence).Import(request);
+        var outcome = new MoeTuitionAndMiscellaneousFeesExemptionImporter(query, persistence, sourceProfile).Import(request);
         output.WriteLine(JsonSerializer.Serialize(outcome, new JsonSerializerOptions(JsonSerializerDefaults.Web)));
         return outcome.Success ? 0 : 2;
         int Fail(string code, string message)

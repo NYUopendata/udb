@@ -98,3 +98,34 @@ shared_normalization_amendment:
   oracle: independent_raw_original_Excel_not_normalized_or_mapping_execution
   repeats: append_two_rounds_each_profile_CHECK_rollback_retry_noreset_keep_existing_composite_keys
   schema_and_business: unchanged_per_row_clock_raw_school_code_mixed_113_periods_original_1195_1085
+source_profiles_2026-11-24:
+  decision_ref: plan-work 匯入資料/11511/1120校庫第二次/批次試做/A1_決策紀錄.md#D13
+  option: --source-profile ministry|schooldb (required; must match manifest configId, otherwise SourceProfileMismatch)
+  ministry:
+    config_ids: [school-tuition-fees-exemption-hedb-113, school-tuition-fees-exemption-tvedb-113]
+    behavior: unchanged (教育部高教司／技職司 already-summed five-kind sheets)
+  schooldb:
+    config_id: school-tuition-fees-exemption-hedb-schooldb
+    source: 校庫校務類 sheet 校9(上下) (4 header rows, per gender rows, sub-kind columns, 人次/金額 pairs)
+    data_source: HEDB (profile is higher-education only)
+    normalization: physical projection of 學年度/學期/學校代碼/名稱/性別 and ten 人次 columns only; no summing in Python
+    aggregation_in_cli:
+      group: (學年度, 學期, 學校代碼); 1-2 rows per group, distinct 性別 in {男, 女}; duplicate gender rejects DuplicateGenderRow
+      Low-Income: 低收入戶學生人次
+      Middle-low-Income: 中低收入戶學生人次
+      Disability: 身心障礙學生(重度+中度+輕度)人次 + 身心障礙人士子女(重度+中度+輕度)人次
+      SpecialSituation: 特殊境遇家庭之子女人次
+      Native: 原住民籍學生人次
+      not_persisted: [軍公教遺族, 現役軍人子女, 總計, all 金額 columns]
+      blank: reject (no zero fill), same as ministry profile
+    acceptance: CLI replay of 114【校庫】校務類.xls 校9(上下) equals production 113 HEDB ACTIVE=Y rows (720)
+report_batch:
+  status: batch_rollout_2026-11-24
+  reports: [MoeTuitionsFeesWavier/00001454D424]
+  output: OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW
+  schema_check: allows trailing BATCH_ID bigint NULL
+  period: RPT_MST_KEY via SYS_RPT_MST; 上下學期同學年合為年度批次 SEMESTER NULL (D8)
+  source_trace: --manifest
+  active: unchanged_N_publish_out_of_scope
+  rpt_seq_identity_2026-11-24: production RPT_SEQ is IDENTITY; schema check allows IDENTITY on RPT_SEQ only (SqlBulkCopy without KeepIdentity lets the server number it, CLI value ignored); any other identity column still rejects TargetSchemaMismatch (user decision)
+  schooldb_negative_2026-11-24: schooldb counts must be non-negative integers (NumberStyles.None); ministry profile unchanged (signed Int32)

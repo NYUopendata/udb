@@ -21,7 +21,7 @@ public sealed class MoeTuitionAndMiscellaneousFeesExemptionNormalizedTests
     public void Fixed_12_columns_preserve_five_kinds_mixed_period_and_physical_order(bool reverse)
     {
         var sink=new Sink();var q=Substitute.For<IMoeTuitionAndMiscellaneousFeesExemptionQueryService>();q.GetUniversityKey(Arg.Any<string>()).Returns(c=>"U"+c.ArgAt<string>(0));q.GetReportMasterKey("113",Arg.Any<string>()).Returns(c=>"M"+c.ArgAt<string>(1));
-        var result=new MoeTuitionAndMiscellaneousFeesExemptionImporter(q,sink).Import(Fixture("value",reverse));
+        var result=new MoeTuitionAndMiscellaneousFeesExemptionImporter(q,sink,"ministry").Import(Fixture("value",reverse));
         Assert.True(result.Success,JsonSerializer.Serialize(result.Issues));Assert.Equal(3,result.SourceRowCount);Assert.Equal(10,sink.Plan!.Rows.Count);
         Assert.Equal(reverse?5:1,sink.Plan.Rows[0].Count);Assert.Equal(reverse?1:5,sink.Plan.Rows[4].Count);
         Assert.Equal(reverse?"Native":"Low-Income",sink.Plan.Rows[0].Kind);Assert.Equal(reverse?"Low-Income":"Native",sink.Plan.Rows[4].Kind);
@@ -33,7 +33,7 @@ public sealed class MoeTuitionAndMiscellaneousFeesExemptionNormalizedTests
     [InlineData("blank","InvalidInteger")]
     public void Missing_item_is_not_zero_and_explicit_blank_remains_error(string mode,string code)
     {
-        var r=new MoeTuitionAndMiscellaneousFeesExemptionImporter(Substitute.For<IMoeTuitionAndMiscellaneousFeesExemptionQueryService>(),new Sink()).Import(Fixture(mode));
+        var r=new MoeTuitionAndMiscellaneousFeesExemptionImporter(Substitute.For<IMoeTuitionAndMiscellaneousFeesExemptionQueryService>(),new Sink(),"ministry").Import(Fixture(mode));
         Assert.False(r.Success);Assert.Contains(r.Issues,x=>x.Code==code);
     }
     [Theory]
@@ -96,7 +96,7 @@ public sealed class MoeTuitionAndMiscellaneousFeesExemptionNormalizedTests
         if(mutation=="missing-manifest")req=req with{SourceManifestPath=null};
         if(mutation=="sheet-override")req=req with{SheetName="wrong"};
         var u=Substitute.For<IMoeTuitionAndMiscellaneousFeesExemptionQueryService>();var sink=new Sink();
-        var result=new MoeTuitionAndMiscellaneousFeesExemptionImporter(u,sink).Import(req);
+        var result=new MoeTuitionAndMiscellaneousFeesExemptionImporter(u,sink,"ministry").Import(req);
         Assert.False(result.Success);Assert.Contains(result.Issues,x=>x.Code=="InvalidNormalizedInput");Assert.Null(sink.Plan);Assert.Empty(u.ReceivedCalls());
     }
     [Fact]
@@ -104,7 +104,7 @@ public sealed class MoeTuitionAndMiscellaneousFeesExemptionNormalizedTests
     {
         var fixedInput=Fixture("value");var old=JsonNode.Parse(File.ReadAllText(fixedInput.SourceManifestPath!))!;var original=old["sourcePath"]!.GetValue<string>();var output=original+".copy.xlsx";File.Copy(original,output);var manifest=output+".manifest.json";
         File.WriteAllText(manifest,JsonSerializer.Serialize(new{schema="ipweb.school.tuition-and-miscellaneous-fees-exemption.source-manifest.v1",sourcePath=original,sourceSha256=Hash(original),outputPath=output,outputSha256=Hash(output)}));
-        var request=new ImportRequest(output,null,true,"json",manifest);var error=Assert.Throws<AccountingImportException>(()=>new MoeTuitionAndMiscellaneousFeesExemptionReadSourceStage(new AccountingSeedPipelineContext(request)).Execute(request));Assert.Contains(error.Issues,x=>x.Code=="InvalidNormalizedInput");
+        var request=new ImportRequest(output,null,true,"json",manifest);var error=Assert.Throws<AccountingImportException>(()=>new MoeTuitionAndMiscellaneousFeesExemptionReadSourceStage(new AccountingSeedPipelineContext(request), new MoeTuitionAndMiscellaneousFeesExemptionSourceProfile("ministry")).Execute(request));Assert.Contains(error.Issues,x=>x.Code=="InvalidNormalizedInput");
     }
     private static string Column(int zero)
     {var result="";for(var n=zero+1;n>0;n/=26){n--;result=(char)('A'+n%26)+result;}return result;}

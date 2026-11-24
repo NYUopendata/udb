@@ -14,12 +14,79 @@ using IPWeb.AccountingImport.Contracts.Governance;
 namespace IPWeb.ReportImport.Cli.School;
 
 [Stage("ReadSource", StageBoundary.Effect)]
-public sealed class MoeTuitionAndMiscellaneousFeesExemptionReadSourceStage(AccountingSeedPipelineContext context) : IReadSourceStage<ImportRequest, MoeTuitionAndMiscellaneousFeesExemptionSource>
+public sealed class MoeTuitionAndMiscellaneousFeesExemptionReadSourceStage(AccountingSeedPipelineContext context, MoeTuitionAndMiscellaneousFeesExemptionSourceProfile profile) : IReadSourceStage<ImportRequest, MoeTuitionAndMiscellaneousFeesExemptionSource>
 {
+    public const string SchoolDbConfigId = "school-tuition-fees-exemption-hedb-schooldb";
     public MoeTuitionAndMiscellaneousFeesExemptionSource Execute(ImportRequest input)
     {
+        // 來源格式必須明確指定，且與 manifest 的設定 ID 一致（同一表冊有兩種格式不同的來源）。
+        string? configId;
+        try { using var m = JsonDocument.Parse(File.ReadAllText(input.SourceManifestPath ?? "")); configId = m.RootElement.GetProperty("configId").GetString(); }
+        catch (Exception ex) when (ex is not OutOfMemoryException) { throw Fail("InvalidNormalizedInput", "校12須提供可讀的標準化 manifest。"); }
+        var expected = profile.Value switch
+        {
+            MoeTuitionAndMiscellaneousFeesExemptionSourceProfile.Ministry => configId is "school-tuition-fees-exemption-hedb-113" or "school-tuition-fees-exemption-tvedb-113",
+            MoeTuitionAndMiscellaneousFeesExemptionSourceProfile.SchoolDb => configId == SchoolDbConfigId,
+            _ => throw Fail("SourceProfileRequired", "--source-profile 必須是 ministry 或 schooldb。"),
+        };
+        if (!expected) throw Fail("SourceProfileMismatch", $"--source-profile {profile.Value} 與標準化設定 {configId} 不符。");
+        if (profile.Value == MoeTuitionAndMiscellaneousFeesExemptionSourceProfile.SchoolDb)
+        {
+            try { return ReadSchoolDb(input); }
+            catch (Exception ex) when (ex is not OutOfMemoryException and not AccountingImportException) { throw Fail("InvalidNormalizedInput", "校12 校庫格式須為共用 Python 實體投影並保留完整原件/config 追溯。"); }
+        }
         try { return ReadNormalized(input); }
         catch(Exception ex) when(ex is not OutOfMemoryException) { throw Fail("InvalidNormalizedInput", "校12須共用Python固定12文字欄、必填manifest與完整原件/config追溯。"); }
+    }
+
+    /// <summary>校庫「校9(上下)」實體投影欄位：識別欄＋性別＋10 個人次欄（金額與軍公教、現役軍人子女、總計不投影）。</summary>
+    public static readonly string[] SchoolDbFields = ["學年度","學期","學校代碼","名稱","性別",
+        "身心障礙學生重度人次","身心障礙學生中度人次","身心障礙學生輕度人次","身心障礙人士子女重度人次","身心障礙人士子女中度人次","身心障礙人士子女輕度人次",
+        "低收入戶學生人次","中低收入戶學生人次","原住民籍學生人次","特殊境遇家庭之子女人次"];
+    private static readonly string[] SchoolDbFlatHeaders = ["原始列號", "原始列序", .. SchoolDbFields, "存在欄位順序"];
+
+    private MoeTuitionAndMiscellaneousFeesExemptionSource ReadSchoolDb(ImportRequest input)
+    {
+        var verified = IPWeb.ReportImport.Cli.Infrastructure.Normalization.PhysicalWorkbookProvenance.Verify(input.FilePath, input.SourceManifestPath!, input.SheetName,
+            SchoolDbFields, SchoolDbFlatHeaders, [SchoolDbConfigId], true);
+        context.SetSourceRowCount(verified.SourceRowCount);
+        var rows = AggregateSchoolDb(verified.Rows.Select(r => (r.RowNumber, (IReadOnlyList<string>)r.StandardValues)).ToArray());
+        return new(verified.OriginalPath, "HEDB", Fields.Select((h, i) => (h, i)).ToDictionary(x => x.i, x => x.h), rows);
+    }
+
+    /// <summary>
+    /// 校庫格式彙總（D13；以去年原件驗證與教育部 113 年資料 720/720 相同）：依（學年度、學期、學校代碼）分組，每組 1～2 列且性別不重複；
+    /// 男女相加；身心障礙＝身心障礙學生與身心障礙人士子女各三級人次合計；只取人次；空白、負數或非整數拒絕，不補 0。
+    /// </summary>
+    public static IReadOnlyList<MoeTuitionAndMiscellaneousFeesExemptionSourceRow> AggregateSchoolDb(IReadOnlyList<(int RowNumber, IReadOnlyList<string> Values)> rows)
+    {
+        int Col(string h) => Array.IndexOf(SchoolDbFields, h);
+        int Count(int row, IReadOnlyList<string> v, string h)
+        {
+            var text = (v[Col(h)] ?? "").Trim();
+            return int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out var n) ? n
+                : throw Fail("InvalidInteger", "減免人次必須是非負整數，空白不補 0。", row, h);
+        }
+        var result = new List<MoeTuitionAndMiscellaneousFeesExemptionSourceRow>();
+        foreach (var g in rows.GroupBy(r => (Year: r.Values[0].Trim(), Semester: r.Values[1].Trim(), Code: r.Values[2].Trim())))
+        {
+            var group = g.ToArray();
+            var genders = group.Select(r => r.Values[Col("性別")].Trim()).ToArray();
+            if (group.Length > 2 || genders.Distinct(StringComparer.Ordinal).Count() != genders.Length || genders.Any(x => x is not ("男" or "女")))
+                throw Fail("DuplicateGenderRow", $"學校 {g.Key.Code} 第 {g.Key.Semester} 學期性別列必須為 1～2 列且不重複（男／女）。", group[0].RowNumber, "性別");
+            int Sum(params string[] headers) => group.Sum(r => headers.Sum(h => Count(r.RowNumber, r.Values, h)));
+            var values = new[]
+            {
+                g.Key.Year, g.Key.Semester, g.Key.Code, group[0].Values[Col("名稱")].Trim(),
+                Sum("低收入戶學生人次").ToString(CultureInfo.InvariantCulture),
+                Sum("中低收入戶學生人次").ToString(CultureInfo.InvariantCulture),
+                Sum("身心障礙學生重度人次","身心障礙學生中度人次","身心障礙學生輕度人次","身心障礙人士子女重度人次","身心障礙人士子女中度人次","身心障礙人士子女輕度人次").ToString(CultureInfo.InvariantCulture),
+                Sum("特殊境遇家庭之子女人次").ToString(CultureInfo.InvariantCulture),
+                Sum("原住民籍學生人次").ToString(CultureInfo.InvariantCulture),
+            };
+            result.Add(new(group[0].RowNumber, values.Select((v, i) => new MoeTuitionAndMiscellaneousFeesExemptionCell(i, v)).ToArray()));
+        }
+        return result;
     }
     private static readonly string[] Fields = ["學年度","學期","學校代碼","名稱","低收入戶學生人數","中低收入戶學生人數","身心障礙學生及身心障礙人士子女人數","特殊境遇家庭之子女人數","原住民學生人數"];
     private static readonly string[] FlatHeaders = ["原始列號", "原始列序", .. Fields, "存在欄位順序"];
@@ -302,14 +369,17 @@ public sealed class MoeTuitionAndMiscellaneousFeesExemptionApplyBusinessRulesSta
 [Stage("ShapeTarget")]
 public sealed class MoeTuitionAndMiscellaneousFeesExemptionShapeTargetStage(AccountingSeedPipelineContext context) : IShapeTargetStage<MoeTuitionAndMiscellaneousFeesExemptionRuled, MoeTuitionAndMiscellaneousFeesExemptionShaped>
 {
-    public MoeTuitionAndMiscellaneousFeesExemptionShaped Execute(MoeTuitionAndMiscellaneousFeesExemptionRuled input) => new(input.OriginalPath, input.Rows.SelectMany(r => r.Items.Select(i => new MoeTuitionAndMiscellaneousFeesExemptionTargetRow(r.ReportMasterKey, r.DataSource, r.UniversityKey, i.Kind, i.Count))).ToArray());
+    public MoeTuitionAndMiscellaneousFeesExemptionShaped Execute(MoeTuitionAndMiscellaneousFeesExemptionRuled input) => new(input.OriginalPath, input.Rows.SelectMany(r => r.Items.Select(i => new MoeTuitionAndMiscellaneousFeesExemptionTargetRow(r.ReportMasterKey, r.DataSource, r.UniversityKey, i.Kind, i.Count,
+        int.TryParse(r.Year, NumberStyles.None, CultureInfo.InvariantCulture, out var py) ? py : null, int.TryParse(r.Semester, NumberStyles.None, CultureInfo.InvariantCulture, out var ps) ? ps : null))).ToArray());
     ErrorCollection<MoeTuitionAndMiscellaneousFeesExemptionShaped> IStage<MoeTuitionAndMiscellaneousFeesExemptionRuled, ErrorCollection<MoeTuitionAndMiscellaneousFeesExemptionShaped>>.Execute(MoeTuitionAndMiscellaneousFeesExemptionRuled input) => AccountingSeedStageExecution.Execute("ShapeTarget", Execute, input, context, x => x.Rows.Count, x => x.Rows.Count);
 }
 
 [Stage("PrepareWrite")]
 public sealed class MoeTuitionAndMiscellaneousFeesExemptionPrepareWriteStage(AccountingSeedPipelineContext context) : IPrepareWriteStage<MoeTuitionAndMiscellaneousFeesExemptionShaped, MoeTuitionAndMiscellaneousFeesExemptionWritePlan>
 {
-    public MoeTuitionAndMiscellaneousFeesExemptionWritePlan Execute(MoeTuitionAndMiscellaneousFeesExemptionShaped input) => new(context.Request.Target == ReportPersistenceTarget.Json, input.OriginalPath, input.Rows.Select((r, i) => new MoeTuitionAndMiscellaneousFeesExemptionPlanRow(i, "", 1, r.ReportMasterKey, r.DataSource, r.UniversityKey, r.Kind, r.Count, "Y", "N", "Robot", 1)).ToArray());
+    public MoeTuitionAndMiscellaneousFeesExemptionWritePlan Execute(MoeTuitionAndMiscellaneousFeesExemptionShaped input) => new(context.Request.Target == ReportPersistenceTarget.Json, input.OriginalPath, input.Rows.Select((r, i) => new MoeTuitionAndMiscellaneousFeesExemptionPlanRow(i, "", 1, r.ReportMasterKey, r.DataSource, r.UniversityKey, r.Kind, r.Count, "Y", "N", "Robot", 1)).ToArray(),
+        input.Rows.Where(r => r.PeriodYear is not null && r.PeriodSemester is not null).GroupBy(r => r.ReportMasterKey, StringComparer.Ordinal)
+            .ToDictionary(g => g.Key, g => new MoeTuitionAndMiscellaneousFeesExemptionPeriod(g.First().PeriodYear!.Value, g.First().PeriodSemester!.Value), StringComparer.Ordinal));
     ErrorCollection<MoeTuitionAndMiscellaneousFeesExemptionWritePlan> IStage<MoeTuitionAndMiscellaneousFeesExemptionShaped, ErrorCollection<MoeTuitionAndMiscellaneousFeesExemptionWritePlan>>.Execute(MoeTuitionAndMiscellaneousFeesExemptionShaped input) => AccountingSeedStageExecution.Execute("PrepareWrite", Execute, input, context, x => x.Rows.Count, x => x.Rows.Count);
 }
 
