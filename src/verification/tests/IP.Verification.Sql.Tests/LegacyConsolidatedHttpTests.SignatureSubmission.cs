@@ -148,6 +148,99 @@ public sealed partial class LegacyConsolidatedHttpTests
 
     private sealed record GroupFacts(string Signature, string Log, string Files);
 
+    private sealed class UnavailableDeleter : Application.Persistence.ISignatureFileContentDeleter
+    {
+        public Task DeleteAsync(Application.Persistence.StoredSignatureFile expected, CancellationToken cancellationToken)
+            => throw new IOException("Synthetic signature content store outage.");
+    }
+
+    // Single attachment deletion (ruling: content removed, summary and deletion record kept, signature invalid at once).
+    [Fact]
+    public async Task Deleting_one_file_removes_content_keeps_tombstone_and_leaves_group_incomplete()
+    {
+        var f = new CheckWriteFixture("DELDONE"); await using var u = new Upload(f); var (_, group) = await u.Post(await u.SummaryEtag(), Guid.NewGuid());
+        var (status, json) = await u.Delete(group, 0, Guid.NewGuid());
+        var deletions = await u.Deletions(group); var facts = await u.Group(); var blob = u.BlobExists(group, 0);
+        Assert.Equal(HttpStatusCode.OK, status);
+        Assert.Equal("1|1|1", deletions);
+        Assert.False(blob);
+        Assert.Equal("2|Y|current|1", facts.Signature);
+        Assert.NotEqual(JsonValueKind.Undefined, json.ValueKind);
+    }
+
+    [Fact]
+    public async Task Same_deletion_request_replays_without_another_tombstone()
+    {
+        var f = new CheckWriteFixture("DELREPLAY"); await using var u = new Upload(f); var (_, group) = await u.Post(await u.SummaryEtag(), Guid.NewGuid()); var id = Guid.NewGuid();
+        await u.Delete(group, 0, id);
+        var (status, _) = await u.Delete(group, 0, id);
+        var deletions = await u.Deletions(group);
+        Assert.Equal(HttpStatusCode.OK, status);
+        Assert.Equal("1|1|1", deletions);
+    }
+
+    [Fact]
+    public async Task Deleting_the_last_file_clears_have_file_like_the_old_system()
+    {
+        var f = new CheckWriteFixture("DELLAST"); await using var u = new Upload(f); var (_, group) = await u.Post(await u.SummaryEtag(), Guid.NewGuid());
+        await u.Delete(group, 0, Guid.NewGuid());
+        var (status, _) = await u.Delete(group, 1, Guid.NewGuid());
+        var deletions = await u.Deletions(group); var facts = await u.Group();
+        Assert.Equal(HttpStatusCode.OK, status);
+        Assert.Equal("0|2|2", deletions);
+        Assert.Equal("3|N|current|1", facts.Signature);
+    }
+
+    [Fact]
+    public async Task Superseded_group_files_cannot_be_deleted()
+    {
+        var f = new CheckWriteFixture("DELNOTCURRENT"); await using var u = new Upload(f); var etag = await u.SummaryEtag();
+        var (_, first) = await u.Post(etag, Guid.NewGuid()); await u.Post(etag, Guid.NewGuid());
+        var (status, json) = await u.Delete(first, 0, Guid.NewGuid());
+        var deletions = await u.Deletions(first); var blob = u.BlobExists(first, 0);
+        Assert.Equal(HttpStatusCode.BadRequest, status);
+        Assert.Equal("SIGNATURE_ATTACHMENT_NOT_CURRENT", Reason(json));
+        Assert.Equal("2|0|0", deletions);
+        Assert.True(blob);
+    }
+
+    [Fact]
+    public async Task Content_store_outage_keeps_invalidation_and_a_pending_tombstone()
+    {
+        var f = new CheckWriteFixture("DELCLEANUP"); await using var u = new Upload(f, failDelete: true); var (_, group) = await u.Post(await u.SummaryEtag(), Guid.NewGuid());
+        var (status, _) = await u.Delete(group, 0, Guid.NewGuid());
+        var deletions = await u.Deletions(group); var blob = u.BlobExists(group, 0);
+        Assert.Equal(HttpStatusCode.Accepted, status);
+        Assert.Equal("1|1|0", deletions);
+        Assert.True(blob);
+    }
+
+    [Fact]
+    public async Task Pending_clean_up_is_completed_by_reconciliation()
+    {
+        var f = new CheckWriteFixture("DELRECONCILE"); await using var u = new Upload(f, failDelete: true); var (_, group) = await u.Post(await u.SummaryEtag(), Guid.NewGuid());
+        await u.Delete(group, 0, Guid.NewGuid());
+        var completed = await new LegacyConsolidatedSignatureAttachmentDeletionRepository(f.Database,
+            new(new Application.Authorization.UnconfiguredAccessGrantSource()), new LocalSignatureFileStore(u.Root.FullName), TimeSpan.FromSeconds(10))
+            .ReconcilePendingAsync(100);
+        var deletions = await u.Deletions(group); var blob = u.BlobExists(group, 0);
+        Assert.True(completed >= 1);
+        Assert.Equal("1|1|1", deletions);
+        Assert.False(blob);
+    }
+
+    [Fact]
+    public async Task Re_upload_after_deletion_needs_no_unlock_and_restores_a_complete_current_group()
+    {
+        var f = new CheckWriteFixture("DELREUPLOAD"); await using var u = new Upload(f); var etag = await u.SummaryEtag();
+        var (_, first) = await u.Post(etag, Guid.NewGuid()); await u.Delete(first, 0, Guid.NewGuid());
+        var (status, second) = await u.Post(await u.SummaryEtag(), Guid.NewGuid());
+        var deletions = await u.Deletions(second); var facts = await u.Group();
+        Assert.Equal(HttpStatusCode.OK, status);
+        Assert.Equal("2|0|0", deletions);
+        Assert.Equal("3|Y|current|1", facts.Signature);
+    }
+
     // Fails only the second save of an upload run, leaving the first file stored.
     private sealed class FailingSecondSave(LocalSignatureFileStore inner) : Application.Persistence.ISignatureFileStore
     {
@@ -169,9 +262,12 @@ public sealed partial class LegacyConsolidatedHttpTests
         private readonly Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory<Program> app;
         private readonly HttpClient client;
 
-        public Upload(CheckWriteFixture fixture, bool failSecondSave = false, DirectoryInfo? root = null, bool ownRoot = false)
+        private readonly bool failDelete;
+        public DirectoryInfo Root => root;
+
+        public Upload(CheckWriteFixture fixture, bool failSecondSave = false, DirectoryInfo? root = null, bool ownRoot = false, bool failDelete = false)
         {
-            f = fixture; this.failSecondSave = failSecondSave;
+            f = fixture; this.failSecondSave = failSecondSave; this.failDelete = failDelete;
             ownsRoot = root is null || ownRoot; this.root = root ?? Directory.CreateTempSubdirectory("wi06-signatures-");
             host = new Host(new Grants(f.ConfigName), new LegacyConsolidatedReportConfigRepository(f.Database, TimeSpan.FromMinutes(5)), f.User, configured: true);
             app = host.WithWebHostBuilder(Configure);
@@ -183,6 +279,41 @@ public sealed partial class LegacyConsolidatedHttpTests
             f.Configure(builder);
             builder.ConfigureAppConfiguration(Settings);
             if (failSecondSave) builder.ConfigureServices(FailSecondSave);
+            if (failDelete) builder.ConfigureServices(FailDelete);
+        }
+        private void FailDelete(Microsoft.Extensions.DependencyInjection.IServiceCollection services)
+        {
+            Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.RemoveAll<Application.Persistence.ISignatureFileContentDeleter>(services);
+            Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddSingleton<Application.Persistence.ISignatureFileContentDeleter>(
+                services, new UnavailableDeleter());
+        }
+
+        public async Task<(HttpStatusCode Status, JsonElement Json)> Delete(JsonElement submission, int file, Guid requestId)
+        {
+            var name = submission.GetProperty("name").GetString()!;
+            var attachment = submission.GetProperty("files")[file].GetProperty("attachmentId").GetString();
+            using var response = await client.DeleteAsync("/v1/" + name + "/attachments/" + attachment + "?requestId=" + requestId);
+            var text = await response.Content.ReadAsStringAsync();
+            using var json = JsonDocument.Parse(text.Length == 0 ? "{}" : text);
+            return (response.StatusCode, json.RootElement.Clone());
+        }
+
+        public bool BlobExists(JsonElement submission, int file)
+            => System.IO.File.Exists(Path.Combine(root.FullName, submission.GetProperty("files")[file].GetProperty("attachmentId").GetString() + ".blob"));
+
+        // "<active members>|<tombstones>|<cleaned tombstones>" for a submission group.
+        public async Task<string> Deletions(JsonElement submission)
+        {
+            var id = Guid.ParseExact(submission.GetProperty("name").GetString()!.Split('/')[^1], "N");
+            await using var c = await f.Database.OpenAsync();
+            using var command = new SqlCommand("""
+                SELECT CONCAT((SELECT COUNT(*) FROM dbo.SYS_B_FILE WHERE SIGNATURE_SUBMISSION_KEY=@id AND ACTIVE='Y'),'|',
+                    (SELECT COUNT(*) FROM dbo.SYS_B_FILE_LOG WHERE SIGNATURE_SUBMISSION_KEY=@id AND DELETION_KEY IS NOT NULL),'|',
+                    (SELECT COUNT(*) FROM dbo.SYS_B_FILE_LOG WHERE SIGNATURE_SUBMISSION_KEY=@id AND DELETION_KEY IS NOT NULL
+                        AND CONTENT_DELETED_AT_UTC IS NOT NULL AND CONTENT_STORAGE_KEY IS NULL))
+                """, c);
+            command.Parameters.Add("@id", SqlDbType.UniqueIdentifier).Value = id;
+            return (string)(await command.ExecuteScalarAsync())!;
         }
         private void FailSecondSave(Microsoft.Extensions.DependencyInjection.IServiceCollection services)
         {

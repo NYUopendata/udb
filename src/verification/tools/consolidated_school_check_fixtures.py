@@ -20,7 +20,8 @@ class SchoolCheckFixtures:
                     "UPLOADREQCONFLICT", "UPLOADISSUER", "UPLOADRACE", "UPLOADSTORE", "UPLOADSTOREREPLAY",
                     "UPLOADSTORECONFLICT", "UPLOADDENY", "SUBMITOK", "SUBMITREPLAY", "SUBMITOUTDATED",
                     "SUBMITREUPLOAD", "SUBMITEDIT", "SUBMITBADNAME", "SUBMITWITHDRAWFIRST", "SUBMITTHENWITHDRAW",
-                    "SUBMITFILEFAIL", "SUBMITFILERETRY")},
+                    "SUBMITFILEFAIL", "SUBMITFILERETRY", "DELDONE", "DELREPLAY", "DELLAST", "DELNOTCURRENT",
+                    "DELCLEANUP", "DELRECONCILE", "DELREUPLOAD")},
                 "SUBMITINCOMPLETE": (1, "PENDING", "N")}.items():
             self.cases[label] = dict(period=uuid.uuid4().hex[:12], form=uuid.uuid4().hex[:12],
                                      school=uuid.uuid4().hex[:12], user=catalog, count=count,
@@ -70,6 +71,7 @@ class SchoolCheckFixtures:
         for case in self.cases.values():
             cursor.execute("DELETE l FROM dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE_ATTEMPT_LOG l JOIN dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE_ATTEMPT a ON a.ATTEMPT_KEY=l.ATTEMPT_KEY WHERE a.PERIOD_KEY=%(period)s AND a.UNIVERSITY_KEY=%(school)s", case)
             cursor.execute("DELETE dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE_ATTEMPT WHERE PERIOD_KEY=%(period)s AND UNIVERSITY_KEY=%(school)s", case)
+            cursor.execute("DELETE dbo.SYS_B_FILE_LOG WHERE DATA_KEY=%(form)s AND SIGNATURE_SUBMISSION_KEY IS NOT NULL", case)
             cursor.execute("DELETE dbo.SYS_B_FILE WHERE DATA_KEY=%(form)s AND SIGNATURE_SUBMISSION_KEY IS NOT NULL", case)
             cursor.execute("DELETE dbo.QA_OPENDATA_STAT_AUDIT_RESULT_LOG WHERE QA_OPENDATA_STAT_KEY=%(form)s AND UNIVERSITY_KEY=%(school)s", case)
             cursor.execute("DELETE dbo.QA_OPENDATA_STAT_AUDIT_RESULT WHERE QA_OPENDATA_STAT_KEY=%(form)s AND UNIVERSITY_KEY=%(school)s", case)

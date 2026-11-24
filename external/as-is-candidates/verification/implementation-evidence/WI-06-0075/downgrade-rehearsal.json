@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "owned_rows": 15,
+  "withdrawn_rows": 3,
+  "attempts": 31,
+  "downgrade": [
+    {
+      "status": "DOWNGRADED",
+      "feature": "signature-deletion-1",
+      "archived_rows": 7,
+      "archive_sha256": "1b864ebcaea248174134b61f9cc3fc995c44caefd47f98aa13c3396976652853",
+      "live_database": "NOT_ACCESSED"
+    },
+    {
+      "status": "DOWNGRADED",
+      "feature": "signature-submission-1",
+      "archived_rows": 16,
+      "archive_sha256": "26a98a424c3a9eddcfa4d629fb72f8e802b4f123cb5c114efc60bc525e94d8b9",
+      "live_database": "NOT_ACCESSED"
+    },
+    {
+      "status": "DOWNGRADED",
+      "feature": "signature-upload-1",
+      "archived_attempts": 31,
+      "archive_sha256": "1c2ebd3d9174b01d77bfbcc3ef1745a901465ffc2878cd21ba6ceecaa051ba92",
+      "live_database": "NOT_ACCESSED"
+    },
+    {
+      "status": "DOWNGRADED",
+      "feature": "result-response-1",
+      "archived_rows": 15,
+      "archive_sha256": "b7dbaedf8020d8052e43be65c2889dc8f90f382164c6a3f34841f52b9439527b",
+      "live_database": "NOT_ACCESSED"
+    }
+  ],
+  "upgrade": [
+    {
+      "status": "APPLIED",
+      "feature": "result-response-1",
+      "restored_rows": 15,
+      "archive_sha256": "b7dbaedf8020d8052e43be65c2889dc8f90f382164c6a3f34841f52b9439527b",
+      "live_database": "NOT_ACCESSED"
+    },
+    {
+      "status": "APPLIED",
+      "feature": "signature-upload-1",
+      "restored_attempts": 31,
+      "archive_sha256": "1c2ebd3d9174b01d77bfbcc3ef1745a901465ffc2878cd21ba6ceecaa051ba92",
+      "live_database": "NOT_ACCESSED"
+    },
+    {
+      "status": "APPLIED",
+      "feature": "signature-submission-1",
+      "restored_rows": 16,
+      "archive_sha256": "26a98a424c3a9eddcfa4d629fb72f8e802b4f123cb5c114efc60bc525e94d8b9",
+      "live_database": "NOT_ACCESSED"
+    },
+    {
+      "status": "APPLIED",
+      "feature": "signature-deletion-1",
+      "restored_rows": 7,
+      "archive_sha256": "1b864ebcaea248174134b61f9cc3fc995c44caefd47f98aa13c3396976652853",
+      "live_database": "NOT_ACCESSED"
+    }
+  ],
+  "checks": {
+    "attempt_tables_archived_not_live": true,
+    "legacy_columns_unchanged_by_downgrade": true,
+    "feature_columns_removed": true,
+    "pre_feature_unique_key_restored": true,
+    "withdrawal_events_moved_to_archive": true,
+    "all_rows_identical_after_restore": true,
+    "archive_removed_after_verified_restore": true
+  }
+}

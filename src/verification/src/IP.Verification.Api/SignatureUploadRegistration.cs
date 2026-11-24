@@ -8,7 +8,7 @@ using Microsoft.Extensions.Options;
 namespace IP.Verification.Api;
 
 public sealed record SignatureUploadRuntime(SignatureUploadService? Service, TimeSpan OperationTimeout);
-public sealed record SignatureAttachmentDeletionRuntime(SqlSignatureAttachmentDeletionRepository? Repository,
+public sealed record SignatureAttachmentDeletionRuntime(LegacyConsolidatedSignatureAttachmentDeletionRepository? Repository,
     TimeSpan OperationTimeout);
 public sealed record SignatureHistoryRuntime(SqlSignatureSubmissionHistoryRepository? Repository,
     TimeSpan OperationTimeout, SignatureHistoryListService? ListService = null);
@@ -29,11 +29,20 @@ internal static class SignatureUploadRegistration
                 new(authorizer, new LegacyConsolidatedSignatureUploadJournal(database), files, timeout),
                 new LegacyConsolidatedSignatureSubmissionRepository(database, authorizer, files, timeout)), timeout);
         });
-        // Signature attachment deletion and history are not yet migrated to the legacy persistence path.
+        // Signature history and attachment reads are not yet migrated to the legacy persistence path.
         services.TryAddScoped<ISignatureFileContentDeleter>(provider =>
             provider.GetRequiredService<ISignatureFileStore>() as ISignatureFileContentDeleter
             ?? new UnconfiguredSignatureFileContentDeleter());
-        services.AddScoped<SignatureAttachmentDeletionRuntime>(_ => new(null, TimeSpan.Zero));
+        services.AddScoped<SignatureAttachmentDeletionRuntime>(provider =>
+        {
+            var storage = provider.GetRequiredService<IOptions<SignatureEvidenceOptions>>().Value;
+            var sql = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
+            if (storage.Mode == "Unconfigured" || !sql.IsLegacy) return new(null, TimeSpan.Zero);
+            var timeout = TimeSpan.FromSeconds(storage.DependencyTimeoutSeconds);
+            var deleter = provider.GetRequiredService<ISignatureFileContentDeleter>();
+            if (deleter is UnconfiguredSignatureFileContentDeleter) return new(null, timeout);
+            return new(new(sql.Database(), provider.GetRequiredService<ResourceAuthorizer>(), deleter, timeout), timeout);
+        });
         services.AddScoped<SignatureHistoryRuntime>(_ => new(null, TimeSpan.Zero));
         services.AddHostedService<SignatureAttachmentCleanupWorker>();
         return services;

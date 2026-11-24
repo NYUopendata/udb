@@ -16,6 +16,12 @@ SIGNATURE_LOG_LEGACY = ("RPT_SEQ,AUDIT_SIGNATURE_KEY,AUDIT_SIGNATURE_SERIAL_KEY,
                         "ACTOR_ISSUER,ACTOR_SUBJECT")
 
 
+# The signature-deletion feature only adds four SYS_B_FILE_LOG columns; legacy and v1 tombstone columns stay.
+FILE_LOG_LEGACY = ("RPT_SEQ,FILE_KEY,FILE_SERIAL_KEY,DATA_KEY,FILE_ID,FILE_NAME,FILE_PATH,FILE_SIZE,ACTIVE,TRX_MODE,TRX_DATE,"
+                   "TRX_USER_KEY,TRX_USER_SERIAL_KEY,LOCAL_HOST_IP,LOCAL_HOST_NAME,SIGNATURE_SUBMISSION_KEY,CONTENT_SHA256,"
+                   "CONTENT_STORAGE_KEY,DELETE_REQUESTED_AT_UTC,CONTENT_DELETED_AT_UTC,DELETE_ACTOR_ISSUER,DELETE_ACTOR_SUBJECT")
+
+
 def _json(cursor, sql, params):
     cursor.execute("SELECT (" + sql + " FOR JSON PATH,INCLUDE_NULL_VALUES)", params)
     return cursor.fetchone()[0] or "[]"
@@ -39,6 +45,8 @@ def snapshot(cursor, cases, legacy_only=False, attempts=True):
     signature_log = SIGNATURE_LOG_LEGACY if legacy_only else "*"
     extra["signature_log"] = _json(cursor, f"SELECT {signature_log} FROM dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG WHERE PERIOD_KEY IN ({marks}) ORDER BY RPT_SEQ", periods)
     extra["files"] = _json(cursor, f"SELECT * FROM dbo.SYS_B_FILE WHERE DATA_KEY IN ({marks}) ORDER BY RPT_SEQ", forms)
+    file_log = FILE_LOG_LEGACY if legacy_only else "*"
+    extra["file_log"] = _json(cursor, f"SELECT {file_log} FROM dbo.SYS_B_FILE_LOG WHERE DATA_KEY IN ({marks}) ORDER BY RPT_SEQ", forms)
     return {**extra,
         "result": _json(cursor, f"SELECT * FROM dbo.QA_OPENDATA_STAT_AUDIT_RESULT WHERE QA_OPENDATA_STAT_KEY IN ({marks}) ORDER BY RPT_SEQ", forms),
         "result_log": _json(cursor, f"SELECT {log_columns} FROM dbo.QA_OPENDATA_STAT_AUDIT_RESULT_LOG WHERE QA_OPENDATA_STAT_KEY IN ({marks}) ORDER BY RPT_SEQ", forms),
@@ -53,6 +61,8 @@ def rehearse(database, cases):
     upload_down = importlib.import_module("legacy-signature-upload-downgrade")
     submission_down = importlib.import_module("legacy-signature-submission-downgrade")
     submission_up = importlib.import_module("legacy-signature-submission-upgrade")
+    deletion_down = importlib.import_module("legacy-signature-deletion-downgrade")
+    deletion_up = importlib.import_module("legacy-signature-deletion-upgrade")
     upload_up = importlib.import_module("legacy-signature-upload-upgrade")
     forms, marks = _scope(cases)
     with database.connect() as c:
@@ -67,7 +77,8 @@ def rehearse(database, cases):
         attempts = cur.fetchone()[0]
     if owned == 0 or withdrawn == 0 or attempts == 0:
         raise RuntimeError("Rehearsal needs API-written responses, withdrawals and upload attempts")
-    # Dependent features first: submission -> upload -> result-response.
+    # Dependent features first: deletion -> submission -> upload -> result-response.
+    deletion_downgrade = deletion_down.downgrade()
     submission_downgrade = submission_down.downgrade()
     upload_downgrade = upload_down.downgrade()
     down = downgrade.downgrade()
@@ -95,6 +106,7 @@ def rehearse(database, cases):
     up = upgrade.apply()
     upload_upgrade = upload_up.apply()
     submission_upgrade = submission_up.apply()
+    deletion_upgrade = deletion_up.apply()
     with database.connect() as c:
         after = snapshot(c.cursor(), cases)
         cur = c.cursor()
@@ -103,7 +115,7 @@ def rehearse(database, cases):
     checks["all_rows_identical_after_restore"] = after == before
     checks["archive_removed_after_verified_restore"] = archive_left is None
     result = {"status": "PASS" if all(checks.values()) else "FAIL", "owned_rows": owned, "withdrawn_rows": withdrawn,
-              "attempts": attempts, "downgrade": [submission_downgrade, upload_downgrade, down], "upgrade": [up, upload_upgrade, submission_upgrade], "checks": checks}
+              "attempts": attempts, "downgrade": [deletion_downgrade, submission_downgrade, upload_downgrade, down], "upgrade": [up, upload_upgrade, submission_upgrade, deletion_upgrade], "checks": checks}
     if result["status"] != "PASS":
         raise RuntimeError("Downgrade rehearsal failed: " + json.dumps(checks))
     return result

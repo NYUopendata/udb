@@ -11,11 +11,11 @@
 
 現階段沿用LegacyConsolidatedSqlDatabase的嚴格guard：只接受127.0.0.1,14339、VerificationLegacyConsolidated、verification_migration及指定MachineName；拒絕整合登入、附掛檔案、failover與非核定目標。連線設定仍由環境注入，固定目標是隔離授權邊界，不能拿來連正式庫。錯誤模式、非正保留期限或不相容連線在options啟動驗證拒絕；schema升版由獨立工具執行，不在啟動時自動修改資料庫。
 
-目前接線：表冊GET／Close、Create、PATCH顯示順序、建立目錄、學校檢核GET、學校檢核回覆／撤回（見下節），學校核章總表GET（WI-06-0070；VerificationProgress 啟用時），以及核章整組上傳（WI-06-0073；VerificationSignatures:Mode=IsolatedLocal 時）。公開建構子的建立取號使用既有SEQ_RPT；隔離測試的自有sequence僅由internal建構子注入，不是對外設定或客戶端欄位。
+目前接線：表冊GET／Close、Create、PATCH顯示順序、建立目錄、學校檢核GET、學校檢核回覆／撤回（見下節），學校核章總表GET（WI-06-0070；VerificationProgress 啟用時），核章整組上傳（WI-06-0073；VerificationSignatures:Mode=IsolatedLocal 時），以及核章單檔刪除與清理重試（WI-06-0075）。公開建構子的建立取號使用既有SEQ_RPT；隔離測試的自有sequence僅由internal建構子注入，不是對外設定或客戶端欄位。
 
 ## 單一持久化路徑（2026-11-24 起）
 
-使用者要求不要雙入口。`VerificationPersistence:Mode` 只接受 `Unconfigured`（預設）與 `LegacyConsolidatedSql`；原型 `IsolatedSql` 入口已自API移除，設定此值會在啟動驗證拒絕。尚未遷移到舊表路徑的期程、清單、進度、總表下載文件、核章刪檔與歷史、解鎖、催辦、批次等能力，在API上一律回不可用（fail closed），不會寫入任何資料。此清單是暫時未完成範圍，不能當作功能驗收完成。
+使用者要求不要雙入口。`VerificationPersistence:Mode` 只接受 `Unconfigured`（預設）與 `LegacyConsolidatedSql`；原型 `IsolatedSql` 入口已自API移除，設定此值會在啟動驗證拒絕。尚未遷移到舊表路徑的期程、清單、進度、總表下載文件、核章歷史與附件讀取、解鎖、催辦、批次等能力，在API上一律回不可用（fail closed），不會寫入任何資料。此清單是暫時未完成範圍，不能當作功能驗收完成。
 
 原型 `verification` schema 的 Infrastructure 程式與其直接SQL測試暫時保留，僅作搬移時的行為參考，沒有任何API入口；每個能力搬到舊表路徑時，在同一輪刪除對應原型程式、表與測試。其他契約文件中描述 IsolatedSql 的段落屬原型歷史紀錄，以本節為準。正式IdentityServer、權限來源及外部服務設定另依原有容器設定，不因選擇持久化模式改為測試登入。
 
@@ -113,4 +113,28 @@ requestId 綁定：
 - 舊欄 FILE_NAME 是 `varchar(150)`。資料庫字碼頁無法原樣保存的檔名回 400，不改字。
 - 本期出現只有 HAVE_FILE 的核章時，視為資料異常（503）。
 - 修改已核章學校的檢核後，該組因需求版本落後而失效（見 WI-06-0069）。
+
+## 核章單檔刪除（WI-06-0075）
+
+需先執行 `legacy-signature-deletion-upgrade.py`。SYS_B_FILE_LOG 新增四欄：
+
+- `DELETION_KEY`：唯一。
+- `DELETE_REQUEST_ID`。
+- `DELETE_REQUEST_KEY_SHA256`：唯一，依主體與學校綁定。
+- `DELETE_REQUIREMENT_REVISION`。
+
+依裁定「刪除內容，只保留檔案摘要與刪除紀錄，核章立即失效」：
+
+- **先失效（同一交易）**：
+  - 對學校期別的 SIGNATURE 加排他鎖，確認被刪的是目前這組、且屬於目前的需求版本。
+  - SYS_B_FILE 成員改為 ACTIVE=N，serial+1。
+  - 追加 SYS_B_FILE_LOG 墓碑：TRX_MODE=Delete，帶舊欄位快照、內容雜湊、待清理的儲存鍵與操作者。
+  - 這組核章因缺檔而不完整。
+  - 依舊系統規則，目前這組最後一個檔被刪時，`HAVE_FILE=N`，serial+1。
+- **後清理**：
+  - 交易提交後才刪除檔案內容，成功後標記 `CONTENT_DELETED_AT_UTC`，並清空儲存鍵。
+  - 清理失敗時回 202，墓碑維持待清理；背景 worker 以 `ReconcilePendingAsync` 重試，只處理有紀錄的刪除意圖。
+- **重送**：同一 requestId 回原結果；同一 requestId 改刪其他檔回 REQUEST_ID_REUSED；已刪過的檔回原墓碑。
+- 舊組的檔不能刪，回 400 SIGNATURE_ATTACHMENT_NOT_CURRENT。
+- 刪檔後可直接依同一需求版本重新上傳完整組，不需解鎖。
 
