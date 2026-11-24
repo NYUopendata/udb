@@ -138,7 +138,7 @@ public sealed partial class LegacyConsolidatedHttpTests
     }
 
     [Fact]
-    public async Task Old_system_signature_edit_fails_closed_until_its_migration_rule_is_decided()
+    public async Task Old_system_signature_in_current_period_is_data_anomaly_and_fails_closed()
     {
         var f = new CheckWriteFixture("SIGNED"); var before = await f.Facts();
         var result = await f.Repository().ExecuteAsync(f.Actor, f.Respond(before.Version, "已核章學校", Guid.NewGuid(), quoted: false));

@@ -68,8 +68,9 @@ public sealed class LegacyConsolidatedPreUploadCheckRepository : IPreUploadCheck
         var change = decision.Transition!;
         // Editing a signed school immediately invalidates its current signature (ruled business behavior).
         // A managed submission records the requirement revision it signed, so raising the school revision
-        // below invalidates it while its history stays intact. Old-system signatures (HAVE_FILE only) carry no
-        // revision and their migration rule is undecided, so they and dangling pointers fail closed.
+        // below invalidates it while its history stays intact. The new system starts at a period boundary, so
+        // old-system signatures (HAVE_FILE only, no revision) belong to historical periods; in the current period
+        // they are a data anomaly and, like dangling pointers, fail closed.
         if (change.InvalidateSignature && !await ManagedSubmission(c, t, state, ct))
             return new(PreUploadCheckWriteStatus.DataUnavailable);
         var respond = command.Operation == PreUploadCheckOperation.Respond;
