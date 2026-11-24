@@ -1,0 +1,30 @@
+{
+  "schema_version": "test-source-preservation.v1",
+  "round_id": "WI-06-0066",
+  "source_commit": "14c91bfb656af7d8fef1173064ec658fab43ead5",
+  "recorded_at": "2026-11-24T00:25:11.635903+00:00",
+  "classification": "OBSERVED_OUTDATED_LATEST_SCHEMA_TABLE_COUNT",
+  "note": "首次在專用空庫實際執行升降版測試即失敗：Expected 24, Actual 25。018-school-applicability-change.sql新增verification.SchoolApplicabilityChange為第25張表；018輪已把各測試MAX(Version)更新為18，但這兩處最新schema表數斷言因共用庫無法回退而未曾執行、未同步。只修正表數，其他斷言與情境不變。",
+  "files": [
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0066/SchemaMigrationTests.cs",
+      "sha256": "82910e4fb611615f5551ae72b9ebb3f985c35cbb740e4ad7c96215bda59ddd18",
+      "review_lines": [
+        297
+      ],
+      "original_assertion": "Assert.Equal(24, await CountTables(c))",
+      "corrected_assertion": "Assert.Equal(25, await CountTables(c))"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0066/BatchJournalMigrationTests.cs",
+      "sha256": "ed8d7043189a40e81f80ec081822f29fe1db6bcdf86e4d986b08b44b36c48161",
+      "review_lines": [
+        196
+      ],
+      "original_assertion": "Assert.Equal(24, await Scalar(c, \"SELECT COUNT(*) FROM sys.tables WHERE schema_id=SCHEMA_ID('verification')\"))",
+      "corrected_assertion": "Assert.Equal(25, ...)"
+    }
+  ]
+}

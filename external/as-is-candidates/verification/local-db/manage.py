@@ -32,6 +32,9 @@ IMAGE = "mcr.microsoft.com/mssql/server@sha256:2dca9ee5cd5316952d9b6ef4a0c088ac9
 REFERENCE = "VerificationLegacyReference"
 CATALOG = "VerificationLegacyCatalog"
 TARGET = "VerificationMigration"
+# Disposable empty-schema database for migration upgrade/rollback tests only; dropped after a passing run.
+EMPTY = "VerificationMigrationEmpty"
+EMPTY_MARKER = "verification-migration-empty"
 USER = "verification_migration"
 PRIVATE = Path.home() / ".local/state/udb/verification-migration"
 CREDENTIALS = PRIVATE / "credentials.json"
@@ -98,7 +101,7 @@ def endpoint():
 
 
 def connect(database, admin=False):
-    if database not in {"master", REFERENCE, CATALOG, TARGET}:
+    if database not in {"master", REFERENCE, CATALOG, TARGET, EMPTY}:
         raise RuntimeError("Database outside sandbox allowlist")
     port = endpoint()  # Validate container identity before any DB connection.
     secret = credentials()
@@ -244,6 +247,53 @@ def init():
             "migration_domain_schema": "NOT_CREATED", "source_data_imported": False}
 
 
+def empty_create():
+    """Create the disposable empty migration database; refuse to adopt an existing one."""
+    ready()
+    with closing(connect("master", admin=True)) as connection:
+        cursor = connection.cursor()
+        cursor.execute("SELECT DB_ID(%s)", (EMPTY,))
+        if cursor.fetchone()[0] is not None:
+            raise RuntimeError("Empty migration database already exists; inspect or run empty-drop first")
+        cursor.execute("SELECT SUSER_ID(%s)", (USER,))
+        if cursor.fetchone()[0] is None:
+            raise RuntimeError("Development login missing; run init first")
+        cursor.execute(f"CREATE DATABASE [{EMPTY}] COLLATE Chinese_Taiwan_Stroke_CI_AS")
+    with closing(connect(EMPTY, admin=True)) as connection:
+        cursor = connection.cursor()
+        cursor.execute("EXEC sys.sp_addextendedproperty @name=N'udb.purpose', @value=%s", (EMPTY_MARKER,))
+        cursor.execute("CREATE USER [verification_migration] FOR LOGIN [verification_migration]")
+        cursor.execute("ALTER ROLE [db_owner] ADD MEMBER [verification_migration]")
+        cursor.execute("SELECT COUNT(*) FROM sys.objects WHERE is_ms_shipped=0")
+        if cursor.fetchone()[0] != 0:
+            raise RuntimeError("New empty migration database is not empty")
+    return {"status": "CREATED", "database": EMPTY, "environment": status()}
+
+
+def empty_drop():
+    """Drop only the marked disposable empty migration database."""
+    ready()
+    with closing(connect("master", admin=True)) as connection:
+        cursor = connection.cursor()
+        cursor.execute("SELECT DB_ID(%s)", (EMPTY,))
+        if cursor.fetchone()[0] is None:
+            return {"status": "ABSENT", "database": EMPTY}
+    with closing(connect(EMPTY, admin=True)) as connection:
+        cursor = connection.cursor()
+        cursor.execute("SELECT CONVERT(nvarchar(128),value) FROM sys.extended_properties WHERE class=0 AND name=N'udb.purpose'")
+        row = cursor.fetchone()
+        if row is None or row[0] != EMPTY_MARKER:
+            raise RuntimeError("Database is not the marked disposable empty migration database; refusing drop")
+    with closing(connect("master", admin=True)) as connection:
+        cursor = connection.cursor()
+        cursor.execute(f"ALTER DATABASE [{EMPTY}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE")
+        cursor.execute(f"DROP DATABASE [{EMPTY}]")
+        cursor.execute("SELECT DB_ID(%s)", (EMPTY,))
+        if cursor.fetchone()[0] is not None:
+            raise RuntimeError("Empty migration database still exists after drop")
+    return {"status": "DROPPED", "database": EMPTY}
+
+
 def verify(restart=False):
     _, expected = build_schema()
     checks = []
@@ -323,7 +373,7 @@ def verify(restart=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["up", "init", "status", "stop", "verify"])
+    parser.add_argument("action", choices=["up", "init", "status", "stop", "verify", "empty-create", "empty-drop"])
     parser.add_argument("--restart", action="store_true", help="verify only: stop/start dedicated container to test persistence")
     args = parser.parse_args()
     try:
@@ -336,7 +386,8 @@ if __name__ == "__main__":
         elif args.action == "verify":
             output = verify(args.restart)
         else:
-            output = {"up": up, "init": init, "status": status}[args.action]()
+            output = {"up": up, "init": init, "status": status,
+                      "empty-create": empty_create, "empty-drop": empty_drop}[args.action]()
         print(json.dumps(output, ensure_ascii=False))
     except Exception as error:
         # Driver/Docker exception strings can contain connection details. Keep output bounded.

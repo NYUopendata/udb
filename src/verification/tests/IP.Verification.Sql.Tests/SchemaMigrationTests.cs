@@ -15,6 +15,9 @@ public sealed class SchemaMigrationTests
     [InlineData("Server=127.0.0.1,14339;Database=VerificationLegacyReference;User ID=verification_migration")]
     [InlineData("Server=127.0.0.1,14339;Database=VerificationLegacyCatalog;User ID=verification_migration")]
     [InlineData("Server=127.0.0.1,14339;Database=master;User ID=verification_migration")]
+    [InlineData("Server=127.0.0.1,14339;Database=VerificationMigrationEmpty2;User ID=verification_migration")]
+    [InlineData("Server=127.0.0.1,14339;Database=verificationmigrationempty;User ID=verification_migration")]
+    [InlineData("Server=127.0.0.1,14339;Database=VerificationMigrationEmpty;User ID=sa")]
     [InlineData("Server=127.0.0.1,14339;Database=VerificationMigration;User ID=sa")]
     [InlineData("Server=127.0.0.1,14339;Database=VerificationMigration;User ID=verification_migration;Failover Partner=example.invalid")]
     public void Invalid_target_is_rejected_without_connecting(string configuration)
@@ -291,7 +294,7 @@ public sealed class SchemaMigrationTests
 
     private static async Task AssertReady(IsolatedSqlDatabase db)
     {
-        await using var c = await db.OpenAsync(); Assert.Equal(24, await CountTables(c));
+        await using var c = await db.OpenAsync(); Assert.Equal(25, await CountTables(c));
         using var command = c.CreateCommand(); command.CommandText = "SELECT COUNT(*) FROM verification.SchemaMigration WHERE Version=16";
         Assert.Equal(1, (int)(await command.ExecuteScalarAsync())!);
     }

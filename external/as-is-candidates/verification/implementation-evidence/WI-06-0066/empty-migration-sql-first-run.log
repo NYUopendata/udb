@@ -1,0 +1,450 @@
+{"status": "CREATED", "database": "VerificationMigrationEmpty"}
+Test run for /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/bin/Debug/net10.0/IP.Verification.Sql.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.13)
+[xUnit.net 00:00:00.12]   Discovering: IP.Verification.Sql.Tests
+[xUnit.net 00:00:00.29]   Discovered:  IP.Verification.Sql.Tests
+[xUnit.net 00:00:00.35]   Starting:    IP.Verification.Sql.Tests
+  Passed IP.Verification.Sql.Tests.StageMigrationTests.Partial_or_blank_stage_creation_metadata_is_rejected(variant: "missing-time") [1 s]
+  Passed IP.Verification.Sql.Tests.StageMigrationTests.Partial_or_blank_stage_creation_metadata_is_rejected(variant: "blank-revision") [80 ms]
+  Passed IP.Verification.Sql.Tests.StageMigrationTests.Partial_or_blank_stage_creation_metadata_is_rejected(variant: "missing-revision") [46 ms]
+  Passed IP.Verification.Sql.Tests.StageMigrationTests.V3_upgrade_preserves_stage_dates_versions_and_migration_history_with_failure_retry(injectFailure: False) [1 s]
+[xUnit.net 00:00:05.87]     IP.Verification.Sql.Tests.SchemaMigrationTests.V1_forward_upgrade_preserves_existing_rows_and_v1_record_even_after_v2_ddl_failure(injectFailure: False) [FAIL]
+[xUnit.net 00:00:05.87]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:05.87]       Expected: 24
+[xUnit.net 00:00:05.87]       Actual:   25
+[xUnit.net 00:00:05.87]       Stack Trace:
+[xUnit.net 00:00:05.87]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(297,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db)
+[xUnit.net 00:00:05.87]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(299,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db)
+[xUnit.net 00:00:05.87]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(192,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.V1_forward_upgrade_preserves_existing_rows_and_v1_record_even_after_v2_ddl_failure(Boolean injectFailure)
+[xUnit.net 00:00:05.87]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(208,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.V1_forward_upgrade_preserves_existing_rows_and_v1_record_even_after_v2_ddl_failure(Boolean injectFailure)
+[xUnit.net 00:00:05.87]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(208,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.V1_forward_upgrade_preserves_existing_rows_and_v1_record_even_after_v2_ddl_failure(Boolean injectFailure)
+[xUnit.net 00:00:05.87]         --- End of stack trace from previous location ---
+  Passed IP.Verification.Sql.Tests.StageMigrationTests.V3_upgrade_preserves_stage_dates_versions_and_migration_history_with_failure_retry(injectFailure: True) [1 s]
+  Failed IP.Verification.Sql.Tests.SchemaMigrationTests.V1_forward_upgrade_preserves_existing_rows_and_v1_record_even_after_v2_ddl_failure(injectFailure: False) [1 s]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 24
+Actual:   25
+  Stack Trace:
+     at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 297
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 299
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.V1_forward_upgrade_preserves_existing_rows_and_v1_record_even_after_v2_ddl_failure(Boolean injectFailure) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 192
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.V1_forward_upgrade_preserves_existing_rows_and_v1_record_even_after_v2_ddl_failure(Boolean injectFailure) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 208
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.V1_forward_upgrade_preserves_existing_rows_and_v1_record_even_after_v2_ddl_failure(Boolean injectFailure) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 208
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:07.10]     IP.Verification.Sql.Tests.SchemaMigrationTests.V1_forward_upgrade_preserves_existing_rows_and_v1_record_even_after_v2_ddl_failure(injectFailure: True) [FAIL]
+[xUnit.net 00:00:07.10]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:07.10]       Expected: 24
+[xUnit.net 00:00:07.10]       Actual:   25
+[xUnit.net 00:00:07.10]       Stack Trace:
+[xUnit.net 00:00:07.10]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(297,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db)
+[xUnit.net 00:00:07.10]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(299,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db)
+[xUnit.net 00:00:07.10]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(192,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.V1_forward_upgrade_preserves_existing_rows_and_v1_record_even_after_v2_ddl_failure(Boolean injectFailure)
+[xUnit.net 00:00:07.10]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(208,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.V1_forward_upgrade_preserves_existing_rows_and_v1_record_even_after_v2_ddl_failure(Boolean injectFailure)
+[xUnit.net 00:00:07.10]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(208,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.V1_forward_upgrade_preserves_existing_rows_and_v1_record_even_after_v2_ddl_failure(Boolean injectFailure)
+[xUnit.net 00:00:07.10]         --- End of stack trace from previous location ---
+  Failed IP.Verification.Sql.Tests.SchemaMigrationTests.V1_forward_upgrade_preserves_existing_rows_and_v1_record_even_after_v2_ddl_failure(injectFailure: True) [1 s]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 24
+Actual:   25
+  Stack Trace:
+     at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 297
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 299
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.V1_forward_upgrade_preserves_existing_rows_and_v1_record_even_after_v2_ddl_failure(Boolean injectFailure) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 192
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.V1_forward_upgrade_preserves_existing_rows_and_v1_record_even_after_v2_ddl_failure(Boolean injectFailure) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 208
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.V1_forward_upgrade_preserves_existing_rows_and_v1_record_even_after_v2_ddl_failure(Boolean injectFailure) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 208
+--- End of stack trace from previous location ---
+  Passed IP.Verification.Sql.Tests.SchemaMigrationTests.V2_constraints_preserve_stage_identity_window_and_closed_state(scenario: "closed") [65 ms]
+  Passed IP.Verification.Sql.Tests.SchemaMigrationTests.V2_constraints_preserve_stage_identity_window_and_closed_state(scenario: "window") [54 ms]
+  Passed IP.Verification.Sql.Tests.SchemaMigrationTests.V2_constraints_preserve_stage_identity_window_and_closed_state(scenario: "stage") [44 ms]
+  Passed IP.Verification.Sql.Tests.SchemaMigrationTests.V2_constraints_preserve_stage_identity_window_and_closed_state(scenario: "duplicate") [61 ms]
+[xUnit.net 00:00:09.17]     IP.Verification.Sql.Tests.SchemaMigrationTests.V2_upgrade_preserves_config_versions_and_unknown_history_even_after_ddl_failure(injectFailure: False) [FAIL]
+[xUnit.net 00:00:09.17]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:09.17]       Expected: 24
+[xUnit.net 00:00:09.17]       Actual:   25
+[xUnit.net 00:00:09.17]       Stack Trace:
+[xUnit.net 00:00:09.17]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(297,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db)
+[xUnit.net 00:00:09.17]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(299,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db)
+[xUnit.net 00:00:09.17]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(283,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.V2_upgrade_preserves_config_versions_and_unknown_history_even_after_ddl_failure(Boolean injectFailure)
+[xUnit.net 00:00:09.17]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(292,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.V2_upgrade_preserves_config_versions_and_unknown_history_even_after_ddl_failure(Boolean injectFailure)
+[xUnit.net 00:00:09.17]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(292,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.V2_upgrade_preserves_config_versions_and_unknown_history_even_after_ddl_failure(Boolean injectFailure)
+[xUnit.net 00:00:09.17]         --- End of stack trace from previous location ---
+  Failed IP.Verification.Sql.Tests.SchemaMigrationTests.V2_upgrade_preserves_config_versions_and_unknown_history_even_after_ddl_failure(injectFailure: False) [1 s]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 24
+Actual:   25
+  Stack Trace:
+     at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 297
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 299
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.V2_upgrade_preserves_config_versions_and_unknown_history_even_after_ddl_failure(Boolean injectFailure) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 283
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.V2_upgrade_preserves_config_versions_and_unknown_history_even_after_ddl_failure(Boolean injectFailure) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 292
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.V2_upgrade_preserves_config_versions_and_unknown_history_even_after_ddl_failure(Boolean injectFailure) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 292
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:10.74]     IP.Verification.Sql.Tests.SchemaMigrationTests.V2_upgrade_preserves_config_versions_and_unknown_history_even_after_ddl_failure(injectFailure: True) [FAIL]
+[xUnit.net 00:00:10.74]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:10.74]       Expected: 24
+[xUnit.net 00:00:10.74]       Actual:   25
+[xUnit.net 00:00:10.74]       Stack Trace:
+[xUnit.net 00:00:10.74]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(297,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db)
+[xUnit.net 00:00:10.74]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(299,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db)
+[xUnit.net 00:00:10.74]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(283,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.V2_upgrade_preserves_config_versions_and_unknown_history_even_after_ddl_failure(Boolean injectFailure)
+[xUnit.net 00:00:10.74]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(292,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.V2_upgrade_preserves_config_versions_and_unknown_history_even_after_ddl_failure(Boolean injectFailure)
+[xUnit.net 00:00:10.74]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(292,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.V2_upgrade_preserves_config_versions_and_unknown_history_even_after_ddl_failure(Boolean injectFailure)
+[xUnit.net 00:00:10.74]         --- End of stack trace from previous location ---
+  Failed IP.Verification.Sql.Tests.SchemaMigrationTests.V2_upgrade_preserves_config_versions_and_unknown_history_even_after_ddl_failure(injectFailure: True) [1 s]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 24
+Actual:   25
+  Stack Trace:
+     at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 297
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 299
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.V2_upgrade_preserves_config_versions_and_unknown_history_even_after_ddl_failure(Boolean injectFailure) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 283
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.V2_upgrade_preserves_config_versions_and_unknown_history_even_after_ddl_failure(Boolean injectFailure) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 292
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.V2_upgrade_preserves_config_versions_and_unknown_history_even_after_ddl_failure(Boolean injectFailure) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 292
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:10.78]     IP.Verification.Sql.Tests.SchemaMigrationTests.Ddl_failure_rolls_back_created_objects_and_can_retry [FAIL]
+[xUnit.net 00:00:10.78]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:10.78]       Expected: 24
+[xUnit.net 00:00:10.78]       Actual:   25
+[xUnit.net 00:00:10.78]       Stack Trace:
+[xUnit.net 00:00:10.78]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(297,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db)
+[xUnit.net 00:00:10.78]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(299,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db)
+[xUnit.net 00:00:10.78]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(61,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.Ddl_failure_rolls_back_created_objects_and_can_retry()
+[xUnit.net 00:00:10.78]         --- End of stack trace from previous location ---
+  Failed IP.Verification.Sql.Tests.SchemaMigrationTests.Ddl_failure_rolls_back_created_objects_and_can_retry [42 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 24
+Actual:   25
+  Stack Trace:
+     at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 297
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 299
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.Ddl_failure_rolls_back_created_objects_and_can_retry() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 61
+--- End of stack trace from previous location ---
+  Passed IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: "Server=127.0.0.1,14339;Database=master;User ID=ver"···) [1 ms]
+  Passed IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: "Server=127.0.0.1,14339;Database=VerificationLegacy"···) [< 1 ms]
+  Passed IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: "Server=127.0.0.1,14339;Database=VerificationMigrat"···) [< 1 ms]
+  Passed IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: "Server=127.0.0.1,14339;Database=verificationmigrat"···) [< 1 ms]
+  Passed IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: "Server=127.0.0.1,14339;Database=VerificationMigrat"···) [< 1 ms]
+  Passed IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: "Server=127.0.0.1,14339;Database=VerificationLegacy"···) [< 1 ms]
+  Passed IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: "Server=example.invalid;Database=VerificationMigrat"···) [< 1 ms]
+  Passed IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: "Server=127.0.0.1,14339;Database=VerificationMigrat"···) [< 1 ms]
+[xUnit.net 00:00:10.82]     IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(scenario: "invalid-json", expectedNumber: 547) [FAIL]
+[xUnit.net 00:00:10.82]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:10.82]       Expected: 24
+[xUnit.net 00:00:10.82]       Actual:   25
+[xUnit.net 00:00:10.82]       Stack Trace:
+[xUnit.net 00:00:10.82]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(297,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db)
+[xUnit.net 00:00:10.82]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(299,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db)
+[xUnit.net 00:00:10.82]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(128,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(String scenario, Int32 expectedNumber)
+[xUnit.net 00:00:10.82]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:10.85]     IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(scenario: "invalid-state", expectedNumber: 547) [FAIL]
+[xUnit.net 00:00:10.85]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:10.85]       Expected: 24
+[xUnit.net 00:00:10.85]       Actual:   25
+[xUnit.net 00:00:10.85]       Stack Trace:
+[xUnit.net 00:00:10.85]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(297,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db)
+[xUnit.net 00:00:10.85]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(299,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db)
+[xUnit.net 00:00:10.85]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(128,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(String scenario, Int32 expectedNumber)
+[xUnit.net 00:00:10.85]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:10.89]     IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(scenario: "missing-school", expectedNumber: 547) [FAIL]
+[xUnit.net 00:00:10.89]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:10.89]       Expected: 24
+[xUnit.net 00:00:10.89]       Actual:   25
+[xUnit.net 00:00:10.89]       Stack Trace:
+[xUnit.net 00:00:10.89]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(297,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db)
+[xUnit.net 00:00:10.89]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(299,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db)
+[xUnit.net 00:00:10.89]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(128,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(String scenario, Int32 expectedNumber)
+[xUnit.net 00:00:10.89]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:10.92]     IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(scenario: "missing-response", expectedNumber: 547) [FAIL]
+[xUnit.net 00:00:10.92]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:10.92]       Expected: 24
+[xUnit.net 00:00:10.92]       Actual:   25
+[xUnit.net 00:00:10.92]       Stack Trace:
+[xUnit.net 00:00:10.92]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(297,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db)
+[xUnit.net 00:00:10.92]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(299,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db)
+[xUnit.net 00:00:10.92]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(128,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(String scenario, Int32 expectedNumber)
+[xUnit.net 00:00:10.92]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:10.95]     IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(scenario: "duplicate-report", expectedNumber: 2627) [FAIL]
+[xUnit.net 00:00:10.95]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:10.95]       Expected: 24
+[xUnit.net 00:00:10.95]       Actual:   25
+[xUnit.net 00:00:10.95]       Stack Trace:
+[xUnit.net 00:00:10.95]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(297,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db)
+[xUnit.net 00:00:10.95]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(299,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db)
+[xUnit.net 00:00:10.95]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(128,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(String scenario, Int32 expectedNumber)
+[xUnit.net 00:00:10.95]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:10.99]     IP.Verification.Sql.Tests.SchemaMigrationTests.Concurrent_apply_has_one_migration_record [FAIL]
+[xUnit.net 00:00:10.99]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:10.99]       Expected: 24
+[xUnit.net 00:00:10.99]       Actual:   25
+[xUnit.net 00:00:10.99]       Stack Trace:
+[xUnit.net 00:00:10.99]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(297,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db)
+[xUnit.net 00:00:10.99]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(299,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db)
+[xUnit.net 00:00:10.99]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(52,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.Concurrent_apply_has_one_migration_record()
+[xUnit.net 00:00:10.99]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:11.03]     IP.Verification.Sql.Tests.SchemaMigrationTests.Apply_is_repeatable_and_empty_schema_can_round_trip [FAIL]
+[xUnit.net 00:00:11.03]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:11.03]       Expected: 24
+[xUnit.net 00:00:11.03]       Actual:   25
+[xUnit.net 00:00:11.03]       Stack Trace:
+[xUnit.net 00:00:11.03]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(297,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db)
+[xUnit.net 00:00:11.03]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(299,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db)
+[xUnit.net 00:00:11.03]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(40,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.Apply_is_repeatable_and_empty_schema_can_round_trip()
+[xUnit.net 00:00:11.03]         --- End of stack trace from previous location ---
+  Passed IP.Verification.Sql.Tests.SchemaMigrationTests.Invalid_target_is_rejected_without_connecting(configuration: "Server=127.0.0.1,14339;Database=VerificationMigrat"···) [< 1 ms]
+  Failed IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(scenario: "invalid-json", expectedNumber: 547) [36 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 24
+Actual:   25
+  Stack Trace:
+     at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 297
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 299
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(String scenario, Int32 expectedNumber) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 128
+--- End of stack trace from previous location ---
+  Failed IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(scenario: "invalid-state", expectedNumber: 547) [31 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 24
+Actual:   25
+  Stack Trace:
+     at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 297
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 299
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(String scenario, Int32 expectedNumber) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 128
+--- End of stack trace from previous location ---
+  Failed IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(scenario: "missing-school", expectedNumber: 547) [32 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 24
+Actual:   25
+  Stack Trace:
+     at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 297
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 299
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(String scenario, Int32 expectedNumber) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 128
+--- End of stack trace from previous location ---
+  Failed IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(scenario: "missing-response", expectedNumber: 547) [32 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 24
+Actual:   25
+  Stack Trace:
+     at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 297
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 299
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(String scenario, Int32 expectedNumber) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 128
+--- End of stack trace from previous location ---
+  Failed IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(scenario: "duplicate-report", expectedNumber: 2627) [32 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 24
+Actual:   25
+  Stack Trace:
+     at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 297
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 299
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.Database_constraints_reject_inconsistent_foundation_data(String scenario, Int32 expectedNumber) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 128
+--- End of stack trace from previous location ---
+  Failed IP.Verification.Sql.Tests.SchemaMigrationTests.Concurrent_apply_has_one_migration_record [36 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 24
+Actual:   25
+  Stack Trace:
+     at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 297
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 299
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.Concurrent_apply_has_one_migration_record() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 52
+--- End of stack trace from previous location ---
+  Failed IP.Verification.Sql.Tests.SchemaMigrationTests.Apply_is_repeatable_and_empty_schema_can_round_trip [35 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 24
+Actual:   25
+  Stack Trace:
+     at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 297
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 299
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.Apply_is_repeatable_and_empty_schema_can_round_trip() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 40
+--- End of stack trace from previous location ---
+  Passed IP.Verification.Sql.Tests.SchemaMigrationTests.Wrong_container_identity_refuses_open_before_migration [2 ms]
+[xUnit.net 00:00:11.08]     IP.Verification.Sql.Tests.SchemaMigrationTests.Drift_is_rejected_and_restoration_is_verifiable [FAIL]
+[xUnit.net 00:00:11.08]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:11.08]       Expected: 24
+[xUnit.net 00:00:11.08]       Actual:   25
+[xUnit.net 00:00:11.08]       Stack Trace:
+[xUnit.net 00:00:11.08]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(297,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db)
+[xUnit.net 00:00:11.08]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(299,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db)
+[xUnit.net 00:00:11.08]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(88,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.Drift_is_rejected_and_restoration_is_verifiable()
+[xUnit.net 00:00:11.08]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:11.12]     IP.Verification.Sql.Tests.SchemaMigrationTests.Nonempty_schema_is_not_removed_by_rollback [FAIL]
+[xUnit.net 00:00:11.12]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:11.12]       Expected: 24
+[xUnit.net 00:00:11.12]       Actual:   25
+[xUnit.net 00:00:11.12]       Stack Trace:
+[xUnit.net 00:00:11.12]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(297,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db)
+[xUnit.net 00:00:11.12]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(299,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db)
+[xUnit.net 00:00:11.12]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs(100,0): at IP.Verification.Sql.Tests.SchemaMigrationTests.Nonempty_schema_is_not_removed_by_rollback()
+[xUnit.net 00:00:11.12]         --- End of stack trace from previous location ---
+  Failed IP.Verification.Sql.Tests.SchemaMigrationTests.Drift_is_rejected_and_restoration_is_verifiable [51 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 24
+Actual:   25
+  Stack Trace:
+     at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 297
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 299
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.Drift_is_rejected_and_restoration_is_verifiable() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 88
+--- End of stack trace from previous location ---
+  Failed IP.Verification.Sql.Tests.SchemaMigrationTests.Nonempty_schema_is_not_removed_by_rollback [36 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 24
+Actual:   25
+  Stack Trace:
+     at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 297
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.AssertReady(IsolatedSqlDatabase db) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 299
+   at IP.Verification.Sql.Tests.SchemaMigrationTests.Nonempty_schema_is_not_removed_by_rollback() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs:line 100
+--- End of stack trace from previous location ---
+  Passed IP.Verification.Sql.Tests.ReminderJournalMigrationTests.Queued_intent_and_unknown_attempt_are_durable_without_a_delivery_claim [76 ms]
+  Passed IP.Verification.Sql.Tests.ReminderJournalMigrationTests.Nonempty_reminder_blocks_empty_schema_rollback [113 ms]
+  Passed IP.Verification.Sql.Tests.ApplicabilityChangeMigrationTests.Applicability_change_provenance_is_durable_and_schema_is_repeatable [118 ms]
+  Passed IP.Verification.Sql.Tests.SourceChangeReceiptMigrationTests.Nonempty_source_receipt_blocks_empty_schema_rollback_and_cleanup_restores_it [1 s]
+  Passed IP.Verification.Sql.Tests.SourceChangeReceiptMigrationTests.Source_batch_is_unique_and_each_pair_references_an_existing_check [89 ms]
+  Passed IP.Verification.Sql.Tests.SubmissionHistoryMigrationTests.V7_upgrade_preserves_every_existing_fact_and_unknown_history_and_retries_after_ddl_failure(fault: True) [1 s]
+  Passed IP.Verification.Sql.Tests.SubmissionHistoryMigrationTests.V7_upgrade_preserves_every_existing_fact_and_unknown_history_and_retries_after_ddl_failure(fault: False) [1 s]
+  Passed IP.Verification.Sql.Tests.SubmissionHistoryMigrationTests.Unknown_never_submitted_and_previously_submitted_are_distinct_and_evidence_changes_do_not_reset_fact [64 ms]
+  Passed IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.Known_creation_history_does_not_require_order_and_update_time_preserves_utc_precision [72 ms]
+  Passed IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.Creation_metadata_pair_remains_required_even_when_display_order_is_independent(fault: "blank-catalog") [37 ms]
+  Passed IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.Creation_metadata_pair_remains_required_even_when_display_order_is_independent(fault: "empty-catalog") [36 ms]
+  Passed IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.Creation_metadata_pair_remains_required_even_when_display_order_is_independent(fault: "missing-catalog") [36 ms]
+  Passed IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.Creation_metadata_pair_remains_required_even_when_display_order_is_independent(fault: "missing-created") [34 ms]
+  Passed IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.V6_nonempty_upgrade_preserves_all_facts_and_versions_and_can_retry_after_each_ddl_fault(fault: "drop-constraint") [1 s]
+  Passed IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.V6_nonempty_upgrade_preserves_all_facts_and_versions_and_can_retry_after_each_ddl_fault(fault: "add-column") [1 s]
+  Passed IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.V6_nonempty_upgrade_preserves_all_facts_and_versions_and_can_retry_after_each_ddl_fault(fault: "none") [1 s]
+  Passed IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.V6_nonempty_upgrade_preserves_all_facts_and_versions_and_can_retry_after_each_ddl_fault(fault: "add-constraint") [2 s]
+  Passed IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.Unknown_creation_history_allows_explicit_order_without_fabricated_metadata(order: -2147483648) [85 ms]
+  Passed IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.Unknown_creation_history_allows_explicit_order_without_fabricated_metadata(order: 0) [40 ms]
+  Passed IP.Verification.Sql.Tests.ConfigUpdateMigrationTests.Unknown_creation_history_allows_explicit_order_without_fabricated_metadata(order: 2147483647) [39 ms]
+  Passed IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: "blank-source", expected: 547) [54 ms]
+  Passed IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: "zero-revision", expected: 547) [39 ms]
+  Passed IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: "missing-root", expected: 547) [39 ms]
+  Passed IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: "delete-member-school", expected: 547) [47 ms]
+  Passed IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: "duplicate-member", expected: 2627) [39 ms]
+  Passed IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: "cross-period-pointer", expected: 547) [40 ms]
+  Passed IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: "delete-root", expected: 547) [42 ms]
+  Passed IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: "missing-revision", expected: 547) [37 ms]
+  Passed IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: "invalid-period", expected: 547) [47 ms]
+  Passed IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: "duplicate-revision", expected: 2627) [37 ms]
+  Passed IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: "missing-school", expected: 547) [53 ms]
+  Passed IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: "negative-count", expected: 547) [46 ms]
+  Passed IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: "delete-current-revision", expected: 547) [41 ms]
+  Passed IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: "blank-code", expected: 547) [45 ms]
+  Passed IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Constraints_reject_invalid_roster_identity_and_dangling_or_cross_period_members(scenario: "cross-period-school", expected: 547) [37 ms]
+  Passed IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Roster_without_any_school_facts_still_prevents_empty_rollback(establishedEmpty: True) [1 s]
+  Passed IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Roster_without_any_school_facts_still_prevents_empty_rollback(establishedEmpty: False) [1 s]
+  Passed IP.Verification.Sql.Tests.SchoolRosterMigrationTests.V5_upgrade_keeps_existing_progress_and_does_not_infer_roster_and_faults_roll_back(fault: "table") [1 s]
+  Passed IP.Verification.Sql.Tests.SchoolRosterMigrationTests.V5_upgrade_keeps_existing_progress_and_does_not_infer_roster_and_faults_roll_back(fault: "pointer") [1 s]
+  Passed IP.Verification.Sql.Tests.SchoolRosterMigrationTests.V5_upgrade_keeps_existing_progress_and_does_not_infer_roster_and_faults_roll_back(fault: "none") [1 s]
+  Passed IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Roster_includes_unstarted_and_zero_applicable_schools_and_preserves_codes_and_old_members [58 ms]
+  Passed IP.Verification.Sql.Tests.SchoolRosterMigrationTests.Missing_unknown_and_established_empty_rosters_are_distinct_without_fabricated_sources [41 ms]
+  Passed IP.Verification.Sql.Tests.UnlockGrantMigrationTests.V12_grant_is_scoped_to_first_stage_school_and_optional_exact_check [56 ms]
+  Passed IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: "blank-submission-reference", expected: 547) [55 ms]
+  Passed IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: "delete-current-evidence", expected: 547) [34 ms]
+  Passed IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: "missing-submission-reference", expected: 547) [30 ms]
+  Passed IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: "duplicate-member", expected: 2627) [32 ms]
+  Passed IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: "delete-member-check", expected: 547) [41 ms]
+  Passed IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: "pointer-missing-revision", expected: 547) [31 ms]
+  Passed IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: "zero-revision", expected: 547) [32 ms]
+  Passed IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: "blank-source", expected: 547) [32 ms]
+  Passed IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: "pointer-wrong-school-evidence", expected: 547) [33 ms]
+  Passed IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: "reference-without-submission", expected: 547) [32 ms]
+  Passed IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: "empty-evidence-id", expected: 547) [30 ms]
+  Passed IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: "member-missing-revision", expected: 547) [33 ms]
+  Passed IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: "negative-count", expected: 547) [30 ms]
+  Passed IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: "delete-current-manifest", expected: 547) [49 ms]
+  Passed IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: "zero-observed-revision", expected: 547) [51 ms]
+  Passed IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: "member-wrong-school", expected: 547) [47 ms]
+  Passed IP.Verification.Sql.Tests.ProgressMigrationTests.Constraints_prevent_cross_school_dangling_and_malformed_evidence(scenario: "future-submission-revision", expected: 547) [46 ms]
+  Passed IP.Verification.Sql.Tests.ProgressMigrationTests.V4_upgrade_preserves_existing_facts_and_unknowns_and_failure_rolls_back(fault: "pointer") [1 s]
+  Passed IP.Verification.Sql.Tests.ProgressMigrationTests.V4_upgrade_preserves_existing_facts_and_unknowns_and_failure_rolls_back(fault: "table") [1 s]
+  Passed IP.Verification.Sql.Tests.ProgressMigrationTests.V4_upgrade_preserves_existing_facts_and_unknowns_and_failure_rolls_back(fault: "none") [968 ms]
+  Passed IP.Verification.Sql.Tests.ProgressMigrationTests.Retained_evidence_blocks_empty_rollback_and_is_not_deleted [977 ms]
+  Passed IP.Verification.Sql.Tests.ProgressMigrationTests.Signature_unknown_no_submission_and_observed_submission_are_distinct_and_keep_old_evidence [77 ms]
+  Passed IP.Verification.Sql.Tests.ProgressMigrationTests.New_applicability_revision_changes_current_set_without_deleting_old_members_or_responses [48 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "issuer", expected: 547) [40 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "early-retain", expected: 547) [31 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "failed-no-code", expected: 547) [33 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "delete-operation", expected: 547) [39 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "success-no-time", expected: 547) [37 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "success-no-receipt", expected: 547) [31 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "request-key-only", expected: 547) [33 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "json", expected: 547) [31 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "missing-operation", expected: 547) [36 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "failed-array-error", expected: 547) [32 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "op-id", expected: 547) [35 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "failed-unknown-code", expected: 547) [30 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "failed-no-error", expected: 547) [29 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "terminal-attempt", expected: 547) [33 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "subject", expected: 547) [41 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "duplicate-index", expected: 2627) [45 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "format", expected: 547) [46 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "request-id-only", expected: 547) [45 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "delete-school", expected: 547) [45 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "op-space", expected: 547) [33 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "success-array", expected: 547) [31 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "duplicate-request-key", expected: 2601) [38 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "expiry", expected: 547) [33 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "retain-running", expected: 547) [29 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "check-id", expected: 547) [31 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "user", expected: 547) [30 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "school", expected: 547) [32 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "pending-time", expected: 547) [31 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "running-no-attempt", expected: 547) [33 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "duplicate-attempt", expected: 2601) [39 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "complete-no-time", expected: 547) [40 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "empty-attempt", expected: 547) [33 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "negative-index", expected: 547) [31 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "op-state", expected: 547) [29 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "pending-success", expected: 547) [30 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "short-retain", expected: 547) [33 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "complete-error", expected: 547) [29 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "duplicate-check", expected: 2627) [79 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "count", expected: 547) [30 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "revision", expected: 547) [31 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "check-space", expected: 547) [32 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "failed-with-success", expected: 547) [33 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "request-version", expected: 547) [34 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Constraints_reject_malformed_states_duplicate_identity_and_dangling_journal(fault: "array", expected: 547) [30 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(fault: "operation") [830 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(fault: "request-index") [881 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(fault: "item") [1 s]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(fault: "none") [829 ms]
+[xUnit.net 00:00:40.62]     IP.Verification.Sql.Tests.BatchJournalMigrationTests.Populated_journal_prevents_empty_rollback_and_empty_round_trip_recreates_all_constraints [FAIL]
+[xUnit.net 00:00:40.62]       Assert.Equal() Failure: Values differ
+[xUnit.net 00:00:40.62]       Expected: 24
+[xUnit.net 00:00:40.62]       Actual:   25
+[xUnit.net 00:00:40.62]       Stack Trace:
+[xUnit.net 00:00:40.62]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs(196,0): at IP.Verification.Sql.Tests.BatchJournalMigrationTests.Populated_journal_prevents_empty_rollback_and_empty_round_trip_recreates_all_constraints()
+[xUnit.net 00:00:40.62]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs(196,0): at IP.Verification.Sql.Tests.BatchJournalMigrationTests.Populated_journal_prevents_empty_rollback_and_empty_round_trip_recreates_all_constraints()
+[xUnit.net 00:00:40.62]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:40.76]   Finished:    IP.Verification.Sql.Tests
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.V8_upgrade_preserves_old_data_and_ledger_and_rolls_back_each_new_ddl_boundary(fault: "attempt-index") [1 s]
+  Failed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Populated_journal_prevents_empty_rollback_and_empty_round_trip_recreates_all_constraints [924 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 24
+Actual:   25
+  Stack Trace:
+     at IP.Verification.Sql.Tests.BatchJournalMigrationTests.Populated_journal_prevents_empty_rollback_and_empty_round_trip_recreates_all_constraints() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs:line 196
+   at IP.Verification.Sql.Tests.BatchJournalMigrationTests.Populated_journal_prevents_empty_rollback_and_empty_round_trip_recreates_all_constraints() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs:line 196
+--- End of stack trace from previous location ---
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Request_id_guarantee_and_result_retention_are_explicit_and_not_tied_to_temporary_single_receipts [78 ms]
+  Passed IP.Verification.Sql.Tests.BatchJournalMigrationTests.Unstarted_and_terminal_items_preserve_original_payload_index_and_missing_target_without_creating_checks [57 ms]
+
+Test Run Failed.
+Total tests: 151
+     Passed: 136
+     Failed: 15
+ Total time: 41.1815 Seconds
+{"status": "RETAINED_FOR_DIAGNOSIS", "database": "VerificationMigrationEmpty", "next": "inspect, then manage.py empty-drop"}

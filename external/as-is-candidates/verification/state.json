@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 210,
+  "state_revision": 211,
   "path_base": "repository-root",
-  "updated_at": "2026-11-23T10:39:08.808903+00:00",
+  "updated_at": "2026-11-24T00:27:58.420171+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1229,7 +1229,7 @@
     "next_action": {
       "kind": "CONTINUE_INFRASTRUCTURE_CSR_AND_WI06_WIRING",
       "target": "WI-06",
-      "description": "開WI-06-0066：回填WI-06-0065 SHA；以ctr analyzer重新盤點SQL測試CTR現況並保存原碼後按業務目的拆分，或依handoff步驟3回WI-06核心（FORM serial/rowversion、歷史/墓碑schema、帶資料升版回退），每組驗證後單獨提交。"
+      "description": "開WI-06-0067：回填WI-06-0066 SHA，回WI-06核心：FORM mutation接既有serial+1與rowversion並行規則、歷史/核章墓碑舊表增強schema與帶資料升版/回退；SQL測試CTR改為觸及檔案時保存原碼後按業務目的拆分。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2425,7 +2425,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0062/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0063/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0064/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0065/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0065/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0066/README.md"
         ],
         "review_refs": []
       },
@@ -2509,7 +2510,8 @@
         "WI-06-0062",
         "WI-06-0063",
         "WI-06-0064",
-        "WI-06-0065"
+        "WI-06-0065",
+        "WI-06-0066"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -54766,7 +54768,8 @@
           "src/verification/src/IP.Verification.Infrastructure/SqlBatchOperationListRepository.cs",
           "src/verification/src/IP.Verification.Infrastructure/SqlBatchRespondRepository.cs"
         ],
-        "resolved_commit": null
+        "resolved_commit": "14c91bfb656af7d8fef1173064ec658fab43ead5",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -54846,9 +54849,193 @@
           "正式資料或IdentityServer接合"
         ]
       }
+    },
+    {
+      "round_id": "WI-06-0066",
+      "kind": "ISOLATED_EMPTY_MIGRATION_DATABASE",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-24T00:27:58.420171+00:00",
+      "finished_at": "2026-11-24T00:27:58.420171+00:00",
+      "start_head": "14c91bfb656af7d8fef1173064ec658fab43ead5",
+      "work_outcome": "COMPLETED",
+      "summary": "依使用者授權在同一隔離container建立拋棄式空庫VerificationMigrationEmpty（manage.py empty-create/empty-drop，標記核對、僅刪固定庫名），IsolatedSqlDatabase允許名單擴為兩個固定庫名並核對實際連線庫；修正018後未同步的最新schema表數斷言（24→25，原碼已保存）；11類migration測試151例在空庫PASS後刪庫",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0059"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/aggregate-design/responsibility-map.md"
+        ],
+        "allowed_actions": [
+          "已確認一期聚合的領域搬移與既有入口接線"
+        ],
+        "blocked_actions": [
+          "正式資料寫入",
+          "完整生命週期或全專案analyzer通過宣稱"
+        ]
+      },
+      "verification": [
+        {
+          "scope": "empty DB first run（發現既有表數斷言過時）",
+          "status": "FAIL",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0066/empty-migration-sql-first-run.log"
+        },
+        {
+          "scope": "11類migration測試於VerificationMigrationEmpty，通過後刪庫",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0066/empty-migration-sql.log"
+        },
+        {
+          "scope": "Verification.Sql.slnx build",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0066/empty-db-build.log"
+        },
+        {
+          "scope": "Verification.slnx build and tests",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0066/empty-db-unit-tests.log"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0066/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0066/empty-db-build.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0066/empty-db-unit-tests.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0066/empty-drop-after-first-run.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0066/empty-migration-sql-first-run.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0066/empty-migration-sql-runner.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0066/empty-migration-sql.log",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0066/BatchJournalMigrationTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0066/SchemaMigrationTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0066/manifest.json",
+        "external/as-is-candidates/verification/local-db/README.md",
+        "external/as-is-candidates/verification/local-db/manage.py",
+        "src/verification/src/IP.Verification.Infrastructure/IsolatedSqlDatabase.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0066",
+        "expected_parent": "14c91bfb656af7d8fef1173064ec658fab43ead5",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0066/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0066/empty-db-build.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0066/empty-db-unit-tests.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0066/empty-drop-after-first-run.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0066/empty-migration-sql-first-run.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0066/empty-migration-sql-runner.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0066/empty-migration-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0066/BatchJournalMigrationTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0066/SchemaMigrationTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0066/manifest.json",
+          "external/as-is-candidates/verification/local-db/README.md",
+          "external/as-is-candidates/verification/local-db/manage.py",
+          "external/as-is-candidates/verification/state.json",
+          "src/verification/src/IP.Verification.Infrastructure/IsolatedSqlDatabase.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs"
+        ],
+        "resolved_commit": null
+      },
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0066/README.md",
+          "sha256": "2ea75cab68344dfa1467b47f981d1a0710fd91c933012175960f0b9d21d7b4ab"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0066/empty-db-build.log",
+          "sha256": "0a047da7c95556a18b86da7ac061c3b62b5f1c0dac76c9058b2e5638068a2d41"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0066/empty-db-unit-tests.log",
+          "sha256": "2f5debe494013c70d298433f5f0fe5aaea318fa21830a51e86f8884f90892dc7"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0066/empty-drop-after-first-run.log",
+          "sha256": "0e118bfbc336662ada44ba5e27faea1175154a1e7dbfa1cf7428d155f671fd92"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0066/empty-migration-sql-first-run.log",
+          "sha256": "317dc39c557cbdb5a599aad46566528c6518bf5b98969c3678f68bcf836970e4"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0066/empty-migration-sql-runner.py",
+          "sha256": "5448d9bfb0daf58bbab0dce42ec13254dfa7c0d915d618a1d4bcb5016a652634"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0066/empty-migration-sql.log",
+          "sha256": "32ce38a31fb3dce38238368f5b62eb261eeb6ae4f8be63b07b44323f244d6139"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0066/BatchJournalMigrationTests.cs",
+          "sha256": "ed8d7043189a40e81f80ec081822f29fe1db6bcdf86e4d986b08b44b36c48161"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0066/SchemaMigrationTests.cs",
+          "sha256": "82910e4fb611615f5551ae72b9ebb3f985c35cbb740e4ad7c96215bda59ddd18"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0066/manifest.json",
+          "sha256": "10a98fb78d3423859b5492e8eb1e1bb63e7221e016660b7d6e2f0f84f474bec5"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/README.md",
+          "sha256": "a2161136df6a9e0dae8e704bb4783b9a230646e2d41d4bdca413654d3fb699a2"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/manage.py",
+          "sha256": "10ee2b95f045b11ad5dafab35326163355927071cec2caa257f0b107302a4d44"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/IsolatedSqlDatabase.cs",
+          "sha256": "09ec90069ddb1792ecbe464e135c9220d6ca56a5f58d1d7985504d6bd7b93fdf"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
+          "sha256": "256a102680d9525f001f3d8f760f68c73c3deacec8c69ec03f13aaed950548fa"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs",
+          "sha256": "abf4293404d3c4cc43a2273c61d6d24a5b7f2cb30c1dd63d8bbf014003c9c59c"
+        }
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "previous_round_reconciliation": {
+        "round_id": "WI-06-0065",
+        "commit": "14c91bfb656af7d8fef1173064ec658fab43ead5",
+        "status": "VERIFIED",
+        "basis": "唯一trailer提交14c91bfb6，父提交5b7c60ae4符合expected_parent；變更路徑與allowed_paths一致"
+      },
+      "remaining_work": [
+        "補適用表冊異動拒絕分支的SQL情境：期程未開始/截止（含提交前重查）、來源逾期、設定變動、requestId改內容、寫入中撤權",
+        "完整SQL測試CTR既有診斷：先保存原碼與雜湊，依業務目的拆分",
+        "將所有新API FORM mutation接到既有serial加1與rowversion並行更新規則，驗HTTP與稽核/冪等",
+        "回報歷史、核章檔墓碑、稽核與冪等的舊表增強schema及帶資料升版/回退",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "去除v5原型FK與純ID Binding，接現行HTTP Repository",
+        "RESULT_LOG append-only權限、舊清理影響及serial分配驗證",
+        "核章組原子失效、真實清理重試及歷史下載拒絕刪除內容"
+      ],
+      "next_action": "開WI-06-0067：回填WI-06-0066 SHA，回WI-06核心：FORM mutation接既有serial+1與rowversion並行規則、歷史/核章墓碑舊表增強schema與帶資料升版/回退；SQL測試CTR改為觸及檔案時保存原碼後按業務目的拆分。",
+      "commit_gate": {
+        "decision": "沿用WI-06-0061：使用者要求每完成一組、驗證通過即提交，不整輪累積",
+        "applied_gate": "建置PASS、相關隔離SQL與Verification.slnx測試PASS、本輪修改檔CSR診斷清零且無新增；WI-18-0022 analyzer opt-in",
+        "not_claimed": [
+          "完整SQL測試CTR通過",
+          "WI-06驗收",
+          "正式資料或IdentityServer接合"
+        ]
+      },
+      "user_authorization": {
+        "source": "使用者2026-11-24：「可以，已經測試驗收完畢的空庫，就清除」",
+        "scope": "同一隔離container內固定名稱空庫，供migration升降版測試，通過後刪除"
+      }
     }
   ],
-  "last_verified_commit": "5b7c60ae404d69d6e659a3d5b58234eb462387da",
+  "last_verified_commit": "14c91bfb656af7d8fef1173064ec658fab43ead5",
   "completion": {
     "goal_complete": false,
     "all_work_items_accepted": false,

@@ -193,7 +193,7 @@ public sealed class BatchJournalMigrationTests
         }
         finally { await Execute(c, Cleanup); }
         await migrator.RevertEmptyAsync(); await migrator.ApplyAsync(); await Ready(c);
-        Assert.Equal(24, await Scalar(c, "SELECT COUNT(*) FROM sys.tables WHERE schema_id=SCHEMA_ID('verification')"));
+        Assert.Equal(25, await Scalar(c, "SELECT COUNT(*) FROM sys.tables WHERE schema_id=SCHEMA_ID('verification')"));
     }
 
     private static async Task<string> OldSnapshot(SqlConnection c)
