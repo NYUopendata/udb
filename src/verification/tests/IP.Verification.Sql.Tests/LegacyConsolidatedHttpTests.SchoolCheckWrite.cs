@@ -202,7 +202,8 @@ public sealed partial class LegacyConsolidatedHttpTests
             Environment.GetEnvironmentVariable("VERIFICATION_SQL_MACHINE") ?? throw new InvalidOperationException("Machine required."));
         public VerificationActor Actor => new("https://identity.example.invalid/wi06", Guid.Parse("33333333-3333-4333-8333-333333333333"), User);
         public string ConfigName => $"verificationPeriods/{Encode(period)}/reportConfigs/{Encode(Form)}";
-        public string Name => $"verificationPeriods/{Encode(period)}/schoolVerifications/{Encode(school)}/reportChecks/{Encode(Form)}";
+        public string SchoolName => $"verificationPeriods/{Encode(period)}/schoolVerifications/{Encode(school)}";
+        public string Name => SchoolName + $"/reportChecks/{Encode(Form)}";
         public LegacyConsolidatedPreUploadCheckRepository Repository() => new(Database, TimeSpan.FromMinutes(5));
         public PreUploadCheckWrite Respond(string etag, string comment, Guid? requestId, bool quoted = true)
             => new(new(PreUploadCheckOperation.Respond, Name, quoted ? etag : "\"" + etag + "\"", "data-v1", comment), requestId);
@@ -290,7 +291,8 @@ public sealed partial class LegacyConsolidatedHttpTests
         public Task<AccessSnapshot?> ReadAsync(VerificationActor actor, CancellationToken token)
             => Task.FromResult<AccessSnapshot?>(new(actor, true, [Encode(school)],
                 [new(BusinessRole.School, VerificationOperation.RespondReportCheck, Name, true),
-                 new(BusinessRole.School, VerificationOperation.ReadReportCheck, Name, true)]));
+                 new(BusinessRole.School, VerificationOperation.ReadReportCheck, Name, true),
+                 new(BusinessRole.School, VerificationOperation.DownloadSignatureSummary, SchoolName, true)]));
         private string Encode(string value) => new LegacyResourceIdentifier().Encode(value);
     }
 }

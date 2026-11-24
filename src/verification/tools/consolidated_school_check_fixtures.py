@@ -12,7 +12,9 @@ class SchoolCheckFixtures:
                 "CONFLICT": (1, "PENDING", "N"), "FAULT": (1, "PENDING", "N"), "FAULTRETRY": (1, "PENDING", "N"),
                 "RACE": (1, "PENDING", "N"), "WITHDRAW": (1, "COMPLETED", "N"), "SIGNED": (1, "PENDING", "Y"),
                 "CAPACITY": (1, "PENDING", "N"), "HTTP": (1, "PENDING", "N"), "HTTPCONFLICT": (1, "PENDING", "N"),
-                "SIGNEDMANAGED": (1, "COMPLETED", "N"), "SIGNEDDANGLING": (1, "COMPLETED", "N")}.items():
+                "SIGNEDMANAGED": (1, "COMPLETED", "N"), "SIGNEDDANGLING": (1, "COMPLETED", "N"),
+                "SUMMARYDONE": (1, "COMPLETED", "N"), "SUMMARYPENDING": (1, "PENDING", "N"),
+                "SUMMARYCHANGE": (1, "COMPLETED", "N"), "SUMMARYMISSING": (2, "COMPLETED", "N")}.items():
             self.cases[label] = dict(period=uuid.uuid4().hex[:12], form=uuid.uuid4().hex[:12],
                                      school=uuid.uuid4().hex[:12], user=catalog, count=count,
                                      state=state, signed=signed)

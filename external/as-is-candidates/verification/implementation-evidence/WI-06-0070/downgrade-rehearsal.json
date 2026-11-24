@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "owned_rows": 11,
+  "withdrawn_rows": 1,
+  "downgrade": {
+    "status": "DOWNGRADED",
+    "feature": "result-response-1",
+    "archived_rows": 11,
+    "archive_sha256": "e90bb3268539c68af97215c69ce03462e946dea06d77721dc7a4ffc22cac024d",
+    "live_database": "NOT_ACCESSED"
+  },
+  "upgrade": {
+    "status": "APPLIED",
+    "feature": "result-response-1",
+    "restored_rows": 11,
+    "archive_sha256": "e90bb3268539c68af97215c69ce03462e946dea06d77721dc7a4ffc22cac024d",
+    "live_database": "NOT_ACCESSED"
+  },
+  "checks": {
+    "legacy_columns_unchanged_by_downgrade": true,
+    "feature_columns_removed": true,
+    "pre_feature_unique_key_restored": true,
+    "withdrawal_events_moved_to_archive": true,
+    "all_rows_identical_after_restore": true,
+    "archive_removed_after_verified_restore": true
+  }
+}

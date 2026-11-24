@@ -11,11 +11,11 @@
 
 現階段沿用LegacyConsolidatedSqlDatabase的嚴格guard：只接受127.0.0.1,14339、VerificationLegacyConsolidated、verification_migration及指定MachineName；拒絕整合登入、附掛檔案、failover與非核定目標。連線設定仍由環境注入，固定目標是隔離授權邊界，不能拿來連正式庫。錯誤模式、非正保留期限或不相容連線在options啟動驗證拒絕；schema升版由獨立工具執行，不在啟動時自動修改資料庫。
 
-目前接線：表冊GET／Close、Create、PATCH顯示順序、建立目錄、學校檢核GET，以及學校檢核回覆／撤回（見下節）。公開建構子的建立取號使用既有SEQ_RPT；隔離測試的自有sequence僅由internal建構子注入，不是對外設定或客戶端欄位。
+目前接線：表冊GET／Close、Create、PATCH顯示順序、建立目錄、學校檢核GET、學校檢核回覆／撤回（見下節），以及學校核章總表GET（WI-06-0070；VerificationProgress 啟用時）。公開建構子的建立取號使用既有SEQ_RPT；隔離測試的自有sequence僅由internal建構子注入，不是對外設定或客戶端欄位。
 
 ## 單一持久化路徑（2026-11-24 起）
 
-使用者要求不要雙入口。`VerificationPersistence:Mode` 只接受 `Unconfigured`（預設）與 `LegacyConsolidatedSql`；原型 `IsolatedSql` 入口已自API移除，設定此值會在啟動驗證拒絕。尚未遷移到舊表路徑的期程、清單、進度、核章、解鎖、催辦、批次等能力，在API上一律回不可用（fail closed），不會寫入任何資料。此清單是暫時未完成範圍，不能當作功能驗收完成。
+使用者要求不要雙入口。`VerificationPersistence:Mode` 只接受 `Unconfigured`（預設）與 `LegacyConsolidatedSql`；原型 `IsolatedSql` 入口已自API移除，設定此值會在啟動驗證拒絕。尚未遷移到舊表路徑的期程、清單、進度、總表下載文件、核章上傳、解鎖、催辦、批次等能力，在API上一律回不可用（fail closed），不會寫入任何資料。此清單是暫時未完成範圍，不能當作功能驗收完成。
 
 原型 `verification` schema 的 Infrastructure 程式與其直接SQL測試暫時保留，僅作搬移時的行為參考，沒有任何API入口；每個能力搬到舊表路徑時，在同一輪刪除對應原型程式、表與測試。其他契約文件中描述 IsolatedSql 的段落屬原型歷史紀錄，以本節為準。正式IdentityServer、權限來源及外部服務設定另依原有容器設定，不因選擇持久化模式改為測試登入。
 
@@ -55,4 +55,14 @@ PATCH沿用FORM與FORM_LOG，需先執行legacy-form-update-audit-upgrade.py；�
 - `legacy-result-response-downgrade.py` 先把增強值與撤回事件複製到 `UDB_ARCHIVE_RESULT_LOG_RESPONSE`，逐列核對一致後，才移除增強結構並恢復原唯一鍵。
 - 重新升版時在同一交易內還原，核對一致後才刪除封存表。
 - 舊欄位業務資料在任何步驟都不修改。
+
+## 學校核章總表（WI-06-0070）
+
+總表以一個 serializable 快照讀取學校目前完整的適用集合：
+
+- **鎖定順序**：期別 → FORM → 學校期別的 SIGNATURE 列（之後核章提交時改為排他鎖）→ 學校表冊列 → 回覆歷史。
+- **成員**：適用的 FORM_UNIVERSITY 列本身。預期筆數取自 SIGNATURE 的分派證據，由投影比對。
+  - 筆數不符或證據未知時回 503，不會當成已知的空集合。
+- **回覆內容**：取自 RESULT_LOG 中目前版本的 RESPONDED 列，包含當時的備註、資料版本與操作者。
+- **ETag**：`summary-v1.<sha256>`。任何回覆變更都會改變 ETag 與核章需求版本。之後的核章上傳以此 ETag 綁定。
 

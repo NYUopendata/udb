@@ -78,13 +78,18 @@ internal static class PersistenceRegistration
             return options.IsLegacy ? new LegacyConsolidatedPreUploadCheckRepository(options.Database(), options.Retention)
                 : new UnconfiguredPreUploadCheckRepository();
         });
+        services.TryAddScoped<IVerificationSummaryReadRepository>(provider =>
+        {
+            var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
+            return options.IsLegacy ? new LegacyConsolidatedSummaryReadRepository(options.Database())
+                : new UnconfiguredVerificationSummaryReadRepository();
+        });
         // Not yet migrated to the legacy path.
         services.TryAddScoped<IStageRepository, UnconfiguredStageRepository>();
         services.TryAddScoped<IConfigurationListRepository, UnconfiguredConfigurationListRepository>();
         services.AddSignatureEvidence();
         services.TryAddScoped<ISchoolProgressReadRepository, UnconfiguredSchoolProgressReadRepository>();
         services.TryAddScoped<ISchoolProgressListRepository, UnconfiguredSchoolProgressListRepository>();
-        services.TryAddScoped<IVerificationSummaryReadRepository, UnconfiguredVerificationSummaryReadRepository>();
         services.TryAddScoped<ICheckResponseReadRepository, UnconfiguredCheckResponseReadRepository>();
         services.TryAddScoped<IReportGroupOrderingSource, UnconfiguredReportGroupOrderingSource>();
         services.TryAddScoped<IReportCheckListRepository, UnconfiguredReportCheckListRepository>();

@@ -1,0 +1,44 @@
+{
+  "schema_version": "test-source-preservation.v1",
+  "round_id": "WI-06-0070",
+  "source_commit": "97448f05bd757c522ec6fc7314e954b837dcd188",
+  "recorded_at": "2026-11-24T01:41:03.541601+00:00",
+  "classification": "PROTOTYPE_CAPABILITY_MIGRATED",
+  "note": "學校核章總表讀取已搬到舊表路徑；依使用者裁定（方案1）同輪刪除原型總表測試方法。共用輔助程式與原型總表讀取元件仍被原型核章提交使用，保留至核章搬移輪。下列未移植情境列為舊表路徑待補缺口。",
+  "files": [
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Summary.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0070/PreUploadCheckCommandTests.Summary.cs",
+      "sha256": "c2a171ee9b9e34990d375eff9fff48276790d32761c6fc47e0ec88fcc14d8a09",
+      "disposition": "TESTS_REMOVED",
+      "removed_tests": [
+        "Summary_sql_reads_all_ten_current_responses_and_exact_comments_without_mutation",
+        "Summary_sql_nine_of_ten_blocks_even_when_personal_three_are_complete",
+        "Summary_sql_withdraw_or_data_change_invalidates_and_recompletion_issues_new_version",
+        "Summary_sql_distinguishes_incomplete_evidence_from_known_empty_and_read_only_closed_state",
+        "Summary_sql_waits_for_atomic_school_update_and_observes_commit_or_rollback",
+        "Summary_sql_reauthorizes_after_wait_and_releases_cancelled_transaction",
+        "Summary_sql_timeout_releases_single_connection_pool_and_retry_reads_fresh_snapshot",
+        "Summary_sql_known_absence_differs_from_existing_school_with_unknown_assignment",
+        "Summary_sql_rejects_non_school_names_before_database_guard",
+        "Summary_sql_does_not_hide_guard_failure_and_honors_pre_cancelled_token",
+        "Summary_sql_keeps_school_version_locked_until_last_history_read_finishes"
+      ],
+      "legacy_mapping": {
+        "Summary_sql_reads_all_ten_current_responses_and_exact_comments_without_mutation": "Http_summary_lists_completed_legacy_results_with_requirement_revision（單表冊）",
+        "Summary_sql_nine_of_ten_blocks_even_when_personal_three_are_complete": "Http_summary_rejects_school_with_incomplete_checks（部分）",
+        "Summary_sql_withdraw_or_data_change_invalidates_and_recompletion_issues_new_version": "Changed_response_changes_summary_etag_and_requirement_revision（回覆變更；撤回未移植）",
+        "Summary_sql_distinguishes_incomplete_evidence_from_known_empty_and_read_only_closed_state": "Http_summary_fails_closed_when_assignment_evidence_expects_more_reports（部分；已知空集合與關閉狀態未移植）"
+      },
+      "unported_scenarios": [
+        "Summary_sql_waits_for_atomic_school_update_and_observes_commit_or_rollback",
+        "Summary_sql_reauthorizes_after_wait_and_releases_cancelled_transaction",
+        "Summary_sql_timeout_releases_single_connection_pool_and_retry_reads_fresh_snapshot",
+        "Summary_sql_known_absence_differs_from_existing_school_with_unknown_assignment",
+        "Summary_sql_rejects_non_school_names_before_database_guard",
+        "Summary_sql_does_not_hide_guard_failure_and_honors_pre_cancelled_token",
+        "Summary_sql_keeps_school_version_locked_until_last_history_read_finishes"
+      ]
+    }
+  ]
+}
