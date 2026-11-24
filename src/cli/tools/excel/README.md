@@ -44,3 +44,7 @@ The gate reports `inputContractStatus` as `passed`, `blocked`, or `unchecked`. A
 既有 `physicalProjection` 的實體欄順序、缺格、metadata 常數及排除列紀錄照原契約處理；不得為了符合舊中介檔而偽造實體儲存格。此模式不與 plain 選欄、文字轉換混搭。
 
 本批48張來源設定與操作索引見 [115年度第一次來源設定](../../config/current-source/1151103/README.md)。原始檔直接交給共用工具，不再先產生每張表專用的「格式轉接.xlsx」。
+
+## 資料來源標記（2026-11-24）
+
+mapping 的 `target.dataSource`（`HEDB`、`TVEDB`、`STAT`、`ACCOUNTING`、`MOE`）會帶到標準化產物：輸出檔名以來源標記開頭（`高教-`、`技專-`、`統計處-`、`會計處-`、`教育部-`；前綴本已以該標記開頭時不重複加），manifest 另記 `dataSource`。CLI 依契約 `shared.data_source_resolution` 先採 manifest `dataSource`，其次檔名標記，最後才用各命令原有的原件路徑判斷；互相矛盾或判斷不出來即拒絕匯入，不再寫入空白來源。未設定 `target.dataSource` 的 mapping，檔名與 manifest 維持原樣。

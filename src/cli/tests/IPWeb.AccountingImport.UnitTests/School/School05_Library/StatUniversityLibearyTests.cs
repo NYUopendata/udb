@@ -90,7 +90,7 @@ public sealed class StatUniversityLibearyTests : IDisposable
     [InlineData("高教技專", "TVEDB")]
     [InlineData("教育部高教技專統計處", "STAT")]
     [InlineData("教育部", "")]
-    public void Source_path_last_match(string path, string expected) => Assert.Equal(expected, Assert.Single(Rules(Source(path: path)).Rows).DataSource);
+    public void Source_path_last_match(string path, string expected) => DataSourceAssert.Expect(expected, () => Assert.Single(Rules(Source(path: path)).Rows).DataSource);
     [Theory]
     [InlineData("-2147483648", int.MinValue)]
     [InlineData("2147483647", int.MaxValue)]

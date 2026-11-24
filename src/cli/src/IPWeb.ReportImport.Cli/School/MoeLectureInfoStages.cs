@@ -257,6 +257,7 @@ public sealed class MoeLectureInfoApplyBusinessRulesStage(AccountingSeedPipeline
         )
             if (source.OriginalPath.Contains(token, StringComparison.Ordinal))
                 origin = value;
+        origin = IPWeb.ReportImport.Cli.Infrastructure.Normalization.DataSourceResolver.Resolve(context.Request.FilePath, source.OriginalPath, origin);
         var rows = new List<MoeLectureInfoBusinessRow>();
         var issues = new List<ValidationIssue>(source.Issues ?? []);
         var accepted = new HashSet<(string, string, string, string)>();

@@ -43,6 +43,7 @@ public sealed class IndustryResearchApplyBusinessRulesStage(AccountingSeedPipeli
         if (source.FilePath.Contains("高教", StringComparison.Ordinal)) dataSource = "HEDB";
         if (source.FilePath.Contains("技專", StringComparison.Ordinal)) dataSource = "TVEDB";
         if (source.FilePath.Contains("統計處", StringComparison.Ordinal)) dataSource = "STAT";
+        dataSource = IPWeb.ReportImport.Cli.Infrastructure.Normalization.DataSourceResolver.Resolve(context?.Request.FilePath ?? source.FilePath, source.FilePath, dataSource);
         var rows = new List<IndustryResearchBusinessRow>();
         var notes = new List<IndustryResearchWarning>();
         warnings?.Clear();

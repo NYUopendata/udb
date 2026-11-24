@@ -151,6 +151,7 @@ public sealed class ResearchAuthorizationApplyBusinessRulesStage(AccountingSeedP
   string[] measures=["中華民國有實體審查專利公告數","中華民國有實體審查新品種數","美國專利公告數","其他國家有實體審查專利公告數","其他國家有實體審查新品種數","已授權專利公告數","已授權新品種數"];
   var rows=ImmutableArray.CreateBuilder<ResearchAuthorizationBusinessRow>();var origin="";
   foreach(var pair in new[]{("高教","HEDB"),("技專","TVEDB"),("統計處","STAT")})if(source.OriginalPath.Contains(pair.Item1,StringComparison.Ordinal))origin=pair.Item2;
+  origin=IPWeb.ReportImport.Cli.Infrastructure.Normalization.DataSourceResolver.Resolve(context.Request.FilePath,source.OriginalPath,origin);
   foreach(var row in source.Rows)
   {
    string Text(string name)=>row.Cells[positions[name]].RawValue.Trim();

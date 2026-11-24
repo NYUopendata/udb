@@ -276,6 +276,7 @@ public sealed class StatUniversityAreaOfLandApplyBusinessRulesStage(AccountingSe
         )
             if (source.OriginalPath.Contains(token, StringComparison.Ordinal))
                 origin = value;
+        origin = IPWeb.ReportImport.Cli.Infrastructure.Normalization.DataSourceResolver.Resolve(context.Request.FilePath, source.OriginalPath, origin);
         var rows = new List<StatUniversityAreaOfLandBusinessRow>();
         foreach (var row in source.Rows)
         {

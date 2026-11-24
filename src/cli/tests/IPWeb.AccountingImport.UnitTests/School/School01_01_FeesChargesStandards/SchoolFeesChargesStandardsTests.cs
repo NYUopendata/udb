@@ -74,13 +74,13 @@ public sealed class SchoolFeesChargesStandardsTests
         => Assert.Equal("", Assert.Single(new SchoolFeesApplyBusinessRulesStage().Execute(new("高教.xlsx", [Row(key: "")])).Rows).UniversityKey);
 
     [Theory]
-    [InlineData("高教-技專-統計處.xlsx", "STAT")]
+    [InlineData("高教-技專-統計處.xlsx", "!DataSourceAmbiguous")] // 2026-11-24：檔名開頭標記「高教-」與舊規則最後符合（統計處）矛盾，改為拒絕
     [InlineData("高教.xlsx", "HEDB")]
     [InlineData("技專.xlsx", "TVEDB")]
     [InlineData("unknown.xlsx", "")]
     [InlineData("/來源/高教/unknown.xlsx", "HEDB")]
     public void Rules_preserve_filename_precedence(string name, string source)
-        => Assert.Equal(source, Assert.Single(new SchoolFeesApplyBusinessRulesStage().Execute(new(name, [Row()])).Rows).DataSource);
+        => DataSourceAssert.Expect(source, () => Assert.Single(new SchoolFeesApplyBusinessRulesStage().Execute(new(name, [Row()])).Rows).DataSource);
 
     [Fact]
     public void Invalid_year_fails_instead_of_skipping()

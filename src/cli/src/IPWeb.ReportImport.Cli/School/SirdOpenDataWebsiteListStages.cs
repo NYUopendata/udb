@@ -21,7 +21,7 @@ public sealed class SirdOpenDataWebsiteListReadSourceStage(AccountingSeedPipelin
     {
         SirdOpenDataWebsiteListSource result;
         try { result=ReadNormalized(input); }
-        catch(Exception ex) when(ex is not OutOfMemoryException) { throw Fail("InvalidNormalizedInput", "校14須共用Python固定10文字欄及完整原件/config追溯。"); }
+        catch(Exception ex) when(ex is not OutOfMemoryException && !(ex is AccountingImportException dsEx && dsEx.Issues.Any(i => i.Code.StartsWith("DataSource", StringComparison.Ordinal)))) { throw Fail("InvalidNormalizedInput", "校14須共用Python固定10文字欄及完整原件/config追溯。"); }
         try { SirdOpenDataWebsiteListExcelReportExporter.ValidatePath(input,result.OriginalPath,options??new()); }
         catch(Exception ex) when(ex is not OutOfMemoryException) { throw Fail("InvalidReportOutput",ex.Message); }
         return result;
@@ -215,6 +215,7 @@ public sealed class SirdOpenDataWebsiteListReadSourceStage(AccountingSeedPipelin
         var source = "";
         foreach (var (token, value) in new[] { ("高教", "HEDB"), ("技專", "TVEDB"), ("統計處", "STAT") })
             if (Path.GetFileName(original).Contains(token, StringComparison.Ordinal)) source = value;
+        source = IPWeb.ReportImport.Cli.Infrastructure.Normalization.DataSourceResolver.Resolve(context.Request.FilePath, original, source);
         return new(original,source,headers,rows,expectedSourceHeaders,reportRows);
     }
 

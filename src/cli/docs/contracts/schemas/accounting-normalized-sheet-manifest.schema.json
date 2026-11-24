@@ -1188,6 +1188,11 @@
     "targetTable": {
       "type": "string",
       "minLength": 1
+    },
+    "dataSource": {
+      "type": "string",
+      "minLength": 1,
+      "description": "設定 target.dataSource 時記錄的資料來源（契約 shared.data_source_resolution）"
     }
   },
   "$defs": {

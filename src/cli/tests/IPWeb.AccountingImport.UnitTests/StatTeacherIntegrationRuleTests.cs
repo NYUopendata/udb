@@ -67,7 +67,7 @@ public sealed class StatTeacherIntegrationRuleTests
     [InlineData("/高教/技專/統計處/學基庫/plain.xlsx", "STUDB")]
     [InlineData("/plain/source.xlsx", "")]
     public void Source_identity_uses_full_original_path_not_normalized_basename(string path, string expected)
-        => Assert.Equal(expected, Run(Row(), path).DataSource);
+        => DataSourceAssert.Expect(expected, () => Run(Row(), path).DataSource);
 
     [Fact]
     public void Unknown_enums_preserve_legacy_defaults_without_validation()

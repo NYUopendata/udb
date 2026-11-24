@@ -20,7 +20,7 @@ public sealed class SirdDirectorAndSupervisorListReadSourceStage(AccountingSeedP
     public SirdDirectorAndSupervisorListSource Execute(ImportRequest input)
     {
         try { return ReadNormalized(input); }
-        catch(Exception ex) when(ex is not OutOfMemoryException) { throw Fail("InvalidNormalizedInput", "校13須共用Python固定13文字欄、必填manifest與完整原件/config追溯。"); }
+        catch(Exception ex) when(ex is not OutOfMemoryException && !(ex is AccountingImportException dsEx && dsEx.Issues.Any(i => i.Code.StartsWith("DataSource", StringComparison.Ordinal)))) { throw Fail("InvalidNormalizedInput", "校13須共用Python固定13文字欄、必填manifest與完整原件/config追溯。"); }
     }
     private static readonly string[] Fields = ["學年度","學校代碼","學校名稱","學校財團法人名稱","類別","性別","姓名","本屆屆數","本屆任期起日","本屆任期迄日"];
     private static readonly string[] FlatHeaders = ["原始列號", "原始列序", .. Fields, "存在欄位順序"];
@@ -195,6 +195,7 @@ public sealed class SirdDirectorAndSupervisorListReadSourceStage(AccountingSeedP
         var source = "";
         foreach (var (token, value) in new[] { ("高教", "HEDB"), ("技專", "TVEDB"), ("統計處", "STAT") })
             if (original.Contains(token, StringComparison.Ordinal)) source = value;
+        source = IPWeb.ReportImport.Cli.Infrastructure.Normalization.DataSourceResolver.Resolve(context.Request.FilePath, original, source);
         return new(original,source,headers,rows);
     }
 

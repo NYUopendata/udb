@@ -8,7 +8,8 @@
       "target": {
         "titleZh": "在學學生參與競賽、論文出版等成效-以「校、學制」統計",
         "legacyForm": "FrmSirdParticipation.cs",
-        "table": "SIRD_PARTICIPATION_STATISTICS"
+        "table": "SIRD_PARTICIPATION_STATISTICS",
+        "dataSource": "TVEDB"
       },
       "output": {
         "fileNamePrefix": "技職司-學生類",

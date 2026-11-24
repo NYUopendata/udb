@@ -8,7 +8,8 @@
       "target": {
         "titleZh": "畢業碩、博士學位論文資料-以「系(所)」統計",
         "legacyForm": "FrmSirdGraudatedMasterAndDoctorateThesis.cs",
-        "table": "GRAUDATEDMASTERANDDOCTORATETHESISMASTER"
+        "table": "GRAUDATEDMASTERANDDOCTORATETHESISMASTER",
+        "dataSource": "TVEDB"
       },
       "output": {
         "fileNamePrefix": "技職司-學生類",

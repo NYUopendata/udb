@@ -21,7 +21,7 @@ public sealed class ForeignLanguageTeacherAndStudentReadSourceStage(AccountingSe
     {
         ForeignLanguageTeacherAndStudentSource result;
         try { result=ReadNormalized(input); }
-        catch(Exception ex) when(ex is not OutOfMemoryException) { throw Fail("InvalidNormalizedInput", "校15須共用Python固定17文字欄及完整原件/config追溯。"); }
+        catch(Exception ex) when(ex is not OutOfMemoryException && !(ex is AccountingImportException dsEx && dsEx.Issues.Any(i => i.Code.StartsWith("DataSource", StringComparison.Ordinal)))) { throw Fail("InvalidNormalizedInput", "校15須共用Python固定17文字欄及完整原件/config追溯。"); }
         return result;
     }
     private static readonly string[] Fields=["學年度","學校代碼","學校名稱","新制學系代碼","學系名稱","學制代碼","學制名稱","授課語言","本國學生男","本國學生女","境外學生男","境外學生女","專任師資","兼任師資"];
@@ -211,6 +211,7 @@ public sealed class ForeignLanguageTeacherAndStudentReadSourceStage(AccountingSe
         var source = "";
         foreach (var (token, value) in new[] { ("高教", "HEDB"), ("技專", "TVEDB"), ("統計處", "STAT") })
             if (original.Contains(token, StringComparison.Ordinal)) source = value;
+        source = IPWeb.ReportImport.Cli.Infrastructure.Normalization.DataSourceResolver.Resolve(context.Request.FilePath, original, source);
         return new(original,source,headers,rows);
     }
 

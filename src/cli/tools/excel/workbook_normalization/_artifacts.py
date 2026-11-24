@@ -14,6 +14,9 @@ if not hasattr(dt, "UTC"):
     dt.UTC = dt.timezone.utc  # type: ignore[attr-defined]
 
 
+
+DATA_SOURCE_TAGS = {"HEDB": "高教", "TVEDB": "技專", "STAT": "統計處", "ACCOUNTING": "會計處", "MOE": "教育部"}
+
 def write_normalized_artifacts(
     source: Path,
     out_dir: Path,
@@ -35,6 +38,10 @@ def write_normalized_artifacts(
     prefix = safe_name(rule.file_name_prefix)
     raw_base = "-".join(part for part in [rule.report_name, rule.sheet_name, rule.id, data_checksum[:12]] if part)
     base_name = f"{prefix}-{safe_name(raw_base)}" if prefix else safe_name(raw_base)
+    # 契約 shared.data_source_resolution：設定 target.dataSource 時，檔名以來源標記開頭（已以該標記開頭則不重複），CLI 據以判斷來源。
+    tag = DATA_SOURCE_TAGS.get(rule.data_source)
+    if tag and not base_name.startswith(tag):
+        base_name = f"{tag}-{base_name}"
     output_xlsx = out_dir / f"{base_name}.normalized.xlsx"
     manifest_path = out_dir / f"{base_name}.manifest.json"
     report_path = out_dir / f"{base_name}.validation-report.json"
@@ -125,6 +132,7 @@ def write_normalized_artifacts(
             "outputSha256": output_hash,
             "outputSheet": rule.sheet_name,
             "outputFileNamePrefix": rule.file_name_prefix,
+            **({"dataSource": rule.data_source} if rule.data_source in DATA_SOURCE_TAGS else {}),
             "outputReportName": rule.report_name,
             "headers": normalized.headers,
             "dataRowCount": len(normalized.data_rows),

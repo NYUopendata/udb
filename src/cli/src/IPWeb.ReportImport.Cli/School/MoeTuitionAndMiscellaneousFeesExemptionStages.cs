@@ -36,7 +36,7 @@ public sealed class MoeTuitionAndMiscellaneousFeesExemptionReadSourceStage(Accou
             catch (Exception ex) when (ex is not OutOfMemoryException and not AccountingImportException) { throw Fail("InvalidNormalizedInput", "校12 校庫格式須為共用 Python 實體投影並保留完整原件/config 追溯。"); }
         }
         try { return ReadNormalized(input); }
-        catch(Exception ex) when(ex is not OutOfMemoryException) { throw Fail("InvalidNormalizedInput", "校12須共用Python固定12文字欄、必填manifest與完整原件/config追溯。"); }
+        catch(Exception ex) when(ex is not OutOfMemoryException && !(ex is AccountingImportException dsEx && dsEx.Issues.Any(i => i.Code.StartsWith("DataSource", StringComparison.Ordinal)))) { throw Fail("InvalidNormalizedInput", "校12須共用Python固定12文字欄、必填manifest與完整原件/config追溯。"); }
     }
 
     /// <summary>校庫「校9(上下)」實體投影欄位：識別欄＋性別＋10 個人次欄（金額與軍公教、現役軍人子女、總計不投影）。</summary>
@@ -252,6 +252,7 @@ public sealed class MoeTuitionAndMiscellaneousFeesExemptionReadSourceStage(Accou
         var source = "";
         foreach (var (token, value) in new[] { ("高教", "HEDB"), ("技專", "TVEDB"), ("統計處", "STAT"), ("會計處", "ACCOUNTING") })
             if (original.Contains(token, StringComparison.Ordinal)) source = value;
+        source = IPWeb.ReportImport.Cli.Infrastructure.Normalization.DataSourceResolver.Resolve(context.Request.FilePath, original, source);
         return new(original,source,headers,rows);
     }
 

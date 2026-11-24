@@ -91,6 +91,7 @@ public sealed class SchoolFeesApplyBusinessRulesStage(AccountingSeedPipelineCont
         if (input.FilePath.Contains("高教", StringComparison.Ordinal)) source = "HEDB";
         if (input.FilePath.Contains("技專", StringComparison.Ordinal)) source = "TVEDB";
         if (input.FilePath.Contains("統計處", StringComparison.Ordinal)) source = "STAT";
+        source = IPWeb.ReportImport.Cli.Infrastructure.Normalization.DataSourceResolver.Resolve(input.FilePath, input.FilePath, source);
         var seen = new HashSet<(string, string, string, string, string)>();
         var rows = new List<SchoolFeesBusinessRow>();
         var diagnostics = new List<SchoolFeesDiagnostic>();

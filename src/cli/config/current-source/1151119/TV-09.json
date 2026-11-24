@@ -8,7 +8,8 @@
       "target": {
         "titleZh": "日間學制修讀雙聯學制學生數、合作案件數統計",
         "legacyForm": "FrmSirdJointDualDegreeStudentsStatistics.cs",
-        "table": "SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS"
+        "table": "SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS",
+        "dataSource": "TVEDB"
       },
       "output": {
         "fileNamePrefix": "技職司-學生類",

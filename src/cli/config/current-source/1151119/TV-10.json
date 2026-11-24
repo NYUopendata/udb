@@ -8,7 +8,8 @@
       "target": {
         "titleZh": "學校辦理國際合作與交流資料表-以「校」統計",
         "legacyForm": "FrmSirdInterNationalUniversityCooperation.cs",
-        "table": "SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION"
+        "table": "SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION",
+        "dataSource": "TVEDB"
       },
       "output": {
         "fileNamePrefix": "技職司-學生類",

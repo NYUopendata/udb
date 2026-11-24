@@ -8,7 +8,8 @@
       "target": {
         "titleZh": "在學學生修讀校際選課、輔系、雙主修、學分學程人次統計",
         "legacyForm": "FrmSirdStudySituationStatistics.cs",
-        "table": "SIRD_STUDY_SITUATION_STATISTICS"
+        "table": "SIRD_STUDY_SITUATION_STATISTICS",
+        "dataSource": "TVEDB"
       },
       "output": {
         "fileNamePrefix": "技職司-學生類",

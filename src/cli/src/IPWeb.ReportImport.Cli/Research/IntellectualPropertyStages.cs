@@ -215,6 +215,7 @@ public sealed class IntellectualPropertyApplyBusinessRulesStage(AccountingSeedPi
         if(source.OriginalPath.Contains("高教",StringComparison.Ordinal)) origin="HEDB";
         if(source.OriginalPath.Contains("技專",StringComparison.Ordinal)) origin="TVEDB";
         if(source.OriginalPath.Contains("統計處",StringComparison.Ordinal)) origin="STAT";
+        origin=IPWeb.ReportImport.Cli.Infrastructure.Normalization.DataSourceResolver.Resolve(context.Request.FilePath,source.OriginalPath,origin);
         return new(origin,output.ToImmutable(),issues.ToImmutable());
     }
     private static decimal Amount(IntellectualPropertySourceRow row,int column,string name)

@@ -8,7 +8,8 @@
       "target": {
         "titleZh": "申請延長修業年限學生數",
         "legacyForm": "FrmSirdDelayGraduation.cs",
-        "table": "SIRD_DELAY_GRADUATION_STATISTICS"
+        "table": "SIRD_DELAY_GRADUATION_STATISTICS",
+        "dataSource": "TVEDB"
       },
       "output": {
         "fileNamePrefix": "技職司-學生類",

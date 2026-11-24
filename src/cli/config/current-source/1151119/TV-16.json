@@ -8,7 +8,8 @@
       "target": {
         "titleZh": "兼任助理平均每月支給金額人數統計表-以「校」統計",
         "legacyForm": "FrmMoePartTimeStudentAssistantAvgSalary.cs",
-        "table": "MOE_PART_TIME_STUDENT_ASSISTANT_AVG_SALARY"
+        "table": "MOE_PART_TIME_STUDENT_ASSISTANT_AVG_SALARY",
+        "dataSource": "TVEDB"
       },
       "output": {
         "fileNamePrefix": "技職司-學生類",

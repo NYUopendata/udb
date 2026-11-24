@@ -16,7 +16,7 @@ public sealed class StatTeacherIntegrationApplyBusinessRulesStage(AccountingSeed
     public IReadOnlyList<StatTeacherIntegrationBusinessRow> Execute(StatTeacherIntegrationValidatedSource source)
     {
         var result = new List<StatTeacherIntegrationBusinessRow>();
-        var dataSource = SourceIdentity(source.OriginalSourcePath);
+        var dataSource = IPWeb.ReportImport.Cli.Infrastructure.Normalization.DataSourceResolver.Resolve(context?.Request.FilePath, source.OriginalSourcePath, SourceIdentity(source.OriginalSourcePath));
         foreach (var row in source.Rows)
         {
             if (!Regex.IsMatch(row.Year, @"^\d+$")) throw new ArgumentException("Academic year must contain digits.");

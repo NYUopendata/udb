@@ -8,7 +8,8 @@
       "target": {
         "titleZh": "教4-1逐人明細",
         "legacyForm": "FrmSirdTeacherStatistics",
-        "table": "SIRD_TEACHER_STATISTICS"
+        "table": "SIRD_TEACHER_STATISTICS",
+        "dataSource": "TVEDB"
       },
       "output": {
         "fileNamePrefix": "teacher-tvedb",

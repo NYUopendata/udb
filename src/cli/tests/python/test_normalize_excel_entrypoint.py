@@ -101,3 +101,38 @@ def test_teacher_column_mapping_and_source_row_trace_are_emitted(tmp_path):
     assert report["sourceRowMapping"] == {"kind": "contiguous", "outputStartRow": 2, "sourceStartRow": 2, "count": 2}
     assert report["columnMappings"][0] == {"outputColumn": 1, "outputHeader": "A", "sourceColumn": 2, "sourceHeader": "A"}
     assert report["success"]
+
+
+@pytest.mark.parametrize("domain,data_source,tag", [("school", "HEDB", "高教-"), ("research", "TVEDB", "技專-"), ("teacher", "HEDB", "高教-")])
+def test_declared_data_source_tags_file_name_and_manifest(tmp_path, domain, data_source, tag):
+    """契約 shared.data_source_resolution：target.dataSource 使檔名以來源標記開頭並記入 manifest（schema 驗證通過）。"""
+    result, output = invoke(tmp_path, {
+        "schema": f"ipweb.{domain}.normalization-config.v1",
+        "mappings": [{"id": "example", "fileNamePattern": "input.xlsx$", "sheetName": "Data",
+                      "sourceHeaders": [["A"]], "headers": ["A"], "target": {"dataSource": data_source}}]})
+    assert result.returncode == 0, result.stderr
+    item = json.loads(result.stdout)["succeeded"][0]
+    assert Path(item["outputPath"]).name.startswith(tag)
+    manifest = json.loads(Path(item["manifestPath"]).read_text())
+    assert manifest["dataSource"] == data_source
+    schema = json.loads((Path(__file__).resolve().parents[2] / f"docs/contracts/schemas/{domain}-normalized-sheet-manifest.schema.json").read_text())
+    Draft202012Validator(schema).validate(manifest)
+
+
+def test_prefix_already_tagged_is_not_duplicated(tmp_path):
+    result, output = invoke(tmp_path, {
+        "schema": "ipweb.student.normalization-config.v1",
+        "mappings": [{"id": "example", "fileNamePattern": "input.xlsx$", "sheetName": "Data", "sourceHeaders": [["A"]], "headers": ["A"],
+                      "target": {"dataSource": "HEDB"}, "output": {"fileNamePrefix": "高教學生類"}}]})
+    assert result.returncode == 0, result.stderr
+    name = Path(json.loads(result.stdout)["succeeded"][0]["outputPath"]).name
+    assert name.startswith("高教學生類-") and not name.startswith("高教-高教")
+
+
+def test_no_data_source_keeps_file_name_and_manifest_unchanged(tmp_path):
+    result, output = invoke(tmp_path, {
+        "schema": "ipweb.school.normalization-config.v1",
+        "mappings": [{"id": "example", "fileNamePattern": "input.xlsx$", "sheetName": "Data", "sourceHeaders": [["A"]], "headers": ["A"]}]})
+    item = json.loads(result.stdout)["succeeded"][0]
+    assert not Path(item["outputPath"]).name.startswith(("高教-", "技專-"))
+    assert "dataSource" not in json.loads(Path(item["manifestPath"]).read_text())

@@ -115,7 +115,7 @@ public sealed class MoeTuitionAndMiscellaneousFeesExemptionTests : IDisposable
     [InlineData("會計處-教育部.xlsx", "ACCOUNTING")]
     [InlineData("教育部.xlsx", "")]
     public void Read_classifies_original_path_not_normalized_filename(string original, string expected)
-    { var q = Workbook(original); var source = new MoeTuitionAndMiscellaneousFeesExemptionReadSourceStage(new(q), new MoeTuitionAndMiscellaneousFeesExemptionSourceProfile("ministry")).Execute(q); Assert.Equal(expected, source.DataSource); Assert.Equal(2,source.Rows.Count); Assert.Equal("113", source.Rows[0].Cells[0].Value); }
+    { var q = Workbook(original); if (expected == "") { DataSourceAssert.Expect("", () => new MoeTuitionAndMiscellaneousFeesExemptionReadSourceStage(new(q), new MoeTuitionAndMiscellaneousFeesExemptionSourceProfile("ministry")).Execute(q).DataSource); return; } var source = new MoeTuitionAndMiscellaneousFeesExemptionReadSourceStage(new(q), new MoeTuitionAndMiscellaneousFeesExemptionSourceProfile("ministry")).Execute(q); Assert.Equal(expected, source.DataSource); Assert.Equal(2,source.Rows.Count); Assert.Equal("113", source.Rows[0].Cells[0].Value); }
     [Theory]
     [InlineData("hash")]
     [InlineData("path")]

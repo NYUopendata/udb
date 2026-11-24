@@ -8,7 +8,8 @@
       "target": {
         "titleZh": "本國學生出國進修、交流人數-以「系(所)」統計",
         "legacyForm": "FrmSirdContinuingEducationAndExchangeStudentStatistics.cs",
-        "table": "SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS"
+        "table": "SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS",
+        "dataSource": "TVEDB"
       },
       "output": {
         "fileNamePrefix": "技職司-學生類",

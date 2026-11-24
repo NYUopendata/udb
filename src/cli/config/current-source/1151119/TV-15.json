@@ -9,7 +9,8 @@
       "target": {
         "titleZh": "學18學校執行工讀及生活助學金情形-長格式",
         "legacyForm": "FrmMoePartTimeStudentAssistantImplementation.cs",
-        "table": "MOE_PART_TIME_STUDENT_ASSISTANT_IMPLEMENTATION"
+        "table": "MOE_PART_TIME_STUDENT_ASSISTANT_IMPLEMENTATION",
+        "dataSource": "TVEDB"
       },
       "output": {
         "fileNamePrefix": "學18-長格式",

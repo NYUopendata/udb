@@ -252,6 +252,7 @@ public sealed class CompulsoryCourseCreditsApplyBusinessRulesStage(AccountingSee
         var origin = "";
         foreach (var (token, code) in new[] { ("高教", "HEDB"), ("技專", "TVEDB"), ("統計處", "STAT") })
             if (source.OriginalPath.Contains(token, StringComparison.Ordinal)) origin = code;
+        origin = IPWeb.ReportImport.Cli.Infrastructure.Normalization.DataSourceResolver.Resolve(context.Request.FilePath, source.OriginalPath, origin);
         var rows = new List<CompulsoryCourseCreditsBusinessRow>();
         foreach (var row in source.Rows)
         {

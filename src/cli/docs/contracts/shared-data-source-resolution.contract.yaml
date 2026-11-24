@@ -1,0 +1,38 @@
+schema: ipweb.contract.v1
+id: shared.data_source_resolution
+kind: shared_component_contract
+display_key: shared_data_source_resolution
+metadata:
+  created_date: "2026-11-24"
+  version: "1.0.0"
+  status: draft-implementation
+  decision_ref: plan-work 匯入資料/11511/批次匯入/摩擦紀錄.md#72
+context:
+  problem: >-
+    多支 CLI 只依原件路徑是否含「高教／技專／統計處」判斷 DATA_SOURCE，找不到時留空字串且不報錯。
+    第二批高教原件放在「1120校庫第二次」，路徑無「高教」，批次 1058／1064／1076／1082 因此寫入空白來源。
+  user_direction: 由 Python 轉檔時即在標準化檔名加上「高教-／技專-」等來源標記（2026-11-24）；CLI 判斷不出來即拒絕。
+normalizer:
+  config: mapping target.dataSource（HEDB／TVEDB／STAT／ACCOUNTING／MOE）
+  output_file_name: 檔名以來源標記開頭（高教-／技專-／統計處-／會計處-／教育部-）；前綴本已以該標記開頭時不重複加
+  manifest: 新增 dataSource 欄位（target.dataSource 未設定時不寫）
+cli_resolver:
+  component: src/cli/src/IPWeb.ReportImport.Cli/Infrastructure/Normalization/DataSourceResolver.cs
+  inputs:
+    - normalized_file_path（同目錄同主檔名的 .manifest.json 視為其 manifest）
+    - original_path（manifest 記錄的原件路徑）
+    - legacy_result（各命令原有的路徑判斷結果，保留各自關鍵字與先後順序）
+  precedence:
+    - 1. manifest dataSource
+    - 2. 標準化檔名開頭的來源標記
+    - 3. 各命令原有路徑判斷；結果為空且原件路徑含「校庫」時視為 HEDB
+  rejects:
+    - DataSourceAmbiguous：manifest 與檔名標記不同，或兩者與路徑判斷結果不同
+    - DataSourceUnresolved：三者皆無結果（不再寫入空字串）
+  scope: 原本可能靜默留空的命令（研究、校務、統計、教職整合共 17 處）；學生類已在判斷不出時拒絕者維持原狀
+acceptance:
+  - manifest dataSource 優先於路徑
+  - 檔名標記可單獨決定來源
+  - 「校庫」路徑在原判斷為空時得 HEDB
+  - manifest／檔名／路徑互相矛盾時拒絕
+  - 三者皆無時拒絕，不回傳空字串

@@ -48,7 +48,7 @@ public sealed class MoeLectureInfoTests : IDisposable
     [InlineData("高教技專統計處", "STAT")]
     [InlineData("高教會計處", "ACCOUNTING")]
     [InlineData("教育部高教", "MOE")]
-    public void Source_path_last_match(string path, string expected) => Assert.Equal(expected, Assert.Single(Rules(Source(path: path)).Rows).DataSource);
+    public void Source_path_last_match(string path, string expected) => DataSourceAssert.Expect(expected, () => Assert.Single(Rules(Source(path: path)).Rows).DataSource);
     [Theory]
     [InlineData("-2147483648", int.MinValue)]
     [InlineData("2147483647", int.MaxValue)]

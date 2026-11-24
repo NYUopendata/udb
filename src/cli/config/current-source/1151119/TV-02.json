@@ -8,7 +8,8 @@
       "target": {
         "titleZh": "畢業授予學位之中英文名稱及人數表-以「系(所)」統計",
         "legacyForm": "FrmSirdCollegeGrandPeopleStatisticsAndDegreeInfo.cs",
-        "table": "SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO"
+        "table": "SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO",
+        "dataSource": "TVEDB"
       },
       "output": {
         "fileNamePrefix": "技職司-學生類",

@@ -244,6 +244,7 @@ public sealed class StatUniversityLibearyAvgFeeApplyBusinessRulesStage(Accountin
         )
             if (source.OriginalPath.Contains(token, StringComparison.Ordinal))
                 origin = value;
+        origin = IPWeb.ReportImport.Cli.Infrastructure.Normalization.DataSourceResolver.Resolve(context.Request.FilePath, source.OriginalPath, origin);
         var rows = new List<StatUniversityLibearyAvgFeeBusinessRow>();
         foreach (var row in source.Rows)
         {

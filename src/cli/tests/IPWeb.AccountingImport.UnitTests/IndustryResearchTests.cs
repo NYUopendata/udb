@@ -24,7 +24,7 @@ public sealed class IndustryResearchTests
     [InlineData("高教技專統計處.xlsx", "STAT")]
     [InlineData("高教技專.xlsx", "TVEDB")]
     public void Source_classification_preserves_legacy_last_matching_rule(string file, string expected)
-        => Assert.Equal(expected, Apply(Source(file: file)).DataSource);
+        => DataSourceAssert.Expect(expected, () => Apply(Source(file: file)).DataSource);
 
     [Theory]
     [InlineData("1.5", 2)]

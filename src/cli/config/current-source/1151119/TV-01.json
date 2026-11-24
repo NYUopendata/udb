@@ -8,7 +8,8 @@
       "target": {
         "titleZh": "畢業生數及其取得輔系、雙主修資格人數-以「系(所)」統計",
         "legacyForm": "FrmStatStudentStatistics.cs",
-        "table": "STAT_STUDENT_STATISTICS"
+        "table": "STAT_STUDENT_STATISTICS",
+        "dataSource": "TVEDB"
       },
       "output": {
         "fileNamePrefix": "學生類",

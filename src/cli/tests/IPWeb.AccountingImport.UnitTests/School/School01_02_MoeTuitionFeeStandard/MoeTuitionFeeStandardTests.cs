@@ -74,7 +74,7 @@ public sealed class MoeTuitionFeeStandardTests : IDisposable
     [InlineData("高教技專統計處.xlsx", "STAT")]
     [InlineData("/教育部/高教技專統計處.xlsx", "MOE")]
     [InlineData("none", "")]
-    public void Source_full_path_last_match(string path, string expected) => Assert.Equal(expected, Rules(Source(path: path)).DataSource);
+    public void Source_full_path_last_match(string path, string expected) => DataSourceAssert.Expect(expected, () => Rules(Source(path: path)).DataSource);
     [Theory]
     [InlineData("-1", -1)]
     [InlineData(" +114 ", 114)]

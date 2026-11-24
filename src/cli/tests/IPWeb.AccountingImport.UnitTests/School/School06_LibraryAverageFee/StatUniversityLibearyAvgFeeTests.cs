@@ -246,7 +246,7 @@ public sealed class StatUniversityLibearyAvgFeeTests : IDisposable
     [InlineData("高教技專", "TVEDB")]
     [InlineData("教育部高教技專統計處", "STAT")]
     [InlineData("教育部", "")]
-    public void Source_path_last_match(string path, string expected) => Assert.Equal(expected, Assert.Single(Rules(Source(path: path)).Rows).DataSource);
+    public void Source_path_last_match(string path, string expected) => DataSourceAssert.Expect(expected, () => Assert.Single(Rules(Source(path: path)).Rows).DataSource);
     [Fact]
     public void Empty_batch_rejected() => Assert.Throws<AccountingImportException>(() => new StatUniversityLibearyAvgFeeValidateStage(Context()).Execute(Source()with { Rows = [] }));
     [Fact]

@@ -25,7 +25,7 @@ public sealed class CompulsoryCourseCreditsTests : IDisposable
     [InlineData("高教技專統計處.xlsx", "STAT")]
     [InlineData("/教育部/高教.xlsx", "HEDB")]
     [InlineData("none", "")]
-    public void Source_order_without_MOE(string path, string expected) => Assert.Equal(expected, Rules(Source(path: path)).DataSource);
+    public void Source_order_without_MOE(string path, string expected) => DataSourceAssert.Expect(expected, () => Rules(Source(path: path)).DataSource);
     [Theory]
     [InlineData("12.50", "18.25", 12.50, 18.25)]
     [InlineData("1,234.5", "-2.125", 1234.5, -2.125)]

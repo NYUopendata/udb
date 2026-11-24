@@ -38,7 +38,12 @@ public sealed class ResearchAuthorizationBehaviorTests
  {var s=Source();var cells=s.Rows[0].Cells;if(variation=="unit")cells=cells.SetItem(3,new("單位乙"));if(variation=="year")cells=cells.SetItem(0,new("112"));s=s with {Rows=s.Rows.Add(new(3,cells))};var r=Success(new ResearchAuthorizationShapeTargetStage(Context()).Execute(Rules(s)));Assert.Equal(14,r.Rows.Length);Assert.Equal(variation=="unit"?"單位乙":"代表單位甲",r.Rows[7].RepresentativeUnit);Assert.Equal(variation=="year"?112:113,r.Rows[7].Year);}
  [Theory,Trait("BDD","B07")]
  [InlineData("高教","HEDB")][InlineData("技專","TVEDB")][InlineData("統計處","STAT")][InlineData("高教/技專/統計處","STAT")][InlineData("none","")]
- public void Source_token_is_last_matching_original_path(string path,string expected)=>Assert.Equal(expected,Rules(Source() with {OriginalPath=path}).DataSource);
+ public void Source_token_is_last_matching_original_path(string path,string expected)
+ {
+  // 2026-11-24 契約 shared.data_source_resolution：判斷不出來源時拒絕，不回傳空字串。
+  if(expected==""){var r=new ResearchAuthorizationApplyBusinessRulesStage(Context(),new()).Execute(new(Source() with {OriginalPath=path}));Assert.True(r.IsError);Assert.Contains(r.Errors,e=>(e.Code+" "+e.Description).Contains("DataSourceUnresolved",StringComparison.Ordinal)||e.Description.Contains("無法判斷資料來源",StringComparison.Ordinal));return;}
+  Assert.Equal(expected,Rules(Source() with {OriginalPath=path}).DataSource);
+ }
  [Fact,Trait("BDD","B12")]
  public void Missing_school_persists_dash_without_skipping()=>Assert.Equal("-",Assert.Single(Rules(Source() with {Universities=[]}).Rows).UniversityKey);
  [Theory,Trait("BDD","B14")]
