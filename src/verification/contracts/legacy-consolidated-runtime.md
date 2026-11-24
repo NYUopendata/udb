@@ -11,11 +11,11 @@
 
 現階段沿用LegacyConsolidatedSqlDatabase的嚴格guard：只接受127.0.0.1,14339、VerificationLegacyConsolidated、verification_migration及指定MachineName；拒絕整合登入、附掛檔案、failover與非核定目標。連線設定仍由環境注入，固定目標是隔離授權邊界，不能拿來連正式庫。錯誤模式、非正保留期限或不相容連線在options啟動驗證拒絕；schema升版由獨立工具執行，不在啟動時自動修改資料庫。
 
-目前接線：表冊GET／Close、Create、PATCH顯示順序、建立目錄、學校檢核GET、學校檢核回覆／撤回（見下節），以及學校核章總表GET（WI-06-0070；VerificationProgress 啟用時）。公開建構子的建立取號使用既有SEQ_RPT；隔離測試的自有sequence僅由internal建構子注入，不是對外設定或客戶端欄位。
+目前接線：表冊GET／Close、Create、PATCH顯示順序、建立目錄、學校檢核GET、學校檢核回覆／撤回（見下節），學校核章總表GET（WI-06-0070；VerificationProgress 啟用時），以及核章整組上傳（WI-06-0073；VerificationSignatures:Mode=IsolatedLocal 時）。公開建構子的建立取號使用既有SEQ_RPT；隔離測試的自有sequence僅由internal建構子注入，不是對外設定或客戶端欄位。
 
 ## 單一持久化路徑（2026-11-24 起）
 
-使用者要求不要雙入口。`VerificationPersistence:Mode` 只接受 `Unconfigured`（預設）與 `LegacyConsolidatedSql`；原型 `IsolatedSql` 入口已自API移除，設定此值會在啟動驗證拒絕。尚未遷移到舊表路徑的期程、清單、進度、總表下載文件、核章上傳、解鎖、催辦、批次等能力，在API上一律回不可用（fail closed），不會寫入任何資料。此清單是暫時未完成範圍，不能當作功能驗收完成。
+使用者要求不要雙入口。`VerificationPersistence:Mode` 只接受 `Unconfigured`（預設）與 `LegacyConsolidatedSql`；原型 `IsolatedSql` 入口已自API移除，設定此值會在啟動驗證拒絕。尚未遷移到舊表路徑的期程、清單、進度、總表下載文件、核章刪檔與歷史、解鎖、催辦、批次等能力，在API上一律回不可用（fail closed），不會寫入任何資料。此清單是暫時未完成範圍，不能當作功能驗收完成。
 
 原型 `verification` schema 的 Infrastructure 程式與其直接SQL測試暫時保留，僅作搬移時的行為參考，沒有任何API入口；每個能力搬到舊表路徑時，在同一輪刪除對應原型程式、表與測試。其他契約文件中描述 IsolatedSql 的段落屬原型歷史紀錄，以本節為準。正式IdentityServer、權限來源及外部服務設定另依原有容器設定，不因選擇持久化模式改為測試登入。
 
@@ -88,5 +88,29 @@ requestId 綁定：
 
 降級（先封存）：兩張表全部屬於此功能。降級時先撤銷產品權限，再改名為 `UDB_ARCHIVE_*`，資料一列不動；重新升版時改回原名、核對內容雜湊並恢復權限。依賴防護：signature-upload 仍套用時，不能先降級 result-response。
 
-本輪尚未接上 API：上傳服務還需要整組提交元件，下一輪完成後一起接。
+已於 WI-06-0073 與整組提交一起接上 API。
+
+## 核章整組提交（WI-06-0073）
+
+需先執行 `legacy-signature-submission-upgrade.py`。SIGNATURE_LOG 新增兩欄：
+
+- `SIGNATURE_ATTEMPT_KEY`：唯一。回應不確定時，以同一 attempt 重送就能找回原提交。
+- `SIGNATURE_AFTER_VERSION`：提交後學校核章列的版本，即回執的 ETag。
+
+提交時，在同一交易內依舊系統的上傳慣例寫入：
+
+- **SYS_B_FILE**：每個檔一列。
+  - `FILE_KEY` 由 `SEQ_RPT` 取號，`FILE_ID` 為「`{FILE_KEY}-SignatureFile`」，`DATA_KEY` 為 `AUDIT_SIGNATURE_KEY`。
+  - `FILE_PATH` 存檔案儲存區的 blob 鍵（`{附件ID}.blob`），附件 ID 因此可以對回檔案。
+  - `CONTENT_SHA256` 由伺服器計算。
+- **SIGNATURE**：`CURRENT_SUBMISSION_KEY` 指向新的一組，`HAVE_FILE=Y`，serial+1。並行以 ROW_VERSION、需求版本與前一組提交檢查。
+- **SIGNATURE_LOG**：寫入提交列（TRX_MODE=Update），記錄簽署的需求版本、總表雜湊、檔案數、操作者與 attempt。
+
+業務規則：
+
+- 截止前重傳不需解鎖，同一需求版本可以多次提交；目前指標指向最新一組，前一組保留。
+- 總表 ETag 或需求版本不符時回 400 SUMMARY_OUTDATED；有未完成表冊時回 400 CHECKS_INCOMPLETE。
+- 舊欄 FILE_NAME 是 `varchar(150)`。資料庫字碼頁無法原樣保存的檔名回 400，不改字。
+- 本期出現只有 HAVE_FILE 的核章時，視為資料異常（503）。
+- 修改已核章學校的檢核後，該組因需求版本落後而失效（見 WI-06-0069）。
 

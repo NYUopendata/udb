@@ -136,6 +136,7 @@ public sealed class SignatureUploadService(ResourceAuthorizer authorizer, ISigna
         SignatureSubmissionCommitStatus.PostUploadPolicyRequired => SignatureUploadOutcome.PostUploadPolicyRequired,
         SignatureSubmissionCommitStatus.FilesUnavailable => SignatureUploadOutcome.FilesUnavailable,
         SignatureSubmissionCommitStatus.FileIntegrityMismatch => SignatureUploadOutcome.FileIntegrityMismatch,
+        SignatureSubmissionCommitStatus.InvalidRequest => SignatureUploadOutcome.InvalidRequest,
         _ => SignatureUploadOutcome.DataUnavailable
     };
 }

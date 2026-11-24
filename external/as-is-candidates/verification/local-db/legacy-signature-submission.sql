@@ -1,0 +1,14 @@
+-- Additive local feature migration: link a committed signature group on SIGNATURE_LOG to the upload attempt that
+-- produced it (idempotent replay of an uncertain response) and record the school row version after the commit
+-- (receipt ETag). Existing log rows keep both NULL. No FK; the attempt key is unique when present.
+ALTER TABLE dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG ADD
+    SIGNATURE_ATTEMPT_KEY uniqueidentifier NULL,
+    SIGNATURE_AFTER_VERSION binary(8) NULL;
+GO
+ALTER TABLE dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG WITH CHECK ADD CONSTRAINT CK_QA_SIGNATURE_LOG_ATTEMPT CHECK (
+    (SIGNATURE_ATTEMPT_KEY IS NULL AND SIGNATURE_AFTER_VERSION IS NULL)
+    OR (SIGNATURE_ATTEMPT_KEY IS NOT NULL AND SIGNATURE_AFTER_VERSION IS NOT NULL AND SIGNATURE_SUBMISSION_KEY IS NOT NULL)
+);
+GO
+CREATE UNIQUE INDEX UK_QA_SIGNATURE_LOG_ATTEMPT
+    ON dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG(SIGNATURE_ATTEMPT_KEY) WHERE SIGNATURE_ATTEMPT_KEY IS NOT NULL;

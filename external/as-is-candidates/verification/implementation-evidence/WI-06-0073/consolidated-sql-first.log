@@ -1,0 +1,29 @@
+Test run for /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/bin/Debug/net10.0/IP.Verification.Sql.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:02.59]     IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Upload_with_outdated_summary_is_rejected_without_legacy_rows [FAIL]
+  Failed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Upload_with_outdated_summary_is_rejected_without_legacy_rows [284 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+            ↓ (pos 1)
+Expected: "SIGNATURE_SUMMARY_OUTDATED"
+Actual:   "SUMMARY_OUTDATED"
+            ↑ (pos 1)
+  Stack Trace:
+     at IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Upload_with_outdated_summary_is_rejected_without_legacy_rows() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.SignatureSubmission.cs:line 48
+   at IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Upload_with_outdated_summary_is_rejected_without_legacy_rows() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.SignatureSubmission.cs:line 49
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:07.58]     IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Upload_for_school_with_incomplete_checks_is_rejected [FAIL]
+  Failed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Upload_for_school_with_incomplete_checks_is_rejected [120 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "SIGNATURE_CHECKS_INCOMPLETE"
+Actual:   "CHECKS_INCOMPLETE"
+           ↑ (pos 0)
+  Stack Trace:
+     at IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Upload_for_school_with_incomplete_checks_is_rejected() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.SignatureSubmission.cs:line 94
+   at IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Upload_for_school_with_incomplete_checks_is_rejected() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.SignatureSubmission.cs:line 95
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     2, Passed:    91, Skipped:     0, Total:    93, Duration: 9 s - IP.Verification.Sql.Tests.dll (net10.0)
+Committed fixtures for this run cleaned; unrelated data untouched.

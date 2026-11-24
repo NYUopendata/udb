@@ -11,7 +11,9 @@ public enum SignatureSubmissionCommitStatus
 {
     Committed, Replayed, Denied, AccessUnavailable, NotFound, DataUnavailable, SummaryOutdated,
     ChecksIncomplete, SignatureNotApplicable, PeriodNotOpen, PeriodClosed, PostUploadPolicyRequired,
-    FilesUnavailable, FileIntegrityMismatch, ReadyToStore
+    FilesUnavailable, FileIntegrityMismatch, ReadyToStore,
+    // Valid API input the durable store cannot hold exactly (e.g. a legacy varchar file name); never altered.
+    InvalidRequest
 }
 public sealed record SignatureSubmissionCommitResult(SignatureSubmissionCommitStatus Status, SignatureSubmissionReceipt? Receipt = null,
     bool IsCurrent = false);

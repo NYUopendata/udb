@@ -10,6 +10,12 @@ LEGACY_RESULT_LOG = ("RPT_SEQ,AUDIT_RESULT_KEY,AUDIT_RESULT_SERIAL_KEY,QA_OPENDA
                      "TRX_MODE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY,LOCAL_HOST_IP,LOCAL_HOST_NAME,UNIVERSITY_KEY")
 
 
+SIGNATURE_LOG_LEGACY = ("RPT_SEQ,AUDIT_SIGNATURE_KEY,AUDIT_SIGNATURE_SERIAL_KEY,PERIOD_KEY,UNIVERSITY_KEY,HAVE_FILE,COMMENT,ACTIVE,"
+                        "TRX_MODE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY,LOCAL_HOST_IP,LOCAL_HOST_NAME,SECTION,"
+                        "SIGNATURE_SUBMISSION_KEY,REQUIREMENT_REVISION,SUMMARY_SHA256,EXPECTED_FILE_COUNT,SUBMITTED_AT_UTC,"
+                        "ACTOR_ISSUER,ACTOR_SUBJECT")
+
+
 def _json(cursor, sql, params):
     cursor.execute("SELECT (" + sql + " FOR JSON PATH,INCLUDE_NULL_VALUES)", params)
     return cursor.fetchone()[0] or "[]"
@@ -29,6 +35,10 @@ def snapshot(cursor, cases, legacy_only=False, attempts=True):
         "attempt": _json(cursor, f"SELECT * FROM dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE_ATTEMPT WHERE PERIOD_KEY IN ({marks}) ORDER BY RPT_SEQ", periods),
         "attempt_log": _json(cursor, f"SELECT l.* FROM dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE_ATTEMPT_LOG l JOIN dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE_ATTEMPT a ON a.ATTEMPT_KEY=l.ATTEMPT_KEY WHERE a.PERIOD_KEY IN ({marks}) ORDER BY l.RPT_SEQ", periods),
     }
+    # The signature-submission feature only adds two SIGNATURE_LOG columns; legacy comparisons exclude them.
+    signature_log = SIGNATURE_LOG_LEGACY if legacy_only else "*"
+    extra["signature_log"] = _json(cursor, f"SELECT {signature_log} FROM dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG WHERE PERIOD_KEY IN ({marks}) ORDER BY RPT_SEQ", periods)
+    extra["files"] = _json(cursor, f"SELECT * FROM dbo.SYS_B_FILE WHERE DATA_KEY IN ({marks}) ORDER BY RPT_SEQ", forms)
     return {**extra,
         "result": _json(cursor, f"SELECT * FROM dbo.QA_OPENDATA_STAT_AUDIT_RESULT WHERE QA_OPENDATA_STAT_KEY IN ({marks}) ORDER BY RPT_SEQ", forms),
         "result_log": _json(cursor, f"SELECT {log_columns} FROM dbo.QA_OPENDATA_STAT_AUDIT_RESULT_LOG WHERE QA_OPENDATA_STAT_KEY IN ({marks}) ORDER BY RPT_SEQ", forms),
@@ -41,6 +51,8 @@ def rehearse(database, cases):
     downgrade = importlib.import_module("legacy-result-response-downgrade")
     upgrade = importlib.import_module("legacy-result-response-upgrade")
     upload_down = importlib.import_module("legacy-signature-upload-downgrade")
+    submission_down = importlib.import_module("legacy-signature-submission-downgrade")
+    submission_up = importlib.import_module("legacy-signature-submission-upgrade")
     upload_up = importlib.import_module("legacy-signature-upload-upgrade")
     forms, marks = _scope(cases)
     with database.connect() as c:
@@ -55,7 +67,8 @@ def rehearse(database, cases):
         attempts = cur.fetchone()[0]
     if owned == 0 or withdrawn == 0 or attempts == 0:
         raise RuntimeError("Rehearsal needs API-written responses, withdrawals and upload attempts")
-    # Dependent feature first: signature-upload is built on result-response.
+    # Dependent features first: submission -> upload -> result-response.
+    submission_downgrade = submission_down.downgrade()
     upload_downgrade = upload_down.downgrade()
     down = downgrade.downgrade()
     with database.connect() as c:
@@ -81,6 +94,7 @@ def rehearse(database, cases):
     }
     up = upgrade.apply()
     upload_upgrade = upload_up.apply()
+    submission_upgrade = submission_up.apply()
     with database.connect() as c:
         after = snapshot(c.cursor(), cases)
         cur = c.cursor()
@@ -89,7 +103,7 @@ def rehearse(database, cases):
     checks["all_rows_identical_after_restore"] = after == before
     checks["archive_removed_after_verified_restore"] = archive_left is None
     result = {"status": "PASS" if all(checks.values()) else "FAIL", "owned_rows": owned, "withdrawn_rows": withdrawn,
-              "attempts": attempts, "downgrade": [upload_downgrade, down], "upgrade": [up, upload_upgrade], "checks": checks}
+              "attempts": attempts, "downgrade": [submission_downgrade, upload_downgrade, down], "upgrade": [up, upload_upgrade, submission_upgrade], "checks": checks}
     if result["status"] != "PASS":
         raise RuntimeError("Downgrade rehearsal failed: " + json.dumps(checks))
     return result

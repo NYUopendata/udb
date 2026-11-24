@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "owned_rows": 13,
+  "withdrawn_rows": 1,
+  "attempts": 19,
+  "downgrade": [
+    {
+      "status": "DOWNGRADED",
+      "feature": "signature-submission-1",
+      "archived_rows": 5,
+      "archive_sha256": "460e85f2a3ca1cfe992c2c9ff4d884a00ca363bdb970a14a96eb67fd1b00b29b",
+      "live_database": "NOT_ACCESSED"
+    },
+    {
+      "status": "DOWNGRADED",
+      "feature": "signature-upload-1",
+      "archived_attempts": 19,
+      "archive_sha256": "a40ba4cf72105487111fedfb70b1e97c315d5f6a0238bd259d378ea5d7a1014d",
+      "live_database": "NOT_ACCESSED"
+    },
+    {
+      "status": "DOWNGRADED",
+      "feature": "result-response-1",
+      "archived_rows": 13,
+      "archive_sha256": "11d7f115e458f108713000547be3e3d31144f9442ef66bdf44b40a73171ceab0",
+      "live_database": "NOT_ACCESSED"
+    }
+  ],
+  "upgrade": [
+    {
+      "status": "APPLIED",
+      "feature": "result-response-1",
+      "restored_rows": 13,
+      "archive_sha256": "11d7f115e458f108713000547be3e3d31144f9442ef66bdf44b40a73171ceab0",
+      "live_database": "NOT_ACCESSED"
+    },
+    {
+      "status": "APPLIED",
+      "feature": "signature-upload-1",
+      "restored_attempts": 19,
+      "archive_sha256": "a40ba4cf72105487111fedfb70b1e97c315d5f6a0238bd259d378ea5d7a1014d",
+      "live_database": "NOT_ACCESSED"
+    },
+    {
+      "status": "APPLIED",
+      "feature": "signature-submission-1",
+      "restored_rows": 5,
+      "archive_sha256": "460e85f2a3ca1cfe992c2c9ff4d884a00ca363bdb970a14a96eb67fd1b00b29b",
+      "live_database": "NOT_ACCESSED"
+    }
+  ],
+  "checks": {
+    "attempt_tables_archived_not_live": true,
+    "legacy_columns_unchanged_by_downgrade": true,
+    "feature_columns_removed": true,
+    "pre_feature_unique_key_restored": true,
+    "withdrawal_events_moved_to_archive": true,
+    "all_rows_identical_after_restore": true,
+    "archive_removed_after_verified_restore": true
+  }
+}

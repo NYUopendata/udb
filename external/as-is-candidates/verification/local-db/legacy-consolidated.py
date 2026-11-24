@@ -84,6 +84,9 @@ def verify_cursor(cursor,digest):
     upload_hash=property_value(cursor,MARKER+'.signature-upload')
     if upload_hash is not None and upload_hash != hashlib.sha256(Path(__file__).with_name('legacy-signature-upload.sql').read_bytes()).hexdigest():
         raise RuntimeError('Signature upload migration input drift')
+    submission_hash=property_value(cursor,MARKER+'.signature-submission')
+    if submission_hash is not None and submission_hash != hashlib.sha256(Path(__file__).with_name('legacy-signature-submission.sql').read_bytes()).hexdigest():
+        raise RuntimeError('Signature submission migration input drift')
     actual=fingerprint(cursor)
     if property_value(cursor,MARKER+'.schema') != actual:
         raise RuntimeError('Schema drift; refusing automatic repair')

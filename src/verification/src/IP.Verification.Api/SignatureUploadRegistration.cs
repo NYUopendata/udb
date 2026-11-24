@@ -16,8 +16,20 @@ internal static class SignatureUploadRegistration
 {
     public static IServiceCollection AddSignatureUploads(this IServiceCollection services)
     {
-        // Signature upload, deletion and history are not yet migrated to the legacy persistence path.
-        services.AddScoped<SignatureUploadRuntime>(_ => new(null, TimeSpan.Zero));
+        services.AddScoped<SignatureUploadRuntime>(provider =>
+        {
+            var storage = provider.GetRequiredService<IOptions<SignatureEvidenceOptions>>().Value;
+            var sql = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
+            if (storage.Mode == "Unconfigured" || !sql.IsLegacy) return new(null, TimeSpan.Zero);
+            var database = sql.Database();
+            var authorizer = provider.GetRequiredService<ResourceAuthorizer>();
+            var files = provider.GetRequiredService<ISignatureFileStore>();
+            var timeout = TimeSpan.FromSeconds(storage.DependencyTimeoutSeconds);
+            return new(new(authorizer, new LegacyConsolidatedSignatureUploadRequestJournal(database, sql.Retention),
+                new(authorizer, new LegacyConsolidatedSignatureUploadJournal(database), files, timeout),
+                new LegacyConsolidatedSignatureSubmissionRepository(database, authorizer, files, timeout)), timeout);
+        });
+        // Signature attachment deletion and history are not yet migrated to the legacy persistence path.
         services.TryAddScoped<ISignatureFileContentDeleter>(provider =>
             provider.GetRequiredService<ISignatureFileStore>() as ISignatureFileContentDeleter
             ?? new UnconfiguredSignatureFileContentDeleter());
