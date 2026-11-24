@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using IPWeb.ReportImport.Cli.Accounting;
 using IPWeb.ReportImport.Cli.Configuration;
+using IPWeb.ReportImport.Cli.Infrastructure.Batch;
 using IPWeb.ReportImport.Cli.Infrastructure.Database;
 using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 using IPWeb.ReportImport.Cli.Queries;
@@ -86,7 +87,8 @@ public static class StatStudentStatisticsCommand
             OutputFormat: "json",
             Target: target,
             OutputPath: values.GetValueOrDefault("--output"),
-            DataSource: dataSource);
+            DataSource: dataSource,
+            SourceManifestPath: values.GetValueOrDefault("--manifest"));
 
         if (!TryCreateReferenceResolvers(
                 values.GetValueOrDefault("--university-lookup", "legacy"),
@@ -172,7 +174,7 @@ public static class StatStudentStatisticsCommand
 
         persistence = new SqlStatStudentStatisticsPersistence(
             new SqlAccountingDbContextFactory(connectionString),
-            new DapperSysSequenceService());
+            new DapperSysSequenceService(), null, new SqlReportBatchService(ReportBatchCatalog.LoadDefault()));
         issue = default!;
         return true;
     }

@@ -520,3 +520,12 @@ role_review_20261002:
   formal_reference_acceptance: NOT_RUN
   total_hour: nonnegative_number_round_2_away_from_zero_then_decimal_10_2_capacity
   lookup_failures: preserve_shared_resolver_structured_issues_in_situation_result
+report_batch:
+  status: batch_rollout_2026-11-23
+  design_ref: plan-work 批次匯入/19_學10、20_學10-2
+  activation: IReportBatchService_HasBatchColumn_on_master_table
+  child: child_tables_carry_same_BATCH_ID_UK_includes_BATCH_ID_D10_master_id_not_unique_across_batches
+  child_missing_column: fail_BatchChildColumnMissing_no_legacy_fallback
+  period: master_year_year_batch_SEMESTER_null
+  source_trace: --manifest_required_when_migrated
+  active: unchanged_N_publish_out_of_scope

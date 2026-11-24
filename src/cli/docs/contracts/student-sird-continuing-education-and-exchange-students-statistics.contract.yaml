@@ -473,3 +473,12 @@ role_amendment:
   persistence: checked_original_max_offset_before_bulk_with_original_sequence_and_transaction
   schema: current_slice_ddl_model_datatable_unchanged
   target_names: all_current_name_values_unchanged_no_nfkc
+report_batch:
+  status: batch_rollout_2026-11-23
+  design_ref: plan-work 批次匯入/05_學8
+  activation: IReportBatchService_HasBatchColumn_true_else_legacy_write_unchanged
+  period: RPT_MST_KEY_via_SYS_RPT_MST_same_year_two_semesters_one_batch_D8
+  reports: [SirdContinuingEducationAndExchangeStudent_00001454D3E7, SirdContinuingEducationAndExchangeStudent108_0000160E232B]
+  unreported_view: OPENDATA_S_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW_no_site_class_no_MAT
+  source_trace: --manifest_required_when_migrated
+  active: unchanged_N_publish_out_of_scope

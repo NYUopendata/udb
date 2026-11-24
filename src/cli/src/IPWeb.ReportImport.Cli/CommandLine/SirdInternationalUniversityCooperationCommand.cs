@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using IPWeb.ReportImport.Cli.Accounting;
 using IPWeb.ReportImport.Cli.Configuration;
+using IPWeb.ReportImport.Cli.Infrastructure.Batch;
 using IPWeb.ReportImport.Cli.Infrastructure.Database;
 using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 using IPWeb.ReportImport.Cli.Queries;
@@ -78,7 +79,8 @@ public static class SirdInternationalUniversityCooperationCommand
             DryRun: target == SirdInternationalUniversityCooperationPersistenceTarget.Json,
             OutputFormat: "json",
             Target: target,
-            OutputPath: values.GetValueOrDefault("--output"));
+            OutputPath: values.GetValueOrDefault("--output"),
+            SourceManifestPath: values.GetValueOrDefault("--manifest"));
 
         if (!TryCreateUniversityResolver(
                 values.GetValueOrDefault("--university-lookup", "legacy"),
@@ -164,7 +166,7 @@ public static class SirdInternationalUniversityCooperationCommand
 
         persistence = new SqlSirdInternationalUniversityCooperationPersistence(
             new SqlAccountingDbContextFactory(connectionString),
-            new DapperSysSequenceService());
+            new DapperSysSequenceService(), null, new SqlReportBatchService(ReportBatchCatalog.LoadDefault()));
         issue = default!;
         return true;
     }

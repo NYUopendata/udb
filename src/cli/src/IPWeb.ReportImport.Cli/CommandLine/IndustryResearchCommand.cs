@@ -1,5 +1,6 @@
 using System.Text.Json;
 using IPWeb.ReportImport.Cli.Configuration;
+using IPWeb.ReportImport.Cli.Infrastructure.Batch;
 using IPWeb.ReportImport.Cli.Infrastructure.Database;
 using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 using IPWeb.ReportImport.Cli.Queries;
@@ -43,7 +44,7 @@ public static class IndustryResearchCommand
         if(string.IsNullOrWhiteSpace(connection)) return Fail("UniversityLookupUnavailable","Opendata connection is required for readonly lookup.");
         var query=new DapperUniversityQueryService(new SqlConnectionFactory(connection));
         IIndustryResearchPersistence persistence=target==ReportPersistenceTarget.Json?new JsonIndustryResearchPersistence():
-            new SqlIndustryResearchPersistence(new SqlAccountingDbContextFactory(connection),new DapperSysSequenceService());
+            new SqlIndustryResearchPersistence(new SqlAccountingDbContextFactory(connection),new DapperSysSequenceService(), new SqlReportBatchService(ReportBatchCatalog.LoadDefault()));
         var request=new ImportRequest(file,values.GetValueOrDefault("--sheet"),target==ReportPersistenceTarget.Json,"json",values.GetValueOrDefault("--manifest"),target,values.GetValueOrDefault("--output"));
         var outcome=new IndustryResearchImporter(query,persistence).Import(request);
         output.WriteLine(JsonSerializer.Serialize(outcome,new JsonSerializerOptions(JsonSerializerDefaults.Web)));

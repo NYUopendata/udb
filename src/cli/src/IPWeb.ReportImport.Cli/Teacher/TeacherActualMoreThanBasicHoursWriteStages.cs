@@ -187,7 +187,9 @@ public sealed record TeacherActualMoreThanBasicHoursCommitResult(int ExitCode,
 public sealed class SqlTeacherActualMoreThanBasicHoursPersistence(
     IAccountingDbContextFactory factory,
     ITeacherActualMoreThanBasicHoursTableGateway table,
-    Func<DateTime>? clock = null)
+    Func<DateTime>? clock = null,
+    IPWeb.ReportImport.Cli.Infrastructure.Batch.IReportBatchService? batch = null,
+    string? sourceManifestPath = null)
 {
     private readonly Func<DateTime> _clock = clock ?? (() => DateTime.Now);
 
@@ -199,7 +201,12 @@ public sealed class SqlTeacherActualMoreThanBasicHoursPersistence(
         var referenceIssues = table.ValidateReferences(context, groups);
         if (referenceIssues.Count > 0)
             throw TeacherActualMoreThanBasicHoursValidationError.Create(referenceIssues);
-        var existing = table.ReadExisting(context, groups.SelectMany(x => x.Targets).ToArray());
+        // 表冊批次：已遷移時每批為完整快照，不與既有資料比對（D1）。
+        var batchTargets = groups.SelectMany(x => x.Targets).ToArray();
+        var batchStart = IPWeb.ReportImport.Cli.Infrastructure.Batch.ReportBatchScope.Prepare(batch, context, "sird_regular_teacher_teaching_hours_greater_then_rules", batchTargets.Length,
+            batchTargets.Select(x => x.PeriodKey).Distinct(StringComparer.Ordinal).Select(k => batch!.ResolveReportPeriod(context, k)),
+            batchTargets.Select(x => x.DataSource), sourceManifestPath, allowCrossYear: true);
+        var existing = batchStart is not null ? [] : table.ReadExisting(context, groups.SelectMany(x => x.Targets).ToArray());
         var planned = new List<TeacherActualMoreThanBasicHoursProcessGroup>(groups.Count);
         var issues = new List<TeacherActualMoreThanBasicHoursIssue>();
         foreach (var group in groups)
@@ -229,7 +236,15 @@ public sealed class SqlTeacherActualMoreThanBasicHoursPersistence(
         if (issues.Count > 0) throw TeacherActualMoreThanBasicHoursValidationError.Create(issues);
         var inserts = planned.Where(x => x.Status == "inserted").SelectMany(x => x.Targets).ToArray();
         if (inserts.Length > 0)
-            table.Insert(context, inserts, _clock().ToString("yyyy/MM/dd HH:mm:ss", CultureInfo.InvariantCulture));
+        {
+            var batchTrxDate = _clock().ToString("yyyy/MM/dd HH:mm:ss", CultureInfo.InvariantCulture);
+            table.Insert(context, inserts, batchTrxDate);
+            var batchHandle = IPWeb.ReportImport.Cli.Infrastructure.Batch.ReportBatchScope.BeginAndStampByFilter(batch, context, batchStart, "sird_regular_teacher_teaching_hours_greater_then_rules",
+                "period_key IN @Periods AND data_source IN @Sources AND trx_date = @TrxDate",
+                new { Periods = inserts.Select(x => x.PeriodKey).Distinct().ToArray(), Sources = inserts.Select(x => x.DataSource).Distinct().ToArray(), TrxDate = batchTrxDate },
+                inserts.Length);
+            IPWeb.ReportImport.Cli.Infrastructure.Batch.ReportBatchScope.Complete(batch, context, batchHandle, inserts.Length);
+        }
         context.Commit();
         return new(0, "committed", planned.Select(x => x.Status == "inserted"
             ? x with { Status = "written", Reason = "已新增 ACTIVE=N" } : x).ToArray(), inserts.Length);

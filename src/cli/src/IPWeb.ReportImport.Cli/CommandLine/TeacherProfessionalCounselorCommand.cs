@@ -59,7 +59,7 @@ public static class TeacherProfessionalCounselorCommand
             if (sql)
             {
                 state = "writing";
-                new TeacherProfessionalCounselorPersistence(new SqlAccountingDbContextFactory(connection), new DapperSysSequenceService()).Commit(rows);
+                new TeacherProfessionalCounselorPersistence(new SqlAccountingDbContextFactory(connection), new DapperSysSequenceService(), new IPWeb.ReportImport.Cli.Infrastructure.Batch.SqlReportBatchService(IPWeb.ReportImport.Cli.Infrastructure.Batch.ReportBatchCatalog.LoadDefault()), options["--manifest"]).Commit(rows);
                 state = "committed";
             }
             else

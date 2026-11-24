@@ -1,4 +1,5 @@
 using System.Data;
+using IPWeb.ReportImport.Cli.Infrastructure.Batch;
 using IPWeb.ReportImport.Cli.Infrastructure.Database;
 using IPWeb.AccountingImport.Contracts.Student;
 
@@ -6,7 +7,8 @@ namespace IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 
 public sealed class SqlStudentInternshipInstitutionPersistence(
     IAccountingDbContextFactory contextFactory,
-    Func<DateTime>? clock = null) : IStudentInternshipInstitutionPersistence
+    Func<DateTime>? clock = null,
+    IReportBatchService? batch = null) : IStudentInternshipInstitutionPersistence
 {
     private readonly Func<DateTime> _clock = clock ?? (() => DateTime.Now);
 
@@ -15,6 +17,11 @@ public sealed class SqlStudentInternshipInstitutionPersistence(
         StudentInternshipInstitutionImportRequest request)
     {
         using var context = contextFactory.Create();
+        // 表冊批次：主表與子表都蓋同一批號（D10：主表 id 為固定字串，跨批相同，子表不能只靠 id 承接）。
+        var batchStart = ReportBatchScope.Prepare(batch, context, writePlan.PrimaryTableName, writePlan.InstitutionRows.Count,
+            writePlan.InstitutionRows.Select(r => (int.Parse(r.Year, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture), (int?)null)),
+            writePlan.InstitutionRows.Select(r => r.DataSource), request.SourceManifestPath);
+        ReportBatchScope.RequireChildBatchColumns(batch, context, batchStart, writePlan.DetailTableName);
         var trxDate = _clock().ToString("yyyy/MM/dd HH:mm:ss");
         var institutionRptSeqOffset = ReadNextRptSeq(context, writePlan.PrimaryTableName);
         var equityRptSeqOffset = ReadNextRptSeq(context, writePlan.DetailTableName);
@@ -49,8 +56,11 @@ public sealed class SqlStudentInternshipInstitutionPersistence(
         var institutionRowsTable = StudentInternshipInstitutionDataTables.CreateInstitution(institutionRows);
         var equityRowsTable = StudentInternshipInstitutionDataTables.CreateEquity(equityRows);
 
+        var batchHandle = ReportBatchScope.Begin(batch, context, batchStart, institutionRowsTable);
+        ReportBatchScope.StampChild(batchHandle, equityRowsTable);
         context.BulkInsert(institutionRowsTable);
         context.BulkInsert(equityRowsTable);
+        ReportBatchScope.Complete(batch, context, batchHandle, writePlan.InstitutionRows.Count);
         context.Commit();
 
         var preparedRowCount = writePlan.InstitutionRows.Count + writePlan.EquityRows.Count;

@@ -464,3 +464,14 @@ role_amendment:
   acceptance: current_pinned_dual_source_whole_plan_all_schema_and_DB_fields_two_runs_actual_Bulk_rollback
   real_reference_acceptance: NOT_RUN_authorized_source_derived_fixtures
   source_compatibility: existing_STAT_fullpath_token_remains_valid
+report_batch:
+  status: batch_rollout_2026-11-23_third_table_isolated_first
+  design_ref: plan-work 115年第二批批次試做 A2 批次導入契約；批次匯入/03_學19
+  activation: IReportBatchService_HasBatchColumn_true_else_legacy_write_unchanged
+  period: single_RPT_MST_KEY_resolved_via_SYS_RPT_MST_to_YEAR_and_SEMESTER
+  scope: single_period_and_single_DATA_SOURCE_else_BatchScopeMixed_before_SEQ_RPT_allocation
+  source_trace: --manifest_required_when_migrated
+  reports: [SirdUniversityParticipation_000014D305F7]
+  excluded_report: SirdParticipation_00001454F318_view_reads_nonexistent_database_HEIP
+  allocation: one_NEXT_VALUE_FOR_dbo.SEQ_REPORT_BATCH_ID_per_import
+  active: unchanged_N_publish_out_of_scope

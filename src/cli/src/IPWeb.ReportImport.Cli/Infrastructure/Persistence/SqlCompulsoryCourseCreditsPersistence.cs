@@ -1,11 +1,12 @@
 using Dapper;
 using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Infrastructure.Batch;
 using IPWeb.ReportImport.Cli.Infrastructure.Database;
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.School;
 
 namespace IPWeb.ReportImport.Cli.Infrastructure.Persistence;
-public sealed class SqlCompulsoryCourseCreditsPersistence(IAccountingDbContextFactory contextFactory, ISysSequenceService sequence) : ICompulsoryCourseCreditsPersistence
+public sealed class SqlCompulsoryCourseCreditsPersistence(IAccountingDbContextFactory contextFactory, ISysSequenceService sequence, IReportBatchService? batch = null) : ICompulsoryCourseCreditsPersistence
 {
     public CompulsoryCourseCreditsPersistenceResult Commit(CompulsoryCourseCreditsWritePlan plan, ImportRequest request)
     {
@@ -19,6 +20,15 @@ public sealed class SqlCompulsoryCourseCreditsPersistence(IAccountingDbContextFa
    FROM sys.columns c JOIN sys.types t ON c.user_type_id=t.user_type_id
    WHERE c.object_id=OBJECT_ID(@TableName) ORDER BY c.column_id
    """, new { TableName = schema.TableName }, context.Transaction).ToArray();
+        // 表冊批次：最後一欄必須正好是 BATCH_ID bigint NULL（非 identity、非 PK）；尚未遷移的表維持原行為。
+        var hasBatchColumn = columns.Length > 0 && columns[^1].Name == "BATCH_ID";
+        if (hasBatchColumn)
+        {
+            var b = columns[^1];
+            if (b.Type != "bigint" || !b.Nullable || b.Identity)
+                throw Failure("TargetSchemaMismatch", "批次欄須為最後一欄 BATCH_ID bigint NULL。");
+            columns = columns[..^1];
+        }
         if (columns.Length != schema.Columns.Count)
             throw Failure("TargetSchemaMismatch", "校2目標必須符合18欄ERD、NVARCHAR/numeric(10,2)及DB-owned identity。");
         for (int i = 0; i < columns.Length; i++)
@@ -38,11 +48,20 @@ public sealed class SqlCompulsoryCourseCreditsPersistence(IAccountingDbContextFa
             throw Failure("InvalidSequence", "SEQ_RPT must be nonnegative.");
         if (plan.Rows.Count > int.MaxValue - current.Value)
             throw Failure("SequenceExhausted", "SEQ_RPT cannot allocate this batch within Int32.");
+        ReportBatchStart? batchStart = null;
+        if (hasBatchColumn)
+        {
+            if (batch is null) throw Failure("BatchServiceRequired", "目標表已有BATCH_ID，必須由批次服務配號。");
+            batchStart = ReportBatchScope.Prepare(batch, context, "SIRD_COMPULSORY_COURSE_CREDITS", plan.Rows.Count,
+                plan.Rows.Select(r => r.ReportMasterKey).Distinct(StringComparer.Ordinal).Select(k => batch.ResolveReportPeriod(context, k)), plan.Rows.Select(r => r.DataSource), request.SourceManifestPath);
+        }
         var keys = sequence.GetsysKey(context, "SEQ_RPT", plan.Rows.Count);
         if (keys.Length != plan.Rows.Count)
             throw Failure("SequenceAllocationMismatch", "Sequence allocation count mismatch.");
         using var table = CompulsoryCourseCreditsDataTable.Create(plan.Rows.Select((row, i) => CompulsoryCourseCreditsDataModel.FromPlan(row, keys[i])));
+        var batchHandle = ReportBatchScope.Begin(batch, context, batchStart, table);
         context.BulkInsert(table);
+        ReportBatchScope.Complete(batch, context, batchHandle, plan.Rows.Count);
         context.Commit();
         return new("mssql", plan.Rows.Count, plan.Rows.Count, null, true);
     }

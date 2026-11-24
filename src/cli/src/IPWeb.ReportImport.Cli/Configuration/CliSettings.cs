@@ -95,6 +95,10 @@ public sealed class CliSettings
         return directValue;
     }
 
+    /// <summary>讀取 AppSettings 一般設定值（例如 ReportDisplayDatabase）；未設定回傳 null。</summary>
+    public string? GetAppSetting(string name)
+        => _appSettings.TryGetValue(name, out var value) && !string.IsNullOrWhiteSpace(value) ? value.Trim() : null;
+
     public bool IsTargetAllowed(ReportPersistenceTarget target)
         => IsTargetAllowed(target.ToString());
 

@@ -45,3 +45,11 @@ acceptance:
   - 相同資料重跑不新增、不配號，異值衝突不覆寫
   - SQL約束及跨資料庫配號回滾
   - 獨立直接讀原始XLS/XLSX，比對逐校資料表與公開View，不只比總數
+report_batch:
+  status: batch_rollout_2026-11-23
+  design_ref: plan-work 批次匯入/26_職3-1
+  activation: IReportBatchService_HasBatchColumn_true_skips_existing_compare_D1
+  stamp: after_bulk_insert_UPDATE_BATCH_ID_by_PROFESSIONAL_COUNSELOR_KEY_same_transaction
+  period: RPT_MST_KEY_via_SYS_RPT_MST
+  source_trace: --manifest
+  active: unchanged_N_publish_out_of_scope

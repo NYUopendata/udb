@@ -1,10 +1,11 @@
 using Dapper;
 using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Infrastructure.Batch;
 using IPWeb.ReportImport.Cli.Infrastructure.Database;
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.Research;
 namespace IPWeb.ReportImport.Cli.Infrastructure.Persistence;
-public sealed class SqlResearchAuthorizationPersistence(IAccountingDbContextFactory contextFactory, ISysSequenceService sequence) : IResearchAuthorizationPersistence
+public sealed class SqlResearchAuthorizationPersistence(IAccountingDbContextFactory contextFactory, ISysSequenceService sequence, IReportBatchService? batch = null) : IResearchAuthorizationPersistence
 {
  public ResearchAuthorizationPersistenceResult Commit(ResearchAuthorizationWritePlan plan,ImportRequest request)
  {
@@ -15,7 +16,7 @@ public sealed class SqlResearchAuthorizationPersistence(IAccountingDbContextFact
    SELECT c.name,t.name,c.max_length,c.precision,c.scale,c.is_nullable,c.is_identity,
           COALESCE(CONVERT(int,COLLATIONPROPERTY(c.collation_name,'CodePage')),0)
    FROM sys.columns c JOIN sys.types t ON c.user_type_id=t.user_type_id
-   WHERE c.object_id=OBJECT_ID(@TableName) ORDER BY c.column_id
+   WHERE c.object_id=OBJECT_ID(@TableName) AND NOT (c.name='BATCH_ID' AND t.name='bigint' AND c.is_nullable=1 AND c.is_identity=0) ORDER BY c.column_id
    """,new{TableName=schema.TableName},context.Transaction).ToArray();
   if(columns.Length!=schema.Columns.Count)throw Failure("TargetSchemaMismatch","研3目標必須符合15欄ERD、CP950及DB-owned identity。");
   for(int i=0;i<columns.Length;i++)
@@ -29,10 +30,15 @@ public sealed class SqlResearchAuthorizationPersistence(IAccountingDbContextFact
   if(current is null)throw Failure("SequenceMissing","SEQ_RPT is required.");
   if(current.Value<0)throw Failure("InvalidSequence","SEQ_RPT must be nonnegative.");
   if(plan.Rows.Length>int.MaxValue-current.Value)throw Failure("SequenceExhausted","SEQ_RPT cannot allocate this batch within Int32.");
+  // 表冊批次：已遷移時，配號前確認單一學年（年度型）與單一來源。
+  var batchStart=ReportBatchScope.Prepare(batch,context,"SIRD_RESEARCH_AUTHORIZATION_STATISTICS",plan.Rows.Length,plan.Rows.Select(r=>(r.YEAR,(int?)null)),plan.Rows.Select(r=>r.DATA_SOURCE),request.SourceManifestPath);
   var keys=sequence.GetsysKey(context,"SEQ_RPT",plan.Rows.Length);
   if(keys.Length!=plan.Rows.Length)throw Failure("SequenceAllocationMismatch","Sequence allocation count mismatch.");
   using var table=ResearchAuthorizationDataTable.Create(plan.Rows.Select((row,i)=>row with{RESEARCH_AUTH_KEY=keys[i]}));
-  context.BulkInsert(table);context.Commit();
+  var batchHandle=ReportBatchScope.Begin(batch,context,batchStart,table);
+  context.BulkInsert(table);
+  ReportBatchScope.Complete(batch,context,batchHandle,plan.Rows.Length);
+  context.Commit();
   return new("mssql",plan.Rows.Length,plan.Rows.Length,null,true);
  }
  private static AccountingImportException Failure(string code,string message)=>new([new(code,message,null,null)]);

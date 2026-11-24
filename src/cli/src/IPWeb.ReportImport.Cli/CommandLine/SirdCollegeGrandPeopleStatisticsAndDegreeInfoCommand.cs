@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using IPWeb.ReportImport.Cli.Accounting;
 using IPWeb.ReportImport.Cli.Configuration;
+using IPWeb.ReportImport.Cli.Infrastructure.Batch;
 using IPWeb.ReportImport.Cli.Infrastructure.Database;
 using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 using IPWeb.ReportImport.Cli.Queries;
@@ -23,7 +24,7 @@ public static class SirdCollegeGrandPeopleStatisticsAndDegreeInfoCommand
     {
         if (args.Length == 0 || args.Contains("--help", StringComparer.OrdinalIgnoreCase))
         {
-            output.WriteLine("Usage: ipweb-import student-sird-college-grand-people-statistics-and-degree-info import --file <xlsx> [--sheet 學20-2(含停辦)] [--target json|mssql] [--output <artifact.json>] [--format json] [--university-lookup legacy|dapper]");
+            output.WriteLine("Usage: ipweb-import student-sird-college-grand-people-statistics-and-degree-info import --file <xlsx> [--sheet 學20-2(含停辦)] [--target json|mssql] [--output <artifact.json>] [--format json] [--university-lookup legacy|dapper] [--manifest <manifest.json>]");
             return 0;
         }
 
@@ -78,7 +79,8 @@ public static class SirdCollegeGrandPeopleStatisticsAndDegreeInfoCommand
             DryRun: target == SirdCollegeGrandPeopleStatisticsAndDegreeInfoPersistenceTarget.Json,
             OutputFormat: "json",
             Target: target,
-            OutputPath: values.GetValueOrDefault("--output"));
+            OutputPath: values.GetValueOrDefault("--output"),
+            SourceManifestPath: values.GetValueOrDefault("--manifest"));
 
         if (!TryCreateUniversityResolver(
                 values.GetValueOrDefault("--university-lookup", "legacy"),
@@ -170,7 +172,7 @@ public static class SirdCollegeGrandPeopleStatisticsAndDegreeInfoCommand
         }
 
         persistence = new SqlSirdCollegeGrandPeopleStatisticsAndDegreeInfoPersistence(
-            new SqlAccountingDbContextFactory(connectionString));
+            new SqlAccountingDbContextFactory(connectionString), null, new SqlReportBatchService(ReportBatchCatalog.LoadDefault()));
         issue = default!;
         return true;
     }

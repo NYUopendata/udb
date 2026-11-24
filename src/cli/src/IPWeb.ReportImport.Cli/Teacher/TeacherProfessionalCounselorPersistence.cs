@@ -5,15 +5,20 @@ using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 
 namespace IPWeb.ReportImport.Cli.Teacher;
 
-public sealed class TeacherProfessionalCounselorPersistence(IAccountingDbContextFactory factory, ISysSequenceService sequence)
+public sealed class TeacherProfessionalCounselorPersistence(IAccountingDbContextFactory factory, ISysSequenceService sequence,
+    IPWeb.ReportImport.Cli.Infrastructure.Batch.IReportBatchService? batch = null, string? sourceManifestPath = null)
 {
     public void Commit(IReadOnlyList<ProfessionalCounselorRow> rows)
     {
         var candidates = rows.Where(r => r.Status == "ready" && r.Target is not null).ToArray();
         if (candidates.Length == 0) return;
         using var context = factory.Create();
+        // 表冊批次：已遷移時每批為完整快照，不與既有資料比對（D1）。
+        var batchStart = IPWeb.ReportImport.Cli.Infrastructure.Batch.ReportBatchScope.Prepare(batch, context, "SIRD_PROFESSIONAL_COUNSELOR",
+            candidates.Length, candidates.Select(r => r.Target!.PeriodKey).Distinct(StringComparer.Ordinal).Select(k => batch!.ResolveReportPeriod(context, k)),
+            candidates.Select(r => r.Target!.DataSource), sourceManifestPath);
         // 鎖住新表的讀取與新增，防止兩批同時通過唯一鍵檢查。
-        var existing = context.Connection.Query<ProfessionalCounselorTarget>("""
+        var existing = batchStart is not null ? new Dictionary<(string, string, string), ProfessionalCounselorTarget>() : context.Connection.Query<ProfessionalCounselorTarget>("""
             SELECT DATA_SOURCE DataSource, 0 Year, '' UniversityId,
                    FULL_TIME_COUNT FullTimeCount, PART_TIME_EQUIVALENT_COUNT PartTimeEquivalentCount,
                    RPT_MST_KEY PeriodKey, UNIVERSITY_KEY UniversityKey
@@ -43,6 +48,9 @@ public sealed class TeacherProfessionalCounselorPersistence(IAccountingDbContext
                 if (keys.Length != inserts.Length) throw new InvalidOperationException("Sequence allocation count mismatch.");
                 using var table = CreateTable(inserts, keys, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture));
                 context.BulkInsert(table);
+                var handle = IPWeb.ReportImport.Cli.Infrastructure.Batch.ReportBatchScope.BeginAndStampByKeys(batch, context, batchStart,
+                    "SIRD_PROFESSIONAL_COUNSELOR", "PROFESSIONAL_COUNSELOR_KEY", keys);
+                IPWeb.ReportImport.Cli.Infrastructure.Batch.ReportBatchScope.Complete(batch, context, handle, inserts.Length);
             }
             context.Commit();
             foreach (var row in inserts) row.Status = "written";

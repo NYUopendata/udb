@@ -1,12 +1,13 @@
 using Dapper;
 using IPWeb.ReportImport.Cli.Accounting;
 using IPWeb.AccountingImport.Contracts.Accounting;
+using IPWeb.ReportImport.Cli.Infrastructure.Batch;
 using IPWeb.ReportImport.Cli.Infrastructure.Database;
 using IPWeb.AccountingImport.Contracts.Student;
 namespace IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 
 public sealed class SqlSirdAssistancesForStudentPersistence(IAccountingDbContextFactory contextFactory,
-    ISysSequenceService sysSequenceService, Func<DateTime>? clock = null) : ISirdAssistancesForStudentPersistence
+    ISysSequenceService sysSequenceService, Func<DateTime>? clock = null, IReportBatchService? batch = null) : ISirdAssistancesForStudentPersistence
 {
     private readonly Func<DateTime> _clock = clock ?? (() => DateTime.Now);
     public SirdAssistancesForStudentPersistenceResult Commit(SirdAssistancesForStudentWritePlan plan, SirdAssistancesForStudentImportRequest request)
@@ -25,6 +26,15 @@ public sealed class SqlSirdAssistancesForStudentPersistence(IAccountingDbContext
               WHERE ix.object_id=c.object_id AND ix.is_primary_key=1 AND ic.column_id=c.column_id) pk
             WHERE c.object_id=OBJECT_ID(@TableName) ORDER BY c.column_id
             """, new { TableName = schema.TableName }, context.Transaction).ToArray();
+        // 表冊批次：最後一欄必須正好是 BATCH_ID bigint NULL（非 identity、非 PK）；尚未遷移的表維持原行為。
+        var hasBatchColumn = columns.Length > 0 && columns[^1].Name == "BATCH_ID";
+        if (hasBatchColumn)
+        {
+            var b = columns[^1];
+            if (b.Type != "bigint" || !b.Nullable || b.Identity)
+                throw Failure("TargetSchemaMismatch", "批次欄須為最後一欄 BATCH_ID bigint NULL。");
+            columns = columns[..^1];
+        }
         if (columns.Length != schema.Columns.Count)
             throw Failure("TargetSchemaMismatch", "助學目標須符合16欄正式identity schema。");
         for (var i = 0; i < columns.Length; i++)
@@ -45,14 +55,29 @@ public sealed class SqlSirdAssistancesForStudentPersistence(IAccountingDbContext
             WHERE ix.object_id=OBJECT_ID(@TableName) AND ix.is_unique_constraint=1 AND ic.key_ordinal>0
             ORDER BY ix.index_id,ic.key_ordinal
             """, new { TableName = schema.TableName }, context.Transaction).ToArray();
-        string[] uniqueColumns = ["DATA_SOURCE", "RPT_MST_KEY", "UNIVERSITY_KEY", "MEASURES_KIND", "GENDER"];
-        if (unique.Length != 5 || unique.Where((u, i) => u.Name != uniqueColumns[i] || u.Ordinal != i + 1 || u.Disabled || u.Filtered || u.IgnoreDuplicate || !u.IsConstraint).Any())
+        // 表冊批次：已遷移的表 UK 尾端多一欄 BATCH_ID。
+        string[] uniqueColumns = hasBatchColumn
+            ? ["DATA_SOURCE", "RPT_MST_KEY", "UNIVERSITY_KEY", "MEASURES_KIND", "GENDER", "BATCH_ID"]
+            : ["DATA_SOURCE", "RPT_MST_KEY", "UNIVERSITY_KEY", "MEASURES_KIND", "GENDER"];
+        if (unique.Length != uniqueColumns.Length || unique.Where((u, i) => u.Name != uniqueColumns[i] || u.Ordinal != i + 1 || u.Disabled || u.Filtered || u.IgnoreDuplicate || !u.IsConstraint).Any())
             throw Failure("TargetUniqueKeyMismatch", "The formal enabled, unfiltered, non-ignoring five-column unique constraint is required.");
         var seed = context.Connection.ExecuteScalar<long?>("SELECT CONVERT(bigint,seed_value) FROM sys.identity_columns WHERE object_id=OBJECT_ID(@TableName) AND name='RPT_SEQ'", new { TableName = schema.TableName }, context.Transaction);
         var increment = context.Connection.ExecuteScalar<long?>("SELECT CONVERT(bigint,increment_value) FROM sys.identity_columns WHERE object_id=OBJECT_ID(@TableName) AND name='RPT_SEQ'", new { TableName = schema.TableName }, context.Transaction);
         var last = context.Connection.ExecuteScalar<long?>("SELECT CONVERT(bigint,last_value) FROM sys.identity_columns WHERE object_id=OBJECT_ID(@TableName) AND name='RPT_SEQ'", new { TableName = schema.TableName }, context.Transaction);
         if (seed != 1 || increment != 1 || last is < 0 or > int.MaxValue || (last ?? 0) + (long)plan.Rows.Count > int.MaxValue)
             throw Failure("IdentityNotReady", "Identity(1,1) must have capacity; gaps are preserved and never reseeded.");
+            var periodCache = new Dictionary<string, (int Year, int? Semester)>(StringComparer.Ordinal);
+        ReportBatchStart? batchStart = null;
+        if (hasBatchColumn)
+        {
+            if (batch is null) throw Failure("BatchServiceRequired", "目標表已有BATCH_ID，必須由批次服務配號。");
+            // 表冊分流：A 類（弱勢助學金）→ 弱勢表冊；其他類別（自籌）→ 自籌表冊；混雜則拒絕。
+            var scope = batch.SelectScope("SIRD_ASSISTANCES_FOR_STUDENT", plan.Rows.Select(r => r.MeasuresKind));
+            batchStart = ReportBatchScope.Prepare(batch, context, "SIRD_ASSISTANCES_FOR_STUDENT", plan.Rows.Count,
+                // 期別鍵可能來自 IP（Ulist）庫，與 HEIP 的鍵不同：優先用取得鍵時的學年學期，沒有才查 HEIP。
+                plan.Rows.Select(r => r.PeriodYear is int y ? (y, r.PeriodSemester) : periodCache.TryGetValue(r.ReportMasterKey, out var cached) ? cached : (periodCache[r.ReportMasterKey] = batch.ResolveReportPeriod(context, r.ReportMasterKey))), plan.Rows.Select(r => r.DataSource), request.SourceManifestPath,
+                scope: scope);
+        }
 
         var current = context.Connection.ExecuteScalar<long?>($"SELECT NOW_VALUE FROM {DapperSysSequenceService.TableFor(sysSequenceService)} WITH (UPDLOCK, ROWLOCK) WHERE ID=@SeqId", new { SeqId = "SEQ_RPT" }, context.Transaction);
         if (current is null)
@@ -106,7 +131,9 @@ public sealed class SqlSirdAssistancesForStudentPersistence(IAccountingDbContext
                     throw Failure("TargetValueMismatch", "Money must fit DECIMAL(18,2) without rounding.");
         }
         using var table = SirdAssistancesForStudentDataTable.Create(materialized);
+        var batchHandle = ReportBatchScope.Begin(batch, context, batchStart, table);
         context.BulkInsert(table);
+        ReportBatchScope.Complete(batch, context, batchHandle, plan.Rows.Count);
         context.Commit();
         return new("mssql", plan.Rows.Count, plan.Rows.Count, true);
     }

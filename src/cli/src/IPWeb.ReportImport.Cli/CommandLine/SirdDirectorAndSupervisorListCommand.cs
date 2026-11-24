@@ -1,5 +1,6 @@
 using System.Text.Json;
 using IPWeb.ReportImport.Cli.Configuration;
+using IPWeb.ReportImport.Cli.Infrastructure.Batch;
 using IPWeb.ReportImport.Cli.Infrastructure.Database;
 using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 using IPWeb.ReportImport.Cli.Queries;
@@ -64,7 +65,7 @@ public static class SirdDirectorAndSupervisorListCommand
         if (string.IsNullOrWhiteSpace(connection))
             return Fail("UniversityLookupUnavailable", "Opendata connection is required for readonly lookup.");
         var query = new DapperSirdDirectorAndSupervisorListQueryService(new SqlConnectionFactory(connection));
-        ISirdDirectorAndSupervisorListPersistence persistence = target == ReportPersistenceTarget.Json ? new JsonSirdDirectorAndSupervisorListPersistence() : new SqlSirdDirectorAndSupervisorListPersistence(new SqlAccountingDbContextFactory(connection), new DapperSysSequenceService());
+        ISirdDirectorAndSupervisorListPersistence persistence = target == ReportPersistenceTarget.Json ? new JsonSirdDirectorAndSupervisorListPersistence() : new SqlSirdDirectorAndSupervisorListPersistence(new SqlAccountingDbContextFactory(connection), new DapperSysSequenceService(), null, new SqlReportBatchService(ReportBatchCatalog.LoadDefault()));
         var request = new ImportRequest(file, values.GetValueOrDefault("--sheet"), target == ReportPersistenceTarget.Json, "json", values.GetValueOrDefault("--manifest"), target, values.GetValueOrDefault("--output"));
         var outcome = new SirdDirectorAndSupervisorListImporter(query, persistence).Import(request);
         output.WriteLine(JsonSerializer.Serialize(outcome, new JsonSerializerOptions(JsonSerializerDefaults.Web)));

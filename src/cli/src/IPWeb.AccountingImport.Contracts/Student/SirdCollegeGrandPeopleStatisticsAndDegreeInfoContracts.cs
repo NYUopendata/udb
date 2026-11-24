@@ -9,7 +9,8 @@ public sealed record SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportRequest(
     bool DryRun,
     string OutputFormat,
     SirdCollegeGrandPeopleStatisticsAndDegreeInfoPersistenceTarget Target = SirdCollegeGrandPeopleStatisticsAndDegreeInfoPersistenceTarget.Json,
-    string? OutputPath = null);
+    string? OutputPath = null,
+    string? SourceManifestPath = null);
 
 [DataContract("student.sird_college_grand_people_statistics_and_degree_info.persistence_target")]
 public enum SirdCollegeGrandPeopleStatisticsAndDegreeInfoPersistenceTarget

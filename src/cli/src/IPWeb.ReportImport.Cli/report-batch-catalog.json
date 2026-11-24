@@ -1,0 +1,471 @@
+{
+  "schema": "ipweb.report-batch-catalog.v1",
+  "approvalRef": "plan-work 115年第二批批次試做：A3 對照表（校25）；批次匯入/02_學20-2（學20-2／學2-3），2026-11-23 使用者核准",
+  "tables": {
+    "SIRD_DIRECTOR_AND_SUPERVISOR_LIST": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.SIRD_DIRECTOR_AND_SUPERVISOR_LIST",
+      "reports": [
+        {
+          "reportId": "SirdDirectorAndSupervisorList",
+          "reportDisplayKey": "00001454F34F"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW"
+      ]
+    },
+    "SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO",
+      "reports": [
+        {
+          "reportId": "SirdCollegeGrandPeople",
+          "reportDisplayKey": "000015908324"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_S_SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO_VIEW"
+      ]
+    },
+    "SIRD_PARTICIPATION_STATISTICS": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.SIRD_PARTICIPATION_STATISTICS",
+      "reports": [
+        {
+          "reportId": "SirdUniversityParticipation",
+          "reportDisplayKey": "000014D305F7"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_S_SIRD_UNIVERSITY_PARTICIPATION_REPORT_VIEW"
+      ]
+    },
+    "SIRD_STUDY_SITUATION_STATISTICS": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.SIRD_STUDY_SITUATION_STATISTICS",
+      "reports": [
+        {
+          "reportId": "SirdStudySituationInterscholastic",
+          "reportDisplayKey": "00001454D3E8"
+        },
+        {
+          "reportId": "SirdStudySituationDoubleMajor",
+          "reportDisplayKey": "00001454D3EA"
+        },
+        {
+          "reportId": "SirdStudySituationMinor",
+          "reportDisplayKey": "00001454D3E9"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHOLASTIC_STATISTICS_REPORT_VIEW",
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_SIRD_STUDY_SITUATION_DOUBLE_MAJOR_STATISTICS_REPORT_VIEW",
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_SIRD_STUDY_SITUATION_MINOR_STATISTICS_REPORT_VIEW"
+      ]
+    },
+    "SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS",
+      "reports": [
+        {
+          "reportId": "SirdContinuingEducationAndExchangeStudent",
+          "reportDisplayKey": "00001454D3E7"
+        },
+        {
+          "reportId": "SirdContinuingEducationAndExchangeStudent108",
+          "reportDisplayKey": "0000160E232B"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW",
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_S_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_108_STATISTICS_REPORT_VIEW"
+      ]
+    },
+    "SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS",
+      "reports": [
+        {
+          "reportId": "SirdJointDualDegreeCase108",
+          "reportDisplayKey": "000016114E51"
+        },
+        {
+          "reportId": "SirdJointDualDegreeStudent108",
+          "reportDisplayKey": "0000160EE566"
+        },
+        {
+          "reportId": "SirdJointDualDegreeStudent",
+          "reportDisplayKey": "00001454D3EC"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_S_SIRD_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW",
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_S_SIRD_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW",
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW"
+      ]
+    },
+    "MOE_PART_TIME_STUDENT_ASSISTANT": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.MOE_PART_TIME_STUDENT_ASSISTANT",
+      "reports": [
+        {
+          "reportId": "SirdUniversityAdjunctAssistant",
+          "reportDisplayKey": "0000176263E4"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_REPORT_VIEW"
+      ]
+    },
+    "MOE_PART_TIME_STUDENT_ASSISTANT_IMPLEMENTATION": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.MOE_PART_TIME_STUDENT_ASSISTANT_IMPLEMENTATION",
+      "reports": [
+        {
+          "reportId": "SirdUniversityPartTimeStipendSituation",
+          "reportDisplayKey": "0000176263E5"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW"
+      ]
+    },
+    "MOE_PART_TIME_STUDENT_ASSISTANT_AVG_SALARY": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.MOE_PART_TIME_STUDENT_ASSISTANT_AVG_SALARY",
+      "reports": [
+        {
+          "reportId": "SirdUniversityAdjunctAssistantPaymentAmount",
+          "reportDisplayKey": "0000176263E6"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW"
+      ]
+    },
+    "SIRD_OPENDATA_WEBSITE_LIST": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.SIRD_OPENDATA_WEBSITE_LIST",
+      "reports": [
+        {
+          "reportId": "SirdIRWebsiteList",
+          "reportDisplayKey": "00001454F350"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_U_SIRD_IR_WEBSITE_LIST_REPORT_VIEW"
+      ]
+    },
+    "SIRD_COMPULSORY_COURSE_CREDITS": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.SIRD_COMPULSORY_COURSE_CREDITS",
+      "reports": [
+        {
+          "reportId": "SirdRequiredElectiveSubjectEarn",
+          "reportDisplayKey": "00001454D41A"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_U_SIRD_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW"
+      ]
+    },
+    "SIRD_GRADUATE_CREDIT_STRUCTURE": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.SIRD_GRADUATE_CREDIT_STRUCTURE",
+      "reports": [
+        {
+          "reportId": "SirdGraduateEarn",
+          "reportDisplayKey": "00001454D41B"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW"
+      ]
+    },
+    "SIRD_ASSISTANCES_FOR_STUDENT": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.SIRD_ASSISTANCES_FOR_STUDENT",
+      "reports": [
+        {
+          "reportId": "SirdAssistancesForStudent",
+          "reportDisplayKey": "00001454D421"
+        },
+        {
+          "reportId": "SirdAssistancesForStudentResource",
+          "reportDisplayKey": "00001454D422"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_U_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW",
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_U_SIRD_SELF_RAISED_FUNDS_TO_PROVIDE_STUDENT_GRANTS_REPORT_VIEW"
+      ],
+      "reportScopes": [
+        {
+          "values": [
+            "A"
+          ],
+          "reports": [
+            "00001454D421"
+          ],
+          "outputReferences": [
+            "HEIP_114_PRODUCTION.dbo.OPENDATA_U_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW"
+          ]
+        },
+        {
+          "values": null,
+          "reports": [
+            "00001454D422"
+          ],
+          "outputReferences": [
+            "HEIP_114_PRODUCTION.dbo.OPENDATA_U_SIRD_SELF_RAISED_FUNDS_TO_PROVIDE_STUDENT_GRANTS_REPORT_VIEW"
+          ]
+        }
+      ]
+    },
+    "SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT",
+      "reports": [
+        {
+          "reportId": "SirdIndustryCooperativeResearchProject",
+          "reportDisplayKey": "00001454D414"
+        },
+        {
+          "reportId": "SirdIndustryCooperativeResearchProjectCase",
+          "reportDisplayKey": "00001454F7CF"
+        },
+        {
+          "reportId": "SirdIndustryCooperativeResearchProjectRatio",
+          "reportDisplayKey": "00001454D413"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo._SQLVIEW_OPENDATA_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_REPORT_VIEW",
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_CASE_REPORT_VIEW",
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW",
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_REPORT_VIEW"
+      ]
+    },
+    "SIRD_TEACHER_RESEARCH_SPONSOR": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.SIRD_TEACHER_RESEARCH_SPONSOR",
+      "reports": [
+        {
+          "reportId": "SirdRegularTeacherSurveyProjectFunds",
+          "reportDisplayKey": "00001454D418"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo._SQLVIEW_OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW"
+      ]
+    },
+    "SIRD_RESEARCH_AUTHORIZATION_STATISTICS": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.SIRD_RESEARCH_AUTHORIZATION_STATISTICS",
+      "reports": [
+        {
+          "reportId": "SirdPatentAndAuthorizedCountRatio",
+          "reportDisplayKey": "00001454D415"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_R_SIRD_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW"
+      ]
+    },
+    "SIRD_INTELLECTUAL_PROPERTY_STATISTICS": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.SIRD_INTELLECTUAL_PROPERTY_STATISTICS",
+      "reports": [
+        {
+          "reportId": "SirdIntellectualPropertyUse",
+          "reportDisplayKey": "00001454D416"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW"
+      ]
+    },
+    "GraudatedMasterAndDoctorateThesisMaster": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.GraudatedMasterAndDoctorateThesisMaster",
+      "reports": [
+        {
+          "reportId": "SirdGraudatedMasterAndDoctorateThesis",
+          "reportDisplayKey": "0000171C023A"
+        },
+        {
+          "reportId": "SirdUniversityGraudatedMasterAndDoctorateThesis",
+          "reportDisplayKey": "0000171C1D7A"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW",
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW"
+      ]
+    },
+    "sird_student_internship_situation": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.sird_student_internship_situation",
+      "reports": [
+        {
+          "reportId": "SirdInternshipSituation",
+          "reportDisplayKey": "00001773C9DD"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_S_SIRD_RETIRE_REPORT_PRIVATE_SCHOOL_VIEW"
+      ]
+    },
+    "sird_student_internship_institution": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.sird_student_internship_institution",
+      "reports": [
+        {
+          "reportId": "SirdInternshipRightsProtection",
+          "reportDisplayKey": "00001773C9DE"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_S_SIRD_INTERNSHIP_RIGHTS_PROTECTION_REPORT_VIEW"
+      ]
+    },
+    "SIRD_REGULAR_TEACHER_PROMOTION_STATISTICS": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.SIRD_REGULAR_TEACHER_PROMOTION_STATISTICS",
+      "reports": [
+        {
+          "reportId": "SirdUniversityFullTeacherLvUpAndRate",
+          "reportDisplayKey": "00001454F31D"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW"
+      ]
+    },
+    "SIRD_PART_TIME_TEACHER_HOURLY_FARE": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.SIRD_PART_TIME_TEACHER_HOURLY_FARE",
+      "reports": [
+        {
+          "reportId": "StatUniversityPartTimeTeacherHourlyFee",
+          "reportDisplayKey": "0000176256C2"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_T_STAT_UNIVERSITY_PART_TIME_TEACHER_HOURLY_FEE_REPORT_VIEW"
+      ]
+    },
+    "SIRD_DELAY_GRADUATION_STATISTICS": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.SIRD_DELAY_GRADUATION_STATISTICS",
+      "reports": [
+        {
+          "reportId": "SirdProlongedStudyStudent",
+          "reportDisplayKey": "00001454D3DE"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo._SQLVIEW_OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW"
+      ]
+    },
+    "SIRD_TEACHER_STATISTICS": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.SIRD_TEACHER_STATISTICS",
+      "reports": [
+        {
+          "reportId": "SirdRegularTeacherClassHour",
+          "reportDisplayKey": "00001454D40D"
+        },
+        {
+          "reportId": "SirdUniversityRegularTeacherClassHour",
+          "reportDisplayKey": "00001454D40F"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW",
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_SIRD_UNIVERSITY_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW"
+      ]
+    },
+    "SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.SIRD_SCHOOL_FEES_CHARGES_STANDARDS_STATISTICS",
+      "reports": [
+        {
+          "reportId": "SirdSchoolFeesChargesStandards",
+          "reportDisplayKey": "00001454F34D"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_U_SIRD_SCHOOL_FEES_CHARGES_STANDARDS_REPORT_VIEW"
+      ]
+    },
+    "SIRD_PROFESSIONAL_COUNSELOR": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.SIRD_PROFESSIONAL_COUNSELOR",
+      "reports": [
+        {
+          "reportId": "SirdProfessionalCounselor",
+          "reportDisplayKey": "000022223EDD"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_SIRD_PROFESSIONAL_COUNSELOR_REPORT_VIEW"
+      ]
+    },
+    "sird_regular_teacher_teaching_hours_greater_then_rules": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.sird_regular_teacher_teaching_hours_greater_then_rules",
+      "reports": [
+        {
+          "reportId": "SirdActualTeachingMoreThanBasicTeachHours",
+          "reportDisplayKey": "00001773C9E3"
+        },
+        {
+          "reportId": "SirdUniversityActualTeachingMoreThanBasicTeachHours",
+          "reportDisplayKey": "00001773CA54"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_T_SIRD_ACTUAL_TEACHING_MORE_THAN_BASIC_TEACH_HOURS_REPORT_VIEW",
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_ACTUAL_TEACHING_MORE_THAN_BASIC_TEACH_HOURS_REPORT_VIEW"
+      ]
+    },
+    "sird_regular_teacher_reducing_teaching_hours": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.sird_regular_teacher_reducing_teaching_hours",
+      "reports": [
+        {
+          "reportId": "SirdReduceTeachingHours",
+          "reportDisplayKey": "00001773C9E7"
+        },
+        {
+          "reportId": "SirdUniversityReduceTeachingHours",
+          "reportDisplayKey": "00001773C9E8"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_T_SIRD_REDUCE_TEACHING_HOURS_REPORT_VIEW",
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_REDUCE_TEACHING_HOURS_REPORT_VIEW"
+      ]
+    },
+    "STAT_STUDENT_STATISTICS": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.STAT_STUDENT_STATISTICS",
+      "reports": [
+        {
+          "reportId": "StatGraduateStudent",
+          "reportDisplayKey": "00001454D3D7"
+        },
+        {
+          "reportId": "StatUniversityGraduateStudent",
+          "reportDisplayKey": "00001454D3D8"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW",
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_STAT_S_UNIVERSITY_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW"
+      ],
+      "rowScope": [
+        "Graduate",
+        "DoubleMajorGraduate",
+        "MinorGraduate"
+      ]
+    },
+    "SIRD_INTERNATIONAL_UNIVERSITY_COLLABORATION": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.SIRD_INTERNATIONAL_UNIVERSITY_COLLABORATION",
+      "reports": [
+        {
+          "reportId": "SirdJointDualTransnationalDegree108",
+          "reportDisplayKey": "0000160EE567"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_S_SIRD_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW"
+      ]
+    },
+    "MOE_TUITION_AND_MISCELLANEOUS_FEES_EXEMPTION": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.MOE_TUITION_AND_MISCELLANEOUS_FEES_EXEMPTION",
+      "reports": [
+        {
+          "reportId": "MoeTuitionsFeesWavier",
+          "reportDisplayKey": "00001454D424"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW"
+      ]
+    }
+  }
+}

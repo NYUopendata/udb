@@ -9,7 +9,8 @@ public sealed record MoePartTimeStudentAssistantAvgSalaryImportRequest(
     bool DryRun,
     string OutputFormat,
     MoePartTimeStudentAssistantAvgSalaryPersistenceTarget Target = MoePartTimeStudentAssistantAvgSalaryPersistenceTarget.Json,
-    string? OutputPath = null);
+    string? OutputPath = null,
+    string? SourceManifestPath = null);
 
 [DataContract("student.moe_part_time_student_assistant_avg_salary.persistence_target")]
 public enum MoePartTimeStudentAssistantAvgSalaryPersistenceTarget

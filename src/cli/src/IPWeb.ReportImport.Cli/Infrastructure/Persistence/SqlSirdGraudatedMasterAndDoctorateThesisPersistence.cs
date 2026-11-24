@@ -1,4 +1,5 @@
 using System.Data;
+using IPWeb.ReportImport.Cli.Infrastructure.Batch;
 using IPWeb.ReportImport.Cli.Infrastructure.Database;
 using IPWeb.AccountingImport.Contracts.Student;
 
@@ -7,7 +8,8 @@ namespace IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 public sealed class SqlSirdGraudatedMasterAndDoctorateThesisPersistence(
     IAccountingDbContextFactory contextFactory,
     ISysSequenceService sysSequenceService,
-    Func<DateTime>? clock = null) : ISirdGraudatedMasterAndDoctorateThesisPersistence
+    Func<DateTime>? clock = null,
+    IReportBatchService? batch = null) : ISirdGraudatedMasterAndDoctorateThesisPersistence
 {
     private readonly Func<DateTime> _clock = clock ?? (() => DateTime.Now);
 
@@ -16,6 +18,10 @@ public sealed class SqlSirdGraudatedMasterAndDoctorateThesisPersistence(
         SirdGraudatedMasterAndDoctorateThesisImportRequest request)
     {
         using var context = contextFactory.Create();
+        // 表冊批次：批號只蓋主表；明細沿主表鍵承接（設計：child 不加 BATCH_ID）。
+        var batchStart = ReportBatchScope.Prepare(batch, context, writePlan.PrimaryTableName, writePlan.MasterRows.Count,
+            writePlan.MasterRows.Select(r => (int.Parse(r.Year, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture), (int?)null)),
+            writePlan.MasterRows.Select(r => r.DataSource), request.SourceManifestPath);
         var preparedRowCount = writePlan.MasterRows.Count + writePlan.DetailRows.Count;
         var keys = sysSequenceService.GetsysKey(context, "SEQ_RPT", preparedRowCount);
         var trxDate = _clock().ToString("yyyy/MM/dd HH:mm:ss");
@@ -62,8 +68,10 @@ public sealed class SqlSirdGraudatedMasterAndDoctorateThesisPersistence(
 
         var masterTable = SirdGraudatedMasterAndDoctorateThesisDataTables.CreateMaster(masterRows);
         var detailTable = SirdGraudatedMasterAndDoctorateThesisDataTables.CreateDetail(detailRows);
+        var batchHandle = ReportBatchScope.Begin(batch, context, batchStart, masterTable);
         context.BulkInsert(masterTable);
         context.BulkInsert(detailTable);
+        ReportBatchScope.Complete(batch, context, batchHandle, writePlan.MasterRows.Count);
         context.Commit();
 
         return new SirdGraudatedMasterAndDoctorateThesisPersistenceResult(

@@ -1,4 +1,5 @@
 using System.Data;
+using IPWeb.ReportImport.Cli.Infrastructure.Batch;
 using IPWeb.ReportImport.Cli.Infrastructure.Database;
 using IPWeb.AccountingImport.Contracts.Student;
 
@@ -7,7 +8,8 @@ namespace IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 public sealed class SqlSirdInternationalUniversityCooperationPersistence(
     IAccountingDbContextFactory contextFactory,
     ISysSequenceService sysSequenceService,
-    Func<DateTime>? clock = null) : ISirdInternationalUniversityCooperationPersistence
+    Func<DateTime>? clock = null,
+    IReportBatchService? batch = null) : ISirdInternationalUniversityCooperationPersistence
 {
     private readonly Func<DateTime> _clock = clock ?? (() => DateTime.Now);
 
@@ -16,6 +18,10 @@ public sealed class SqlSirdInternationalUniversityCooperationPersistence(
         SirdInternationalUniversityCooperationImportRequest request)
     {
         using var context = contextFactory.Create();
+        // 表冊批次：已遷移時，配號前確認單一學年（年度型，學期 NULL）與單一來源。
+        var batchStart = ReportBatchScope.Prepare(batch, context, writePlan.TableName, writePlan.Rows.Count,
+            writePlan.Rows.Select(r => (r.Year, (int?)null)),
+            writePlan.Rows.Select(r => r.DataSource), request.SourceManifestPath);
         var keys = sysSequenceService.GetsysKey(context, "SEQ_RPT", writePlan.Rows.Count);
         var trxDate = _clock().ToString("yyyy/MM/dd HH:mm:ss");
         var rptSeqOffset = ReadNextRptSeq(context, writePlan.TableName);
@@ -35,7 +41,10 @@ public sealed class SqlSirdInternationalUniversityCooperationPersistence(
             TRX_USER_SERIAL_KEY: row.TransactionUserSerialKey,
             ITEM_TYPE: row.ItemType));
 
-        context.BulkInsert(SirdInternationalUniversityCooperationDataTable.Create(rows));
+        using var table = SirdInternationalUniversityCooperationDataTable.Create(rows);
+        var handle = ReportBatchScope.Begin(batch, context, batchStart, table);
+        context.BulkInsert(table);
+        ReportBatchScope.Complete(batch, context, handle, writePlan.Rows.Count);
         context.Commit();
 
         return new SirdInternationalUniversityCooperationPersistenceResult(

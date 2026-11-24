@@ -1,6 +1,7 @@
 using System.Data;
 using System.Text.Json;
 using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Infrastructure.Batch;
 using IPWeb.ReportImport.Cli.Infrastructure.Database;
 using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 using IPWeb.AccountingImport.Contracts.Accounting;
@@ -92,18 +93,21 @@ public sealed class SirdDirectorAndSupervisorListPersistenceTests
     internal sealed class Fixture
     {
         public IAccountingDbContextFactory Factory { get; } = Substitute.For<IAccountingDbContextFactory>(); public IAccountingDbContext Context { get; } = Substitute.For<IAccountingDbContext>(); public ISysSequenceService Sequence { get; } = Substitute.For<ISysSequenceService>(); public List<string> Commands { get; } = []; public List<DataTable> Tables { get; } = [];
-        public Fixture(string mismatch = "", long? now = 1, string[]? keys = null, int rpt = 0, bool productionIdentity = false)
+        public IReportBatchService? Batch { get; set; }
+        public Fixture(string mismatch = "", long? now = 1, string[]? keys = null, int rpt = 0, bool productionIdentity = false, string? batchColumn = null)
         {
             var metadata = new DataTable(); foreach (var p in new[] { ("Name", typeof(string)), ("Type", typeof(string)), ("Length", typeof(short)), ("Precision", typeof(byte)), ("Scale", typeof(byte)), ("Nullable", typeof(bool)), ("Identity", typeof(bool)), ("PrimaryKeyOrdinal", typeof(int)) }) metadata.Columns.Add(p.Item1, p.Item2);
             string[] names = ["RPT_SEQ", "DIRECTOR_AND_SUPERVISOR_KEY", "DIRECTOR_AND_SUPERVISOR_SERIAL_KEY", "YEAR", "DATA_SOURCE", "UNIVERSITY_KEY", "CORPORATE_NAME", "STATUS", "GENDER", "NAME", "PERIOD", "BEGIN_DATE", "END_DATE", "HAVE_DATA", "ACTIVE", "TRX_DATE", "TRX_USER_KEY", "TRX_USER_SERIAL_KEY"]; int[] lengths = [4, 24, 4, 24, 24, 24, 200, 60, 24, 200, 6, 200, 200, 2, 2, 38, 24, 4];
             for (var i = 0; i < names.Length; i++) { var integer = i is 0 or 2 or 17; metadata.Rows.Add(names[i], integer ? "int" : "nvarchar", (short)lengths[i], (byte)(integer ? 10 : 0), (byte)0, i == 9, false, i == 0 ? 1 : 0); }
             if (mismatch == "columns") metadata.Rows.RemoveAt(17); if (mismatch == "name") metadata.Rows[7]["Name"] = "WRONG"; if (mismatch == "type") metadata.Rows[7]["Type"] = "varchar"; if (mismatch == "length") metadata.Rows[7]["Length"] = (short)30; if (mismatch == "nullable") metadata.Rows[9]["Nullable"] = false; if (mismatch == "precision") metadata.Rows[0]["Precision"] = (byte)18; if (mismatch == "scale") metadata.Rows[0]["Scale"] = (byte)2; if (mismatch == "identity") metadata.Rows[2]["Identity"] = true; if (mismatch == "pk2") metadata.Rows[1]["PrimaryKeyOrdinal"] = 2; if (mismatch == "pkfirst") metadata.Rows[0]["PrimaryKeyOrdinal"] = 0;
             if (productionIdentity) metadata.Rows[0]["Identity"] = true;
+            if (batchColumn is not null) metadata.Rows.Add(batchColumn == "name" ? "BATCH_KEY" : "BATCH_ID", batchColumn == "type" ? "int" : "bigint", (short)(batchColumn == "type" ? 4 : 8), (byte)(batchColumn == "type" ? 10 : 19), (byte)0, batchColumn != "notnull", batchColumn == "identity", batchColumn == "pk" ? 2 : 0);
             var persisted = new DataTable(); persisted.Columns.Add("RPT_SEQ", typeof(int)); persisted.Columns.Add("DIRECTOR_AND_SUPERVISOR_KEY", typeof(string)); foreach (var key in keys ?? ["000000000001"]) persisted.Rows.Add(rpt, key);
             var connection = Substitute.For<IDbConnection>(); connection.State.Returns(ConnectionState.Open); Context.Connection.Returns(connection); Factory.Create().Returns(Context);
             connection.CreateCommand().Returns(_ => { var cmd = Substitute.For<IDbCommand>(); cmd.CreateParameter().Returns(_ => new Microsoft.Data.SqlClient.SqlParameter()); cmd.Parameters.Returns(Substitute.For<IDataParameterCollection>()); cmd.ExecuteReader(Arg.Any<CommandBehavior>()).Returns(_ => { Commands.Add(cmd.CommandText); return (cmd.CommandText.Contains("sys.columns") ? metadata : persisted).CreateDataReader(); }); cmd.ExecuteScalar().Returns(_ => { Commands.Add(cmd.CommandText); return now is null ? null : now.Value; }); return cmd; });
             Sequence.GetsysKey(Context, "SEQ_RPT", Arg.Any<int>()).Returns(c => Enumerable.Range(1, c.ArgAt<int>(2)).Select(i => ((now ?? 0) + i).ToString("X12")).ToArray()); Context.When(c => c.BulkInsert(Arg.Any<DataTable>())).Do(c => Tables.Add(c.Arg<DataTable>().Copy()));
         }
-        public SirdDirectorAndSupervisorListPersistenceResult Commit(int count = 1) => new SqlSirdDirectorAndSupervisorListPersistence(Factory, Sequence).Commit(Plan(count), Request());
+        public SirdDirectorAndSupervisorListPersistenceResult Commit(int count = 1) => new SqlSirdDirectorAndSupervisorListPersistence(Factory, Sequence, null, Batch).Commit(Plan(count), Request());
+        public SirdDirectorAndSupervisorListPersistenceResult Commit(SirdDirectorAndSupervisorListWritePlan plan, ImportRequest request) => new SqlSirdDirectorAndSupervisorListPersistence(Factory, Sequence, null, Batch).Commit(plan, request);
     }
 }

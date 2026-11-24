@@ -1,4 +1,5 @@
 using System.Data;
+using IPWeb.ReportImport.Cli.Infrastructure.Batch;
 using IPWeb.ReportImport.Cli.Infrastructure.Database;
 using IPWeb.AccountingImport.Contracts.Student;
 
@@ -7,7 +8,8 @@ namespace IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 public sealed class SqlSirdStudySituationStatisticsPersistence(
     IAccountingDbContextFactory contextFactory,
     ISysSequenceService sysSequenceService,
-    Func<DateTime>? clock = null) : ISirdStudySituationStatisticsPersistence
+    Func<DateTime>? clock = null,
+    IReportBatchService? batch = null) : ISirdStudySituationStatisticsPersistence
 {
     private readonly Func<DateTime> _clock = clock ?? (() => DateTime.Now);
 
@@ -16,6 +18,10 @@ public sealed class SqlSirdStudySituationStatisticsPersistence(
         SirdStudySituationStatisticsImportRequest request)
     {
         using var context = contextFactory.Create();
+        // 表冊批次：已遷移時，配號前確認單一期別（由 RPT_MST_KEY 解析）與單一來源。
+        var batchStart = ReportBatchScope.Prepare(batch, context, writePlan.TableName, writePlan.Rows.Count,
+            writePlan.Rows.Select(r => r.ReportMasterKey).Distinct(StringComparer.Ordinal).Select(k => batch!.ResolveReportPeriod(context, k)),
+            writePlan.Rows.Select(r => r.DataSource), request.SourceManifestPath);
         var keys = sysSequenceService.GetsysKey(context, "SEQ_RPT", writePlan.Rows.Count);
         var trxDate = _clock().ToString("yyyy/MM/dd HH:mm:ss");
         var rptSeqOffset = ReadNextRptSeq(context, writePlan.TableName);
@@ -40,7 +46,10 @@ public sealed class SqlSirdStudySituationStatisticsPersistence(
             TRX_USER_KEY: row.TransactionUserKey,
             TRX_USER_SERIAL_KEY: row.TransactionUserSerialKey));
 
-        context.BulkInsert(SirdStudySituationStatisticsDataTable.Create(rows));
+        using var table = SirdStudySituationStatisticsDataTable.Create(rows);
+        var handle = ReportBatchScope.Begin(batch, context, batchStart, table);
+        context.BulkInsert(table);
+        ReportBatchScope.Complete(batch, context, handle, writePlan.Rows.Count);
         context.Commit();
 
         return new SirdStudySituationStatisticsPersistenceResult(

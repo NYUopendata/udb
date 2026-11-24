@@ -461,3 +461,12 @@ role_review_20261002:
   source_and_json_compatibility: exact_valid_values_and_original_order_except_declared_department_name_nfkc
   formal_reference_acceptance: NOT_RUN
   department_name_target: shape_nfkc_for_varchar_100_without_changing_business_id_hash_input
+report_batch:
+  status: batch_rollout_2026-11-23
+  design_ref: plan-work 批次匯入/19_學10、20_學10-2
+  activation: IReportBatchService_HasBatchColumn_on_master_table
+  child: child_tables_carry_same_BATCH_ID_UK_includes_BATCH_ID_D10_master_id_not_unique_across_batches
+  child_missing_column: fail_BatchChildColumnMissing_no_legacy_fallback
+  period: master_year_year_batch_SEMESTER_null
+  source_trace: --manifest_required_when_migrated
+  active: unchanged_N_publish_out_of_scope

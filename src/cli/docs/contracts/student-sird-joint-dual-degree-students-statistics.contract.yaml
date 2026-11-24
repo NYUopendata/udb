@@ -496,3 +496,12 @@ role_amendment:
   persistence: checked_original_max_offset_before_bulk_with_original_sequence_and_transaction
   schema: current_slice_ddl_model_datatable_unchanged
   target_names: all_current_name_values_unchanged_no_nfkc
+report_batch:
+  status: batch_rollout_2026-11-23
+  design_ref: plan-work 批次匯入/06_學6
+  activation: IReportBatchService_HasBatchColumn_true_else_legacy_write_unchanged
+  period: RPT_MST_KEY_via_SYS_RPT_MST_same_year_two_semesters_one_batch_D8
+  reports: [SirdJointDualDegreeCase108_000016114E51, SirdJointDualDegreeStudent108_0000160EE566, SirdJointDualDegreeStudent_00001454D3EC]
+  unreported_view: OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW_site_class_SirdJointDualDegreeCase_has_no_SBR_row_no_MAT
+  source_trace: --manifest_required_when_migrated
+  active: unchanged_N_publish_out_of_scope

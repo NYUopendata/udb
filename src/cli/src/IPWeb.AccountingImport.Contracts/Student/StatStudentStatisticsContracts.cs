@@ -10,7 +10,8 @@ public sealed record StatStudentStatisticsImportRequest(
     string OutputFormat,
     StatStudentStatisticsPersistenceTarget Target = StatStudentStatisticsPersistenceTarget.Json,
     string? OutputPath = null,
-    string DataSource = "STAT");
+    string DataSource = "STAT",
+    string? SourceManifestPath = null);
 
 [DataContract("student.stat_student_statistics.persistence_target")]
 public enum StatStudentStatisticsPersistenceTarget

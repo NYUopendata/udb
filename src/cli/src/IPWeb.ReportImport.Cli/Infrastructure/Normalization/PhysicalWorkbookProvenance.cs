@@ -17,7 +17,7 @@ public static class PhysicalWorkbookProvenance
 {
     public static VerifiedPhysicalWorkbook Verify(string file, string manifestPath, string? sheetName,
         string[] fields, string[] flatHeaders, IReadOnlyCollection<string> profiles, bool ordinalRequired,
-        bool allowSemesterMetadata = false)
+        bool allowSemesterMetadata = false, IReadOnlyDictionary<string, string>? approvedConstants = null)
     {
         var verified = NormalizedWorkbookProvenance.Verify(file, manifestPath, null, "school", flatHeaders);
         using var md = JsonDocument.Parse(File.ReadAllText(manifestPath));
@@ -39,7 +39,10 @@ public static class PhysicalWorkbookProvenance
         Require(columns.Count>0 && columns.Keys.All(n=>n>0) && columns.Values.Distinct().Count()==columns.Count && columns.Values.All(fields.Contains), "Physical columns differ.");
         var constants=p.TryGetProperty("constantColumns",out var cc)?cc.EnumerateArray().ToArray():[];
         var absent=p.TryGetProperty("absentColumns",out var ac)?Strings(ac):[];
-        Require(constants.All(c=>allowSemesterMetadata && c.EnumerateObject().Count()==3 && Text(c,"targetHeader")=="學期" && Text(c,"value")=="1" && Text(c,"reason")=="profile-metadata"), "Unapproved constant metadata.");
+        // 常數欄只允許「學期=1」（allowSemesterMetadata）或呼叫端逐一核准的欄與值（例如校10-1 整張皆為弱勢學生助學金）。
+        Require(constants.All(c=>c.EnumerateObject().Count()==3 && Text(c,"reason")=="profile-metadata"
+            && ((allowSemesterMetadata && Text(c,"targetHeader")=="學期" && Text(c,"value")=="1")
+                || (approvedConstants is not null && approvedConstants.TryGetValue(Text(c,"targetHeader"), out var approved) && approved==Text(c,"value")))), "Unapproved constant metadata.");
         var constantsByHeader=constants.ToDictionary(x=>Text(x,"targetHeader"));
         Require(absent.Distinct().Count()==absent.Length && absent.All(fields.Contains)
             && columns.Values.Concat(constantsByHeader.Keys).Concat(absent).Distinct().Count()==columns.Count+constants.Length+absent.Length, "Physical/derived/absent partition overlaps.");

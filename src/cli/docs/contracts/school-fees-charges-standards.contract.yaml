@@ -170,3 +170,11 @@ normalized_input_boundary:
   expected_authority: independent_original_excel_reader_not_mapping_or_normalized_output
   row_accounting: every_original_data_row_preserved_or_recorded_as_resolved_grain_duplicate_with_first_row_reference
   mutation_controls: [drop_one_row, duplicate_one_row, swap_values_between_rows_preserving_totals]
+report_batch:
+  status: batch_rollout_2026-11-23
+  design_ref: plan-work 批次匯入/25_校1-1
+  activation: IReportBatchService_HasBatchColumn_true_else_legacy_write_unchanged
+  stamp: after_bulk_insert_UPDATE_BATCH_ID_by_CHARGES_STANDARDS_KEY_same_transaction
+  period: YEAR_text_whole_year_semester_null_D8
+  source_trace: --manifest
+  active: unchanged_N_publish_out_of_scope

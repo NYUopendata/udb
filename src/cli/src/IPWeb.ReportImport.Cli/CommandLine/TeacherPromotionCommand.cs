@@ -55,7 +55,9 @@ public static class TeacherPromotionCommand
             var importer = new TeacherPromotionImporter(new TeacherClassHourWorksheetReader(),
                 boundary, new DapperUniversityQueryService(factory), target == "mssql"
                     ? new SqlTeacherPromotionPersistence(new SqlAccountingDbContextFactory(connectionString),
-                        new DapperSysSequenceService(), new TeacherPromotionTableGateway(), boundary)
+                        new DapperSysSequenceService(), new TeacherPromotionTableGateway(), boundary, null,
+                        new IPWeb.ReportImport.Cli.Infrastructure.Batch.SqlReportBatchService(IPWeb.ReportImport.Cli.Infrastructure.Batch.ReportBatchCatalog.LoadDefault()),
+                        new Dictionary<string, string> { ["TVEDB"] = techManifest, ["HEDB"] = hedbManifest })
                     : null);
             var result = importer.Import(techFile, techManifest, hedbFile, hedbManifest,
                 config, target, values.GetValueOrDefault("--output"));

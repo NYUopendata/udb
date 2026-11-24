@@ -1,4 +1,5 @@
 using System.Data;
+using IPWeb.ReportImport.Cli.Infrastructure.Batch;
 using IPWeb.ReportImport.Cli.Infrastructure.Database;
 using IPWeb.AccountingImport.Contracts.Student;
 
@@ -6,7 +7,8 @@ namespace IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 
 public sealed class SqlStudentInternshipSituationPersistence(
     IAccountingDbContextFactory contextFactory,
-    Func<DateTime>? clock = null) : IStudentInternshipSituationPersistence
+    Func<DateTime>? clock = null,
+    IReportBatchService? batch = null) : IStudentInternshipSituationPersistence
 {
     private readonly Func<DateTime> _clock = clock ?? (() => DateTime.Now);
 
@@ -15,6 +17,11 @@ public sealed class SqlStudentInternshipSituationPersistence(
         StudentInternshipSituationImportRequest request)
     {
         using var context = contextFactory.Create();
+        // 表冊批次：主表與子表都蓋同一批號（D10：主表 id 為固定字串，跨批相同，子表不能只靠 id 承接）。
+        var batchStart = ReportBatchScope.Prepare(batch, context, writePlan.PrimaryTableName, writePlan.SituationRows.Count,
+            writePlan.SituationRows.Select(r => (int.Parse(r.Year, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture), (int?)null)),
+            writePlan.SituationRows.Select(r => r.DataSource), request.SourceManifestPath);
+        ReportBatchScope.RequireChildBatchColumns(batch, context, batchStart, writePlan.StatsTableName, writePlan.HoursTableName);
         var trxDate = _clock().ToString("yyyy/MM/dd HH:mm:ss");
         var situationRptSeqOffset = ReadNextRptSeq(context, writePlan.PrimaryTableName);
         var statsRptSeqOffset = ReadNextRptSeq(context, writePlan.StatsTableName);
@@ -60,9 +67,13 @@ public sealed class SqlStudentInternshipSituationPersistence(
         var statRowsTable = StudentInternshipSituationDataTables.CreateStats(statRows);
         var hourRowsTable = StudentInternshipSituationDataTables.CreateHours(hourRows);
 
+        var batchHandle = ReportBatchScope.Begin(batch, context, batchStart, situationRowsTable);
+        ReportBatchScope.StampChild(batchHandle, statRowsTable);
+        ReportBatchScope.StampChild(batchHandle, hourRowsTable);
         context.BulkInsert(situationRowsTable);
         context.BulkInsert(statRowsTable);
         context.BulkInsert(hourRowsTable);
+        ReportBatchScope.Complete(batch, context, batchHandle, writePlan.SituationRows.Count);
         context.Commit();
 
         var preparedRowCount = writePlan.SituationRows.Count + writePlan.StatRows.Count + writePlan.HourRows.Count;

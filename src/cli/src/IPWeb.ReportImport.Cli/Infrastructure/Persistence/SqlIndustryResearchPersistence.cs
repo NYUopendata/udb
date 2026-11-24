@@ -1,10 +1,11 @@
 using Dapper;
 using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Infrastructure.Batch;
 using IPWeb.ReportImport.Cli.Infrastructure.Database;
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.Research;
 namespace IPWeb.ReportImport.Cli.Infrastructure.Persistence;
-public sealed class SqlIndustryResearchPersistence(IAccountingDbContextFactory contextFactory, ISysSequenceService sequence) : IIndustryResearchPersistence
+public sealed class SqlIndustryResearchPersistence(IAccountingDbContextFactory contextFactory, ISysSequenceService sequence, IReportBatchService? batch = null) : IIndustryResearchPersistence
 {
     public IndustryResearchPersistenceResult Commit(IndustryResearchWritePlan plan, ImportRequest request)
     {
@@ -12,10 +13,14 @@ public sealed class SqlIndustryResearchPersistence(IAccountingDbContextFactory c
             throw new AccountingImportException([new("PersistenceTargetMismatch","MSSQL requires explicit non-preview target.",null,null)]);
         using var context=contextFactory.Create();
         ValidateSchema(context);
+        // 表冊批次：已遷移時，配號前確認單一學年（年度型）與單一來源。
+        var batchStart=ReportBatchScope.Prepare(batch,context,"SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT",plan.Rows.Count,plan.Rows.Select(r=>(r.YEAR,(int?)null)),plan.Rows.Select(r=>r.DATA_SOURCE),request.SourceManifestPath);
         var keys=sequence.GetsysKey(context,"SEQ_RPT",plan.Rows.Count);
         var rows=plan.Rows.Select((r,i)=>r with { RESEARCH_PROJECT_KEY=keys[i] });
         using var table=IndustryResearchDataTable.Create(rows);
+        var batchHandle=ReportBatchScope.Begin(batch,context,batchStart,table);
         context.BulkInsert(table);
+        ReportBatchScope.Complete(batch,context,batchHandle,plan.Rows.Count);
         context.Commit();
         return new("mssql",IndustryResearchDataTable.TableName,plan.Rows.Count,plan.Rows.Count,null,true);
     }
@@ -27,7 +32,7 @@ public sealed class SqlIndustryResearchPersistence(IAccountingDbContextFactory c
             SELECT c.name,t.name,c.max_length,c.precision,c.scale,c.is_nullable,c.is_identity,
                    COALESCE(CONVERT(int,COLLATIONPROPERTY(c.collation_name,'CodePage')),0),c.is_computed
             FROM sys.columns c JOIN sys.types t ON c.user_type_id=t.user_type_id
-            WHERE c.object_id=OBJECT_ID(@TableName) ORDER BY c.column_id
+            WHERE c.object_id=OBJECT_ID(@TableName) AND NOT (c.name='BATCH_ID' AND t.name='bigint' AND c.is_nullable=1 AND c.is_identity=0) ORDER BY c.column_id
             """,new { TableName=schema.TableName },context.Transaction).ToArray();
         if(columns.Length!=schema.Columns.Count) throw SchemaMismatch();
         for(var i=0;i<columns.Length;i++)

@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using IPWeb.ReportImport.Cli.Accounting;
 using IPWeb.ReportImport.Cli.Configuration;
+using IPWeb.ReportImport.Cli.Infrastructure.Batch;
 using IPWeb.ReportImport.Cli.Infrastructure.Database;
 using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 using IPWeb.ReportImport.Cli.Queries;
@@ -23,7 +24,7 @@ public static class SirdJointDualDegreeStudentsStatisticsCommand
     {
         if (args.Length == 0 || args.Contains("--help", StringComparer.OrdinalIgnoreCase))
         {
-            output.WriteLine("Usage: ipweb-import student-sird-joint-dual-degree-students-statistics import --file <xlsx> [--sheet 學6(上下)] [--target json|mssql] [--output <artifact.json>] [--format json] [--university-lookup legacy|dapper]");
+            output.WriteLine("Usage: ipweb-import student-sird-joint-dual-degree-students-statistics import --file <xlsx> [--sheet 學6(上下)] [--target json|mssql] [--output <artifact.json>] [--format json] [--university-lookup legacy|dapper] [--manifest <manifest.json>]");
             return 0;
         }
 
@@ -78,7 +79,8 @@ public static class SirdJointDualDegreeStudentsStatisticsCommand
             DryRun: target == SirdJointDualDegreeStudentsStatisticsPersistenceTarget.Json,
             OutputFormat: "json",
             Target: target,
-            OutputPath: values.GetValueOrDefault("--output"));
+            OutputPath: values.GetValueOrDefault("--output"),
+            SourceManifestPath: values.GetValueOrDefault("--manifest"));
 
         if (!TryCreateUniversityResolver(
                 values.GetValueOrDefault("--university-lookup", "legacy"),
@@ -172,7 +174,7 @@ public static class SirdJointDualDegreeStudentsStatisticsCommand
 
         persistence = new SqlSirdJointDualDegreeStudentsStatisticsPersistence(
             new SqlAccountingDbContextFactory(connectionString),
-            new DapperSysSequenceService());
+            new DapperSysSequenceService(), null, new SqlReportBatchService(ReportBatchCatalog.LoadDefault()));
         issue = default!;
         return true;
     }

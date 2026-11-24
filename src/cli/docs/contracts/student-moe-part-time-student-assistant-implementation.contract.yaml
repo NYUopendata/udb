@@ -360,3 +360,10 @@ numeric_storage_bounds:
     issue_code: HourOutOfRange
   attribution: original_source_row_and_original_amount_or_hour_field
   invalid_literals_and_negative_values: preserve_original_InvalidAmount_or_InvalidHour
+report_batch:
+  status: batch_rollout_2026-11-23
+  design_ref: plan-work 批次匯入/07_校19、08_校21、09_校22
+  activation: IReportBatchService_HasBatchColumn_true_else_legacy_write_unchanged
+  period: YEAR_column_year_batch_SEMESTER_null
+  source_trace: --manifest_required_when_migrated
+  active: unchanged_N_publish_out_of_scope

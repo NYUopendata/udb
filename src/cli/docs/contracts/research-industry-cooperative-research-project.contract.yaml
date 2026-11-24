@@ -171,3 +171,10 @@ acceptance_db:
       callsite_refs: [src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlIndustryResearchPersistence.cs]
       seed_source: empty_table_then_explicit_sentinel
       reset_policy: no_reset_between_rounds_or_rollback_retry
+report_batch:
+  status: batch_rollout_2026-11-23
+  design_ref: plan-work 批次匯入/14_研9產學、15_研4經費、16_研3專利、17_研4智財
+  activation: schema_query_ignores_exact_BATCH_ID_bigint_null_IReportBatchService_HasBatchColumn
+  period: YEAR_column_year_batch_SEMESTER_null
+  source_trace: --manifest_required_when_migrated
+  active: unchanged_N_publish_out_of_scope

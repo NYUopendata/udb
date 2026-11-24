@@ -46,7 +46,8 @@ public static class SchoolFeesCommand
         if (string.IsNullOrWhiteSpace(connection)) return Fail("ReferenceLookupUnavailable");
         var factory = new SqlConnectionFactory(connection);
         ISchoolFeesPersistence persistence = target == ReportPersistenceTarget.Json ? new JsonSchoolFeesPersistence()
-            : new SqlSchoolFeesPersistence(new SqlAccountingDbContextFactory(connection), new DapperSysSequenceService());
+            : new SqlSchoolFeesPersistence(new SqlAccountingDbContextFactory(connection), new DapperSysSequenceService(),
+                new IPWeb.ReportImport.Cli.Infrastructure.Batch.SqlReportBatchService(IPWeb.ReportImport.Cli.Infrastructure.Batch.ReportBatchCatalog.LoadDefault()));
         var importer = new SchoolFeesImporter(new(), new DapperUniversityQueryService(factory),
             new SchoolFeesSystemQueryService(factory), persistence);
         var outcome = importer.Import(new(file, options.GetValueOrDefault("--sheet"), target == ReportPersistenceTarget.Json,

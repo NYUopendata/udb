@@ -94,7 +94,9 @@ public sealed class TeacherPromotionTableGateway : ITeacherPromotionTableGateway
 public sealed class SqlTeacherPromotionPersistence(
     IAccountingDbContextFactory factory, ISysSequenceService sequence,
     ITeacherPromotionTableGateway table, TeacherPromotionContractBoundary boundary,
-    Func<DateTime>? clock = null)
+    Func<DateTime>? clock = null,
+    IPWeb.ReportImport.Cli.Infrastructure.Batch.IReportBatchService? batch = null,
+    IReadOnlyDictionary<string, string>? sourceManifests = null)
 {
     private readonly Func<DateTime> _clock = clock ?? (() => DateTime.Now);
 
@@ -104,7 +106,13 @@ public sealed class SqlTeacherPromotionPersistence(
             throw new InvalidDataException("教7批次寫入計畫為空或缺學校鍵。");
         boundary.ValidatePreparedNaturalKeys(rows);
         using var context = factory.Create();
-        var existing = table.ReadExisting(context, rows);
+        // 表冊批次：已遷移時每批為完整快照，不與既有資料比對略過（D1）；高教、技專各自成批（D7）。
+        var batchStarts = rows.GroupBy(r => r.Source.DataSource, StringComparer.Ordinal).ToDictionary(g => g.Key,
+            g => IPWeb.ReportImport.Cli.Infrastructure.Batch.ReportBatchScope.Prepare(batch, context,
+                "SIRD_REGULAR_TEACHER_PROMOTION_STATISTICS", g.Count(), g.Select(r => (r.Source.Year, (int?)null)),
+                [g.Key], sourceManifests?.GetValueOrDefault(g.Key)), StringComparer.Ordinal);
+        var migrated = batchStarts.Values.Any(v => v is not null);
+        var existing = migrated ? [] : table.ReadExisting(context, rows);
         var codeBySourceAndKey = rows.GroupBy(r => (r.Source.DataSource, r.UniversityKey))
             .ToDictionary(g => g.Key, g => g.First().Source.UniversityId);
         var selected = existing.Where(r => codeBySourceAndKey.ContainsKey((r.DataSource, r.UniversityKey)))
@@ -124,6 +132,13 @@ public sealed class SqlTeacherPromotionPersistence(
             var date = _clock().ToString("yyyy/MM/dd HH:mm:ss",
                 System.Globalization.CultureInfo.InvariantCulture);
             table.Insert(context, inserts, keys, date);
+            foreach (var source in inserts.Select(x => x.Source.DataSource).Distinct(StringComparer.Ordinal).ToArray())
+            {
+                var groupKeys = inserts.Select((x, j) => (x, j)).Where(t => t.x.Source.DataSource == source).Select(t => keys[t.j]).ToArray();
+                var handle = IPWeb.ReportImport.Cli.Infrastructure.Batch.ReportBatchScope.BeginAndStampByKeys(batch, context,
+                    batchStarts.GetValueOrDefault(source), "SIRD_REGULAR_TEACHER_PROMOTION_STATISTICS", "TEACHER_PROMOTION_KEY", groupKeys);
+                IPWeb.ReportImport.Cli.Infrastructure.Batch.ReportBatchScope.Complete(batch, context, handle, groupKeys.Length);
+            }
         }
         context.Commit();
         return new(plan.Inserted.Count, plan.Ignored.Count, plan.IgnoredCountDifferences);

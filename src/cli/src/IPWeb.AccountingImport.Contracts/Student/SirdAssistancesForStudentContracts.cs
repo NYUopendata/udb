@@ -16,17 +16,17 @@ public sealed record SirdAssistancesForStudentValues(int Count, decimal MoeDolla
 [DataContract("student.sird_assistances_for_student.ruled_row")]
 public sealed record SirdAssistancesForStudentRuledRow(int SourceRowNumber, string ReportMasterKey,
     string DataSource, string UniversityKey, string MeasuresKind,
-    SirdAssistancesForStudentValues Male, SirdAssistancesForStudentValues Female);
+    SirdAssistancesForStudentValues Male, SirdAssistancesForStudentValues Female, int? PeriodYear = null, int? PeriodSemester = null);
 
 [DataContract("student.sird_assistances_for_student.target_row")]
 public sealed record SirdAssistancesForStudentRow(int SourceRowNumber, string ReportMasterKey,
-    string DataSource, string UniversityKey, string MeasuresKind, string Gender, int Count, decimal MoeDollar, decimal SchoolDollar);
+    string DataSource, string UniversityKey, string MeasuresKind, string Gender, int Count, decimal MoeDollar, decimal SchoolDollar, int? PeriodYear = null, int? PeriodSemester = null);
 
 [DataContract("student.sird_assistances_for_student.write_row")]
 public sealed record SirdAssistancesForStudentWriteRow(int RptSeq, string TemporaryKey, int SerialKey,
     string ReportMasterKey, string DataSource, string UniversityKey, string MeasuresKind,
     string Gender, int Count, decimal MoeDollar, decimal SchoolDollar,
-    string HaveData, string Active, string TransactionUserKey, int TransactionUserSerialKey);
+    string HaveData, string Active, string TransactionUserKey, int TransactionUserSerialKey, int? PeriodYear = null, int? PeriodSemester = null);
 
 [DataContract("student.sird_assistances_for_student.write_plan")]
 public sealed record SirdAssistancesForStudentWritePlan(string TableName, bool DryRun,

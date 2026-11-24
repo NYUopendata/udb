@@ -1,11 +1,12 @@
 using Dapper;
 using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Infrastructure.Batch;
 using IPWeb.ReportImport.Cli.Infrastructure.Database;
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.Research;
 namespace IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 
-public sealed class SqlIntellectualPropertyPersistence(IAccountingDbContextFactory contextFactory, ISysSequenceService sequence) : IIntellectualPropertyPersistence
+public sealed class SqlIntellectualPropertyPersistence(IAccountingDbContextFactory contextFactory, ISysSequenceService sequence, IReportBatchService? batch = null) : IIntellectualPropertyPersistence
 {
     public IntellectualPropertyPersistenceResult Commit(IntellectualPropertyWritePlan plan, ImportRequest request)
     {
@@ -13,10 +14,15 @@ public sealed class SqlIntellectualPropertyPersistence(IAccountingDbContextFacto
             throw new AccountingImportException([new("PersistenceTargetMismatch","MSSQL requires explicit non-preview target.",null,null)]);
         using var context=contextFactory.Create();
         ValidateSchema(context);
+        // 表冊批次：已遷移時，配號前確認單一學年（年度型）與單一來源。
+        var batchStart=ReportBatchScope.Prepare(batch,context,"SIRD_INTELLECTUAL_PROPERTY_STATISTICS",plan.Rows.Length,plan.Rows.Select(r=>(r.YEAR,(int?)null)),plan.Rows.Select(r=>r.DATA_SOURCE),request.SourceManifestPath);
         var keys=sequence.GetsysKey(context,"SEQ_RPT",plan.Rows.Length);
         if(keys.Length!=plan.Rows.Length) throw new AccountingImportException([new("SequenceAllocationMismatch","Sequence allocation count mismatch.",null,null)]);
         using var table=IntellectualPropertyDataTable.Create(plan.Rows.Select((r,i)=>r with {INTELLECTUAL_KEY=keys[i]}));
-        context.BulkInsert(table);context.Commit();
+        var batchHandle=ReportBatchScope.Begin(batch,context,batchStart,table);
+        context.BulkInsert(table);
+        ReportBatchScope.Complete(batch,context,batchHandle,plan.Rows.Length);
+        context.Commit();
         return new("mssql",plan.Rows.Length,plan.Rows.Length,null,true);
     }
 
@@ -27,7 +33,7 @@ public sealed class SqlIntellectualPropertyPersistence(IAccountingDbContextFacto
             SELECT c.name,t.name,c.max_length,c.precision,c.scale,c.is_nullable,c.is_identity,
                    COALESCE(CONVERT(int,COLLATIONPROPERTY(c.collation_name,'CodePage')),0),c.is_computed
             FROM sys.columns c JOIN sys.types t ON c.user_type_id=t.user_type_id
-            WHERE c.object_id=OBJECT_ID(@TableName) ORDER BY c.column_id
+            WHERE c.object_id=OBJECT_ID(@TableName) AND NOT (c.name='BATCH_ID' AND t.name='bigint' AND c.is_nullable=1 AND c.is_identity=0) ORDER BY c.column_id
             """,new { TableName=schema.TableName },context.Transaction).ToArray();
         if(columns.Length!=schema.Columns.Count) throw SchemaMismatch();
         for(var i=0;i<columns.Length;i++)

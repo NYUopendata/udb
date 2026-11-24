@@ -9,7 +9,8 @@ public sealed record SirdGraudatedMasterAndDoctorateThesisImportRequest(
     bool DryRun,
     string OutputFormat,
     SirdGraudatedMasterAndDoctorateThesisPersistenceTarget Target = SirdGraudatedMasterAndDoctorateThesisPersistenceTarget.Json,
-    string? OutputPath = null);
+    string? OutputPath = null,
+    string? SourceManifestPath = null);
 
 [DataContract("student.sird_graudated_master_and_doctorate_thesis.persistence_target")]
 public enum SirdGraudatedMasterAndDoctorateThesisPersistenceTarget

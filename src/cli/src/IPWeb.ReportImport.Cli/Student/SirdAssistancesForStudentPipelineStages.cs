@@ -55,7 +55,9 @@ public sealed class SirdAssistancesForStudentReadSourceStage(OpenXmlWorksheetRea
         if (root.TryGetProperty("validationReportPath", out _))
         {
             var verified = PhysicalWorkbookProvenance.Verify(input.FilePath, input.SourceManifestPath!, input.SheetName,
-                Fields, FlatHeaders, ["school-sird-assistances-" + input.SourceProfile + "-113-1"], true, allowSemesterMetadata: true);
+                Fields, FlatHeaders, ["school-sird-assistances-" + input.SourceProfile + "-113-1"], true, allowSemesterMetadata: true,
+                // 高教校庫「校10-1」沒有助學措施類別欄，整張皆為弱勢學生助學金（A 類）；只對 higher-a 核准此常數（2026-11-24）。
+                approvedConstants: input.SourceProfile == "higher-a" ? new Dictionary<string, string> { ["助學措施類別"] = "大專校院弱勢學生助學金" } : null);
             sourceCount = verified.SourceRowCount;
             return new(verified.OriginalPath, verified.OutputSheet, Fields,
                 verified.Rows.Select(r => new WorksheetRow(r.RowNumber, r.StandardValues)
@@ -343,7 +345,8 @@ public sealed class SirdAssistancesForStudentApplyBusinessRulesStage(IUniversity
                 throw new AccountingImportException([new("UniversityKeyNotFound", "Cannot resolve university key.", row.RowNumber, "UniversityId")]);
             rows.Add(new(row.RowNumber, key.Trim(), context?.Request.DataSource ?? "TVEDB", universityKey.Trim(), kind,
                 new(ParseLegacyInt(Cell("補助人數(次)男")), ParseLegacyInt(Cell("教育部補助經費(A)男")), ParseLegacyInt(Cell("學校自籌經費(B)男"))),
-                new(ParseLegacyInt(Cell("補助人數(次)女")), ParseLegacyInt(Cell("教育部補助經費(A)女")), ParseLegacyInt(Cell("學校自籌經費(B)女")))));
+                new(ParseLegacyInt(Cell("補助人數(次)女")), ParseLegacyInt(Cell("教育部補助經費(A)女")), ParseLegacyInt(Cell("學校自籌經費(B)女"))),
+                int.Parse(year, CultureInfo.InvariantCulture), int.Parse(semester, CultureInfo.InvariantCulture)));
         }
         if (context?.Request.SourceProfile is not null)
         {
@@ -398,7 +401,7 @@ public sealed class SirdAssistancesForStudentShapeTargetStage(SirdAssistancesFor
     }
     private static SirdAssistancesForStudentRow Shape(SirdAssistancesForStudentRuledRow row, string gender, SirdAssistancesForStudentValues values)
         => new(row.SourceRowNumber, row.ReportMasterKey, row.DataSource, row.UniversityKey, row.MeasuresKind,
-            gender, values.Count, values.MoeDollar, values.SchoolDollar);
+            gender, values.Count, values.MoeDollar, values.SchoolDollar, row.PeriodYear, row.PeriodSemester);
     ErrorCollection<IReadOnlyList<SirdAssistancesForStudentRow>> IStage<IReadOnlyList<SirdAssistancesForStudentRuledRow>, ErrorCollection<IReadOnlyList<SirdAssistancesForStudentRow>>>.Execute(IReadOnlyList<SirdAssistancesForStudentRuledRow> input)
         => SirdAssistancesForStudentSeedStageExecution.Execute("ShapeTarget", Execute, input, RequiredContext(),
             static input => input.Count, static output => output.Count);
@@ -414,7 +417,7 @@ public sealed class SirdAssistancesForStudentPrepareWriteStage(SirdAssistancesFo
         => new("SIRD_ASSISTANCES_FOR_STUDENT", context?.Request.Target != ReportPersistenceTarget.Mssql,
             input.Select((row, index) => new SirdAssistancesForStudentWriteRow(index, $"AS{index + 1:0000000000}", 1,
                 row.ReportMasterKey, row.DataSource, row.UniversityKey, row.MeasuresKind, row.Gender,
-                row.Count, row.MoeDollar, row.SchoolDollar, "Y", "N", "Robot", 1)).ToArray());
+                row.Count, row.MoeDollar, row.SchoolDollar, "Y", "N", "Robot", 1, row.PeriodYear, row.PeriodSemester)).ToArray());
     ErrorCollection<SirdAssistancesForStudentWritePlan> IStage<IReadOnlyList<SirdAssistancesForStudentRow>, ErrorCollection<SirdAssistancesForStudentWritePlan>>.Execute(IReadOnlyList<SirdAssistancesForStudentRow> input)
         => SirdAssistancesForStudentSeedStageExecution.Execute("PrepareWrite", Execute, input, RequiredContext(),
             static input => input.Count, static output => output.Rows.Count);

@@ -9,7 +9,8 @@ public sealed record SirdInternationalUniversityCooperationImportRequest(
     bool DryRun,
     string OutputFormat,
     SirdInternationalUniversityCooperationPersistenceTarget Target = SirdInternationalUniversityCooperationPersistenceTarget.Json,
-    string? OutputPath = null);
+    string? OutputPath = null,
+    string? SourceManifestPath = null);
 
 [DataContract("student.sird_international_university_cooperation.persistence_target")]
 public enum SirdInternationalUniversityCooperationPersistenceTarget

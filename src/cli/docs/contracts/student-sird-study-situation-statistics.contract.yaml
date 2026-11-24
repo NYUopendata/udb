@@ -501,3 +501,11 @@ role_amendment:
   persistence: checked_original_max_offset_before_bulk_with_original_sequence_and_transaction
   schema: study_count_nullable_infrastructure_only_business_int_and_blank_zero_unchanged
   target_names: study_department_name_only_nfkc_in_shape_44_baseline_observed_rows_lexical_sources_unchanged
+report_batch:
+  status: batch_rollout_2026-11-23_isolated_first
+  design_ref: plan-work 批次匯入/04_學9
+  activation: IReportBatchService_HasBatchColumn_true_else_legacy_write_unchanged
+  period: RPT_MST_KEY_via_SYS_RPT_MST_same_academic_year_two_semesters_is_one_year_batch_SEMESTER_null_D8
+  reports: [SirdStudySituationInterscholastic_00001454D3E8, SirdStudySituationDoubleMajor_00001454D3EA, SirdStudySituationMinor_00001454D3E9]
+  source_trace: --manifest_required_when_migrated
+  active: unchanged_N_publish_out_of_scope

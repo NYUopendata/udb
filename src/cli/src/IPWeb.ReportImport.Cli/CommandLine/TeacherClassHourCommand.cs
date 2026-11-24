@@ -60,7 +60,7 @@ public static class TeacherClassHourCommand
             var factory = new SqlConnectionFactory(connectionString);
             ITeacherClassHourPersistence persistence = target == ReportPersistenceTarget.Json
                 ? new JsonTeacherClassHourPersistence(values["--output"])
-                : new SqlTeacherClassHourPersistence(new SqlAccountingDbContextFactory(connectionString), new DapperSysSequenceService(), new TeacherClassHourTableGateway());
+                : new SqlTeacherClassHourPersistence(new SqlAccountingDbContextFactory(connectionString), new DapperSysSequenceService(), new TeacherClassHourTableGateway(), null, new IPWeb.ReportImport.Cli.Infrastructure.Batch.SqlReportBatchService(IPWeb.ReportImport.Cli.Infrastructure.Batch.ReportBatchCatalog.LoadDefault()), manifest);
             var importer = new TeacherClassHourImporter(new TeacherClassHourWorksheetReader(),
                 new DapperUniversityQueryService(factory), new DapperTeacherClassHourReportMasterQuery(factory), persistence);
             return importer.Import(file, manifest, source.Value);

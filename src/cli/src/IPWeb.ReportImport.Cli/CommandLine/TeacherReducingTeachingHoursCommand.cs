@@ -79,7 +79,7 @@ public static class TeacherReducingTeachingHoursCommand
             new DapperTeacherClassHourReportMasterQuery(factory),
             target == "mssql" ? new SqlTeacherReducingTeachingHoursPersistence(
                 new SqlAccountingDbContextFactory(connectionString),
-                new TeacherReducingTeachingHoursTableGateway()) : null).Import(paths, target);
+                new TeacherReducingTeachingHoursTableGateway(), null, new IPWeb.ReportImport.Cli.Infrastructure.Batch.SqlReportBatchService(IPWeb.ReportImport.Cli.Infrastructure.Batch.ReportBatchCatalog.LoadDefault()), paths.Item2) : null).Import(paths, target);
     }
 
     private static void CheckInput(string option, string suffix, string column,

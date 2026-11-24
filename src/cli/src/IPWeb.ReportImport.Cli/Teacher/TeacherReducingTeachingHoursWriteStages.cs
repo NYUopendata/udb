@@ -154,7 +154,9 @@ public sealed record TeacherReducingTeachingHoursCommitResult(
 public sealed class SqlTeacherReducingTeachingHoursPersistence(
     IAccountingDbContextFactory factory,
     ITeacherReducingTeachingHoursTableGateway table,
-    Func<DateTime>? clock = null)
+    Func<DateTime>? clock = null,
+    IPWeb.ReportImport.Cli.Infrastructure.Batch.IReportBatchService? batch = null,
+    string? sourceManifestPath = null)
 {
     private readonly Func<DateTime> _clock = clock ?? (() => DateTime.Now);
 
@@ -165,7 +167,12 @@ public sealed class SqlTeacherReducingTeachingHoursPersistence(
         using var context = factory.Create();
         var targets = rows.Select(x => x.Target).ToArray();
         table.ValidateReferences(context, rows);
-        var existing = table.ReadExisting(context, targets);
+        // 表冊批次：已遷移時每批為完整快照，不與既有資料比對（D1）。
+        var batchTargets = targets;
+        var batchStart = IPWeb.ReportImport.Cli.Infrastructure.Batch.ReportBatchScope.Prepare(batch, context, "sird_regular_teacher_reducing_teaching_hours", batchTargets.Length,
+            batchTargets.Select(x => x.PeriodKey).Distinct(StringComparer.Ordinal).Select(k => batch!.ResolveReportPeriod(context, k)),
+            batchTargets.Select(x => x.DataSource), sourceManifestPath, allowCrossYear: true);
+        var existing = batchStart is not null ? [] : table.ReadExisting(context, targets);
         var status = new Dictionary<(string, string, string, string, string, string), string>();
         var issues = new List<TeacherReducingTeachingHoursIssue>();
         foreach (var group in rows.GroupBy(x => (x.Target.PeriodKey, x.Target.DataSource,
@@ -196,7 +203,15 @@ public sealed class SqlTeacherReducingTeachingHoursPersistence(
             x.Target.UniversityId, x.Target.IscedId, x.Target.DepartmentName, x.Target.Class)] }).ToArray();
         var inserts = planned.Where(x => x.Status == "inserted").Select(x => x.Target).ToArray();
         if (inserts.Length > 0)
-            table.Insert(context, inserts, _clock().ToString("yyyy/MM/dd HH:mm:ss", CultureInfo.InvariantCulture));
+        {
+            var batchTrxDate = _clock().ToString("yyyy/MM/dd HH:mm:ss", CultureInfo.InvariantCulture);
+            table.Insert(context, inserts, batchTrxDate);
+            var batchHandle = IPWeb.ReportImport.Cli.Infrastructure.Batch.ReportBatchScope.BeginAndStampByFilter(batch, context, batchStart, "sird_regular_teacher_reducing_teaching_hours",
+                "period_key IN @Periods AND data_source IN @Sources AND trx_date = @TrxDate",
+                new { Periods = inserts.Select(x => x.PeriodKey).Distinct().ToArray(), Sources = inserts.Select(x => x.DataSource).Distinct().ToArray(), TrxDate = batchTrxDate },
+                inserts.Length);
+            IPWeb.ReportImport.Cli.Infrastructure.Batch.ReportBatchScope.Complete(batch, context, batchHandle, inserts.Length);
+        }
         context.Commit();
         return new(planned.Select(x => x.Status == "inserted" ? x with { Status = "written" } : x).ToArray(),
             inserts.Length);

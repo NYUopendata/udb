@@ -99,7 +99,9 @@ public sealed record TeacherPartTimeHourlyFareCommitResult(int ExitCode, string 
 
 public sealed class SqlTeacherPartTimeHourlyFarePersistence(
     IAccountingDbContextFactory factory, ISysSequenceService sequence,
-    ITeacherPartTimeHourlyFareTableGateway table, Func<DateTime>? clock = null)
+    ITeacherPartTimeHourlyFareTableGateway table, Func<DateTime>? clock = null,
+    IPWeb.ReportImport.Cli.Infrastructure.Batch.IReportBatchService? batch = null,
+    string? sourceManifestPath = null)
 {
     private readonly Func<DateTime> _clock = clock ?? (() => DateTime.Now);
 
@@ -112,7 +114,12 @@ public sealed class SqlTeacherPartTimeHourlyFarePersistence(
         TeacherPartTimeHourlyFareProcessRow[]? planned = null;
         try
         {
-            var existing = table.ReadExisting(context, candidates);
+            // 表冊批次：已遷移時每批為完整快照，不與既有資料比對（D1）。
+            var batchStart = IPWeb.ReportImport.Cli.Infrastructure.Batch.ReportBatchScope.Prepare(batch, context,
+                "SIRD_PART_TIME_TEACHER_HOURLY_FARE", candidates.Length,
+                candidates.Select(x => x.PeriodKey).Distinct(StringComparer.Ordinal).Select(k => batch!.ResolveReportPeriod(context, k)),
+                candidates.Select(x => x.DataSource), sourceManifestPath);
+            var existing = batchStart is null ? table.ReadExisting(context, candidates) : [];
             var candidateKeys = candidates.Select(x =>
                 (x.PeriodKey, x.DataSource, x.UniversityKey, x.Timings, x.Rank)).ToHashSet();
             var duplicateKeys = existing.GroupBy(x =>
@@ -156,6 +163,9 @@ public sealed class SqlTeacherPartTimeHourlyFarePersistence(
                 if (keys.Length != inserts.Length) throw new InvalidOperationException("教13 SEQ_RPT 配號數不符。");
                 table.Insert(context, inserts, keys,
                     _clock().ToString("yyyy/MM/dd HH:mm:ss", CultureInfo.InvariantCulture));
+                var handle = IPWeb.ReportImport.Cli.Infrastructure.Batch.ReportBatchScope.BeginAndStampByKeys(batch, context, batchStart,
+                    "SIRD_PART_TIME_TEACHER_HOURLY_FARE", "PartTimeTeacherHourlyFareKey", keys);
+                IPWeb.ReportImport.Cli.Infrastructure.Batch.ReportBatchScope.Complete(batch, context, handle, inserts.Length);
             }
             context.Commit();
             return new(0, "committed", planned.Select(x => x.Status == "ready"

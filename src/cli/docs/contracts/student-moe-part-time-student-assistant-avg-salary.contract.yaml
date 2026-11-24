@@ -327,3 +327,10 @@ architecture_conformance:
   review_packet_family: ../student/report-migration/stage-role-audit-2026-10-01/moe-assistant/
   acceptance: both_current_raw_sources_all_fields_whole_plan_before_after_two_rounds_actual_Bulk_rollback_and_schema
   formal_reference_status: NOT_RUN_user_authorized_source_derived_fixture
+report_batch:
+  status: batch_rollout_2026-11-23
+  design_ref: plan-work 批次匯入/07_校19、08_校21、09_校22
+  activation: IReportBatchService_HasBatchColumn_true_else_legacy_write_unchanged
+  period: YEAR_column_year_batch_SEMESTER_null
+  source_trace: --manifest_required_when_migrated
+  active: unchanged_N_publish_out_of_scope

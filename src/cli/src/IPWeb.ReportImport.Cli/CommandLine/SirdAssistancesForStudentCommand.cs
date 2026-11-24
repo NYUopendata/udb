@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using IPWeb.ReportImport.Cli.Accounting;
 using IPWeb.ReportImport.Cli.Configuration;
+using IPWeb.ReportImport.Cli.Infrastructure.Batch;
 using IPWeb.ReportImport.Cli.Infrastructure.Database;
 using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 using IPWeb.ReportImport.Cli.Queries;
@@ -164,9 +165,8 @@ public static class SirdAssistancesForStudentCommand
             return false;
         }
 
-        persistence = new SqlSirdAssistancesForStudentPersistence(
-            new SqlAccountingDbContextFactory(connectionString),
-            new DapperSysSequenceService());
+        persistence = new SqlSirdAssistancesForStudentPersistence(new SqlAccountingDbContextFactory(connectionString),
+            new DapperSysSequenceService(), null, new SqlReportBatchService(ReportBatchCatalog.LoadDefault()));
         issue = default!;
         return true;
     }

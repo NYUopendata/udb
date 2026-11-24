@@ -9,7 +9,8 @@ public sealed record SirdJointDualDegreeStudentsStatisticsImportRequest(
     bool DryRun,
     string OutputFormat,
     SirdJointDualDegreeStudentsStatisticsPersistenceTarget Target = SirdJointDualDegreeStudentsStatisticsPersistenceTarget.Json,
-    string? OutputPath = null);
+    string? OutputPath = null,
+    string? SourceManifestPath = null);
 
 [DataContract("student.sird_joint_dual_degree_students_statistics.persistence_target")]
 public enum SirdJointDualDegreeStudentsStatisticsPersistenceTarget

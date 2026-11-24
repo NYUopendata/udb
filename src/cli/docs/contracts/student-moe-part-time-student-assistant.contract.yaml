@@ -301,3 +301,10 @@ current_components_extension:
   normalization_config: ../../config/student-assistant-components.headers.json
   options: [--source-profile, --data-source, --manifest]
   repeated_production_run: 仍為新增契約；不得將高教已入庫批次再次提交，操作預檢須擋既存scope
+report_batch:
+  status: batch_rollout_2026-11-23
+  design_ref: plan-work 批次匯入/07_校19、08_校21、09_校22
+  activation: IReportBatchService_HasBatchColumn_true_else_legacy_write_unchanged
+  period: YEAR_column_year_batch_SEMESTER_null
+  source_trace: --manifest_required_when_migrated
+  active: unchanged_N_publish_out_of_scope

@@ -9,7 +9,8 @@ public sealed record SirdDelayGraduationStatisticsImportRequest(
     bool DryRun,
     string OutputFormat,
     SirdDelayGraduationStatisticsPersistenceTarget Target = SirdDelayGraduationStatisticsPersistenceTarget.Json,
-    string? OutputPath = null);
+    string? OutputPath = null,
+    string? SourceManifestPath = null);
 
 [DataContract("student.sird_delay_graduation_statistics.persistence_target")]
 public enum SirdDelayGraduationStatisticsPersistenceTarget

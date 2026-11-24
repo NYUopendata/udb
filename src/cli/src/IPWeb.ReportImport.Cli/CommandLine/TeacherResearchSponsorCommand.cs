@@ -1,5 +1,6 @@
 using System.Text.Json;
 using IPWeb.ReportImport.Cli.Configuration;
+using IPWeb.ReportImport.Cli.Infrastructure.Batch;
 using IPWeb.ReportImport.Cli.Infrastructure.Database;
 using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 using IPWeb.ReportImport.Cli.Queries;
@@ -50,7 +51,7 @@ public static class TeacherResearchSponsorCommand
         var query = new DapperUniversityQueryService(new SqlConnectionFactory(connection));
         ITeacherResearchSponsorPersistence persistence = target == ReportPersistenceTarget.Json
             ? new JsonTeacherResearchSponsorPersistence()
-            : new SqlTeacherResearchSponsorPersistence(new SqlAccountingDbContextFactory(connection), new DapperSysSequenceService());
+            : new SqlTeacherResearchSponsorPersistence(new SqlAccountingDbContextFactory(connection), new DapperSysSequenceService(), new SqlReportBatchService(ReportBatchCatalog.LoadDefault()));
         var request = new ImportRequest(file, values.GetValueOrDefault("--sheet"), target == ReportPersistenceTarget.Json,
             "json", values.GetValueOrDefault("--manifest"), target, values.GetValueOrDefault("--output"));
         var outcome = new TeacherResearchSponsorImporter(query, persistence).Import(request);

@@ -146,3 +146,10 @@ http_reliability_amendment:
   causes: [missing_User_Agent_rejected_by_sites_HTTP_302_403_500, 3second_timeout_too_short_for_school_sites, single_attempt_transient_failures]
   changes: [honest_User_Agent_header, default_timeout_15000ms, retry_transient_failures_once]
   unchanged: [result_codes, classification_of_definitive_errors, report_workbook_shape, SQL_semantics]
+report_batch:
+  status: batch_rollout_2026-11-23
+  design_ref: plan-work 批次匯入/10_校14技專
+  activation: trailing_BATCH_ID_bigint_null_column_requires_IReportBatchService_else_BatchServiceRequired
+  period: YEAR_column_year_batch_SEMESTER_null
+  source_trace: --manifest_required_when_migrated
+  active: unchanged_N_publish_out_of_scope

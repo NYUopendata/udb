@@ -9,7 +9,8 @@ public sealed record SirdContinuingEducationAndExchangeStudentsStatisticsImportR
     bool DryRun,
     string OutputFormat,
     SirdContinuingEducationAndExchangeStudentsStatisticsPersistenceTarget Target = SirdContinuingEducationAndExchangeStudentsStatisticsPersistenceTarget.Json,
-    string? OutputPath = null);
+    string? OutputPath = null,
+    string? SourceManifestPath = null);
 
 [DataContract("student.sird_continuing_education_and_exchange_students_statistics.persistence_target")]
 public enum SirdContinuingEducationAndExchangeStudentsStatisticsPersistenceTarget

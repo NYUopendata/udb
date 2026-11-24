@@ -8,6 +8,7 @@ using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 using IPWeb.ReportImport.Cli.Student;
 using IPWeb.AccountingImport.Contracts.Student;
 
+using NSubstitute;
 namespace IPWeb.AccountingImport.UnitTests;
 
 public sealed class StudentInternshipSituationPersistenceTests
@@ -300,6 +301,65 @@ public sealed class StudentInternshipSituationPersistenceTests
         Assert.Equal(20, context.BulkTables[1].Rows[0]["rpt_seq"]);
         Assert.Equal(21, context.BulkTables[1].Rows[1]["rpt_seq"]);
         Assert.Equal(30, context.BulkTables[2].Rows[0]["rpt_seq"]);
+    }
+
+    /// <summary>D10 目標：主表已遷移時，主表與兩張子表都帶同一批號。</summary>
+    [Fact]
+    public void Batch_migrated_stamps_master_and_child_tables_with_same_batch_id()
+    {
+        var (persistence, context, batch, manifest) = CreateBatchPersistence(childHasColumn: true);
+        try
+        {
+            persistence.Commit(CreateWritePlan(), BatchRequest(manifest));
+            Assert.Equal(3, context.BulkTables.Count);
+            Assert.All(context.BulkTables, table => Assert.All(table.Rows.Cast<DataRow>(), row => Assert.Equal(1201L, row["BATCH_ID"])));
+            batch.Received(1).Complete(context, Arg.Any<IPWeb.ReportImport.Cli.Infrastructure.Batch.ReportBatchHandle>(), 1);
+        }
+        finally { File.Delete(manifest); }
+    }
+
+    /// <summary>D10 目標：主表已遷移但子表缺 BATCH_ID 時，在配號與寫入前失敗，不退回舊寫法。</summary>
+    [Fact]
+    public void Batch_migrated_master_with_child_missing_column_fails_before_write()
+    {
+        var (persistence, context, batch, manifest) = CreateBatchPersistence(childHasColumn: false);
+        try
+        {
+            var ex = Assert.Throws<IPWeb.ReportImport.Cli.Accounting.AccountingImportException>(() => persistence.Commit(CreateWritePlan(), BatchRequest(manifest)));
+            Assert.Contains(ex.Issues, i => i.Code == "BatchChildColumnMissing");
+            Assert.Empty(context.BulkTables);
+            Assert.False(context.Committed);
+            batch.DidNotReceiveWithAnyArgs().Begin(default!, default!);
+        }
+        finally { File.Delete(manifest); }
+    }
+
+    /// <summary>目標：未遷移時照舊寫入，三張表都不帶 BATCH_ID。</summary>
+    [Fact]
+    public void Batch_unmigrated_keeps_legacy_write_without_batch_columns()
+    {
+        var context = new RecordingDbContext();
+        var batch = Substitute.For<IPWeb.ReportImport.Cli.Infrastructure.Batch.IReportBatchService>();
+        new SqlStudentInternshipSituationPersistence(new RecordingDbContextFactory(context), () => new DateTime(2026, 11, 24), batch)
+            .Commit(CreateWritePlan(), BatchRequest(null));
+        Assert.All(context.BulkTables, table => Assert.False(table.Columns.Contains("BATCH_ID")));
+    }
+
+    private static StudentInternshipSituationImportRequest BatchRequest(string? manifest) => new(
+        FilePath: "input.xlsx", SheetName: "學10", DryRun: false, OutputFormat: "json",
+        Target: StudentInternshipSituationPersistenceTarget.Mssql, SourceManifestPath: manifest);
+
+    private static (SqlStudentInternshipSituationPersistence, RecordingDbContext, IPWeb.ReportImport.Cli.Infrastructure.Batch.IReportBatchService, string) CreateBatchPersistence(bool childHasColumn)
+    {
+        var manifest = Path.Combine(Path.GetTempPath(), $"internship-{Guid.NewGuid():N}.manifest.json");
+        File.WriteAllText(manifest, """{"sourcePath":"/x/115【校庫】學生類2.xlsx","sourceSha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}""");
+        var context = new RecordingDbContext();
+        var batch = Substitute.For<IPWeb.ReportImport.Cli.Infrastructure.Batch.IReportBatchService>();
+        batch.HasBatchColumn(context, "SIRD_STUDENT_INTERNSHIP_SITUATION").Returns(true);
+        batch.HasChildBatchColumn(context, Arg.Any<string>()).Returns(childHasColumn);
+        batch.Begin(Arg.Any<IAccountingDbContext>(), Arg.Any<IPWeb.ReportImport.Cli.Infrastructure.Batch.ReportBatchStart>())
+            .Returns(c => new IPWeb.ReportImport.Cli.Infrastructure.Batch.ReportBatchHandle(1201, c.Arg<IPWeb.ReportImport.Cli.Infrastructure.Batch.ReportBatchStart>().RawTable, ["KEY"]));
+        return (new SqlStudentInternshipSituationPersistence(new RecordingDbContextFactory(context), () => new DateTime(2026, 11, 24), batch), context, batch, manifest);
     }
 
     private static StudentInternshipSituationWritePlan CreateWritePlan()

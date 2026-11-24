@@ -1,4 +1,6 @@
 using System.Data;
+using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Infrastructure.Batch;
 using IPWeb.ReportImport.Cli.Infrastructure.Database;
 using IPWeb.AccountingImport.Contracts.Student;
 
@@ -6,7 +8,8 @@ namespace IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 
 public sealed class SqlSirdCollegeGrandPeopleStatisticsAndDegreeInfoPersistence(
     IAccountingDbContextFactory contextFactory,
-    Func<DateTime>? clock = null) : ISirdCollegeGrandPeopleStatisticsAndDegreeInfoPersistence
+    Func<DateTime>? clock = null,
+    IReportBatchService? batch = null) : ISirdCollegeGrandPeopleStatisticsAndDegreeInfoPersistence
 {
     private readonly Func<DateTime> _clock = clock ?? (() => DateTime.Now);
 
@@ -15,6 +18,17 @@ public sealed class SqlSirdCollegeGrandPeopleStatisticsAndDegreeInfoPersistence(
         SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportRequest request)
     {
         using var context = contextFactory.Create();
+        // 表冊批次：已遷移（有 BATCH_ID 欄）的表，寫入前確認單一學年度與來源，並取得 manifest 來源追溯。
+        ReportBatchStart? batchStart = null;
+        if (batch is not null && writePlan.Rows.Count > 0 && batch.HasBatchColumn(context, writePlan.TableName))
+        {
+            var years = writePlan.Rows.Select(r => r.Year).Distinct().ToArray();
+            var sources = writePlan.Rows.Select(r => r.DataSource).Distinct(StringComparer.Ordinal).ToArray();
+            if (years.Length != 1 || sources.Length != 1)
+                throw new AccountingImportException([new("BatchScopeMixed", "一批只能有單一學年度與單一資料來源。", null, null)]);
+            var (fileName, sha) = ReportBatchSourceManifest.Read(request.SourceManifestPath);
+            batchStart = new(writePlan.TableName, years[0], null, sources[0], fileName, sha);
+        }
         var trxDate = _clock().ToString("yyyy/MM/dd HH:mm:ss");
         var rptSeqOffset = ReadNextRptSeq(context, writePlan.TableName);
         var rows = writePlan.Rows.Select(row => new SirdCollegeGrandPeopleStatisticsAndDegreeInfoDataModel(
@@ -38,7 +52,16 @@ public sealed class SqlSirdCollegeGrandPeopleStatisticsAndDegreeInfoPersistence(
             TRX_USER_SERIAL_KEY: row.TransactionUserSerialKey,
             DATA_SOURCE: row.DataSource));
 
-        context.BulkInsert(SirdCollegeGrandPeopleStatisticsAndDegreeInfoDataTable.Create(rows));
+        using var table = SirdCollegeGrandPeopleStatisticsAndDegreeInfoDataTable.Create(rows);
+        ReportBatchHandle? handle = null;
+        if (batchStart is not null)
+        {
+            handle = batch!.Begin(context, batchStart);
+            var column = table.Columns.Add("BATCH_ID", typeof(long));
+            foreach (DataRow row in table.Rows) row[column] = handle.BatchId;
+        }
+        context.BulkInsert(table);
+        if (handle is not null) batch!.Complete(context, handle, writePlan.Rows.Count);
         context.Commit();
 
         return new SirdCollegeGrandPeopleStatisticsAndDegreeInfoPersistenceResult(

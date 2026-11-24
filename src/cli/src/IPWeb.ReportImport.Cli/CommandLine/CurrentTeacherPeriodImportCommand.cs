@@ -108,7 +108,7 @@ public static class CurrentTeacherPeriodImportCommand
                     var groups = CurrentTeacherDirectHours.Prepare20(book.Rows, Period, schoolKeys, diagnostics);
                     sourceGroups = groups.Select(g => (object)new { sourceRows = g.Originals.Select(x => x.OriginalRowNumber), originals = g.Originals, targets = g.Targets }).ToArray();
                     plan = groups.SelectMany(x => x.Targets).Cast<object>().ToArray();
-                    if (target == "mssql") written = new SqlTeacherActualMoreThanBasicHoursPersistence(contextFactory, new TeacherActualMoreThanBasicHoursTableGateway()).Commit(groups, boundary).Written;
+                    if (target == "mssql") written = new SqlTeacherActualMoreThanBasicHoursPersistence(contextFactory, new TeacherActualMoreThanBasicHoursTableGateway(), null, new IPWeb.ReportImport.Cli.Infrastructure.Batch.SqlReportBatchService(IPWeb.ReportImport.Cli.Infrastructure.Batch.ReportBatchCatalog.LoadDefault()), options["--manifest"]).Commit(groups, boundary).Written;
                     break;
                 }
                 default:
@@ -117,7 +117,7 @@ public static class CurrentTeacherPeriodImportCommand
                     var rows = CurrentTeacherDirectHours.Prepare21(book.Rows, Period, schoolKeys, diagnostics);
                     sourceGroups = rows.GroupBy(x => x.Original.OriginalRowNumber).Select(g => (object)new { sourceRows = g.First().Originals!.Select(x => x.OriginalRowNumber), originals = g.First().Originals, targets = g.Select(x => x.Target) }).ToArray();
                     plan = rows.Select(x => (object)x.Target).ToArray();
-                    if (target == "mssql") written = new SqlTeacherReducingTeachingHoursPersistence(contextFactory, new TeacherReducingTeachingHoursTableGateway()).Commit(rows, boundary).Written;
+                    if (target == "mssql") written = new SqlTeacherReducingTeachingHoursPersistence(contextFactory, new TeacherReducingTeachingHoursTableGateway(), null, new IPWeb.ReportImport.Cli.Infrastructure.Batch.SqlReportBatchService(IPWeb.ReportImport.Cli.Infrastructure.Batch.ReportBatchCatalog.LoadDefault()), options["--manifest"]).Commit(rows, boundary).Written;
                     break;
                 }
             }

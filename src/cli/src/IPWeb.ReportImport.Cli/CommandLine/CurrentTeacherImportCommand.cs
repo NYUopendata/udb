@@ -56,7 +56,7 @@ public static class CurrentTeacherImportCommand
                 plan=rows.Select(r=>(object)new{r.Source.OriginalRowNumber,r.Source.Year,r.Source.DataSource,r.UniversityKey,r.Source.MoeAuthorize,r.Source.PromotionType,r.Source.PromotionStatus,r.Source.Rank,r.Source.Count,Active="N",HaveData="Y",TeacherPromotionSerialKey=1,TrxUserKey="Robot",TrxUserSerialKey=1}).ToArray();
                 if(target=="mssql")
                 {
-                    var result=new SqlTeacherPromotionPersistence(new SqlAccountingDbContextFactory(cs),new DapperSysSequenceService(),new TeacherPromotionTableGateway(),boundary).Commit(rows);
+                    var result=new SqlTeacherPromotionPersistence(new SqlAccountingDbContextFactory(cs),new DapperSysSequenceService(),new TeacherPromotionTableGateway(),boundary,null,new IPWeb.ReportImport.Cli.Infrastructure.Batch.SqlReportBatchService(IPWeb.ReportImport.Cli.Infrastructure.Batch.ReportBatchCatalog.LoadDefault()),new Dictionary<string,string>{[source]=options["--manifest"]}).Commit(rows);
                     if(result.IgnoredCountDifferences!=0)throw new InvalidDataException("Existing promotion values differ; inspect persisted outcome.");
                     written=result.InsertedRows;
                 }
@@ -72,7 +72,7 @@ public static class CurrentTeacherImportCommand
                 plan=rows.Select(r=>(object)r.Target).ToArray();
                 if(target=="mssql")
                 {
-                    var result=new SqlTeacherPartTimeHourlyFarePersistence(new SqlAccountingDbContextFactory(cs),new DapperSysSequenceService(),new TeacherPartTimeHourlyFareTableGateway()).Commit(rows,new TeacherPartTimeHourlyFareContractBoundary());
+                    var result=new SqlTeacherPartTimeHourlyFarePersistence(new SqlAccountingDbContextFactory(cs),new DapperSysSequenceService(),new TeacherPartTimeHourlyFareTableGateway(),null,new IPWeb.ReportImport.Cli.Infrastructure.Batch.SqlReportBatchService(IPWeb.ReportImport.Cli.Infrastructure.Batch.ReportBatchCatalog.LoadDefault()),options["--manifest"]).Commit(rows,new TeacherPartTimeHourlyFareContractBoundary());
                     if(result.ExitCode!=0){output.WriteLine(JsonSerializer.Serialize(result));return result.ExitCode;}
                     written=result.Written;
                 }
