@@ -19,7 +19,8 @@ class SchoolCheckFixtures:
                     "UPLOADPREP", "UPLOADREPEAT", "UPLOADCONFLICT", "UPLOADREQUEST", "UPLOADREQREPLAY",
                     "UPLOADREQCONFLICT", "UPLOADISSUER", "UPLOADRACE", "UPLOADSTORE", "UPLOADSTOREREPLAY",
                     "UPLOADSTORECONFLICT", "UPLOADDENY", "SUBMITOK", "SUBMITREPLAY", "SUBMITOUTDATED",
-                    "SUBMITREUPLOAD", "SUBMITEDIT", "SUBMITBADNAME")},
+                    "SUBMITREUPLOAD", "SUBMITEDIT", "SUBMITBADNAME", "SUBMITWITHDRAWFIRST", "SUBMITTHENWITHDRAW",
+                    "SUBMITFILEFAIL", "SUBMITFILERETRY")},
                 "SUBMITINCOMPLETE": (1, "PENDING", "N")}.items():
             self.cases[label] = dict(period=uuid.uuid4().hex[:12], form=uuid.uuid4().hex[:12],
                                      school=uuid.uuid4().hex[:12], user=catalog, count=count,

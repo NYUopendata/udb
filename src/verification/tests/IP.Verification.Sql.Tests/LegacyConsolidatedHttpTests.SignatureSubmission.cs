@@ -95,19 +95,84 @@ public sealed partial class LegacyConsolidatedHttpTests
         Assert.Equal("0|", group.Log);
     }
 
+    // WI-11-A02: whichever of withdrawal and upload commits first, the old signature and new check are never both valid.
+    [Fact]
+    public async Task Withdrawal_first_rejects_upload_bound_to_the_earlier_summary()
+    {
+        var f = new CheckWriteFixture("SUBMITWITHDRAWFIRST"); await using var u = new Upload(f); var old = await u.SummaryEtag();
+        await f.Repository().ExecuteAsync(f.Actor, f.Withdraw(await f.ETag(), Guid.NewGuid()));
+        var (status, _) = await u.Post(old, Guid.NewGuid());
+        var group = await u.Group();
+        Assert.Equal(HttpStatusCode.BadRequest, status);
+        Assert.Equal("0|", group.Log);
+    }
+
+    [Fact]
+    public async Task Withdrawal_after_upload_commits_and_invalidates_the_group()
+    {
+        var f = new CheckWriteFixture("SUBMITTHENWITHDRAW"); await using var u = new Upload(f); await u.Post(await u.SummaryEtag(), Guid.NewGuid());
+        var withdraw = await f.Repository().ExecuteAsync(f.Actor, f.Withdraw(await f.ETag(), Guid.NewGuid()));
+        var submission = await f.Submission();
+        Assert.Equal(Application.Persistence.PreUploadCheckWriteStatus.Committed, withdraw.Status);
+        Assert.Equal("1|2|1", submission);
+    }
+
+    // WI-11-A01: a second-file storage failure never yields a valid signature; the attempt and failed file are traceable.
+    [Fact]
+    public async Task Second_file_storage_failure_records_attempt_without_any_submission()
+    {
+        var f = new CheckWriteFixture("SUBMITFILEFAIL"); await using var u = new Upload(f, failSecondSave: true);
+        var (status, json) = await u.Post(await u.SummaryEtag(), Guid.NewGuid());
+        var group = await u.Group(); var attempts = await f.Attempts(); var failure = await u.LastObservation();
+        Assert.Equal(HttpStatusCode.ServiceUnavailable, status);
+        Assert.Equal("SIGNATURE_FILES_UNAVAILABLE", Reason(json));
+        Assert.Equal("0|", group.Log);
+        Assert.Equal("1|N||1", group.Signature);
+        Assert.Equal(1, attempts);
+        Assert.Equal("Unavailable|second", failure);
+    }
+
+    [Fact]
+    public async Task Retry_after_second_file_failure_commits_exactly_one_group()
+    {
+        var f = new CheckWriteFixture("SUBMITFILERETRY"); var root = Directory.CreateTempSubdirectory("wi06-signatures-"); var id = Guid.NewGuid();
+        await using (var failing = new Upload(f, failSecondSave: true, root: root)) await failing.Post(await failing.SummaryEtag(), id);
+        await using var u = new Upload(f, root: root, ownRoot: true);
+        var (status, _) = await u.Post(await u.SummaryEtag(), id);
+        var group = await u.Group(); var attempts = await f.Attempts();
+        Assert.Equal(HttpStatusCode.OK, status);
+        Assert.Equal("1|1", group.Log);
+        Assert.Equal("2|SignatureFile|Y", group.Files);
+        Assert.Equal(1, attempts);
+    }
+
     private sealed record GroupFacts(string Signature, string Log, string Files);
+
+    // Fails only the second save of an upload run, leaving the first file stored.
+    private sealed class FailingSecondSave(LocalSignatureFileStore inner) : Application.Persistence.ISignatureFileStore
+    {
+        private int saves;
+        public Task<Application.Persistence.StoredSignatureFile> SaveAsync(Guid id, ReadOnlyMemory<byte> content, CancellationToken cancellationToken)
+            => Interlocked.Increment(ref saves) == 2 ? throw new IOException("Synthetic second file storage failure.")
+                : inner.SaveAsync(id, content, cancellationToken);
+        public Task<byte[]?> ReadAsync(Application.Persistence.StoredSignatureFile expected, CancellationToken cancellationToken)
+            => inner.ReadAsync(expected, cancellationToken);
+    }
 
     private sealed class Upload : IAsyncDisposable
     {
         private readonly CheckWriteFixture f;
-        private readonly DirectoryInfo root = Directory.CreateTempSubdirectory("wi06-signatures-");
+        private readonly DirectoryInfo root;
+        private readonly bool ownsRoot;
+        private readonly bool failSecondSave;
         private readonly Host host;
         private readonly Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory<Program> app;
         private readonly HttpClient client;
 
-        public Upload(CheckWriteFixture fixture)
+        public Upload(CheckWriteFixture fixture, bool failSecondSave = false, DirectoryInfo? root = null, bool ownRoot = false)
         {
-            f = fixture;
+            f = fixture; this.failSecondSave = failSecondSave;
+            ownsRoot = root is null || ownRoot; this.root = root ?? Directory.CreateTempSubdirectory("wi06-signatures-");
             host = new Host(new Grants(f.ConfigName), new LegacyConsolidatedReportConfigRepository(f.Database, TimeSpan.FromMinutes(5)), f.User, configured: true);
             app = host.WithWebHostBuilder(Configure);
             client = app.CreateClient(); client.DefaultRequestHeaders.Authorization = new("Bearer", host.Token());
@@ -117,6 +182,31 @@ public sealed partial class LegacyConsolidatedHttpTests
         {
             f.Configure(builder);
             builder.ConfigureAppConfiguration(Settings);
+            if (failSecondSave) builder.ConfigureServices(FailSecondSave);
+        }
+        private void FailSecondSave(Microsoft.Extensions.DependencyInjection.IServiceCollection services)
+        {
+            Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.RemoveAll<Application.Persistence.ISignatureFileStore>(services);
+            Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddSingleton<Application.Persistence.ISignatureFileStore>(
+                services, new FailingSecondSave(new LocalSignatureFileStore(root.FullName)));
+        }
+
+        // "<outcome>|<first|second>" of the latest storage observation, relative to the attempt's file order.
+        public async Task<string> LastObservation()
+        {
+            await using var c = await f.Database.OpenAsync();
+            using var command = new SqlCommand("""
+                SELECT TOP(1) JSON_VALUE(l.REASON_JSON,'$.outcome'),
+                    CASE WHEN JSON_VALUE(l.REASON_JSON,'$.failedFileId')=JSON_VALUE(a.MANIFEST_JSON,'$.files[1].id') THEN 'second'
+                         WHEN JSON_VALUE(l.REASON_JSON,'$.failedFileId')=JSON_VALUE(a.MANIFEST_JSON,'$.files[0].id') THEN 'first' END
+                FROM dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE_ATTEMPT_LOG l
+                JOIN dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE_ATTEMPT a ON a.ATTEMPT_KEY=l.ATTEMPT_KEY
+                WHERE a.PERIOD_KEY=@period AND a.UNIVERSITY_KEY=@school ORDER BY l.RPT_SEQ DESC
+                """, c);
+            command.Parameters.Add("@period", SqlDbType.NVarChar, 12).Value = f.Period;
+            command.Parameters.Add("@school", SqlDbType.NVarChar, 50).Value = f.School;
+            await using var r = await command.ExecuteReaderAsync();
+            return await r.ReadAsync() ? r.GetString(0) + "|" + (r.IsDBNull(1) ? "" : r.GetString(1)) : "";
         }
         private void Settings(WebHostBuilderContext context, IConfigurationBuilder config)
             => config.AddInMemoryCollection(new Dictionary<string, string?>
@@ -170,7 +260,7 @@ public sealed partial class LegacyConsolidatedHttpTests
         public async ValueTask DisposeAsync()
         {
             client.Dispose(); await app.DisposeAsync(); await host.DisposeAsync();
-            root.Delete(true);
+            if (ownsRoot) root.Delete(true);
         }
     }
 }

@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 218,
+  "state_revision": 219,
   "path_base": "repository-root",
-  "updated_at": "2026-11-24T02:15:57.623495+00:00",
+  "updated_at": "2026-11-24T02:22:16.253081+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1229,7 +1229,7 @@
     "next_action": {
       "kind": "CONTINUE_INFRASTRUCTURE_CSR_AND_WI06_WIRING",
       "target": "WI-06",
-      "description": "開WI-06-0074：回填WI-06-0073 SHA；補WI-11-A01（第二檔失敗、清理、重試不重複）與A02撤回順序於舊表路徑；接著搬核章單檔刪除（FILE_LOG墓碑）與歷史/附件讀取，完成後同輪刪除原型上傳、提交、總表、刪檔、歷史與其SignatureFixture相依測試。"
+      "description": "開WI-06-0075：回填WI-06-0074 SHA；搬核章單檔刪除（SYS_B_FILE_LOG墓碑、先失效再清理、清理重試）與歷史/附件讀取到舊表，完成後同輪刪原型上傳/提交/總表/刪檔/歷史與SignatureFixture相依測試。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2433,7 +2433,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0070/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0071/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0072/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0073/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0073/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0074/README.md"
         ],
         "review_refs": []
       },
@@ -2525,7 +2526,8 @@
         "WI-06-0070",
         "WI-06-0071",
         "WI-06-0072",
-        "WI-06-0073"
+        "WI-06-0073",
+        "WI-06-0074"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -56844,7 +56846,8 @@
           "src/verification/tools/consolidated_school_check_fixtures.py",
           "src/verification/tools/result_response_rehearsal.py"
         ],
-        "resolved_commit": null
+        "resolved_commit": "250128113d69274b48f65d3095ed3d5d5241c87a",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -56986,9 +56989,135 @@
           "正式資料或IdentityServer接合"
         ]
       }
+    },
+    {
+      "round_id": "WI-06-0074",
+      "kind": "LEGACY_SIGNATURE_ACCEPTANCE_SCENARIOS",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-24T02:22:16.253081+00:00",
+      "finished_at": "2026-11-24T02:22:16.253081+00:00",
+      "start_head": "250128113d69274b48f65d3095ed3d5d5241c87a",
+      "work_outcome": "COMPLETED",
+      "summary": "舊表路徑補驗WI-11-A01（第二檔儲存失敗不產生提交、attempt與失敗檔可追蹤、同requestId重試僅一組）與A02（先撤回則舊總表上傳被拒、先上傳後撤回成功並使該組失效）；僅新增測試",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0059"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/aggregate-design/responsibility-map.md"
+        ],
+        "allowed_actions": [
+          "已確認一期聚合的領域搬移與既有入口接線"
+        ],
+        "blocked_actions": [
+          "正式資料寫入",
+          "完整生命週期或全專案analyzer通過宣稱"
+        ]
+      },
+      "verification": [
+        {
+          "scope": "LegacyConsolidated SQL/HTTP 97例（新增4例WI-11-A01/A02）",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0074/consolidated-sql.log"
+        },
+        {
+          "scope": "三層帶資料降級與還原演練",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0074/downgrade-rehearsal.json"
+        },
+        {
+          "scope": "觸及測試檔CTR",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0074/sql-test-analyzers.log"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0074/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0074/consolidated-sql-first.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0074/consolidated-sql.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0074/downgrade-rehearsal.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0074/sql-test-analyzers.log",
+        "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.SignatureSubmission.cs",
+        "src/verification/tools/consolidated_school_check_fixtures.py"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0074",
+        "expected_parent": "250128113d69274b48f65d3095ed3d5d5241c87a",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0074/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0074/consolidated-sql-first.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0074/consolidated-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0074/downgrade-rehearsal.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0074/sql-test-analyzers.log",
+          "external/as-is-candidates/verification/state.json",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.SignatureSubmission.cs",
+          "src/verification/tools/consolidated_school_check_fixtures.py"
+        ],
+        "resolved_commit": null
+      },
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0074/README.md",
+          "sha256": "1fb1c3fc205eed4bcdcfeeadd4ca098e71be91d889cdd31e5e40c5a4b0797123"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0074/consolidated-sql-first.log",
+          "sha256": "ab4ef01c1b473a7b683154df698c001ad24f9be9e0be2254f4c8839204f1a2ff"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0074/consolidated-sql.log",
+          "sha256": "080ecc49e210ba58e70da675d9f4cc2217ee9a5fc97bbb76f5fb9d23b6e71775"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0074/downgrade-rehearsal.json",
+          "sha256": "56575f673efca8b01ff26da60a72232bee1419601cd8e451f4070f24dec9d636"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0074/sql-test-analyzers.log",
+          "sha256": "5fa9e3bae92f05b4b3ebb5e8613488bb29c289665e684687b4c12557c1451ac4"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.SignatureSubmission.cs",
+          "sha256": "bb4155fc2daf88bb2ba88bf37d9eb69378c0f86f466bbe079a719a520ab92f4e"
+        },
+        {
+          "path": "src/verification/tools/consolidated_school_check_fixtures.py",
+          "sha256": "75d01ac7a6e057fb5f93b8b0df0ef4da2c92c424156dd36676c1c94aed02bd97"
+        }
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "previous_round_reconciliation": {
+        "round_id": "WI-06-0073",
+        "commit": "250128113d69274b48f65d3095ed3d5d5241c87a",
+        "status": "VERIFIED",
+        "basis": "唯一trailer提交250128113，父提交9a2d523a7符合expected_parent；變更路徑與allowed_paths一致"
+      },
+      "remaining_work": [
+        "核章刪檔與歷史/附件讀取搬移後，同輪刪原型上傳/提交/總表/刪檔/歷史與SignatureFixture相依測試",
+        "舊表總表尚未移植的原型情境：原子更新等候、等候後重新驗權、逾時連線池、已知不存在vs未知分派、已知空集合與關閉、名稱與防護、鎖定持有、撤回後重新完成（原碼於test-problem-sources/WI-06-0070）",
+        "核章失效（已核章學校修改檢核）、核章上傳/提交/刪檔、適用表冊與名冊、解鎖、批次、資料來源補正、催辦依序搬到舊表並同輪刪原型；最後刪除verification schema、SchemaMigrator、原型庫與空庫機制",
+        "其他舊表增強功能（FORM稽核/設定/建立回執/更新、school-scope、v1候選）補先封存再降級與帶資料演練",
+        "方向B：正式部署連線由環境變數/容器注入，隔離模式維持寫死防護（另排一輪）",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "SQL測試CTR：觸及檔案時保存原碼後按業務目的拆分"
+      ],
+      "next_action": "開WI-06-0075：回填WI-06-0074 SHA；搬核章單檔刪除（SYS_B_FILE_LOG墓碑、先失效再清理、清理重試）與歷史/附件讀取到舊表，完成後同輪刪原型上傳/提交/總表/刪檔/歷史與SignatureFixture相依測試。",
+      "commit_gate": {
+        "decision": "沿用WI-06-0061：使用者要求每完成一組、驗證通過即提交，不整輪累積",
+        "applied_gate": "建置PASS、相關隔離SQL與Verification.slnx測試PASS、本輪修改檔CSR診斷清零且無新增；WI-18-0022 analyzer opt-in",
+        "not_claimed": [
+          "完整SQL測試CTR通過",
+          "WI-06驗收",
+          "正式資料或IdentityServer接合"
+        ]
+      }
     }
   ],
-  "last_verified_commit": "9a2d523a7d14eeea306f68119f6b74afab501aed",
+  "last_verified_commit": "250128113d69274b48f65d3095ed3d5d5241c87a",
   "completion": {
     "goal_complete": false,
     "all_work_items_accepted": false,
