@@ -109,7 +109,7 @@ public sealed class BatchAdmissionApiTests
                 b.ConfigureAppConfiguration((_,c)=>c.AddInMemoryCollection(new Dictionary<string,string?>
                 {
                     ["VerificationBatch:Mode"]="Enabled",["VerificationBatch:MaximumItems"]="10",
-                    ["VerificationPersistence:Mode"]=invalid=="storage"?"Unconfigured":"IsolatedSql",["VerificationPersistence:ConnectionString"]="Server=127.0.0.1,14339;Database=VerificationMigration;User Id=verification_migration;Password=unused-fixture;TrustServerCertificate=true",["VerificationPersistence:ExpectedMachine"]="fixture",["VerificationPersistence:IdempotencyRetentionSeconds"]="300",
+                    ["VerificationPersistence:Mode"]=invalid=="storage"?"Unconfigured":"LegacyConsolidatedSql",["VerificationPersistence:ConnectionString"]="Server=127.0.0.1,14339;Database=VerificationLegacyConsolidated;User Id=verification_migration;Password=unused-fixture;TrustServerCertificate=true",["VerificationPersistence:ExpectedMachine"]="fixture",["VerificationPersistence:IdempotencyRetentionSeconds"]="300",
                     ["VerificationBatchExecution:Mode"]=enabled?"Enabled":"Unconfigured",["VerificationBatchExecution:MaximumOperationsPerScan"]=invalid=="limit"?"0":"4",["VerificationBatchExecution:PollIntervalMilliseconds"]=invalid=="interval"?"0":"10"
                 }));
                 b.ConfigureServices(s=>{s.RemoveAll<IAccessGrantSource>();s.AddSingleton<IAccessGrantSource>(Access);s.RemoveAll<IBatchRespondRepository>();s.AddSingleton<IBatchRespondRepository>(Repo);s.RemoveAll<IBatchWorkSource>();s.AddSingleton<IBatchWorkSource>(new EmptyWork());if(resolver)s.AddSingleton<IBatchActorResolver>(new Resolver());});

@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 211,
+  "state_revision": 212,
   "path_base": "repository-root",
-  "updated_at": "2026-11-24T00:27:58.420171+00:00",
+  "updated_at": "2026-11-24T00:59:18.288349+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1229,7 +1229,7 @@
     "next_action": {
       "kind": "CONTINUE_INFRASTRUCTURE_CSR_AND_WI06_WIRING",
       "target": "WI-06",
-      "description": "開WI-06-0067：回填WI-06-0066 SHA，回WI-06核心：FORM mutation接既有serial+1與rowversion並行規則、歷史/核章墓碑舊表增強schema與帶資料升版/回退；SQL測試CTR改為觸及檔案時保存原碼後按業務目的拆分。"
+      "description": "開WI-06-0068：回填WI-06-0067 SHA；把學校檢核回覆/撤回搬到舊表路徑（RESULT serial+1、RESULT_LOG歷史與回執、FORM_UNIVERSITY rowversion，同交易稽核），驗A01稽核故障回滾重試一次與A02舊ETag衝突，並同輪刪除對應原型程式；舊表增強schema的降級策略待使用者裁定。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2426,7 +2426,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0063/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0064/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0065/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0066/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0066/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/README.md"
         ],
         "review_refs": []
       },
@@ -2511,7 +2512,8 @@
         "WI-06-0063",
         "WI-06-0064",
         "WI-06-0065",
-        "WI-06-0066"
+        "WI-06-0066",
+        "WI-06-0067"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -54938,7 +54940,8 @@
           "src/verification/tests/IP.Verification.Sql.Tests/BatchJournalMigrationTests.cs",
           "src/verification/tests/IP.Verification.Sql.Tests/SchemaMigrationTests.cs"
         ],
-        "resolved_commit": null
+        "resolved_commit": "306fe21c824eb64328c609051ebe9f9aeda5233a",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -55033,9 +55036,652 @@
         "source": "使用者2026-11-24：「可以，已經測試驗收完畢的空庫，就清除」",
         "scope": "同一隔離container內固定名稱空庫，供migration升降版測試，通過後刪除"
       }
+    },
+    {
+      "round_id": "WI-06-0067",
+      "kind": "SINGLE_PERSISTENCE_PATH",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-24T00:59:18.288349+00:00",
+      "finished_at": "2026-11-24T00:59:18.288349+00:00",
+      "start_head": "306fe21c824eb64328c609051ebe9f9aeda5233a",
+      "work_outcome": "COMPLETED",
+      "summary": "依使用者「不要雙入口」裁定移除API的原型IsolatedSql入口：Mode只接受Unconfigured/LegacyConsolidatedSql，已接舊表的表冊設定與檢核GET照常，其他能力fail closed；移除以原型模式啟動API的143個測試方法與HttpProcessHarness（原碼與SHA-256已保存），原型直接SQL測試暫留作搬移參考",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0059"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/aggregate-design/responsibility-map.md"
+        ],
+        "allowed_actions": [
+          "已確認一期聚合的領域搬移與既有入口接線"
+        ],
+        "blocked_actions": [
+          "正式資料寫入",
+          "完整生命週期或全專案analyzer通過宣稱"
+        ]
+      },
+      "verification": [
+        {
+          "scope": "移除前辨識原型API入口失效案例",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/api-bound-sql-identify.log"
+        },
+        {
+          "scope": "Verification.slnx build and API tests",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/unit-tests.log"
+        },
+        {
+          "scope": "LegacyConsolidated SQL/HTTP（guarded runner）",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/consolidated-sql.log"
+        },
+        {
+          "scope": "原型直接SQL測試（不經API，排除migration/舊表）",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/prototype-sql.log"
+        },
+        {
+          "scope": "拋棄式空庫migration測試，通過後刪庫",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/empty-migration-sql.log"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/api-bound-sql-before-removal.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/api-bound-sql-identify.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/api-bound-sql-runner2.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/consolidated-sql.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/empty-migration-sql.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/failed-by-cause.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/fixture-trigger-cleanup.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/prototype-sql-runner.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/prototype-sql.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/removal-plan.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/unit-tests.log",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/BatchAdmissionApiTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/BatchHostSqlTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/BatchHttpProcessRecoveryTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/BatchOperationApiSqlTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/BatchOperationListSqlTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/ConfigurationListHttpTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/IP.Verification.HttpProcessHarness/IP.Verification.HttpProcessHarness.csproj",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/IP.Verification.HttpProcessHarness/Program.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/IP.Verification.HttpProcessHarness/SignatureUploadHarness.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/InitialSchoolAssignmentSqlTests.ApplicabilityHttp.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/InitialSchoolAssignmentSqlTests.Http.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/InitialSchoolAssignmentSqlTests.NativeProgress.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.HistoryHttp.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.Http.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.NativeSignatureEvidence.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.Reseal.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SignatureAttachmentDeletionHttp.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SignatureAttachmentReadHttp.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SignatureHistoryHttp.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SignatureReplayState.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SignatureUploadHttp.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SignatureUploadProcess.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SummaryDownloadHttp.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SummaryHttp.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.UnlockBoundaries.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.UnlockGrantCreate.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.UnlockGrantReads.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/ReportCheckReadSqlTests.Http.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/ReportCheckReadSqlTests.ListHttp.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/ReportConfigHttpTests.Update.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/ReportConfigHttpTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/SchoolProgressListSqlTests.Http.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/SchoolProgressReadSqlTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/StageHttpTests.cs",
+        "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/manifest.json",
+        "src/verification/README.md",
+        "src/verification/contracts/legacy-consolidated-runtime.md",
+        "src/verification/src/IP.Verification.Api/BatchExecutionRegistration.cs",
+        "src/verification/src/IP.Verification.Api/BatchOperationRegistration.cs",
+        "src/verification/src/IP.Verification.Api/PersistenceRegistration.cs",
+        "src/verification/src/IP.Verification.Api/ReminderRegistration.cs",
+        "src/verification/src/IP.Verification.Api/SignatureEvidenceRegistration.cs",
+        "src/verification/src/IP.Verification.Api/SignatureUploadRegistration.cs",
+        "src/verification/src/IP.Verification.Api/UnlockGrantRegistration.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/BatchAdmissionApiTests.cs",
+        "src/verification/tests/IP.Verification.HttpProcessHarness/IP.Verification.HttpProcessHarness.csproj",
+        "src/verification/tests/IP.Verification.HttpProcessHarness/Program.cs",
+        "src/verification/tests/IP.Verification.HttpProcessHarness/SignatureUploadHarness.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/BatchHostSqlTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/BatchHttpProcessRecoveryTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/BatchOperationApiSqlTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/BatchOperationListSqlTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/ConfigurationListHttpTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj",
+        "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.ApplicabilityHttp.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.Http.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.NativeProgress.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.HistoryHttp.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Http.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.NativeSignatureEvidence.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Reseal.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentDeletionHttp.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentReadHttp.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureHistoryHttp.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureReplayState.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadHttp.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadProcess.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SummaryDownloadHttp.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SummaryHttp.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockBoundaries.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockGrantCreate.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockGrantReads.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.Http.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.ListHttp.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.Update.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressListSqlTests.Http.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressReadSqlTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/StageHttpTests.cs"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0067",
+        "expected_parent": "306fe21c824eb64328c609051ebe9f9aeda5233a",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/api-bound-sql-before-removal.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/api-bound-sql-identify.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/api-bound-sql-runner2.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/consolidated-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/empty-migration-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/failed-by-cause.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/fixture-trigger-cleanup.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/prototype-sql-runner.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/prototype-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/removal-plan.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/unit-tests.log",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/BatchAdmissionApiTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/BatchHostSqlTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/BatchHttpProcessRecoveryTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/BatchOperationApiSqlTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/BatchOperationListSqlTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/ConfigurationListHttpTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/IP.Verification.HttpProcessHarness/IP.Verification.HttpProcessHarness.csproj",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/IP.Verification.HttpProcessHarness/Program.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/IP.Verification.HttpProcessHarness/SignatureUploadHarness.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/InitialSchoolAssignmentSqlTests.ApplicabilityHttp.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/InitialSchoolAssignmentSqlTests.Http.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/InitialSchoolAssignmentSqlTests.NativeProgress.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.HistoryHttp.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.Http.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.NativeSignatureEvidence.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.Reseal.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SignatureAttachmentDeletionHttp.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SignatureAttachmentReadHttp.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SignatureHistoryHttp.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SignatureReplayState.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SignatureUploadHttp.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SignatureUploadProcess.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SummaryDownloadHttp.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SummaryHttp.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.UnlockBoundaries.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.UnlockGrantCreate.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.UnlockGrantReads.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/ReportCheckReadSqlTests.Http.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/ReportCheckReadSqlTests.ListHttp.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/ReportConfigHttpTests.Update.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/ReportConfigHttpTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/SchoolProgressListSqlTests.Http.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/SchoolProgressReadSqlTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/StageHttpTests.cs",
+          "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/manifest.json",
+          "external/as-is-candidates/verification/state.json",
+          "src/verification/README.md",
+          "src/verification/contracts/legacy-consolidated-runtime.md",
+          "src/verification/src/IP.Verification.Api/BatchExecutionRegistration.cs",
+          "src/verification/src/IP.Verification.Api/BatchOperationRegistration.cs",
+          "src/verification/src/IP.Verification.Api/PersistenceRegistration.cs",
+          "src/verification/src/IP.Verification.Api/ReminderRegistration.cs",
+          "src/verification/src/IP.Verification.Api/SignatureEvidenceRegistration.cs",
+          "src/verification/src/IP.Verification.Api/SignatureUploadRegistration.cs",
+          "src/verification/src/IP.Verification.Api/UnlockGrantRegistration.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/BatchAdmissionApiTests.cs",
+          "src/verification/tests/IP.Verification.HttpProcessHarness/IP.Verification.HttpProcessHarness.csproj",
+          "src/verification/tests/IP.Verification.HttpProcessHarness/Program.cs",
+          "src/verification/tests/IP.Verification.HttpProcessHarness/SignatureUploadHarness.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/BatchHostSqlTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/BatchHttpProcessRecoveryTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/BatchOperationApiSqlTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/BatchOperationListSqlTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/ConfigurationListHttpTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj",
+          "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.ApplicabilityHttp.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.Http.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.NativeProgress.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.HistoryHttp.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Http.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.NativeSignatureEvidence.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Reseal.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentDeletionHttp.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentReadHttp.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureHistoryHttp.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureReplayState.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadHttp.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadProcess.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SummaryDownloadHttp.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SummaryHttp.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockBoundaries.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockGrantCreate.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockGrantReads.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.Http.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.ListHttp.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.Update.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressListSqlTests.Http.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressReadSqlTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/StageHttpTests.cs"
+        ],
+        "resolved_commit": null
+      },
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/README.md",
+          "sha256": "44c445b7a2f17fa02972ea17ee8be1275dc61ad99babd9ae753f7ae2039506f4"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/api-bound-sql-before-removal.log",
+          "sha256": "f431199222ef70a1de8fa3d5066d04c37330a07cb154132b08e1e9dd907aca39"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/api-bound-sql-identify.log",
+          "sha256": "138529d24b6693130ed2f7abef43e89da6dacd56058a14113be7b3fc9abc82d9"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/api-bound-sql-runner2.py",
+          "sha256": "7686316b93537c30eee6447fa03616ddf1b5337e266a84a374edfbd8b1b979f5"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/consolidated-sql.log",
+          "sha256": "a2fc3156866958e355a0b083ab50f13cc6df0f4041202bfd92d79d2606662800"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/empty-migration-sql.log",
+          "sha256": "705e8e4e448fdae0ed2d6e2922849a27731079c0cbef8212eeef43f2d8c265e2"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/failed-by-cause.json",
+          "sha256": "7cb86f8bf9ca47cce760d8bedeb23b1d235a061535e0012bb560fa439a06da1c"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/fixture-trigger-cleanup.json",
+          "sha256": "19523e9e20bb87df4f1d0ddf5b856c63a4ad38e0455edb79d460081095a060ff"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/prototype-sql-runner.py",
+          "sha256": "7ec267daa0ead75a23aa515c59db8eea03813fa50742de0397002c9136790d57"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/prototype-sql.log",
+          "sha256": "696f26c032346503c9badae1749446a897fbd44f64920c9ffcd7287fd5a05d92"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/removal-plan.json",
+          "sha256": "731d3db23493419ea66e898211f2a37c4e96c22d3890a412e3d10d7f6547a5f2"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0067/unit-tests.log",
+          "sha256": "c75f1f81dd8657f59f4fdd5de3e78cb1bc4832405094d3e9b52fbc22a1521107"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/BatchAdmissionApiTests.cs",
+          "sha256": "2307537c07cdff77134a209e6d00db2cb112407812bb4ffb76d053dbe1a88cc8"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/BatchHostSqlTests.cs",
+          "sha256": "b92dc564d738841c48195987028db30e21782fb28c05f872e33fa4255d3eb0cd"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/BatchHttpProcessRecoveryTests.cs",
+          "sha256": "6814186603d87dc3675f14539edc2a7e9eb14fe1bba83c0ead50eb8d1aa80e90"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/BatchOperationApiSqlTests.cs",
+          "sha256": "3b2e3d6e008a269bd66f7eba4b0f90d5fdc715100dadafba8d58b990c775c479"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/BatchOperationListSqlTests.cs",
+          "sha256": "3fa283e8c165c2cbcacd323dcc18afee955543a5a3c223116032929505ee4de2"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/ConfigurationListHttpTests.cs",
+          "sha256": "a7f0f7e2dddbb668b0be3d7bdb550bb988394cc9ffdc152b6e4c2c8405262bb4"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/IP.Verification.HttpProcessHarness/IP.Verification.HttpProcessHarness.csproj",
+          "sha256": "41330955f3a1a229eae77ba7ab28f8198e00c2e1ef7cfac3335fe267c1abec02"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/IP.Verification.HttpProcessHarness/Program.cs",
+          "sha256": "61414d9bd5ecff140ff296a01babc77a0897d9a7db67f78b2052aeb369a4af34"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/IP.Verification.HttpProcessHarness/SignatureUploadHarness.cs",
+          "sha256": "7a3508bf952d05e34e7e2b1b29781f1ea86267b5f3bd03d774f28cbb6beab0bc"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/InitialSchoolAssignmentSqlTests.ApplicabilityHttp.cs",
+          "sha256": "a72b30380121959a690eb0783041a17e82d361db44e03bb2d787bfb0f0e909a5"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/InitialSchoolAssignmentSqlTests.Http.cs",
+          "sha256": "587f4637b1bfa8890e71deaccc54dd87df8e17977e5a30d693eb6df2be309104"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/InitialSchoolAssignmentSqlTests.NativeProgress.cs",
+          "sha256": "6faa6b35bf0002acfbea8f0203b4066609b786ed7a4d14938d1a2eb54d2fb55e"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.HistoryHttp.cs",
+          "sha256": "7108314563bfcc502e383e8feb9dfea8a399b64db20a06257fbb1293581519cb"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.Http.cs",
+          "sha256": "a6dabef3fcdeee5fd9cedc5eb16c29c7dd9be0388a7370f376f51527fa3df1d7"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.NativeSignatureEvidence.cs",
+          "sha256": "0feeec03db837fa0ab246bd56bd2da57187d9d09e42631bad316908e2e7c4a65"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.Reseal.cs",
+          "sha256": "9f7c60c7d6a2b77441c7ac047b5d5bad0038fca31185715f6ae43456585d90c9"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SignatureAttachmentDeletionHttp.cs",
+          "sha256": "ec18e16d4a667fe7b1a3b8cf23834c9360e8303686d45b06611e21faa2f0e7f0"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SignatureAttachmentReadHttp.cs",
+          "sha256": "1bd9582e35eb80dc6b86718add5e281a9a0cb8e70460dcb0d9c216866fccaa63"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SignatureHistoryHttp.cs",
+          "sha256": "657e4ec6d841a7a82412e1e8b99cf5ffeef7c5f30c616d1ad82ce1e348e79c4b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SignatureReplayState.cs",
+          "sha256": "20235ec069a4df1230459d310ff2f2fb176eaf93180768c551118c0d43f7b4ea"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SignatureUploadHttp.cs",
+          "sha256": "339cb28dc31372303387ace7dcec971129d5341365c1410aa7d421e528dcd588"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SignatureUploadProcess.cs",
+          "sha256": "752df435b40f9a63727232ba52bf60eefe3b26fd192b4fbed12c48a5b7a8639c"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SummaryDownloadHttp.cs",
+          "sha256": "1b19cfdbdb774188d7945723b6acd18d377270a1e370612eb9d82fe16e377b45"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SummaryHttp.cs",
+          "sha256": "3bbb28051699b7c83c5d0f12ae6ba3031f7e0682e8305f0e8208cd92eaa58bea"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.UnlockBoundaries.cs",
+          "sha256": "08e74ca46431ca87812ea80be5d5989ac108816e7348d669b9c6cd7077dc02e0"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.UnlockGrantCreate.cs",
+          "sha256": "e504c334a7d6dda9df3e894a1f9f359e0353b1ea2e8e2cc2e9f056764d99114b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.UnlockGrantReads.cs",
+          "sha256": "a8a9c885d37c3efea7e9384393d4142805404ea8a85a7a34466b25d0f3479db0"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/ReportCheckReadSqlTests.Http.cs",
+          "sha256": "c590d6a301d764a376b15963dc5d332e9d9ec7a3e13cd689bf7bc6b9e2ccc9d9"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/ReportCheckReadSqlTests.ListHttp.cs",
+          "sha256": "6901fdb5104f3bea57bf1313b442ae38f1f08c8e399df163e15aaae1ffeab480"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/ReportConfigHttpTests.Update.cs",
+          "sha256": "a09758eee8346d1bb0135ccaaa52e32ef867addd61417b1fac0eafe8e00aa01e"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/ReportConfigHttpTests.cs",
+          "sha256": "5dd1c20e7e6b235048cfdc0dda1bdc9fc21d9796f6a98bd1543fbaf263c7e20f"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/SchoolProgressListSqlTests.Http.cs",
+          "sha256": "b9ff32bad4f387860c8c4b659e5a338d201add4fed083ea3e0b1fc4bb642acfa"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/SchoolProgressReadSqlTests.cs",
+          "sha256": "0e59015bbfaa07f0fdae2f156174eafefd6aa0dc1a5af6a4a0b5cb987a608861"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/StageHttpTests.cs",
+          "sha256": "fb1502b0c91e3494e55099874e947e7f97c478759697fd9d384c65da492a5433"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/manifest.json",
+          "sha256": "62e7d13d88ce4a08c3942de7d1689c2915dbce10d28b8927c625a4866b2a79d5"
+        },
+        {
+          "path": "src/verification/README.md",
+          "sha256": "25f8f8a3e640e48b8aac3bc6740d0f7ec70497e6b3b1e81d429cadaf63059de3"
+        },
+        {
+          "path": "src/verification/contracts/legacy-consolidated-runtime.md",
+          "sha256": "d762f227a6a91544edad2077cd99148481880e9a162efcd6ecb89cba9f5e592f"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/BatchExecutionRegistration.cs",
+          "sha256": "50a8b4eb5a1c1b2afc33e44f0179ca09cbe4f67b06e2966530db747f058269f0"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/BatchOperationRegistration.cs",
+          "sha256": "e3ef62b390886008c45617fabcb5424b79a7ca28d365623c0ad1c6f873acbafe"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/PersistenceRegistration.cs",
+          "sha256": "54e034170ca9918ac00464bca9727b7a79901cb695f014662c469fecbb5cf82a"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/ReminderRegistration.cs",
+          "sha256": "656bcc0f6bf5424f194eb111babe3382be98cfc7c192bb41f1e94dbfa5f382a1"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/SignatureEvidenceRegistration.cs",
+          "sha256": "6b8c4cf2fc21d655044f5968259cf01a1b5d1f31ea1e207d79caab351552f44e"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/SignatureUploadRegistration.cs",
+          "sha256": "be8501e2a5c0cb5ab15d71582ab13d381dc7380bafb0d4932d2e5a00cd3a24c9"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/UnlockGrantRegistration.cs",
+          "sha256": "ec1d9185b16a9c1ef2837843d0530977c509e9a33ce958ed98234389f4eb1e8c"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/BatchAdmissionApiTests.cs",
+          "sha256": "63f5fcc0b31024d7520d9d30de0f75d9dc5c848a1be89161820ed35dfb4975c0"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.HttpProcessHarness/IP.Verification.HttpProcessHarness.csproj",
+          "deleted": true
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.HttpProcessHarness/Program.cs",
+          "deleted": true
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.HttpProcessHarness/SignatureUploadHarness.cs",
+          "deleted": true
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchHostSqlTests.cs",
+          "deleted": true
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchHttpProcessRecoveryTests.cs",
+          "deleted": true
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchOperationApiSqlTests.cs",
+          "deleted": true
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/BatchOperationListSqlTests.cs",
+          "sha256": "43e9f0e63cdf5434556336030ec68c4a932a135e54c97e4648d44dd24db3a4d6"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/ConfigurationListHttpTests.cs",
+          "deleted": true
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj",
+          "sha256": "35f69565099d79cedf765c941e15bdbb0e7f709a02c61d971692534dc4dc747c"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.ApplicabilityHttp.cs",
+          "deleted": true
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.Http.cs",
+          "deleted": true
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.NativeProgress.cs",
+          "sha256": "d8c0bae5dac5800174a98ba484a990410bcfb97c37421d6fbefdc2eb1b6d52c1"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.HistoryHttp.cs",
+          "deleted": true
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Http.cs",
+          "deleted": true
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.NativeSignatureEvidence.cs",
+          "sha256": "cf523bc5d7e5fd2bd819f862a5f4ed568ccc23f45973870d586b27f7ce308c83"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Reseal.cs",
+          "sha256": "adaf66605b23fcc322bb21af5690387a15a930ff1db74261844b2d1393b1a160"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentDeletionHttp.cs",
+          "deleted": true
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentReadHttp.cs",
+          "deleted": true
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureHistoryHttp.cs",
+          "deleted": true
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureReplayState.cs",
+          "deleted": true
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadHttp.cs",
+          "deleted": true
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadProcess.cs",
+          "deleted": true
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SummaryDownloadHttp.cs",
+          "deleted": true
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SummaryHttp.cs",
+          "deleted": true
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockBoundaries.cs",
+          "sha256": "57185cea03f19adf7e6413b9cf8df8fb1be402756361e4241237fdc93f5fd957"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockGrantCreate.cs",
+          "sha256": "8c8093e777b52899f750741b559caced2c8317808e402b4bd8dfad4fb5dc4848"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockGrantReads.cs",
+          "deleted": true
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.Http.cs",
+          "deleted": true
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.ListHttp.cs",
+          "deleted": true
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.Update.cs",
+          "deleted": true
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.cs",
+          "deleted": true
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressListSqlTests.Http.cs",
+          "deleted": true
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressReadSqlTests.cs",
+          "sha256": "8d2efd21209f713dc16e2068f05c4fa64880e7ea8837d2fcfa026fac6b91fe9b"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/StageHttpTests.cs",
+          "deleted": true
+        }
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "previous_round_reconciliation": {
+        "round_id": "WI-06-0066",
+        "commit": "306fe21c824eb64328c609051ebe9f9aeda5233a",
+        "status": "VERIFIED",
+        "basis": "唯一trailer提交306fe21c8，父提交14c91bfb6符合expected_parent；變更路徑與allowed_paths一致"
+      },
+      "remaining_work": [
+        "逐能力搬到舊表路徑並同輪刪原型：檢核回覆/撤回→核章上傳/提交/刪檔→適用表冊與名冊→解鎖→批次→資料來源補正→催辦；最後刪除verification schema、SchemaMigrator、原型庫與空庫機制",
+        "舊表增強schema降級策略（封存後降級／有資料拒絕／丟棄增強中繼資料）待使用者裁定，再做帶資料升版與降級演練",
+        "方向B：正式部署連線由環境變數/容器注入，隔離模式維持寫死防護（另排一輪）",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "RESULT_LOG append-only權限、舊清理影響及serial分配驗證",
+        "SQL測試CTR：觸及檔案時保存原碼後按業務目的拆分"
+      ],
+      "next_action": "開WI-06-0068：回填WI-06-0067 SHA；把學校檢核回覆/撤回搬到舊表路徑（RESULT serial+1、RESULT_LOG歷史與回執、FORM_UNIVERSITY rowversion，同交易稽核），驗A01稽核故障回滾重試一次與A02舊ETag衝突，並同輪刪除對應原型程式；舊表增強schema的降級策略待使用者裁定。",
+      "commit_gate": {
+        "decision": "沿用WI-06-0061：使用者要求每完成一組、驗證通過即提交，不整輪累積",
+        "applied_gate": "建置PASS、相關隔離SQL與Verification.slnx測試PASS、本輪修改檔CSR診斷清零且無新增；WI-18-0022 analyzer opt-in",
+        "not_claimed": [
+          "完整SQL測試CTR通過",
+          "WI-06驗收",
+          "正式資料或IdentityServer接合"
+        ]
+      },
+      "user_authorization": {
+        "source": "使用者2026-11-24：「你做了雙入口…… ，我不要這樣」；對「本輪先拆雙入口、之後逐功能搬移並同輪刪原型」回覆「可以」；連線設定方向回覆「b」",
+        "scope": "API只保留舊表補強單一持久化路徑；未搬移能力fail closed"
+      }
     }
   ],
-  "last_verified_commit": "14c91bfb656af7d8fef1173064ec658fab43ead5",
+  "last_verified_commit": "306fe21c824eb64328c609051ebe9f9aeda5233a",
   "completion": {
     "goal_complete": false,
     "all_work_items_accepted": false,

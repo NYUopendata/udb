@@ -214,39 +214,6 @@ public sealed class SchoolProgressReadSqlTests
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => new SqlSchoolProgressReadRepository(db, new UnconfiguredSignatureEvidenceVerifier()).ReadAsync("verificationPeriods/p115/schoolVerifications/s01", cancel.Token));
     }
 
-    [Theory]
-    [InlineData(0, null, "NOT_STARTED")]
-    [InlineData(4, null, "IN_PROGRESS")]
-    [InlineData(10, null, "IN_PROGRESS")]
-    [InlineData(10, 11L, "COMPLETED")]
-    public async Task Product_http_reads_real_sql_school_snapshot_without_mutations(int completed, long? submitted, string progress)
-    {
-        await using var f = await Fixture.Create(10, completed, submitted); var before = await f.FactsText();
-        await using var host = new ProgressHost(f.Grants, f.Verifier); using var client = host.CreateClient();
-        client.DefaultRequestHeaders.Authorization = new("Bearer", host.Token());
-        using var response = await client.GetAsync("/v1/" + f.Name);
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode); Assert.True(response.Headers.CacheControl?.NoStore);
-        using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync()); var data = json.RootElement;
-        Assert.Equal(f.Name, data.GetProperty("name").GetString()); Assert.Equal(10, data.GetProperty("totalCount").GetInt32());
-        Assert.Equal(completed, data.GetProperty("completedCount").GetInt32()); Assert.Equal(progress, data.GetProperty("progressState").GetString());
-        Assert.Equal("11", data.GetProperty("signatureRequirementRevision").GetString()); Assert.Equal(before, await f.FactsText()); Assert.Equal(0, await f.Audits());
-        using var scope = host.Services.CreateScope(); Assert.IsType<SqlSchoolProgressReadRepository>(scope.ServiceProvider.GetRequiredService<ISchoolProgressReadRepository>());
-    }
-    [Theory]
-    [InlineData(0, false, false, 200)]
-    [InlineData(2, false, false, 503)]
-    [InlineData(2, true, true, 503)]
-    public async Task Product_http_never_treats_unknown_signature_as_valid_submission(int total, bool configureVerifier, bool removeEvidence, int status)
-    {
-        await using var f = await Fixture.Create(total, total, total == 0 ? null : 11);
-        if (removeEvidence) await f.Execute("UPDATE verification.SchoolVerification SET CurrentSignatureEvidenceId=NULL WHERE PeriodId=@p");
-        await using var host = new ProgressHost(f.Grants, configureVerifier ? f.Verifier : null); using var client = host.CreateClient();
-        client.DefaultRequestHeaders.Authorization = new("Bearer", host.Token()); using var response = await client.GetAsync("/v1/" + f.Name);
-        Assert.Equal(status, (int)response.StatusCode); using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
-        if (status == 200) Assert.Equal("NOT_REQUIRED", json.RootElement.GetProperty("progressState").GetString());
-        else Assert.Contains(json.RootElement.GetProperty("error").GetProperty("details").EnumerateArray(), x => x.GetProperty("@type").GetString() == "type.googleapis.com/google.rpc.ErrorInfo" && x.GetProperty("reason").GetString() == "SCHOOL_PROGRESS_DATA_UNAVAILABLE");
-        Assert.Equal(0, await f.Audits());
-    }
     [Fact]
     public async Task Real_sql_command_timeout_becomes_unavailable_and_reader_recovers_without_writes()
     {
@@ -264,32 +231,6 @@ public sealed class SchoolProgressReadSqlTests
         Assert.Equal(1, SchoolProgress.Evaluate(recovered.Facts).CompletedCount); Assert.Equal(before, await f.FactsText()); Assert.Equal(0, await f.Audits());
     }
     [Fact]
-    public async Task Product_http_timeout_releases_single_connection_pool_and_same_client_recovers()
-    {
-        await using var f = await Fixture.Create(2, 1); var before = await f.FactsText();
-        await using var host = new ProgressHost(f.Grants, f.Verifier, shortTimeout: true); using var client = host.CreateClient();
-        client.DefaultRequestHeaders.Authorization = new("Bearer", host.Token());
-        using var baseline = await client.GetAsync("/v1/" + f.Name); Assert.Equal(HttpStatusCode.OK, baseline.StatusCode);
-        await using (var blocker = await f.Db.OpenAsync())
-        await using (var transaction = (SqlTransaction)await blocker.BeginTransactionAsync())
-        {
-            await HoldStage(blocker, transaction, f.Period);
-            try
-            {
-                for (var i = 0; i < 2; i++)
-                {
-                    using var failed = await client.GetAsync("/v1/" + f.Name);
-                    await AssertHttpError(failed, 503, "PERSISTENCE_UNAVAILABLE");
-                }
-                Assert.Equal(1, f.Verifier.Calls); // Only the baseline reached the external verifier.
-            }
-            finally { await transaction.RollbackAsync(); }
-        }
-        using var response = await client.GetAsync("/v1/" + f.Name); Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync()); Assert.Equal(1, json.RootElement.GetProperty("completedCount").GetInt32());
-        Assert.Equal(2, f.Verifier.Calls); Assert.Equal(before, await f.FactsText()); Assert.Equal(0, await f.Audits());
-    }
-    [Fact]
     public async Task Cancellation_with_blocked_sql_stays_cancellation_and_reader_can_be_reused()
     {
         await using var f = await Fixture.Create(2, 1);
@@ -301,25 +242,6 @@ public sealed class SchoolProgressReadSqlTests
             finally { await transaction.RollbackAsync(); }
         }
         Assert.Equal(0, f.Verifier.Calls); Assert.NotNull(await f.Repo.ReadAsync(f.Name, default)); Assert.Equal(0, await f.Audits());
-    }
-    [Fact]
-    public async Task Unexpected_external_verifier_fault_is_not_mislabeled_as_sql_unavailability()
-    {
-        await using var f = await Fixture.Create(2, 1); var before = await f.FactsText();
-        f.Verifier.OnVerify = () => throw new InvalidOperationException("secret-sentinel external source error");
-        await using var host = new ProgressHost(f.Grants, f.Verifier); using var client = host.CreateClient();
-        client.DefaultRequestHeaders.Authorization = new("Bearer", host.Token());
-        using var response = await client.GetAsync("/v1/" + f.Name); await AssertHttpError(response, 500, "INTERNAL_ERROR");
-        Assert.Equal(before, await f.FactsText()); Assert.Equal(0, await f.Audits());
-    }
-    [Fact]
-    public async Task Sql_machine_guard_failure_remains_safe_internal_error()
-    {
-        await using var f = await Fixture.Create(2, 1); var before = await f.FactsText();
-        await using var host = new ProgressHost(f.Grants, f.Verifier, wrongMachine: true); using var client = host.CreateClient();
-        client.DefaultRequestHeaders.Authorization = new("Bearer", host.Token());
-        using var response = await client.GetAsync("/v1/" + f.Name); await AssertHttpError(response, 500, "INTERNAL_ERROR");
-        Assert.Equal(0, f.Verifier.Calls); Assert.Equal(before, await f.FactsText()); Assert.Equal(0, await f.Audits());
     }
     private static async Task AssertHttpError(HttpResponseMessage response, int status, string reason)
     {
@@ -341,33 +263,6 @@ public sealed class SchoolProgressReadSqlTests
     }
     private static IsolatedSqlDatabase ShortTimeoutDatabase() => new(TimeoutConnectionString(), Environment.GetEnvironmentVariable("VERIFICATION_SQL_MACHINE") ?? "");
 
-    private sealed class ProgressHost(Grants grants, ISignatureEvidenceVerifier? verifier, bool shortTimeout = false, bool wrongMachine = false) : WebApplicationFactory<Program>
-    {
-        private readonly RSA key = RSA.Create(2048);
-        protected override void ConfigureWebHost(IWebHostBuilder builder)
-        {
-            builder.ConfigureAppConfiguration((_, c) => c.AddInMemoryCollection(new Dictionary<string, string?>
-            {
-                ["Identity:Profile"] = "Udb", ["Identity:Issuer"] = "https://identity.example.invalid", ["Identity:Audience"] = "progress-sql",
-                ["Identity:PublicKeyPem"] = key.ExportSubjectPublicKeyInfoPem(), ["Identity:SessionEndpoint"] = "https://identity.example.invalid/auth/api/v1/auth/session",
-                ["VerificationPersistence:Mode"] = "IsolatedSql", ["VerificationPersistence:ConnectionString"] = shortTimeout ? TimeoutConnectionString() : Environment.GetEnvironmentVariable("VERIFICATION_SQL_CONNECTION"),
-                ["VerificationPersistence:ExpectedMachine"] = wrongMachine ? "secret-sentinel-machine" : Environment.GetEnvironmentVariable("VERIFICATION_SQL_MACHINE"), ["VerificationPersistence:IdempotencyRetentionSeconds"] = "300",
-                ["VerificationProgress:Mode"] = "Enabled", ["VerificationProgress:MaximumSnapshotAgeSeconds"] = "60"
-            }));
-            builder.ConfigureServices(s =>
-            {
-                s.RemoveAll<IAccessGrantSource>(); s.AddSingleton<IAccessGrantSource>(grants);
-                if (verifier is not null) { s.RemoveAll<ISignatureEvidenceVerifier>(); s.AddSingleton(verifier); }
-                s.AddHttpClient("IdentitySession").ConfigurePrimaryHttpMessageHandler(() => new Session());
-            });
-        }
-        public string Token() => new JwtSecurityTokenHandler().WriteToken(new JwtSecurityToken("https://identity.example.invalid", "progress-sql",
-            [new Claim("sub", "11111111-1111-1111-1111-111111111111"), new Claim("auth_ver", "22222222-2222-2222-2222-222222222222"), new Claim("user_key", "http-user")],
-            DateTime.UtcNow.AddMinutes(-1), DateTime.UtcNow.AddMinutes(5), new SigningCredentials(new RsaSecurityKey(key), SecurityAlgorithms.RsaSha256)));
-        protected override void Dispose(bool disposing) { base.Dispose(disposing); if (disposing) key.Dispose(); }
-        private sealed class Session : HttpMessageHandler
-        { protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken token) => Task.FromResult(new HttpResponseMessage(HttpStatusCode.NoContent)); }
-    }
 
     private sealed class Verifier : ISignatureEvidenceVerifier
     {

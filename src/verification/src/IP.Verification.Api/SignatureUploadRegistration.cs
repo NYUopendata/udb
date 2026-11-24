@@ -16,52 +16,13 @@ internal static class SignatureUploadRegistration
 {
     public static IServiceCollection AddSignatureUploads(this IServiceCollection services)
     {
-        services.AddScoped<SignatureUploadRuntime>(provider =>
-        {
-            var storage = provider.GetRequiredService<IOptions<SignatureEvidenceOptions>>().Value;
-            if (storage.Mode == "Unconfigured") return new(null, TimeSpan.Zero);
-            var sql = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
-            var database = new IsolatedSqlDatabase(sql.ConnectionString, sql.ExpectedMachine);
-            var authorizer = provider.GetRequiredService<ResourceAuthorizer>();
-            var files = provider.GetRequiredService<ISignatureFileStore>();
-            var timeout = TimeSpan.FromSeconds(storage.DependencyTimeoutSeconds);
-            return new(new(authorizer, new SqlSignatureUploadRequestJournal(database, TimeSpan.FromSeconds(sql.IdempotencyRetentionSeconds)),
-                new(authorizer, new SqlSignatureUploadJournal(database), files, timeout),
-                new SqlSignatureSubmissionRepository(database, authorizer, files, timeout)), timeout);
-        });
+        // Signature upload, deletion and history are not yet migrated to the legacy persistence path.
+        services.AddScoped<SignatureUploadRuntime>(_ => new(null, TimeSpan.Zero));
         services.TryAddScoped<ISignatureFileContentDeleter>(provider =>
             provider.GetRequiredService<ISignatureFileStore>() as ISignatureFileContentDeleter
             ?? new UnconfiguredSignatureFileContentDeleter());
-        services.AddScoped<SignatureAttachmentDeletionRuntime>(provider =>
-        {
-            var storage = provider.GetRequiredService<IOptions<SignatureEvidenceOptions>>().Value;
-            if (storage.Mode == "Unconfigured") return new(null, TimeSpan.Zero);
-            var sql = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
-            var database = new IsolatedSqlDatabase(sql.ConnectionString, sql.ExpectedMachine);
-            var timeout = TimeSpan.FromSeconds(storage.DependencyTimeoutSeconds);
-            var deleter = provider.GetRequiredService<ISignatureFileContentDeleter>();
-            if (deleter is UnconfiguredSignatureFileContentDeleter) return new(null, timeout);
-            return new(new(database, provider.GetRequiredService<ResourceAuthorizer>(),
-                deleter, timeout), timeout);
-        });
-        services.AddScoped<SignatureHistoryRuntime>(provider =>
-        {
-            var storage = provider.GetRequiredService<IOptions<SignatureEvidenceOptions>>().Value;
-            if (storage.Mode == "Unconfigured") return new(null, TimeSpan.Zero);
-            var sql = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
-            var timeout = TimeSpan.FromSeconds(storage.DependencyTimeoutSeconds);
-            var repository = new SqlSignatureSubmissionHistoryRepository(
-                new IsolatedSqlDatabase(sql.ConnectionString, sql.ExpectedMachine),
-                provider.GetRequiredService<ISignatureFileStore>(), timeout);
-            var pagination = provider.GetRequiredService<IOptions<ConfigurationListOptions>>().Value;
-            SignatureHistoryListService? list = pagination.Mode == "Unconfigured" ? null : new(
-                provider.GetRequiredService<ResourceAuthorizer>(), repository,
-                new AesPageTokenCodec(Convert.FromBase64String(pagination.TokenKeyBase64)),
-                new(pagination.DefaultPageSize, pagination.MaximumPageSize,
-                    TimeSpan.FromSeconds(pagination.TokenLifetimeSeconds)),
-                provider.GetRequiredService<TimeProvider>());
-            return new(repository, timeout, list);
-        });
+        services.AddScoped<SignatureAttachmentDeletionRuntime>(_ => new(null, TimeSpan.Zero));
+        services.AddScoped<SignatureHistoryRuntime>(_ => new(null, TimeSpan.Zero));
         services.AddHostedService<SignatureAttachmentCleanupWorker>();
         return services;
     }

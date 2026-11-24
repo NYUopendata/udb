@@ -13,43 +13,6 @@ namespace IP.Verification.Sql.Tests;
 
 public sealed partial class PreUploadCheckCommandTests
 {
-    [Fact]
-    public async Task NativeEvidence_product_http_moves_yellow_to_green_only_after_commit_and_loses_color_on_missing_file_without_unlocking()
-    {
-        await using var s = await SignatureFixture.Create(); var f = s.F; var school = SummaryParent(f);
-        await f.Execute("""
-            INSERT verification.PeriodSchoolRoster(PeriodId) VALUES(@p);
-            INSERT verification.PeriodSchoolRosterRevision VALUES(@p,1,1,SYSUTCDATETIME(),N'native-progress-fixture');
-            INSERT verification.PeriodSchoolRosterMember VALUES(@p,1,'s1',N'0001');
-            UPDATE verification.PeriodSchoolRoster SET CurrentRosterRevision=1 WHERE PeriodId=@p;
-            """);
-        try
-        {
-            await using var host = EvidenceHost(s); using var client = host.Client();
-            Assert.Equal("IN_PROGRESS", (await HistoryHttp(client, school)).GetProperty("progressState").GetString());
-            Assert.Equal(SignatureSubmissionCommitStatus.Committed, (await s.Repo().CommitAsync(f.Actor, s.Request)).Status);
-            var before = await f.Facts();
-            Assert.Equal("COMPLETED", (await HistoryHttp(client, school)).GetProperty("progressState").GetString());
-            var listName = $"verificationPeriods/{f.Period}/schoolVerifications";
-            var listed = Assert.Single((await HistoryHttp(client, listName)).GetProperty("schoolVerifications").EnumerateArray());
-            Assert.Equal("SUBMITTED", listed.GetProperty("signatureState").GetString()); Assert.Equal(2, listed.GetProperty("completedCount").GetInt32());
-            using (var scope = host.Services.CreateScope()) Assert.IsType<SqlNativeSignatureEvidenceVerifier>(scope.ServiceProvider.GetRequiredService<ISignatureEvidenceVerifier>());
-            await using (var unconfigured = EvidenceHost(s, enabled: false))
-            { using var withoutStorage = unconfigured.Client(); await HistoryHttp(withoutStorage, school, 503, "SCHOOL_PROGRESS_DATA_UNAVAILABLE"); }
-            var file = s.Stored.VerifiedAttempt!.Files[1]; var receipt = new StoredSignatureFile(file.Id, file.File.SizeBytes, file.File.Sha256);
-            var bytes = await s.Disk.ReadAsync(receipt, default); Assert.NotNull(bytes);
-            File.Delete(Path.Combine(s.Root, file.Id.ToString("N") + ".blob")); // Simulate external loss only in this private fixture directory.
-            await HistoryHttp(client, school, 503, "SCHOOL_PROGRESS_DATA_UNAVAILABLE");
-            await HistoryHttp(client, listName, 503, "SCHOOL_PROGRESS_DATA_UNAVAILABLE");
-            Assert.Equal(before, await f.Facts()); Assert.Equal(true, await f.Scalar("SELECT HasSubmittedSignature FROM verification.SchoolVerification WHERE PeriodId=@p AND SchoolId='s1'"));
-            await s.Disk.SaveAsync(file.Id, bytes, default);
-            Assert.Equal("COMPLETED", (await HistoryHttp(client, school)).GetProperty("progressState").GetString()); Assert.Equal(before, await f.Facts());
-        }
-        finally
-        {
-            await f.Execute("UPDATE verification.PeriodSchoolRoster SET CurrentRosterRevision=NULL WHERE PeriodId=@p; DELETE verification.PeriodSchoolRosterMember WHERE PeriodId=@p; DELETE verification.PeriodSchoolRosterRevision WHERE PeriodId=@p; DELETE verification.PeriodSchoolRoster WHERE PeriodId=@p");
-        }
-    }
 
     [Fact]
     public async Task NativeEvidence_binds_exact_immutable_observation_without_substituting_new_school_state()
@@ -93,39 +56,7 @@ public sealed partial class PreUploadCheckCommandTests
         await Assert.ThrowsAsync<InvalidOperationException>(() => new SqlNativeSignatureEvidenceVerifier(wrong, s.Disk, TimeSpan.FromSeconds(5)).VerifyAsync(observation, default));
     }
 
-    [Theory]
-    [InlineData("relative")] [InlineData("timeout")] [InlineData("webroot")] [InlineData("webroot-link")]
-    public async Task NativeEvidence_invalid_enabled_storage_configuration_fails_product_startup(string kind)
-    {
-        await using var s = await SignatureFixture.Create();
-        var link = Path.Combine(Path.GetTempPath(), "verification-web-link-" + Guid.NewGuid().ToString("N"));
-        try
-        {
-            if (kind == "webroot-link") Directory.CreateSymbolicLink(link, s.Root);
-            await using var host = EvidenceHost(s, configure: b =>
-            {
-                if (kind is "webroot" or "webroot-link") b.UseWebRoot(kind == "webroot" ? s.Root : link);
-                b.ConfigureAppConfiguration((_, c) => c.AddInMemoryCollection(new Dictionary<string, string?>
-                {
-                    [kind == "timeout" ? "VerificationSignatures:DependencyTimeoutSeconds" : "VerificationSignatures:RootPath"] = kind == "timeout" ? "0" : kind == "relative" ? "relative-dir" : s.Root
-                }));
-            });
-            var error = Assert.Throws<OptionsValidationException>(() => host.CreateClient()); Assert.DoesNotContain(s.Root, error.Message);
-        }
-        finally { if (kind == "webroot-link" && Directory.Exists(link)) Directory.Delete(link); }
-    }
 
-    private static HistoryHttpHost EvidenceHost(SignatureFixture s, bool enabled = true, Action<IWebHostBuilder>? configure = null)
-        => new(s.F, new CommandAccess(SummaryParent(s.F)), configure: b =>
-        {
-            b.ConfigureAppConfiguration((_, c) => c.AddInMemoryCollection(new Dictionary<string, string?>
-            {
-                ["VerificationSignatures:Mode"] = enabled ? "IsolatedLocal" : "Unconfigured",
-                ["VerificationSignatures:RootPath"] = s.Root, ["VerificationSignatures:DependencyTimeoutSeconds"] = "5"
-            }));
-            b.ConfigureServices(services => { services.RemoveAll<IAccessGrantSource>(); services.AddSingleton<IAccessGrantSource>(new NativeProgressAccess(s.F)); });
-            configure?.Invoke(b);
-        });
     private sealed class NativeProgressAccess(Fixture f) : IAccessGrantSource
     {
         public Task<AccessSnapshot?> ReadAsync(VerificationActor actor, CancellationToken ct)

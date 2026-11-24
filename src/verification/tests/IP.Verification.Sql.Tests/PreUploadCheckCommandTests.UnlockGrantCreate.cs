@@ -14,58 +14,6 @@ namespace IP.Verification.Sql.Tests;
 
 public sealed partial class PreUploadCheckCommandTests
 {
-    [Fact]
-    public async Task Admin_unlock_http_requires_management_scope_and_returns_actual_actor()
-    {
-        await using var s = await SignatureFixture.Create();
-        Assert.Equal(SignatureSubmissionCommitStatus.Committed, (await s.Repo().CommitAsync(s.F.Actor, s.Request)).Status);
-        var school = SummaryParent(s.F);
-        var progress = new SqlSchoolProgressReadRepository(s.F.Db,
-            new SqlNativeSignatureEvidenceVerifier(s.F.Db, s.Disk, TimeSpan.FromSeconds(5)));
-        var before = (await progress.ReadAsync(school, default))!;
-        var admin = new VerificationActor("https://identity.example.invalid", Guid.NewGuid(), "actual-admin");
-        var access = new AdminUnlockAccess(admin, school) { Role = BusinessRole.DataProvider };
-        await using var host = new HistoryHttpHost(s.F, new CommandAccess(s.F.Name), configure: builder =>
-        {
-            builder.ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection(new Dictionary<string, string?>
-            {
-                ["VerificationSignatures:Mode"] = "IsolatedLocal",
-                ["VerificationSignatures:RootPath"] = s.Root,
-                ["VerificationSignatures:DependencyTimeoutSeconds"] = "5"
-            }));
-            builder.ConfigureServices(services =>
-            {
-                services.RemoveAll<IAccessGrantSource>();
-                services.AddSingleton<IAccessGrantSource>(access);
-            });
-        });
-        var url = "/v1/" + school + "/unlockGrants?schoolVerificationEtag="
-            + Uri.EscapeDataString(before.ETag) + "&requestId=" + Guid.NewGuid().ToString("D");
-        using (var anonymous = host.CreateClient())
-        using (var response = await anonymous.PostAsync(url, new StringContent("{", Encoding.UTF8, "application/json")))
-            await UploadHttpResult(response, 401, "IDENTITY_REQUIRED");
-        using var client = host.Client(admin.Subject, admin.LegacyUserKey);
-        using (var denied = await client.PostAsync(url, new StringContent("{", Encoding.UTF8, "application/json")))
-            await UploadHttpResult(denied, 403, "ACCESS_DENIED");
-        access.Role = BusinessRole.Workgroup;
-        using (var invalid = await client.PostAsync("/v1/" + school + "/unlockGrants", new StringContent("{}", Encoding.UTF8, "application/json")))
-            await UploadHttpResult(invalid, 400, "REQUEST_INVALID");
-        const string body = """
-            {"scope":"SCHOOL_PERIOD","reason":"核准重新檢核","name":"forged","state":"REVOKED","actor":"forged","expireTime":"2000-01-01T00:00:00Z"}
-            """;
-        using var submitted = await client.PostAsync(url, new StringContent(body, Encoding.UTF8, "application/json"));
-        var result = await UploadHttpResult(submitted, 200, null);
-        Assert.StartsWith(school + "/unlockGrants/", result.GetProperty("name").GetString());
-        Assert.Equal("ACTIVE", result.GetProperty("state").GetString());
-        Assert.Equal(admin.Subject.ToString("D"), result.GetProperty("actor").GetProperty("subject").GetString());
-        Assert.Equal("actual-admin", result.GetProperty("actor").GetProperty("legacyUserKey").GetString());
-        Assert.NotEqual("2000-01-01T00:00:00Z", result.GetProperty("expireTime").GetString());
-        using var replay = await client.PostAsync(url, new StringContent(body, Encoding.UTF8, "application/json"));
-        Assert.Equal(result.ToString(), (await UploadHttpResult(replay, 200, null)).ToString());
-        Assert.Equal(1, await s.F.Count("UnlockGrant"));
-        Assert.Equal(SchoolProgressState.InProgress,
-            SchoolProgress.Evaluate((await progress.ReadAsync(school, default))!.Facts).State);
-    }
 
     [Theory]
     [InlineData("REPORT_CHECK")]

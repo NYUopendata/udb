@@ -43,39 +43,6 @@ public sealed partial class PreUploadCheckCommandTests
             SchoolProgress.Evaluate((await progress.ReadAsync(school, default))!.Facts).SignatureState);
     }
 
-    [Theory]
-    [InlineData(BusinessRole.Workgroup)]
-    [InlineData(BusinessRole.SystemAdministrator)]
-    public async Task Post_unlock_manager_cannot_respond_or_admit_batch_for_school(BusinessRole role)
-    {
-        await using var s = await SignatureFixture.Create();
-        Assert.Equal(SignatureSubmissionCommitStatus.Committed,
-            (await s.Repo().CommitAsync(s.F.Actor, s.Request)).Status);
-        var school = SummaryParent(s.F);
-        var progress = NativeProgress(s);
-        var signed = (await progress.ReadAsync(school, default))!;
-        var admin = new VerificationActor("fixture-issuer", Guid.NewGuid(), "actual-admin");
-        var grantAccess = new AdminUnlockAccess(admin, school) { Role = role };
-        Assert.Equal(UnlockGrantCreateOutcome.Success,
-            (await UnlockService(s.F.Db, progress, grantAccess).CreateAsync(admin,
-                new(school, "SCHOOL_PERIOD", null, "重新檢核", signed.ETag, Guid.NewGuid()))).Outcome);
-
-        var before = await s.F.Facts();
-        var access = new CommandAccess(s.F.Name) { Role = role };
-        await using (var host = new CommandHost(s.F, access))
-        using (var client = host.Client(admin.Subject, admin.LegacyUserKey))
-            await CheckHttp(client, await s.F.Write(), 403, "ACCESS_DENIED");
-        Assert.Equal(before, await s.F.Facts());
-
-        var batch = new BatchFixture(s.F);
-        var batchBefore = await batch.Facts();
-        var batchService = new BatchRespondService(
-            new(new ManagerBatchAccess(batch.Parent, role)), batch.Repo, TimeProvider.System);
-        Assert.Equal(BatchServiceOutcome.Denied,
-            (await batchService.AdmitAsync(admin, await batch.Request())).Outcome);
-        Assert.Equal(batchBefore, await batch.Facts());
-        Assert.Equal(before, await s.F.Facts());
-    }
 
     private sealed class ManagerBatchAccess(string parent, BusinessRole role) : IAccessGrantSource
     {

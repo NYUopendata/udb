@@ -1,0 +1,415 @@
+{
+  "schema_version": "test-source-preservation.v1",
+  "round_id": "WI-06-0067",
+  "source_commit": "306fe21c824eb64328c609051ebe9f9aeda5233a",
+  "recorded_at": "2026-11-24T00:54:17.606011+00:00",
+  "classification": "PROTOTYPE_API_ENTRY_REMOVED",
+  "note": "使用者2026-11-24要求不要雙入口，只保留舊表補強單一持久化路徑。API已移除Mode=IsolatedSql原型入口；下列測試經由API（含子程序host）以原型模式啟動，已無法執行。原碼完整保存供搬移到舊表路徑時對照業務情境；原型Infrastructure的直接SQL測試保留至對應功能搬移時一併刪除。",
+  "files": [
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockGrantCreate.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.UnlockGrantCreate.cs",
+      "sha256": "e504c334a7d6dda9df3e894a1f9f359e0353b1ea2e8e2cc2e9f056764d99114b",
+      "removed_tests": [
+        "Admin_unlock_http_requires_management_scope_and_returns_actual_actor"
+      ],
+      "disposition": "TESTS_REMOVED"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/ReportConfigHttpTests.cs",
+      "sha256": "5dd1c20e7e6b235048cfdc0dda1bdc9fc21d9796f6a98bd1543fbaf263c7e20f",
+      "removed_tests": [
+        "Authorization_failures_on_real_endpoint_leave_all_sql_rows_unchanged",
+        "Authorized_missing_config_returns_resource_not_found",
+        "Create_concurrent_replay_ignores_unavailable_catalog_after_success_and_rejects_changed_target",
+        "Create_denied_real_http_request_does_not_write_or_lookup_catalog",
+        "Create_dependency_and_policy_failures_preserve_sql",
+        "Create_duplicate_report_checks_read_permission_of_actual_existing_config_not_requested_id",
+        "Create_get_close_http_uses_real_di_repository_and_preserves_school_facts",
+        "Create_real_http_sql_failure_rolls_back_and_same_id_retries_once",
+        "Duplicate_http_request_returns_same_resource_without_duplicate_audit_and_changed_payload_is_rejected",
+        "Get_denial_or_absence_leaves_real_sql_unchanged",
+        "Get_then_close_uses_server_version_and_reads_current_closed_state",
+        "Real_close_http_preserves_school_results_and_serializes_first_and_second_resource_outputs",
+        "Real_sql_failure_returns_safe_http_error_rolls_back_and_same_request_can_retry"
+      ],
+      "disposition": "FILE_REMOVED"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureHistoryHttp.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SignatureHistoryHttp.cs",
+      "sha256": "657e4ec6d841a7a82412e1e8b99cf5ffeef7c5f30c616d1ad82ce1e348e79c4b",
+      "removed_tests": [
+        "Authorized_history_list_discovers_attachments_with_stable_page_boundary",
+        "Deleted_history_attachment_keeps_digest_but_cannot_be_downloaded",
+        "History_page_token_cannot_be_reused_by_another_actor"
+      ],
+      "disposition": "FILE_REMOVED"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/BatchHostSqlTests.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/BatchHostSqlTests.cs",
+      "sha256": "b92dc564d738841c48195987028db30e21782fb28c05f872e33fa4255d3eb0cd",
+      "removed_tests": [
+        "BatchDiscovery_bounded_cursor_bypasses_corruption_without_writes_or_skipping_later_valid_work",
+        "BatchDiscovery_requires_bounded_positive_limit",
+        "BatchHost_fourth_storage_failure_returns_nine_successes_and_failed_only_repair",
+        "BatchHost_http_admission_executes_and_replay_preserves_original_operation",
+        "BatchHost_shutdown_after_commit_then_withdraw_and_new_host_rechecks_remaining",
+        "BatchHost_two_hosts_execute_each_item_once",
+        "BatchHost_unknown_running_is_retained_while_pending_sibling_completes",
+        "BatchHost_untrusted_or_unavailable_current_actor_defers_then_recovers"
+      ],
+      "disposition": "FILE_REMOVED"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/BatchHttpProcessRecoveryTests.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/BatchHttpProcessRecoveryTests.cs",
+      "sha256": "6814186603d87dc3675f14539edc2a7e9eb14fe1bba83c0ead50eb8d1aa80e90",
+      "removed_tests": [
+        "BatchHttpProcess_admission_committed_without_http_response_survives_kill_and_replays_original_operation",
+        "BatchHttpProcess_current_actor_unavailable_defers_durable_work_until_new_host_can_resolve",
+        "BatchHttpProcess_final_commit_survives_kill_and_polling_or_replay_never_undoes_later_withdrawal",
+        "BatchHttpProcess_kill_after_first_commit_then_withdraw_and_restart_uses_current_conditions",
+        "BatchHttpProcess_kill_during_uncommitted_write_retains_admission_and_new_host_completes_once",
+        "BatchHttpProcess_two_independent_http_hosts_after_kill_commit_remaining_item_only_once",
+        "BatchHttpProcess_harness_rejects_nonfixture_or_missing_opt_in_before_listening"
+      ],
+      "disposition": "FILE_REMOVED",
+      "note": "剩餘的harness防護案例只驗證已移除的原型模式子程序API harness，隨harness一併移除"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/BatchOperationListSqlTests.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/BatchOperationListSqlTests.cs",
+      "sha256": "3fa283e8c165c2cbcacd323dcc18afee955543a5a3c223116032929505ee4de2",
+      "removed_tests": [
+        "BatchListSql_http_real_di_pagination_and_filter_return_standard_operations_without_writes",
+        "BatchListSql_http_revocation_during_page_read_hides_rows_and_absence",
+        "BatchListSql_http_timeout_and_cancellation_release_read_without_writes"
+      ],
+      "disposition": "TESTS_REMOVED"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/ReportConfigHttpTests.Update.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/ReportConfigHttpTests.Update.cs",
+      "sha256": "a09758eee8346d1bb0135ccaaa52e32ef867addd61417b1fac0eafe8e00aa01e",
+      "removed_tests": [
+        "Cancelled_patch_after_pending_update_does_not_commit_without_audit",
+        "Concurrent_patch_requests_with_one_etag_have_one_success_and_one_conflict",
+        "Patch_audit_failure_returns_safe_error_and_rolls_back_before_manual_retry",
+        "Patch_empty_and_reset_masks_preserve_their_meaning_in_real_sql",
+        "Patch_identity_and_reauthorization_failures_cannot_write",
+        "Patch_immutable_conflict_and_stale_noop_leave_committed_state_unchanged",
+        "Patch_known_missing_target_returns_404_without_creating_it",
+        "Patch_uses_real_di_sql_and_get_returns_same_time_version_and_school_facts"
+      ],
+      "disposition": "FILE_REMOVED"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/StageHttpTests.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/StageHttpTests.cs",
+      "sha256": "fb1502b0c91e3494e55099874e947e7f97c478759697fd9d384c65da492a5433",
+      "removed_tests": [
+        "Catalog_outage_on_new_create_does_not_write_and_authorized_missing_get_is_404",
+        "Concurrent_http_retry_returns_original_resource_during_catalog_outage_and_changed_policy_is_rejected",
+        "Duplicate_fixed_stage_never_overwrites_and_conflict_requires_read",
+        "Http_initial_stage_then_report_creation_get_and_close_work_without_seeded_stage",
+        "Invalid_time_never_writes_sql",
+        "Receipt_sql_fault_is_safe_500_and_rolls_back_before_original_request_retry",
+        "School_can_read_only_granted_first_stage_without_mutation",
+        "Unauthorized_http_create_leaves_real_sql_empty"
+      ],
+      "disposition": "FILE_REMOVED"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentDeletionHttp.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SignatureAttachmentDeletionHttp.cs",
+      "sha256": "ec18e16d4a667fe7b1a3b8cf23834c9360e8303686d45b06611e21faa2f0e7f0",
+      "removed_tests": [
+        "Delete_attachment_http_authorizes_before_mutation_and_reports_yellow_with_no_blob",
+        "Pending_http_delete_is_reconciled_without_original_request"
+      ],
+      "disposition": "FILE_REMOVED"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureAttachmentReadHttp.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SignatureAttachmentReadHttp.cs",
+      "sha256": "1bd9582e35eb80dc6b86718add5e281a9a0cb8e70460dcb0d9c216866fccaa63",
+      "removed_tests": [
+        "Deleted_attachment_content_cannot_be_downloaded_by_original_school",
+        "Original_school_can_read_saved_attachment_as_download",
+        "Revoked_access_during_file_read_does_not_return_attachment_bytes",
+        "System_administrator_can_read_attachment_but_data_provider_cannot",
+        "Workgroup_can_read_only_granted_school_attachment"
+      ],
+      "disposition": "FILE_REMOVED"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/ConfigurationListHttpTests.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/ConfigurationListHttpTests.cs",
+      "sha256": "a7f0f7e2dddbb668b0be3d7bdb550bb988394cc9ffdc152b6e4c2c8405262bb4",
+      "removed_tests": [
+        "Http_lists_use_real_scoped_sql_and_same_resources_as_get_without_writes",
+        "Restart_with_shared_key_continues_token_but_replacement_key_invalidates_it",
+        "Saved_token_does_not_bypass_scope_changes",
+        "School_gets_only_first_stage_and_cannot_list_management_configs"
+      ],
+      "disposition": "FILE_REMOVED"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.NativeSignatureEvidence.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.NativeSignatureEvidence.cs",
+      "sha256": "0feeec03db837fa0ab246bd56bd2da57187d9d09e42631bad316908e2e7c4a65",
+      "removed_tests": [
+        "NativeEvidence_invalid_enabled_storage_configuration_fails_product_startup",
+        "NativeEvidence_product_http_moves_yellow_to_green_only_after_commit_and_loses_color_on_missing_file_without_unlocking"
+      ],
+      "disposition": "TESTS_REMOVED"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockBoundaries.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.UnlockBoundaries.cs",
+      "sha256": "08e74ca46431ca87812ea80be5d5989ac108816e7348d669b9c6cd7077dc02e0",
+      "removed_tests": [
+        "Post_unlock_manager_cannot_respond_or_admit_batch_for_school"
+      ],
+      "disposition": "TESTS_REMOVED"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/BatchOperationApiSqlTests.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/BatchOperationApiSqlTests.cs",
+      "sha256": "3b2e3d6e008a269bd66f7eba4b0f90d5fdc715100dadafba8d58b990c775c479",
+      "removed_tests": [
+        "ProductBatchOperation_http_corrupt_journal_is_not_empty_or_terminal_operation",
+        "ProductBatchOperation_http_partial_result_remains_historical_after_real_withdrawal",
+        "ProductBatchOperation_http_reads_actual_admission_without_executing_or_admitting",
+        "ProductBatchOperation_http_requires_identity_and_exact_parent",
+        "ProductBatchOperation_http_revocation_during_sql_wait_hides_data_or_absence",
+        "ProductBatchOperation_http_timeout_then_poll_recovers_without_writes"
+      ],
+      "disposition": "FILE_REMOVED"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.HistoryHttp.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.HistoryHttp.cs",
+      "sha256": "7108314563bfcc502e383e8feb9dfea8a399b64db20a06257fbb1293581519cb",
+      "removed_tests": [
+        "ProductHistory_http_cancelled_sql_wait_recovers_without_mutating_history",
+        "ProductHistory_http_denial_precedes_query_validation_and_does_not_touch_history",
+        "ProductHistory_http_known_empty_missing_parent_and_future_response_are_distinct",
+        "ProductHistory_http_pagination_keeps_first_boundary_after_new_http_response",
+        "ProductHistory_http_real_response_and_withdrawal_preserve_original_authors_and_removed_history",
+        "ProductHistory_http_real_timeouts_release_pool_then_same_client_recovers",
+        "ProductHistory_http_revocation_during_real_sql_read_hides_rows_and_absence",
+        "ProductHistory_http_sql_bigint_max_keeps_exact_resource_identity",
+        "ProductHistory_http_unknown_history_data_is_not_empty_success"
+      ],
+      "disposition": "FILE_REMOVED"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SummaryDownloadHttp.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SummaryDownloadHttp.cs",
+      "sha256": "1b19cfdbdb774188d7945723b6acd18d377270a1e370612eb9d82fe16e377b45",
+      "removed_tests": [
+        "ProductSummaryDownload_http_renders_complete_sql_content_without_mutating_school_facts",
+        "ProductSummaryDownload_http_rereads_sql_after_render_and_rejects_withdrawn_or_old_summary"
+      ],
+      "disposition": "FILE_REMOVED"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SummaryHttp.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SummaryHttp.cs",
+      "sha256": "3bbb28051699b7c83c5d0f12ae6ba3031f7e0682e8305f0e8208cd92eaa58bea",
+      "removed_tests": [
+        "ProductSummary_http_reads_current_state_after_withdrawal_and_new_response",
+        "ProductSummary_http_revocation_during_sql_read_prevents_summary_disclosure",
+        "ProductSummary_http_uses_full_school_sql_assignment_and_returns_complete_current_content"
+      ],
+      "disposition": "FILE_REMOVED"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.ApplicabilityHttp.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/InitialSchoolAssignmentSqlTests.ApplicabilityHttp.cs",
+      "sha256": "a72b30380121959a690eb0783041a17e82d361db44e03bb2d787bfb0f0e909a5",
+      "removed_tests": [
+        "Product_http_changes_one_school_set_and_replays_the_same_result",
+        "Product_http_denies_missing_exact_management_grant_before_source_or_write",
+        "Product_http_rejects_stale_school_etag_without_changing_membership"
+      ],
+      "disposition": "FILE_REMOVED"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.Http.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/InitialSchoolAssignmentSqlTests.Http.cs",
+      "sha256": "587f4637b1bfa8890e71deaccc54dd87df8e17977e5a30d693eb6df2be309104",
+      "removed_tests": [
+        "Product_http_configuration_conflict_and_invalid_body_leave_no_partial_rows",
+        "Product_http_initializes_150_schools_and_replays_original_summary_during_source_outage",
+        "Product_http_receipt_fault_rolls_back_and_original_request_recovers",
+        "Product_http_two_real_timeouts_return_503_then_same_client_initializes",
+        "Product_http_unauthorized_initialization_never_writes_even_with_malformed_body",
+        "Product_http_unconfigured_real_source_fails_closed_then_configured_source_can_initialize"
+      ],
+      "disposition": "FILE_REMOVED"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.Http.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/ReportCheckReadSqlTests.Http.cs",
+      "sha256": "c590d6a301d764a376b15963dc5d332e9d9ec7a3e13cd689bf7bc6b9e2ccc9d9",
+      "removed_tests": [
+        "Product_http_denied_scope_stops_before_sql_machine_guard",
+        "Product_http_distinguishes_known_removal_from_unknown_current_set",
+        "Product_http_two_timeouts_return_safe_errors_and_same_client_recovers",
+        "Product_http_uses_actual_sql_di_and_current_projection_without_writes"
+      ],
+      "disposition": "FILE_REMOVED"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressListSqlTests.Http.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/SchoolProgressListSqlTests.Http.cs",
+      "sha256": "b9ff32bad4f387860c8c4b659e5a338d201add4fed083ea3e0b1fc4bb642acfa",
+      "removed_tests": [
+        "Product_http_di_reads_150_sql_schools_and_matches_get_aggregate",
+        "Product_http_distinguishes_known_empty_roster_from_missing_roster",
+        "Product_http_refuses_unknown_sql_facts_and_unconfigured_external_evidence",
+        "Product_http_sql_filters_in_progress_schools_in_name_order",
+        "Product_http_sql_pages_resize_and_invalidate_after_roster_change",
+        "Product_http_sql_timeout_uses_safe_503_then_same_client_recovers",
+        "Product_http_uses_current_school_scope_and_rechecks_revocation"
+      ],
+      "disposition": "FILE_REMOVED"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/InitialSchoolAssignmentSqlTests.NativeProgress.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/InitialSchoolAssignmentSqlTests.NativeProgress.cs",
+      "sha256": "6faa6b35bf0002acfbea8f0203b4066609b786ed7a4d14938d1a2eb54d2fb55e",
+      "removed_tests": [
+        "Product_http_initialization_response_and_withdrawal_update_get_and_list_red_yellow_states_without_fake_signature",
+        "Product_http_lists_all_150_new_schools_with_known_zero_applicability_and_no_external_signature_adapter"
+      ],
+      "disposition": "TESTS_REMOVED"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/SchoolProgressReadSqlTests.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/SchoolProgressReadSqlTests.cs",
+      "sha256": "0e59015bbfaa07f0fdae2f156174eafefd6aa0dc1a5af6a4a0b5cb987a608861",
+      "removed_tests": [
+        "Product_http_never_treats_unknown_signature_as_valid_submission",
+        "Product_http_reads_real_sql_school_snapshot_without_mutations",
+        "Product_http_timeout_releases_single_connection_pool_and_same_client_recovers",
+        "Sql_machine_guard_failure_remains_safe_internal_error",
+        "Unexpected_external_verifier_fault_is_not_mislabeled_as_sql_unavailability"
+      ],
+      "disposition": "TESTS_REMOVED"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Http.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.Http.cs",
+      "sha256": "a6dabef3fcdeee5fd9cedc5eb16c29c7dd9be0388a7370f376f51527fa3df1d7",
+      "removed_tests": [
+        "Product_http_problem_response_shared_school_withdrawal_and_historical_replay_preserve_actual_actors",
+        "Product_http_real_sql_timeouts_preserve_facts_then_same_request_recovers",
+        "Product_http_receipt_fault_rolls_back_and_same_request_recovers",
+        "Product_http_revocation_blocks_real_success_replay_then_restored_grant_returns_same_result",
+        "Product_http_transaction_precondition_failure_leaves_all_facts_unchanged",
+        "Product_http_unauthorized_command_has_no_database_effect"
+      ],
+      "disposition": "FILE_REMOVED"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/ReportCheckReadSqlTests.ListHttp.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/ReportCheckReadSqlTests.ListHttp.cs",
+      "sha256": "6901fdb5104f3bea57bf1313b442ae38f1f08c8e399df163e15aaae1ffeab480",
+      "removed_tests": [
+        "Product_list_http_catalog_revocation_is_checked_after_sql_read",
+        "Product_list_http_changed_order_invalidates_cursor_then_restart_reads_current_order",
+        "Product_list_http_denied_capability_precedes_wrong_machine_guard",
+        "Product_list_http_known_zero_keeps_history_and_needs_no_catalog",
+        "Product_list_http_personal_subset_cannot_hide_incomplete_full_membership",
+        "Product_list_http_two_sql_timeouts_and_same_client_recovery",
+        "Product_list_http_unknown_sources_are_safe_errors_not_empty_success",
+        "Product_list_http_uses_sql_di_and_get_resources_with_resize_and_filter"
+      ],
+      "disposition": "FILE_REMOVED"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureReplayState.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SignatureReplayState.cs",
+      "sha256": "20235ec069a4df1230459d310ff2f2fb176eaf93180768c551118c0d43f7b4ea",
+      "removed_tests": [
+        "Replaying_replaced_signature_reports_its_current_status_without_changing_new_group",
+        "Replaying_signature_after_check_withdrawal_returns_superseded_without_restoring_completion"
+      ],
+      "disposition": "FILE_REMOVED"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Reseal.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.Reseal.cs",
+      "sha256": "9f7c60c7d6a2b77441c7ac047b5d5bad0038fca31185715f6ae43456585d90c9",
+      "removed_tests": [
+        "Reupload_http_returns_each_new_submission_with_current_progress"
+      ],
+      "disposition": "TESTS_REMOVED"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.UnlockGrantReads.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.UnlockGrantReads.cs",
+      "sha256": "a8a9c885d37c3efea7e9384393d4142805404ea8a85a7a34466b25d0f3479db0",
+      "removed_tests": [
+        "Unlock_get_reflects_current_deadline_and_consumption_without_mutating_history",
+        "Unlock_list_pages_history_and_filters_current_state_with_exact_school_access",
+        "Unlock_reads_reject_inconsistent_pending_evidence_instead_of_reporting_active"
+      ],
+      "disposition": "FILE_REMOVED"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadHttp.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SignatureUploadHttp.cs",
+      "sha256": "339cb28dc31372303387ace7dcec971129d5341365c1410aa7d421e528dcd588",
+      "removed_tests": [
+        "UploadHttp_authorization_precedes_body_parsing_and_ingress_bounds_apply_without_content_length",
+        "UploadHttp_create_ignores_output_fields_returns_actual_actor_and_metadata_locks_and_replays_original_resource",
+        "UploadHttp_dependency_deadline_is_unavailable_without_completion_and_same_request_recovers",
+        "UploadHttp_final_sql_failure_is_sanitized_and_retry_recovers_after_confirmed_rollback",
+        "UploadHttp_malformed_or_oversized_decoded_groups_are_rejected_before_any_reservation",
+        "UploadHttp_optional_request_id_accepts_exact_legacy_group_limit_five_files_and_int64_requirement",
+        "UploadHttp_second_file_failure_stays_yellow_and_same_request_retry_commits_original_group",
+        "UploadHttp_unconfigured_storage_and_stale_summary_do_not_fabricate_success"
+      ],
+      "disposition": "FILE_REMOVED"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureUploadProcess.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/PreUploadCheckCommandTests.SignatureUploadProcess.cs",
+      "sha256": "752df435b40f9a63727232ba52bf60eefe3b26fd192b4fbed12c48a5b7a8639c",
+      "removed_tests": [
+        "UploadProcess_kestrel_rejects_known_and_chunked_oversize_bodies_but_accepts_legacy_group_boundary",
+        "UploadProcess_kill_after_first_blob_restarts_with_original_manifest_and_completes_exactly_once",
+        "UploadProcess_kill_after_sql_commit_before_response_replays_original_submission_without_new_effects"
+      ],
+      "disposition": "FILE_REMOVED"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.HttpProcessHarness/IP.Verification.HttpProcessHarness.csproj",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/IP.Verification.HttpProcessHarness/IP.Verification.HttpProcessHarness.csproj",
+      "sha256": "41330955f3a1a229eae77ba7ab28f8198e00c2e1ef7cfac3335fe267c1abec02",
+      "disposition": "PROJECT_REMOVED",
+      "note": "以Mode=IsolatedSql啟動API的子程序harness"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.HttpProcessHarness/Program.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/IP.Verification.HttpProcessHarness/Program.cs",
+      "sha256": "61414d9bd5ecff140ff296a01babc77a0897d9a7db67f78b2052aeb369a4af34",
+      "disposition": "PROJECT_REMOVED",
+      "note": "以Mode=IsolatedSql啟動API的子程序harness"
+    },
+    {
+      "source_path": "src/verification/tests/IP.Verification.HttpProcessHarness/SignatureUploadHarness.cs",
+      "snapshot_path": "external/as-is-candidates/verification/implementation-evidence/test-problem-sources/WI-06-0067/IP.Verification.HttpProcessHarness/SignatureUploadHarness.cs",
+      "sha256": "7a3508bf952d05e34e7e2b1b29781f1ea86267b5f3bd03d774f28cbb6beab0bc",
+      "disposition": "PROJECT_REMOVED",
+      "note": "以Mode=IsolatedSql啟動API的子程序harness"
+    }
+  ]
+}

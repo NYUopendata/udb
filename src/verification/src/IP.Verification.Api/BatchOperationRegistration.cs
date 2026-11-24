@@ -20,21 +20,9 @@ internal static class BatchOperationRegistration
         services.AddOptions<BatchOperationOptions>().BindConfiguration("VerificationBatch")
             .Validate(o => o.IsValid(), "Invalid batch operation configuration.").ValidateOnStart();
         services.TryAddSingleton(TimeProvider.System);
-        services.TryAddScoped<IBatchRespondRepository>(provider =>
-        {
-            var batch = provider.GetRequiredService<IOptions<BatchOperationOptions>>().Value;
-            var storage = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
-            return batch.Mode == "Unconfigured" || storage.Mode != "IsolatedSql" ? new UnconfiguredBatchRespondRepository()
-                : new SqlBatchRespondRepository(new(storage.ConnectionString, storage.ExpectedMachine),
-                    new(batch.MaximumItems, TimeSpan.FromSeconds(storage.IdempotencyRetentionSeconds)));
-        });
-        services.TryAddScoped<IBatchOperationListRepository>(provider =>
-        {
-            var batch = provider.GetRequiredService<IOptions<BatchOperationOptions>>().Value;
-            var storage = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
-            return batch.Mode == "Unconfigured" || storage.Mode != "IsolatedSql" ? new UnconfiguredBatchOperationListRepository()
-                : new SqlBatchOperationListRepository(new(storage.ConnectionString, storage.ExpectedMachine));
-        });
+        // Batch journals are not yet migrated to the legacy persistence path.
+        services.TryAddScoped<IBatchRespondRepository, UnconfiguredBatchRespondRepository>();
+        services.TryAddScoped<IBatchOperationListRepository, UnconfiguredBatchOperationListRepository>();
         services.AddScoped<BatchOperationListRuntime>(provider =>
         {
             var policy = provider.GetRequiredService<IOptions<ConfigurationListOptions>>().Value;

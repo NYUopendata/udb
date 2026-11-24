@@ -9,32 +9,6 @@ namespace IP.Verification.Sql.Tests;
 
 public sealed partial class PreUploadCheckCommandTests
 {
-    [Fact]
-    public async Task Reupload_http_returns_each_new_submission_with_current_progress()
-    {
-        await using var u = await UploadAppFixture.Create();
-        await using var host = UploadHttpHost(u); using var client = host.Client();
-        var firstRequest = await u.Request();
-        var first = await UploadHttpPost(client, u, UploadHttpBody(firstRequest).ToJsonString(), firstRequest.RequestId);
-        var school = SummaryParent(u.F);
-        var progress = new SqlSchoolProgressReadRepository(u.F.Db,
-            new SqlNativeSignatureEvidenceVerifier(u.F.Db, u.Disk, TimeSpan.FromSeconds(5)));
-        var signed = (await progress.ReadAsync(school, default))!;
-        var admin = new VerificationActor("fixture-issuer", Guid.NewGuid(), "actual-admin");
-        Assert.Equal(UnlockGrantCreateOutcome.Success,
-            (await UnlockService(u.F.Db, progress, new AdminUnlockAccess(admin, school)).CreateAsync(admin,
-                new(school, "SCHOOL_PERIOD", null, "重新核章", signed.ETag, Guid.NewGuid()))).Outcome);
-        var secondRequest = await u.Request();
-        var second = await UploadHttpPost(client, u, UploadHttpBody(secondRequest).ToJsonString(), secondRequest.RequestId);
-        Assert.NotEqual(first.GetProperty("name").GetString(), second.GetProperty("name").GetString());
-        Assert.Equal("COMPLETED", (await HistoryHttp(client, school)).GetProperty("progressState").GetString());
-        Assert.NotNull(await u.F.Scalar("SELECT ConsumedSubmissionId FROM verification.UnlockGrant WHERE PeriodId=@p"));
-        var thirdRequest = await u.Request();
-        var third = await UploadHttpPost(client, u, UploadHttpBody(thirdRequest).ToJsonString(), thirdRequest.RequestId);
-        Assert.NotEqual(second.GetProperty("name").GetString(), third.GetProperty("name").GetString());
-        Assert.Equal(3, await u.F.Count("SignatureSubmission"));
-        Assert.Equal("COMPLETED", (await HistoryHttp(client, school)).GetProperty("progressState").GetString());
-    }
 
     [Fact]
     public async Task Reupload_without_current_unlock_replaces_current_group_and_keeps_history()

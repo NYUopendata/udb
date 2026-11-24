@@ -58,38 +58,4 @@ public sealed partial class PreUploadCheckCommandTests
         {"limit"=>new BatchOperationWindow(0),"cross-parent"=>new(1,Upper:pos with{Name=pos.Name.Replace("/s1/","/s2/")}),"after-only"=>new(1,After:pos),_=>new(1,Upper:pos,After:pos with{CreateTime=pos.CreateTime.AddSeconds(1)})};
         await Assert.ThrowsAsync<ArgumentException>(()=>new SqlBatchOperationListRepository(f.F.Db).ReadAsync(f.Parent,window));
     }
-    [Fact]
-    public async Task BatchListSql_http_real_di_pagination_and_filter_return_standard_operations_without_writes()
-    {
-        await using var f=await BatchFixture.Create();for(var i=0;i<4;i++)await f.Admit(await f.Request());await using var host=new OperationHttpHost(new(f.Parent));using var client=host.Client();var before=await f.Facts();var domain=await f.F.Facts();
-        var first=await HistoryHttp(client,f.Parent+"/operations?pageSize=2&filter=done%3Dfalse");Assert.Equal(2,first.GetProperty("operations").GetArrayLength());var token=first.GetProperty("nextPageToken").GetString();Assert.NotEmpty(token!);
-        using(var scope=host.Services.CreateScope())Assert.IsType<SqlBatchOperationListRepository>(scope.ServiceProvider.GetRequiredService<IBatchOperationListRepository>());
-        var second=await HistoryHttp(client,f.Parent+"/operations?pageSize=3&filter=done%3Dfalse&pageToken="+Uri.EscapeDataString(token!));Assert.Equal(2,second.GetProperty("operations").GetArrayLength());Assert.Equal("",second.GetProperty("nextPageToken").GetString());Assert.Empty(second.GetProperty("unreachable").EnumerateArray());
-        await HistoryHttp(client,f.Parent+"/operations?filter=done%3Dtrue&pageToken="+Uri.EscapeDataString(token!),400,"REQUEST_INVALID");await HistoryHttp(client,f.Parent+"/operations?returnPartialSuccess=true",501,"METHOD_UNIMPLEMENTED");
-        Assert.Equal(before,await f.Facts());Assert.Equal(domain,await f.F.Facts());
-    }
-    [Theory]
-    [InlineData(false)][InlineData(true)]
-    public async Task BatchListSql_http_revocation_during_page_read_hides_rows_and_absence(bool absent)
-    {
-        await using var f=await BatchFixture.Create();if(!absent)await f.Admit(await f.Request());
-        var access=new OperationAccess(f.Parent);await using var host=new OperationHttpHost(access);using var client=host.Client();
-        await RevokeListDuringWait(f,access,client);
-    }
-    private static async Task RevokeListDuringWait(BatchFixture f,OperationAccess access,HttpClient client)
-    {
-        await HistoryHttp(client,f.Parent+"/operations");await using var c=await f.F.Db.OpenAsync();await using var t=(SqlTransaction)await c.BeginTransactionAsync();await HistorySchoolLock(f.F,c,t);
-        var pending=HistoryHttp(client,f.Parent+"/operations",403,"ACCESS_DENIED");try{await Task.Delay(200);Assert.False(pending.IsCompleted);access.Active=false;}finally{await t.RollbackAsync();}await pending;
-    }
-    [Fact]
-    public async Task BatchListSql_http_timeout_and_cancellation_release_read_without_writes()
-    {
-        await using var f=await BatchFixture.Create();await f.Admit(await f.Request());await using var host=new OperationHttpHost(new(f.Parent),true);using var client=host.Client();await HistoryHttp(client,f.Parent+"/operations");var before=await f.Facts();
-        await using var c=await f.F.Db.OpenAsync();await using var t=(SqlTransaction)await c.BeginTransactionAsync();await HistorySchoolLock(f.F,c,t);
-        try
-        {
-            await HistoryHttp(client,f.Parent+"/operations",503,"PERSISTENCE_UNAVAILABLE");using var cancel=new CancellationTokenSource();var pending=client.GetAsync("/v1/"+f.Parent+"/operations",cancel.Token);await Task.Delay(150);Assert.False(pending.IsCompleted);cancel.Cancel();await Assert.ThrowsAnyAsync<OperationCanceledException>(()=>pending);
-        }
-        finally{await t.RollbackAsync();}await HistoryHttp(client,f.Parent+"/operations");Assert.Equal(before,await f.Facts());
-    }
 }

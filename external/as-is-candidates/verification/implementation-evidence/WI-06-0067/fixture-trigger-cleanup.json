@@ -1,0 +1,1 @@
+{"action":"DROP TRIGGER verification.wi09_host_fault","reason":"BatchHostSqlTests建立故障trigger後於try外啟動API；API因原型模式移除而啟動失敗，finally未執行。trigger由本輪測試執行產生，定義核對相符後刪除。"}

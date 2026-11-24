@@ -8,25 +8,32 @@ using Microsoft.Extensions.Options;
 
 namespace IP.Verification.Api;
 
+// Single persistence path: legacy tables plus reviewed enhancement columns and a few new tables.
+// Capabilities not yet migrated to that path stay unconfigured and fail closed.
 internal sealed class VerificationPersistenceOptions
 {
+    public const string Legacy = "LegacyConsolidatedSql";
     public string Mode { get; set; } = "Unconfigured";
     public string ConnectionString { get; set; } = "";
     public string ExpectedMachine { get; set; } = "";
     public int IdempotencyRetentionSeconds { get; set; }
 
+    public bool IsLegacy => Mode == Legacy;
+
     public bool IsValid()
     {
         if (Mode == "Unconfigured") return true;
-        if (Mode is not ("IsolatedSql" or "LegacyConsolidatedSql") || IdempotencyRetentionSeconds <= 0) return false;
+        if (Mode != Legacy || IdempotencyRetentionSeconds <= 0) return false;
         try
         {
-            if (Mode == "LegacyConsolidatedSql") _ = new LegacyConsolidatedSqlDatabase(ConnectionString, ExpectedMachine);
-            else _ = new IsolatedSqlDatabase(ConnectionString, ExpectedMachine);
+            _ = new LegacyConsolidatedSqlDatabase(ConnectionString, ExpectedMachine);
             return true;
         }
         catch (InvalidOperationException) { return false; }
     }
+
+    public LegacyConsolidatedSqlDatabase Database() => new(ConnectionString, ExpectedMachine);
+    public TimeSpan Retention => TimeSpan.FromSeconds(IdempotencyRetentionSeconds);
 }
 
 internal static class PersistenceRegistration
@@ -38,117 +45,48 @@ internal static class PersistenceRegistration
         services.TryAddScoped<IReportConfigRepository>(provider =>
         {
             var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
-            if (options.Mode == "LegacyConsolidatedSql") return new LegacyConsolidatedReportConfigRepository(
-                new(options.ConnectionString, options.ExpectedMachine), TimeSpan.FromSeconds(options.IdempotencyRetentionSeconds));
-            return options.Mode != "IsolatedSql" ? new UnconfiguredReportConfigRepository()
-                : new SqlReportConfigRepository(new(options.ConnectionString, options.ExpectedMachine),
-                    TimeSpan.FromSeconds(options.IdempotencyRetentionSeconds));
+            return options.IsLegacy ? new LegacyConsolidatedReportConfigRepository(options.Database(), options.Retention)
+                : new UnconfiguredReportConfigRepository();
         });
         services.TryAddScoped<IReportConfigCreationRepository>(provider =>
         {
             var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
-            if (options.Mode == "LegacyConsolidatedSql") return new LegacyConsolidatedCreationRepository(
-                new(options.ConnectionString, options.ExpectedMachine), TimeSpan.FromSeconds(options.IdempotencyRetentionSeconds));
-            return options.Mode != "IsolatedSql" ? new UnconfiguredReportConfigCreationRepository()
-                : new SqlReportConfigCreationRepository(new(options.ConnectionString, options.ExpectedMachine),
-                    TimeSpan.FromSeconds(options.IdempotencyRetentionSeconds));
+            return options.IsLegacy ? new LegacyConsolidatedCreationRepository(options.Database(), options.Retention)
+                : new UnconfiguredReportConfigCreationRepository();
         });
         services.TryAddScoped<IReportConfigUpdateRepository>(provider =>
         {
             var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
-            if (options.Mode == "LegacyConsolidatedSql") return new LegacyConsolidatedUpdateRepository(
-                new(options.ConnectionString, options.ExpectedMachine));
-            return options.Mode != "IsolatedSql" ? new UnconfiguredReportConfigUpdateRepository()
-                : new SqlReportConfigUpdateRepository(new(options.ConnectionString, options.ExpectedMachine));
-        });
-        services.TryAddScoped<IStageRepository>(provider =>
-        {
-            var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
-            return options.Mode != "IsolatedSql" ? new UnconfiguredStageRepository()
-                : new SqlStageRepository(new(options.ConnectionString, options.ExpectedMachine),
-                    TimeSpan.FromSeconds(options.IdempotencyRetentionSeconds));
-        });
-        services.TryAddScoped<IConfigurationListRepository>(provider =>
-        {
-            var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
-            return options.Mode != "IsolatedSql" ? new UnconfiguredConfigurationListRepository()
-                : new SqlConfigurationListRepository(new(options.ConnectionString, options.ExpectedMachine));
-        });
-        services.AddSignatureEvidence();
-        services.TryAddScoped<ISchoolProgressReadRepository>(provider =>
-        {
-            var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
-            return options.Mode != "IsolatedSql" ? new UnconfiguredSchoolProgressReadRepository()
-                : new SqlSchoolProgressReadRepository(new(options.ConnectionString, options.ExpectedMachine),
-                    provider.GetRequiredService<ISignatureEvidenceVerifier>());
-        });
-        services.TryAddScoped<ISchoolProgressListRepository>(provider =>
-        {
-            var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
-            return options.Mode != "IsolatedSql" ? new UnconfiguredSchoolProgressListRepository()
-                : new SqlSchoolProgressReadRepository(new(options.ConnectionString, options.ExpectedMachine),
-                    provider.GetRequiredService<ISignatureEvidenceVerifier>());
+            return options.IsLegacy ? new LegacyConsolidatedUpdateRepository(options.Database())
+                : new UnconfiguredReportConfigUpdateRepository();
         });
         services.TryAddScoped<IReportCheckReadRepository>(provider =>
         {
             var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
-            if (options.Mode == "LegacyConsolidatedSql") return new LegacyConsolidatedCheckReadRepository(
-                new(options.ConnectionString, options.ExpectedMachine));
-            return options.Mode != "IsolatedSql" ? new UnconfiguredReportCheckReadRepository()
-                : new SqlReportCheckReadRepository(new(options.ConnectionString, options.ExpectedMachine));
+            return options.IsLegacy ? new LegacyConsolidatedCheckReadRepository(options.Database())
+                : new UnconfiguredReportCheckReadRepository();
         });
-        services.TryAddScoped<IVerificationSummaryReadRepository>(provider =>
-        {
-            var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
-            return options.Mode != "IsolatedSql" ? new UnconfiguredVerificationSummaryReadRepository()
-                : new SqlVerificationSummaryReadRepository(new(options.ConnectionString, options.ExpectedMachine));
-        });
-        services.TryAddScoped<ICheckResponseReadRepository>(provider =>
-        {
-            var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
-            return options.Mode != "IsolatedSql" ? new UnconfiguredCheckResponseReadRepository()
-                : new SqlCheckResponseReadRepository(new(options.ConnectionString, options.ExpectedMachine));
-        });
-        services.TryAddScoped<IPreUploadCheckRepository>(provider =>
-        {
-            var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
-            return options.Mode != "IsolatedSql" ? new UnconfiguredPreUploadCheckRepository()
-                : new SqlPreUploadCheckRepository(new(options.ConnectionString, options.ExpectedMachine),
-                    TimeSpan.FromSeconds(options.IdempotencyRetentionSeconds));
-        });
-        services.TryAddScoped<IReportGroupOrderingSource, UnconfiguredReportGroupOrderingSource>();
-        services.TryAddScoped<IReportCheckListRepository>(provider =>
-        {
-            var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
-            var progress = provider.GetRequiredService<IOptions<SchoolProgressOptions>>().Value;
-            return options.Mode != "IsolatedSql" || progress.Mode == "Unconfigured" ? new UnconfiguredReportCheckListRepository()
-                : new SqlReportCheckListRepository(new(options.ConnectionString, options.ExpectedMachine),
-                    provider.GetRequiredService<IReportGroupOrderingSource>(),
-                    new(TimeSpan.FromSeconds(progress.MaximumSnapshotAgeSeconds)), provider.GetRequiredService<TimeProvider>());
-        });
-        services.TryAddScoped<IInitialSchoolAssignmentRepository>(provider =>
-        {
-            var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
-            return options.Mode != "IsolatedSql" ? new UnconfiguredInitialSchoolAssignmentRepository()
-                : new SqlInitialSchoolAssignmentRepository(new(options.ConnectionString, options.ExpectedMachine),
-                    TimeSpan.FromSeconds(options.IdempotencyRetentionSeconds));
-        });
-        services.TryAddScoped<ISchoolApplicabilityChangeRepository>(provider =>
-        {
-            var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
-            return options.Mode != "IsolatedSql" ? new UnconfiguredSchoolApplicabilityChangeRepository()
-                : new SqlSchoolApplicabilityChangeRepository(new(options.ConnectionString, options.ExpectedMachine),
-                    provider.GetRequiredService<ResourceAuthorizer>(), TimeSpan.FromSeconds(options.IdempotencyRetentionSeconds));
-        });
-        services.TryAddScoped<IPeriodCatalog, UnconfiguredPeriodCatalog>();
-        services.AddScoped<StageConfigurationService>();
         services.TryAddScoped<IConfigurationCatalog>(provider =>
         {
             var options = provider.GetRequiredService<IOptions<VerificationPersistenceOptions>>().Value;
-            return options.Mode == "LegacyConsolidatedSql"
-                ? new LegacyConsolidatedConfigurationCatalog(new(options.ConnectionString, options.ExpectedMachine))
+            return options.IsLegacy ? new LegacyConsolidatedConfigurationCatalog(options.Database())
                 : new UnconfiguredConfigurationCatalog();
         });
+        // Not yet migrated to the legacy path.
+        services.TryAddScoped<IStageRepository, UnconfiguredStageRepository>();
+        services.TryAddScoped<IConfigurationListRepository, UnconfiguredConfigurationListRepository>();
+        services.AddSignatureEvidence();
+        services.TryAddScoped<ISchoolProgressReadRepository, UnconfiguredSchoolProgressReadRepository>();
+        services.TryAddScoped<ISchoolProgressListRepository, UnconfiguredSchoolProgressListRepository>();
+        services.TryAddScoped<IVerificationSummaryReadRepository, UnconfiguredVerificationSummaryReadRepository>();
+        services.TryAddScoped<ICheckResponseReadRepository, UnconfiguredCheckResponseReadRepository>();
+        services.TryAddScoped<IPreUploadCheckRepository, UnconfiguredPreUploadCheckRepository>();
+        services.TryAddScoped<IReportGroupOrderingSource, UnconfiguredReportGroupOrderingSource>();
+        services.TryAddScoped<IReportCheckListRepository, UnconfiguredReportCheckListRepository>();
+        services.TryAddScoped<IInitialSchoolAssignmentRepository, UnconfiguredInitialSchoolAssignmentRepository>();
+        services.TryAddScoped<ISchoolApplicabilityChangeRepository, UnconfiguredSchoolApplicabilityChangeRepository>();
+        services.TryAddScoped<IPeriodCatalog, UnconfiguredPeriodCatalog>();
+        services.AddScoped<StageConfigurationService>();
         services.AddScoped<ReportConfigCreationService>();
         services.AddScoped<ReportConfigurationService>();
         services.AddScoped<ReportConfigUpdateService>();
