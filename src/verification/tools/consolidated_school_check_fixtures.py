@@ -11,12 +11,14 @@ class SchoolCheckFixtures:
                 "RESPOND": (1, "PENDING", "N"), "REPLAY": (1, "PENDING", "N"), "REUSED": (1, "PENDING", "N"),
                 "CONFLICT": (1, "PENDING", "N"), "FAULT": (1, "PENDING", "N"), "FAULTRETRY": (1, "PENDING", "N"),
                 "RACE": (1, "PENDING", "N"), "WITHDRAW": (1, "COMPLETED", "N"), "SIGNED": (1, "PENDING", "Y"),
-                "CAPACITY": (1, "PENDING", "N"), "HTTP": (1, "PENDING", "N"), "HTTPCONFLICT": (1, "PENDING", "N")}.items():
+                "CAPACITY": (1, "PENDING", "N"), "HTTP": (1, "PENDING", "N"), "HTTPCONFLICT": (1, "PENDING", "N"),
+                "SIGNEDMANAGED": (1, "COMPLETED", "N"), "SIGNEDDANGLING": (1, "COMPLETED", "N")}.items():
             self.cases[label] = dict(period=uuid.uuid4().hex[:12], form=uuid.uuid4().hex[:12],
                                      school=uuid.uuid4().hex[:12], user=catalog, count=count,
                                      state=state, signed=signed)
-        for case in self.cases.values():
+        for label, case in self.cases.items():
             case["resource"] = "l" + case["form"].encode("utf-16-le").hex()
+            case["submission"] = str(uuid.uuid4()) if label.startswith("SIGNED") and label != "SIGNED" else None
         # Owned fault switches, one per fault school. The product account may only UPDATE SYS_SEQ, so a test can
         # disarm its own switch; the trigger fails RESULT_LOG inserts for that school while the switch is armed.
         self.trigger = "WI06_RESULT_FAULT_" + uuid.uuid4().hex
@@ -33,6 +35,10 @@ class SchoolCheckFixtures:
             cursor.execute(SEED, case)
             if case["state"] == "COMPLETED":
                 cursor.execute(COMPLETED, case)
+            if case["submission"] is not None:
+                cursor.execute("UPDATE dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE SET CURRENT_SUBMISSION_KEY=%(submission)s WHERE PERIOD_KEY=%(period)s AND UNIVERSITY_KEY=%(school)s", case)
+        # A managed submission that signed requirement revision 1; the dangling case has a pointer and no record.
+        cursor.execute(SUBMISSION, self.cases["SIGNEDMANAGED"])
         for label, toggle in self.toggles.items():
             cursor.execute("INSERT dbo.SYS_SEQ(ID,DESCRIPTION,NOW_VALUE,START_VAL,MAX_VAL,ID_LEN) VALUES(%s,%s,1,0,1,12)",
                            (toggle, self.cases[label]["school"]))
@@ -56,6 +62,7 @@ class SchoolCheckFixtures:
             cursor.execute("DELETE dbo.QA_OPENDATA_STAT_AUDIT_RESULT_LOG WHERE QA_OPENDATA_STAT_KEY=%(form)s AND UNIVERSITY_KEY=%(school)s", case)
             cursor.execute("DELETE dbo.QA_OPENDATA_STAT_AUDIT_RESULT WHERE QA_OPENDATA_STAT_KEY=%(form)s AND UNIVERSITY_KEY=%(school)s", case)
             cursor.execute("DELETE dbo.QA_OPENDATA_STAT_AUDIT_FORM_UNIVERSITY WHERE QA_OPENDATA_STAT_KEY=%(form)s AND UNIVERSITY_KEY=%(school)s", case)
+            cursor.execute("DELETE dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG WHERE PERIOD_KEY=%(period)s AND UNIVERSITY_KEY=%(school)s", case)
             cursor.execute("DELETE dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE WHERE PERIOD_KEY=%(period)s AND UNIVERSITY_KEY=%(school)s", case)
             cursor.execute("DELETE dbo.QA_OPENDATA_STAT_AUDIT_FORM WHERE QA_OPENDATA_STAT_KEY=%(form)s AND PERIOD_KEY=%(period)s AND TRX_USER_KEY=%(user)s", case)
             cursor.execute("DELETE dbo.QA_OPENDATA_STAT_AUDIT_STAGE_WINDOW WHERE PERIOD_KEY=%(period)s", case)
@@ -90,3 +97,12 @@ COMPLETED = """
                 VALUES(%(form)s,1,%(form)s,N'Correct',N'fixture','Y','Add','2026/11/19 00:00:00',%(user)s,7,'','',%(school)s,1,1,N'data-v1','RESPONDED',N'fixture','11111111-1111-4111-8111-111111111111',SYSUTCDATETIME());
 
                 """
+
+SUBMISSION = """
+                INSERT dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG(AUDIT_SIGNATURE_KEY,AUDIT_SIGNATURE_SERIAL_KEY,PERIOD_KEY,UNIVERSITY_KEY,HAVE_FILE,ACTIVE,
+                  TRX_MODE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY,LOCAL_HOST_IP,LOCAL_HOST_NAME,SECTION,
+                  SIGNATURE_SUBMISSION_KEY,REQUIREMENT_REVISION,SUMMARY_SHA256,EXPECTED_FILE_COUNT,SUBMITTED_AT_UTC,ACTOR_ISSUER,ACTOR_SUBJECT)
+                VALUES(%(form)s,1,%(period)s,%(school)s,N'N','Y','Add','2026/11/19 00:00:00',%(user)s,7,'','',N'First',
+                  %(submission)s,1,HASHBYTES('SHA2_256',N'fixture-summary'),1,SYSUTCDATETIME(),N'fixture','11111111-1111-4111-8111-111111111111');
+                """
+

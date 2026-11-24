@@ -66,9 +66,12 @@ public sealed class LegacyConsolidatedPreUploadCheckRepository : IPreUploadCheck
             new SchoolSubmissionHistory(school, state.Requirement.Value, state.HasEverSubmitted.Value));
         if (decision.Outcome != PreUploadCheckOutcome.Ready) return new(Map(decision.Outcome));
         var change = decision.Transition!;
-        // Editing a signed school immediately invalidates its signature (ruled business behavior). Signature
-        // evidence is not migrated to the legacy path yet, so fail closed instead of committing a partial change.
-        if (change.InvalidateSignature) return new(PreUploadCheckWriteStatus.DataUnavailable);
+        // Editing a signed school immediately invalidates its current signature (ruled business behavior).
+        // A managed submission records the requirement revision it signed, so raising the school revision
+        // below invalidates it while its history stays intact. Old-system signatures (HAVE_FILE only) carry no
+        // revision and their migration rule is undecided, so they and dangling pointers fail closed.
+        if (change.InvalidateSignature && !await ManagedSubmission(c, t, state, ct))
+            return new(PreUploadCheckWriteStatus.DataUnavailable);
         var respond = command.Operation == PreUploadCheckOperation.Respond;
         var userSerial = await new LegacyAuditUserReader().ReadAsync(c, t, actor.LegacyUserKey, ct);
         var now = await Now(c, t, ct);
@@ -188,6 +191,21 @@ public sealed class LegacyConsolidatedPreUploadCheckRepository : IPreUploadCheck
         if (commitTime >= stage.CloseTime) return new(PreUploadCheckWriteStatus.PeriodClosed);
         return new(PreUploadCheckWriteStatus.Committed, Receipt(command, state.Snapshot.Config!.Name, change.DataRevision,
             change.ResponseRevision, after, change.RequirementRevision, actor, now));
+    }
+
+    private async Task<bool> ManagedSubmission(SqlConnection c, SqlTransaction t, LegacyCheckState state, CancellationToken ct)
+    {
+        if (state.CurrentSubmission is not { } submission) return false;
+        using var command = new SqlCommand("""
+            SELECT COUNT(*) FROM dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG
+            WHERE SIGNATURE_SUBMISSION_KEY=@submission AND PERIOD_KEY=@period AND UNIVERSITY_KEY=@school
+                AND SECTION=N'First' AND REQUIREMENT_REVISION<=@requirement
+            """, c, t);
+        command.Parameters.Add("@submission", SqlDbType.UniqueIdentifier).Value = submission;
+        command.Parameters.Add("@period", SqlDbType.NVarChar, 12).Value = state.Period;
+        command.Parameters.Add("@school", SqlDbType.NVarChar, 50).Value = state.School;
+        command.Parameters.Add("@requirement", SqlDbType.BigInt).Value = state.Requirement!.Value;
+        return (int)(await command.ExecuteScalarAsync(ct))! == 1;
     }
 
     // Receipts are rebuilt from the RESULT_LOG row of the original mutation inside the retention window.

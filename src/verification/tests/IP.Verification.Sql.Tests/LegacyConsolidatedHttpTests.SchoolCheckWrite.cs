@@ -116,7 +116,29 @@ public sealed partial class LegacyConsolidatedHttpTests
     }
 
     [Fact]
-    public async Task Signed_school_edit_fails_closed_until_signature_invalidation_is_migrated()
+    public async Task Signed_school_edit_invalidates_managed_submission_and_keeps_its_history()
+    {
+        var f = new CheckWriteFixture("SIGNEDMANAGED"); var etag = await f.ETag();
+        var result = await f.Repository().ExecuteAsync(f.Actor, f.Respond(etag, "修改已核章的檢核", Guid.NewGuid()));
+        var facts = await f.Facts(); var submission = await f.Submission();
+        Assert.Equal(PreUploadCheckWriteStatus.Committed, result.Status);
+        Assert.Equal("2|1", facts.Requirement);
+        // The submission signed revision 1 and is kept; the school now requires revision 2, so it is no longer current.
+        Assert.Equal("1|2|1", submission);
+    }
+
+    [Fact]
+    public async Task Dangling_submission_pointer_fails_closed_without_writes()
+    {
+        var f = new CheckWriteFixture("SIGNEDDANGLING"); var before = await f.Facts();
+        var result = await f.Repository().ExecuteAsync(f.Actor, f.Respond(before.Version, "指向不存在的核章", Guid.NewGuid(), quoted: false));
+        var after = await f.Facts();
+        Assert.Equal(PreUploadCheckWriteStatus.DataUnavailable, result.Status);
+        Assert.Equal(before, after);
+    }
+
+    [Fact]
+    public async Task Old_system_signature_edit_fails_closed_until_its_migration_rule_is_decided()
     {
         var f = new CheckWriteFixture("SIGNED"); var before = await f.Facts();
         var result = await f.Repository().ExecuteAsync(f.Actor, f.Respond(before.Version, "已核章學校", Guid.NewGuid(), quoted: false));
@@ -220,6 +242,21 @@ public sealed partial class LegacyConsolidatedHttpTests
             parts[5] = Convert.ToBase64String(Convert.FromHexString(parts[5]));
             parts[6] = Convert.ToBase64String(Convert.FromHexString(parts[6]));
             return string.Join('|', parts);
+        }
+
+        // "<signed revision>|<school revision>|<submission records>" for the school's current submission pointer.
+        public async Task<string> Submission()
+        {
+            await using var c = await Database.OpenAsync();
+            using var command = new SqlCommand("""
+                SELECT CONCAT(MAX(g.REQUIREMENT_REVISION),'|',MAX(s.REQUIREMENT_REVISION),'|',COUNT(g.RPT_SEQ))
+                FROM dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE s
+                LEFT JOIN dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG g ON g.SIGNATURE_SUBMISSION_KEY=s.CURRENT_SUBMISSION_KEY
+                WHERE s.PERIOD_KEY=@period AND s.UNIVERSITY_KEY=@school AND s.SECTION=N'First'
+                """, c);
+            command.Parameters.Add("@period", SqlDbType.NVarChar, 12).Value = period;
+            command.Parameters.Add("@school", SqlDbType.VarChar, 12).Value = school;
+            return (string)(await command.ExecuteScalarAsync())!;
         }
 
         public async Task<long> Sequence()

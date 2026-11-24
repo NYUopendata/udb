@@ -8,7 +8,7 @@ namespace IP.Verification.Infrastructure;
 // Legacy keys and locked facts behind one school check snapshot. Submission history is null when the
 // managed school-period row is missing, so callers can fail closed instead of assuming "never submitted".
 internal sealed record LegacyCheckState(ReportCheckReadSnapshot Snapshot, string Period, string School, string Form,
-    string? ResultKey, long Generation, byte[] Version, long? Requirement, bool? HasEverSubmitted);
+    string? ResultKey, long Generation, byte[] Version, long? Requirement, bool? HasEverSubmitted, Guid? CurrentSubmission);
 
 // Borrows the caller's serializable transaction; callers retain commit/rollback and connection ownership.
 // Lock order shared with FORM writers: period, FORM, then the school row. Writers take update locks on the
@@ -48,7 +48,8 @@ internal sealed class LegacyCheckSnapshotReader(SqlConnection connection, SqlTra
                      WHEN s.CURRENT_SUBMISSION_KEY IS NOT NULL OR s.HAVE_FILE=N'Y' OR EXISTS(
                         SELECT 1 FROM dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG g
                         WHERE g.PERIOD_KEY=@period AND g.UNIVERSITY_KEY=@school AND g.SECTION=N'First'
-                          AND (g.SIGNATURE_SUBMISSION_KEY IS NOT NULL OR g.HAVE_FILE=N'Y')) THEN 1 ELSE 0 END
+                          AND (g.SIGNATURE_SUBMISSION_KEY IS NOT NULL OR g.HAVE_FILE=N'Y')) THEN 1 ELSE 0 END,
+                s.CURRENT_SUBMISSION_KEY
             FROM dbo.QA_OPENDATA_STAT_AUDIT_FORM_UNIVERSITY u {rowLock}
             LEFT JOIN dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE s {rowLock} ON s.PERIOD_KEY=@period AND s.UNIVERSITY_KEY=@school
                 AND s.SECTION=N'First' AND s.REQUIREMENT_REVISION IS NOT NULL AND s.ACTIVE=N'Y'
@@ -67,6 +68,7 @@ internal sealed class LegacyCheckSnapshotReader(SqlConnection connection, SqlTra
         byte[] version;
         long? requirement;
         bool? submitted;
+        Guid? submission;
         await using (var rows = await command.ExecuteReaderAsync(cancellationToken))
         {
             if (!await rows.ReadAsync(cancellationToken)) return null;
@@ -75,6 +77,7 @@ internal sealed class LegacyCheckSnapshotReader(SqlConnection connection, SqlTra
             version = (byte[])rows[3];
             requirement = rows.IsDBNull(7) ? null : rows.GetInt64(7);
             submitted = rows.IsDBNull(17) ? null : rows.GetInt32(17) == 1;
+            submission = rows.IsDBNull(18) ? null : rows.GetGuid(18);
             check = new(name, config.ReportId, rows.IsDBNull(0) ? "" : rows.GetString(0), rows.GetInt64(1),
                 resultKey is null ? null : rows.GetInt64(1), rows.GetString(2), Version(version), requirement ?? 0);
             now = Utc(rows.GetDateTime(16));
@@ -106,7 +109,7 @@ internal sealed class LegacyCheckSnapshotReader(SqlConnection connection, SqlTra
             }
         }
         return new(new(check, stage, config, applicability, response, now), period, school, form,
-            resultKey, generation, version, requirement, submitted);
+            resultKey, generation, version, requirement, submitted, submission);
     }
 
     private static string Version(byte[] value) => "\"" + Convert.ToBase64String(value) + "\"";
