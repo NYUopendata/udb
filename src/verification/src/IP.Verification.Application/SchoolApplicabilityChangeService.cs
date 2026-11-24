@@ -92,7 +92,8 @@ public sealed class SchoolApplicabilityChangeService(ResourceAuthorizer authoriz
 
     private static ChangeSchoolApplicability? CopyRequest(ChangeSchoolApplicability request, string period)
     {
-        if (string.IsNullOrWhiteSpace(request.Reason) || !ValidETag(request.SchoolVerificationEtag)
+        if (string.IsNullOrWhiteSpace(request.Reason) || EmojiTextPolicy.ContainsEmoji(request.Reason)
+            || !ValidETag(request.SchoolVerificationEtag)
             || !ReportConfigCreationWrite.ValidRequestId(request.RequestId)
             || request.DesiredReportConfigs is null) return null;
 

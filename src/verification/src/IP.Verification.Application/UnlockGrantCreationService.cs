@@ -53,7 +53,7 @@ public sealed class UnlockGrantCreationService(ResourceAuthorizer authorizer,
 
     private static bool Valid(CreateUnlockGrant value, VerificationTarget target)
     {
-        if (string.IsNullOrWhiteSpace(value.Reason)
+        if (string.IsNullOrWhiteSpace(value.Reason) || EmojiTextPolicy.ContainsEmoji(value.Reason)
             || value.SchoolVerificationEtag is null || value.SchoolVerificationEtag.Length != 66
             || value.SchoolVerificationEtag[0] != '"' || value.SchoolVerificationEtag[^1] != '"'
             || value.SchoolVerificationEtag.AsSpan(1, 64).IndexOfAnyExcept("0123456789ABCDEFabcdef") >= 0) return false;

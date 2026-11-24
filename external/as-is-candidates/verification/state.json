@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 223,
+  "state_revision": 224,
   "path_base": "repository-root",
-  "updated_at": "2026-11-24T03:29:20.921814+00:00",
+  "updated_at": "2026-11-24T03:40:12.093118+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1229,7 +1229,7 @@
     "next_action": {
       "kind": "CONTINUE_INFRASTRUCTURE_CSR_AND_WI06_WIRING",
       "target": "WI-06",
-      "description": "開WI-06-0079：回填WI-06-0078 SHA；實作D1（SYS_B_FILE/FILE_LOG增設nvarchar檔名欄、FILE_NAME存cp950轉換版、移除NamesFit並還原應用層InvalidRequest）、D3（DATA_REVISION放寬nvarchar(max)）、D4（FORM_LOG保存目錄版本），各附先封存再降級與演練並更新等價對照；之後WI-06-0080解鎖。"
+      "description": "開WI-06-0080：回填WI-06-0079 SHA；實作D1（SYS_B_FILE/FILE_LOG增設nvarchar檔名欄、FILE_NAME存cp950轉換版、移除NamesFit並還原應用層InvalidRequest）、D3（DATA_REVISION放寬nvarchar(max)）、D4（FORM_LOG保存目錄版本），各附先封存再降級與演練並更新等價對照；之後WI-06-0081解鎖。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2438,7 +2438,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0075/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0077/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/README.md"
         ],
         "review_refs": []
       },
@@ -2535,7 +2536,8 @@
         "WI-06-0075",
         "WI-06-0076",
         "WI-06-0077",
-        "WI-06-0078"
+        "WI-06-0078",
+        "WI-06-0079"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -57889,7 +57891,8 @@
           "src/verification/tools/consolidated_school_check_fixtures.py",
           "src/verification/tools/generate_emoji_presentation.py"
         ],
-        "resolved_commit": null
+        "resolved_commit": "41fc28cc4a74ba943ac785e17136f361ce6bd53c",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -58100,9 +58103,241 @@
           "正式資料或IdentityServer接合"
         ]
       }
+    },
+    {
+      "round_id": "WI-06-0079",
+      "kind": "NO_EMOJI_ADMIN_REASONS",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-24T03:40:12.093118+00:00",
+      "finished_at": "2026-11-24T03:40:12.093118+00:00",
+      "start_head": "41fc28cc4a74ba943ac785e17136f361ce6bd53c",
+      "work_outcome": "COMPLETED",
+      "summary": "依使用者裁定，表冊關閉原因、解鎖原因、適用性變更原因含emoji回400；更正上一輪：EmojiTextPolicyTests.cs因heredoc轉換\\u跳脫而含emoji字元且掃描未涵蓋未進版控檔案，已改回跳脫序列並讓掃描涵蓋未進版控檔案",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0059"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/aggregate-design/responsibility-map.md"
+        ],
+        "allowed_actions": [
+          "已確認一期聚合的領域搬移與既有入口接線"
+        ],
+        "blocked_actions": [
+          "正式資料寫入",
+          "完整生命週期或全專案analyzer通過宣稱"
+        ]
+      },
+      "verification": [
+        {
+          "scope": "Verification.slnx build and API tests 1916例（新增4例）",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/unit-tests.log"
+        },
+        {
+          "scope": "LegacyConsolidated SQL/HTTP 112例",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/consolidated-sql.log"
+        },
+        {
+          "scope": "原型直接SQL測試642例",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/prototype-sql.log"
+        },
+        {
+          "scope": "Application CSR",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/app-analyzers.log"
+        },
+        {
+          "scope": "觸及測試檔CTR",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/api-test-analyzers.log"
+        },
+        {
+          "scope": "emoji掃描含未進版控檔案",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/emoji-scan.log"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/api-test-analyzers.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/app-analyzers.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/consolidated-sql.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/emoji-scan.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/original-tests/EmojiTextPolicyTests.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/original-tests/SHA256SUMS",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/prototype-sql-runner.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/prototype-sql.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/scan_emoji.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/unit-tests.log",
+        "src/verification/contracts/admin-unlock-create.md",
+        "src/verification/contracts/close-api.md",
+        "src/verification/contracts/legacy-equivalence-matrix.md",
+        "src/verification/contracts/school-applicability-change-http.md",
+        "src/verification/src/IP.Verification.Application/ReportConfigurationService.cs",
+        "src/verification/src/IP.Verification.Application/SchoolApplicabilityChangeService.cs",
+        "src/verification/src/IP.Verification.Application/UnlockGrantCreationService.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/EmojiTextPolicyTests.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/ReportConfigApiTests.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/SchoolApplicabilityChangeServiceTests.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/UnlockGrantReasonTests.cs"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0079",
+        "expected_parent": "41fc28cc4a74ba943ac785e17136f361ce6bd53c",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/api-test-analyzers.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/app-analyzers.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/consolidated-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/emoji-scan.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/original-tests/EmojiTextPolicyTests.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/original-tests/SHA256SUMS",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/prototype-sql-runner.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/prototype-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/scan_emoji.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/unit-tests.log",
+          "external/as-is-candidates/verification/state.json",
+          "src/verification/contracts/admin-unlock-create.md",
+          "src/verification/contracts/close-api.md",
+          "src/verification/contracts/legacy-equivalence-matrix.md",
+          "src/verification/contracts/school-applicability-change-http.md",
+          "src/verification/src/IP.Verification.Application/ReportConfigurationService.cs",
+          "src/verification/src/IP.Verification.Application/SchoolApplicabilityChangeService.cs",
+          "src/verification/src/IP.Verification.Application/UnlockGrantCreationService.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/EmojiTextPolicyTests.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/ReportConfigApiTests.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/SchoolApplicabilityChangeServiceTests.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/UnlockGrantReasonTests.cs"
+        ],
+        "resolved_commit": null
+      },
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/README.md",
+          "sha256": "3cbc712245dc1dfb505e5699ee1449e2a91c33e24b4cd72a3ab7bf0694478d20"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/api-test-analyzers.log",
+          "sha256": "5d562b21f7d84c56c1c074d345de80127b2c223dea32d56ac89f59ff31f0b365"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/app-analyzers.log",
+          "sha256": "e6e0ad8e6037e74168e1ab793d5a53fe5976d60f4908f26f361930598a08b127"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/consolidated-sql.log",
+          "sha256": "a444b7996868882052c48260bbad7307dd852d30ecfc60a6ec133d5372d71420"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/emoji-scan.log",
+          "sha256": "2426eb1528fe6961a54fd5dae0e570f6a8dcc90516f2961bd3b022c0818bc312"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/original-tests/EmojiTextPolicyTests.cs.txt",
+          "sha256": "c3a45d75142aaf5c462b3f57130e8c60acd52d7d044006744d05c152d216d002"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/original-tests/SHA256SUMS",
+          "sha256": "e2c24f28079b2b157a72456243ae6db9c4adb5e1d576d5147b0725fbd5c213be"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/prototype-sql-runner.py",
+          "sha256": "7ec267daa0ead75a23aa515c59db8eea03813fa50742de0397002c9136790d57"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/prototype-sql.log",
+          "sha256": "548de92bfbc5d08db8a421e59593620f7d8b4aa7cad15221ccef020c30dcce61"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/scan_emoji.py",
+          "sha256": "3f55b09123b6c09eab33ccb0e9e38d493b447cdb6d7633729a4ddfd1e532bf66"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0079/unit-tests.log",
+          "sha256": "ae5bb218aff8f829062e8620e00738a0b7fa0f343f9ef23433c1691303ad3154"
+        },
+        {
+          "path": "src/verification/contracts/admin-unlock-create.md",
+          "sha256": "611fe8cd8a2674d88cc68f1f9c44e3870196a121ecc2dc5c02255babbe583361"
+        },
+        {
+          "path": "src/verification/contracts/close-api.md",
+          "sha256": "4f0116f7dae818d981e27ef8cf5f13b088e01b3c2bdb3452b1a0b2ffa5fe249d"
+        },
+        {
+          "path": "src/verification/contracts/legacy-equivalence-matrix.md",
+          "sha256": "415d0944e9897b23f961c627e214d13239e40f511ef1add9da7ab007a7ce7035"
+        },
+        {
+          "path": "src/verification/contracts/school-applicability-change-http.md",
+          "sha256": "b2893b20f16dc14a5a5209365cc3401bd617cec995f38f844357a6b78ba348f9"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/ReportConfigurationService.cs",
+          "sha256": "ee933bac8ffb797fb3d5fe26f2c0ba0ef0a1cc9589d0986fbc314f80b0e4f7a3"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/SchoolApplicabilityChangeService.cs",
+          "sha256": "74c52593dc34d709d43979064a554f2880fb5b77261010da2661a4b9bd50d830"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/UnlockGrantCreationService.cs",
+          "sha256": "7568a5606f71de8e0a3b7cbd6ea6369466342a9d682a1de01d68daa968037d31"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/EmojiTextPolicyTests.cs",
+          "sha256": "e5cf86e410f8d4086817e4b0f8b025542d41944b629e3e97e37e07ba535b2823"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/ReportConfigApiTests.cs",
+          "sha256": "041d2a542874df888ea31bc2d53b8c38178a18cb79e95c1e8f2c334a686ace19"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/SchoolApplicabilityChangeServiceTests.cs",
+          "sha256": "dbed88b8d98c85146795bffbe9fb1aaf43a008a57f522b50df0bcdf963d23e72"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/UnlockGrantReasonTests.cs",
+          "sha256": "af4e3a8171cb945ef67ffe083c44c1cdd6000376fff74f1f73c74faf4cd650a1"
+        }
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "previous_round_reconciliation": {
+        "round_id": "WI-06-0078",
+        "commit": "41fc28cc4a74ba943ac785e17136f361ce6bd53c",
+        "status": "VERIFIED",
+        "basis": "唯一trailer提交41fc28cc4，父提交e80a475ec符合expected_parent；變更路徑與allowed_paths一致"
+      },
+      "remaining_work": [
+        "WI-06-0080實作D1/D3/D4",
+        "原型簽章上傳/提交/總表/刪檔/manifest/native verifier仍被原型解鎖、適用性、來源變更、重新核章、批次使用；隨各功能搬移逐步刪除",
+        "舊表總表尚未移植的原型情境：原子更新等候、等候後重新驗權、逾時連線池、已知不存在vs未知分派、已知空集合與關閉、名稱與防護、鎖定持有、撤回後重新完成（原碼於test-problem-sources/WI-06-0070）",
+        "核章失效（已核章學校修改檢核）、核章上傳/提交/刪檔、適用表冊與名冊、解鎖、批次、資料來源補正、催辦依序搬到舊表並同輪刪原型；最後刪除verification schema、SchemaMigrator、原型庫與空庫機制",
+        "其他舊表增強功能（FORM稽核/設定/建立回執/更新、school-scope、v1候選）補先封存再降級與帶資料演練",
+        "方向B：正式部署連線由環境變數/容器注入，隔離模式維持寫死防護（另排一輪）",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "SQL測試CTR：觸及檔案時保存原碼後按業務目的拆分"
+      ],
+      "next_action": "開WI-06-0080：回填WI-06-0079 SHA；實作D1（SYS_B_FILE/FILE_LOG增設nvarchar檔名欄、FILE_NAME存cp950轉換版、移除NamesFit並還原應用層InvalidRequest）、D3（DATA_REVISION放寬nvarchar(max)）、D4（FORM_LOG保存目錄版本），各附先封存再降級與演練並更新等價對照；之後WI-06-0081解鎖。",
+      "commit_gate": {
+        "decision": "沿用WI-06-0061：使用者要求每完成一組、驗證通過即提交，不整輪累積",
+        "applied_gate": "建置PASS、相關隔離SQL與Verification.slnx測試PASS、本輪修改檔CSR診斷清零且無新增；WI-18-0022 analyzer opt-in",
+        "not_claimed": [
+          "完整SQL測試CTR通過",
+          "WI-06驗收",
+          "正式資料或IdentityServer接合"
+        ]
+      }
     }
   ],
-  "last_verified_commit": "e80a475ecef5000083c83df7a64b6f4faebfe273",
+  "last_verified_commit": "41fc28cc4a74ba943ac785e17136f361ce6bd53c",
   "completion": {
     "goal_complete": false,
     "all_work_items_accepted": false,

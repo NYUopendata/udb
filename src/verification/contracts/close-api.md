@@ -54,3 +54,5 @@ ReportConfigApiTests先有26案有效RED（缺入口／未實作應用流程）�
 ReportConfigHttpTests經真實TestServer、JwtBearer、MVC filter、Application及正式DI選出的SqlReportConfigRepository對隔離SQL執行，10案包含完成／未完成保留、First／Second、實際actor稽核、拒絕零寫入、filter後撤權、同請求競爭、舊etag、授權後404、實際SQL末段故障回滾及原請求重試。這10案在入口GREEN後追加，沒有個別RED。身份簽章為合成RSA，session及grant來源是替身，設定由fixture建立。
 
 OpenAPI結構檢查與單元測試、隔離正式入口驗證、真實IdentityServer接合及實際業務驗收分開記錄。本輪能支持Close的隔離HTTP入口子斷言；正式provider、完整AC31、獨立複核及WI-07結案仍未滿足。
+
+**原因禁止 emoji**（使用者裁定 2026-11-24）：`reason` 含 emoji 時回 400 REQUEST_INVALID，不寫入；判定同 `EmojiTextPolicy`，見 [pre-upload-check-commands.md](pre-upload-check-commands.md)。

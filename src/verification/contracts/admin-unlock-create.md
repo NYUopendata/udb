@@ -7,3 +7,5 @@
 同一交易建立 grant、將校期核章要求加一、寫入與 grant 綁定的待核章失效觀測、保留 `HasSubmittedSignature=1` 與原核章／回報歷史、寫入實際管理者稽核及可選冪等回執。交易末再次查核截止；任何失敗回滾全部效果。新版本即使未修改表冊也待重新核章，學校進度由綠轉黃。解鎖期限不固化在 grant；目前建立回應的 `expireTime` 取自 First 期程，後續讀取仍需按目前合法期程推導。
 
 保存期內，同一主體、校期、requestId 及語意請求重送返回原結果，不增加版本；同鍵不同內容拒絕。過期識別不得再藉舊回執略過新前置條件。回應的 grant `state=ACTIVE` 只描述建立當下；本輪尚未交付 Get/List 當前狀態、解鎖後校方修改、再次核章消耗 grant、正式 IdentityServer 對接與業務驗收，WI-12 仍為部分完成。
+
+**原因禁止 emoji**（使用者裁定 2026-11-24）：`reason` 含 emoji 時回 400 REQUEST_INVALID，不寫入；判定同 `EmojiTextPolicy`，見 [pre-upload-check-commands.md](pre-upload-check-commands.md)。

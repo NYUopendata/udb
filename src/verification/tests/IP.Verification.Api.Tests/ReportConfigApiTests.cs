@@ -99,6 +99,15 @@ public sealed class ReportConfigApiTests
     public async Task Repository_failure_is_safe_and_not_success()
         => await Run(Source(), new ConfigRepositoryProbe { Crash = true }, Body(), 500, "INTERNAL_ERROR");
 
+    // Business rule (2026-11-24): administrator reasons must not contain emoji. Written as escapes.
+    [Fact]
+    public async Task Close_reason_with_emoji_is_rejected_without_writing()
+    {
+        var repo = new ConfigRepositoryProbe();
+        await Run(Source(), repo, JsonSerializer.Serialize(new { etag = ETag, reason = "\u539F\u56E0\U0001F600" }), 400, "REQUEST_INVALID");
+        Assert.Equal(0, repo.Calls);
+    }
+
     [Fact]
     public async Task Application_rechecks_access_when_called_without_http_filter()
     {

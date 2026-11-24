@@ -38,7 +38,8 @@ public sealed class ReportConfigurationService(ResourceAuthorizer authorizer, IR
         var access = await authorizer.AuthorizeAsync(actor, VerificationOperation.CloseReportConfig, target, cancellationToken);
         if (access.Status != AccessStatus.Allowed)
             return new(access.Status == AccessStatus.Unavailable ? ConfigurationCommandStatus.AccessUnavailable : ConfigurationCommandStatus.Denied);
-        if (!ValidETag(request.ETag) || string.IsNullOrWhiteSpace(request.Reason)) return new(ConfigurationCommandStatus.InvalidRequest);
+        if (!ValidETag(request.ETag) || string.IsNullOrWhiteSpace(request.Reason) || EmojiTextPolicy.ContainsEmoji(request.Reason))
+            return new(ConfigurationCommandStatus.InvalidRequest);
         if (request.RequestId is Guid id)
         {
             var value = id.ToString("D");

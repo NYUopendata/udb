@@ -19,3 +19,5 @@ WI-07-0041 接合已實作的單校異動 Application 與隔離 SQL 交易；[�
 | 503 | APPLICABILITY_CHANGE_UNAVAILABLE、APPLICABILITY_SOURCE_UNAVAILABLE、SCHOOL_PROGRESS_DATA_UNAVAILABLE、PERSISTENCE_UNAVAILABLE、ACCESS_SOURCE_UNAVAILABLE | 配置、可信來源或儲存暫不可用；不得當成空成功 |
 
 所有回應 `Cache-Control: no-store`，錯誤沿用 Google RPC 風格 ErrorInfo 與繁體中文 LocalizedMessage。`VerificationApplicability:Mode` 預設 `Unconfigured`；`Enabled` 必須配置正整數 `MaximumSourceAgeSeconds`。寫入目前只允許受 guard 限制的本機隔離 SQL 容器，正式資料庫仍唯讀。來源及 IdentityServer 正式接合、並行核章上傳、獨立複核與業務驗收仍未完成。
+
+**原因禁止 emoji**（使用者裁定 2026-11-24）：`reason` 含 emoji 時回 400 REQUEST_INVALID，不寫入；判定同 `EmojiTextPolicy`，見 [pre-upload-check-commands.md](pre-upload-check-commands.md)。

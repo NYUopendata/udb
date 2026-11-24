@@ -48,6 +48,18 @@ public sealed class SchoolApplicabilityChangeServiceTests
         Assert.Equal(0, fixture.Repository.Calls);
     }
 
+    // Business rule (2026-11-24): administrator reasons must not contain emoji. Written as escapes.
+    [Fact]
+    public async Task Reason_with_emoji_is_rejected_without_entering_repository()
+    {
+        var fixture = new Fixture();
+
+        var result = await fixture.Service.ChangeAsync(Actor, NewRequest() with { Reason = "\u8ABF\u6574\U0001F9EA" });
+
+        Assert.Equal(SchoolApplicabilityChangeOutcome.InvalidRequest, result.Outcome);
+        Assert.Equal(0, fixture.Repository.Calls);
+    }
+
     [Fact]
     public async Task Cross_period_config_is_rejected_without_entering_repository()
     {
