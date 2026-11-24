@@ -14,7 +14,11 @@ class SchoolCheckFixtures:
                 "CAPACITY": (1, "PENDING", "N"), "HTTP": (1, "PENDING", "N"), "HTTPCONFLICT": (1, "PENDING", "N"),
                 "SIGNEDMANAGED": (1, "COMPLETED", "N"), "SIGNEDDANGLING": (1, "COMPLETED", "N"),
                 "SUMMARYDONE": (1, "COMPLETED", "N"), "SUMMARYPENDING": (1, "PENDING", "N"),
-                "SUMMARYCHANGE": (1, "COMPLETED", "N"), "SUMMARYMISSING": (2, "COMPLETED", "N")}.items():
+                "SUMMARYCHANGE": (1, "COMPLETED", "N"), "SUMMARYMISSING": (2, "COMPLETED", "N"),
+                **{label: (1, "COMPLETED", "N") for label in (
+                    "UPLOADPREP", "UPLOADREPEAT", "UPLOADCONFLICT", "UPLOADREQUEST", "UPLOADREQREPLAY",
+                    "UPLOADREQCONFLICT", "UPLOADISSUER", "UPLOADRACE", "UPLOADSTORE", "UPLOADSTOREREPLAY",
+                    "UPLOADSTORECONFLICT", "UPLOADDENY")}}.items():
             self.cases[label] = dict(period=uuid.uuid4().hex[:12], form=uuid.uuid4().hex[:12],
                                      school=uuid.uuid4().hex[:12], user=catalog, count=count,
                                      state=state, signed=signed)
@@ -61,6 +65,8 @@ class SchoolCheckFixtures:
         for label, toggle in self.toggles.items():
             cursor.execute("DELETE dbo.SYS_SEQ WHERE ID=%s AND DESCRIPTION=%s", (toggle, self.cases[label]["school"]))
         for case in self.cases.values():
+            cursor.execute("DELETE l FROM dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE_ATTEMPT_LOG l JOIN dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE_ATTEMPT a ON a.ATTEMPT_KEY=l.ATTEMPT_KEY WHERE a.PERIOD_KEY=%(period)s AND a.UNIVERSITY_KEY=%(school)s", case)
+            cursor.execute("DELETE dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE_ATTEMPT WHERE PERIOD_KEY=%(period)s AND UNIVERSITY_KEY=%(school)s", case)
             cursor.execute("DELETE dbo.QA_OPENDATA_STAT_AUDIT_RESULT_LOG WHERE QA_OPENDATA_STAT_KEY=%(form)s AND UNIVERSITY_KEY=%(school)s", case)
             cursor.execute("DELETE dbo.QA_OPENDATA_STAT_AUDIT_RESULT WHERE QA_OPENDATA_STAT_KEY=%(form)s AND UNIVERSITY_KEY=%(school)s", case)
             cursor.execute("DELETE dbo.QA_OPENDATA_STAT_AUDIT_FORM_UNIVERSITY WHERE QA_OPENDATA_STAT_KEY=%(form)s AND UNIVERSITY_KEY=%(school)s", case)

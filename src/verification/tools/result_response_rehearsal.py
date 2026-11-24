@@ -21,10 +21,15 @@ def _scope(cases):
     return forms, marks
 
 
-def snapshot(cursor, cases, legacy_only=False):
+def snapshot(cursor, cases, legacy_only=False, attempts=True):
     forms, marks = _scope(cases)
+    periods = [c["period"] for c in cases.values()]
     log_columns = LEGACY_RESULT_LOG if legacy_only else "*"
-    return {
+    extra = {} if not attempts else {
+        "attempt": _json(cursor, f"SELECT * FROM dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE_ATTEMPT WHERE PERIOD_KEY IN ({marks}) ORDER BY RPT_SEQ", periods),
+        "attempt_log": _json(cursor, f"SELECT l.* FROM dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE_ATTEMPT_LOG l JOIN dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE_ATTEMPT a ON a.ATTEMPT_KEY=l.ATTEMPT_KEY WHERE a.PERIOD_KEY IN ({marks}) ORDER BY l.RPT_SEQ", periods),
+    }
+    return {**extra,
         "result": _json(cursor, f"SELECT * FROM dbo.QA_OPENDATA_STAT_AUDIT_RESULT WHERE QA_OPENDATA_STAT_KEY IN ({marks}) ORDER BY RPT_SEQ", forms),
         "result_log": _json(cursor, f"SELECT {log_columns} FROM dbo.QA_OPENDATA_STAT_AUDIT_RESULT_LOG WHERE QA_OPENDATA_STAT_KEY IN ({marks}) ORDER BY RPT_SEQ", forms),
         "form_university": _json(cursor, f"SELECT * FROM dbo.QA_OPENDATA_STAT_AUDIT_FORM_UNIVERSITY WHERE QA_OPENDATA_STAT_KEY IN ({marks}) ORDER BY RPT_SEQ", forms),
@@ -35,6 +40,8 @@ def snapshot(cursor, cases, legacy_only=False):
 def rehearse(database, cases):
     downgrade = importlib.import_module("legacy-result-response-downgrade")
     upgrade = importlib.import_module("legacy-result-response-upgrade")
+    upload_down = importlib.import_module("legacy-signature-upload-downgrade")
+    upload_up = importlib.import_module("legacy-signature-upload-upgrade")
     forms, marks = _scope(cases)
     with database.connect() as c:
         cur = c.cursor()
@@ -44,12 +51,18 @@ def rehearse(database, cases):
         owned = cur.fetchone()[0]
         cur.execute(f"SELECT COUNT(*) FROM dbo.QA_OPENDATA_STAT_AUDIT_RESULT_LOG WHERE QA_OPENDATA_STAT_KEY IN ({marks}) AND EVENT_TYPE='WITHDRAWN'", forms)
         withdrawn = cur.fetchone()[0]
-    if owned == 0 or withdrawn == 0:
-        raise RuntimeError("Rehearsal needs API-written responses and withdrawals")
+        cur.execute("SELECT COUNT(*) FROM dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE_ATTEMPT")
+        attempts = cur.fetchone()[0]
+    if owned == 0 or withdrawn == 0 or attempts == 0:
+        raise RuntimeError("Rehearsal needs API-written responses, withdrawals and upload attempts")
+    # Dependent feature first: signature-upload is built on result-response.
+    upload_downgrade = upload_down.downgrade()
     down = downgrade.downgrade()
     with database.connect() as c:
         cur = c.cursor()
-        legacy_after_down = snapshot(cur, cases, legacy_only=True)
+        legacy_after_down = snapshot(cur, cases, legacy_only=True, attempts=False)
+        cur.execute("SELECT OBJECT_ID('dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE_ATTEMPT'),OBJECT_ID('dbo.UDB_ARCHIVE_SIGNATURE_ATTEMPT')")
+        live_attempt, archived_attempt = cur.fetchone()
         cur.execute("SELECT COUNT(*) FROM sys.columns WHERE object_id=OBJECT_ID('dbo.QA_OPENDATA_STAT_AUDIT_RESULT_LOG') AND name IN ('REQUEST_ID','BEFORE_VERSION','AFTER_VERSION','REQUIREMENT_REVISION')")
         feature_columns = cur.fetchone()[0]
         cur.execute("SELECT INDEXPROPERTY(OBJECT_ID('dbo.QA_OPENDATA_STAT_AUDIT_RESULT_LOG'),'UK_QA_OPENDATA_STAT_AUDIT_RESULT_LOG_RESPONSE','IsUnique')")
@@ -58,13 +71,16 @@ def rehearse(database, cases):
         withdrawn_after_down = cur.fetchone()[0]
         cur.execute("SELECT COUNT(*) FROM dbo.UDB_ARCHIVE_RESULT_LOG_RESPONSE")
         archived = cur.fetchone()[0]
+    legacy_before = {k: v for k, v in legacy_before.items() if not k.startswith("attempt")}
     checks = {
+        "attempt_tables_archived_not_live": live_attempt is None and archived_attempt is not None,
         "legacy_columns_unchanged_by_downgrade": legacy_after_down == legacy_before,
         "feature_columns_removed": feature_columns == 0,
         "pre_feature_unique_key_restored": base_key == 1,
         "withdrawal_events_moved_to_archive": withdrawn_after_down == 0 and archived >= owned,
     }
     up = upgrade.apply()
+    upload_upgrade = upload_up.apply()
     with database.connect() as c:
         after = snapshot(c.cursor(), cases)
         cur = c.cursor()
@@ -73,7 +89,7 @@ def rehearse(database, cases):
     checks["all_rows_identical_after_restore"] = after == before
     checks["archive_removed_after_verified_restore"] = archive_left is None
     result = {"status": "PASS" if all(checks.values()) else "FAIL", "owned_rows": owned, "withdrawn_rows": withdrawn,
-              "downgrade": down, "upgrade": up, "checks": checks}
+              "attempts": attempts, "downgrade": [upload_downgrade, down], "upgrade": [up, upload_upgrade], "checks": checks}
     if result["status"] != "PASS":
         raise RuntimeError("Downgrade rehearsal failed: " + json.dumps(checks))
     return result

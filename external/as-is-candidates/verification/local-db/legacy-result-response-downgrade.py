@@ -19,6 +19,9 @@ def downgrade():
             if base.property_value(cursor, marker) is None:
                 connection.commit()
                 return {'status': 'NOT_APPLIED', 'feature': 'result-response-1'}
+            # Features built on this one must be downgraded first.
+            if base.property_value(cursor, base.MARKER + '.signature-upload') is not None:
+                raise RuntimeError('signature-upload depends on result-response; downgrade it first')
             # The inverse below matches exactly the reviewed feature script; any other applied version stops here.
             sql = base.Path(base.__file__).with_name('legacy-result-response.sql')
             if base.property_value(cursor, marker) != base.hashlib.sha256(sql.read_bytes()).hexdigest():

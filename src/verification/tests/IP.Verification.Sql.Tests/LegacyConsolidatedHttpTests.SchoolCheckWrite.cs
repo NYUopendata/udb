@@ -260,6 +260,35 @@ public sealed partial class LegacyConsolidatedHttpTests
             return (string)(await command.ExecuteScalarAsync())!;
         }
 
+        public async Task<string> SignatureRow() => await Scalar("""
+            SELECT CONCAT(AUDIT_SIGNATURE_SERIAL_KEY,'|',HAVE_FILE,'|',CURRENT_SUBMISSION_KEY,'|',REQUIREMENT_REVISION,'|',CONVERT(varchar(20),CAST(ROW_VERSION AS varbinary(8)),2))
+            FROM dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE WHERE PERIOD_KEY=@period AND UNIVERSITY_KEY=@school AND SECTION=N'First'
+            """) as string ?? "";
+        public async Task<int> Attempts() => Convert.ToInt32(await Scalar(
+            "SELECT COUNT(*) FROM dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE_ATTEMPT WHERE PERIOD_KEY=@period AND UNIVERSITY_KEY=@school"));
+        public async Task<int> Observations() => Convert.ToInt32(await Scalar("""
+            SELECT COUNT(*) FROM dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE_ATTEMPT_LOG l
+            JOIN dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE_ATTEMPT a ON a.ATTEMPT_KEY=l.ATTEMPT_KEY
+            WHERE a.PERIOD_KEY=@period AND a.UNIVERSITY_KEY=@school
+            """));
+        // Runs a scoped statement with the product account, filtered to this fixture's school.
+        public async Task ExecuteAsProduct(string statement)
+        {
+            await using var c = await Database.OpenAsync();
+            using var command = new SqlCommand(statement + " WHERE PERIOD_KEY=@period AND UNIVERSITY_KEY=@school", c);
+            command.Parameters.Add("@period", SqlDbType.NVarChar, 12).Value = period;
+            command.Parameters.Add("@school", SqlDbType.NVarChar, 50).Value = school;
+            await command.ExecuteNonQueryAsync();
+        }
+        private async Task<object?> Scalar(string sql)
+        {
+            await using var c = await Database.OpenAsync();
+            using var command = new SqlCommand(sql, c);
+            command.Parameters.Add("@period", SqlDbType.NVarChar, 12).Value = period;
+            command.Parameters.Add("@school", SqlDbType.NVarChar, 50).Value = school;
+            return await command.ExecuteScalarAsync();
+        }
+
         public async Task<long> Sequence()
         {
             await using var c = await Database.OpenAsync();

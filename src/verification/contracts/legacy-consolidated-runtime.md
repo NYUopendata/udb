@@ -66,3 +66,27 @@ PATCH沿用FORM與FORM_LOG，需先執行legacy-form-update-audit-upgrade.py；�
 - **回覆內容**：取自 RESULT_LOG 中目前版本的 RESPONDED 列，包含當時的備註、資料版本與操作者。
 - **ETag**：`summary-v1.<sha256>`。任何回覆變更都會改變 ETag 與核章需求版本。之後的核章上傳以此 ETag 綁定。
 
+## 核章上傳嘗試 journal（WI-06-0072）
+
+需先執行 `legacy-signature-upload-upgrade.py`。新增兩張表：
+
+- `QA_OPENDATA_STAT_AUDIT_SIGNATURE_ATTEMPT`：寫入前預約的 manifest。
+- `…_ATTEMPT_LOG`：每次檔案儲存的觀察紀錄。
+
+為何需要新表：舊表的 SYS_B_FILE 只在整組提交成功後才寫入。預約的檔案 ID、整組計畫、requestId 對應與儲存結果，在舊表沒有對應位置。
+
+這兩張表的規則：
+
+- attempt 只是預約，不是提交，不修改 SIGNATURE、SIGNATURE_LOG 或 SYS_B_FILE。
+- 產品帳號只能新增，不能修改或刪除。
+- 採 UDB 命名，設唯一鍵，不設外鍵。
+
+requestId 綁定：
+
+- 綁定存在它所擁有的 attempt 列上，依驗證後的主體、操作與學校雜湊，並涵蓋整組計畫。
+- 保留期限過後，綁定仍擁有原 attempt，不會因過期而重複預約。
+
+降級（先封存）：兩張表全部屬於此功能。降級時先撤銷產品權限，再改名為 `UDB_ARCHIVE_*`，資料一列不動；重新升版時改回原名、核對內容雜湊並恢復權限。依賴防護：signature-upload 仍套用時，不能先降級 result-response。
+
+本輪尚未接上 API：上傳服務還需要整組提交元件，下一輪完成後一起接。
+
