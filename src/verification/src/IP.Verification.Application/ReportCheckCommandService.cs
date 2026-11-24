@@ -58,6 +58,7 @@ public sealed class ReportCheckCommandService(ResourceAuthorizer authorizer, IPr
             PreUploadCheckWriteStatus.ReportClosed => new(ReportCheckCommandOutcome.ReportClosed),
             PreUploadCheckWriteStatus.PostUploadPolicyRequired => new(ReportCheckCommandOutcome.PostUploadPolicyRequired),
             PreUploadCheckWriteStatus.CheckNotCompleted => new(ReportCheckCommandOutcome.CheckNotCompleted),
+            PreUploadCheckWriteStatus.InvalidRequest => new(ReportCheckCommandOutcome.InvalidRequest),
             _ => throw new InvalidOperationException("Unknown persisted check command outcome.")
         };
     }

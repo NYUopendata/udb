@@ -5,21 +5,53 @@ import uuid
 class SchoolCheckFixtures:
     def __init__(self, catalog):
         self.cases = {}
-        for label, count in (("COMPLETE", 1), ("INCOMPLETE", 2)):
+        # label: (expected report count, initial check state, legacy signature file present)
+        for label, (count, state, signed) in {
+                "COMPLETE": (1, "COMPLETED", "N"), "INCOMPLETE": (2, "COMPLETED", "N"),
+                "RESPOND": (1, "PENDING", "N"), "REPLAY": (1, "PENDING", "N"), "REUSED": (1, "PENDING", "N"),
+                "CONFLICT": (1, "PENDING", "N"), "FAULT": (1, "PENDING", "N"), "FAULTRETRY": (1, "PENDING", "N"),
+                "RACE": (1, "PENDING", "N"), "WITHDRAW": (1, "COMPLETED", "N"), "SIGNED": (1, "PENDING", "Y"),
+                "CAPACITY": (1, "PENDING", "N"), "HTTP": (1, "PENDING", "N"), "HTTPCONFLICT": (1, "PENDING", "N")}.items():
             self.cases[label] = dict(period=uuid.uuid4().hex[:12], form=uuid.uuid4().hex[:12],
-                                     school=uuid.uuid4().hex[:12], user=catalog, count=count)
+                                     school=uuid.uuid4().hex[:12], user=catalog, count=count,
+                                     state=state, signed=signed)
         for case in self.cases.values():
             case["resource"] = "l" + case["form"].encode("utf-16-le").hex()
+        # Owned fault switches, one per fault school. The product account may only UPDATE SYS_SEQ, so a test can
+        # disarm its own switch; the trigger fails RESULT_LOG inserts for that school while the switch is armed.
+        self.trigger = "WI06_RESULT_FAULT_" + uuid.uuid4().hex
+        self.toggles = {label: "WI06F_" + uuid.uuid4().hex[:12] for label in ("FAULT", "FAULTRETRY")}
 
     def environment(self):
-        return {"VERIFICATION_SCHOOL_" + label + "_" + key.upper(): case[key]
-                for label, case in self.cases.items() for key in ("period", "form", "school")}
+        values = {"VERIFICATION_SCHOOL_" + label + "_" + key.upper(): case[key]
+                  for label, case in self.cases.items() for key in ("period", "form", "school")}
+        values.update({"VERIFICATION_SCHOOL_" + label + "_TOGGLE": toggle for label, toggle in self.toggles.items()})
+        return values
 
     def seed(self, cursor):
         for case in self.cases.values():
             cursor.execute(SEED, case)
+            if case["state"] == "COMPLETED":
+                cursor.execute(COMPLETED, case)
+        for label, toggle in self.toggles.items():
+            cursor.execute("INSERT dbo.SYS_SEQ(ID,DESCRIPTION,NOW_VALUE,START_VAL,MAX_VAL,ID_LEN) VALUES(%s,%s,1,0,1,12)",
+                           (toggle, self.cases[label]["school"]))
+        # Identifiers come from UUID hex generated here, never external input.
+        toggles = ",".join("N'" + t + "'" for t in self.toggles.values())
+        cursor.execute(f"""CREATE TRIGGER dbo.[{self.trigger}] ON dbo.QA_OPENDATA_STAT_AUDIT_RESULT_LOG AFTER INSERT AS
+            BEGIN IF EXISTS(SELECT 1 FROM inserted i JOIN dbo.SYS_SEQ q ON q.ID IN ({toggles})
+                AND q.DESCRIPTION=i.UNIVERSITY_KEY AND q.NOW_VALUE=1)
+              BEGIN ;THROW 51063,'wi06-result-history-fault',1; END; END;""")
+
+    def drop_trigger(self, cursor):
+        cursor.execute("SELECT OBJECT_ID(%s)", ("dbo." + self.trigger,))
+        if cursor.fetchone()[0] is not None:
+            cursor.execute(f"DROP TRIGGER dbo.[{self.trigger}]")
 
     def cleanup(self, cursor):
+        self.drop_trigger(cursor)
+        for label, toggle in self.toggles.items():
+            cursor.execute("DELETE dbo.SYS_SEQ WHERE ID=%s AND DESCRIPTION=%s", (toggle, self.cases[label]["school"]))
         for case in self.cases.values():
             cursor.execute("DELETE dbo.QA_OPENDATA_STAT_AUDIT_RESULT_LOG WHERE QA_OPENDATA_STAT_KEY=%(form)s AND UNIVERSITY_KEY=%(school)s", case)
             cursor.execute("DELETE dbo.QA_OPENDATA_STAT_AUDIT_RESULT WHERE QA_OPENDATA_STAT_KEY=%(form)s AND UNIVERSITY_KEY=%(school)s", case)
@@ -43,10 +75,14 @@ SEED = """
                 INSERT dbo.QA_OPENDATA_STAT_AUDIT_FORM(QA_OPENDATA_STAT_KEY,QA_OPENDATA_STAT_SERIAL_KEY,PERIOD_KEY,SECTION,FORM_KEY,CHECK_STATUS,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY,RESOURCE_ID)
                 VALUES(%(form)s,1,%(period)s,N'First',%(user)s,N'Processing',N'Y',N'2026/11/19 00:00:00',%(user)s,7,%(resource)s);
                 INSERT dbo.QA_OPENDATA_STAT_AUDIT_FORM_UNIVERSITY(QA_OPENDATA_STAT_KEY,UNIVERSITY_KEY,IS_APPLICABLE,CHECK_STATUS,DATA_REVISION,APPLICABILITY_GENERATION,RESPONSE_REVISION,CURRENT_RESULT_KEY)
-                VALUES(%(form)s,%(school)s,1,'COMPLETED',N'data-v1',1,1,%(form)s);
+                VALUES(%(form)s,%(school)s,1,%(state)s,N'data-v1',1,CASE WHEN %(state)s='COMPLETED' THEN 1 ELSE 0 END,
+                  CASE WHEN %(state)s='COMPLETED' THEN %(form)s END);
                 INSERT dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE(AUDIT_SIGNATURE_KEY,AUDIT_SIGNATURE_SERIAL_KEY,PERIOD_KEY,UNIVERSITY_KEY,HAVE_FILE,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY,SECTION,REQUIREMENT_REVISION,
                   APPLICABILITY_REVISION,EXPECTED_REPORT_COUNT,APPLICABILITY_SOURCE_REVISION,APPLICABILITY_ESTABLISHED_AT_UTC)
-                VALUES(%(form)s,1,%(period)s,%(school)s,N'N',N'Y',N'2026/11/19 00:00:00',%(user)s,7,N'First',1,1,%(count)s,N'fixture-roster-v1',SYSUTCDATETIME());
+                VALUES(%(form)s,1,%(period)s,%(school)s,%(signed)s,N'Y',N'2026/11/19 00:00:00',%(user)s,7,N'First',1,1,%(count)s,N'fixture-roster-v1',SYSUTCDATETIME());
+                """
+
+COMPLETED = """
                 INSERT dbo.QA_OPENDATA_STAT_AUDIT_RESULT(AUDIT_RESULT_KEY,AUDIT_RESULT_SERIAL_KEY,QA_OPENDATA_STAT_KEY,ERROR_ID,COMMENT,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY,UNIVERSITY_KEY)
                 VALUES(%(form)s,1,%(form)s,N'Correct',N'fixture',N'Y',N'2026/11/19 00:00:00',%(user)s,7,%(school)s);
                 INSERT dbo.QA_OPENDATA_STAT_AUDIT_RESULT_LOG(AUDIT_RESULT_KEY,AUDIT_RESULT_SERIAL_KEY,QA_OPENDATA_STAT_KEY,ERROR_ID,COMMENT,ACTIVE,TRX_MODE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY,LOCAL_HOST_IP,LOCAL_HOST_NAME,UNIVERSITY_KEY,

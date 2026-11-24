@@ -1,0 +1,1 @@
+{"status": "PASS", "database": "VerificationLegacyConsolidated", "version": 1, "tables": 31, "foreign_keys": 0, "schema_sha256": "d2e68aea59a59d5c3a01e86d9b104d2b1eeef87a3eca2d3c8decce766a037e60", "live_database": "NOT_ACCESSED", "http_acceptance": "NOT_RUN"}

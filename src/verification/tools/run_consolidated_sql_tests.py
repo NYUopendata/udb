@@ -35,6 +35,7 @@ def main():
     school_checks=SchoolCheckFixtures(catalog)
     env_school=school_checks.environment()
     catalog_created=False
+    fault_dropped=False
     database=importlib.import_module('legacy-consolidated')
     env=dict(os.environ,VERIFICATION_CONSOLIDATED_CREATION_REPORT=creation_report,VERIFICATION_CONSOLIDATED_FAULT_RESOURCE=fault_resource,VERIFICATION_CONSOLIDATED_SEQUENCE=sequence,VERIFICATION_CONSOLIDATED_FAULT_REPORT=fault_report,VERIFICATION_CONSOLIDATED_FAULT_REASON=fault_name,VERIFICATION_CONSOLIDATED_CONCURRENT_REPORT=concurrent_report,VERIFICATION_CONSOLIDATED_HTTP_REPORT=http_report,VERIFICATION_CONSOLIDATED_CATALOG=catalog,VERIFICATION_CONSOLIDATED_RUN=run,VERIFICATION_CONSOLIDATED_CONNECTION=connection,
              VERIFICATION_SQL_MACHINE=info['Config']['Hostname'])
@@ -69,9 +70,26 @@ def main():
             school_checks.seed(cursor)
             setup.commit()
             catalog_created=True
-        return subprocess.run(['dotnet','test','src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj',
+        code=subprocess.run(['dotnet','test','src/verification/tests/IP.Verification.Sql.Tests/IP.Verification.Sql.Tests.csproj',
         '--no-build','--filter','FullyQualifiedName~LegacyConsolidated',
         '--logger','console;verbosity=minimal'],cwd=ROOT,env=env).returncode
+        # Optional: downgrade/restore rehearsal on the data the product writer just committed, before cleanup.
+        target=os.environ.get('VERIFICATION_REHEARSAL_OUTPUT')
+        if code==0 and target:
+            # Test-only fault triggers are schema objects; remove them first so the schema matches its marker.
+            with database.connect() as quiet:
+                cursor=quiet.cursor()
+                cursor.execute(f"DROP TRIGGER dbo.[{fault_name}]")
+                school_checks.drop_trigger(cursor)
+            fault_dropped=True
+            from result_response_rehearsal import rehearse
+            try: outcome=rehearse(database,school_checks.cases)
+            except (RuntimeError,AssertionError) as error:  # Messages are composed locally; no driver text.
+                outcome={'status':'FAIL','error_type':type(error).__name__,'message':str(error)}; code=1
+            except Exception as error:
+                outcome={'status':'FAIL','error_type':type(error).__name__}; code=1
+            Path(target).write_text(json.dumps(outcome,ensure_ascii=False,indent=2)+'\n')
+        return code
     finally:
         database=importlib.import_module('legacy-consolidated')
         with database.connect() as cleanup:
@@ -79,7 +97,7 @@ def main():
             cursor=cleanup.cursor()
             try:
                 school_checks.cleanup(cursor)
-                if catalog_created:
+                if catalog_created and not fault_dropped:
                     cursor.execute(f"DROP TRIGGER dbo.[{fault_name}]")
                 cursor.execute('DELETE l FROM dbo.QA_OPENDATA_STAT_AUDIT_FORM_LOG l JOIN dbo.QA_OPENDATA_STAT_AUDIT_FORM f ON f.QA_OPENDATA_STAT_KEY=l.QA_OPENDATA_STAT_KEY WHERE (f.FORM_KEY=%s AND f.TRX_USER_KEY=%s) OR (f.PERIOD_KEY=%s AND f.TRX_USER_KEY=%s)',(run,'WI06',catalog,catalog))
                 cursor.execute('DELETE dbo.QA_OPENDATA_STAT_AUDIT_FORM WHERE (FORM_KEY=%s AND TRX_USER_KEY=%s) OR (PERIOD_KEY=%s AND TRX_USER_KEY=%s)',(run,'WI06',catalog,catalog))

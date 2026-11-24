@@ -1,0 +1,616 @@
+Test run for /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/bin/Debug/net10.0/IP.Verification.Sql.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.13)
+[xUnit.net 00:00:00.11]   Discovering: IP.Verification.Sql.Tests
+[xUnit.net 00:00:00.37]   Discovered:  IP.Verification.Sql.Tests
+[xUnit.net 00:00:00.40]   Starting:    IP.Verification.Sql.Tests
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[62]
+      User profile is available. Using '/home/cys/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /home/cys/core/projects/udb/src/verification/src/IP.Verification.Api
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'IP.Verification.Api.Controllers.ReportCheckCommandsController.Respond (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Respond", controller = "ReportCheckCommands"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Respond(System.String, System.String, System.String, IP.Verification.Api.Controllers.RespondReportCheckBody, System.Threading.CancellationToken) on controller IP.Verification.Api.Controllers.ReportCheckCommandsController (IP.Verification.Api).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'IP.Verification.Api.Controllers.ReportCheckResource'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action IP.Verification.Api.Controllers.ReportCheckCommandsController.Respond (IP.Verification.Api) in 373.1901ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'IP.Verification.Api.Controllers.ReportCheckCommandsController.Respond (IP.Verification.Api)'
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[62]
+      User profile is available. Using '/home/cys/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /home/cys/core/projects/udb/src/verification/src/IP.Verification.Api
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Update (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Update", controller = "ReportConfigs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Update(System.String, System.String, IP.Verification.Api.Controllers.UpdateReportConfigBody, System.Threading.CancellationToken) on controller IP.Verification.Api.Controllers.ReportConfigsController (IP.Verification.Api).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'IP.Verification.Api.Controllers.ReportConfigResource'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action IP.Verification.Api.Controllers.ReportConfigsController.Update (IP.Verification.Api) in 43.4146ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Update (IP.Verification.Api)'
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[62]
+      User profile is available. Using '/home/cys/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /home/cys/core/projects/udb/src/verification/src/IP.Verification.Api
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'IP.Verification.Api.Controllers.ReportChecksController.Get (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Get", controller = "ReportChecks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Get(System.String, System.String, System.String, System.Threading.CancellationToken) on controller IP.Verification.Api.Controllers.ReportChecksController (IP.Verification.Api).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'IP.Verification.Api.Controllers.ReportCheckResource'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action IP.Verification.Api.Controllers.ReportChecksController.Get (IP.Verification.Api) in 33.4723ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'IP.Verification.Api.Controllers.ReportChecksController.Get (IP.Verification.Api)'
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[62]
+      User profile is available. Using '/home/cys/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /home/cys/core/projects/udb/src/verification/src/IP.Verification.Api
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Create (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Create", controller = "ReportConfigs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(System.String, IP.Verification.Api.Controllers.CreateReportConfigBody, System.Threading.CancellationToken) on controller IP.Verification.Api.Controllers.ReportConfigsController (IP.Verification.Api).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action IP.Verification.Api.Controllers.ReportConfigsController.Create (IP.Verification.Api) in 81.6805ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Create (IP.Verification.Api)'
+fail: IP.Verification.Api.Transport.ApiExceptionMiddleware[0]
+      Request 0HNQ9OVDJ15PV failed with SqlException
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Http_respond_uses_configured_legacy_repository [1 s]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Unselected_display_order_is_a_noop_without_version_or_audit_change [599 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Configured_school_check_get_reads_completed_result_from_legacy_tables [273 ms]
+[xUnit.net 00:00:03.09]     IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.School_with_legacy_signature_file_requires_post_upload_policy_without_writes [FAIL]
+[xUnit.net 00:00:03.09]       System.InvalidOperationException : Signature invalidation is not available on the legacy path.
+[xUnit.net 00:00:03.09]       Stack Trace:
+[xUnit.net 00:00:03.10]         /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedPreUploadCheckRepository.cs(69,0): at IP.Verification.Infrastructure.LegacyConsolidatedPreUploadCheckRepository.ExecuteTransaction(SqlConnection c, SqlTransaction t, VerificationActor actor, PreUploadCheckWrite request, Byte[] before, CancellationToken ct)
+[xUnit.net 00:00:03.10]         /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedPreUploadCheckRepository.cs(41,0): at IP.Verification.Infrastructure.LegacyConsolidatedPreUploadCheckRepository.ExecuteAsync(VerificationActor actor, PreUploadCheckWrite request, CancellationToken cancellationToken)
+[xUnit.net 00:00:03.10]         /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedPreUploadCheckRepository.cs(43,0): at IP.Verification.Infrastructure.LegacyConsolidatedPreUploadCheckRepository.ExecuteAsync(VerificationActor actor, PreUploadCheckWrite request, CancellationToken cancellationToken)
+[xUnit.net 00:00:03.10]         /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedPreUploadCheckRepository.cs(43,0): at IP.Verification.Infrastructure.LegacyConsolidatedPreUploadCheckRepository.ExecuteAsync(VerificationActor actor, PreUploadCheckWrite request, CancellationToken cancellationToken)
+[xUnit.net 00:00:03.10]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.SchoolCheckWrite.cs(117,0): at IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.School_with_legacy_signature_file_requires_post_upload_policy_without_writes()
+[xUnit.net 00:00:03.10]         --- End of stack trace from previous location ---
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[62]
+      User profile is available. Using '/home/cys/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /home/cys/core/projects/udb/src/verification/src/IP.Verification.Api
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Get (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Get", controller = "ReportConfigs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Get(System.String, System.String, System.Threading.CancellationToken) on controller IP.Verification.Api.Controllers.ReportConfigsController (IP.Verification.Api).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'IP.Verification.Api.Controllers.ReportConfigResource'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action IP.Verification.Api.Controllers.ReportConfigsController.Get (IP.Verification.Api) in 6.8544ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Get (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Close (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Close", controller = "ReportConfigs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Close(System.String, System.String, IP.Verification.Api.Controllers.CloseReportConfigBody, System.Threading.CancellationToken) on controller IP.Verification.Api.Controllers.ReportConfigsController (IP.Verification.Api).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'IP.Verification.Api.Controllers.ReportConfigResource'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action IP.Verification.Api.Controllers.ReportConfigsController.Close (IP.Verification.Api) in 43.2278ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Close (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Close (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Close", controller = "ReportConfigs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Close(System.String, System.String, IP.Verification.Api.Controllers.CloseReportConfigBody, System.Threading.CancellationToken) on controller IP.Verification.Api.Controllers.ReportConfigsController (IP.Verification.Api).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Authorization failed for the request at filter 'IP.Verification.Api.Security.VerificationAccessAttribute'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'IP.Verification.Api.Transport.ApiErrorEnvelope'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action IP.Verification.Api.Controllers.ReportConfigsController.Close (IP.Verification.Api) in 3.6244ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Close (IP.Verification.Api)'
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+[xUnit.net 00:00:03.67]     IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Withdraw_deactivates_result_with_serial_and_records_delete_history [FAIL]
+[xUnit.net 00:00:03.67]       Microsoft.Data.SqlClient.SqlException : Cannot insert duplicate key row in object 'dbo.QA_OPENDATA_STAT_AUDIT_RESULT_LOG' with unique index 'UK_QA_OPENDATA_STAT_AUDIT_RESULT_LOG_RESPONSE'. The duplicate key value is (9d993ac449af, f217c0316476, 1, 1).
+[xUnit.net 00:00:03.67]       Stack Trace:
+[xUnit.net 00:00:03.67]            at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+[xUnit.net 00:00:03.67]            at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+[xUnit.net 00:00:03.67]            at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+[xUnit.net 00:00:03.67]            at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+[xUnit.net 00:00:03.68]            at Microsoft.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+[xUnit.net 00:00:03.68]            at Microsoft.Data.SqlClient.SqlCommand.CompleteAsyncExecuteReader(Boolean isInternal, Boolean forDescribeParameterEncryption)
+[xUnit.net 00:00:03.68]            at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+[xUnit.net 00:00:03.68]            at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+[xUnit.net 00:00:03.68]            at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+[xUnit.net 00:00:03.68]            at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+[xUnit.net 00:00:03.68]            at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+[xUnit.net 00:00:03.68]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:03.68]         /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedPreUploadCheckRepository.cs(180,0): at IP.Verification.Infrastructure.LegacyConsolidatedPreUploadCheckRepository.ExecuteTransaction(SqlConnection c, SqlTransaction t, VerificationActor actor, PreUploadCheckWrite request, Byte[] before, CancellationToken ct)
+[xUnit.net 00:00:03.70]         /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedPreUploadCheckRepository.cs(41,0): at IP.Verification.Infrastructure.LegacyConsolidatedPreUploadCheckRepository.ExecuteAsync(VerificationActor actor, PreUploadCheckWrite request, CancellationToken cancellationToken)
+[xUnit.net 00:00:03.70]         /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedPreUploadCheckRepository.cs(43,0): at IP.Verification.Infrastructure.LegacyConsolidatedPreUploadCheckRepository.ExecuteAsync(VerificationActor actor, PreUploadCheckWrite request, CancellationToken cancellationToken)
+[xUnit.net 00:00:03.70]         /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedPreUploadCheckRepository.cs(43,0): at IP.Verification.Infrastructure.LegacyConsolidatedPreUploadCheckRepository.ExecuteAsync(VerificationActor actor, PreUploadCheckWrite request, CancellationToken cancellationToken)
+[xUnit.net 00:00:03.70]         /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.SchoolCheckWrite.cs(104,0): at IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Withdraw_deactivates_result_with_serial_and_records_delete_history()
+[xUnit.net 00:00:03.70]         --- End of stack trace from previous location ---
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[62]
+      User profile is available. Using '/home/cys/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /home/cys/core/projects/udb/src/verification/src/IP.Verification.Api
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Create (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Create (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Create", controller = "ReportConfigs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(System.String, IP.Verification.Api.Controllers.CreateReportConfigBody, System.Threading.CancellationToken) on controller IP.Verification.Api.Controllers.ReportConfigsController (IP.Verification.Api).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Create", controller = "ReportConfigs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(System.String, IP.Verification.Api.Controllers.CreateReportConfigBody, System.Threading.CancellationToken) on controller IP.Verification.Api.Controllers.ReportConfigsController (IP.Verification.Api).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'IP.Verification.Api.Controllers.ReportConfigResource'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'IP.Verification.Api.Controllers.ReportConfigResource'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action IP.Verification.Api.Controllers.ReportConfigsController.Create (IP.Verification.Api) in 19.1372ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Create (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action IP.Verification.Api.Controllers.ReportConfigsController.Create (IP.Verification.Api) in 19.3086ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Create (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Get (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Get", controller = "ReportConfigs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Get(System.String, System.String, System.Threading.CancellationToken) on controller IP.Verification.Api.Controllers.ReportConfigsController (IP.Verification.Api).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'IP.Verification.Api.Controllers.ReportConfigResource'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action IP.Verification.Api.Controllers.ReportConfigsController.Get (IP.Verification.Api) in 6.3488ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Get (IP.Verification.Api)'
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[62]
+      User profile is available. Using '/home/cys/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /home/cys/core/projects/udb/src/verification/src/IP.Verification.Api
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Update (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Update", controller = "ReportConfigs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Update(System.String, System.String, IP.Verification.Api.Controllers.UpdateReportConfigBody, System.Threading.CancellationToken) on controller IP.Verification.Api.Controllers.ReportConfigsController (IP.Verification.Api).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing BadRequestObjectResult, writing value of type 'IP.Verification.Api.Transport.ApiErrorEnvelope'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action IP.Verification.Api.Controllers.ReportConfigsController.Update (IP.Verification.Api) in 20.0503ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Update (IP.Verification.Api)'
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Http_create_audit_failure_hides_sql_details_and_rolls_back_allocation_and_rows [389 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Comment_exceeding_legacy_utf16_width_is_rejected_not_truncated [11 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Concurrent_identical_requests_commit_once_and_replay_once [36 ms]
+  Failed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.School_with_legacy_signature_file_requires_post_upload_policy_without_writes [10 ms]
+  Error Message:
+   System.InvalidOperationException : Signature invalidation is not available on the legacy path.
+  Stack Trace:
+     at IP.Verification.Infrastructure.LegacyConsolidatedPreUploadCheckRepository.ExecuteTransaction(SqlConnection c, SqlTransaction t, VerificationActor actor, PreUploadCheckWrite request, Byte[] before, CancellationToken ct) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedPreUploadCheckRepository.cs:line 69
+   at IP.Verification.Infrastructure.LegacyConsolidatedPreUploadCheckRepository.ExecuteAsync(VerificationActor actor, PreUploadCheckWrite request, CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedPreUploadCheckRepository.cs:line 41
+   at IP.Verification.Infrastructure.LegacyConsolidatedPreUploadCheckRepository.ExecuteAsync(VerificationActor actor, PreUploadCheckWrite request, CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedPreUploadCheckRepository.cs:line 43
+   at IP.Verification.Infrastructure.LegacyConsolidatedPreUploadCheckRepository.ExecuteAsync(VerificationActor actor, PreUploadCheckWrite request, CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedPreUploadCheckRepository.cs:line 43
+   at IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.School_with_legacy_signature_file_requires_post_upload_policy_without_writes() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.SchoolCheckWrite.cs:line 117
+--- End of stack trace from previous location ---
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Revoked_management_grant_blocks_replay_of_a_successful_http_close [559 ms]
+  Failed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Withdraw_deactivates_result_with_serial_and_records_delete_history [24 ms]
+  Error Message:
+   Microsoft.Data.SqlClient.SqlException : Cannot insert duplicate key row in object 'dbo.QA_OPENDATA_STAT_AUDIT_RESULT_LOG' with unique index 'UK_QA_OPENDATA_STAT_AUDIT_RESULT_LOG_RESPONSE'. The duplicate key value is (9d993ac449af, f217c0316476, 1, 1).
+  Stack Trace:
+     at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at Microsoft.Data.SqlClient.SqlCommand.CompleteAsyncExecuteReader(Boolean isInternal, Boolean forDescribeParameterEncryption)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at IP.Verification.Infrastructure.LegacyConsolidatedPreUploadCheckRepository.ExecuteTransaction(SqlConnection c, SqlTransaction t, VerificationActor actor, PreUploadCheckWrite request, Byte[] before, CancellationToken ct) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedPreUploadCheckRepository.cs:line 180
+   at IP.Verification.Infrastructure.LegacyConsolidatedPreUploadCheckRepository.ExecuteAsync(VerificationActor actor, PreUploadCheckWrite request, CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedPreUploadCheckRepository.cs:line 41
+   at IP.Verification.Infrastructure.LegacyConsolidatedPreUploadCheckRepository.ExecuteAsync(VerificationActor actor, PreUploadCheckWrite request, CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedPreUploadCheckRepository.cs:line 43
+   at IP.Verification.Infrastructure.LegacyConsolidatedPreUploadCheckRepository.ExecuteAsync(VerificationActor actor, PreUploadCheckWrite request, CancellationToken cancellationToken) in /home/cys/core/projects/udb/src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedPreUploadCheckRepository.cs:line 43
+   at IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Withdraw_deactivates_result_with_serial_and_records_delete_history() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.SchoolCheckWrite.cs:line 104
+--- End of stack trace from previous location ---
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Concurrent_http_create_replays_one_persisted_resource [521 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Changing_immutable_section_is_rejected_without_writing [236 ms]
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[62]
+      User profile is available. Using '/home/cys/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /home/cys/core/projects/udb/src/verification/src/IP.Verification.Api
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Update (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Update", controller = "ReportConfigs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Update(System.String, System.String, IP.Verification.Api.Controllers.UpdateReportConfigBody, System.Threading.CancellationToken) on controller IP.Verification.Api.Controllers.ReportConfigsController (IP.Verification.Api).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action IP.Verification.Api.Controllers.ReportConfigsController.Update (IP.Verification.Api) in 12.1956ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Update (IP.Verification.Api)'
+fail: IP.Verification.Api.Transport.ApiExceptionMiddleware[0]
+      Request 0HNQ9OVDJ15Q7 failed with SqlException
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[62]
+      User profile is available. Using '/home/cys/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /home/cys/core/projects/udb/src/verification/src/IP.Verification.Api
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Close (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Close", controller = "ReportConfigs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Close(System.String, System.String, IP.Verification.Api.Controllers.CloseReportConfigBody, System.Threading.CancellationToken) on controller IP.Verification.Api.Controllers.ReportConfigsController (IP.Verification.Api).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action IP.Verification.Api.Controllers.ReportConfigsController.Close (IP.Verification.Api) in 24.6235ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Close (IP.Verification.Api)'
+fail: IP.Verification.Api.Transport.ApiExceptionMiddleware[0]
+      Request 0HNQ9OVDJ15Q8 failed with SqlException
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[62]
+      User profile is available. Using '/home/cys/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /home/cys/core/projects/udb/src/verification/src/IP.Verification.Api
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Get (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Get", controller = "ReportConfigs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Get(System.String, System.String, System.Threading.CancellationToken) on controller IP.Verification.Api.Controllers.ReportConfigsController (IP.Verification.Api).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'IP.Verification.Api.Controllers.ReportConfigResource'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action IP.Verification.Api.Controllers.ReportConfigsController.Get (IP.Verification.Api) in 8.2313ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Get (IP.Verification.Api)'
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[62]
+      User profile is available. Using '/home/cys/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /home/cys/core/projects/udb/src/verification/src/IP.Verification.Api
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'IP.Verification.Api.Controllers.ReportChecksController.Get (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Get", controller = "ReportChecks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Get(System.String, System.String, System.String, System.Threading.CancellationToken) on controller IP.Verification.Api.Controllers.ReportChecksController (IP.Verification.Api).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'IP.Verification.Api.Transport.ApiErrorEnvelope'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action IP.Verification.Api.Controllers.ReportChecksController.Get (IP.Verification.Api) in 10.8914ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'IP.Verification.Api.Controllers.ReportChecksController.Get (IP.Verification.Api)'
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[62]
+      User profile is available. Using '/home/cys/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /home/cys/core/projects/udb/src/verification/src/IP.Verification.Api
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Update (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Update", controller = "ReportConfigs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Update(System.String, System.String, IP.Verification.Api.Controllers.UpdateReportConfigBody, System.Threading.CancellationToken) on controller IP.Verification.Api.Controllers.ReportConfigsController (IP.Verification.Api).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'IP.Verification.Api.Controllers.ReportConfigResource'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action IP.Verification.Api.Controllers.ReportConfigsController.Update (IP.Verification.Api) in 12.9049ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Update (IP.Verification.Api)'
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[62]
+      User profile is available. Using '/home/cys/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /home/cys/core/projects/udb/src/verification/src/IP.Verification.Api
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Update (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Update (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Update", controller = "ReportConfigs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Update(System.String, System.String, IP.Verification.Api.Controllers.UpdateReportConfigBody, System.Threading.CancellationToken) on controller IP.Verification.Api.Controllers.ReportConfigsController (IP.Verification.Api).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Update", controller = "ReportConfigs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Update(System.String, System.String, IP.Verification.Api.Controllers.UpdateReportConfigBody, System.Threading.CancellationToken) on controller IP.Verification.Api.Controllers.ReportConfigsController (IP.Verification.Api).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'IP.Verification.Api.Controllers.ReportConfigResource'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action IP.Verification.Api.Controllers.ReportConfigsController.Update (IP.Verification.Api) in 13.6936ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Update (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'IP.Verification.Api.Transport.ApiErrorEnvelope'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action IP.Verification.Api.Controllers.ReportConfigsController.Update (IP.Verification.Api) in 20.5655ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Update (IP.Verification.Api)'
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Audit_failure_rolls_back_display_order_serial_and_version_and_hides_sql_details [332 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Audit_insert_failure_returns_safe_error_and_rolls_back_the_form [305 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Configured_consolidated_mode_resolves_legacy_services_and_reads_through_http [370 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Configured_school_check_get_rejects_incomplete_assignment_evidence [159 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Configured_patch_updates_legacy_form_serial_and_matching_audit [169 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Stale_etag_after_committed_response_is_version_conflict_and_keeps_first_result [17 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Same_request_id_with_changed_comment_is_rejected_without_writes [20 ms]
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[62]
+      User profile is available. Using '/home/cys/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /home/cys/core/projects/udb/src/verification/src/IP.Verification.Api
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Create (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Create", controller = "ReportConfigs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(System.String, IP.Verification.Api.Controllers.CreateReportConfigBody, System.Threading.CancellationToken) on controller IP.Verification.Api.Controllers.ReportConfigsController (IP.Verification.Api).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'IP.Verification.Api.Controllers.ReportConfigResource'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action IP.Verification.Api.Controllers.ReportConfigsController.Create (IP.Verification.Api) in 39.9982ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Create (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Create (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Create", controller = "ReportConfigs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(System.String, IP.Verification.Api.Controllers.CreateReportConfigBody, System.Threading.CancellationToken) on controller IP.Verification.Api.Controllers.ReportConfigsController (IP.Verification.Api).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'IP.Verification.Api.Controllers.ReportConfigResource'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action IP.Verification.Api.Controllers.ReportConfigsController.Create (IP.Verification.Api) in 32.7647ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Create (IP.Verification.Api)'
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[62]
+      User profile is available. Using '/home/cys/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /home/cys/core/projects/udb/src/verification/src/IP.Verification.Api
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Create (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Create", controller = "ReportConfigs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(System.String, IP.Verification.Api.Controllers.CreateReportConfigBody, System.Threading.CancellationToken) on controller IP.Verification.Api.Controllers.ReportConfigsController (IP.Verification.Api).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing BadRequestObjectResult, writing value of type 'IP.Verification.Api.Transport.ApiErrorEnvelope'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action IP.Verification.Api.Controllers.ReportConfigsController.Create (IP.Verification.Api) in 28.247ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Create (IP.Verification.Api)'
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Concurrent_edits_with_one_version_commit_one_update_and_reject_the_other [226 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Configured_create_and_replay_use_the_owned_legacy_sequence_once [996 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Configured_expired_period_returns_policy_error_without_writes [403 ms]
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[62]
+      User profile is available. Using '/home/cys/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /home/cys/core/projects/udb/src/verification/src/IP.Verification.Api
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'IP.Verification.Api.Controllers.ReportCheckCommandsController.Respond (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Respond", controller = "ReportCheckCommands"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Respond(System.String, System.String, System.String, IP.Verification.Api.Controllers.RespondReportCheckBody, System.Threading.CancellationToken) on controller IP.Verification.Api.Controllers.ReportCheckCommandsController (IP.Verification.Api).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'IP.Verification.Api.Transport.ApiErrorEnvelope'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action IP.Verification.Api.Controllers.ReportCheckCommandsController.Respond (IP.Verification.Api) in 13.2487ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'IP.Verification.Api.Controllers.ReportCheckCommandsController.Respond (IP.Verification.Api)'
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[62]
+      User profile is available. Using '/home/cys/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /home/cys/core/projects/udb/src/verification/src/IP.Verification.Api
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Create (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Create", controller = "ReportConfigs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(System.String, IP.Verification.Api.Controllers.CreateReportConfigBody, System.Threading.CancellationToken) on controller IP.Verification.Api.Controllers.ReportConfigsController (IP.Verification.Api).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'IP.Verification.Api.Controllers.ReportConfigResource'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action IP.Verification.Api.Controllers.ReportConfigsController.Create (IP.Verification.Api) in 28.1709ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Create (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Create (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Create", controller = "ReportConfigs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(System.String, IP.Verification.Api.Controllers.CreateReportConfigBody, System.Threading.CancellationToken) on controller IP.Verification.Api.Controllers.ReportConfigsController (IP.Verification.Api).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Authorization failed for the request at filter 'IP.Verification.Api.Security.VerificationAccessAttribute'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'IP.Verification.Api.Transport.ApiErrorEnvelope'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action IP.Verification.Api.Controllers.ReportConfigsController.Create (IP.Verification.Api) in 1.2422ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Create (IP.Verification.Api)'
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Http_stale_etag_returns_conflict_without_overwriting [1 s]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Same_request_replays_original_receipt_without_new_legacy_rows [71 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Revoked_create_grant_blocks_http_replay_without_changing_the_saved_resource [385 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Retry_after_history_failure_commits_exactly_once [35 ms]
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[62]
+      User profile is available. Using '/home/cys/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /home/cys/core/projects/udb/src/verification/src/IP.Verification.Api
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Close (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Close (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Close", controller = "ReportConfigs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Close(System.String, System.String, IP.Verification.Api.Controllers.CloseReportConfigBody, System.Threading.CancellationToken) on controller IP.Verification.Api.Controllers.ReportConfigsController (IP.Verification.Api).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Close", controller = "ReportConfigs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Close(System.String, System.String, IP.Verification.Api.Controllers.CloseReportConfigBody, System.Threading.CancellationToken) on controller IP.Verification.Api.Controllers.ReportConfigsController (IP.Verification.Api).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'IP.Verification.Api.Controllers.ReportConfigResource'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action IP.Verification.Api.Controllers.ReportConfigsController.Close (IP.Verification.Api) in 34.7444ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Close (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'IP.Verification.Api.Controllers.ReportConfigResource'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action IP.Verification.Api.Controllers.ReportConfigsController.Close (IP.Verification.Api) in 52.6485ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Close (IP.Verification.Api)'
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[62]
+      User profile is available. Using '/home/cys/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /home/cys/core/projects/udb/src/verification/src/IP.Verification.Api
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Create (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Create", controller = "ReportConfigs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(System.String, IP.Verification.Api.Controllers.CreateReportConfigBody, System.Threading.CancellationToken) on controller IP.Verification.Api.Controllers.ReportConfigsController (IP.Verification.Api).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing OkObjectResult, writing value of type 'IP.Verification.Api.Controllers.ReportConfigResource'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action IP.Verification.Api.Controllers.ReportConfigsController.Create (IP.Verification.Api) in 39.3033ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Create (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Create (IP.Verification.Api)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[102]
+      Route matched with {action = "Create", controller = "ReportConfigs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(System.String, IP.Verification.Api.Controllers.CreateReportConfigBody, System.Threading.CancellationToken) on controller IP.Verification.Api.Controllers.ReportConfigsController (IP.Verification.Api).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'IP.Verification.Api.Transport.ApiErrorEnvelope'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[105]
+      Executed action IP.Verification.Api.Controllers.ReportConfigsController.Create (IP.Verification.Api) in 37.2023ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'IP.Verification.Api.Controllers.ReportConfigsController.Create (IP.Verification.Api)'
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Concurrent_http_close_requests_return_the_same_response_and_write_one_audit [694 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.History_write_failure_rolls_back_result_check_requirement_and_sequence [50 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Respond_adds_legacy_result_history_and_requirement_in_one_transaction [36 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Configured_duplicate_business_form_returns_conflict_without_another_allocation [346 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedResourceReadTests.Encoded_legacy_key_preserves_case_and_unicode_without_aliasing [1 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedResourceReadTests.Canonical_resource_reads_form_and_catalog_without_binding_tables [16 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedResourceReadTests.Orphan_catalog_reference_is_not_exposed_as_a_valid_resource [23 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedReceiptScopeTests.Issuer_with_trailing_space_cannot_replay_another_issuers_receipt [17 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedReceiptScopeTests.Expired_receipt_cannot_turn_stale_close_into_success_and_history_remains [15 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedReceiptScopeTests.Another_subject_cannot_replay_a_close_receipt [6 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedSequenceTests.Concurrent_committed_allocations_return_distinct_legacy_keys [17 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedSequenceTests.Rolled_back_reservation_is_available_to_the_next_transaction [8 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedSequenceTests.Exhausted_sequence_fails_without_advancing_or_wrapping [10 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedSqlDatabaseTests.Service_login_cannot_overwrite_response_history [8 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedSqlDatabaseTests.Service_login_opens_the_marked_consolidated_database [3 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedSqlDatabaseTests.Reference_database_is_rejected_without_exposing_password [1 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedFormReadTests.Existing_form_is_not_returned_under_another_period [12 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedFormReadTests.Closed_form_reads_updated_serial_version_and_utc_close_time [25 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedFormReadTests.Unknown_legacy_state_is_not_presented_as_open [14 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedCreationWriterTests.Audit_insert_failure_rolls_back_form_audit_and_sequence_reservation [15 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedCreationWriterTests.Committed_creation_has_matching_form_and_immutable_audit_snapshot [25 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedCreationReceiptTests.Issuer_trailing_space_cannot_match_another_issuer_receipt [16 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedCreationReceiptTests.Replay_preserves_original_create_snapshot_after_current_form_changes [21 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedCreationReceiptTests.Another_subject_cannot_obtain_the_creation_receipt [13 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedCreationReceiptTests.Same_request_for_a_different_resource_is_rejected_within_the_period [11 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedCreationReceiptTests.Expired_creation_receipt_is_not_replayed_and_history_remains [33 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedCatalogTests.Active_current_report_is_selectable_for_both_legacy_stages [13 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedCatalogTests.Report_without_publication_selection_is_visible_but_ineligible_for_creation [6 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedFormCloseTests.Identical_close_replay_returns_original_version_without_new_audit [24 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedFormCloseTests.Reusing_close_request_with_changed_reason_is_rejected [18 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedFormCloseTests.Stale_close_does_not_increment_or_append_another_audit [21 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedFormCloseTests.Close_updates_form_serial_and_matching_legacy_audit [28 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedConfigRepositoryTests.Replay_returns_original_committed_snapshot_after_form_changes [122 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedCreationRepositoryTests.Different_requests_for_the_same_business_form_create_only_one_configuration [77 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedCreationRepositoryTests.Closing_one_form_while_creating_another_preserves_both_audit_histories [199 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedCreationRepositoryTests.Concurrent_identical_creates_commit_once_and_return_the_same_snapshot [58 ms]
+[xUnit.net 00:00:11.23]   Finished:    IP.Verification.Sql.Tests
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedCreationRepositoryTests.Expired_stage_rejects_create_without_allocating_or_writing [30 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedCreationRepositoryTests.Catalog_revision_mismatch_rejects_creation_before_any_sequence_allocation [17 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedCreationRepositoryTests.Missing_stage_rejects_create_without_allocating_or_writing [17 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedCreationRepositoryTests.Early_closed_stage_rejects_create_without_allocating_or_writing [16 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedDurableCloseTests.New_connection_replays_committed_close_from_log [48 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedDurableCloseTests.Concurrent_identical_closes_commit_one_audit [29 ms]
+  Passed IP.Verification.Sql.Tests.LegacyConsolidatedCloseRollbackTests.Failure_after_close_preserves_committed_form_and_removes_new_audit [44 ms]
+
+Test Run Failed.
+Total tests: 68
+     Passed: 66
+     Failed: 2
+ Total time: 11.7674 Seconds
+Committed fixtures for this run cleaned; unrelated data untouched.

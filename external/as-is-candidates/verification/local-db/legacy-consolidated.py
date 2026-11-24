@@ -78,6 +78,9 @@ def verify_cursor(cursor,digest):
     scope_hash=property_value(cursor,MARKER+'.school-scope')
     if scope_hash is not None and scope_hash != hashlib.sha256(Path(__file__).with_name('legacy-school-scope.sql').read_bytes()).hexdigest():
         raise RuntimeError('School scope migration input drift')
+    response_hash=property_value(cursor,MARKER+'.result-response')
+    if response_hash is not None and response_hash != hashlib.sha256(Path(__file__).with_name('legacy-result-response.sql').read_bytes()).hexdigest():
+        raise RuntimeError('School check result response migration input drift')
     actual=fingerprint(cursor)
     if property_value(cursor,MARKER+'.schema') != actual:
         raise RuntimeError('Schema drift; refusing automatic repair')

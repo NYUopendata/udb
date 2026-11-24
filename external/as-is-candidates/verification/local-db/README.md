@@ -87,7 +87,7 @@ python3 external/as-is-candidates/verification/local-db/manage.py up
 
 stop 保留 container 與 volume；up 恢復原環境。若 container 已被移除，保留原 volume 與憑證後再執行 up，可建立連接原 volume 的 container。固定 port 被其他程式占用時會失敗，不自動更換端點或操作占用者。
 
-工具沒有 reset、刪庫或刪 volume 指令。唯一例外是使用者在 2026-11-24 授權的拋棄式空庫 `VerificationMigrationEmpty`：`empty-create` 只在同名庫不存在時建立，並加上 `udb.purpose=verification-migration-empty` 標記；`empty-drop` 只刪除帶此標記的這個固定庫名。它只供 migration 升降版測試使用，測試通過後即刪除（見 implementation-evidence/WI-06-0066）。若需清空測試資料，先界定該輪 fixture 範圍；若需全新環境或升級映像，應另外準備備份與重建步驟，不能把 init 當成破壞式重建。
+工具沒有 reset、刪庫或刪 volume 指令。降級另一個例外是 `legacy-result-response-downgrade.py`：依使用者 2026-11-24 裁定「先封存再降級」，只移除 result-response 增強結構；移除前先封存並逐列核對，重新升版時完整還原。唯一例外是使用者在 2026-11-24 授權的拋棄式空庫 `VerificationMigrationEmpty`：`empty-create` 只在同名庫不存在時建立，並加上 `udb.purpose=verification-migration-empty` 標記；`empty-drop` 只刪除帶此標記的這個固定庫名。它只供 migration 升降版測試使用，測試通過後即刪除（見 implementation-evidence/WI-06-0066）。若需清空測試資料，先界定該輪 fixture 範圍；若需全新環境或升級映像，應另外準備備份與重建步驟，不能把 init 當成破壞式重建。
 
 ## 環境驗證
 

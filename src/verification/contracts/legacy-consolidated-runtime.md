@@ -11,12 +11,45 @@
 
 現階段沿用LegacyConsolidatedSqlDatabase的嚴格guard：只接受127.0.0.1,14339、VerificationLegacyConsolidated、verification_migration及指定MachineName；拒絕整合登入、附掛檔案、failover與非核定目標。連線設定仍由環境注入，固定目標是隔離授權邊界，不能拿來連正式庫。錯誤模式、非正保留期限或不相容連線在options啟動驗證拒絕；schema升版由獨立工具執行，不在啟動時自動修改資料庫。
 
-目前接線：表冊GET／Close、Create、PATCH顯示順序、建立目錄及學校檢核GET。公開建構子的建立取號使用既有SEQ_RPT；隔離測試的自有sequence僅由internal建構子注入，不是對外設定或客戶端欄位。
+目前接線：表冊GET／Close、Create、PATCH顯示順序、建立目錄、學校檢核GET，以及學校檢核回覆／撤回（見下節）。公開建構子的建立取號使用既有SEQ_RPT；隔離測試的自有sequence僅由internal建構子注入，不是對外設定或客戶端欄位。
 
 ## 單一持久化路徑（2026-11-24 起）
 
-使用者要求不要雙入口。`VerificationPersistence:Mode` 只接受 `Unconfigured`（預設）與 `LegacyConsolidatedSql`；原型 `IsolatedSql` 入口已自API移除，設定此值會在啟動驗證拒絕。尚未遷移到舊表路徑的期程、清單、學校檢核寫入、進度、核章、解鎖、催辦、批次等能力，在API上一律回不可用（fail closed），不會寫入任何資料。此清單是暫時未完成範圍，不能當作功能驗收完成。
+使用者要求不要雙入口。`VerificationPersistence:Mode` 只接受 `Unconfigured`（預設）與 `LegacyConsolidatedSql`；原型 `IsolatedSql` 入口已自API移除，設定此值會在啟動驗證拒絕。尚未遷移到舊表路徑的期程、清單、進度、核章、解鎖、催辦、批次等能力，在API上一律回不可用（fail closed），不會寫入任何資料。此清單是暫時未完成範圍，不能當作功能驗收完成。
 
 原型 `verification` schema 的 Infrastructure 程式與其直接SQL測試暫時保留，僅作搬移時的行為參考，沒有任何API入口；每個能力搬到舊表路徑時，在同一輪刪除對應原型程式、表與測試。其他契約文件中描述 IsolatedSql 的段落屬原型歷史紀錄，以本節為準。正式IdentityServer、權限來源及外部服務設定另依原有容器設定，不因選擇持久化模式改為測試登入。
 
 PATCH沿用FORM與FORM_LOG，需先執行legacy-form-update-audit-upgrade.py；只擴充稽核約束，沒有新增表欄。設定更新LOG保留TRX_MODE=Update、CLOSE_REASON=NULL與前後版本；Close仍有關閉原因。更新與Close/Create採相同期程鎖順序，真正變更才遞增serial與寫稽核；不變更的請求仍須通過ETag與不可變關聯檢查。
+
+## 學校檢核回覆／撤回（WI-06-0068）
+
+需先執行 `legacy-result-response-upgrade.py`。RESULT_LOG 只新增 REQUEST_ID、BEFORE_VERSION、AFTER_VERSION、REQUIREMENT_REVISION 四欄，以及回執索引；舊列一律為 NULL，不回填。歷史唯一鍵改為「表冊、學校、世代、回覆版本、事件類型」，因為撤回保留它所撤回的回覆版本。
+
+同一交易內依序完成：
+
+- **鎖定**：期別（共用）→ 表冊（共用）→ 學校表冊列與核章列（更新鎖）。不同學校不互相排隊。
+- **RESULT（舊表業務列）**：
+  - 第一次回覆：以 `SEQ_RPT` 取鍵，serial=1，ERROR_ID=已檢核。
+  - 再次回覆：serial+1。
+  - 撤回：serial+1 且 ACTIVE=N。
+  - TRX_DATE 與 TRX_USER_* 沿用舊系統慣例。
+- **RESULT_LOG**：只能追加（產品帳號 DENY UPDATE／DELETE）。TRX_MODE 為 Add／Update／Delete，並記錄事件、回覆版本、前後版本、核章需求版本、操作者與 requestId。
+- **FORM_UNIVERSITY**：以 ROW_VERSION 做並行檢查；舊 ETag 回 409，不覆蓋。
+- **SIGNATURE.REQUIREMENT_REVISION**：只改增強欄位，舊系統可見的核章列不動 serial。
+
+重送與回執：
+
+- 回執由保留期限內的原 RESULT_LOG 列重建。同一 requestId 但內容不同時，回 REQUEST_ID_REUSED。
+- 不同 issuer 拿不到他人的回執。
+
+拒絕情境：
+
+- 備註超過 200 個 UTF-16 單位（舊欄寬度）時回 400，不截斷。
+- 已核章學校修改檢核時，依裁定會使原核章失效；核章尚未搬到此路徑，所以回 503 且不寫入。
+
+降級採使用者裁定的「先封存再降級」：
+
+- `legacy-result-response-downgrade.py` 先把增強值與撤回事件複製到 `UDB_ARCHIVE_RESULT_LOG_RESPONSE`，逐列核對一致後，才移除增強結構並恢復原唯一鍵。
+- 重新升版時在同一交易內還原，核對一致後才刪除封存表。
+- 舊欄位業務資料在任何步驟都不修改。
+

@@ -7,7 +7,9 @@ public sealed record PreUploadCheckWrite(PreUploadCheckCommand Command, Guid? Re
 public enum PreUploadCheckWriteStatus
 {
     Committed, Replayed, NotFound, DataUnavailable, VersionConflict, DataRevisionConflict,
-    RequestIdReused, PeriodNotOpen, PeriodClosed, ReportClosed, PostUploadPolicyRequired, CheckNotCompleted
+    RequestIdReused, PeriodNotOpen, PeriodClosed, ReportClosed, PostUploadPolicyRequired, CheckNotCompleted,
+    // Valid API input the durable store cannot hold exactly (e.g. legacy UTF-16 column width); never truncated.
+    InvalidRequest
 }
 // Historical receipt, not a new read of current state. Format protects against incompatible old receipts.
 public sealed record PersistedCheckMutation(int FormatVersion, PreUploadCheckOperation Operation, ReportCheckView Resource,

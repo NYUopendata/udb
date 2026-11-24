@@ -1,0 +1,79 @@
+"""Downgrade/upgrade rehearsal on data written by the real legacy check writer (WI-06 restart/rollback evidence).
+
+Runs inside the guarded consolidated runner after the tests and before fixture cleanup, so the data comes from
+the product repository (respond, withdraw, replay, concurrency, HTTP). Local fixed sandbox only.
+"""
+import importlib
+import json
+
+LEGACY_RESULT_LOG = ("RPT_SEQ,AUDIT_RESULT_KEY,AUDIT_RESULT_SERIAL_KEY,QA_OPENDATA_STAT_KEY,ERROR_ID,COMMENT,ACTIVE,"
+                     "TRX_MODE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY,LOCAL_HOST_IP,LOCAL_HOST_NAME,UNIVERSITY_KEY")
+
+
+def _json(cursor, sql, params):
+    cursor.execute("SELECT (" + sql + " FOR JSON PATH,INCLUDE_NULL_VALUES)", params)
+    return cursor.fetchone()[0] or "[]"
+
+
+def _scope(cases):
+    forms = [c["form"] for c in cases.values()]
+    marks = ",".join(["%s"] * len(forms))
+    return forms, marks
+
+
+def snapshot(cursor, cases, legacy_only=False):
+    forms, marks = _scope(cases)
+    log_columns = LEGACY_RESULT_LOG if legacy_only else "*"
+    return {
+        "result": _json(cursor, f"SELECT * FROM dbo.QA_OPENDATA_STAT_AUDIT_RESULT WHERE QA_OPENDATA_STAT_KEY IN ({marks}) ORDER BY RPT_SEQ", forms),
+        "result_log": _json(cursor, f"SELECT {log_columns} FROM dbo.QA_OPENDATA_STAT_AUDIT_RESULT_LOG WHERE QA_OPENDATA_STAT_KEY IN ({marks}) ORDER BY RPT_SEQ", forms),
+        "form_university": _json(cursor, f"SELECT * FROM dbo.QA_OPENDATA_STAT_AUDIT_FORM_UNIVERSITY WHERE QA_OPENDATA_STAT_KEY IN ({marks}) ORDER BY RPT_SEQ", forms),
+        "signature": _json(cursor, f"SELECT RPT_SEQ,AUDIT_SIGNATURE_KEY,AUDIT_SIGNATURE_SERIAL_KEY,PERIOD_KEY,UNIVERSITY_KEY,HAVE_FILE,REQUIREMENT_REVISION FROM dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE WHERE AUDIT_SIGNATURE_KEY IN ({marks}) ORDER BY RPT_SEQ", forms),
+    }
+
+
+def rehearse(database, cases):
+    downgrade = importlib.import_module("legacy-result-response-downgrade")
+    upgrade = importlib.import_module("legacy-result-response-upgrade")
+    forms, marks = _scope(cases)
+    with database.connect() as c:
+        cur = c.cursor()
+        before = snapshot(cur, cases)
+        legacy_before = snapshot(cur, cases, legacy_only=True)
+        cur.execute(f"SELECT COUNT(*) FROM dbo.QA_OPENDATA_STAT_AUDIT_RESULT_LOG WHERE QA_OPENDATA_STAT_KEY IN ({marks}) AND (REQUEST_ID IS NOT NULL OR AFTER_VERSION IS NOT NULL OR EVENT_TYPE='WITHDRAWN')", forms)
+        owned = cur.fetchone()[0]
+        cur.execute(f"SELECT COUNT(*) FROM dbo.QA_OPENDATA_STAT_AUDIT_RESULT_LOG WHERE QA_OPENDATA_STAT_KEY IN ({marks}) AND EVENT_TYPE='WITHDRAWN'", forms)
+        withdrawn = cur.fetchone()[0]
+    if owned == 0 or withdrawn == 0:
+        raise RuntimeError("Rehearsal needs API-written responses and withdrawals")
+    down = downgrade.downgrade()
+    with database.connect() as c:
+        cur = c.cursor()
+        legacy_after_down = snapshot(cur, cases, legacy_only=True)
+        cur.execute("SELECT COUNT(*) FROM sys.columns WHERE object_id=OBJECT_ID('dbo.QA_OPENDATA_STAT_AUDIT_RESULT_LOG') AND name IN ('REQUEST_ID','BEFORE_VERSION','AFTER_VERSION','REQUIREMENT_REVISION')")
+        feature_columns = cur.fetchone()[0]
+        cur.execute("SELECT INDEXPROPERTY(OBJECT_ID('dbo.QA_OPENDATA_STAT_AUDIT_RESULT_LOG'),'UK_QA_OPENDATA_STAT_AUDIT_RESULT_LOG_RESPONSE','IsUnique')")
+        base_key = cur.fetchone()[0]
+        cur.execute(f"SELECT COUNT(*) FROM dbo.QA_OPENDATA_STAT_AUDIT_RESULT_LOG WHERE QA_OPENDATA_STAT_KEY IN ({marks}) AND EVENT_TYPE='WITHDRAWN'", forms)
+        withdrawn_after_down = cur.fetchone()[0]
+        cur.execute("SELECT COUNT(*) FROM dbo.UDB_ARCHIVE_RESULT_LOG_RESPONSE")
+        archived = cur.fetchone()[0]
+    checks = {
+        "legacy_columns_unchanged_by_downgrade": legacy_after_down == legacy_before,
+        "feature_columns_removed": feature_columns == 0,
+        "pre_feature_unique_key_restored": base_key == 1,
+        "withdrawal_events_moved_to_archive": withdrawn_after_down == 0 and archived >= owned,
+    }
+    up = upgrade.apply()
+    with database.connect() as c:
+        after = snapshot(c.cursor(), cases)
+        cur = c.cursor()
+        cur.execute("SELECT OBJECT_ID('dbo.UDB_ARCHIVE_RESULT_LOG_RESPONSE')")
+        archive_left = cur.fetchone()[0]
+    checks["all_rows_identical_after_restore"] = after == before
+    checks["archive_removed_after_verified_restore"] = archive_left is None
+    result = {"status": "PASS" if all(checks.values()) else "FAIL", "owned_rows": owned, "withdrawn_rows": withdrawn,
+              "downgrade": down, "upgrade": up, "checks": checks}
+    if result["status"] != "PASS":
+        raise RuntimeError("Downgrade rehearsal failed: " + json.dumps(checks))
+    return result
