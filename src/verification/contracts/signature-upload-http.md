@@ -13,7 +13,7 @@ WI-11-0009；接合[完整上傳應用](signature-upload-application.md)。本�
 | body | signatureRequirementRevision | 必填正整數，支援精確int64十進位字串或整數JSON；回應固定字串 |
 | body | summaryEtag | 必填、僅輸入；須與當前全校總表一致 |
 | body | files | 必填、1–5筆有序整組 |
-| files元素 | displayName、contentType | 必填字串；不新增副檔名／MIME白名單，名稱僅作顯示 |
+| files元素 | displayName、contentType | 必填字串；不新增副檔名／MIME白名單，名稱僅作顯示。displayName 含 emoji 時回 400 REQUEST_INVALID，在預留 attempt 之前就拒絕（使用者裁定 2026-11-24；判定同 `EmojiTextPolicy`，見 pre-upload-check-commands.md） |
 | files元素 | content | 必填、僅輸入、base64編碼實際bytes；不可為空 |
 | 回應 | name、actor、createTime、state | 伺服器產生；首次成功state=CURRENT，重送回原成功資源 |
 | 回應files元素 | attachmentId、sizeBytes、sha256 | 伺服器固定識別、實際bytes長度與SHA-256；另保留名稱及宣告媒體型別 |

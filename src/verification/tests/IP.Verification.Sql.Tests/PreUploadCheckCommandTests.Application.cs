@@ -11,7 +11,7 @@ public sealed partial class PreUploadCheckCommandTests
     public async Task Authorized_application_preserves_problem_comment_and_withdrawal_history_in_real_sql()
     {
         await using var f = await Fixture.Create(); var access = new CommandAccess(f.Name); var service = new ReportCheckCommandService(new(access), f.Repo);
-        var request = await f.Write(); var comment = string.Concat(Enumerable.Repeat("🧪", 200));
+        var request = await f.Write(); var comment = string.Concat(Enumerable.Repeat("𠮷", 200));
         request = request with { Command = request.Command with { Comment = comment } };
         var result = await service.ExecuteAsync(f.Actor, request);
         Assert.Equal(ReportCheckCommandOutcome.Success, result.Outcome); Assert.Equal(CheckProgressState.Completed, result.Resource!.State);

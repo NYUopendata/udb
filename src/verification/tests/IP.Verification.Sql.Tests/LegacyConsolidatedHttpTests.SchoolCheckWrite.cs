@@ -151,7 +151,7 @@ public sealed partial class LegacyConsolidatedHttpTests
     public async Task Comment_exceeding_legacy_utf16_width_is_rejected_not_truncated()
     {
         var f = new CheckWriteFixture("CAPACITY"); var before = await f.Facts();
-        var result = await f.Repository().ExecuteAsync(f.Actor, f.Respond(before.Version, string.Concat(Enumerable.Repeat("🧪", 200)), null, quoted: false));
+        var result = await f.Repository().ExecuteAsync(f.Actor, f.Respond(before.Version, string.Concat(Enumerable.Repeat("𠮷", 200)), null, quoted: false));
         var after = await f.Facts();
         Assert.Equal(PreUploadCheckWriteStatus.InvalidRequest, result.Status);
         Assert.Equal(before, after);

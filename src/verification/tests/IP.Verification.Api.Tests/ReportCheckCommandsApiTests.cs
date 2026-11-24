@@ -15,7 +15,7 @@ public sealed class ReportCheckCommandsApiTests
     private const string ETag = "\"AAAAAAAAAAE=\"";
     private static FakeAccessSource Access(string operation = "respond", BusinessRole role = BusinessRole.School)
         => new() { Grants = [new(role, operation == "respond" ? VerificationOperation.RespondReportCheck : VerificationOperation.WithdrawReportCheck, Name, true)] };
-    private static string Body(string operation = "respond", string? comment = "問題\r\n🧪")
+    private static string Body(string operation = "respond", string? comment = "問題\r\n𠮷")
         => operation == "respond" ? JsonSerializer.Serialize(new { etag = ETag, dataRevision = "原版:1", comment, requestId = Guid.NewGuid() })
             : JsonSerializer.Serialize(new { etag = ETag, requestId = Guid.NewGuid() });
 
@@ -70,14 +70,15 @@ public sealed class ReportCheckCommandsApiTests
     { var probe = new Probe(); using var response = await Run(Access(), probe, Body(), query: query); await Check(response, 400, "REQUEST_INVALID"); Assert.Equal(0, probe.Calls); }
     [Theory]
     [InlineData("comment-long")][InlineData("comment-type")][InlineData("data-missing")][InlineData("data-null")][InlineData("data-empty")]
-    [InlineData("id-invalid")][InlineData("id-zero")][InlineData("id-v1")][InlineData("id-object")]
+    [InlineData("id-invalid")][InlineData("id-zero")][InlineData("id-v1")][InlineData("id-object")][InlineData("comment-emoji")]
     public async Task Input_binding_and_application_validation_do_not_reach_storage(string variant)
     {
         var data = new Dictionary<string, object?> { ["etag"] = ETag, ["dataRevision"] = "原版:1" };
         switch (variant)
         {
-            case "comment-long": data["comment"] = string.Concat(Enumerable.Repeat("🧪", 201)); break;
+            case "comment-long": data["comment"] = string.Concat(Enumerable.Repeat("𠮷", 201)); break;
             case "comment-type": data["comment"] = 1; break;
+            case "comment-emoji": data["comment"] = "\u554F\u984C\U0001F600"; break;
             case "data-missing": data.Remove("dataRevision"); break;
             case "data-null": data["dataRevision"] = null; break;
             case "data-empty": data["dataRevision"] = " "; break;

@@ -13,14 +13,14 @@ public sealed partial class PreUploadCheckCommandTests
     [Fact]
     public async Task History_reader_preserves_actual_authors_problem_text_versions_and_time_after_withdrawal()
     {
-        await using var f = await Fixture.Create(); var first = await HistoryRespond(f, " 問題\r\n🧪 ' ; -- ");
+        await using var f = await Fixture.Create(); var first = await HistoryRespond(f, " 問題\r\n𠮷 ' ; -- ");
         var colleague = f.Actor with { Subject = Guid.NewGuid(), LegacyUserKey = "different-school-user" };
         var second = await HistoryRespond(f, "", colleague);
         Assert.Equal(PreUploadCheckWriteStatus.Committed, (await f.Repo.ExecuteAsync(colleague, await f.Write(PreUploadCheckOperation.Withdraw))).Status);
         var access = new HistoryAccess(f.Name); var service = HistoryService(f, access); var before = await f.Facts();
         var result = await service.GetAsync(access.Reader, HistoryName(f, 1));
         Assert.Equal(CheckResponseReadOutcome.Success, result.Outcome);
-        Assert.Equal(new CheckResponseView(HistoryName(f,1), " 問題\r\n🧪 ' ; -- ", "資料:1", 1, f.Actor, first.UpdateTime), result.Resource);
+        Assert.Equal(new CheckResponseView(HistoryName(f,1), " 問題\r\n𠮷 ' ; -- ", "資料:1", 1, f.Actor, first.UpdateTime), result.Resource);
         var page = await service.ListAsync(access.Reader, new(f.Name, 10)); Assert.Equal(CheckResponseReadOutcome.Success, page.Outcome);
         Assert.Equal(new long[] {2,1}, page.Responses.Select(x=>x.ResponseRevision)); Assert.Empty(page.NextPageToken);
         Assert.Equal(colleague, page.Responses[0].Actor); Assert.Equal(second.UpdateTime, page.Responses[0].CreateTime);

@@ -12,7 +12,7 @@ public sealed class ReportCheckCommandTests
     private static readonly VerificationActor Actor = new("fixture-issuer", Guid.NewGuid(), "actual-user");
     private static PreUploadCheckWrite Request(PreUploadCheckOperation operation = PreUploadCheckOperation.Respond)
         => new(new(operation, Name, ETag, operation == PreUploadCheckOperation.Respond ? "資料:1" : null,
-            operation == PreUploadCheckOperation.Respond ? "問題\r\n🧪" : null), Guid.NewGuid());
+            operation == PreUploadCheckOperation.Respond ? "問題\r\n𠮷" : null), Guid.NewGuid());
 
     [Theory]
     [InlineData(PreUploadCheckOperation.Respond)]
@@ -93,6 +93,7 @@ public sealed class ReportCheckCommandTests
     [Theory]
     [InlineData("etag-weak")][InlineData("data-blank")][InlineData("data-surrogate")]
     [InlineData("comment-201")][InlineData("id-version")][InlineData("id-variant")]
+    [InlineData("comment-emoji")][InlineData("comment-emoji-selector")][InlineData("comment-keycap")][InlineData("comment-flag")]
     public async Task Authorized_invalid_payload_is_rejected_before_repository(string variant)
     {
         var f = new Fixture(); var request = Request(); var c = request.Command;
@@ -101,8 +102,13 @@ public sealed class ReportCheckCommandTests
             "etag-weak" => request with { Command = c with { ETag = "W/" + ETag } },
             "data-blank" => request with { Command = c with { DataRevision = " \t" } },
             "data-surrogate" => request with { Command = c with { DataRevision = "\ud800" } },
-            "comment-201" => request with { Command = c with { Comment = string.Concat(Enumerable.Repeat("🧪", 201)) } },
+            "comment-201" => request with { Command = c with { Comment = string.Concat(Enumerable.Repeat("𠮷", 201)) } },
             "id-version" => request with { RequestId = Guid.Parse("11111111-1111-1111-8111-111111111111") },
+            // Business rule (2026-11-24): comments must not contain emoji. Escapes keep emoji characters out of source.
+            "comment-emoji" => request with { Command = c with { Comment = "\u554F\u984C\U0001F9EA" } },
+            "comment-emoji-selector" => request with { Command = c with { Comment = "\u2605\uFE0F" } },
+            "comment-keycap" => request with { Command = c with { Comment = "1\uFE0F\u20E3" } },
+            "comment-flag" => request with { Command = c with { Comment = "\U0001F1F9\U0001F1FC" } },
             _ => request with { RequestId = Guid.Parse("11111111-1111-4111-7111-111111111111") }
         };
         Assert.Equal(ReportCheckCommandOutcome.InvalidRequest, (await f.Service.ExecuteAsync(Actor, request)).Outcome);
@@ -111,22 +117,24 @@ public sealed class ReportCheckCommandTests
 
     [Theory]
     [InlineData(null)][InlineData("")][InlineData("  \r\n")][InlineData("e\u0301")]
+    // Ordinary text symbols are not emoji: black and white stars, check marks, copyright and trademark signs.
+    [InlineData("\u2605\u2606\u2713\u2714\u00A9\u2122")]
     public async Task Optional_comment_and_opaque_revision_are_preserved(string? comment)
     {
-        var f = new Fixture(); var request = Request(); request = request with { RequestId = null, Command = request.Command with { Comment = comment, DataRevision = " 原始版:🧪 " } };
+        var f = new Fixture(); var request = Request(); request = request with { RequestId = null, Command = request.Command with { Comment = comment, DataRevision = " 原始版:𠮷 " } };
         var result = await f.Service.ExecuteAsync(Actor, request);
         Assert.Equal(ReportCheckCommandOutcome.Success, result.Outcome);
-        Assert.Equal(comment ?? "", f.Repo.Request!.Command.Comment); Assert.Equal(" 原始版:🧪 ", f.Repo.Request.Command.DataRevision); Assert.Null(f.Repo.Request.RequestId);
+        Assert.Equal(comment ?? "", f.Repo.Request!.Command.Comment); Assert.Equal(" 原始版:𠮷 ", f.Repo.Request.Command.DataRevision); Assert.Null(f.Repo.Request.RequestId);
     }
 
     [Fact]
     public async Task Two_hundred_unicode_scalars_in_comment_are_accepted()
     {
-        var comment = string.Concat(Enumerable.Repeat("🧪", 200));
-        var f = new Fixture(); var request = Request(); request = request with { RequestId = null, Command = request.Command with { Comment = comment, DataRevision = " 原始版:🧪 " } };
+        var comment = string.Concat(Enumerable.Repeat("𠮷", 200));
+        var f = new Fixture(); var request = Request(); request = request with { RequestId = null, Command = request.Command with { Comment = comment, DataRevision = " 原始版:𠮷 " } };
         var result = await f.Service.ExecuteAsync(Actor, request);
         Assert.Equal(ReportCheckCommandOutcome.Success, result.Outcome);
-        Assert.Equal(comment, f.Repo.Request!.Command.Comment); Assert.Equal(" 原始版:🧪 ", f.Repo.Request.Command.DataRevision); Assert.Null(f.Repo.Request.RequestId);
+        Assert.Equal(comment, f.Repo.Request!.Command.Comment); Assert.Equal(" 原始版:𠮷 ", f.Repo.Request.Command.DataRevision); Assert.Null(f.Repo.Request.RequestId);
     }
 
     [Theory]

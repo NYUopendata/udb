@@ -13,7 +13,7 @@ public sealed class VerificationSummaryReadTests
     public async Task Complete_school_summary_contains_all_current_versions_and_exact_comments_without_actor_disclosure()
     {
         var f=new Fixture();var result=await f.Get();Assert.Equal(VerificationSummaryOutcome.Success,result.Outcome);var view=result.Resource!;Assert.Equal(Name,view.Name);Assert.Equal(10,view.Entries.Count);Assert.Equal(17,view.SignatureRequirementRevision);Assert.Equal(Now,view.GeneratedTime);Assert.Equal("s01",view.School);Assert.Equal("p115",view.Period);
-        Assert.Equal(f.Repo.Snapshot!.Checks!.Select(x=>x.Read.Check.Name).Order(StringComparer.Ordinal),view.Entries.Select(x=>x.ReportCheck));Assert.All(view.Entries,x=>{Assert.Equal("資料:007 ' \"",x.DataRevision);Assert.Equal(3,x.ResponseRevision);Assert.Equal(" 原始意見\r\n😀 ",x.Comment);});Assert.Equal(School,f.Repo.LastName);
+        Assert.Equal(f.Repo.Snapshot!.Checks!.Select(x=>x.Read.Check.Name).Order(StringComparer.Ordinal),view.Entries.Select(x=>x.ReportCheck));Assert.All(view.Entries,x=>{Assert.Equal("資料:007 ' \"",x.DataRevision);Assert.Equal(3,x.ResponseRevision);Assert.Equal(" 原始意見\r\n𠮷 ",x.Comment);});Assert.Equal(School,f.Repo.LastName);
     }
     [Fact]
     public async Task Nine_of_ten_complete_cannot_use_three_visible_completed_checks_as_school_denominator()
@@ -142,7 +142,7 @@ public sealed class VerificationSummaryReadTests
             var rows=Enumerable.Range(1,10).Select(i=>
             {
                 var name=School+"/reportChecks/c"+i;var read=new ReportCheckReadSnapshot(new(name,"r"+i,"資料:007 ' \"",3,3,"COMPLETED","row-v1",17),stage,new("verificationPeriods/p115/reportConfigs/r"+i,"r"+i,"first","OPEN","config-v1",null),new(School,3,10,10,true,"source-v1",Now.AddDays(-1)),new(name,3,"資料:007 ' \"",Now.AddMinutes(-1)),Now);
-                return new SummaryCheckSnapshot(read,new(name+"/responses/3"," 原始意見\r\n😀 ","資料:007 ' \"",3,Actor,Now.AddMinutes(-1)));
+                return new SummaryCheckSnapshot(read,new(name+"/responses/3"," 原始意見\r\n𠮷 ","資料:007 ' \"",3,Actor,Now.AddMinutes(-1)));
             }).ToArray();return new(School,17,3,"source-v1",Now.AddDays(-1),10,stage,Now,rows);
         }
     }

@@ -17,7 +17,7 @@ public sealed class CheckResponseApiTests
     private static readonly DateTimeOffset Now=DateTimeOffset.Parse("2026-11-18T09:00:00Z");
     private static readonly VerificationActor Original=new("original-issuer",Guid.Parse("22222222-2222-2222-2222-222222222222"),"disabled-author");
     private static string Name(long revision)=>Parent+"/responses/"+revision.ToString(CultureInfo.InvariantCulture);
-    private static CheckResponseView Row(long revision)=>new(Name(revision)," 問題\r\n😀 原文 ","版:007 ' \"",revision,Original,Now.AddDays(-10));
+    private static CheckResponseView Row(long revision)=>new(Name(revision)," 問題\r\n𠮷 原文 ","版:007 ' \"",revision,Original,Now.AddDays(-10));
     [Fact]
     public async Task Get_returns_immutable_resource_and_original_author_with_exact_int64_string()
     {

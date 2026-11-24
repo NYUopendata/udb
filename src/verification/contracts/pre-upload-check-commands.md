@@ -16,6 +16,13 @@ ETag 必須是八位元組 rowversion 的 canonical base64 引號字串。reques
 
 Respond 的 dataRevision 為必填、不全空白的 opaque 字串；不 trim、不正規化。comment 可省略或 null，兩者與空字串一致，代表本次沒有問題備註。其他文字與空白、換行均原樣保留，不因有問題就阻擋完成。依[候選 API 契約](../../../external/as-is-candidates/verification/review/03-api-contract.md)限制為最多 200 個 Unicode scalar values；補充平面字元計一個，組合字元逐 scalar 計數，並非視覺字素數或 UTF-16 code unit 數。拒絕未配對 surrogate，避免序列化替換字元使不同輸入得到同一冪等內容。這是既有候選上限的技術實作，不代表業務已正式驗收。隔離 schema 的 nvarchar(max) 可原樣保存，未對舊 DB 寫入或截斷。
 
+**意見禁止 emoji**（使用者裁定 2026-11-24）：含 emoji 的意見回 400 REQUEST_INVALID，不寫入。判定依 Unicode UTS #51，由 `EmojiTextPolicy` 統一實作：
+
+- **拒絕**：`Emoji_Presentation=Yes` 的字元；U+FE0F（把一般符號轉成 emoji 樣式）；U+20E3（按鍵）；旗幟標籤字元 U+E0020–U+E007F。
+- **允許**：星號、勾號、©、™ 這類一般文字符號，後面沒有接 U+FE0F 時都允許。
+
+範圍表由 `tools/generate_emoji_presentation.py` 從官方 `emoji-data.txt`（Emoji 16.0）產生。規則只在新文字進入系統時檢查，已儲存的意見不會被重新判定。舊表路徑的 RESULT.COMMENT 為 nvarchar(200)，以 UTF-16 計算；補充平面字元算 2 個單位，超過即拒絕，不截斷。使用者已裁定接受這個差異（等價對照 D2）。
+
 Withdraw 不接受 dataRevision 或 comment；只透過操作清除目前有效參照，歷史與舊備註由交易保留。撤回不提供更改來源資料或代填能力。
 
 成功結果只回 ReportCheckView。內部 receipt 的 actor、校期要求版本及稽核時間不外洩為新增可寫欄位，也不因寫入成功推定具有額外 Get 或其他操作權。重送回原歷史結果，不重新讀取或覆寫目前狀態。

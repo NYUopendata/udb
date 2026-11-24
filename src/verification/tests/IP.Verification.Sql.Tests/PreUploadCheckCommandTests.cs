@@ -13,7 +13,7 @@ public sealed partial class PreUploadCheckCommandTests
 {
     [Theory]
     [InlineData("")]
-    [InlineData(" 資料待修正\r\n🧪 ' ; -- ")]
+    [InlineData(" 資料待修正\r\n𠮷 ' ; -- ")]
     public async Task Respond_withdraw_respond_appends_history_invalidates_summary_and_preserves_other_targets(string comment)
     {
         await using var f = await Fixture.Create(); var other = await f.OtherFacts(); var first = await f.Write();

@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 222,
+  "state_revision": 223,
   "path_base": "repository-root",
-  "updated_at": "2026-11-24T03:00:34.721119+00:00",
+  "updated_at": "2026-11-24T03:29:20.921814+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1229,7 +1229,7 @@
     "next_action": {
       "kind": "CONTINUE_INFRASTRUCTURE_CSR_AND_WI06_WIRING",
       "target": "WI-06",
-      "description": "等使用者裁定D1–D4；開WI-06-0078：回填WI-06-0077 SHA；解鎖搬到舊表並更新等價對照，同輪刪原型解鎖與其相依測試（先保存原碼）。"
+      "description": "開WI-06-0079：回填WI-06-0078 SHA；實作D1（SYS_B_FILE/FILE_LOG增設nvarchar檔名欄、FILE_NAME存cp950轉換版、移除NamesFit並還原應用層InvalidRequest）、D3（DATA_REVISION放寬nvarchar(max)）、D4（FORM_LOG保存目錄版本），各附先封存再降級與演練並更新等價對照；之後WI-06-0080解鎖。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2437,7 +2437,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0074/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0075/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0077/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0077/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/README.md"
         ],
         "review_refs": []
       },
@@ -2533,7 +2534,8 @@
         "WI-06-0074",
         "WI-06-0075",
         "WI-06-0076",
-        "WI-06-0077"
+        "WI-06-0077",
+        "WI-06-0078"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -57684,7 +57686,8 @@
           "external/as-is-candidates/verification/state.json",
           "src/verification/contracts/legacy-equivalence-matrix.md"
         ],
-        "resolved_commit": null
+        "resolved_commit": "e80a475ecef5000083c83df7a64b6f4faebfe273",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -57727,9 +57730,379 @@
           "正式資料或IdentityServer接合"
         ]
       }
+    },
+    {
+      "round_id": "WI-06-0078",
+      "kind": "NO_EMOJI_RULE_AND_EQUIVALENCE_RULINGS",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-24T03:29:20.921814+00:00",
+      "finished_at": "2026-11-24T03:29:20.921814+00:00",
+      "start_head": "e80a475ecef5000083c83df7a64b6f4faebfe273",
+      "work_outcome": "COMPLETED",
+      "summary": "依使用者裁定禁止emoji：檢核意見與核章檔名含emoji回400（EmojiTextPolicy依UTS#51 Emoji_Presentation、FE0F、20E3、標籤字元，範圍表由官方emoji-data 16.0產生），只在新文字入口檢查；12個測試檔的emoji測試資料換成非emoji補充平面字元並保存原碼；等價對照記錄D1b/D2a/D3a/D4b與資料版本暫填初始值裁定，並更正等價定義須能由系統自身產生資料",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0059"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/aggregate-design/responsibility-map.md"
+        ],
+        "allowed_actions": [
+          "已確認一期聚合的領域搬移與既有入口接線"
+        ],
+        "blocked_actions": [
+          "正式資料寫入",
+          "完整生命週期或全專案analyzer通過宣稱"
+        ]
+      },
+      "verification": [
+        {
+          "scope": "Verification.slnx build and API tests 1912例（新增24例）",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/unit-tests.log"
+        },
+        {
+          "scope": "LegacyConsolidated SQL/HTTP 112例",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/consolidated-sql.log"
+        },
+        {
+          "scope": "原型直接SQL測試642例",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/prototype-sql.log"
+        },
+        {
+          "scope": "Application CSR",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/app-analyzers.log"
+        },
+        {
+          "scope": "新增測試CTR",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/api-test-analyzers.log"
+        },
+        {
+          "scope": "程式碼與測試資料emoji掃描",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/emoji-scan.log"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/api-test-analyzers.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/app-analyzers.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/consolidated-sql.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/emoji-scan.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/CheckResponseApiTests.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/CheckResponseReadTests.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/LegacyConsolidatedHttpTests.SchoolCheckWrite.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/LegacyConsolidatedHttpTests.SignatureSubmission.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/PreUploadCheckCommandTests.Application.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/PreUploadCheckCommandTests.History.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/PreUploadCheckCommandTests.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/PreUploadReportCheckPolicyTests.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/ReportCheckCommandTests.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/ReportCheckCommandsApiTests.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/SHA256SUMS",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/VerificationSummaryApiTests.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/VerificationSummaryReadTests.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/prototype-sql-runner.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/prototype-sql.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/scan_emoji.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/sql-test-analyzers.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/unit-tests.log",
+        "src/verification/contracts/legacy-equivalence-matrix.md",
+        "src/verification/contracts/pre-upload-check-commands.md",
+        "src/verification/contracts/signature-upload-http.md",
+        "src/verification/src/IP.Verification.Application/EmojiTextPolicy.Generated.cs",
+        "src/verification/src/IP.Verification.Application/EmojiTextPolicy.cs",
+        "src/verification/src/IP.Verification.Application/PreUploadCheckInput.cs",
+        "src/verification/src/IP.Verification.Application/SignatureUploadService.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/CheckResponseApiTests.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/EmojiTextPolicyTests.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/PreUploadReportCheckPolicyTests.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandTests.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandsApiTests.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryApiTests.cs",
+        "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.SchoolCheckWrite.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.SignatureSubmission.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Application.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.History.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+        "src/verification/tools/consolidated_school_check_fixtures.py",
+        "src/verification/tools/generate_emoji_presentation.py"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0078",
+        "expected_parent": "e80a475ecef5000083c83df7a64b6f4faebfe273",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/api-test-analyzers.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/app-analyzers.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/consolidated-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/emoji-scan.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/CheckResponseApiTests.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/CheckResponseReadTests.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/LegacyConsolidatedHttpTests.SchoolCheckWrite.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/LegacyConsolidatedHttpTests.SignatureSubmission.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/PreUploadCheckCommandTests.Application.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/PreUploadCheckCommandTests.History.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/PreUploadCheckCommandTests.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/PreUploadReportCheckPolicyTests.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/ReportCheckCommandTests.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/ReportCheckCommandsApiTests.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/SHA256SUMS",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/VerificationSummaryApiTests.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/VerificationSummaryReadTests.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/prototype-sql-runner.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/prototype-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/scan_emoji.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/sql-test-analyzers.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/unit-tests.log",
+          "external/as-is-candidates/verification/state.json",
+          "src/verification/contracts/legacy-equivalence-matrix.md",
+          "src/verification/contracts/pre-upload-check-commands.md",
+          "src/verification/contracts/signature-upload-http.md",
+          "src/verification/src/IP.Verification.Application/EmojiTextPolicy.Generated.cs",
+          "src/verification/src/IP.Verification.Application/EmojiTextPolicy.cs",
+          "src/verification/src/IP.Verification.Application/PreUploadCheckInput.cs",
+          "src/verification/src/IP.Verification.Application/SignatureUploadService.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/CheckResponseApiTests.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/EmojiTextPolicyTests.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/PreUploadReportCheckPolicyTests.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandTests.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandsApiTests.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryApiTests.cs",
+          "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.SchoolCheckWrite.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.SignatureSubmission.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Application.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.History.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+          "src/verification/tools/consolidated_school_check_fixtures.py",
+          "src/verification/tools/generate_emoji_presentation.py"
+        ],
+        "resolved_commit": null
+      },
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/README.md",
+          "sha256": "09e3f8442dc9993a72d39462c40a5ac14abe6bfe8ff215d0bbec4fbe40e25624"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/api-test-analyzers.log",
+          "sha256": "f7ff16ba1358b1fc021e8c8d54cc1254b62e7f443740f75ef55fc9d3c9abead6"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/app-analyzers.log",
+          "sha256": "91da00ce56b513e0f4419ee2a75cea6a6c8a375c3fa24d7546a070fea878fcf0"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/consolidated-sql.log",
+          "sha256": "6121e74f072c5cf2d9e9436d48006296fc1070d3c210eae694c9de9cc72c47d2"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/emoji-scan.log",
+          "sha256": "2426eb1528fe6961a54fd5dae0e570f6a8dcc90516f2961bd3b022c0818bc312"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/CheckResponseApiTests.cs.txt",
+          "sha256": "0a18051890d801119cac921e88240d71cf57c5802837b00918da8d8f39161267"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/CheckResponseReadTests.cs.txt",
+          "sha256": "dbb0f8c6d46470c5946ad00a0a40578d78320223fab2539c877f53c17c8fa8b5"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/LegacyConsolidatedHttpTests.SchoolCheckWrite.cs.txt",
+          "sha256": "ba2db23722e7f9ea70bfbcd257b28aaafffd3d7d1b4c21f67ff84bce6c6bb96c"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/LegacyConsolidatedHttpTests.SignatureSubmission.cs.txt",
+          "sha256": "fc133ced36ac804591142833a2b0e246e9d4a5815e6927f66ec3f2c39914c906"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/PreUploadCheckCommandTests.Application.cs.txt",
+          "sha256": "6fd795e73d4f19a344089a9b9c5c766c4a02773ecca8d8f7bfe557831f24d734"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/PreUploadCheckCommandTests.History.cs.txt",
+          "sha256": "e58eaa6e69064032141c5ea501988ad66285ed203ffba0758a375e512788d7a1"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/PreUploadCheckCommandTests.cs.txt",
+          "sha256": "5605d1de3c700b8e0504fd1597fae46592b9c3e3466c92772cca4631c218baa8"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/PreUploadReportCheckPolicyTests.cs.txt",
+          "sha256": "727e68e791195bc3ed72802abfab31f0a181fe47deb96a83654b791f0529257d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/ReportCheckCommandTests.cs.txt",
+          "sha256": "5d2bd7ae756ea3eca86e7482a29d3b8960f51bfa925b4a18425602de91083f1d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/ReportCheckCommandsApiTests.cs.txt",
+          "sha256": "6191ea80216d44ce693a1ccd593e3fbd14712ce8437149b5be8d3b5cc23842ec"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/SHA256SUMS",
+          "sha256": "a942bddef7a60545bf8f8ca928beb39e325fd4d7776e98e826a762ec3ce55ca1"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/VerificationSummaryApiTests.cs.txt",
+          "sha256": "8422605a87b9cbdc6da26b97dd29a1a343d5f82c38dbc7b835d485c96fb869f2"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/original-tests/VerificationSummaryReadTests.cs.txt",
+          "sha256": "7bdb2240341dc58e3c9322ebc77b5dd3787b1d2c020097d947021b8c83f1d8bf"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/prototype-sql-runner.py",
+          "sha256": "7ec267daa0ead75a23aa515c59db8eea03813fa50742de0397002c9136790d57"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/prototype-sql.log",
+          "sha256": "78139bb3e506c302c68f3bc81a83a2edbd74037fa553471d699d7ac4eda29986"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/scan_emoji.py",
+          "sha256": "772f3177988fe5c162de7e743228b04889b232a9c95a478cd66591176620eb82"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/sql-test-analyzers.log",
+          "sha256": "a31edf72c93b148891733daa38dfcc8309d44e4dfac0ec302c60b52da7018459"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0078/unit-tests.log",
+          "sha256": "8e4c9c9d337cf31c97d6f857cf7525fcb72a886a11a081d7e2e2c9316c935f41"
+        },
+        {
+          "path": "src/verification/contracts/legacy-equivalence-matrix.md",
+          "sha256": "b8c441e033a7696e7d8c6e373ea29cab619fd3c250c1026d359f3f2f4aa5f4b8"
+        },
+        {
+          "path": "src/verification/contracts/pre-upload-check-commands.md",
+          "sha256": "db089b82c7ec43ef33e3ac161c0da73ab2b3a1b1477baa72f870acdad120b2a2"
+        },
+        {
+          "path": "src/verification/contracts/signature-upload-http.md",
+          "sha256": "d2defb576f2de86576132e18b1f8fe05730cac005ec762c05bb700fb6e8dec20"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/EmojiTextPolicy.Generated.cs",
+          "sha256": "1c0c166410ed5e721f5f3b797f6a0377cce6ffba98b621e42ca8a0f085840efd"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/EmojiTextPolicy.cs",
+          "sha256": "9b687a161d6cedfc08150f7d6f4e91e2b67e7347595a4121c6a2ee4f4f4cab36"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/PreUploadCheckInput.cs",
+          "sha256": "65d9a6b6ed560d23ed8061bb72818165129432d7dc51e291b8fee9e1f4b51383"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Application/SignatureUploadService.cs",
+          "sha256": "207e8f80d6238f3f659a1e38f3667a1deac585f79470b0c640c3c5c8fcb2d237"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseApiTests.cs",
+          "sha256": "1ba6b950198bcf0c9afcf6e74832b0f122ed2c3dea0f111d6fb05940ac518a80"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/CheckResponseReadTests.cs",
+          "sha256": "edb37b019070668c9652325d4fe78d8887bf286809f21a37258ba5f1738cb8fd"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/EmojiTextPolicyTests.cs",
+          "sha256": "c3a45d75142aaf5c462b3f57130e8c60acd52d7d044006744d05c152d216d002"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/PreUploadReportCheckPolicyTests.cs",
+          "sha256": "8b2b3b44d5b12330c9c15566f9a8f4f681343c1b2df29c9c8d0088e6059091fc"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandTests.cs",
+          "sha256": "426731c3ee7362bcd5fda7ebbd36adb98b1a982ad2fb9bc534c1a1e19f19ad23"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/ReportCheckCommandsApiTests.cs",
+          "sha256": "ec7865bc064c485cb9de047a162e85b30fa2e446c4472b0c4f917206eaa41804"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryApiTests.cs",
+          "sha256": "c69ae4d7d22316b4bf5fa8e4496bc745388d2b0653f8ca4f5a9aaf717af72cb1"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Api.Tests/VerificationSummaryReadTests.cs",
+          "sha256": "c1c1d67d6c25be3ca1f6cf359e4c4c1a21913e6493d88e186f4d6fa19f42730c"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.SchoolCheckWrite.cs",
+          "sha256": "ea45112c37516f2d0eb1c67906d55bc3a91a0edca0bb8155e95cb42c1cc0a69c"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.SignatureSubmission.cs",
+          "sha256": "6249e96e5739e0d6e5ffe6cd1731961514bc78907727dc80e44e3235b123050b"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.Application.cs",
+          "sha256": "2e5ef65a9f0c1e0ce9db1248d816bac6defd4ff00582f71d1cb8c3efa133b93f"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.History.cs",
+          "sha256": "7c40dad892146e235d3c3b6f17f5601004a347dc2f3f30c49553ef6e78569886"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.cs",
+          "sha256": "3517a3c40225a599e6453cbb159a37bceefdc44c533086fda8cf1e0450b86b83"
+        },
+        {
+          "path": "src/verification/tools/consolidated_school_check_fixtures.py",
+          "sha256": "16aa193171c5200dfee7a469204d9c820c9d2f4e6447c02fe843760307667cbb"
+        },
+        {
+          "path": "src/verification/tools/generate_emoji_presentation.py",
+          "sha256": "9cba3a1a105b03a3fbeed53d4239299aa3396e098a75a97707fad64b1daee8e2"
+        }
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "previous_round_reconciliation": {
+        "round_id": "WI-06-0077",
+        "commit": "e80a475ecef5000083c83df7a64b6f4faebfe273",
+        "status": "VERIFIED",
+        "basis": "唯一trailer提交e80a475ec，父提交9e06ff1e7符合expected_parent；變更路徑與allowed_paths一致"
+      },
+      "remaining_work": [
+        "WI-06-0079實作D1/D3/D4；其他自由文字欄位（關閉原因、解鎖原因、適用性變更原因）是否禁止emoji待裁定",
+        "原型簽章上傳/提交/總表/刪檔/manifest/native verifier仍被原型解鎖、適用性、來源變更、重新核章、批次使用；隨各功能搬移逐步刪除",
+        "舊表總表尚未移植的原型情境：原子更新等候、等候後重新驗權、逾時連線池、已知不存在vs未知分派、已知空集合與關閉、名稱與防護、鎖定持有、撤回後重新完成（原碼於test-problem-sources/WI-06-0070）",
+        "核章失效（已核章學校修改檢核）、核章上傳/提交/刪檔、適用表冊與名冊、解鎖、批次、資料來源補正、催辦依序搬到舊表並同輪刪原型；最後刪除verification schema、SchemaMigrator、原型庫與空庫機制",
+        "其他舊表增強功能（FORM稽核/設定/建立回執/更新、school-scope、v1候選）補先封存再降級與帶資料演練",
+        "方向B：正式部署連線由環境變數/容器注入，隔離模式維持寫死防護（另排一輪）",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "SQL測試CTR：觸及檔案時保存原碼後按業務目的拆分"
+      ],
+      "next_action": "開WI-06-0079：回填WI-06-0078 SHA；實作D1（SYS_B_FILE/FILE_LOG增設nvarchar檔名欄、FILE_NAME存cp950轉換版、移除NamesFit並還原應用層InvalidRequest）、D3（DATA_REVISION放寬nvarchar(max)）、D4（FORM_LOG保存目錄版本），各附先封存再降級與演練並更新等價對照；之後WI-06-0080解鎖。",
+      "commit_gate": {
+        "decision": "沿用WI-06-0061：使用者要求每完成一組、驗證通過即提交，不整輪累積",
+        "applied_gate": "建置PASS、相關隔離SQL與Verification.slnx測試PASS、本輪修改檔CSR診斷清零且無新增；WI-18-0022 analyzer opt-in",
+        "not_claimed": [
+          "完整SQL測試CTR通過",
+          "WI-06驗收",
+          "正式資料或IdentityServer接合"
+        ]
+      }
     }
   ],
-  "last_verified_commit": "9e06ff1e702dacc7f45d6c08a3267d3a790078bb",
+  "last_verified_commit": "e80a475ecef5000083c83df7a64b6f4faebfe273",
   "completion": {
     "goal_complete": false,
     "all_work_items_accepted": false,

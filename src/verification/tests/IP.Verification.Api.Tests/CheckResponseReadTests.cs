@@ -18,7 +18,7 @@ public sealed class CheckResponseReadTests
     private static readonly VerificationActor Caller = new("fixture-issuer", Guid.Parse("11111111-1111-1111-1111-111111111111"), "current-reader");
     private static readonly VerificationActor Original = new("old-issuer", Guid.Parse("22222222-2222-2222-2222-222222222222"), "disabled-original-user");
     private static string Name(long n) => Parent + "/responses/" + n.ToString(CultureInfo.InvariantCulture);
-    private static CheckResponseView Row(long n) => new(Name(n), " 問題\n😀 原文 ", "data:007 ' \"版", n, Original, Now.AddDays(-100));
+    private static CheckResponseView Row(long n) => new(Name(n), " 問題\n𠮷 原文 ", "data:007 ' \"版", n, Original, Now.AddDays(-100));
 
     [Theory]
     [InlineData(1L)][InlineData(9007199254740993L)][InlineData(long.MaxValue)]

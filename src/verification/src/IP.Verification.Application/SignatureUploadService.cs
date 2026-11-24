@@ -33,6 +33,9 @@ public sealed class SignatureUploadService(ResourceAuthorizer authorizer, ISigna
             input = request.Files.ToArray();
             if (input.Any(x => x is null) || SignatureUploadLimits.Validate(input.Select(x => x.Content).ToArray()) != SignatureUploadLimitFailure.None)
                 return new(SignatureUploadOutcome.InvalidRequest);
+            // Business rule: uploaded file names must not contain emoji (EmojiTextPolicy).
+            foreach (var file in input)
+                if (EmojiTextPolicy.ContainsEmoji(file.DisplayName)) return new(SignatureUploadOutcome.InvalidRequest);
             // Own bytes and the ordered list before the first await. Public size/hash declarations are never accepted.
             var owned = new SignatureGroupFile[input.Length];
             for (var i = 0; i < input.Length; i++)

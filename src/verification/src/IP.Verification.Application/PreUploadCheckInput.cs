@@ -14,7 +14,7 @@ public static class PreUploadCheckInput
         if (command.Operation == PreUploadCheckOperation.Respond)
         {
             if (string.IsNullOrWhiteSpace(command.DataRevision) || !ValidText(command.DataRevision)
-                || !ValidText(command.Comment ?? "", 200)) return null;
+                || !ValidText(command.Comment ?? "", 200) || EmojiTextPolicy.ContainsEmoji(command.Comment)) return null;
             command = command with { Comment = command.Comment ?? "" };
         }
         else if (command.DataRevision is not null || command.Comment is not null) return null;

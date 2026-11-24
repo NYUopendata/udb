@@ -77,11 +77,25 @@ public sealed partial class LegacyConsolidatedHttpTests
     public async Task File_name_the_legacy_column_cannot_hold_is_rejected_not_altered()
     {
         var f = new CheckWriteFixture("SUBMITBADNAME"); await using var u = new Upload(f);
-        var (status, json) = await u.Post(await u.SummaryEtag(), Guid.NewGuid(), name: "核章🧪.pdf");
+        var (status, json) = await u.Post(await u.SummaryEtag(), Guid.NewGuid(), name: "核章𠮷.pdf");
         var group = await u.Group();
         Assert.Equal(HttpStatusCode.BadRequest, status);
         Assert.Equal("REQUEST_INVALID", Reason(json));
         Assert.Equal("0|", group.Log);
+    }
+
+    // Business rule (2026-11-24): file names must not contain emoji. Rejected at the request boundary, before any
+    // attempt is reserved. Written as escapes so no emoji character appears in source.
+    [Fact]
+    public async Task File_name_with_emoji_is_rejected_before_any_attempt_is_reserved()
+    {
+        var f = new CheckWriteFixture("SUBMITEMOJINAME"); await using var u = new Upload(f);
+        var (status, json) = await u.Post(await u.SummaryEtag(), Guid.NewGuid(), name: "\u6838\u7AE0\U0001F9EA.pdf");
+        var group = await u.Group(); var attempts = await f.Attempts();
+        Assert.Equal(HttpStatusCode.BadRequest, status);
+        Assert.Equal("REQUEST_INVALID", Reason(json));
+        Assert.Equal("0|", group.Log);
+        Assert.Equal(0, attempts);
     }
 
     [Fact]

@@ -25,7 +25,7 @@ public sealed class VerificationSummaryApiTests
         Assert.Equal(School + "/reportChecks/c1", entry.GetProperty("reportCheck").GetString());
         Assert.Equal("verificationPeriods/p115/reportConfigs/cfg1", entry.GetProperty("reportConfig").GetString());
         Assert.Equal("r1", entry.GetProperty("reportId").GetString()); Assert.Equal("資料:007", entry.GetProperty("dataRevision").GetString());
-        Assert.Equal("9223372036854775807", entry.GetProperty("responseRevision").GetString()); Assert.Equal(" 問題\r\n😀 ", entry.GetProperty("comment").GetString());
+        Assert.Equal("9223372036854775807", entry.GetProperty("responseRevision").GetString()); Assert.Equal(" 問題\r\n𠮷 ", entry.GetProperty("comment").GetString());
         Assert.False(entry.TryGetProperty("actor", out _)); Assert.False(data.TryGetProperty("downloadUrl", out _));
         Assert.Equal(School, f.Repo.LastName); var etag = data.GetProperty("etag").GetString(); Assert.False(string.IsNullOrWhiteSpace(etag));
         f.Client.DefaultRequestHeaders.TryAddWithoutValidation("If-None-Match", etag);
@@ -109,7 +109,7 @@ public sealed class VerificationSummaryApiTests
                 new(new(check, "r1", "資料:007", long.MaxValue, long.MaxValue, "COMPLETED", "check-v1", long.MaxValue), stage,
                     new("verificationPeriods/p115/reportConfigs/cfg1", "r1", "first", "OPEN", "config-v1", null),
                     new(School, 1, 1, 1, true, "source-v1", Now.AddDays(-1)), new(check, long.MaxValue, "資料:007", history), Now),
-                new(check + "/responses/9223372036854775807", " 問題\r\n😀 ", "資料:007", long.MaxValue, new("secret-sentinel", Guid.NewGuid(), "secret-sentinel"), history))]);
+                new(check + "/responses/9223372036854775807", " 問題\r\n𠮷 ", "資料:007", long.MaxValue, new("secret-sentinel", Guid.NewGuid(), "secret-sentinel"), history))]);
         }
     }
     private sealed class Fixture : IAsyncDisposable

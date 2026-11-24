@@ -27,7 +27,7 @@ public sealed class PreUploadReportCheckPolicyTests
     [Theory]
     [InlineData("")]
     [InlineData("資料有誤，已請資料單位修正")]
-    [InlineData("  保留空白\r\n與換行🧪  ")]
+    [InlineData("  保留空白\r\n與換行𠮷  ")]
     public void Respond_completes_only_target_and_preserves_exact_comment_and_data(string comment)
     {
         var before = Snapshot(); var copy = before with { };
