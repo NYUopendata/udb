@@ -141,6 +141,8 @@ return args.Length > 0 && args[0] == TeacherProfessionalCounselorCommand.Name
         ? SirdDelayGraduationStatisticsCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "student-sird-international-university-cooperation"
         ? SirdInternationalUniversityCooperationCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-sird-international-university-collaboration"
+        ? SirdInternationalUniversityCollaborationCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "student-internship-institution"
         ? StudentInternshipInstitutionCommand.Run(args, Console.Out, Console.Error)
         : args.Length > 0 && args[0] == "student-internship-situation"

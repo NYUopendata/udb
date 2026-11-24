@@ -1,0 +1,74 @@
+schema: ipweb.contract.v1
+id: student.sird_international_university_collaboration.import
+kind: cli_import_contract
+display_key: student_sird_international_university_collaboration_import
+metadata:
+  created_date: "2026-11-24"
+  version: "0.1.0"
+  status: draft-implementation
+  reviewers: []
+  decision_ref: plan-work 匯入資料/11511/1120校庫第二次/批次試做/A1_決策紀錄.md#D12
+  design_ref: plan-work 匯入資料/11511/批次匯入/30_學11國際合作/契約草案.md
+context:
+  report:
+    code: 學11 / 研8
+    report_id: SirdJointDualTransnationalDegree108
+    report_display_key: 0000160EE567
+    title_zh: 學校辦理國際合作與交流資料表-以「校」統計
+    website_view: OPENDATA_S_SIRD_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW
+  why: >-
+    網站讀 SIRD_INTERNATIONAL_UNIVERSITY_COLLABORATION；舊版 ImportExcel 對同一工作表另有
+    FrmSirdInterNationalUniversityCooperation（寫 SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION，網站不讀），
+    新版 CLI 原本只移植後者。
+  legacy:
+    form: ImportExcel/OpenData/Research/FrmSirdInternationalUniversityCollaboration.cs
+  input:
+    reuse: student.sird_international_university_cooperation.import (reader, header aliases, Python normalization, validate)
+    shapes: [HEDB 研8 grouped headers, TVEDB 學11 flat headers]
+command:
+  name: student-sird-international-university-collaboration
+  verb: import
+  options: [--file, --manifest, --sheet, --target json|mssql, --output, --format json, --university-lookup legacy|dapper]
+  data_source: file_path_inference (高教/校庫 → HEDB, 技專/技職 → TVEDB; both markers → AmbiguousDataSource)
+pipeline:
+  stage_order: [ReadSource, Validate, ApplyBusinessRules, ShapeTarget, PrepareWrite, Commit, ProjectResult]
+  rules:
+    year: integer, required
+    university_key: padded university id lookup, not_found rejects
+    nation_id: required text
+    counts:
+      fields: [姊妹校數, 雙聯學制學校數, 交流計畫件數]
+      parse: non-negative integer; decimal-like truncates toward zero (same as cooperation)
+      blank: null (D12「DB NULL」)
+    amount:
+      field: 交流計畫金額
+      persist: trimmed source text as-is (no reformatting; history mixes 0 / 0.000 / 2940000.000)
+      blank: null
+      max_length: 15 (longer rejects AmountTooLong, never truncated)
+  shape:
+    rows_per_source_row: 3
+    items:
+      - {COLLABORATION_ITEM: PartnerUiveristy, COUNT: 姊妹校數, NT: "-"}
+      - {COLLABORATION_ITEM: JointDualDegree, COUNT: 雙聯學制學校數, NT: "-"}
+      - {COLLABORATION_ITEM: AcademicExchange, COUNT: 交流計畫件數, NT: 交流計畫金額}
+    note: item spelling PartnerUiveristy is legacy data and is preserved
+  legacy_bug_not_ported: legacy allocated keys from the first row's item count; new command always emits exactly 3 items per row
+persistence:
+  table: SIRD_INTERNATIONAL_UNIVERSITY_COLLABORATION
+  keys: COLLABORATION_KEY from SEQ_RPT; COLLABORATION_SERIAL_KEY=1; RPT_SEQ=MAX+1 offset
+  constants: {HAVE_DATA: Y, ACTIVE: N, TRX_USER_KEY: Robot, TRX_USER_SERIAL_KEY: 1}
+  null_policy: if any COUNT/NT is null and the table column is NOT NULL, reject NullNotAllowedByTable before key allocation (no default fill)
+  unique_key: YEAR, DATA_SOURCE, UNIVERSITY_KEY, NATION_ID, COLLABORATION_ITEM (+BATCH_ID after batch migration)
+report_batch:
+  status: batch_rollout_2026-11-24
+  reports: [SirdJointDualTransnationalDegree108/0000160EE567]
+  output: OPENDATA_S_SIRD_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW
+  excluded_outputs: OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW (no SBR_REPORT_DISPLAY entry)
+  period: YEAR whole-year batch, SEMESTER null
+  source_trace: --manifest
+  active: unchanged_N_publish_out_of_scope
+acceptance:
+  - each source row yields exactly 3 target rows with the item/NT mapping above
+  - blank count/amount becomes null; NOT NULL table column rejects before allocation
+  - amount longer than 15 chars rejects
+  - migrated table stamps BATCH_ID; unmigrated writes legacy shape
