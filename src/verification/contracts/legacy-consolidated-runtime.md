@@ -11,11 +11,11 @@
 
 現階段沿用LegacyConsolidatedSqlDatabase的嚴格guard：只接受127.0.0.1,14339、VerificationLegacyConsolidated、verification_migration及指定MachineName；拒絕整合登入、附掛檔案、failover與非核定目標。連線設定仍由環境注入，固定目標是隔離授權邊界，不能拿來連正式庫。錯誤模式、非正保留期限或不相容連線在options啟動驗證拒絕；schema升版由獨立工具執行，不在啟動時自動修改資料庫。
 
-目前接線：表冊GET／Close、Create、PATCH顯示順序、建立目錄、學校檢核GET、學校檢核回覆／撤回（見下節），學校核章總表GET（WI-06-0070；VerificationProgress 啟用時），核章整組上傳（WI-06-0073；VerificationSignatures:Mode=IsolatedLocal 時），以及核章單檔刪除與清理重試（WI-06-0075）。公開建構子的建立取號使用既有SEQ_RPT；隔離測試的自有sequence僅由internal建構子注入，不是對外設定或客戶端欄位。
+目前接線：表冊GET／Close、Create、PATCH顯示順序、建立目錄、學校檢核GET、學校檢核回覆／撤回（見下節），學校核章總表GET（WI-06-0070；VerificationProgress 啟用時），核章整組上傳（WI-06-0073；VerificationSignatures:Mode=IsolatedLocal 時），核章單檔刪除與清理重試（WI-06-0075），以及核章歷史清單、單筆與附件下載（WI-06-0076）。公開建構子的建立取號使用既有SEQ_RPT；隔離測試的自有sequence僅由internal建構子注入，不是對外設定或客戶端欄位。
 
 ## 單一持久化路徑（2026-11-24 起）
 
-使用者要求不要雙入口。`VerificationPersistence:Mode` 只接受 `Unconfigured`（預設）與 `LegacyConsolidatedSql`；原型 `IsolatedSql` 入口已自API移除，設定此值會在啟動驗證拒絕。尚未遷移到舊表路徑的期程、清單、進度、總表下載文件、核章歷史與附件讀取、解鎖、催辦、批次等能力，在API上一律回不可用（fail closed），不會寫入任何資料。此清單是暫時未完成範圍，不能當作功能驗收完成。
+使用者要求不要雙入口。`VerificationPersistence:Mode` 只接受 `Unconfigured`（預設）與 `LegacyConsolidatedSql`；原型 `IsolatedSql` 入口已自API移除，設定此值會在啟動驗證拒絕。尚未遷移到舊表路徑的期程、清單、進度、總表下載文件、解鎖、催辦、批次等能力，在API上一律回不可用（fail closed），不會寫入任何資料。此清單是暫時未完成範圍，不能當作功能驗收完成。
 
 原型 `verification` schema 的 Infrastructure 程式與其直接SQL測試暫時保留，僅作搬移時的行為參考，沒有任何API入口；每個能力搬到舊表路徑時，在同一輪刪除對應原型程式、表與測試。其他契約文件中描述 IsolatedSql 的段落屬原型歷史紀錄，以本節為準。正式IdentityServer、權限來源及外部服務設定另依原有容器設定，不因選擇持久化模式改為測試登入。
 
@@ -137,4 +137,26 @@ requestId 綁定：
 - **重送**：同一 requestId 回原結果；同一 requestId 改刪其他檔回 REQUEST_ID_REUSED；已刪過的檔回原墓碑。
 - 舊組的檔不能刪，回 400 SIGNATURE_ATTACHMENT_NOT_CURRENT。
 - 刪檔後可直接依同一需求版本重新上傳完整組，不需解鎖。
+
+## 核章歷史與附件讀取（WI-06-0076）
+
+不新增 schema。一筆核章提交由以下資料組成：
+
+- SIGNATURE_LOG 的提交列：需求版本、總表摘要、操作者、attempt 鍵；
+- 該次 attempt 固定下來的 manifest；
+- SYS_B_FILE 中屬於這組的成員。
+
+讀取規則：
+
+- 清單依 `SIGNATURE_AFTER_VERSION` 由舊到新分頁。分頁游標固定上限，翻頁期間新提交的那組不會混進來。
+- 「目前組」的條件：學校仍指向這組、需求版本相符，而且沒有任何檔被刪。少了檔的組不是有效核章。
+- 被刪的檔只有在成員停用、且 SYS_B_FILE_LOG 墓碑的路徑、大小、雜湊都吻合時，才標成已刪除。
+- 以下情況一律回 503 SIGNATURE_DATA_UNAVAILABLE，不推測、不補值：
+  - 成員與 manifest 不一致；
+  - 缺少成員；
+  - 摘要雜湊不符；
+  - 本期出現沒有新系統提交的 `HAVE_FILE=Y`（期初切換下屬資料異常）。
+- 附件下載會驗證大小與雜湊，不符時回 500 SIGNATURE_FILES_INVALID。
+- 讀檔期間若有刪除提交，讀完後重查，丟棄已讀到的內容，回 404。
+- 沒有需求版本的歷年期別不在此路徑提供。
 

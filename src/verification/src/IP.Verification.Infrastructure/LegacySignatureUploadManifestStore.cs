@@ -122,6 +122,17 @@ internal sealed class LegacySignatureUploadManifestStore(SqlConnection c, SqlTra
         return stored is not null && Matches(stored, actor, school) ? (Decode(stored, attemptId, school), stored.Hash) : null;
     }
 
+    // A history reader confirms a captured immutable manifest, not the current school row; no update locks.
+    internal async Task<PreparedSignatureUpload?> LoadForVerificationAsync(VerificationActor actor, LegacySchool school,
+        Guid attemptId, CancellationToken token)
+    {
+        var stored = await Load(attemptId, false, token);
+        if (stored is null || !Matches(stored, actor, school)) return null;
+        // Catch only the pure integrity decoder; SQL and programming failures outside it stay observable.
+        try { return Decode(stored, attemptId, school); }
+        catch (InvalidOperationException) { return null; }
+    }
+
     internal async Task<SignatureStorageRecordStatus> RecordStorageAsync(VerificationActor actor, PreparedSignatureUpload attempt,
         SignatureStorageObservation observation, LegacySchool school, string supplied, CancellationToken token)
     {

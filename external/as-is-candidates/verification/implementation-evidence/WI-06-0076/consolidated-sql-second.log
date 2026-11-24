@@ -1,0 +1,27 @@
+Test run for /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/bin/Debug/net10.0/IP.Verification.Sql.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:14.82]     IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.History_rejects_a_corrupt_blob_and_a_corrupt_manifest_without_serving_bytes [FAIL]
+  Failed IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.History_rejects_a_corrupt_blob_and_a_corrupt_manifest_without_serving_bytes [1 s]
+  Error Message:
+   Microsoft.Data.SqlClient.SqlException : The UPDATE permission was denied on the object 'QA_OPENDATA_STAT_AUDIT_SIGNATURE_ATTEMPT', database 'VerificationLegacyConsolidated', schema 'dbo'.
+  Stack Trace:
+     at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at Microsoft.Data.SqlClient.SqlCommand.CompleteAsyncExecuteReader(Boolean isInternal, Boolean forDescribeParameterEncryption)
+   at Microsoft.Data.SqlClient.SqlCommand.InternalEndExecuteNonQuery(IAsyncResult asyncResult, Boolean isInternal, String endMethod)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryInternal(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.EndExecuteNonQueryAsync(IAsyncResult asyncResult)
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<InternalExecuteNonQueryAsync>b__193_1(IAsyncResult asyncResult)
+   at System.Threading.Tasks.TaskFactory`1.FromAsyncCoreLogic(IAsyncResult iar, Func`2 endFunction, Action`1 endAction, Task`1 promise, Boolean requiresSynchronization)
+--- End of stack trace from previous location ---
+   at IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Upload.Execute(String sql) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.SignatureSubmission.cs:line 507
+   at IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.Upload.Execute(String sql) in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.SignatureSubmission.cs:line 507
+   at IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.History_rejects_a_corrupt_blob_and_a_corrupt_manifest_without_serving_bytes() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.SignatureSubmission.cs:line 208
+   at IP.Verification.Sql.Tests.LegacyConsolidatedHttpTests.History_rejects_a_corrupt_blob_and_a_corrupt_manifest_without_serving_bytes() in /home/cys/core/projects/udb/src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.SignatureSubmission.cs:line 217
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     1, Passed:   110, Skipped:     0, Total:   111, Duration: 19 s - IP.Verification.Sql.Tests.dll (net10.0)
+Committed fixtures for this run cleaned; unrelated data untouched.

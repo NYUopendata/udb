@@ -154,6 +154,136 @@ public sealed partial class LegacyConsolidatedHttpTests
             => throw new IOException("Synthetic signature content store outage.");
     }
 
+    // Signature history on the legacy tables: SIGNATURE_LOG + attempt manifest + SYS_B_FILE members and tombstones.
+    // The checkpoint keeps its upper bound: a submission committed while paging is not mixed into the walk.
+    [Fact]
+    public async Task History_pages_oldest_first_on_a_stable_checkpoint_and_marks_only_the_current_group()
+    {
+        var f = new CheckWriteFixture("HISTPAGE"); await using var u = new Upload(f); var etag = await u.SummaryEtag();
+        var (_, first) = await u.Post(etag, Guid.NewGuid()); var (_, second) = await u.Post(etag, Guid.NewGuid());
+        var (_, third) = await u.Post(etag, Guid.NewGuid());
+        var (status, page1) = await u.Get(f.SchoolName + "/signatureSubmissions?pageSize=1");
+        await u.Post(etag, Guid.NewGuid());
+        var (status2, page2) = await u.Get(f.SchoolName + "/signatureSubmissions?pageSize=1&pageToken="
+            + Uri.EscapeDataString(page1.GetProperty("nextPageToken").GetString()!));
+        var (status3, page3) = await u.Get(f.SchoolName + "/signatureSubmissions?pageSize=1&pageToken="
+            + Uri.EscapeDataString(page2.GetProperty("nextPageToken").GetString()!));
+        var (_, all) = await u.Get(f.SchoolName + "/signatureSubmissions?pageSize=10");
+        var walked = new[] { page1, page2, page3 }.Select(x => x.GetProperty("signatureSubmissions")[0]).ToArray();
+        Assert.Equal((HttpStatusCode.OK, HttpStatusCode.OK, HttpStatusCode.OK), (status, status2, status3));
+        Assert.Equal(new[] { first, second, third }.Select(x => x.GetProperty("name").GetString()),
+            walked.Select(x => x.GetProperty("name").GetString()));
+        Assert.Equal(new[] { false, false, false }, walked.Select(x => x.GetProperty("isCurrentPointer").GetBoolean()));
+        Assert.Equal(etag, walked[2].GetProperty("summaryEtag").GetString());
+        Assert.Equal("", page3.GetProperty("nextPageToken").GetString());
+        Assert.Equal(4, all.GetProperty("signatureSubmissions").GetArrayLength());
+        Assert.True(all.GetProperty("signatureSubmissions")[3].GetProperty("isCurrentPointer").GetBoolean());
+    }
+
+    // Prototype parity: deleted content is never served even while its clean-up is still pending.
+    [Fact]
+    public async Task History_never_serves_deleted_content_while_clean_up_is_pending()
+    {
+        var f = new CheckWriteFixture("HISTPENDING"); await using var u = new Upload(f, failDelete: true);
+        var (_, group) = await u.Post(await u.SummaryEtag(), Guid.NewGuid());
+        var (deleted, _) = await u.Delete(group, 0, Guid.NewGuid());
+        var (status, list) = await u.Get(f.SchoolName + "/signatureSubmissions?pageSize=10");
+        var gone = await u.Download(group, 0); var kept = await u.Download(group, 1); var blob = u.BlobExists(group, 0);
+        var listed = list.GetProperty("signatureSubmissions")[0].GetProperty("files")[0];
+        Assert.Equal((HttpStatusCode.Accepted, HttpStatusCode.OK), (deleted, status));
+        Assert.True(blob);
+        Assert.True(listed.GetProperty("deleted").GetBoolean());
+        Assert.Equal(group.GetProperty("files")[0].GetProperty("sha256").GetString(), listed.GetProperty("sha256").GetString());
+        Assert.Equal((HttpStatusCode.NotFound, HttpStatusCode.OK), (gone.Status, kept.Status));
+    }
+
+    // The attempt manifest itself cannot be altered from the product account (append-only grants, see the upload
+    // journal tests), so only stored content corruption is reachable here.
+    [Fact]
+    public async Task History_rejects_a_corrupt_blob_without_serving_bytes()
+    {
+        var f = new CheckWriteFixture("HISTCORRUPT"); await using var u = new Upload(f); var (_, group) = await u.Post(await u.SummaryEtag(), Guid.NewGuid());
+        await System.IO.File.WriteAllBytesAsync(Path.Combine(u.Root.FullName,
+            group.GetProperty("files")[0].GetProperty("attachmentId").GetString() + ".blob"), [9, 9]);
+        var (blob, blobJson) = await u.Get(group.GetProperty("name").GetString()! + "/attachments/"
+            + group.GetProperty("files")[0].GetProperty("attachmentId").GetString());
+        var (other, _) = await u.Download(group, 1);
+        Assert.Equal(HttpStatusCode.InternalServerError, blob);
+        Assert.Equal("SIGNATURE_FILES_INVALID", Reason(blobJson));
+        Assert.Equal(HttpStatusCode.OK, other);
+    }
+
+    // A deletion can commit while bytes are being read; the reader rechecks and discards them.
+    [Fact]
+    public async Task History_discards_bytes_when_a_deletion_commits_during_the_file_read()
+    {
+        var f = new CheckWriteFixture("HISTRACE"); await using var u = new Upload(f, failDelete: true);
+        var (_, group) = await u.Post(await u.SummaryEtag(), Guid.NewGuid());
+        var gate = new ReadGate(new LocalSignatureFileStore(u.Root.FullName));
+        var name = group.GetProperty("name").GetString()!.Split("/signatureSubmissions/");
+        var reading = new LegacyConsolidatedSignatureSubmissionHistoryRepository(f.Database, gate, TimeSpan.FromSeconds(10))
+            .ReadAttachmentAsync(name[0], Guid.ParseExact(name[1], "N"),
+                Guid.ParseExact(group.GetProperty("files")[0].GetProperty("attachmentId").GetString()!, "N"));
+        HttpStatusCode deleted;
+        try { await gate.Entered.Task.WaitAsync(TimeSpan.FromSeconds(10)); (deleted, _) = await u.Delete(group, 0, Guid.NewGuid()); }
+        finally { gate.Release.TrySetResult(); }
+        var result = await reading;
+        Assert.Equal(HttpStatusCode.Accepted, deleted);
+        Assert.Equal(Application.Persistence.SignatureAttachmentContentStatus.Deleted, result.Status);
+        Assert.Null(result.Content);
+    }
+
+    private sealed class ReadGate(Application.Persistence.ISignatureFileStore inner) : Application.Persistence.ISignatureFileStore
+    {
+        public TaskCompletionSource Entered { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        public TaskCompletionSource Release { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        public Task<Application.Persistence.StoredSignatureFile> SaveAsync(Guid id, ReadOnlyMemory<byte> bytes, CancellationToken ct)
+            => inner.SaveAsync(id, bytes, ct);
+        public async Task<byte[]?> ReadAsync(Application.Persistence.StoredSignatureFile expected, CancellationToken ct)
+        { Entered.TrySetResult(); await Release.Task.WaitAsync(ct); return await inner.ReadAsync(expected, ct); }
+    }
+
+    [Fact]
+    public async Task History_reports_a_deleted_file_and_serves_only_the_remaining_content()
+    {
+        var f = new CheckWriteFixture("HISTDELETED"); await using var u = new Upload(f); var (_, group) = await u.Post(await u.SummaryEtag(), Guid.NewGuid());
+        await u.Delete(group, 0, Guid.NewGuid());
+        var (status, detail) = await u.Get(group.GetProperty("name").GetString()!);
+        var gone = await u.Download(group, 0); var kept = await u.Download(group, 1);
+        Assert.Equal(HttpStatusCode.OK, status);
+        Assert.False(detail.GetProperty("isCurrentPointer").GetBoolean());
+        Assert.Equal((true, false), (detail.GetProperty("files")[0].GetProperty("deleted").GetBoolean(),
+            detail.GetProperty("files")[1].GetProperty("deleted").GetBoolean()));
+        Assert.Equal(HttpStatusCode.NotFound, gone.Status);
+        Assert.Equal((HttpStatusCode.OK, "%PDF-1.4 second"), (kept.Status, System.Text.Encoding.UTF8.GetString(kept.Content)));
+    }
+
+    [Fact]
+    public async Task History_fails_closed_when_a_file_row_disagrees_with_the_manifest()
+    {
+        var f = new CheckWriteFixture("HISTTAMPER"); await using var u = new Upload(f); var (_, group) = await u.Post(await u.SummaryEtag(), Guid.NewGuid());
+        await u.Execute("""
+            UPDATE TOP (1) x SET CONTENT_SHA256=0x00 FROM dbo.SYS_B_FILE x
+            JOIN dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE s ON s.CURRENT_SUBMISSION_KEY=x.SIGNATURE_SUBMISSION_KEY
+            WHERE s.PERIOD_KEY=@period AND s.UNIVERSITY_KEY=@school
+            """);
+        var (status, json) = await u.Get(group.GetProperty("name").GetString()!);
+        var (download, _) = await u.Download(group, 1);
+        Assert.Equal(HttpStatusCode.ServiceUnavailable, status);
+        Assert.Equal("SIGNATURE_DATA_UNAVAILABLE", Reason(json));
+        Assert.Equal(HttpStatusCode.ServiceUnavailable, download);
+    }
+
+    [Fact]
+    public async Task Current_period_have_file_without_a_managed_submission_is_an_anomaly()
+    {
+        var f = new CheckWriteFixture("HISTUNMANAGED"); await using var u = new Upload(f);
+        await u.Execute("UPDATE dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE SET HAVE_FILE=N'Y' WHERE PERIOD_KEY=@period AND UNIVERSITY_KEY=@school AND SECTION=N'First'");
+        var (status, json) = await u.Get(f.SchoolName + "/signatureSubmissions");
+        Assert.Equal(HttpStatusCode.ServiceUnavailable, status);
+        Assert.Equal("SIGNATURE_DATA_UNAVAILABLE", Reason(json));
+    }
+
     // Single attachment deletion (ruling: content removed, summary and deletion record kept, signature invalid at once).
     [Fact]
     public async Task Deleting_one_file_removes_content_keeps_tombstone_and_leaves_group_incomplete()
@@ -343,8 +473,35 @@ public sealed partial class LegacyConsolidatedHttpTests
             => config.AddInMemoryCollection(new Dictionary<string, string?>
             {
                 ["VerificationSignatures:Mode"] = "IsolatedLocal", ["VerificationSignatures:RootPath"] = root.FullName,
-                ["VerificationSignatures:DependencyTimeoutSeconds"] = "10"
+                ["VerificationSignatures:DependencyTimeoutSeconds"] = "10",
+                ["VerificationLists:Mode"] = "Enabled", ["VerificationLists:DefaultPageSize"] = "1",
+                ["VerificationLists:MaximumPageSize"] = "10", ["VerificationLists:TokenLifetimeSeconds"] = "300",
+                ["VerificationLists:TokenKeyBase64"] = Convert.ToBase64String(new byte[32])
             });
+
+        public async Task<(HttpStatusCode Status, JsonElement Json)> Get(string path)
+        {
+            using var response = await client.GetAsync("/v1/" + path);
+            using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+            return (response.StatusCode, json.RootElement.Clone());
+        }
+
+        public async Task<(HttpStatusCode Status, byte[] Content)> Download(JsonElement submission, int file)
+        {
+            var name = submission.GetProperty("name").GetString()!;
+            var attachment = submission.GetProperty("files")[file].GetProperty("attachmentId").GetString();
+            using var response = await client.GetAsync("/v1/" + name + "/attachments/" + attachment);
+            return (response.StatusCode, await response.Content.ReadAsByteArrayAsync());
+        }
+
+        public async Task Execute(string sql)
+        {
+            await using var c = await f.Database.OpenAsync();
+            using var command = new SqlCommand(sql, c);
+            command.Parameters.Add("@period", SqlDbType.NVarChar, 12).Value = f.Period;
+            command.Parameters.Add("@school", SqlDbType.NVarChar, 50).Value = f.School;
+            await command.ExecuteNonQueryAsync();
+        }
 
         public async Task<string> SummaryEtag()
         {

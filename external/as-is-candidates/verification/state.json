@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 220,
+  "state_revision": 221,
   "path_base": "repository-root",
-  "updated_at": "2026-11-24T02:32:06.320998+00:00",
+  "updated_at": "2026-11-24T02:47:49.825358+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1229,7 +1229,7 @@
     "next_action": {
       "kind": "CONTINUE_INFRASTRUCTURE_CSR_AND_WI06_WIRING",
       "target": "WI-06",
-      "description": "開WI-06-0076：回填WI-06-0075 SHA；核章歷史清單/單筆/附件讀取搬到舊表（SIGNATURE_LOG+attempt manifest+SYS_B_FILE/FILE_LOG），接上SignatureHistoryRuntime；完成後同輪刪原型上傳/提交/總表/刪檔/歷史元件與SignatureFixture相依測試（先保存原碼）。"
+      "description": "開WI-06-0077：回填WI-06-0076 SHA；解鎖（授權建立/讀取、解鎖後重新核章）搬到舊表，同輪刪原型解鎖與其SignatureFixture相依測試（先保存原碼）；之後依序適用性/名單、來源變更、批次、提醒、階段/清單/進度，最後刪原型簽章上傳/提交/總表/刪檔/manifest/native verifier與verification schema。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2435,7 +2435,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0072/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0073/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0074/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0075/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0075/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/README.md"
         ],
         "review_refs": []
       },
@@ -2529,7 +2530,8 @@
         "WI-06-0072",
         "WI-06-0073",
         "WI-06-0074",
-        "WI-06-0075"
+        "WI-06-0075",
+        "WI-06-0076"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -57246,7 +57248,8 @@
           "src/verification/tools/consolidated_school_check_fixtures.py",
           "src/verification/tools/result_response_rehearsal.py"
         ],
-        "resolved_commit": null
+        "resolved_commit": "802d5ce3a7501646e8bd7dd047fef4d67b620e97",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -57384,9 +57387,253 @@
           "正式資料或IdentityServer接合"
         ]
       }
+    },
+    {
+      "round_id": "WI-06-0076",
+      "kind": "LEGACY_SIGNATURE_HISTORY_READ",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-24T02:47:49.825358+00:00",
+      "finished_at": "2026-11-24T02:47:49.825358+00:00",
+      "start_head": "802d5ce3a7501646e8bd7dd047fef4d67b620e97",
+      "work_outcome": "COMPLETED",
+      "summary": "核章歷史清單/單筆/附件下載搬到舊表路徑：由SIGNATURE_LOG提交列、attempt manifest、SYS_B_FILE成員與FILE_LOG墓碑組成，游標固定上限，不一致一律fail closed；刪檔或缺檔的組不再是目前組；移植原型6例情境後刪除原型歷史repository與其2個測試檔（原碼與SHA-256已保存）",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0059"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/aggregate-design/responsibility-map.md"
+        ],
+        "allowed_actions": [
+          "已確認一期聚合的領域搬移與既有入口接線"
+        ],
+        "blocked_actions": [
+          "正式資料寫入",
+          "完整生命週期或全專案analyzer通過宣稱"
+        ]
+      },
+      "verification": [
+        {
+          "scope": "LegacyConsolidated SQL/HTTP 111例（新增7例歷史）",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/consolidated-sql-third.log"
+        },
+        {
+          "scope": "Infrastructure CSR",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/infra-analyzers.log"
+        },
+        {
+          "scope": "觸及測試檔CTR",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/sql-test-analyzers.log"
+        },
+        {
+          "scope": "Verification.slnx build and API tests",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/unit-tests.log"
+        },
+        {
+          "scope": "原型直接SQL測試642例（刪除6例歷史）",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/prototype-sql.log"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/consolidated-sql-first.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/consolidated-sql-second.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/consolidated-sql-third.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/infra-analyzers.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/prototype-sql-runner.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/prototype-sql.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/removed-sources/PreUploadCheckCommandTests.SignatureHistory.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/removed-sources/PreUploadCheckCommandTests.SignatureHistoryList.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/removed-sources/SHA256SUMS",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/removed-sources/SqlSignatureSubmissionHistoryRepository.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/sql-test-analyzers.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/unit-tests.log",
+        "src/verification/contracts/legacy-consolidated-runtime.md",
+        "src/verification/src/IP.Verification.Api/SignatureUploadRegistration.cs",
+        "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedSignatureSubmissionHistoryRepository.cs",
+        "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedSignatureSubmissionRepository.cs",
+        "src/verification/src/IP.Verification.Infrastructure/LegacySignatureSummaryDigest.cs",
+        "src/verification/src/IP.Verification.Infrastructure/LegacySignatureUploadManifestStore.cs",
+        "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionHistoryRepository.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.SchoolCheckWrite.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.SignatureSubmission.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureHistory.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureHistoryList.cs",
+        "src/verification/tools/consolidated_school_check_fixtures.py"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0076",
+        "expected_parent": "802d5ce3a7501646e8bd7dd047fef4d67b620e97",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/consolidated-sql-first.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/consolidated-sql-second.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/consolidated-sql-third.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/infra-analyzers.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/prototype-sql-runner.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/prototype-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/removed-sources/PreUploadCheckCommandTests.SignatureHistory.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/removed-sources/PreUploadCheckCommandTests.SignatureHistoryList.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/removed-sources/SHA256SUMS",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/removed-sources/SqlSignatureSubmissionHistoryRepository.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/sql-test-analyzers.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/unit-tests.log",
+          "external/as-is-candidates/verification/state.json",
+          "src/verification/contracts/legacy-consolidated-runtime.md",
+          "src/verification/src/IP.Verification.Api/SignatureUploadRegistration.cs",
+          "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedSignatureSubmissionHistoryRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedSignatureSubmissionRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/LegacySignatureSummaryDigest.cs",
+          "src/verification/src/IP.Verification.Infrastructure/LegacySignatureUploadManifestStore.cs",
+          "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionHistoryRepository.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.SchoolCheckWrite.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.SignatureSubmission.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureHistory.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureHistoryList.cs",
+          "src/verification/tools/consolidated_school_check_fixtures.py"
+        ],
+        "resolved_commit": null
+      },
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/README.md",
+          "sha256": "86ad2f801608cee26a7b553713d9dc207092c1fddeb7f9a65481e3a2c5b3925a"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/consolidated-sql-first.log",
+          "sha256": "e0d4342d406de883f67692de29792582049372c3076c56888591da2dd135874d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/consolidated-sql-second.log",
+          "sha256": "018fa1dd21517eefa051c015f1f74939ef1bbf37b7d12e089d687fc998902947"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/consolidated-sql-third.log",
+          "sha256": "0e983af1cf203edd359b25f231b522d9dc54f723ba3ac79f1ccb19cb7cad6b60"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/infra-analyzers.log",
+          "sha256": "3bfed1827b1d5ae0aa78b9dfacdb77d82488d293bab681ac876f905ac506c175"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/prototype-sql-runner.py",
+          "sha256": "7ec267daa0ead75a23aa515c59db8eea03813fa50742de0397002c9136790d57"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/prototype-sql.log",
+          "sha256": "06a4df586e1990daf0293594ac56799a09af011e73733910ce10cab7fe332402"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/removed-sources/PreUploadCheckCommandTests.SignatureHistory.cs.txt",
+          "sha256": "8eb9fb129980896286a11912e298649676c6c3e9fe5c13b9f2f25684df996bec"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/removed-sources/PreUploadCheckCommandTests.SignatureHistoryList.cs.txt",
+          "sha256": "b004fc72eababd046cc8a8c96cacfd2b95bb38ed946c67920961876af7088df8"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/removed-sources/SHA256SUMS",
+          "sha256": "52e0234241923dbc842f9aa6001fa5ba7c337111eb933ebf7ebc22dc99f3461b"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/removed-sources/SqlSignatureSubmissionHistoryRepository.cs.txt",
+          "sha256": "0f30cddcb992add4cb3ac54ad5aa1241ebf0ee17debf7ecbb7254f119343963d"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/sql-test-analyzers.log",
+          "sha256": "f500be9731c65cbd0a607e4761649b68b2da7a39e6fdb52729f6b4062b2bc32f"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/unit-tests.log",
+          "sha256": "b55b1caf708fdd54929ee912d676e9352a64b43fb82af7b04c28e5d248a93e5c"
+        },
+        {
+          "path": "src/verification/contracts/legacy-consolidated-runtime.md",
+          "sha256": "9384d2b94b0be659ecd80c0a917ba42cde2e48868f667fccd02e9e9dbdaf21a4"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Api/SignatureUploadRegistration.cs",
+          "sha256": "50b802a9298cd2aecde574823ddd8da1ec850d7ce005af350f88af5c58408916"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedSignatureSubmissionHistoryRepository.cs",
+          "sha256": "981fcf542b900f5a3a378159a8da0dfa806eb76768b2bbcbbbd3a0130804230a"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedSignatureSubmissionRepository.cs",
+          "sha256": "75046d99a954bc7575f6280421cdc684bec29c061c30322d7be2e906871576a2"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/LegacySignatureSummaryDigest.cs",
+          "sha256": "c275dc9135f866cd8278f815d506eb8aa4e4927866a45131ef973b328358bca9"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/LegacySignatureUploadManifestStore.cs",
+          "sha256": "dcd7ddf4c5fa517dc801ef5f3f5b41d0654b5ce9cbf43d0d69a61724642bcf3a"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/SqlSignatureSubmissionHistoryRepository.cs",
+          "deleted": true
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.SchoolCheckWrite.cs",
+          "sha256": "ba2db23722e7f9ea70bfbcd257b28aaafffd3d7d1b4c21f67ff84bce6c6bb96c"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedHttpTests.SignatureSubmission.cs",
+          "sha256": "fc133ced36ac804591142833a2b0e246e9d4a5815e6927f66ec3f2c39914c906"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureHistory.cs",
+          "deleted": true
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureHistoryList.cs",
+          "deleted": true
+        },
+        {
+          "path": "src/verification/tools/consolidated_school_check_fixtures.py",
+          "sha256": "8deb60ca4e22256eed4df3a7fbfe0f50c377209c57e2bfdcfa6d3bc2bb759e9f"
+        }
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "previous_round_reconciliation": {
+        "round_id": "WI-06-0075",
+        "commit": "802d5ce3a7501646e8bd7dd047fef4d67b620e97",
+        "status": "VERIFIED",
+        "basis": "唯一trailer提交802d5ce3a，父提交12c148ab3符合expected_parent；變更路徑與allowed_paths一致"
+      },
+      "remaining_work": [
+        "原型簽章上傳/提交/總表/刪檔/manifest/native verifier仍被原型解鎖、適用性、來源變更、重新核章、批次使用；隨各功能搬移逐步刪除",
+        "舊表總表尚未移植的原型情境：原子更新等候、等候後重新驗權、逾時連線池、已知不存在vs未知分派、已知空集合與關閉、名稱與防護、鎖定持有、撤回後重新完成（原碼於test-problem-sources/WI-06-0070）",
+        "核章失效（已核章學校修改檢核）、核章上傳/提交/刪檔、適用表冊與名冊、解鎖、批次、資料來源補正、催辦依序搬到舊表並同輪刪原型；最後刪除verification schema、SchemaMigrator、原型庫與空庫機制",
+        "其他舊表增強功能（FORM稽核/設定/建立回執/更新、school-scope、v1候選）補先封存再降級與帶資料演練",
+        "方向B：正式部署連線由環境變數/容器注入，隔離模式維持寫死防護（另排一輪）",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "SQL測試CTR：觸及檔案時保存原碼後按業務目的拆分"
+      ],
+      "next_action": "開WI-06-0077：回填WI-06-0076 SHA；解鎖（授權建立/讀取、解鎖後重新核章）搬到舊表，同輪刪原型解鎖與其SignatureFixture相依測試（先保存原碼）；之後依序適用性/名單、來源變更、批次、提醒、階段/清單/進度，最後刪原型簽章上傳/提交/總表/刪檔/manifest/native verifier與verification schema。",
+      "commit_gate": {
+        "decision": "沿用WI-06-0061：使用者要求每完成一組、驗證通過即提交，不整輪累積",
+        "applied_gate": "建置PASS、相關隔離SQL與Verification.slnx測試PASS、本輪修改檔CSR診斷清零且無新增；WI-18-0022 analyzer opt-in",
+        "not_claimed": [
+          "完整SQL測試CTR通過",
+          "WI-06驗收",
+          "正式資料或IdentityServer接合"
+        ]
+      }
     }
   ],
-  "last_verified_commit": "12c148ab3b811c6664fe46763ffb24b96c6bc0ec",
+  "last_verified_commit": "802d5ce3a7501646e8bd7dd047fef4d67b620e97",
   "completion": {
     "goal_complete": false,
     "all_work_items_accepted": false,

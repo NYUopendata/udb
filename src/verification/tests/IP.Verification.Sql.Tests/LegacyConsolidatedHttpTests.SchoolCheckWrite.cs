@@ -325,7 +325,8 @@ public sealed partial class LegacyConsolidatedHttpTests
                  new(BusinessRole.School, VerificationOperation.ReadReportCheck, Name, true),
                  new(BusinessRole.School, VerificationOperation.DownloadSignatureSummary, SchoolName, true),
                  new(BusinessRole.School, VerificationOperation.UploadSignature, SchoolName, true),
-                 new(BusinessRole.School, VerificationOperation.DeleteSignatureAttachment, SchoolName, true)]));
+                 new(BusinessRole.School, VerificationOperation.DeleteSignatureAttachment, SchoolName, true),
+                 new(BusinessRole.School, VerificationOperation.ReadSignatureAttachment, SchoolName, true)]));
         private string Encode(string value) => new LegacyResourceIdentifier().Encode(value);
     }
 }

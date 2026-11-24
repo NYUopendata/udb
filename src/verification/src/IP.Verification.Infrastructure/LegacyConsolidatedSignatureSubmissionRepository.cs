@@ -169,7 +169,7 @@ public sealed class LegacyConsolidatedSignatureSubmissionRepository : ISignature
         {
             log.Parameters.Add("@submission", SqlDbType.UniqueIdentifier).Value = id;
             log.Parameters.Add("@revision", SqlDbType.BigInt).Value = acceptedRevision;
-            log.Parameters.Add("@summary", SqlDbType.Binary, 32).Value = SummaryDigest(attempt.SummaryEtag);
+            log.Parameters.Add("@summary", SqlDbType.Binary, 32).Value = new LegacySignatureSummaryDigest().Of(attempt.SummaryEtag);
             log.Parameters.Add("@count", SqlDbType.Int).Value = attempt.Files.Count;
             log.Parameters.Add("@now", SqlDbType.DateTime2).Value = now.UtcDateTime;
             log.Parameters.Add("@issuer", SqlDbType.NVarChar, 512).Value = actor.Issuer;
@@ -266,7 +266,7 @@ public sealed class LegacyConsolidatedSignatureSubmissionRepository : ISignature
         var actor = new VerificationActor(r.GetString(6), r.GetGuid(7), r.GetString(8));
         var created = new DateTimeOffset(DateTime.SpecifyKind(r.GetDateTime(9), DateTimeKind.Utc));
         if (r.GetString(0) != school.Period || r.GetString(1) != school.School || r.GetGuid(2) == Guid.Empty
-            || r.GetInt64(3) != a.RequirementRevision || !CryptographicOperations.FixedTimeEquals((byte[])r[4], SummaryDigest(a.SummaryEtag))
+            || r.GetInt64(3) != a.RequirementRevision || !CryptographicOperations.FixedTimeEquals((byte[])r[4], new LegacySignatureSummaryDigest().Of(a.SummaryEtag))
             || r.GetInt32(5) != a.Files.Count || actor.Issuer != a.Actor.Issuer || actor.Subject != a.Actor.Subject
             || string.IsNullOrWhiteSpace(actor.LegacyUserKey) || created < a.CreatedAt)
             throw new InvalidOperationException("Legacy signature receipt integrity failure.");
@@ -327,15 +327,6 @@ public sealed class LegacyConsolidatedSignatureSubmissionRepository : ISignature
         SignatureDecision.FilesIncomplete => SignatureSubmissionCommitStatus.FilesUnavailable,
         _ => SignatureSubmissionCommitStatus.DataUnavailable
     };
-
-    // "summary-v1.<SHA-256 hex>" as produced by VerificationSummaryReadService; anything else is not a summary version.
-    private byte[] SummaryDigest(string etag)
-    {
-        const string prefix = "\"summary-v1.";
-        if (!etag.StartsWith(prefix, StringComparison.Ordinal) || !etag.EndsWith('"') || etag.Length != prefix.Length + 65)
-            throw new InvalidOperationException("Unsupported summary version.");
-        return Convert.FromHexString(etag[prefix.Length..^1]);
-    }
 
     private string ETag(byte[] value) => "\"" + Convert.ToBase64String(value) + "\"";
 
