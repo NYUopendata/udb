@@ -1,0 +1,291 @@
+{
+  "schema": "ipweb.school.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "school-tuition-fees-exemption-hedb-schooldb",
+      "fileNamePattern": "^11[0-9]【校庫】校務類.*\\.xls$",
+      "sheetName": "校9(上下)",
+      "target": {
+        "titleZh": "校12學雜費減免-hedb",
+        "legacyForm": "FrmTuitionAndMiscellaneousFeesExemption.cs",
+        "table": "MOE_TUITION_AND_MISCELLANEOUS_FEES_EXEMPTION",
+        "dataSource": "HEDB"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校12-hedb"
+      },
+      "sourceHeaders": [
+        [
+          "校12.學雜費減免人數-以「校」統計",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "學年度",
+          "學期",
+          "學校統計處代碼",
+          "學校名稱",
+          "性別",
+          "軍公教遺族",
+          "軍公教遺族",
+          "軍公教遺族",
+          "軍公教遺族",
+          "現役軍人子女",
+          "現役軍人子女",
+          "身心障礙學生",
+          "身心障礙學生",
+          "身心障礙學生",
+          "身心障礙學生",
+          "身心障礙學生",
+          "身心障礙學生",
+          "身心障礙人士子女",
+          "身心障礙人士子女",
+          "身心障礙人士子女",
+          "身心障礙人士子女",
+          "身心障礙人士子女",
+          "身心障礙人士子女",
+          "低收入戶學生",
+          "低收入戶學生",
+          "中低收入戶學生",
+          "中低收入戶學生",
+          "原住民籍學生",
+          "原住民籍學生",
+          "特殊境遇家庭之子女",
+          "特殊境遇家庭之子女",
+          "總計",
+          "總計"
+        ],
+        [
+          "學年度",
+          "學期",
+          "學校統計處代碼",
+          "學校名稱",
+          "性別",
+          "恤內",
+          "恤內",
+          "恤滿",
+          "恤滿",
+          "現役軍人子女",
+          "現役軍人子女",
+          "重度",
+          "重度",
+          "中度",
+          "中度",
+          "輕度",
+          "輕度",
+          "重度",
+          "重度",
+          "中度",
+          "中度",
+          "輕度",
+          "輕度",
+          "低收入戶學生",
+          "低收入戶學生",
+          "中低收入戶學生",
+          "中低收入戶學生",
+          "原住民籍學生",
+          "原住民籍學生",
+          "特殊境遇家庭之子女",
+          "特殊境遇家庭之子女",
+          "總計",
+          "總計"
+        ],
+        [
+          "學年度",
+          "學期",
+          "學校統計處代碼",
+          "學校名稱",
+          "性別",
+          "人次",
+          "金額",
+          "人次",
+          "金額",
+          "人次",
+          "金額",
+          "人次",
+          "金額",
+          "人次",
+          "金額",
+          "人次",
+          "金額",
+          "人次",
+          "金額",
+          "人次",
+          "金額",
+          "人次",
+          "金額",
+          "人次",
+          "金額",
+          "人次",
+          "金額",
+          "人次",
+          "金額",
+          "人次",
+          "金額",
+          "人次",
+          "金額"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學期",
+        "學校代碼",
+        "名稱",
+        "性別",
+        "身心障礙學生重度人次",
+        "身心障礙學生中度人次",
+        "身心障礙學生輕度人次",
+        "身心障礙人士子女重度人次",
+        "身心障礙人士子女中度人次",
+        "身心障礙人士子女輕度人次",
+        "低收入戶學生人次",
+        "中低收入戶學生人次",
+        "原住民籍學生人次",
+        "特殊境遇家庭之子女人次",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學期"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "名稱"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "性別"
+          },
+          {
+            "sourceColumn": 12,
+            "targetHeader": "身心障礙學生重度人次"
+          },
+          {
+            "sourceColumn": 14,
+            "targetHeader": "身心障礙學生中度人次"
+          },
+          {
+            "sourceColumn": 16,
+            "targetHeader": "身心障礙學生輕度人次"
+          },
+          {
+            "sourceColumn": 18,
+            "targetHeader": "身心障礙人士子女重度人次"
+          },
+          {
+            "sourceColumn": 20,
+            "targetHeader": "身心障礙人士子女中度人次"
+          },
+          {
+            "sourceColumn": 22,
+            "targetHeader": "身心障礙人士子女輕度人次"
+          },
+          {
+            "sourceColumn": 24,
+            "targetHeader": "低收入戶學生人次"
+          },
+          {
+            "sourceColumn": 26,
+            "targetHeader": "中低收入戶學生人次"
+          },
+          {
+            "sourceColumn": 28,
+            "targetHeader": "原住民籍學生人次"
+          },
+          {
+            "sourceColumn": 30,
+            "targetHeader": "特殊境遇家庭之子女人次"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "164": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "General"
+          }
+        },
+        "headerRows": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "headerMergedRanges": [
+          "A2:A4",
+          "AB2:AC3",
+          "AD2:AE3",
+          "AF2:AG3",
+          "B2:B4",
+          "C2:C4",
+          "D2:D4",
+          "E2:E4",
+          "F2:I2",
+          "F3:G3",
+          "H3:I3",
+          "J2:K3",
+          "L2:Q2",
+          "L3:M3",
+          "N3:O3",
+          "P3:Q3",
+          "R2:W2",
+          "R3:S3",
+          "T3:U3",
+          "V3:W3",
+          "X2:Y3",
+          "Z2:AA3"
+        ]
+      }
+    }
+  ]
+}

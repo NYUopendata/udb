@@ -1,0 +1,126 @@
+{
+  "schema": "ipweb.school.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "school-sird-assistances-technical-a-113-1",
+      "fileNamePattern": "^校務類\\(剔30\\+\\)2\\.xlsx$",
+      "sheetName": "校10_大專校院弱勢學生助學金",
+      "target": {
+        "titleZh": "校10弱勢助學-technical-a",
+        "legacyForm": "FrmSirdAssistancesForStudent.cs",
+        "table": "SIRD_ASSISTANCES_FOR_STUDENT",
+        "dataSource": "TVEDB"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校10-technical-a"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "設立別",
+          "學校類別",
+          "學校代碼(統計處)",
+          "學校名稱",
+          "助學措施類別",
+          "補助人數-小計",
+          "補助人數-男",
+          "補助人數-女",
+          "教育部補助經費-小計",
+          "教育部補助經費-男",
+          "教育部補助經費-女"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學期",
+        "學校代碼",
+        "學校名稱",
+        "助學措施類別",
+        "補助人數(次)男",
+        "補助人數(次)女",
+        "教育部補助經費(A)男",
+        "教育部補助經費(A)女",
+        "學校自籌經費(B)男",
+        "學校自籌經費(B)女",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "助學措施類別"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "補助人數(次)男"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "補助人數(次)女"
+          },
+          {
+            "sourceColumn": 11,
+            "targetHeader": "教育部補助經費(A)男"
+          },
+          {
+            "sourceColumn": 12,
+            "targetHeader": "教育部補助經費(A)女"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "headerRows": [
+          1
+        ],
+        "headerMergedRanges": [],
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "General"
+          },
+          "49": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "@"
+          },
+          "3": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "#,##0"
+          }
+        },
+        "constantColumns": [
+          {
+            "targetHeader": "學期",
+            "value": "1",
+            "reason": "profile-metadata"
+          }
+        ],
+        "absentColumns": [
+          "學校自籌經費(B)男",
+          "學校自籌經費(B)女"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "ipweb.student.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "student-moe-part-time-student-assistant-implementation-long-v1-parenthesized-sheet",
+      "fileNamePattern": "^115【校庫】學生類2\\.xlsx$",
+      "sheetName": "(X)校21",
+      "exclusiveGroup": "student-moe-part-time-student-assistant-implementation-long-v1",
+      "target": {
+        "titleZh": "學18學校執行工讀及生活助學金情形-長格式",
+        "legacyForm": "FrmMoePartTimeStudentAssistantImplementation.cs",
+        "table": "MOE_PART_TIME_STUDENT_ASSISTANT_IMPLEMENTATION",
+        "dataSource": "HEDB"
+      },
+      "output": {
+        "fileNamePrefix": "學18-長格式",
+        "reportName": "學18助學執行情形-長格式"
+      },
+      "sourceHeaders": [
+        [
+          "期數",
+          "學年度",
+          "統計處學校代碼",
+          "學校名稱",
+          "助學金類別",
+          "助學方式",
+          "參與人數",
+          "每位學生月平均-領取金額",
+          "每位學生月平均-服務(工作)時數",
+          "補充說明"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學校代碼",
+        "助學金類別",
+        "助學方式",
+        "參與人數",
+        "領取金額",
+        "服務(工作)時數"
+      ],
+      "targetRequirements": {
+        "requiredNonEmptyFields": [
+          "學年度",
+          "學校代碼",
+          "助學金類別",
+          "助學方式",
+          "參與人數",
+          "領取金額",
+          "服務(工作)時數"
+        ]
+      },
+      "stopBefore": [],
+      "columnMapping": [
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  ]
+}

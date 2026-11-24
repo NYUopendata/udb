@@ -1,0 +1,163 @@
+{
+  "schema": "ipweb.school.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "school-sird-assistances-higher-non-a-113-1",
+      "fileNamePattern": "^115【校庫】校務類\\(已剔30\\+\\)2\\.xls$",
+      "sheetName": "校10-2",
+      "target": {
+        "titleZh": "校11自籌助學-higher-non-a",
+        "legacyForm": "FrmSirdAssistancesForStudent.cs",
+        "table": "SIRD_ASSISTANCES_FOR_STUDENT",
+        "dataSource": "HEDB"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校11-higher-non-a"
+      },
+      "sourceHeaders": [
+        [
+          "校11.學校以「自籌經費」提供學生之助學金額(10月)",
+          "校11.學校以「自籌經費」提供學生之助學金額(10月)",
+          "校11.學校以「自籌經費」提供學生之助學金額(10月)",
+          "校11.學校以「自籌經費」提供學生之助學金額(10月)",
+          "校11.學校以「自籌經費」提供學生之助學金額(10月)",
+          "校11.學校以「自籌經費」提供學生之助學金額(10月)",
+          "校11.學校以「自籌經費」提供學生之助學金額(10月)",
+          "校11.學校以「自籌經費」提供學生之助學金額(10月)",
+          "校11.學校以「自籌經費」提供學生之助學金額(10月)",
+          "校11.學校以「自籌經費」提供學生之助學金額(10月)",
+          "校11.學校以「自籌經費」提供學生之助學金額(10月)",
+          "校11.學校以「自籌經費」提供學生之助學金額(10月)"
+        ],
+        [
+          "學年度",
+          "學校代碼(統計處)",
+          "學校名稱",
+          "助學措施類別",
+          "補助人數(次)",
+          "補助人數(次)",
+          "教育部補助經費(A)",
+          "教育部補助經費(A)",
+          "學校自籌經費(B)",
+          "學校自籌經費(B)",
+          "經費總和(C=A+B)",
+          "經費總和(C=A+B)"
+        ],
+        [
+          "學年度",
+          "學校代碼(統計處)",
+          "學校名稱",
+          "助學措施類別",
+          "男",
+          "女",
+          "男",
+          "女",
+          "男",
+          "女",
+          "男",
+          "女"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學期",
+        "學校代碼",
+        "學校名稱",
+        "助學措施類別",
+        "補助人數(次)男",
+        "補助人數(次)女",
+        "教育部補助經費(A)男",
+        "教育部補助經費(A)女",
+        "學校自籌經費(B)男",
+        "學校自籌經費(B)女",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "助學措施類別"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "補助人數(次)男"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "補助人數(次)女"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "教育部補助經費(A)男"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "教育部補助經費(A)女"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "學校自籌經費(B)男"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "學校自籌經費(B)女"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "headerRows": [
+          1,
+          2,
+          3
+        ],
+        "headerMergedRanges": [
+          "A1:L1",
+          "A2:A3",
+          "B2:B3",
+          "C2:C3",
+          "D2:D3",
+          "E2:F2",
+          "G2:H2",
+          "I2:J2",
+          "K2:L2"
+        ],
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "164": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "General"
+          }
+        },
+        "constantColumns": [
+          {
+            "targetHeader": "學期",
+            "value": "1",
+            "reason": "profile-metadata"
+          }
+        ],
+        "absentColumns": []
+      }
+    }
+  ]
+}

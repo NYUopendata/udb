@@ -1,0 +1,146 @@
+{
+  "schema": "ipweb.student.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "student-assistant-hedb-long-v1",
+      "fileNamePattern": "^115【校庫】學生類2\\.xlsx$",
+      "sheetName": "(X)校19",
+      "target": {
+        "table": "MOE_PART_TIME_STUDENT_ASSISTANT",
+        "titleZh": "學17分項來源",
+        "dataSource": "HEDB",
+        "yearType": "學年度"
+      },
+      "output": {
+        "fileNamePrefix": "高教-學17",
+        "reportName": "學17分項來源"
+      },
+      "sourceHeaders": [
+        [
+          "學17.獎助生及勞僱型學生兼任助理人數(10月)",
+          "學17.獎助生及勞僱型學生兼任助理人數(10月)",
+          "學17.獎助生及勞僱型學生兼任助理人數(10月)",
+          "學17.獎助生及勞僱型學生兼任助理人數(10月)",
+          "學17.獎助生及勞僱型學生兼任助理人數(10月)",
+          "學17.獎助生及勞僱型學生兼任助理人數(10月)",
+          "學17.獎助生及勞僱型學生兼任助理人數(10月)"
+        ],
+        [
+          "請校庫直接產匯高教校庫表冊「校19. 獎助生及勞僱型學生兼任助理人數及經費」原始資料即可"
+        ],
+        [
+          "期數",
+          "學年度",
+          "統計處學校代碼",
+          "學校名稱",
+          "公立/私立",
+          "獎助生類型",
+          "獎助生人數",
+          "勞僱型學生兼任助理類型",
+          "勞僱型學生兼任助理",
+          "勞僱型學生兼任助理",
+          "勞僱型學生兼任助理",
+          "勞僱型學生兼任助理",
+          "勞僱型學生兼任助理",
+          "補充說明"
+        ],
+        [
+          "期數",
+          "學年度",
+          "統計處學校代碼",
+          "學校名稱",
+          "公立/私立",
+          "獎助生類型",
+          "獎助生人數",
+          "勞僱型學生兼任助理類型",
+          "人數",
+          "人數",
+          "雇主負擔經費",
+          "雇主負擔經費",
+          "雇主負擔經費",
+          "補充說明"
+        ],
+        [
+          "期數",
+          "學年度",
+          "統計處學校代碼",
+          "學校名稱",
+          "公立/私立",
+          "獎助生類型",
+          "獎助生人數",
+          "勞僱型學生兼任助理類型",
+          "非身心障礙身分學生數",
+          "具身心障礙身份學生數",
+          "勞保費(含職災)",
+          "健保費",
+          "勞退費",
+          "補充說明"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "助理類型",
+        "人數",
+        "來源列號",
+        "來源欄號"
+      ],
+      "stopBefore": [],
+      "targetRequirements": {
+        "requiredNonEmptyFields": [
+          "學年度",
+          "學校代碼",
+          "助理類型",
+          "來源列號",
+          "來源欄號"
+        ]
+      },
+      "unpivot": {
+        "mode": "declared-columns-v1",
+        "canonicalSchema": "student-assistant-components-long-v1",
+        "idColumns": [
+          {
+            "sourceColumn": 2,
+            "outputHeader": "學年度"
+          },
+          {
+            "sourceColumn": 3,
+            "outputHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 4,
+            "outputHeader": "學校名稱"
+          }
+        ],
+        "valueColumns": [
+          {
+            "sourceColumn": 7,
+            "labels": {
+              "助理類型": "AWARD"
+            }
+          },
+          {
+            "sourceColumn": 9,
+            "labels": {
+              "助理類型": "LABOR"
+            }
+          },
+          {
+            "sourceColumn": 10,
+            "labels": {
+              "助理類型": "LABOR"
+            }
+          }
+        ],
+        "valueHeader": "人數",
+        "sourceRowHeader": "來源列號",
+        "sourceColumnHeader": "來源欄號",
+        "blankValuePolicy": "preserve",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "headers-only",
+        "ledgerPolicy": "all-source-cells-v1"
+      }
+    }
+  ]
+}

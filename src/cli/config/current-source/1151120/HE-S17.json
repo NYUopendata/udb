@@ -1,0 +1,59 @@
+{
+  "schema": "ipweb.student.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "student-sird-participation-statistics-hedb",
+      "fileNamePattern": "^115【校庫】學生類2\\.xlsx$",
+      "sheetName": "學19",
+      "target": {
+        "titleZh": "在學學生參與競賽、論文出版等成效-以「校、學制」統計",
+        "legacyForm": "FrmSirdParticipation.cs",
+        "table": "SIRD_PARTICIPATION_STATISTICS",
+        "dataSource": "HEDB"
+      },
+      "output": {
+        "fileNamePrefix": "高教司-學生類",
+        "reportName": "學15-在學學生參與競賽、論文出版等成效-校學制統計"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校代碼(統計處)",
+          "學校名稱",
+          "學制代碼",
+          "學制班別",
+          "學生在學情況",
+          "參與競賽獲獎人次",
+          "篇數\n(場數)",
+          "人次",
+          "在學學生出席國際會議人次"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "學制代碼",
+        "學制名稱",
+        "學生在學情況",
+        "參與競賽獲獎人次",
+        "學生論文出版及展演活動-篇數(場數)",
+        "學生論文出版及展演活動-人次",
+        "在學學生出席國際會議人次"
+      ],
+      "stopBefore": [],
+      "columnMapping": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schema": "ipweb.student.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "student-sird-college-grand-people-statistics-and-degree-info-hedb",
+      "fileNamePattern": "^115【校庫】學生類2\\.xlsx$",
+      "sheetName": "學20-2(含停辦)",
+      "target": {
+        "titleZh": "畢業授予學位之中英文名稱及人數表-以「系(所)」統計",
+        "legacyForm": "FrmSirdCollegeGrandPeopleStatisticsAndDegreeInfo.cs",
+        "table": "SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO",
+        "dataSource": "HEDB"
+      },
+      "output": {
+        "fileNamePrefix": "高教司-學生類",
+        "reportName": "學2-3-畢業授予學位之中英文名稱及人數-系所統計"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校代碼(統計處)",
+          "學校名稱",
+          "學院",
+          "單位代碼(統計處)",
+          "單位名稱",
+          "學制代碼",
+          "學制班別",
+          "學籍分組",
+          "中文名稱",
+          "全稱",
+          "簡稱",
+          "小計",
+          "男",
+          "女",
+          "備註",
+          "單位類別"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "學院",
+        "單位代碼",
+        "單位名稱",
+        "學制代碼",
+        "學制名稱",
+        "學籍分組",
+        "畢業授予學位中文名稱",
+        "畢業授予學位英文名稱全稱",
+        "畢業授予學位英文名稱簡稱",
+        "畢業總人數小計",
+        "畢業總人數男",
+        "畢業總人數女",
+        "備註",
+        "單位類別"
+      ],
+      "stopBefore": [],
+      "columnMapping": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    }
+  ]
+}

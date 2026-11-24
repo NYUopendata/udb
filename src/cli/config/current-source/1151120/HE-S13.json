@@ -1,0 +1,98 @@
+{
+  "schema": "ipweb.student.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "student-sird-joint-dual-degree-students-statistics-hedb",
+      "fileNamePattern": "^115【校庫】學生類2\\.xlsx$",
+      "sheetName": "學6(上下)",
+      "target": {
+        "titleZh": "日間學制修讀雙聯學制學生數、合作案件數統計",
+        "legacyForm": "FrmSirdJointDualDegreeStudentsStatistics.cs",
+        "table": "SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS",
+        "dataSource": "HEDB"
+      },
+      "output": {
+        "fileNamePrefix": "高教司-學生類",
+        "reportName": "學9-10-雙聯學制學生數及合作案件數-系所統計"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "學校代碼(統計處)",
+          "學校名稱",
+          "學院",
+          "單位代碼(統計處)",
+          "單位名稱",
+          "學制代碼",
+          "學制班別",
+          "合作學校國別代碼",
+          "合作學校國別(地區)",
+          "合作學校中文名稱",
+          "合作學校英文名稱",
+          "授予學位",
+          "男",
+          "女",
+          "男",
+          "女",
+          "男",
+          "女",
+          "男",
+          "女",
+          "單位類別"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學期",
+        "學校代碼",
+        "學校名稱",
+        "學院名稱",
+        "單位代碼",
+        "單位名稱",
+        "學制代碼",
+        "學制名稱",
+        "國別代碼",
+        "國別名稱",
+        "中文名稱",
+        "英文名稱",
+        "授予學位",
+        "修讀本國男",
+        "修讀本國女",
+        "修讀對方男",
+        "修讀對方女",
+        "累計本國男",
+        "累計本國女",
+        "累計對方男",
+        "累計對方女",
+        "單位類別"
+      ],
+      "stopBefore": [],
+      "columnMapping": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ]
+    }
+  ]
+}

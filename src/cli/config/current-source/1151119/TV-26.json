@@ -1,0 +1,92 @@
+{
+  "schema": "ipweb.teacher.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "teacher-class-hour-tvedb-current",
+      "fileNamePattern": "^教職類2\\.xlsx$",
+      "sheetName": "教4-1",
+      "target": {
+        "titleZh": "教4-1逐人明細",
+        "legacyForm": "FrmSirdTeacherStatistics",
+        "table": "SIRD_TEACHER_STATISTICS"
+      },
+      "output": {
+        "fileNamePrefix": "teacher-tvedb",
+        "reportName": "teacher-class-hour-raw"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學期",
+          "學校代碼(統計處)",
+          "學校名稱",
+          "姓名",
+          "性別",
+          "國籍/地區代碼",
+          "國籍/地區",
+          "編制內/編制外",
+          "專兼任",
+          "主聘單位代碼(統計處)",
+          "主聘單位",
+          "合聘單位代碼(統計處)",
+          "合聘單位",
+          "教師分類",
+          "借調",
+          "聘書職級",
+          "每周授課時數",
+          "任職狀態",
+          "資料庫教師識別碼"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學期",
+        "學校代碼(統計處)",
+        "學校名稱",
+        "姓名",
+        "性別",
+        "國籍/地區代碼",
+        "國籍/地區",
+        "編制內/編制外",
+        "專兼任",
+        "主聘單位代碼(統計處)",
+        "主聘單位",
+        "合聘單位代碼(統計處)",
+        "合聘單位",
+        "教師分類",
+        "借調",
+        "聘書職級",
+        "每周授課時數",
+        "任職狀態",
+        "資料庫教師識別碼"
+      ],
+      "stopBefore": [],
+      "columnMapping": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "dataRowPolicy": {
+        "allowedTransforms": [],
+        "range": "row_after_header_through_first_physical_blank"
+      }
+    }
+  ]
+}

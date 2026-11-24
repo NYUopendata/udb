@@ -1,0 +1,169 @@
+{
+  "schema": "ipweb.school.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "school-sird-assistances-higher-a-113-1",
+      "fileNamePattern": "^115【校庫】校務類\\(已剔30\\+\\)2\\.xls$",
+      "sheetName": "校10-1",
+      "target": {
+        "titleZh": "校10弱勢助學-higher-a",
+        "legacyForm": "FrmSirdAssistancesForStudent.cs",
+        "table": "SIRD_ASSISTANCES_FOR_STUDENT",
+        "dataSource": "HEDB"
+      },
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校10-higher-a"
+      },
+      "sourceHeaders": [
+        [
+          "校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計",
+          "校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計",
+          "校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計",
+          "校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計",
+          "校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計",
+          "校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計",
+          "校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計",
+          "校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計",
+          "校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計",
+          "校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計",
+          "校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計"
+        ],
+        [
+          "學年度",
+          "學校代碼(統計處)",
+          "學校名稱",
+          "弱勢學生助學金實際補助人數",
+          "弱勢學生助學金實際補助人數",
+          "教育部補助經費(A)",
+          "教育部補助經費(A)",
+          "學校自籌經費(B)",
+          "學校自籌經費(B)",
+          "經費總和(C=A+B)",
+          "經費總和(C=A+B)"
+        ],
+        [
+          "學年度",
+          "學校代碼(統計處)",
+          "學校名稱",
+          "弱勢學生助學金實際補助人數",
+          "弱勢學生助學金實際補助人數",
+          "教育部補助經費(A)",
+          "教育部補助經費(A)",
+          "學校自籌經費(B)",
+          "學校自籌經費(B)",
+          "經費總和(C=A+B)",
+          "經費總和(C=A+B)"
+        ],
+        [
+          "學年度",
+          "學校代碼(統計處)",
+          "學校名稱",
+          "男",
+          "女",
+          "男",
+          "女",
+          "男",
+          "女",
+          "男",
+          "女"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學期",
+        "學校代碼",
+        "學校名稱",
+        "助學措施類別",
+        "補助人數(次)男",
+        "補助人數(次)女",
+        "教育部補助經費(A)男",
+        "教育部補助經費(A)女",
+        "學校自籌經費(B)男",
+        "學校自籌經費(B)女",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 3,
+            "targetHeader": "學校名稱"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "補助人數(次)男"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "補助人數(次)女"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "教育部補助經費(A)男"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "教育部補助經費(A)女"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "headerRows": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "headerMergedRanges": [
+          "A1:K1",
+          "A2:A4",
+          "B2:B4",
+          "C2:C4",
+          "D2:E3",
+          "F2:G3",
+          "H2:I3",
+          "J2:K3"
+        ],
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "164": {
+            "policy": "finite-raw-lexeme",
+            "formatCode": "General"
+          }
+        },
+        "constantColumns": [
+          {
+            "targetHeader": "學期",
+            "value": "1",
+            "reason": "profile-metadata"
+          },
+          {
+            "targetHeader": "助學措施類別",
+            "value": "大專校院弱勢學生助學金",
+            "reason": "profile-metadata"
+          }
+        ],
+        "absentColumns": [
+          "學校自籌經費(B)男",
+          "學校自籌經費(B)女"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schema": "ipweb.research.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "research-5-hedb",
+      "fileNamePattern": "^115【校庫】11503期_研究類2\\.xlsx$",
+      "sheetName": "11503_研4",
+      "target": {
+        "titleZh": "研5 專任教師學術研究資助",
+        "legacyForm": "FrmSirdTeacherResearchSponsor.cs",
+        "table": "SIRD_TEACHER_RESEARCH_SPONSOR",
+        "dataSource": "HEDB"
+      },
+      "output": {
+        "fileNamePrefix": "研究",
+        "reportName": "研5-教師研究資助"
+      },
+      "sourceHeaders": [
+        [
+          "年度",
+          "學校代碼(統計處)",
+          "學校名稱",
+          "單位代碼(統計處)",
+          "單位名稱",
+          "計畫主持人類別",
+          "計畫名稱",
+          "教育部",
+          "國科會",
+          "經濟部",
+          "勞動部",
+          "農委會",
+          "其他政府部門",
+          "小計",
+          "企業資助金額(B)",
+          "其他單位資助金額(C)",
+          "學校自籌金額(D)",
+          "計畫總金額(E=A+B+C+D)",
+          "單位類別"
+        ]
+      ],
+      "headers": [
+        "年度",
+        "學校代碼",
+        "學校名稱",
+        "學系代碼",
+        "學系名稱",
+        "計畫主持人類別",
+        "計畫名稱",
+        "教育部",
+        "科技部",
+        "經濟部",
+        "勞動部",
+        "農委會",
+        "其他政府部門",
+        "企業資助金額(B)",
+        "其他單位資助金額(C)",
+        "學校自籌金額(D)"
+      ],
+      "stopBefore": [],
+      "columnMapping": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17
+      ]
+    }
+  ]
+}

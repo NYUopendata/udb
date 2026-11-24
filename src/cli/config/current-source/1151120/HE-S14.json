@@ -1,0 +1,56 @@
+{
+  "schema": "ipweb.student.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "student-sird-international-university-cooperation-hedb",
+      "fileNamePattern": "^115【校庫】學生類2\\.xlsx$",
+      "sheetName": "研8",
+      "target": {
+        "titleZh": "學校辦理國際合作與交流資料表-以「校」統計",
+        "legacyForm": "FrmSirdInterNationalUniversityCooperation.cs",
+        "table": "SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION",
+        "dataSource": "HEDB"
+      },
+      "output": {
+        "fileNamePrefix": "高教司-學生類",
+        "reportName": "學11-學校辦理國際合作與交流資料表-校統計"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校代碼(統計處)",
+          "學校名稱",
+          "合作國別(地區)代碼",
+          "合作國別(地區)",
+          "與國外及兩岸大學建立姊妹校數",
+          "建立跨國學位合作(雙聯學制)學校數",
+          "件數",
+          "金額"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "國別代碼",
+        "國別名稱",
+        "姊妹校數",
+        "雙聯學制學校數",
+        "交流計畫件數",
+        "交流計畫金額"
+      ],
+      "stopBefore": [],
+      "columnMapping": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  ]
+}

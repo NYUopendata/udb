@@ -1,0 +1,83 @@
+{
+  "schema": "ipweb.research.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "research-4-tvedb",
+      "fileNamePattern": "^研究類2\\.xlsx$",
+      "sheetName": "研4",
+      "target": {
+        "titleZh": "研4 各種智慧財產權衍生運用總金額",
+        "legacyForm": "FrmSirdIntellectualProperty.cs",
+        "table": "SIRD_INTELLECTUAL_PROPERTY_STATISTICS",
+        "dataSource": "TVEDB"
+      },
+      "output": {
+        "fileNamePrefix": "研究",
+        "reportName": "研4-智慧財產權"
+      },
+      "sourceHeaders": [
+        [
+          "年度",
+          "學校代碼(統計處)",
+          "學校名稱",
+          "方式",
+          "國科會",
+          "經濟部",
+          "農業部",
+          "內政部",
+          "衛生福利部",
+          "原子能委員會",
+          "勞動部",
+          "中研院",
+          "故宮博物院",
+          "其他部會",
+          "小計",
+          "不須繳交科發基金金額"
+        ]
+      ],
+      "headers": [
+        "年度",
+        "學校代碼",
+        "學校名稱",
+        "代表單位",
+        "方式",
+        "科技部",
+        "經濟部",
+        "農委會",
+        "內政部",
+        "衛生福利部",
+        "原子能委員會",
+        "勞動部",
+        "中研院",
+        "故宮博物院",
+        "其他部會",
+        "不須繳交科發基金之金額"
+      ],
+      "stopBefore": [],
+      "columnMapping": [
+        1,
+        2,
+        3,
+        null,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "missingColumns": [
+        {
+          "outputColumn": 4,
+          "reason": "來源未提供此欄；保留空白交由CLI依既有契約處理"
+        }
+      ]
+    }
+  ]
+}

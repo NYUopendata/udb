@@ -1,0 +1,138 @@
+{
+  "schema": "ipweb.student.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "student-assistant-tvedb-long-v1",
+      "fileNamePattern": "^學生類2\\.xlsx$",
+      "sheetName": "(X)學17",
+      "target": {
+        "table": "MOE_PART_TIME_STUDENT_ASSISTANT",
+        "titleZh": "學17分項來源",
+        "dataSource": "TVEDB",
+        "yearType": "學年度"
+      },
+      "output": {
+        "fileNamePrefix": "技專-學17",
+        "reportName": "學17分項來源"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校代碼",
+          "學校名稱",
+          "獎助生類型-研究獎助生-人數",
+          "獎助生類型-附服務負擔助學生-人數",
+          "勞僱型學生兼任助理-研究助理-非身心障礙身分學生數",
+          "勞僱型學生兼任助理-研究助理-具身心障礙身分學生數",
+          "勞僱型學生兼任助理-研究助理-勞保費",
+          "勞僱型學生兼任助理-研究助理-健保費",
+          "勞僱型學生兼任助理-研究助理-勞退費",
+          "勞僱型學生兼任助理-教學助理-非身心障礙身分學生數",
+          "勞僱型學生兼任助理-教學助理-具身心障礙身分學生數",
+          "勞僱型學生兼任助理-教學助理-勞保費",
+          "勞僱型學生兼任助理-教學助理-健保費",
+          "勞僱型學生兼任助理-教學助理-勞退費",
+          "勞僱型學生兼任助理-工讀生-非身心障礙身分學生數",
+          "勞僱型學生兼任助理-工讀生-具身心障礙身分學生數",
+          "勞僱型學生兼任助理-工讀生-勞保費",
+          "勞僱型學生兼任助理-工讀生-健保費",
+          "勞僱型學生兼任助理-工讀生-勞退費"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "助理類型",
+        "人數",
+        "來源列號",
+        "來源欄號"
+      ],
+      "stopBefore": [],
+      "targetRequirements": {
+        "requiredNonEmptyFields": [
+          "學年度",
+          "學校代碼",
+          "助理類型",
+          "來源列號",
+          "來源欄號"
+        ]
+      },
+      "unpivot": {
+        "mode": "declared-columns-v1",
+        "canonicalSchema": "student-assistant-components-long-v1",
+        "idColumns": [
+          {
+            "sourceColumn": 1,
+            "outputHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "outputHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 3,
+            "outputHeader": "學校名稱"
+          }
+        ],
+        "valueColumns": [
+          {
+            "sourceColumn": 4,
+            "labels": {
+              "助理類型": "AWARD"
+            }
+          },
+          {
+            "sourceColumn": 5,
+            "labels": {
+              "助理類型": "AWARD"
+            }
+          },
+          {
+            "sourceColumn": 6,
+            "labels": {
+              "助理類型": "LABOR"
+            }
+          },
+          {
+            "sourceColumn": 7,
+            "labels": {
+              "助理類型": "LABOR"
+            }
+          },
+          {
+            "sourceColumn": 11,
+            "labels": {
+              "助理類型": "LABOR"
+            }
+          },
+          {
+            "sourceColumn": 12,
+            "labels": {
+              "助理類型": "LABOR"
+            }
+          },
+          {
+            "sourceColumn": 16,
+            "labels": {
+              "助理類型": "LABOR"
+            }
+          },
+          {
+            "sourceColumn": 17,
+            "labels": {
+              "助理類型": "LABOR"
+            }
+          }
+        ],
+        "valueHeader": "人數",
+        "sourceRowHeader": "來源列號",
+        "sourceColumnHeader": "來源欄號",
+        "blankValuePolicy": "preserve",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "headers-only",
+        "ledgerPolicy": "all-source-cells-v1"
+      }
+    }
+  ]
+}

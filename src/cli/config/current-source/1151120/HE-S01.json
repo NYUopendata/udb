@@ -1,0 +1,98 @@
+{
+  "schema": "ipweb.student.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "student-graduate-flat-program-name-v1",
+      "fileNamePattern": "^115【校庫】學生類2\\.xlsx$",
+      "sheetName": "學20-1(含停辦)",
+      "target": {
+        "titleZh": "畢業生數及其取得輔系、雙主修資格人數-以「系(所)」統計",
+        "legacyForm": "FrmStatStudentStatistics.cs",
+        "table": "STAT_STUDENT_STATISTICS",
+        "dataSource": "HEDB"
+      },
+      "output": {
+        "fileNamePrefix": "高教學生類",
+        "reportName": "畢業生統計-學制名稱對照"
+      },
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校統計處代碼",
+          "學校名稱",
+          "單位代碼(統計處代碼)",
+          "單位名稱",
+          "學制代碼",
+          "學制班別",
+          "小計",
+          "男",
+          "女",
+          "小計",
+          "男",
+          "女",
+          "小計",
+          "男",
+          "女",
+          "單位類別"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學校代碼",
+        "學校名稱",
+        "科系代碼",
+        "科系名稱",
+        "學制名稱",
+        "畢業生數-小計",
+        "畢業生數-男",
+        "畢業生數-女",
+        "畢業生取得輔系資格人數-小計",
+        "畢業生取得輔系資格人數-男",
+        "畢業生取得輔系資格人數-女",
+        "畢業生取得雙主修資格人數-小計",
+        "畢業生取得雙主修資格人數-男",
+        "畢業生取得雙主修資格人數-女"
+      ],
+      "stopBefore": [],
+      "targetRequirements": {
+        "requiredNonEmptyFields": [
+          "學年度",
+          "學校代碼",
+          "科系代碼",
+          "科系名稱",
+          "學制名稱"
+        ]
+      },
+      "columnMapping": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "valueTransforms": [
+        {
+          "operation": "mapText",
+          "outputColumns": [
+            6
+          ],
+          "mapping": {
+            "五年制專科班": "五專(日)"
+          },
+          "unmapped": "preserve",
+          "reason": "經核准的來源文字NULL轉空或學制名稱別名；不補數值"
+        }
+      ]
+    }
+  ]
+}
