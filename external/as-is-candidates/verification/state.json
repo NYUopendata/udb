@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 221,
+  "state_revision": 222,
   "path_base": "repository-root",
-  "updated_at": "2026-11-24T02:47:49.825358+00:00",
+  "updated_at": "2026-11-24T03:00:34.721119+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1229,7 +1229,7 @@
     "next_action": {
       "kind": "CONTINUE_INFRASTRUCTURE_CSR_AND_WI06_WIRING",
       "target": "WI-06",
-      "description": "開WI-06-0077：回填WI-06-0076 SHA；解鎖（授權建立/讀取、解鎖後重新核章）搬到舊表，同輪刪原型解鎖與其SignatureFixture相依測試（先保存原碼）；之後依序適用性/名單、來源變更、批次、提醒、階段/清單/進度，最後刪原型簽章上傳/提交/總表/刪檔/manifest/native verifier與verification schema。"
+      "description": "等使用者裁定D1–D4；開WI-06-0078：回填WI-06-0077 SHA；解鎖搬到舊表並更新等價對照，同輪刪原型解鎖與其相依測試（先保存原碼）。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -2436,7 +2436,8 @@
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0073/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0074/README.md",
           "external/as-is-candidates/verification/implementation-evidence/WI-06-0075/README.md",
-          "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/README.md"
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0076/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0077/README.md"
         ],
         "review_refs": []
       },
@@ -2531,7 +2532,8 @@
         "WI-06-0073",
         "WI-06-0074",
         "WI-06-0075",
-        "WI-06-0076"
+        "WI-06-0076",
+        "WI-06-0077"
       ],
       "completion_round_id": null,
       "last_error": {
@@ -57501,7 +57503,8 @@
           "src/verification/tests/IP.Verification.Sql.Tests/PreUploadCheckCommandTests.SignatureHistoryList.cs",
           "src/verification/tools/consolidated_school_check_fixtures.py"
         ],
-        "resolved_commit": null
+        "resolved_commit": "9e06ff1e702dacc7f45d6c08a3267d3a790078bb",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -57631,9 +57634,102 @@
           "正式資料或IdentityServer接合"
         ]
       }
+    },
+    {
+      "round_id": "WI-06-0077",
+      "kind": "LEGACY_EQUIVALENCE_MATRIX",
+      "work_item_id": "WI-06",
+      "started_at": "2026-11-24T03:00:34.721119+00:00",
+      "finished_at": "2026-11-24T03:00:34.721119+00:00",
+      "start_head": "9e06ff1e702dacc7f45d6c08a3267d3a790078bb",
+      "work_outcome": "COMPLETED",
+      "summary": "建立舊表路徑與原型25張表的等價對照驗收基準：37端點13等價1部分23未搬；舊表路徑僅新增4張表；11張原型表職責未搬；能力差異D1檔名、D2意見長度計算、D3資料版本長度、D4建立目錄版本未保存待裁定；7項增強尚無先封存再降級",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0059"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/aggregate-design/responsibility-map.md"
+        ],
+        "allowed_actions": [
+          "已確認一期聚合的領域搬移與既有入口接線"
+        ],
+        "blocked_actions": [
+          "正式資料寫入",
+          "完整生命週期或全專案analyzer通過宣稱"
+        ]
+      },
+      "verification": [
+        {
+          "scope": "Verification.slnx build and API tests（文件輪，無程式變更）",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0077/unit-tests.log"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0077/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0077/unit-tests.log",
+        "src/verification/contracts/legacy-equivalence-matrix.md"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0077",
+        "expected_parent": "9e06ff1e702dacc7f45d6c08a3267d3a790078bb",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0077/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0077/unit-tests.log",
+          "external/as-is-candidates/verification/state.json",
+          "src/verification/contracts/legacy-equivalence-matrix.md"
+        ],
+        "resolved_commit": null
+      },
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0077/README.md",
+          "sha256": "d8b2c665d7c7e300972bc7fc19017e02ce7b6158032047c897ffdaf35bfc0eb3"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0077/unit-tests.log",
+          "sha256": "7afe8cd16c9a7ef1b006e96d812cc1a33f034c70cb5209b79e31f98bf352cf66"
+        },
+        {
+          "path": "src/verification/contracts/legacy-equivalence-matrix.md",
+          "sha256": "9e53cc810cc16b07c7295f647470fbb1479cc90e71bd4a71552ac2aba7f47c2f"
+        }
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "previous_round_reconciliation": {
+        "round_id": "WI-06-0076",
+        "commit": "9e06ff1e702dacc7f45d6c08a3267d3a790078bb",
+        "status": "VERIFIED",
+        "basis": "唯一trailer提交9e06ff1e7，父提交802d5ce3a符合expected_parent；變更路徑與allowed_paths一致"
+      },
+      "remaining_work": [
+        "待裁定：等價對照D1檔名、D2意見長度計算、D3資料版本長度、D4建立目錄版本保存",
+        "原型簽章上傳/提交/總表/刪檔/manifest/native verifier仍被原型解鎖、適用性、來源變更、重新核章、批次使用；隨各功能搬移逐步刪除",
+        "舊表總表尚未移植的原型情境：原子更新等候、等候後重新驗權、逾時連線池、已知不存在vs未知分派、已知空集合與關閉、名稱與防護、鎖定持有、撤回後重新完成（原碼於test-problem-sources/WI-06-0070）",
+        "核章失效（已核章學校修改檢核）、核章上傳/提交/刪檔、適用表冊與名冊、解鎖、批次、資料來源補正、催辦依序搬到舊表並同輪刪原型；最後刪除verification schema、SchemaMigrator、原型庫與空庫機制",
+        "其他舊表增強功能（FORM稽核/設定/建立回執/更新、school-scope、v1候選）補先封存再降級與帶資料演練",
+        "方向B：正式部署連線由環境變數/容器注入，隔離模式維持寫死防護（另排一輪）",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "SQL測試CTR：觸及檔案時保存原碼後按業務目的拆分"
+      ],
+      "next_action": "等使用者裁定D1–D4；開WI-06-0078：回填WI-06-0077 SHA；解鎖搬到舊表並更新等價對照，同輪刪原型解鎖與其相依測試（先保存原碼）。",
+      "commit_gate": {
+        "decision": "沿用WI-06-0061：使用者要求每完成一組、驗證通過即提交，不整輪累積",
+        "applied_gate": "建置PASS、相關隔離SQL與Verification.slnx測試PASS、本輪修改檔CSR診斷清零且無新增；WI-18-0022 analyzer opt-in",
+        "not_claimed": [
+          "完整SQL測試CTR通過",
+          "WI-06驗收",
+          "正式資料或IdentityServer接合"
+        ]
+      }
     }
   ],
-  "last_verified_commit": "802d5ce3a7501646e8bd7dd047fef4d67b620e97",
+  "last_verified_commit": "9e06ff1e702dacc7f45d6c08a3267d3a790078bb",
   "completion": {
     "goal_complete": false,
     "all_work_items_accepted": false,
