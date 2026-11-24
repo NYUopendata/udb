@@ -56,11 +56,11 @@
 6. 校12 表結構錯誤訊息改為與 IDENTITY 放寬一致。
 7. 校12 schooldb 格式拒絕負數（ministry 格式維持 signed Int32）。
 8. 表上已有 BATCH_ID 卻未登記表冊對照時拒絕（BatchCatalogMissing），不再靜默照舊寫入。
+9. `SEQ_RPT` 配號的 SYS_SEQ 資料庫改由 `AppSettings:ReportSequenceDatabase` 設定（原寫死 `IP_114_PRODUCTION`）；隔離庫實寫驗證配號接續正確。年度改名時只改設定檔的 `ReportDisplayDatabase`、`ReportSequenceDatabase` 兩行。
 
 已知限制（不改）：
 
 - 教11／教12 以「期別＋來源＋寫入秒＋BATCH_ID IS NULL」補蓋批號；同秒若有其他程式寫入同期資料，會因筆數不符而整批失敗（不會蓋錯）。
-- `Infrastructure/Persistence/ISysSequenceService.cs` 的 `ReportSequenceDatabase` 仍寫死 `IP_114_PRODUCTION`（既有程式，不在本次審查範圍）。
 - 學11 舊命令 COOPERATION 的路徑判斷順序未改（只修新命令）。
 
 ## 待使用者決定

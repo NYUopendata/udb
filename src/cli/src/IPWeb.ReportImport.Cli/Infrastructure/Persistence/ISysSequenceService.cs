@@ -16,18 +16,25 @@ public static class LegacySysSequenceKey
 
 public sealed class DapperSysSequenceService : ISysSequenceService
 {
-    public const string ReportSequenceDatabase = "IP_114_PRODUCTION";
+    /// <summary>SYS_SEQ 所在資料庫名稱的設定鍵（AppSettings:ReportSequenceDatabase）；2026-11-24 起不再寫死 IP_114_PRODUCTION，年度改名只改設定。</summary>
+    public const string ReportSequenceDatabaseSetting = "ReportSequenceDatabase";
 
     public string QualifiedTableName { get; }
 
+    /// <summary>CLI 呼叫端：資料庫名稱取自設定；未設定或名稱不合法時拒絕，不退回預設值。</summary>
+    public DapperSysSequenceService() : this(ConfiguredDatabase()) { }
+
     // Explicit null is reserved for isolated tests using their own transaction database.
-    // CLI callers always use the shared report database and expose no override.
-    public DapperSysSequenceService(string? database = ReportSequenceDatabase)
+    public DapperSysSequenceService(string? database)
     {
         if (database is not null && !System.Text.RegularExpressions.Regex.IsMatch(database, @"\A[A-Za-z0-9_]+\z"))
             throw new ArgumentException("Sequence database must be a simple SQL identifier.", nameof(database));
         QualifiedTableName = database is null ? "dbo.SYS_SEQ" : $"[{database}].dbo.SYS_SEQ";
     }
+
+    private static string ConfiguredDatabase()
+        => IPWeb.ReportImport.Cli.Configuration.CliSettings.LoadDefault().GetAppSetting(ReportSequenceDatabaseSetting)
+            ?? throw new InvalidOperationException($"AppSettings:{ReportSequenceDatabaseSetting} 未設定（SYS_SEQ 所在資料庫）。");
 
     public static DapperSysSequenceService FromSameServerConnections(string targetConnection, string sequenceConnection)
     {
