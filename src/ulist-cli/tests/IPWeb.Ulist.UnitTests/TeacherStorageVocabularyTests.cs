@@ -11,6 +11,12 @@ public sealed class TeacherStorageVocabularyTests
     [InlineData("86年03月21日前之助教")]
     [InlineData("無")]
     [InlineData("軍護教師")]
+    // User decision 2026-12-01: labels outside the RANK dictionary keep the source text; never merged into 無
+    // (the 113/114 hand-written UPDATE turned them into 無 and lost the rank).
+    [InlineData("實習指導教師")]
+    [InlineData("助教")]
+    [InlineData("部派護理教師")]
+    [InlineData("教官")]
     public void StoredRankKeepsSourceLabelForChineseConsumerDictionary(string rank)
     {
         var p = ImportCandidateTests.Change(ImportProjectionTests.ValidFixture(), "系聘教師", new() { ["聘書職級"] = rank });
