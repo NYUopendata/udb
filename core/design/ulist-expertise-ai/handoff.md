@@ -13,11 +13,11 @@ W12h更正：本批全數已人工複審，243案採人工修正、16477案接�
 
 W12i（2026-11-09）：一覽表錯誤回報以SBR_IMPORT_ERROR為唯一位置並依行政覆核設定Y/N；補齊5張錯誤表，誤報改N，無法匯入只留internal；網路硬碟覆核後匯出已重新產生。匯入前人工調整改由`tools/ulist-normalize/compensate_ulist.py`處理。作業依[一覽表匯入流程](../../operations/ulist-import/README.md)，問題見[COE](../../../Docs/COE/2026-11-09-ulist-115-first-import.md)。
 
-W12j（2026-12-01）：115/1一覽表第2次提供（second）兩邊已寫入正式庫，批次`hedb-115-1-second-20261130`、`tvedb-115-1-second-20261130`，維持ACTIVE=N、不通報、不寄信（U23）。校區身分改為學校＋校區名稱＋地址（U24，commit 474bac589），release `ulist-474bac5898f1`為現行`current`。115 first被併掉的高科大等7列與馬偕2列校區尚未回補。詳見[W12j](worklogs/W12j.md)。
+W12j（2026-12-01）：115/1一覽表第2次提供（second）兩邊已寫入正式庫，批次`hedb-115-1-second-20261130`、`tvedb-115-1-second-20261130`，維持ACTIVE=N、不通報、不寄信（U23）。校區身分改為學校＋校區名稱＋地址（U24，commit 474bac589），release `ulist-474bac5898f1`為現行`current`。115 first被併掉的校區已以修補腳本回補8列（高科大4、中華科大1、聖母1、馬偕2）。詳見[W12j](worklogs/W12j.md)。
 
 ## Next Recommended Actions
 
-- 一覽表：回補115 first被同碼合併的7列校區與馬偕2列（修補腳本，COE D5）；決定「同校多個本部」是否通報；修校區基準查詢或固定明示`--baseline-year`；決定學校／校區／學院規則存廢、學系無任何學制歸屬、#337；改走補償後移除CLI自查公函發送地。詳見W12i與COE待辦。
+- 一覽表：決定「同校多個本部」是否通報；修校區基準查詢或固定明示`--baseline-year`；決定學校／校區／學院規則存廢、學系無任何學制歸屬、#337；改走補償後移除CLI自查公函發送地。詳見W12i與COE待辦。
 
 - 已記錄[ULIST-QUALITY-01：姓名與專長品質問題漏記](../../../external/issues/ulist-name-expertise-quality-coverage-issue.md)。2026-11-06已修正校長／副校長與院聘教師正常候選的品質問題累加；狀態partially_implemented。剩代理人姓名、WRONG／拒絕來源涵蓋及資料庫／Excel端到端驗收。最新1441個單元測試案例通過，Release建置零警告錯誤；未部署、未回補既有批次，不影響本批人工已全數複審的結論。
 - 維持本批輸出及備份，不直接重跑一次性repair.py。
