@@ -18,6 +18,11 @@ if (args.Contains("--source", StringComparer.Ordinal) && args.Length > 0
     && CurrentPersonnelTeacherImportCommand.Commands.Contains(args[0]))
     return CurrentPersonnelTeacherImportCommand.Run(args, Console.Out, Console.Error);
 
+// 教1（教師系列）、教5、教6 統計處當期來源（契約 teacher-stat-current）；不帶 --source 時仍走 114 核准命令。
+if (args.Contains("--source", StringComparer.Ordinal) && args.Length > 0
+    && CurrentStatTeacherImportCommand.Commands.Contains(args[0]))
+    return CurrentStatTeacherImportCommand.Run(args, Console.Out, Console.Error);
+
 return args.Length > 0 && args[0] == TeacherProfessionalCounselorCommand.Name
     ? TeacherProfessionalCounselorCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "teacher-private-university-back-pay"

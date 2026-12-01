@@ -1,0 +1,82 @@
+{
+  "schema": "ipweb.teacher.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "teacher-student-ratio-current-stat",
+      "fileNamePattern": "^TO平台_115學年公開指標資料_\\(教師類\\)\\.xlsx$",
+      "sheetName": "教5",
+      "stopBefore": [
+        "統計說明",
+        "備註",
+        "資料來源"
+      ],
+      "output": {
+        "fileNamePrefix": "STAT-T05",
+        "reportName": "教5"
+      },
+      "target": {
+        "titleZh": "教5 日間學制生師比（115 統計處當期）",
+        "table": "STAT_UNIVERSITY_TEACHER_STUDENT_RATIO",
+        "dataSource": "STAT"
+      },
+      "targetRequirements": {
+        "requiredNonEmptyFields": [
+          "學年度",
+          "學校代碼"
+        ]
+      },
+      "sourceHeaders": [
+        [
+          "大專校院及宗教研修學院日間學制生師比",
+          "大專校院及宗教研修學院日間學制生師比",
+          "大專校院及宗教研修學院日間學制生師比",
+          "大專校院及宗教研修學院日間學制生師比",
+          "大專校院及宗教研修學院日間學制生師比",
+          "大專校院及宗教研修學院日間學制生師比",
+          "大專校院及宗教研修學院日間學制生師比",
+          "大專校院及宗教研修學院日間學制生師比"
+        ],
+        [
+          "單位：人",
+          "單位：人",
+          "單位：人",
+          "單位：人",
+          "單位：人",
+          "單位：人",
+          "單位：人",
+          "單位：人"
+        ],
+        [
+          "學年度",
+          "設立別",
+          "學校類別",
+          "學校名稱",
+          "日間學生數",
+          "日間專任教師(含助教)",
+          "日間生師比",
+          "學校代號"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "設立別",
+        "學校類別",
+        "學校代碼",
+        "學校名稱",
+        "日間學生數",
+        "日間專任教師(含助教)",
+        "日間生師比"
+      ],
+      "columnMapping": [
+        1,
+        2,
+        3,
+        8,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  ]
+}

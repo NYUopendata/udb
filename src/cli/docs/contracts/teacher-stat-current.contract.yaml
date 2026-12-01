@@ -1,0 +1,92 @@
+schema: ipweb.report-contract.v1
+report: 教1（教師系列整合表）、教5、教6 統計處當期來源（TO平台公開指標資料（教師類））
+command: <teacher-stat-teacher-integration|teacher-student-ratio|teacher-growth-rate> import --source stat
+status: implemented
+approval:
+  decided_at: 2026-12-01
+  decided_by: 使用者（經協調代理轉達）
+  summary: 年度由資料與設定決定並接上批次；比照教13另開當期路徑；舊命令（無 --source）與114驗收結果不變
+  decisions:
+    - 歷年 ACTIVE=Y 列維持 BATCH_ID NULL，不補登
+    - DATA_SOURCE 沿用 STAT，由 115 設定 target.dataSource 經 manifest 決定
+    - 教1、教5 UK 納入 BATCH_ID；教5、教6 允許同年度多個 Draft（不做既有列存在檢查）
+    - 期別鍵：HEIP 115 上學期統一為 0000221BCEF0（與 IP SYS_B_PERIOD 一致）；教1 從 SYS_B_PERIOD 取鍵
+    - 教6 原件空白與「-」：原決定存 NULL；經查網站 EF 實體 NEARLY_*_TEACHER_COUNT 為 int（不可 NULL）且正式庫欄位為 NOT NULL，依使用者決定（2026-12-01「db null 如果會錯就是0」）一律寫 0（人數與比率皆同），不做結構變更
+    - 教師類只匯入整合表（教師系列工作表）；教1 批次登記 9 個表冊（教1-1～1-5、教2-1、教2-2、教3-1、教3-2）
+    - 教5 只匯一份，以教師類檔的教5工作表為準（單獨檔內容相同）
+  record: plan-work 11511/批次匯入第三批/E_統計處_紀錄.md
+routing:
+  with_source: 三支命令帶 --source 時改走 CurrentStatTeacherImportCommand；不帶時仍為114核准命令（原件、SHA、列數、年度固定）
+  options: [--source stat, --file, --manifest, --config, --target json|mssql, --output（json 必填，mssql 不可帶）]
+source_boundary:
+  normalization: 共用 Python 與 config/current-source/1151130/STAT-T01、STAT-T05、STAT-T06；標題列、多列表頭、欄序重排由設定負責；不在設定做值轉換
+  provenance: CurrentTeacherImportCommand.ReadVerified（manifest、原件、config、validation report 雜湊與逐列追溯）
+  data_source: manifest dataSource 經 shared.data_source_resolution 解析，必須為 STAT 且與 --source stat 一致
+  school: 學校代碼以 GetUniversityKey（四碼、ACTIVE=Y、非舊校；與114命令相同）解析唯一校鍵；查無或歧義即拒絕
+  headers:
+    teacher-stat-teacher-integration: [學年度, 設立別, 學校類別, 學校代碼, 學校名稱, 科系代號, 系所名稱, 專兼任, 國籍代碼, 國籍, 編制內外, 年齡組, 學歷別, 教師類別, 聘書職級, 性別, 人數]
+    teacher-student-ratio: [學年度, 設立別, 學校類別, 學校代碼, 學校名稱, 日間學生數, 日間專任教師(含助教), 日間生師比]
+    teacher-growth-rate: "[設立別, 學校類別, 學校名稱, 專任教師數{Y}學年, 專任教師數{Y-1}學年, 專任教師數{Y-2}學年, 專任教師數{Y-3}學年, 專任教師增減比率{Y}學年, 專任教師增減比率{Y-1}學年, 專任教師增減比率{Y-2}學年, 學校代碼]；Y 由表頭取得，四個人數年度與三個比率年度必須連續遞減，否則拒絕"
+mapping:
+  decimal_rounding: 原件十進位文字（標準化檔保留 Excel 儲存值，最多17位）解析後，先轉為15位有效數字（同 Excel 顯示精度，等同 double 的 G15），再依各欄 AwayFromZero 捨入；例 9.5749999999999993 → 9.575 → 9.58（與舊 ImportExcel 讀顯示文字的結果一致）。整數欄不受影響。使用者核准 2026-12-01（教5 0144 國立臺灣戲曲學院 9.57→9.58 偏差修正）
+  common: 學年度為正整數且全檔單一；學校代碼四碼英數；同檔業務鍵重複即拒絕；DATA_SOURCE=STAT、HAVE_DATA=Y、ACTIVE=N、序號欄=1、TRX_USER_KEY=Robot、TRX_USER_SERIAL_KEY=1；鍵值由 SEQ_RPT 配號，RPT_SEQ 為資料庫自增
+  teacher-stat-teacher-integration:
+    table: STAT_TEACHER_INTEGATION_STATISTICS
+    key: STAT_TEACHER_KEY
+    period: 學年度＋學期1 經 Ulist SYS_B_PERIOD 取唯一 PERIOD_KEY；同鍵必須在 Opendata（HEIP）SYS_RPT_MST（ACTIVE=Y）對應同一學年度第1學期，否則拒絕（PeriodKeyMismatch）
+    department_id: 空白寫 N/A（與114相同）；系所名稱不超過 varchar(150)
+    nation_id: 原值，不超過 varchar(5)
+    official_post: {編制內: In, 編制外: Out}
+    age: {未滿25歲: 2500, 25歲至未滿30歲: 2530, 30歲至未滿35歲: 3035, 35歲至未滿40歲: 3540, 40歲至未滿45歲: 4045, 45歲至未滿50歲: 4550, 50歲至未滿55歲: 5055, 55歲至未滿60歲: 5560, 60歲至未滿65歲: 6065, 65歲以上: 6500}
+    regular: {專任: Full, 兼任: Part}
+    education: {博士: D, 碩士: M, 學士: B, 副學士: B1, 其他: O}
+    teacher_kind: {一般教師: Normal, 專業技術人員: Technical, 專業技術教師: TechnicalTeacher, 專案教學人員: Project, 其他教師: Other}
+    contract_rank: {教授: Prof, 副教授: AP, 助理教授: Asst Prof, 講師: Instructor, 教官: Military Instructor, 護理教師: Nursing Teacher, 護理臨床指導教師: Clinical Preceptors, 運動教練: Coach, 助教: Teaching Assistant, 86年03月21日前之助教: Teaching Assistant before 86}
+    gender: {男: Male, M: Male, 女: Female, F: Female}
+    count: SQL int 範圍的非負整數
+    strictness: 114命令對未知值寫空字串或 0、查無期別寫 NULL；當期路徑一律列為問題並拒絕整批
+    duplicate_key: RPT_MST_KEY, DATA_SOURCE, UNIVERSITY_KEY, DEPARTMENT_ID, DEPARTMENT_NAME, NATION_ID, OFFICIAL_POST, AGE, REGULAR, EDUCATION, TEACHER_KIND, CONTRACT_RANK, GENDER
+  teacher-student-ratio:
+    table: STAT_UNIVERSITY_TEACHER_STUDENT_RATIO
+    key: TEACHER_STUDENT_RATIO_KEY
+    columns: {日間學生數: STUDENT_COUNT, 日間專任教師(含助教): TEACHER_COUNT, 日間生師比: RATIO（先取15位有效數字，再四捨五入至2位，0～99999999.99）}
+    duplicate_key: YEAR, DATA_SOURCE, UNIVERSITY_KEY
+    existing_rows: 不檢查同年度既有列（D1 完整快照；UK 含 BATCH_ID 後同年度可有多個 Draft）
+  teacher-growth-rate:
+    table: STAT_REGULAR_TEACHER_GROWTH_RATE
+    key: TEACHER_GROWTH_RATE_KEY
+    year: Y（表頭）
+    regular: Full
+    columns: {專任教師數Y: CURRENT_TEACHER_COUNT, Y-1: NEARLY_1_TEACHER_COUNT, Y-2: NEARLY_2_TEACHER_COUNT, Y-3: NEARLY_3_TEACHER_COUNT, 增減比率Y: CURRENT_GROWTH_RATE, Y-1: NEARLY_1_GROWTH_RATE, Y-2: NEARLY_2_GROWTH_RATE}
+    blank_or_dash: 空白或「-」寫 0（使用者決定 2026-12-01：NULL 會使網站 EF 實體 int 欄出錯，改用 0）；其他值須為非負整數（人數）或十進位數（比率，先取15位有效數字再四捨五入至4位，±999999.9999）
+    nullability: 寫入計畫不含 NULL；不變更欄位定義
+    duplicate_key: YEAR, DATA_SOURCE, UNIVERSITY_KEY, REGULAR
+    existing_rows: 不檢查同年度既有列（D1）
+report_batch:
+  status: batch_rollout_2026-12-01_stat
+  required: 當期路徑只寫入已遷移（有 BATCH_ID 且登記 report-batch-catalog.json）的原始表；未遷移即拒絕（BatchNotMigrated），不退回無批次寫入
+  activation: 每次執行為完整快照，不讀取、不比對、不更新既有列（D1）；既有 ACTIVE=Y 歷年列不補登批號
+  stamp: DataTable 帶 BATCH_ID 欄，SqlBulkCopy 寫入同一交易；SEQ_RPT 配號與批次在同一交易
+  period:
+    teacher-stat-teacher-integration: RPT_MST_KEY → SYS_RPT_MST 年度學期（批次 YEAR、SEMESTER=1）
+    year_tables: 學年度 → 批次 YEAR，SEMESTER NULL
+  catalog:
+    STAT_TEACHER_INTEGATION_STATISTICS: [教1-1 00001454D407, 教1-2 00001454D409, 教1-3 0000176256BF, 教1-4 0000176256C0, 教1-5 0000176256C1, 教2-1 00001454D40A, 教2-2 00001454D40B, 教3-1 00001454D40C, 教3-2 00001454D40E]
+    STAT_UNIVERSITY_TEACHER_STUDENT_RATIO: [教5 00001454D410]
+    STAT_REGULAR_TEACHER_GROWTH_RATE: [教6 00001454D411]（校6 只用此表篩年度，不列入）
+  out_of_scope: 研1／研2／研5 的 MAT 以教1原始表為分母來源，本次不重整（研究類目前只有 114 年度批次）
+  source_trace: --manifest（原件檔名與 SHA-256）
+  completion: ReportBatchScope.Complete 核對該批原始列數等於寫入列數
+  active: 新列 N；不變更任何既有列；發布不在範圍
+outputs:
+  success: {success: true, command, table, year, periodKey, dataSource, sourceRowCount, preparedRowCount, committedRowCount, batchId, target, issues: []}
+  failure: {success: false, code, message, sourceRowCount, issues: [{code, sourceRowNumber, schoolId, column, rawValue, reason}]}
+  json_preview: --output 檔為 ipweb.teacher.stat-current-preview.v1，含 writePlan（columns、rows[].sourceRowNumber／values）與 issues
+  casing: stdout 與預覽檔的鍵一律 camelCase
+  exit_codes: {success: 0, rejected_or_rollback: 2, usage: 64}
+acceptance:
+  - 三張表的 115 原件以 STAT-T01、STAT-T05、STAT-T06 標準化後，sourceRowCount 等於 manifest dataRowCount
+  - 未知值、查無校鍵、期別鍵兩庫不一致、業務鍵重複、年度不單一即拒絕並輸出 issues
+  - 教6 表頭年度不連續即拒絕；空白與「-」寫 0
+  - 未遷移表拒絕寫入；寫入列皆帶同一 BATCH_ID、ACTIVE=N、DATA_SOURCE=STAT
+  - 舊命令（無 --source）行為與既有測試不變

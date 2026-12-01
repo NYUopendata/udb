@@ -527,6 +527,82 @@
         "HEIP_114_PRODUCTION.dbo.OPENDATA_T_SIRD_PRIVATE_UNIVERSITY_RESEARCH_BACK_PAY_REPORT_VIEW"
       ]
     },
+    "STAT_UNIVERSITY_TEACHER_STUDENT_RATIO": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.STAT_UNIVERSITY_TEACHER_STUDENT_RATIO",
+      "reports": [
+        {
+          "reportId": "StatUniversityTeacherStudentRatio",
+          "reportDisplayKey": "00001454D410"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_STAT_T_UNIVERSITY_TEACHER_STUDENT_RATIO_REPORT_VIEW"
+      ]
+    },
+    "STAT_REGULAR_TEACHER_GROWTH_RATE": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.STAT_REGULAR_TEACHER_GROWTH_RATE",
+      "reports": [
+        {
+          "reportId": "StatUniversityRegularTeacherYearRatio",
+          "reportDisplayKey": "00001454D411"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_YEAR_RATIO_REPORT_VIEW"
+      ]
+    },
+    "STAT_TEACHER_INTEGATION_STATISTICS": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.STAT_TEACHER_INTEGATION_STATISTICS",
+      "reports": [
+        {
+          "reportId": "StatRegularTeacher",
+          "reportDisplayKey": "00001454D407"
+        },
+        {
+          "reportId": "StatUniversityRegularTeacher",
+          "reportDisplayKey": "00001454D409"
+        },
+        {
+          "reportId": "StatUniversityRegularTeacherPreparedByTotal",
+          "reportDisplayKey": "0000176256BF"
+        },
+        {
+          "reportId": "StatUniversityRegularTeacherPreparedByAge",
+          "reportDisplayKey": "0000176256C0"
+        },
+        {
+          "reportId": "StatUniversityRegularTeacherPreparedByDegree",
+          "reportDisplayKey": "0000176256C1"
+        },
+        {
+          "reportId": "StatPartTimeTeacher",
+          "reportDisplayKey": "00001454D40A"
+        },
+        {
+          "reportId": "StatUniversityPartTimeTeacher",
+          "reportDisplayKey": "00001454D40B"
+        },
+        {
+          "reportId": "StatForeignTeacher",
+          "reportDisplayKey": "00001454D40C"
+        },
+        {
+          "reportId": "StatForeignTeacherUniversity",
+          "reportDisplayKey": "00001454D40E"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_STAT_REGULAR_TEACHER_STATISTICS_REPORT_VIEW",
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_STATISTICS_REPORT_VIEW",
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW",
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW",
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW",
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_STAT_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW",
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_STAT_T_UNIVERSITY_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW",
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_STAT_T_FOREIGN_TEACHER_STATISTICS_REPORT_VIEW",
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_STAT_T_FOREIGN_TEACHER_UNIVERSITY_STATISTICS_REPORT_VIEW"
+      ]
+    },
     "MOE_TEACHER_AVG_SALARY": {
       "rawReference": "HEIP_114_PRODUCTION.dbo.MOE_TEACHER_AVG_SALARY",
       "reports": [
