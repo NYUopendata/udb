@@ -36,11 +36,22 @@ namespace IPWeb.Ulist.LegacyOracle
                 values["CUSTOMIEZ_TEACHER_ID"] = "";
                 differences.Add("ExternalIdNotInvented:CUSTOMIEZ_TEACHER_ID");
             }
+            if (table == "SYS_B_DEP_DET")
+            {
+                // U25: 技專 source status words become Y/N and a missing 單位類別 becomes 一般系所 at import,
+                // replacing last year's hand-edited integration file and in-database fix.
+                var status = source.TryGetValue("學制狀態", out var rawStatus) ? rawStatus.Trim() : "";
+                if (status is "正常" or "已停招") { values["STATUS"] = status == "正常" ? "Y" : "N"; differences.Add("ProgramStatusWordMapped:STATUS"); }
+                if (string.IsNullOrWhiteSpace(source.TryGetValue("單位類別", out var systemType) ? systemType : "") && Equals(values.GetValueOrDefault("SchoolSystemType"), "")
+                    && source.TryGetValue("來源單位", out var provider) && provider == "TVEDB")
+                { values["SchoolSystemType"] = "一般系所"; differences.Add("TvedbSystemTypeDefaultsToGeneral:SchoolSystemType"); }
+            }
             if (table is "SYS_B_TEACHER" or "SYS_B_TEACHER_WRONG")
             {
                 // conversion-write-integrity.md: Ulist reads Chinese labels through DATA_NAME.
                 var rank = source.TryGetValue("聘書職級", out var rawRank) ? rawRank.Trim() : "";
-                values["RANK"] = rank.Length == 0 || rank == "-" || rank.Equals("NULL", StringComparison.OrdinalIgnoreCase) ? null : rank;
+                // U25: a blank rank is stored as 「無」 like every published period.
+                values["RANK"] = rank.Length == 0 || rank == "-" || rank.Equals("NULL", StringComparison.OrdinalIgnoreCase) ? "無" : rank;
                 differences.Add("UlistRankUsesSourceLabel:RANK");
                 if (Equals(values.GetValueOrDefault("TEACHER_TYPE"), "Teacher"))
                 {

@@ -180,6 +180,25 @@ public sealed class ImportProjectionTests
         Assert.Equal(2, plan.Candidates.Count(c => c.Table == "SYS_B_UNIVERSITY_AREA"));
         Assert.DoesNotContain(plan.Dispositions, d => d.Status == "AcceptedExistingParent");
     }
+    [Theory]
+    [InlineData("正常", "Y")] [InlineData("已停招", "N")] [InlineData("Y", "Y")] [InlineData("N", "N")] [InlineData("y", "Y")]
+    public void TvedbProgramStatusWordsAreStoredAsYN_U25(string source, string stored)
+    {
+        // 技專表5 學制狀態填「正常」／「已停招」；往年靠人工整合檔改成 Y／N，現在由匯入轉碼。
+        var p = ImportCandidateTests.Change(ValidFixture(), "學制", new() { ["學制狀態"] = source });
+        var program = Assert.Single(Plan(p).Candidates, c => c.Table == "SYS_B_DEP_DET");
+        Assert.Equal(stored, program.Values["STATUS"]);
+    }
+    [Fact]
+    public void TvedbBlankSystemTypeDefaultsToGeneralDepartment_U25()
+    {
+        // 技專沒有單位類別欄；往年公開資料在庫內補「一般系所」。有值時保留原值。
+        var p = ImportCandidateTests.Change(ValidFixture(), "學制", new() { ["單位類別"] = "" });
+        Assert.Equal("TVEDB", p.Tables.Single(t => t.Schema.Name == "學制").Rows[0].Provider);
+        Assert.Equal("一般系所", Assert.Single(Plan(p).Candidates, c => c.Table == "SYS_B_DEP_DET").Values["SchoolSystemType"]);
+        p = ImportCandidateTests.Change(ValidFixture(), "學制", new() { ["單位類別"] = "特殊專班" });
+        Assert.Equal("特殊專班", Assert.Single(Plan(p).Candidates, c => c.Table == "SYS_B_DEP_DET").Values["SchoolSystemType"]);
+    }
     [Fact]
     public void CampusSkipReasonIsRetainedForEverySourceIncludingReusedParents()
     {

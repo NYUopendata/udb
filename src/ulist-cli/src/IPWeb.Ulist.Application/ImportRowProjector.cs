@@ -81,8 +81,11 @@ internal sealed class ImportRowProjector(ImportScope scope, ImportReferenceSnaps
                 Contact(false);
                 break;
             case "學制":
-                Map(("DEP_CLASS_NAME", "班別名稱"), ("DEP_DET_NAME", "學制名稱"), ("STATUS", "學制狀態"),
-                    ("COMMENT", "備註"), ("Additional", "系統補充"), ("SchoolSystemType", "單位類別"));
+                Map(("DEP_CLASS_NAME", "班別名稱"), ("DEP_DET_NAME", "學制名稱"), ("COMMENT", "備註"), ("Additional", "系統補充"));
+                // U25: 技專學制狀態填「正常」／「已停招」、沒有單位類別欄；往年人工整合檔改成Y／N並於庫內補「一般系所」。
+                values["STATUS"] = Parsed(ProgramStatus.Parse(T("學制狀態")), "學制狀態").Value;
+                var systemType = T("單位類別");
+                values["SchoolSystemType"] = systemType.Length == 0 && row.Provider == "TVEDB" ? "一般系所" : systemType;
                 values["CUSTOMIEZ_SYSTEM_ID"] = "-"; // Original command never sets this field.
                 values["DEP_DET_ID"] = references.SchoolSystem(row.Provider, T("學制代碼"));
                 values["REQUIRED_CREDIT"] = Number("畢業學分", CreditValue.Parse, v => v.Value);
@@ -100,9 +103,10 @@ internal sealed class ImportRowProjector(ImportScope scope, ImportReferenceSnaps
                     throw new ImportFieldException("JobTitle.Required", "職稱", "主管職稱必填；保留原文，不補成教師或其他職稱");
                 values["JOB_TITLE"] = title;
                 // Ulist consumers join RANK to the Chinese DATA_NAME, not the legacy internal English Id.
+                // U25: a blank rank is stored as 「無」, as every published period before 115 did.
                 var rank = T("聘書職級");
                 values["RANK"] = rank.Length == 0 || rank == "-" || rank.Equals("NULL", StringComparison.OrdinalIgnoreCase)
-                    ? null : Parsed(ContractRank.Parse(rank), "聘書職級").Value;
+                    ? "無" : Parsed(ContractRank.Parse(rank), "聘書職級").Value;
                 values["GENDER"] = Parsed(Gender.Parse(T("性別")), "性別").Id;
                 values["ORGAN"] = TeacherPath(row) == "University" ? T("單位名稱") : null;
                 values["OFFICE"] = "-";

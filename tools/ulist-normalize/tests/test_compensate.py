@@ -199,6 +199,50 @@ class CompensateTests(unittest.TestCase):
         self.assertEqual(2, len(c.read_rows(out2 / 'standard.xlsx', contract)['校區']))
         self.assertEqual(1, json.loads((out2 / 'compensation-log.json').read_text())['counts']['MainCampusRowsMissing'])
 
+    def test_unknown_county_code_is_replaced_from_the_previous_period_by_county_name(self):
+        # 5035 建國科大 files "M2_1"; the previous period used "M2" for 彰化縣. Rebuild the package with that code on the first campus.
+        entry = next(e for e in self.source_manifest['sources'] if e['table'] == '校區')
+        book = openpyxl.load_workbook(entry['path'])
+        sheet = book.active
+        profile = json.loads((n.PROFILE_ROOT / 'tvedb-114-v1.json').read_text())
+        columns = {col['target']: col['column'] for col in profile['sheets']['校區']['columns'] if col['target']}
+        sheet.cell(row=2, column=columns['縣市別代碼'], value='M2_1'); sheet.cell(row=2, column=columns['縣市別名稱'], value='彰化縣')
+        sheet.cell(row=3, column=columns['縣市別代碼'], value='N1'); sheet.cell(row=3, column=columns['縣市別名稱'], value='臺北市')
+        book.save(entry['path']); book.close()
+        entry['sha256'] = n.sha(Path(entry['path']))
+        request = self.root / 'input3.json'
+        request.write_text(json.dumps(self.source_manifest, ensure_ascii=False))
+        self.package = self.root / 'package3'
+        n.normalize(request, self.package)
+        self.campus_ids = self.campus_row_ids()
+        previous = [dict(Provider='TVEDB', SchoolId='0001', Name='原值0', Address='原值0', DeliveryFlag='Y', UniversityKey='U', CampusKey='C0', Category='0',
+                         Detail=dict(CountyId='M2', CountyName='彰化縣')),
+                    dict(Provider='TVEDB', SchoolId='0001', Name='原值1', Address='原值1', DeliveryFlag='N', UniversityKey='U', CampusKey='C1', Category='1',
+                         Detail=dict(CountyId='N1', CountyName='臺北市'))]
+        out = self.root / 'out'
+        c.compensate(self.package, self.report([('Filled', 'Y'), ('Filled', 'N')], baseline_rows=previous), out)
+        contract = json.loads(n.CONTRACT_PATH.read_text())
+        headers = next(s for s in contract['sheets'] if s['name'] == '校區')['headers']
+        rows = c.read_rows(out / 'standard.xlsx', contract)['校區']
+        self.assertEqual(['M2', 'N1'], [row[headers.index('縣市別代碼')] for row in rows])
+        log = json.loads((out / 'compensation-log.json').read_text())
+        entry = next(e for e in log['entries'] if e['rule'] == 'CountyCodeFromCountyName')
+        self.assertEqual(('M2_1', 'M2', '彰化縣'), (entry['original'], entry['value'], entry['basis']['county_name']))
+        self.assertNotIn('CountyCodeUnresolved', log['counts'])
+        # A name the previous period does not know: nothing is changed, the row is logged.
+        sheet_book = openpyxl.load_workbook(entry_path := Path(self.source_manifest['sources'][[e['table'] for e in self.source_manifest['sources']].index('校區')]['path']))
+        sheet_book.active.cell(row=2, column=columns['縣市別名稱'], value='火星'); sheet_book.save(entry_path); sheet_book.close()
+        self.source_manifest['sources'][[e['table'] for e in self.source_manifest['sources']].index('校區')]['sha256'] = n.sha(entry_path)
+        request.write_text(json.dumps(self.source_manifest, ensure_ascii=False))
+        self.package = self.root / 'package4'
+        n.normalize(request, self.package)
+        self.campus_ids = self.campus_row_ids()
+        out2 = self.root / 'out2'
+        c.compensate(self.package, self.report([('Filled', 'Y'), ('Filled', 'N')], baseline_rows=previous), out2)
+        rows = c.read_rows(out2 / 'standard.xlsx', contract)['校區']
+        self.assertEqual('M2_1', rows[0][headers.index('縣市別代碼')])
+        self.assertEqual(1, json.loads((out2 / 'compensation-log.json').read_text())['counts']['CountyCodeUnresolved'])
+
     def test_report_without_baseline_category_is_rejected(self):
         previous = [dict(Provider='TVEDB', SchoolId='0001', Name='原值1', Address='原值1', DeliveryFlag='Y', UniversityKey='U', CampusKey='C1')]
         with self.assertRaises(n.NormalizationError) as error:

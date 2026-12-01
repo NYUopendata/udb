@@ -4,7 +4,7 @@ using Microsoft.Data.SqlClient;
 
 namespace IPWeb.Ulist.IntegrationTests;
 
-public sealed class TeacherRankNullDatabaseTests : IAsyncLifetime
+public sealed class TeacherRankNoneDatabaseTests : IAsyncLifetime
 {
     private readonly ImportCommitDatabaseTests database = new();
     public Task InitializeAsync() => database.InitializeAsync();
@@ -13,7 +13,7 @@ public sealed class TeacherRankNullDatabaseTests : IAsyncLifetime
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public async Task MissingRankPersistsAsSqlNullInNormalAndWrongTables(bool wrong)
+    public async Task MissingRankPersistsAsNoneInNormalAndWrongTables_U25(bool wrong)
     {
         var original = ImportCommitDatabaseTests.Prepared(rejectSchool: wrong);
         var package = original.Package with { Tables = original.Package.Tables.Select(t =>
@@ -33,7 +33,8 @@ public sealed class TeacherRankNullDatabaseTests : IAsyncLifetime
         while (await reader.ReadAsync())
         {
             count++;
-            Assert.True(reader.IsDBNull(0));
+            // U25: a blank rank is stored as 無, as every published period before 115.
+            Assert.Equal("無", reader.GetString(0));
             if (reader.GetString(2) == "Teacher") Assert.Equal("教師", reader.GetString(1));
         }
         Assert.Equal(prepared.Plan.Candidates.Count(x => x.Table == table), count);

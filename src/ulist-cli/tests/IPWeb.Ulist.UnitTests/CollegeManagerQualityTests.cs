@@ -14,7 +14,10 @@ public sealed class CollegeManagerQualityTests
     [InlineData(false, false, "N", "一般系所", "工程學院", 0, 0)]
     [InlineData(false, true, "Y", "一般系所", "不分院", 0, 0)]
     [InlineData(false, true, "Y", "特殊專班", "工程學院", 1, 0)]
-    [InlineData(false, false, "Y", "", "工程學院", 1, 0)]
+    // U25: the TVEDB fixture has no 單位類別; a blank is stored as 一般系所, so the department rule now applies to TVEDB too.
+    [InlineData(false, false, "Y", "", "工程學院", 1, 1)]
+    [InlineData(false, false, "正常", "", "工程學院", 1, 1)]
+    [InlineData(false, false, "已停招", "", "工程學院", 0, 0)]
     public void CollegeAndDepartmentManagerRequirementsAreIndependent(bool collegeManager, bool departmentManager,
         string status, string category, string collegeName, int collegeErrors, int departmentErrors)
     {

@@ -22,7 +22,7 @@ public sealed class TeacherStorageVocabularyTests
     }
     [Theory]
     [InlineData(null)] [InlineData("")] [InlineData(" ")] [InlineData("NULL")] [InlineData("null")] [InlineData("-")]
-    public void MissingRankIsNullInNormalAndWrongCandidates(string? rank)
+    public void MissingRankIsStoredAsNoneInNormalAndWrongCandidates_U25(string? rank)
     {
         foreach (var wrong in new[] { false, true })
         {
@@ -33,7 +33,7 @@ public sealed class TeacherStorageVocabularyTests
             var rows = ImportProjectionTests.Plan(p).Candidates.Where(c => ids.Contains(c.SourceRowId) &&
                 c.Table == (wrong ? "SYS_B_TEACHER_WRONG" : "SYS_B_TEACHER")).ToArray();
             Assert.Equal(ids.Count, rows.Length);
-            Assert.All(rows, c => Assert.Null(c.Values["RANK"]));
+            Assert.All(rows, c => Assert.Equal("無", c.Values["RANK"]));
         }
     }
     [Fact]

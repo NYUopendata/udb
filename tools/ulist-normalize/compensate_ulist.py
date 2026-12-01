@@ -18,6 +18,9 @@ Rules (user decision 2026-11-09, decisions.md U19):
   (MainCampusUnresolved).
 - MainCampusAddedFromPreviousPeriod: a school without any campus row gets one row copied from the previous
   period's unique main campus, marked in provenance with source_sheet=額外補償 (else MainCampusRowsMissing).
+- CountyCodeFromCountyName (U25, 2026-12-01): a 縣市別代碼 outside the previous period's county code set
+  (e.g. 5035 "M2_1", fixed by hand in the database every year) is replaced by the code the previous period used
+  for the row's 縣市別名稱; without a unique name match it is logged as CountyCodeUnresolved and left as filed.
 Every filled value is recorded in provenance.jsonl ("compensations") and in compensation-log.json/xlsx.
 """
 from __future__ import annotations
@@ -112,6 +115,7 @@ def compensate(package: Path, campus_report: Path, output: Path, contract_path=C
             raise NormalizationError('CampusReportDuplicateRow')
         deliveries[identifier] = row
     baseline = report['Baseline']
+    county_codes, county_by_name = known_counties(baseline)
 
     tables = read_rows(package / 'standard.xlsx', contract)
     schemas = {s['name']: s for s in contract['sheets']}
@@ -134,6 +138,18 @@ def compensate(package: Path, campus_report: Path, output: Path, contract_path=C
             for column in CONTACT_COLUMNS.get(name, []):
                 if is_blank(row[index[column]]):
                     fill(column, NONE, 'BlankContactToNone', 'blank-means-none')
+            if name == '校區' and county_codes and not is_blank(row[index['縣市別代碼']]) \
+                    and str(row[index['縣市別代碼']]).strip() not in county_codes:
+                # CountyCodeFromCountyName (U25): a county code outside the previous period's code set (e.g. 5035 "M2_1")
+                # is replaced by the code the previous period used for the same county name; otherwise it is logged.
+                county = str(row[index['縣市別名稱']] or '').strip()
+                code = county_by_name.get(county)
+                if code:
+                    fill('縣市別代碼', code, 'CountyCodeFromCountyName',
+                         dict(county_name=county, baseline_year=baseline['Year'], baseline_semester=baseline['Semester'], baseline_section=baseline['Section']))
+                else:
+                    log.append(dict(standard_sheet=name, standard_row=number, source_row_id=row_id, column='縣市別代碼', original=row[index['縣市別代碼']],
+                                    value=None, rule='CountyCodeUnresolved', basis=dict(county_name=county, known_codes=sorted(county_codes))))
             if name == '校區' and is_blank(row[index['公函發送地']]):
                 result = deliveries.get(row_id)
                 if result is None:
@@ -219,6 +235,26 @@ def compensate(package: Path, campus_report: Path, output: Path, contract_path=C
     except Exception:
         shutil.rmtree(staging, ignore_errors=True)
         raise
+
+
+def known_counties(baseline):
+    """County codes of the previous period and a county-name to code map from the baseline campus details.
+    Names that map to more than one code are dropped so the rule never guesses."""
+    codes, by_name, ambiguous = set(), {}, set()
+    for row in baseline.get('Rows', []):
+        detail = row.get('Detail') or {}
+        code = str(detail.get('CountyId') or '').strip()
+        county = str(detail.get('CountyName') or '').strip()
+        if not code:
+            continue
+        codes.add(code)
+        if county:
+            if county in by_name and by_name[county] != code:
+                ambiguous.add(county)
+            by_name[county] = code
+    for county in ambiguous:
+        by_name.pop(county, None)
+    return codes, by_name
 
 
 def previous_campus(baseline, provider, school, name, address):
