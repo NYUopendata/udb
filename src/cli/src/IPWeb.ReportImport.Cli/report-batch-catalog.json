@@ -639,6 +639,18 @@
         "HEIP_114_PRODUCTION.dbo.OPENDATA_STAT_T_FOREIGN_TEACHER_UNIVERSITY_STATISTICS_REPORT_VIEW"
       ]
     },
+    "STAT_STUDENT_RETENTION_RATE_STATISTICS": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.STAT_STUDENT_RETENTION_RATE_STATISTICS",
+      "reports": [
+        {
+          "reportId": "StudbUniversityStudentSchoolAttendanceRate",
+          "reportDisplayKey": "00001542EC99"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_S_STUDB_UNIVERSITY_STUDENT_SCHOOL_ATTENDANCE_RATE_REPORT_VIEW"
+      ]
+    },
     "MOE_TEACHER_AVG_SALARY": {
       "rawReference": "HEIP_114_PRODUCTION.dbo.MOE_TEACHER_AVG_SALARY",
       "reports": [

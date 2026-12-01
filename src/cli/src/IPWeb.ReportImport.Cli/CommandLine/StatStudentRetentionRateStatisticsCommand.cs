@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using IPWeb.ReportImport.Cli.Accounting;
 using IPWeb.ReportImport.Cli.Configuration;
+using IPWeb.ReportImport.Cli.Infrastructure.Batch;
 using IPWeb.ReportImport.Cli.Infrastructure.Database;
 using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 using IPWeb.ReportImport.Cli.Queries;
@@ -23,7 +24,7 @@ public static class StatStudentRetentionRateStatisticsCommand
     {
         if (args.Length == 0 || args.Contains("--help", StringComparer.OrdinalIgnoreCase))
         {
-            output.WriteLine("Usage: ipweb-import student-stat-student-retention-rate-statistics import --file <xlsx> [--sheet 學16.學士班以下就學穩定率] [--target json|mssql] [--output <artifact.json>] [--format json] [--university-lookup legacy|dapper]");
+            output.WriteLine("Usage: ipweb-import student-stat-student-retention-rate-statistics import --file <xlsx> [--manifest <normalization.manifest.json>] [--sheet 學16.學士班以下就學穩定率] [--target json|mssql] [--output <artifact.json>] [--format json] [--university-lookup legacy|dapper]");
             return 0;
         }
 
@@ -70,13 +71,22 @@ public static class StatStudentRetentionRateStatisticsCommand
             return 2;
         }
 
+        // 表冊批次（契約 report_batch，2026-12-01）：帶 --manifest 時以 manifest 追溯原件；DATA_SOURCE 仍為 STUDB（學基庫）。
+        var manifestPath = values.GetValueOrDefault("--manifest");
+        if (values.ContainsKey("--manifest") && string.IsNullOrWhiteSpace(manifestPath))
+        {
+            error.WriteLine("Missing value for option: --manifest <normalization.manifest.json>");
+            return 64;
+        }
+
         var request = new StatStudentRetentionRateStatisticsImportRequest(
             FilePath: filePath,
             SheetName: values.GetValueOrDefault("--sheet") ?? "學16.學士班以下就學穩定率",
             DryRun: target == StatStudentRetentionRateStatisticsPersistenceTarget.Json,
             OutputFormat: "json",
             Target: target,
-            OutputPath: values.GetValueOrDefault("--output"));
+            OutputPath: values.GetValueOrDefault("--output"),
+            SourceManifestPath: manifestPath);
 
         if (!TryCreateReferenceResolvers(
                 values.GetValueOrDefault("--university-lookup", "legacy"),
@@ -168,7 +178,7 @@ public static class StatStudentRetentionRateStatisticsCommand
 
         persistence = new SqlStatStudentRetentionRateStatisticsPersistence(
             new SqlAccountingDbContextFactory(connectionString),
-            new DapperSysSequenceService());
+            new DapperSysSequenceService(), null, new SqlReportBatchService(ReportBatchCatalog.LoadDefault()));
         issue = default!;
         return true;
     }
