@@ -1,0 +1,146 @@
+{
+  "schema": "ipweb.school.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "school-graduate-credit-structure-tvedb",
+      "fileNamePattern": "^校務類\\(剔30\\+\\)3\\.xlsx$",
+      "sheetName": "校3(剔30+)",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校代碼(統計處)",
+          "學校名稱",
+          "學院",
+          "單位代碼(統計處)",
+          "單位名稱",
+          "學制班別",
+          "畢業專業學分數-必修",
+          "畢業專業學分數-選修",
+          "畢業通識/共同學分數-必修",
+          "畢業通識/共同學分數-選修",
+          "畢業實習學分數-校內必修",
+          "畢業實習學分數-校內選修",
+          "畢業實習學分數-校外必修",
+          "畢業實習學分數-校外選修",
+          "其他畢業學分數",
+          "畢業總學分數"
+        ]
+      ],
+      "headers": [
+        "原始列號",
+        "原始列序",
+        "學年度",
+        "學校代碼",
+        "學院名稱",
+        "學系代碼(舊制統計處)",
+        "學系代碼(新制統計處代碼)",
+        "學系名稱",
+        "學制名稱",
+        "學制代碼",
+        "畢業專業學分數必修",
+        "畢業專業學分數選修",
+        "畢業通識/共同學分數必修",
+        "畢業通識/共同學分數選修",
+        "畢業實習學分數校內必修",
+        "畢業實習學分數校內選修",
+        "畢業實習學分數校外必修",
+        "畢業實習學分數校外選修",
+        "其他畢業學分數",
+        "畢業總學分數",
+        "存在欄位順序"
+      ],
+      "stopBefore": [],
+      "output": {
+        "fileNamePrefix": "校務類",
+        "reportName": "校3-tvedb"
+      },
+      "physicalProjection": {
+        "columns": [
+          {
+            "sourceColumn": 1,
+            "targetHeader": "學年度"
+          },
+          {
+            "sourceColumn": 2,
+            "targetHeader": "學校代碼"
+          },
+          {
+            "sourceColumn": 4,
+            "targetHeader": "學院名稱"
+          },
+          {
+            "sourceColumn": 5,
+            "targetHeader": "學系代碼(新制統計處代碼)"
+          },
+          {
+            "sourceColumn": 6,
+            "targetHeader": "學系名稱"
+          },
+          {
+            "sourceColumn": 7,
+            "targetHeader": "學制名稱"
+          },
+          {
+            "sourceColumn": 8,
+            "targetHeader": "畢業專業學分數必修"
+          },
+          {
+            "sourceColumn": 9,
+            "targetHeader": "畢業專業學分數選修"
+          },
+          {
+            "sourceColumn": 10,
+            "targetHeader": "畢業通識/共同學分數必修"
+          },
+          {
+            "sourceColumn": 11,
+            "targetHeader": "畢業通識/共同學分數選修"
+          },
+          {
+            "sourceColumn": 12,
+            "targetHeader": "畢業實習學分數校內必修"
+          },
+          {
+            "sourceColumn": 13,
+            "targetHeader": "畢業實習學分數校內選修"
+          },
+          {
+            "sourceColumn": 14,
+            "targetHeader": "畢業實習學分數校外必修"
+          },
+          {
+            "sourceColumn": 15,
+            "targetHeader": "畢業實習學分數校外選修"
+          },
+          {
+            "sourceColumn": 16,
+            "targetHeader": "其他畢業學分數"
+          },
+          {
+            "sourceColumn": 17,
+            "targetHeader": "畢業總學分數"
+          }
+        ],
+        "sourceRowHeader": "原始列號",
+        "sourceRowOrdinalHeader": "原始列序",
+        "rowInventoryPolicy": "physical-rows",
+        "presenceHeader": "存在欄位順序",
+        "formulaPolicy": "reject",
+        "mergedPolicy": "declared-header-only",
+        "blankRowPolicy": "stop-and-report-remainder",
+        "blankTailPolicy": "stop-when-blank-column-index-exceeds-physical-cell-count",
+        "numericFormats": {
+          "0": "binary64-g15-finite-abs-lt-1e8-scale-lte-2",
+          "49": "binary64-g15-finite-abs-lt-1e8-scale-lte-2"
+        },
+        "headerRows": [
+          1
+        ],
+        "headerMergedRanges": []
+      },
+      "target": {
+        "dataSource": "TVEDB"
+      }
+    }
+  ]
+}

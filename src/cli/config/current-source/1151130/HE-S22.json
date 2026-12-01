@@ -1,0 +1,94 @@
+{
+  "schema": "ipweb.student.normalization-config.v1",
+  "mappings": [
+    {
+      "id": "student-internship-institution-current-details",
+      "fileNamePattern": "^115【校庫】學生類3\\.xlsx$",
+      "sheetName": "(X)學10-2",
+      "sourceHeaders": [
+        [
+          "學年度",
+          "學校代碼",
+          "學校名稱",
+          "統計處單位代碼",
+          "單位名稱",
+          "學制名稱",
+          "學制",
+          "實習場所國別代碼",
+          "實習場所國別",
+          "實習機構資訊-行業別",
+          "實習機構資訊-機構名稱",
+          "實習機構資訊-統一編號",
+          "學生實際實習場所-縣市別",
+          "學生實際實習場所-地址",
+          "僅勞保",
+          "僅校外實習保險",
+          "兩者皆有",
+          "兩者皆無",
+          "工資",
+          "獎學金",
+          "津貼",
+          "無",
+          "單位類別"
+        ]
+      ],
+      "headers": [
+        "學年度",
+        "學校代碼",
+        "學系代碼",
+        "學系名稱",
+        "學制名稱",
+        "實習機構行業別",
+        "實習機構數",
+        "投保勞保",
+        "投保校外實習保險",
+        "投保兩者皆有",
+        "投保兩者皆無",
+        "待遇工資",
+        "待遇獎學金",
+        "待遇津貼",
+        "待遇無"
+      ],
+      "stopBefore": [],
+      "target": {
+        "dataSource": "HEDB"
+      },
+      "columnMapping": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        10,
+        null,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "missingColumns": [
+        {
+          "outputColumn": 7,
+          "reason": "來源未提供此欄；保留空白交由CLI依既有契約處理"
+        }
+      ],
+      "valueTransforms": [
+        {
+          "operation": "mapText",
+          "outputColumns": [
+            5
+          ],
+          "mapping": {
+            "五年制專科班": "五專(日)"
+          },
+          "unmapped": "preserve",
+          "reason": "經核准的來源文字NULL轉空或學制名稱別名；不補數值"
+        }
+      ]
+    }
+  ]
+}
