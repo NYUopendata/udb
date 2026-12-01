@@ -9,7 +9,8 @@ public sealed record StatUniversityRegistrationRateStatisticsImportRequest(
     bool DryRun,
     string OutputFormat,
     StatUniversityRegistrationRateStatisticsPersistenceTarget Target = StatUniversityRegistrationRateStatisticsPersistenceTarget.Json,
-    string? OutputPath = null);
+    string? OutputPath = null,
+    string? SourceManifestPath = null);
 
 [DataContract("student.stat_university_registration_rate_statistics.persistence_target")]
 public enum StatUniversityRegistrationRateStatisticsPersistenceTarget

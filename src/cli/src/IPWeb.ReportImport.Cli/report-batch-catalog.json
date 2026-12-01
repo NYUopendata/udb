@@ -527,6 +527,42 @@
         "HEIP_114_PRODUCTION.dbo.OPENDATA_T_SIRD_PRIVATE_UNIVERSITY_RESEARCH_BACK_PAY_REPORT_VIEW"
       ]
     },
+    "STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS",
+      "reports": [
+        {
+          "reportId": "StatDepartmentRegistrationRate",
+          "reportDisplayKey": "00001454D3EE"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW"
+      ]
+    },
+    "STAT_SYSTEM_REGISTRATION_RATE_STATISTICS": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.STAT_SYSTEM_REGISTRATION_RATE_STATISTICS",
+      "reports": [
+        {
+          "reportId": "StatSystemRegistrationRate",
+          "reportDisplayKey": "00001454D3EF"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_STAT_SYSTEM_REGISTRATION_RATE_STATISTICS_REPORT_VIEW"
+      ]
+    },
+    "STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS",
+      "reports": [
+        {
+          "reportId": "StatUniversityRegistrationRate",
+          "reportDisplayKey": "00001454D3F0"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW"
+      ]
+    },
     "STAT_UNIVERSITY_TEACHER_STUDENT_RATIO": {
       "rawReference": "HEIP_114_PRODUCTION.dbo.STAT_UNIVERSITY_TEACHER_STUDENT_RATIO",
       "reports": [

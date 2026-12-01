@@ -1,3 +1,5 @@
+using IPWeb.ReportImport.Cli.Accounting;
+using IPWeb.ReportImport.Cli.Infrastructure.Batch;
 using IPWeb.ReportImport.Cli.Infrastructure.Database;
 using IPWeb.AccountingImport.Contracts.Student;
 
@@ -6,7 +8,8 @@ namespace IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 public sealed class SqlStatSystemRegistrationRateStatisticsPersistence(
     IAccountingDbContextFactory contextFactory,
     ISysSequenceService sysSequenceService,
-    Func<DateTime>? clock = null) : IStatSystemRegistrationRateStatisticsPersistence
+    Func<DateTime>? clock = null,
+    IReportBatchService? batch = null) : IStatSystemRegistrationRateStatisticsPersistence
 {
     private readonly Func<DateTime> _clock = clock ?? (() => DateTime.Now);
 
@@ -15,6 +18,14 @@ public sealed class SqlStatSystemRegistrationRateStatisticsPersistence(
         StatSystemRegistrationRateStatisticsImportRequest request)
     {
         using var context = contextFactory.Create();
+        // 表冊批次（契約 report_batch，2026-12-01）：已遷移時配號前確認單一學年與單一來源，期別由 RPT_MST_KEY 經 SYS_RPT_MST 解析；
+        // 帶 --manifest 卻未遷移即拒絕，不退回無批次寫入；已遷移未帶 manifest 由 Prepare 拒絕（不寫入 BATCH_ID NULL）。
+        var batchStart = ReportBatchScope.Prepare(batch, context, writePlan.TableName, writePlan.Rows.Count,
+            writePlan.Rows.Select(r => r.RptMstKey).Distinct(StringComparer.Ordinal).Select(k => batch!.ResolveReportPeriod(context, k)),
+            writePlan.Rows.Select(r => r.DataSource), request.SourceManifestPath);
+        if (batchStart is null && batch is not null && request.SourceManifestPath is not null && writePlan.Rows.Count > 0)
+            throw new AccountingImportException([new("BatchNotMigrated",
+                $"{writePlan.TableName} 尚未遷移（無 BATCH_ID 或未登記表冊對照）；帶 --manifest 時不做無批次寫入。", null, null)]);
         var keys = sysSequenceService.GetsysKey(context, "SEQ_RPT", writePlan.Rows.Count);
         var trxDate = _clock().ToString("yyyy/MM/dd HH:mm:ss");
         var rows = writePlan.Rows.Select((row, index) =>
@@ -47,7 +58,10 @@ public sealed class SqlStatSystemRegistrationRateStatisticsPersistence(
             FOREIGN_REGISTER_COUNT: row.ForeignRegisterCount);
         });
 
-        context.BulkInsert(StatSystemRegistrationRateStatisticsDataTable.Create(rows));
+        using var table = StatSystemRegistrationRateStatisticsDataTable.Create(rows);
+        var handle = ReportBatchScope.Begin(batch, context, batchStart, table);
+        context.BulkInsert(table);
+        ReportBatchScope.Complete(batch, context, handle, writePlan.Rows.Count);
         context.Commit();
 
         return new StatSystemRegistrationRateStatisticsPersistenceResult(

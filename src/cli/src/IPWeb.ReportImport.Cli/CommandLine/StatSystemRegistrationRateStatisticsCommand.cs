@@ -2,7 +2,9 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using IPWeb.ReportImport.Cli.Accounting;
 using IPWeb.ReportImport.Cli.Configuration;
+using IPWeb.ReportImport.Cli.Infrastructure.Batch;
 using IPWeb.ReportImport.Cli.Infrastructure.Database;
+using IPWeb.ReportImport.Cli.Infrastructure.Normalization;
 using IPWeb.ReportImport.Cli.Infrastructure.Persistence;
 using IPWeb.ReportImport.Cli.Queries;
 using IPWeb.ReportImport.Cli.Student;
@@ -23,7 +25,7 @@ public static class StatSystemRegistrationRateStatisticsCommand
     {
         if (args.Length == 0 || args.Contains("--help", StringComparer.OrdinalIgnoreCase))
         {
-            output.WriteLine("Usage: ipweb-import student-stat-system-registration-rate-statistics import --file <xlsx> [--sheet 學12-2] [--target json|mssql] [--output <artifact.json>] [--format json] [--university-lookup legacy|dapper]");
+            output.WriteLine("Usage: ipweb-import student-stat-system-registration-rate-statistics import --file <xlsx> [--manifest <normalization.manifest.json>] [--sheet 學12-2] [--target json|mssql] [--output <artifact.json>] [--format json] [--university-lookup legacy|dapper]");
             return 0;
         }
 
@@ -70,13 +72,39 @@ public static class StatSystemRegistrationRateStatisticsCommand
             return 2;
         }
 
+        // 表冊批次（契約 report_batch，2026-12-01）：帶 --manifest 時來源由 manifest／標準化檔名判斷，必須為 STAT。
+        var manifestPath = values.GetValueOrDefault("--manifest");
+        if (values.ContainsKey("--manifest") && string.IsNullOrWhiteSpace(manifestPath))
+        {
+            error.WriteLine("Missing value for option: --manifest <normalization.manifest.json>");
+            return 64;
+        }
+        if (manifestPath is not null)
+        {
+            string? resolved;
+            try { resolved = DataSourceResolver.Resolve(filePath, null, null); }
+            catch (AccountingImportException ex)
+            {
+                var first = ex.Issues.FirstOrDefault();
+                output.WriteLine(JsonSerializer.Serialize(FailedOutcome(new(first?.Code ?? "DataSourceUnresolved", first?.Message ?? ex.Message, null, "DataSource")), JsonOptions));
+                return 2;
+            }
+            if (resolved != "STAT")
+            {
+                output.WriteLine(JsonSerializer.Serialize(FailedOutcome(new(
+                    "DataSourceMismatch", $"manifest 來源 {resolved} 不是 STAT。", null, "DataSource")), JsonOptions));
+                return 2;
+            }
+        }
+
         var request = new StatSystemRegistrationRateStatisticsImportRequest(
             FilePath: filePath,
             SheetName: values.GetValueOrDefault("--sheet") ?? "學12-2",
             DryRun: target == StatSystemRegistrationRateStatisticsPersistenceTarget.Json,
             OutputFormat: "json",
             Target: target,
-            OutputPath: values.GetValueOrDefault("--output"));
+            OutputPath: values.GetValueOrDefault("--output"),
+            SourceManifestPath: manifestPath);
 
         if (!TryCreateReferenceResolvers(
                 values.GetValueOrDefault("--university-lookup", "legacy"),
@@ -168,7 +196,7 @@ public static class StatSystemRegistrationRateStatisticsCommand
 
         persistence = new SqlStatSystemRegistrationRateStatisticsPersistence(
             new SqlAccountingDbContextFactory(connectionString),
-            new DapperSysSequenceService());
+            new DapperSysSequenceService(), null, new SqlReportBatchService(ReportBatchCatalog.LoadDefault()));
         issue = default!;
         return true;
     }
