@@ -40,8 +40,8 @@ CLI提供import的`--compare-campuses-only`唯讀路徑，讀標準Excel並產�
 
 ## I6候選資料的第二次檢查
 
-import validate已接入補值結果及錯誤Excel。原Organization.AddLocation對相同非空外部ID保留首筆，Location.Create對空ID則產獨立身份；所有來源列仍各有結果。候選重用與欄位拒絕後，再檢查實際候選恰好一Y，防止來源比對雖通過但候選已丟掉Y。
+import validate已接入補值結果及錯誤Excel。校區身分依U24（2026-12-01）為學校＋校區名稱＋地址；整列相同的重複校區才沿用首筆並揭露為AcceptedExistingParent，所有來源列仍各有結果。候選重用與欄位拒絕後，再檢查實際候選恰好一Y，防止來源比對雖通過但候選已丟掉Y。
 
-全量發現技專5065馬偕學校財團法人馬偕醫護管理專科學校的兩筆校區ID都為0，首筆N／後筆Y。依原碼重用首筆後無Y，故兩筆列CampusProjectionDeliveryInvariant待修正，沒有自選新Y或將該校加入核定skip。元培5009四筆也為重複ID；四筆來源均保留UserApprovedCampusDataIssue，即使候選父記錄只保留首筆，也不遺失核定原因。
+U24以前沿用原Organization.AddLocation對相同非空「校庫校區唯一識別碼」保留首筆、空ID產獨立身份。全量發現技專5065馬偕學校財團法人馬偕醫護管理專科學校的兩筆校區ID都為0，首筆N／後筆Y，依原碼重用首筆後無Y，兩筆列CampusProjectionDeliveryInvariant。115 second再查114兩次技專表3：該欄全部只有0／1／2，就是校區分類代碼，高科大1025五個本部、聖母5076兩個本部同樣同碼，115 first因此少寫7列；去年人工整合檔沒有這欄，舊程式從未觸發。故改以名稱＋地址為身分，不再把分類代碼當識別碼。元培5009四筆整列相同且比對Unresolved，仍整校拒絕待學校修正；四筆來源均保留原因，即使候選父記錄只保留首筆，也不遺失。
 
 I3的148校比對通過是來源補值機制證據，不是I6投影後校區可全部寫入的證據。I7完整commit已在隔離容器執行；元培四筆skip原因及馬偕兩筆拒絕均保存在來源結果／issue，詳[交易驗收](import-commit.md)。

@@ -109,11 +109,12 @@ public sealed class ImportProjectionTests
         Assert.Equal(5, plan.Issues.Count(i => i.Code == "UL-R11"));
         Assert.All(plan.Issues.Where(i => i.Code == "UL-R11"), i => Assert.Equal("ExcludedUndeclaredDepartment", i.ReportEligibility));
     }
-    private static VerifiedImportPackage AddCampus(VerifiedImportPackage p)
+    private static VerifiedImportPackage AddCampus(VerifiedImportPackage p, string? name = "第二校區", string? address = null)
     {
         var table = p.Tables.Single(t => t.Schema.Name == "校區"); var first = table.Rows[0];
         var values = first.Values.ToArray(); values[first.Schema.Column("來源列識別碼")] = "additional-campus";
-        values[first.Schema.Column("校區名稱")] = "第二校區";
+        if (name is not null) values[first.Schema.Column("校區名稱")] = name;
+        if (address is not null) values[first.Schema.Column("地址")] = address;
         var row = new StandardSourceRow(first.Schema, first.RowNumber + 1, values);
         var origins = p.Origins.ToDictionary(x => x.Key, x => x.Value);
         origins.Add(row.SourceRowId, origins[first.SourceRowId] with { SourceRowId = row.SourceRowId, SourceRow = 3, StandardRow = row.RowNumber });
@@ -143,14 +144,41 @@ public sealed class ImportProjectionTests
         Assert.DoesNotContain(plan.Issues, i => i.Code == "UL-R04");
     }
     [Fact]
-    public void DuplicateCampusIdCannotDiscardTheOnlyDeliveryY()
+    public void IdenticalCampusRowsReuseTheFirstAndCannotDiscardTheOnlyDeliveryY()
     {
-        var p = AddCampus(ValidFixture()); var campuses = ImportCandidateTests.Campuses(p);
-        campuses = campuses with { Rows = campuses.Rows.Select((r,i) => r with { DeliveryFlag = i == 0 ? "N" : "Y" }).ToArray() };
+        // 整列相同（同校、同名、同地址）才是重複校區；首筆代表，後筆 AcceptedExistingParent。
+        var p = AddCampus(ValidFixture(), name: null); var campuses = ImportCandidateTests.Campuses(p);
         var plan = Plan(p, campuses);
+        Assert.Single(plan.Candidates, c => c.Table == "SYS_B_UNIVERSITY_AREA");
+        Assert.Single(plan.Dispositions, d => d.Status == "AcceptedExistingParent");
+        campuses = campuses with { Rows = campuses.Rows.Select((r,i) => r with { DeliveryFlag = i == 0 ? "N" : "Y" }).ToArray() };
+        plan = Plan(p, campuses);
         Assert.DoesNotContain(plan.Candidates, c => c.Table == "SYS_B_UNIVERSITY_AREA");
         Assert.Contains(plan.Issues, i => i.Code == "CampusProjectionDeliveryInvariant");
         Assert.Equal(2, plan.Dispositions.Count(d => d.Status == "Rejected"));
+    }
+    [Fact]
+    public void SameCampusExternalIdWithDifferentNamesStaysSeparate_U24()
+    {
+        // 技專把分類代碼填進「校庫校區唯一識別碼」：高科大 5 個本部同碼 0，仍是 5 個校區。
+        var p = AddCampus(ValidFixture()); var campuses = ImportCandidateTests.Campuses(p);
+        Assert.Equal(p.Tables.Single(t => t.Schema.Name == "校區").Rows[0].Text("校庫校區唯一識別碼"),
+            p.Tables.Single(t => t.Schema.Name == "校區").Rows[1].Text("校庫校區唯一識別碼"));
+        campuses = campuses with { Rows = campuses.Rows.Select((r,i) => r with { DeliveryFlag = i == 0 ? "N" : "Y" }).ToArray() };
+        var plan = Plan(p, campuses);
+        Assert.Equal(2, plan.Candidates.Count(c => c.Table == "SYS_B_UNIVERSITY_AREA"));
+        Assert.DoesNotContain(plan.Dispositions, d => d.Status is "AcceptedExistingParent" or "Rejected");
+        Assert.DoesNotContain(plan.Issues, i => i.Code == "CampusProjectionDeliveryInvariant");
+    }
+    [Fact]
+    public void SameCampusNameWithDifferentAddressStaysSeparate_U24()
+    {
+        // 中華科大 5029：本部與兩個分部校區名稱都是校名，靠地址區分。
+        var p = AddCampus(ValidFixture(), name: null, address: "雲林縣古坑鄉崁腳村南昌6之26號"); var campuses = ImportCandidateTests.Campuses(p);
+        campuses = campuses with { Rows = campuses.Rows.Select((r,i) => r with { DeliveryFlag = i == 0 ? "Y" : "N" }).ToArray() };
+        var plan = Plan(p, campuses);
+        Assert.Equal(2, plan.Candidates.Count(c => c.Table == "SYS_B_UNIVERSITY_AREA"));
+        Assert.DoesNotContain(plan.Dispositions, d => d.Status == "AcceptedExistingParent");
     }
     [Fact]
     public void CampusSkipReasonIsRetainedForEverySourceIncludingReusedParents()

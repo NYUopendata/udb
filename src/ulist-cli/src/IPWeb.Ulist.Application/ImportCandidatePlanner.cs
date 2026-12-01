@@ -102,12 +102,15 @@ public sealed class ImportCandidatePlanner(IImportStorageContract storage)
                 reused[row.SourceRowId] = row.Schema.Name == "學校" ? relation.SchoolSourceRowId! : relation.DepartmentSourceRowId!;
                 continue;
             }
-            // Original AddLocation/AddUnit retain first external ID, never teacher IDs.
+            // Original AddUnit retains the first external unit ID, never teacher IDs.
+            // U24: 「校庫校區唯一識別碼」不是校區身分。技專各校填的是校區分類代碼（0／1／2），
+            // 同校多個本部必然同碼；依原碼取首筆會併掉高科大等校的校區。校區身分改為
+            // 學校＋校區名稱＋地址，只有整列相同的重複校區才沿用首筆並揭露。
             if (row.Schema.Name is "校區" or "行政單位")
             {
-                var external = row.Text(row.Schema.Name == "校區" ? "校庫校區唯一識別碼" : "校庫單位唯一識別碼");
-                // Location.Create assigns a fresh identity only for null/empty IDs.
-                if (row.Schema.Name == "校區" && external.Length == 0) external = "generated:" + row.SourceRowId;
+                var external = row.Schema.Name == "校區"
+                    ? row.Text("校區名稱") + "\u001f" + row.Text("地址")
+                    : row.Text("校庫單位唯一識別碼");
                 var identity = (relation.SchoolSourceRowId!, row.Schema.Name, external);
                 if (firstAdditionalParents.TryGetValue(identity, out var representative))
                 { reused[row.SourceRowId] = representative; continue; }

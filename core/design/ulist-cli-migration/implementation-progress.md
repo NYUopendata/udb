@@ -55,7 +55,7 @@
 - 期間／學制／CITY基準唯讀取得1／39／22筆；技專學制碼有多筆，回到Public首筆選取並記279個多筆診斷，沒有變成整批拒絕。每批封存字典順序與hash，原無ORDER BY的跨次穩定性不宣稱已證明。
 - 實際schema檢查與候選父參照連動；非法`-`數值不轉0、超長不截斷。結果含16筆numeric(18,0)預期儲存精度變化；四種WRONG依自身容量判斷，教師正常450字／WRONG100字分開。SQL escape不污染原字串，沿用N09。
 - 全量容器`validate`：107,074來源身份獨立守恆；106,248 Accepted、15 AcceptedExistingParent、769 Rejected、3 RejectedNormalization、39標題說明；89,059正常教師、491學制WRONG、215教師WRONG、181個legacy issue候選。共1,253個結果問題／診斷，不能把issue數當拒絕列數。
-- 校區模型原碼對非空ID取首筆，空ID產獨立身份。技專5065馬偕兩校區ID同0，首筆重用後唯一Y消失，新增候選階段明示檢查並拒絕兩筆待修正；沒有擴張核定skip。元培4筆各保留跳過原因，即使父候選重用也不漏記。
+- 校區模型原碼對非空ID取首筆，空ID產獨立身份。技專5065馬偕兩校區ID同0，首筆重用後唯一Y消失，新增候選階段明示檢查並拒絕兩筆待修正；沒有擴張核定skip。元培4筆各保留跳過原因，即使父候選重用也不漏記。2026-12-01 U24：技專該欄實為分類代碼，校區身分改為學校＋名稱＋地址，詳[校區補值](campus-enrichment.md)。
 - `import-result.xlsx`有Summary／Accepted／Excluded／Rejected／Issues；附JSON摘要、參照與校區快照hash及程式hash。每列可定位原始provenance。檔案先寫私人暫存再發布新目錄，不覆蓋；所有Excel外來值為文字。
 - 240項xUnit＋NSubstitute、Release build／publish通過；初始候選3個有效RED，校區身份／唯一Y／skip保留另3個有效RED，修正後全通過。容器實際CLI回exit2／Committed=false，檢查輸入hash、全來源身份、Issues列數及26表不變，唯讀帳號寫入被拒。測畢移除容器。
 - [本批證據](evidence/implementation-candidate-validation.json)；[CLI操作](../../../src/ulist-cli/README.md)及[容器runner](../../../docker/ulist-import-mssql/README.md)。Form欄位映射與品質分支仍以靜態原碼＋手寫expected驗證，沒有全WinForms執行或寫入後逐欄等價證據，不能宣稱已完成commit。
