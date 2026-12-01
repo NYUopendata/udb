@@ -9,6 +9,12 @@ No database IO; previous-period values come only from the CLI report.
 Rules (user decision 2026-11-09, decisions.md U19):
 - BlankContactToNone: a blank (empty, the missing marker "-", or NULL) phone/fax area code or number,
   e-mail or website is filled with "無".
+- BlankExtensionToNoExtension (2026-12-01): a blank 分機號碼 of a campus, unit, department or manager row is
+  filled with "無分機號碼", the value every published SECOND period through 114 used (the 114 TVEDB integration
+  file filled the blank raw cells by hand). 傳真分機 is not stored and is left as filed.
+- BlankRemarkToDash (2026-12-01): a blank 備註 of 沿革 and 學制 is filled with the missing marker "-", and so is a
+  blank 系統補充 of 學制 when the source supplies that column (HEDB). This is what every published SECOND through 114
+  stored; TVEDB has no 系統補充 column and its value stayed blank, so a column the source does not supply is left as is.
 - DeliveryFromPreviousPeriod: a blank 公函發送地 is filled with the flag the CLI derived from the
   previous published period. For a school the CLI left unresolved, rows are matched to the previous period by
   name and address, falling back to address only (DeliveryFromPreviousPeriodByAddress); flags are filled only
@@ -50,6 +56,11 @@ CONTACT_COLUMNS = {
     '學院主管': TELECOM + ['電子郵件'],
     '系所主管': TELECOM + ['電子郵件'],
 }
+NO_EXTENSION = '無分機號碼'
+EXTENSION_SHEETS = ('校區', '學系', '行政單位', '行政主管', '學院主管', '系所主管')
+MISSING = '-'
+REMARK_COLUMNS = {'沿革': ['備註'], '學制': ['備註', '系統補充']}
+REMARK_ONLY_WHEN_SUPPLIED = {'系統補充'}
 DELIVERY_STATUSES = ('Filled', 'DerivedNonDelivery')
 MAIN_CAMPUS = ('本部', '校本部')  # CampusCategory id 0 in the CLI.
 ARTIFACTS = ['standard.xlsx', 'provenance.jsonl', 'normalization-errors.xlsx', 'normalization-result.json']
@@ -63,6 +74,13 @@ def is_blank(value) -> bool:
         return False
     text = value.strip()
     return text in ('', '-') or text.upper() == 'NULL'
+
+
+def remark_needs_marker(column, value, not_supplied) -> bool:
+    """BlankRemarkToDash: blank remark gets "-"; 系統補充 only when the source supplies the column."""
+    if value is not None and str(value).strip() != '':
+        return False
+    return not (column in REMARK_ONLY_WHEN_SUPPLIED and column in not_supplied)
 
 
 def read_rows(path: Path, contract):
@@ -118,6 +136,11 @@ def compensate(package: Path, campus_report: Path, output: Path, contract_path=C
     county_codes, county_by_name = known_counties(baseline)
 
     tables = read_rows(package / 'standard.xlsx', contract)
+    not_supplied = {}
+    with (package / 'provenance.jsonl').open(encoding='utf-8') as source:
+        for line in source:
+            record = json.loads(line)
+            not_supplied[record['source_row_id']] = set(record.get('not_supplied') or ())
     schemas = {s['name']: s for s in contract['sheets']}
     log = []
     by_row = {}
@@ -138,6 +161,11 @@ def compensate(package: Path, campus_report: Path, output: Path, contract_path=C
             for column in CONTACT_COLUMNS.get(name, []):
                 if is_blank(row[index[column]]):
                     fill(column, NONE, 'BlankContactToNone', 'blank-means-none')
+            if name in EXTENSION_SHEETS and is_blank(row[index['分機號碼']]):
+                fill('分機號碼', NO_EXTENSION, 'BlankExtensionToNoExtension', 'blank-means-no-extension')
+            for column in REMARK_COLUMNS.get(name, []):
+                if remark_needs_marker(column, row[index[column]], not_supplied.get(row_id, ())):
+                    fill(column, MISSING, 'BlankRemarkToDash', 'blank-means-missing-marker')
             if name == '校區' and county_codes and not is_blank(row[index['縣市別代碼']]) \
                     and str(row[index['縣市別代碼']]).strip() not in county_codes:
                 # CountyCodeFromCountyName (U25): a county code outside the previous period's code set (e.g. 5035 "M2_1")
@@ -386,6 +414,8 @@ def add_missing_main_campus(tables, schemas, baseline, log, by_row, manifest, sc
         for column in CONTACT_COLUMNS['校區']:
             if is_blank(values[column]):
                 values[column] = NONE
+        if is_blank(values['分機號碼']):
+            values['分機號碼'] = NO_EXTENSION
         row = [values.get(h) for h in headers]
         tables['校區'].append(row)
         standard_row = len(tables['校區']) + 1

@@ -40,6 +40,10 @@ class CompensateTests(unittest.TestCase):
                         value = '' if target in ('傳真區碼', '電子郵件', '網址') else ('NULL' if target == '傳真號碼' else '02')
                     if target == '公函發送地':
                         value = None
+                    if target == '備註':
+                        value = ''
+                    if target == '分機號碼':
+                        value = '' if name in ('校區', '行政單位') else ('NULL' if name == '系所主管' else '1234')
                     row[col['column'] - 1] = value
                 sheet.append(row)
             book.save(path)
@@ -80,6 +84,14 @@ class CompensateTests(unittest.TestCase):
         self.assertTrue(all(row['傳真區碼'] == '無' and row['傳真號碼'] == '無' and row['電話區碼'] == '02' for row in campus))
         unit = dict(zip(headers['行政單位'], tables['行政單位'][0]))
         self.assertEqual(('無', '無'), (unit['電子郵件'], unit['網址']))
+        self.assertEqual(['無分機號碼'] * 2, [row['分機號碼'] for row in campus])
+        self.assertEqual('無分機號碼', unit['分機號碼'])
+        self.assertEqual('無分機號碼', dict(zip(headers['系所主管'], tables['系所主管'][0]))['分機號碼'])
+        self.assertEqual('1234', dict(zip(headers['學系'], tables['學系'][0]))['分機號碼'])  # A filed extension is kept.
+        program = dict(zip(headers['學制'], tables['學制'][0]))
+        self.assertEqual('-', program['備註'])
+        self.assertIn(program['系統補充'], (None, ''))  # TVEDB does not supply 系統補充; it stays blank as in 114.
+        self.assertEqual('-', dict(zip(headers['沿革'], tables['沿革'][0]))['備註'])  # Not supplied by TVEDB, still "-" as in 114.
         teacher = dict(zip(headers['系聘教師'], tables['系聘教師'][0]))
         self.assertNotIn('無', [v for k, v in teacher.items() if k not in ('學校名稱',)])  # Teacher rows are untouched.
         log = json.loads((out / 'compensation-log.json').read_text())
@@ -89,6 +101,14 @@ class CompensateTests(unittest.TestCase):
         compensated = [r for r in records if r.get('compensations')]
         self.assertEqual({e['source_row_id'] for e in log['entries']}, {r['source_row_id'] for r in compensated})
         self.assertTrue((out / 'compensation-log.xlsx').is_file())
+
+    def test_supplied_blank_system_note_becomes_missing_marker(self):
+        self.assertTrue(c.remark_needs_marker('系統補充', '', set()))
+        self.assertTrue(c.remark_needs_marker('系統補充', None, {'班別名稱'}))
+        self.assertFalse(c.remark_needs_marker('系統補充', None, {'系統補充'}))
+        self.assertFalse(c.remark_needs_marker('備註', '不分系', set()))
+        self.assertFalse(c.remark_needs_marker('備註', '-', set()))
+        self.assertTrue(c.remark_needs_marker('備註', ' ', {'備註'}))
 
     def test_manifest_hashes_are_recomputed_and_consistent(self):
         out = self.root / 'out'

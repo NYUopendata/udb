@@ -28,6 +28,8 @@ python3 tools/ulist-normalize/compensate_ulist.py --package <標準化輸出> --
 資料庫已有本學年資料時，比對須明示`--baseline-year`，否則CLI找本學年SECOND而失敗。補償只接受同一份standard.xlsx產生的報告（SourceSha256核對），已補償的套件不能再補償。
 
 - BlankContactToNone：學校、校區、學系、行政單位及三種主管表的電話區碼、電話號碼、傳真區碼、傳真號碼、電子郵件、網址為空白、`-`或NULL時填「無」；教師表不處理。
+- BlankExtensionToNoExtension（2026-12-01）：校區、學系、行政單位及三種主管表的分機號碼為空白、`-`或NULL時填「無分機號碼」，與 114 以前公開資料一致（114 技專由人工整合檔補）；傳真分機不入庫，不處理；教師表不處理。
+- BlankRemarkToDash（2026-12-01）：沿革、學制的備註空白時填「-」；學制系統補充空白且來源有此欄（高教）時填「-」，技專沒有此欄維持空白。與 114 以前公開資料一致。
 - DeliveryFromPreviousPeriod：公函發送地空白時，填入CLI依上一期公開資料推得的Y／N。
 - DeliveryFromPreviousPeriodByAddress：CLI無法確認的學校，逐列以學校＋校區名稱＋地址比對上一期，名稱對不上時改以學校＋地址唯一比對；補完後該校恰好一筆Y才填入，否則記DeliveryUnresolved並保留空白，匯入時CLI照常檢查。
 - MainCampusFromPreviousPeriod：學校有校區列但沒有校本部時，以學校、校區名稱、地址（名稱對不上時僅用地址）比對上一期的校本部（CLI比對報告的Baseline含校區分類），唯一命中的那一列改為「校本部」；否則記MainCampusUnresolved。
