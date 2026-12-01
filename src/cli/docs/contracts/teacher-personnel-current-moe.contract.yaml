@@ -1,0 +1,89 @@
+schema: ipweb.report-contract.v1
+report: 教9、教14～教18 人事處當期來源（教育部人事處彙整檔）
+command: <teacher-working-after-retirement|teacher-part-time-recruitment|teacher-part-time-not-rehire-reasons|teacher-academic-research-adjustment|teacher-private-university-back-pay|teacher-private-inside-salary> import --source moe
+status: implemented
+approval:
+  decided_at: 2026-12-01
+  decided_by: 使用者（經協調代理轉達）
+  summary: 年度由資料與設定決定並接上批次；比照教13另開當期路徑；舊命令（無 --source）與114驗收結果不變
+  record: plan-work 11511/批次匯入第三批/C_人事處_紀錄.md
+  teacher-private-inside-salary: 使用者 2026-12-01「是，都是同樣，要建立批次，同時也保留刪除語法提供備用，開始」（教9 比照教14～18，經協調代理轉達）
+routing:
+  with_source: 六支命令（含教9 teacher-private-inside-salary）帶 --source 時改走 CurrentPersonnelTeacherImportCommand；不帶時仍為114核准命令（原件、SHA、列數、年度固定）
+  options: [--source moe, --file, --manifest, --config, --target json|mssql, --output（json 必填，mssql 不可帶）]
+source_boundary:
+  normalization: 共用 Python 與 config/current-source/1151130/PS-T14～PS-T18；標題列、多列合併表頭、說明列截斷由設定負責；值轉換只有 PS-T18 是否積欠欄（■否→否、■是→是，mapText，使用者 2026-12-01 指示由 Python 轉成是／否），其餘不在設定做值轉換；教9 設定 config/current-source/1151201/PS-T09.json 對四個比率欄宣告 scaleDecimal（原件小數比率×100、AwayFromZero 兩位，同 114 核准設定）
+  provenance: CurrentTeacherImportCommand.ReadVerified（manifest、原件、config、validation report 雜湊與逐列追溯）
+  data_source: manifest dataSource 經 shared.data_source_resolution 解析，必須為 MOE 且與 --source moe 一致
+  school: 學校代碼（原件「學校統計處代碼」）以 GetUniversityKeyByNormalizedId 解析唯一現行校鍵；查無或歧義即拒絕
+  headers:
+    teacher-working-after-retirement: [學年度, 設立別, 學校類別, 學校代碼, 學校名稱, 小計, 再任專任教師人數, 再任專任職員人數, 再任專任研究人員人數]
+    teacher-part-time-recruitment: [學年度, 設立別, 學校類別, 學校代碼, 學校名稱, 不予再聘小計, 不予再聘具本職, 不予再聘未具本職, 再聘小計, 再聘具本職, 再聘未具本職, 新聘小計, 新聘具本職, 新聘未具本職, 聘任總人數小計, 聘任總人數具本職, 聘任總人數未具本職]
+    teacher-part-time-not-rehire-reasons: [學年度, 學期, 設立別, 學校類別, 學校代碼, 學校名稱, 總計, 僅規劃單一學期開課, 課程調整無開課需求, 兼任教師專業與課程不符, 原開設課程改由專任教師授課, 原開設課程改由其他兼任教師授課, 轉任校內專任教師, 轉任校內其他職務, 無繼續任教意願, 教學滿意度不佳, 因學生選課人數未達開課標準, 轉任其他學校(機關或組織)專任職務, 兼任教師本職機關未同意授課, 未能配合課程安排時間, 兼任教師個人健康因素, 兼任教師個人生涯規劃, 經學校聘任程序審議後，未通過聘任, 死亡, 其他因素]
+    teacher-academic-research-adjustment: [學年度, 學期, 設立別, 學校類別, 學校代碼, 學校名稱, 是否調整, 支給數額調整情形, 經與教師協議，並納入聘約]
+    teacher-private-university-back-pay: [學年度, 設立別, 學校類別, 學校代碼, 學校名稱, 是否有積欠專任教師薪資情形, 開始積欠薪資時間, 最後積欠薪資時間, 完成改善時間, 欠薪理由]
+    teacher-private-inside-salary: [學年度, 設立別, 學校類別, 學校代碼, 學校名稱, 教授平均支給數額, 教授比率, 副教授平均支給數額, 副教授比率, 助理教授平均支給數額, 助理教授比率, 講師平均支給數額, 講師比率]
+mapping:
+  common: 學年度為正整數且全檔單一（教17除外）；學校代碼四碼英數；同檔業務鍵重複即拒絕；serial_number=1、data_source=MOE、active=N
+  teacher-working-after-retirement:
+    table: SIRD_WORKING_AFTER_RETIREMENT
+    rows_per_school: 3
+    position: {再任專任教師人數: regular, 再任專任職員人數: vocational（使用者決定：職員＝原職技人員欄位）, 再任專任研究人員人數: research}
+    check: 小計＝三分項合計，不符即拒絕
+  teacher-part-time-recruitment:
+    table: SIRD_PART_TIME_TEACHER_RECRUITMENT
+    rows_per_school: 6
+    written: {不予再聘具本職: fired/Y, 不予再聘未具本職: fired/N, 再聘具本職: rehired/Y, 再聘未具本職: rehired/N, 新聘具本職: new/Y, 新聘未具本職: new/N}
+    check: 各小計＝具本職＋未具本職；聘任總人數（D）各欄＝再聘（B）＋新聘（C）；不符即拒絕；小計與D不寫入
+  teacher-part-time-not-rehire-reasons:
+    table: SIRD_PART_TIME_TEACHER_NOT_REHIRE_REASONS
+    rows_per_school: 18
+    reasons: 依表頭順序寫入 reasons '1'～'18'
+    check: 學期必須為 1（不寫入）；總計＝18 個理由合計；不符即拒絕
+  teacher-academic-research-adjustment:
+    table: sird_payment_of_academic_research
+    rows_per_school_period: 1
+    period: 學年度＋學期（上=1、下=2）經 SYS_RPT_MST（ACTIVE=Y）解析唯一 RPT_MST_KEY；查無或不唯一即拒絕
+    adjustment: {否: N, 是: Y, 是(包括配合軍公教員工待遇調整者): Y}
+    payment: {調高: h, 調低: l, "-": "-", 空白: "-"}
+    agreement: {全部完成: finished, 部分完成: partially_finished, "-": "-", 空白: "-"}
+    consistency: 是→支給數額須為調高或調低且協議不得為-；否→兩欄須為-或空白
+  teacher-private-university-back-pay:
+    table: sird_private_university_back_pay
+    rows_per_school: 1
+    back_pay: {否: N, 是: Y}  # 只接受標準化後的是／否；未經標準化的「■否」「■是」即拒絕
+    text: 開始／最後／完成改善時間不得空白且不超過 varchar(19)，欠薪理由不超過 varchar(400)；學校名稱換行僅於問題輸出去除（不寫入）
+  teacher-private-inside-salary:
+    table: MOE_TEACHER_AVG_SALARY（與教10 編制外 Out 列共用；本路徑只寫 OFFICIAL_POST=In）
+    rows_per_school: 4
+    fixed: {NON_REGULAR_AVG_SALARY_KEY: SEQ_RPT 配號（同交易）, NON_REGULAR_AVG_SALARY_SERIAL_KEY: 1, DATA_SOURCE: MOE, OFFICIAL_POST: In, TEACHER_KIND: Normal, HAVE_DATA: Y, ACTIVE: N, TRX_USER_KEY: Robot, TRX_USER_SERIAL_KEY: 1}
+    official_post_and_kind: 115 原件無「編制內/外」「教師類別」欄；表名即「編制內專任教師」，依 114 核准值固定 In／Normal
+    rank: {教授: PROF, 副教授: AP, 助理教授: Asst Prof, 講師: INSTRUCTOR}（正式庫與 view 精確字面）
+    salary: 非負整數元，寫入千分位字串（#,0），不超過 varchar(10)；空白、非整數、負值即拒絕該原列
+    ratio: 標準化後百分點，非負、整數或恰兩位小數、不超過 varchar(10)；空白或非數值即拒絕該原列
+    no_rank_cells: 原件「無是類職級」（灰底）格照原件值存（115 為本薪＋學加，比率 1→100），不判斷顏色；使用者 2026-12-01 選 (a)。依據：舊 ImportExcel 與 114 CLI 皆照原值匯入（僅 0→無）；113 公布本薪＋學加，114 公布值為人事處 12/18 更正版的只有學加
+    year: 單一學年度（原件 115），寫入 YEAR；批次 SEMESTER NULL
+report_batch:
+  status: batch_rollout_2026-12-01_personnel
+  required: 當期路徑只寫入已遷移（有 BATCH_ID 且登記 report-batch-catalog.json）的原始表；未遷移即拒絕（BatchNotMigrated），不退回無批次寫入
+  activation: 每次執行為完整快照，不讀取、不比對、不更新既有列（D1）；既有 ACTIVE=Y 歷年列不補登批號
+  stamp: DataTable 帶 BATCH_ID 欄，SqlBulkCopy 寫入同一交易
+  period:
+    year_tables: 學年度 → 批次 YEAR，SEMESTER NULL（D8）
+    teacher-academic-research-adjustment: RPT_MST_KEY → SYS_RPT_MST 年度學期；「下上」跨相鄰兩學年合為一批（D9），YEAR 記較晚學年、SEMESTER NULL
+  source_trace: --manifest（原件檔名與 SHA-256）
+  completion: ReportBatchScope.Complete 核對該批原始列數等於寫入列數
+  row_scope: 共用原始表 MOE_TEACHER_AVG_SALARY 於 catalog 宣告 rowScope [In]；本路徑以 OFFICIAL_POST 值呼叫 ReportBatchScope.InRowScope，範圍外或混雜即拒絕，不做無批次寫入
+  sequence: 需業務鍵者（教9）在 Prepare 之後、寫入前以 SEQ_RPT 同交易配號，配號數須等於列數
+  active: 新列 N；不變更任何既有列；發布不在範圍
+outputs:
+  success: {success: true, command, year, dataSource, sourceRowCount, preparedRowCount, committedRowCount, batchId, target, issues: []}
+  failure: {success: false, code, message, issues: [{code, sourceRowNumber, column, rawValue, reason}]}
+  json_preview: --output 檔為 ipweb.teacher.personnel-current-preview.v1，含 writePlan（columns、rows[].sourceRowNumber／values）與 issues
+  casing: stdout 與預覽檔的鍵一律 camelCase
+  exit_codes: {success: 0, rejected_or_rollback: 2, usage: 64}
+acceptance:
+  - 五張表的 115 原件以 PS-T14～PS-T18 標準化後，sourceRowCount 等於 manifest dataRowCount
+  - 小計、D=B+C、總計、學期、教17 一致性規則不符即拒絕並輸出 issues
+  - 未遷移表拒絕寫入；寫入列皆帶同一 BATCH_ID、ACTIVE=N、DATA_SOURCE=MOE
+  - 舊命令（無 --source）行為與既有測試不變

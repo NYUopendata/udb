@@ -466,6 +466,81 @@
       "outputReferences": [
         "HEIP_114_PRODUCTION.dbo.OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW"
       ]
+    },
+    "SIRD_WORKING_AFTER_RETIREMENT": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.SIRD_WORKING_AFTER_RETIREMENT",
+      "reports": [
+        {
+          "reportId": "SirdUniversityRetirePrivateSchool",
+          "reportDisplayKey": "00001773C9DF"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_RETIRE_REPORT_PRIVATE_SCHOOL_VIEW"
+      ]
+    },
+    "SIRD_PART_TIME_TEACHER_RECRUITMENT": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.SIRD_PART_TIME_TEACHER_RECRUITMENT",
+      "reports": [
+        {
+          "reportId": "SirdUniversityPartTimeTeacherEmploymentSituation",
+          "reportDisplayKey": "00001773C9E4"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_PARTTIME_TEACHER_EMPLOYMENT_SITUATION_REPORT_VIEW"
+      ]
+    },
+    "SIRD_PART_TIME_TEACHER_NOT_REHIRE_REASONS": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.SIRD_PART_TIME_TEACHER_NOT_REHIRE_REASONS",
+      "reports": [
+        {
+          "reportId": "SirdUniversityPartTimeTeacherNotRehireReasons",
+          "reportDisplayKey": "00001773C9E0"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_PART_TIME_TEACHER_NOT_REHIRE_REASONS_REPORT_VIEW"
+      ]
+    },
+    "sird_payment_of_academic_research": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.sird_payment_of_academic_research",
+      "reports": [
+        {
+          "reportId": "SirdUniversityPaymentOfAcademic",
+          "reportDisplayKey": "00001773C9E1"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_PAYMENT_OF_ACADEMIC_RESEARCH_REPORT_VIEW"
+      ]
+    },
+    "sird_private_university_back_pay": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.sird_private_university_back_pay",
+      "reports": [
+        {
+          "reportId": "SirdPrivateUniversityBackPay",
+          "reportDisplayKey": "00001A968236"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_T_SIRD_PRIVATE_UNIVERSITY_RESEARCH_BACK_PAY_REPORT_VIEW"
+      ]
+    },
+    "MOE_TEACHER_AVG_SALARY": {
+      "rawReference": "HEIP_114_PRODUCTION.dbo.MOE_TEACHER_AVG_SALARY",
+      "reports": [
+        {
+          "reportId": "MoePrivateUniversityInsideRegularTeacherPayAndRate",
+          "reportDisplayKey": "00001454F31F"
+        }
+      ],
+      "outputReferences": [
+        "HEIP_114_PRODUCTION.dbo.OPENDATA_T_MOE_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW"
+      ],
+      "rowScope": [
+        "In"
+      ]
     }
   }
 }

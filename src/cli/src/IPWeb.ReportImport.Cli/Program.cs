@@ -13,6 +13,11 @@ if (args.Contains("--source", StringComparer.Ordinal) && args[0] is
     "teacher-actual-more-than-basic-hours" or "teacher-reducing-teaching-hours")
     return CurrentTeacherPeriodImportCommand.Run(args, Console.Out, Console.Error);
 
+// 教9、教14～教18 人事處當期來源（契約 teacher-personnel-current-moe）；不帶 --source 時仍走 114 核准命令。
+if (args.Contains("--source", StringComparer.Ordinal) && args.Length > 0
+    && CurrentPersonnelTeacherImportCommand.Commands.Contains(args[0]))
+    return CurrentPersonnelTeacherImportCommand.Run(args, Console.Out, Console.Error);
+
 return args.Length > 0 && args[0] == TeacherProfessionalCounselorCommand.Name
     ? TeacherProfessionalCounselorCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "teacher-private-university-back-pay"
