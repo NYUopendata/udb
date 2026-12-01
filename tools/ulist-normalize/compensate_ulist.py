@@ -26,7 +26,9 @@ Rules (user decision 2026-11-09, decisions.md U19):
   period's unique main campus, marked in provenance with source_sheet=額外補償 (else MainCampusRowsMissing).
 - CountyCodeFromCountyName (U25, 2026-12-01): a 縣市別代碼 outside the previous period's county code set
   (e.g. 5035 "M2_1", fixed by hand in the database every year) is replaced by the code the previous period used
-  for the row's 縣市別名稱; without a unique name match it is logged as CountyCodeUnresolved and left as filed.
+  for the row's 縣市別名稱. When the name does not resolve (5035 files the district 彰化市 as the county name), the
+  same campus of the previous period (school, name and address, else address) supplies its county code
+  (CountyCodeFromPreviousCampus). Otherwise it is logged as CountyCodeUnresolved and left as filed.
 Every filled value is recorded in provenance.jsonl ("compensations") and in compensation-log.json/xlsx.
 """
 from __future__ import annotations
@@ -172,9 +174,17 @@ def compensate(package: Path, campus_report: Path, output: Path, contract_path=C
                 # is replaced by the code the previous period used for the same county name; otherwise it is logged.
                 county = str(row[index['縣市別名稱']] or '').strip()
                 code = county_by_name.get(county)
+                period = dict(baseline_year=baseline['Year'], baseline_semester=baseline['Semester'], baseline_section=baseline['Section'])
+                # 5035 actually files the district 彰化市 as the county name, so the name alone does not resolve it; the
+                # same campus of the previous period (school, name and address) then supplies the code.
+                previous, matched = previous_campus(baseline, str(row[index['來源單位']] or '').strip(), str(row[index['校庫學校唯一識別碼']] or '').strip(),
+                                                    row[index['校區名稱']], row[index['地址']]) if not code else (None, None)
+                previous_code = str(((previous or {}).get('Detail') or {}).get('CountyId') or '').strip()
                 if code:
-                    fill('縣市別代碼', code, 'CountyCodeFromCountyName',
-                         dict(county_name=county, baseline_year=baseline['Year'], baseline_semester=baseline['Semester'], baseline_section=baseline['Section']))
+                    fill('縣市別代碼', code, 'CountyCodeFromCountyName', dict(county_name=county, **period))
+                elif previous_code in county_codes:
+                    fill('縣市別代碼', previous_code, 'CountyCodeFromPreviousCampus',
+                         dict(county_name=county, matched_by=matched, baseline_campus_key=previous.get('CampusKey'), **period))
                 else:
                     log.append(dict(standard_sheet=name, standard_row=number, source_row_id=row_id, column='縣市別代碼', original=row[index['縣市別代碼']],
                                     value=None, rule='CountyCodeUnresolved', basis=dict(county_name=county, known_codes=sorted(county_codes))))

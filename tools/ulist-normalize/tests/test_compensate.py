@@ -249,9 +249,25 @@ class CompensateTests(unittest.TestCase):
         entry = next(e for e in log['entries'] if e['rule'] == 'CountyCodeFromCountyName')
         self.assertEqual(('M2_1', 'M2', '彰化縣'), (entry['original'], entry['value'], entry['basis']['county_name']))
         self.assertNotIn('CountyCodeUnresolved', log['counts'])
+        # The real 5035 row files the district 彰化市 as the county name: the same campus of the previous period supplies M2.
+        book = openpyxl.load_workbook(entry_path := Path(self.source_manifest['sources'][[e['table'] for e in self.source_manifest['sources']].index('校區')]['path']))
+        book.active.cell(row=2, column=columns['縣市別名稱'], value='彰化市'); book.save(entry_path); book.close()
+        self.source_manifest['sources'][[e['table'] for e in self.source_manifest['sources']].index('校區')]['sha256'] = n.sha(entry_path)
+        request.write_text(json.dumps(self.source_manifest, ensure_ascii=False))
+        self.package = self.root / 'package3b'
+        n.normalize(request, self.package)
+        self.campus_ids = self.campus_row_ids()
+        out1 = self.root / 'out1'
+        c.compensate(self.package, self.report([('Filled', 'Y'), ('Filled', 'N')], baseline_rows=previous), out1)
+        rows = c.read_rows(out1 / 'standard.xlsx', contract)['校區']
+        self.assertEqual('M2', rows[0][headers.index('縣市別代碼')])
+        entry = next(e for e in json.loads((out1 / 'compensation-log.json').read_text())['entries'] if e['rule'] == 'CountyCodeFromPreviousCampus')
+        self.assertEqual(('M2_1', 'M2', 'name-and-address', 'C0'), (entry['original'], entry['value'], entry['basis']['matched_by'], entry['basis']['baseline_campus_key']))
         # A name the previous period does not know: nothing is changed, the row is logged.
         sheet_book = openpyxl.load_workbook(entry_path := Path(self.source_manifest['sources'][[e['table'] for e in self.source_manifest['sources']].index('校區')]['path']))
-        sheet_book.active.cell(row=2, column=columns['縣市別名稱'], value='火星'); sheet_book.save(entry_path); sheet_book.close()
+        sheet_book.active.cell(row=2, column=columns['縣市別名稱'], value='火星')
+        sheet_book.active.cell(row=2, column=columns['地址'], value='新地址')  # Neither the name nor the campus resolves.
+        sheet_book.save(entry_path); sheet_book.close()
         self.source_manifest['sources'][[e['table'] for e in self.source_manifest['sources']].index('校區')]['sha256'] = n.sha(entry_path)
         request.write_text(json.dumps(self.source_manifest, ensure_ascii=False))
         self.package = self.root / 'package4'

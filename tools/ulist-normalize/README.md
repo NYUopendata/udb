@@ -34,6 +34,7 @@ python3 tools/ulist-normalize/compensate_ulist.py --package <標準化輸出> --
 - DeliveryFromPreviousPeriodByAddress：CLI無法確認的學校，逐列以學校＋校區名稱＋地址比對上一期，名稱對不上時改以學校＋地址唯一比對；補完後該校恰好一筆Y才填入，否則記DeliveryUnresolved並保留空白，匯入時CLI照常檢查。
 - MainCampusFromPreviousPeriod：學校有校區列但沒有校本部時，以學校、校區名稱、地址（名稱對不上時僅用地址）比對上一期的校本部（CLI比對報告的Baseline含校區分類），唯一命中的那一列改為「校本部」；否則記MainCampusUnresolved。
 - MainCampusAddedFromPreviousPeriod：來源完全沒有校區列的學校，以上一期唯一的校本部新增一列（名稱、地址、郵遞區號、縣市、第三級行政區、電話、傳真取自CLI報告的Baseline.Detail；校庫校區唯一識別碼為`-`；該校唯一校區即公函發送地Y）。新增列的provenance為source_sheet=`額外補償`、disposition=emitted，附compensation_origin；normalization-result的scanned／emitted同步加計。上一期沒有唯一校本部時記MainCampusRowsMissing，不補。行政可依學校官網核對新增列。
+- CountyCodeFromCountyName（U25）：校區縣市別代碼不在上一期代碼集合時，依縣市別名稱補上一期用的代碼；名稱對不到時（5035 把第三級行政區「彰化市」填在縣市別名稱）改用上一期同校區（學校＋名稱＋地址，否則地址）的代碼，記為 CountyCodeFromPreviousCampus；仍對不到記 CountyCodeUnresolved，保留原值。
 
 輸出是新的完整套件：重算semantic hash、provenance、content fingerprint與artifacts，可直接交給CLI。每筆補值寫入provenance的`compensations`，另有`compensation-log.json`／`.xlsx`供行政核對；manifest的`compensation`記錄補償前fingerprint與紀錄hash。
 
