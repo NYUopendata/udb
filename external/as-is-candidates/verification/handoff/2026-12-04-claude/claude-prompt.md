@@ -1,0 +1,1 @@
+請在 /home/cys/core/projects/udb 接手「資訊公開表冊檢核遷移」。先讀 external/as-is-candidates/verification/handoff/2026-12-04-claude/handoff.md 與 worklog.md，並讀 src/verification/contracts/legacy-equivalence-matrix.md。以當下 Git 與 state.json 對帳，回報分支、HEAD、輪次、未提交成果；先請使用者決定分支如何更新到最新 master（merge／rebase／暫不），再從 WI-06-0080 接續。禁止自動 push。
