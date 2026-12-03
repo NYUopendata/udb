@@ -3,7 +3,7 @@
 ## Metadata
 
 - item_type: `handoff`
-- status: `in_progress`（第二批、第三批、人事處、統計處、學16 正式庫 Draft 匯入完成；2026-12-03 已只留每組最新 Draft；發布待使用者決定；第二批部分原件驗證未完成）
+- status: `in_progress`（第二批、第三批、人事處、統計處、學16 正式庫 Draft 匯入完成；2026-12-03 已只留每組最新 Draft，高教研1 改匯專任教師（1178）；發布待使用者決定；第二批部分原件驗證未完成）
 - owner: 使用者（決策）／Claude（執行）
 - layer: `core.progress`
 - created_at: `2026-11-24`
@@ -71,7 +71,13 @@
 - 刪除量：原始列 1,009,845、MAT 113,044、子表 96,865、論文明細 60,645、批次列 85、事件 128。
 - 每組都先在隔離庫演練（用完即 DROP）；正式庫逐批演練回滾後比對，再提交並比對；Y 與 view Y 雜湊不變（本次實測）。
 - 紀錄：`/home/cys/external/plan-work/匯入資料/11511/批次匯入第三批/F_只留最新批次_紀錄.md`、`60_只留最新批次/`。
-- 摩擦：research `external/observe/frictions/` G-20261203-094810～094819；整理見 `external/observe/udb-importer-keep-latest-2026-12-02/analysis.md`。
+- 摩擦：research `external/observe/frictions/` G-20261203-094810～094819、131707；整理見 `external/observe/udb-importer-keep-latest-2026-12-02/analysis.md`。
+- 高教研1（2026-12-03）：
+  - 第三批原件拆成專任教師（F～P）和其他人員（Q～AA）；使用者指示「研一只匯入專任教師的資料」「只做F-P欄」。
+  - 新設定 `src/cli/config/current-source/1151130/HE-R01.json` 只取 A～P。
+  - 正式 Draft 批次 1178（1,020 列，合計與原件 E～P 相同），第二批合計數 1076 已刪除。
+  - 技專研1 1155 原件沒有拆分，依使用者決定維持。
+  - 紀錄：plan-work `批次匯入第三批/F_只留最新批次_紀錄.md`、`61_研1高教專任/`。
 
 ## 驗證（本次實測）
 
