@@ -1,0 +1,192 @@
+{
+  "artifact_template": {
+    "id": "slnopeninfo-report-query-finance",
+    "name": "財務類 Report Query Artifact",
+    "description": "分析 slnOpenInfo/Controllers/Report/Finance 的 財務類 報表群。",
+    "artifact_type": "feature-analysis",
+    "output_mode": "multi",
+    "audience": [
+      "developer",
+      "architect",
+      "maintainer",
+      "reviewer"
+    ],
+    "goal": "讓讀者快速理解 財務類 報表群的 controller 模板、分類規模與相依鏈。",
+    "scope": "slnOpenInfo/Controllers/Report/Finance",
+    "constraints": [
+      "內容只基於目前可見 controller 與可見相依",
+      "不逐支展開底層 SQL",
+      "複雜內容拆成多檔"
+    ],
+    "root_sections": [
+      {
+        "id": "index",
+        "title": "Index",
+        "description": "總覽與導引",
+        "required": true,
+        "repeatable": false,
+        "output_mode": "file",
+        "file_name": "index.md",
+        "content_contract": {
+          "summary": "入口頁",
+          "includes": [
+            "overview",
+            "file guide"
+          ],
+          "excludes": [
+            "deep code listing"
+          ],
+          "evidence_sources": [
+            "controller",
+            "folder-structure"
+          ]
+        },
+        "children": []
+      },
+      {
+        "id": "context",
+        "title": "Context",
+        "description": "定位與邊界",
+        "required": true,
+        "repeatable": false,
+        "output_mode": "file",
+        "file_name": "context.md",
+        "content_contract": {
+          "summary": "說明此類別報表群",
+          "includes": [
+            "context",
+            "responsibility",
+            "boundary"
+          ],
+          "excludes": [
+            "full implementation"
+          ],
+          "evidence_sources": [
+            "controller",
+            "category inventory"
+          ]
+        },
+        "children": []
+      },
+      {
+        "id": "flows",
+        "title": "Flows",
+        "description": "共通查詢與匯出流程",
+        "required": true,
+        "repeatable": false,
+        "output_mode": "file",
+        "file_name": "flows.md",
+        "content_contract": {
+          "summary": "共通流程",
+          "includes": [
+            "mermaid",
+            "samples"
+          ],
+          "excludes": [
+            "all code paths"
+          ],
+          "evidence_sources": [
+            "controller-actions",
+            "base-controller"
+          ]
+        },
+        "children": []
+      },
+      {
+        "id": "structure",
+        "title": "Structure",
+        "description": "結構與代表性介面",
+        "required": true,
+        "repeatable": false,
+        "output_mode": "file",
+        "file_name": "structure.md",
+        "content_contract": {
+          "summary": "共通結構",
+          "includes": [
+            "services",
+            "definition collections"
+          ],
+          "excludes": [
+            "temporary locals"
+          ],
+          "evidence_sources": [
+            "constructor deps",
+            "viewmodel names"
+          ]
+        },
+        "children": []
+      },
+      {
+        "id": "rules",
+        "title": "Rules",
+        "description": "規則與限制",
+        "required": true,
+        "repeatable": false,
+        "output_mode": "file",
+        "file_name": "rules.md",
+        "content_contract": {
+          "summary": "類別規則",
+          "includes": [
+            "rules",
+            "exceptions"
+          ],
+          "excludes": [
+            "speculation"
+          ],
+          "evidence_sources": [
+            "controller overrides",
+            "base conventions"
+          ]
+        },
+        "children": []
+      },
+      {
+        "id": "dependencies",
+        "title": "Dependencies",
+        "description": "類別相依鏈",
+        "required": true,
+        "repeatable": false,
+        "output_mode": "file",
+        "file_name": "dependencies.md",
+        "content_contract": {
+          "summary": "controller->domain chain",
+          "includes": [
+            "service chain",
+            "project mapping"
+          ],
+          "excludes": [
+            "unknown hidden deps"
+          ],
+          "evidence_sources": [
+            "csproj",
+            "constructor types"
+          ]
+        },
+        "children": []
+      },
+      {
+        "id": "inventory",
+        "title": "Inventory",
+        "description": "類別清單",
+        "required": true,
+        "repeatable": false,
+        "output_mode": "file",
+        "file_name": "inventory.md",
+        "content_contract": {
+          "summary": "controller 清單",
+          "includes": [
+            "counts",
+            "controllers"
+          ],
+          "excludes": [
+            "behavior deep dive"
+          ],
+          "evidence_sources": [
+            "filesystem"
+          ]
+        },
+        "children": []
+      }
+    ]
+  }
+}

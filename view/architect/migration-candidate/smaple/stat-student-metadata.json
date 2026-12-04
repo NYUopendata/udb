@@ -1,0 +1,46 @@
+{
+  "report_identity": {
+    "category": "學生類",
+    "report_id": "StatStudent",
+    "version": "1.0"
+  },
+  "metadata": {
+    "name": "學1-1.正式學籍在學學生人數",
+    "summary": "示範以 composition-based architecture 組合單一報表所需的 metadata。",
+    "tags": [
+      "student",
+      "query",
+      "composition-sample"
+    ],
+    "references": [
+      {
+        "type": "source-code",
+        "path": "/home/cys/core/projects/程式碼/udb/slnOpenInfo/Controllers/Report/Student/StatStudentController.cs",
+        "description": "既有 StatStudent controller，提供 RptType、DisplayForm、FilterForm、DefinitionCollection 與 Initial 入口。"
+      },
+      {
+        "type": "source-code",
+        "path": "/home/cys/core/projects/程式碼/udb/IP_Web.Service.Report/ReadOnlyAppReportService.cs",
+        "description": "既有報表 facade，提供 ExportSheetHeader、ExportSheetColumn、ExportStatisticalDefinition 與 GetAll(Parameter)。"
+      },
+      {
+        "type": "source-code",
+        "path": "/home/cys/core/projects/程式碼/udb/view/architect/slnOpenInfo-report-query/student/stat-student/index.md",
+        "description": "既有 StatStudent 分析 artifact，提供單一報表責任與相依摘要。"
+      },
+      {
+        "type": "source-code",
+        "path": "/home/cys/core/projects/程式碼/report.web/web/Report.Frontend/Applications/Services/ReportService.cs",
+        "description": "新 report.web 雛型目前呼叫 headers API 的方式。"
+      }
+    ]
+  },
+  "composition": {
+    "metadata_provider": "StatStudentMetadataProvider",
+    "filter_provider": "StatStudentFilterProvider",
+    "header_provider": "StatStudentHeaderProvider",
+    "definition_provider": "StatStudentDefinitionProvider",
+    "query_provider": "StatStudentQueryProvider",
+    "export_provider": "StatStudentExportProvider"
+  }
+}

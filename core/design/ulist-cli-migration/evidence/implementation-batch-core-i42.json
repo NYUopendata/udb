@@ -1,0 +1,93 @@
+{
+  "boundary": "I42",
+  "date": "2026-11-03",
+  "baseline_commit": "cf94a86d0",
+  "status": "core_ddl_and_container_acceptance_complete",
+  "scope": [
+    "ULIST_IMPORT_BATCH",
+    "ULIST_IMPORT_SELECTION",
+    "ULIST_IMPORT_ROW_MAP"
+  ],
+  "core_columns": 22,
+  "decision": "Keep YEAR, SEMESTER, SECTION, PROVIDER composite primary key in SELECTION; no schema normalization change",
+  "artifacts": {
+    "core/operations/database/ulist/001-create-import-batch-core.sql": "3663e5e405820b75c912c531d611312099f1de4ae97132a19f67cfe6faece627",
+    "core/operations/database/ulist/verify-import-batch-core.sql": "ae9f5994eaf1e1f9c33b7209abb979c167dfb7ac912857c9e3dd511c3a8e50c9"
+  },
+  "unit_tests": {
+    "passed": 463,
+    "failed": 0,
+    "skipped": 0
+  },
+  "integration_tests": {
+    "passed": 103,
+    "failed": 0,
+    "skipped": 0,
+    "new_in_boundary": 3
+  },
+  "build": {
+    "configuration": "Release",
+    "warnings": 0,
+    "errors": 0,
+    "publish": "passed"
+  },
+  "container": {
+    "status": "Passed",
+    "schema_round_trip": true,
+    "internal_column_id_gaps_excluded": true,
+    "target_tables": 19,
+    "reference_tables": 7,
+    "columns": 415,
+    "metadata_sha256": "7aa9de5ef6868765cbea18a3246b67916cedaed5739b281add081edacc605f8d",
+    "ddl_sha256": "19d0d087ec775b2de9e6546b1a6a795eb26d5c26fe5bb7b93a7fa69ba659ba61",
+    "image_id": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "database_acceptance_target": "isolated_container_only",
+    "dotnet_test_exit_code": 0,
+    "cli_publish_exit_code": 0,
+    "cli_sha256": "904ea74df474ba529138f7f726a28265945d5cb5543bba612b9f30bb6534670b",
+    "synthetic_import_commit_tested": true,
+    "complete_import_tested": false,
+    "ledger_ddl_sha256": "a30775e749b1cd1e40d8103b9abd576f5d1ea07f447065dd607575000317b778",
+    "expertise_ledger_ddl_sha256": "461f8958d796b3bdfcefccae2a1612ff342c134d66ba0a5b34b835c153935d44",
+    "material_ledger_ddl_sha256": "a1b6eb98bb3af70f372223a9633462bdaf93143920b6bf823ab58014b189294b",
+    "error_report_schema_round_trip": true,
+    "error_report_extra_tables": 2,
+    "error_report_extra_columns": 33,
+    "core_ddl_sha256": "3663e5e405820b75c912c531d611312099f1de4ae97132a19f67cfe6faece627",
+    "core_installation_checks": {
+      "mid_install_failure_rolled_back": true,
+      "conflicting_object_preserved": true
+    },
+    "core_schema_inspection": {
+      "columns": 22,
+      "primary_key_columns": 8,
+      "foreign_keys": 2
+    },
+    "container_removed_verified": true
+  },
+  "verified": [
+    "Core definitions match existing container schema exactly",
+    "Three-table installer is used by container initialization",
+    "Injected failure after first table rolls back all core DDL",
+    "Conflicting view is preserved and blocks installation",
+    "Read-only inspection returns 22 columns, 8 primary-key columns and 2 foreign keys",
+    "Committed core data survives reconnect",
+    "Rerunning installer rejects with 51041 and leaves all committed database contents unchanged",
+    "Trusted NO_ACTION foreign keys reject unknown batches",
+    "Composite primary key rejects duplicate selection"
+  ],
+  "iterations": [
+    "Initial 103 container tests passed",
+    "Added actual execution of delivered inspection SQL; corrected mistaken expected column total from 23 to 22 without changing DDL",
+    "Final fresh container initialization, inspection and all 103 tests passed; cleanup verified"
+  ],
+  "formal_database_access": false,
+  "formal_database_ddl_executed": false,
+  "business_schema_modified": false,
+  "error_table_design_changed": false,
+  "full_source_replay_executed": false,
+  "private_logs": [
+    "/tmp/ulist-i42-verify.log",
+    "/tmp/ulist-i42-container-verified.log"
+  ]
+}

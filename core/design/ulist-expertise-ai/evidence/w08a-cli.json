@@ -1,0 +1,312 @@
+{
+  "boundary": "W08a",
+  "base_commit": "0ecf0ab36cd6ebd80f72cd9caea4a66985e1d314",
+  "scope": "prepare/run/status實際CLI入口、凍結設定續跑及唯讀摘要",
+  "red": {
+    "path": "/tmp/ulist-ai-w08a-red.trx",
+    "sha256": "f7914fe5aa703dc93be551396325b2a3e9bd661a0afa68425a54ba9153bbf412",
+    "counters": {
+      "total": "14",
+      "executed": "14",
+      "passed": "0",
+      "failed": "14",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewCommandTests.MissingOrUnknownActionArgumentsProduceSingleJson(action: \"unknown\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewCommandTests.MissingOrUnknownActionArgumentsProduceSingleJson(action: \"status\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewCommandTests.ForbiddenOptionsRejectedWithoutEchoingInput(flag: \"--budget\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewCommandTests.MissingConnectionIsStableAndDoesNotEchoEnvironmentName",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewCommandTests.MissingOrUnknownActionArgumentsProduceSingleJson(action: \"run\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewCommandTests.ForbiddenOptionsRejectedWithoutEchoingInput(flag: \"--decision-method\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewCommandTests.ForbiddenOptionsRejectedWithoutEchoingInput(flag: \"--remark-model\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewCommandTests.MissingOrUnknownActionArgumentsProduceSingleJson(action: \"prepare\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewCommandTests.ForbiddenOptionsRejectedWithoutEchoingInput(flag: \"--decision-model\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewCommandTests.ForbiddenOptionsRejectedWithoutEchoingInput(flag: \"--semester\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewCommandTests.HelpHasNoRemovedModelOrMethodFlags(action: \"run\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewCommandTests.ForbiddenOptionsRejectedWithoutEchoingInput(flag: \"--remark-method\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewCommandTests.HelpHasNoRemovedModelOrMethodFlags(action: \"prepare\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewCommandTests.HelpHasNoRemovedModelOrMethodFlags(action: \"status\")",
+        "outcome": "Failed"
+      }
+    ]
+  },
+  "unit": {
+    "path": "/tmp/ulist-ai-w08a-unit.trx",
+    "sha256": "03c780fc0f62278b72a706c33accfecd22b56559ee1d9bb6170dacce019dd088",
+    "counters": {
+      "total": "1158",
+      "executed": "1158",
+      "passed": "1158",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewCommandTests.MissingOrUnknownActionArgumentsProduceSingleJson(action: \"unknown\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewCommandTests.MissingOrUnknownActionArgumentsProduceSingleJson(action: \"prepare\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewCommandTests.MissingOrUnknownActionArgumentsProduceSingleJson(action: \"status\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewCommandTests.ForbiddenOptionsRejectedWithoutEchoingInput(flag: \"--remark-method\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewCommandTests.MissingConnectionIsStableAndDoesNotEchoEnvironmentName",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewCommandTests.HelpHasNoRemovedModelOrMethodFlags(action: \"run\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewCommandTests.ForbiddenOptionsRejectedWithoutEchoingInput(flag: \"--decision-method\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewCommandTests.ForbiddenOptionsRejectedWithoutEchoingInput(flag: \"--budget\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewCommandTests.RootEntrypointListsReviewAndPreservesExistingHelp",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewCommandTests.HelpHasNoRemovedModelOrMethodFlags(action: \"status\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewCommandTests.MissingOrUnknownActionArgumentsProduceSingleJson(action: \"run\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewCommandTests.ForbiddenOptionsRejectedWithoutEchoingInput(flag: \"--semester\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewCommandTests.ForbiddenOptionsRejectedWithoutEchoingInput(flag: \"--remark-model\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewCommandTests.HelpHasNoRemovedModelOrMethodFlags(action: \"prepare\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ExpertiseReviewCommandTests.ForbiddenOptionsRejectedWithoutEchoingInput(flag: \"--decision-model\")",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "sql": {
+    "path": "/tmp/ulist-ai-w08a-final-sql-tests/run-store.trx",
+    "sha256": "0ff91a1fb49e2f2b69b84d6e5b39d9b96def9bfabe7a0c53cb0520ff6c6ca672",
+    "counters": {
+      "total": "243",
+      "executed": "243",
+      "passed": "243",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunCoordinatorDatabaseTests.RunCompletesWithFrozenWorkerLimitAndCompletedResumeMakesNoHttp(workers: 1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliDatabaseTests.PrepareAndStatusUseRealProcessAndPreserveSnapshotOnRepeat",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliDatabaseTests.MissingApiKeyRejectsBeforeStartedOrRunStateMutation",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunCoordinatorDatabaseTests.RunCompletesWithFrozenWorkerLimitAndCompletedResumeMakesNoHttp(workers: 2)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliDatabaseTests.RunEmptySnapshotInNewProcessesIgnoresChangedDeploymentAndPreservesCompletion",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "ddl": {
+    "suite": "expertise-review-database",
+    "image": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "status": "passed",
+    "checks": [
+      "mid_install_failure_rolls_back",
+      "conflicting_object_preserved",
+      "three_tables_created",
+      "same_version_reentry",
+      "legacy_rows_untouched",
+      "batch_delete_blocked",
+      "run_key_unique",
+      "run_case_unique_and_full_unicode_snapshot",
+      "json_and_case_fk",
+      "nullable_source_same_case_and_multi_result",
+      "attempt_unique_positive_and_unknown_cost_null",
+      "no_cascade_or_untrusted_fk",
+      "rowversion_concurrency_surface",
+      "schema_drift_and_disabled_fk_rejected",
+      "no_deferred_tables"
+    ],
+    "ddl_sha256": "ffd53f2e9d05d533102b71782dba88fb97efaea61819d4b1147485e4083e9da7",
+    "case_source_schema_sha256": "5c7ddb60d5909399fc722c0b70cf5e7aa88f30beb1ab06a35b0967c632cfb8eb",
+    "store_test_exit_code": 0,
+    "store_test_results": "/tmp/ulist-ai-w08a-final-sql-tests/run-store.trx",
+    "container_removed": true
+  },
+  "build": {
+    "path": "/tmp/ulist-ai-w08a-build.log",
+    "sha256": "f8c238f666ce6b5858c82240301387a16ea64d184c2511ed0d47a8ec940002b0",
+    "result": "passed; zero warnings/errors"
+  },
+  "intermediate_failure": {
+    "report": {
+      "path": "/tmp/ulist-ai-w08a-sql-tests/run-store.trx",
+      "sha256": "7f8e665183fc2c459be3021aeff54001f788d475d32dccdfb327cbe77b785d6a",
+      "counters": {
+        "total": "243",
+        "executed": "243",
+        "passed": "242",
+        "failed": "1",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "cases": [
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunCoordinatorDatabaseTests.RunCompletesWithFrozenWorkerLimitAndCompletedResumeMakesNoHttp(workers: 1)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliDatabaseTests.PrepareAndStatusUseRealProcessAndPreserveSnapshotOnRepeat",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliDatabaseTests.MissingApiKeyRejectsBeforeStartedOrRunStateMutation",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCliDatabaseTests.RunEmptySnapshotInNewProcessesIgnoresChangedDeploymentAndPreservesCompletion",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunCoordinatorDatabaseTests.RunCompletesWithFrozenWorkerLimitAndCompletedResumeMakesNoHttp(workers: 2)",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    "cause": "空RUN測試未建立既有artifact store要求的明示根目錄，CLI正確回退出碼3。",
+    "correction": "建立隔離測試根目錄；產品檢查不變，契約補明既存絕對目錄要求。"
+  },
+  "source_files": {
+    "core/design/ulist-expertise-ai/contracts/cli.md": "64035e01d9d01cda4fc8ddd544ef4f98d6c0b56f5460db6eb505b3385cecd9fc",
+    "src/ulist-cli/src/IPWeb.Ulist.Cli/Program.cs": "6f9abaaf752bfe8aff598ac303852d7775d53d02e6f7e0a17ba1a705127c41b5",
+    "src/ulist-cli/src/IPWeb.Ulist.Cli/CliEntrypoint.cs": "82e28ac8f28d92a47d173fa2cb49e54007c5ccd570745334951e2987fa14d9c4",
+    "src/ulist-cli/src/IPWeb.Ulist.Cli/ExpertiseReviewCommand.cs": "83a9abeb4dd212d9b4c62c92837e4fe2bb8cbc1679abce229bcd911f5d8dd31b",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewRunSummary.cs": "6a618a180906ed8138e8f4642d7b216709f703de385f91a1ec74cad4eae0326a",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ExpertiseReviewCommandTests.cs": "787ceb567a4db430b78776bceeeb828d8b355effee992c5543c36360f201d2fc",
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewCliDatabaseTests.cs": "8066e4d6f3c5682d4b78bb845a6ec66b8f5b634c1cb5d38bdf0be2ac6bcf9cbf",
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewRunCoordinatorDatabaseTests.cs": "be3675e3e1898c40cd8cf528e3197e2f1e4ad123fb86a36cad13381accc4e16d"
+  },
+  "preserved_inventory": {
+    "entries": 41,
+    "verified_unchanged_hashes": 40
+  },
+  "limitations": [
+    "W08仍未完成：export、import-python尚未接入，精確參數隨各交付邊界固定；不列空實作入口。",
+    "獨立CLI程序已驗prepare/status與空RUN續跑，非空假HTTP跨程序中斷、退出碼各故障與大集合仍待驗；本次未付費呼叫。",
+    "RUN尚未接正式費率設定，無報價費用保持未知；Windows網站、B04正式manifest與切換退役仍待完成。"
+  ]
+}

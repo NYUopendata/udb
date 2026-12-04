@@ -1,0 +1,363 @@
+{
+  "boundary": "W07b",
+  "base_commit": "cb04fc3d5a8da417d705ed4d2a8ba09efbc8035b",
+  "scope": "D04–D07 / AC01、AC10 API白名單請求與內部協定版本",
+  "red": {
+    "path": "/tmp/ulist-ai-w07b-red.trx",
+    "sha256": "e25994348bc29e81721876fbeb835fad2526302471916d910505833e09e08f49",
+    "counters": {
+      "total": "14",
+      "executed": "14",
+      "passed": "6",
+      "failed": "8",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "boundary_cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.KOnlyAppearsInLocalRemarkEvidence",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.TeacherKeyIsRedactedBeforeSnapshotHashAndQuotedEvidenceValidation",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.SensitiveIdentityCannotEnterRequests(stage: \"choice\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.InvalidRemarkJobProducesNoRequest(method: \"per-option\", status: \"ok\", codes: \"UNKNOWN\", selected: \"UNKNOWN\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.RemarkMatchesFrozenPayloadExceptApprovedTextPolicyAndModel",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.InvalidRemarkJobProducesNoRequest(method: \"per-option\", status: \"error\", codes: \"D\", selected: \"D\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.SensitiveIdentityCannotEnterRequests(stage: \"remark\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.SensitiveIdentityCannotEnterRequests(stage: \"predicate\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.InvalidRemarkJobProducesNoRequest(method: \"per-option\", status: \"ok\", codes: \"K\", selected: \"K\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.DecisionPayloadMatchesFrozenPython(method: \"predicate\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.DecisionPayloadMatchesFrozenPython(method: \"choice\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.InvalidRemarkJobProducesNoRequest(method: \"per-option\", status: \"ok\", codes: \"D\", selected: \"A\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.InvalidRemarkJobProducesNoRequest(method: \"single\", status: \"ok\", codes: \"D,K\", selected: \"D\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.InvalidRemarkJobProducesNoRequest(method: \"per-option\", status: \"refusal\", codes: \"REVIEW\", selected: \"REVIEW\")",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "unit": {
+    "path": "/tmp/ulist-ai-w07b-final-unit.trx",
+    "sha256": "ef7ca9493ef550f24d50f76a07ade6d874b361b35f28c6f938c6f01f46e55a49",
+    "counters": {
+      "total": "1018",
+      "executed": "1018",
+      "passed": "1018",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "boundary_cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.OldUnredactedSnapshotIsRejectedWithoutMutation",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.ContextProjectionMatchesFrozenPython(name: \"crlf\", input: \"A：保留\\r\\n K：超長\\r\\n細節\\r\\nD：保留D\\r\\n\", expected: \"A：保留\\r\\nD：保留D\\r\\n\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.InvalidRemarkJobProducesNoRequest(method: \"per-option\", status: \"refusal\", codes: \"REVIEW\", selected: \"REVIEW\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.ContextProjectionMatchesFrozenPython(name: \"remarks\", input: \"K：超長\\n字數\\n備註撰寫原則\\n保留備註\\n\", expected: \"備註撰寫原則\\n保留備註\\n\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.ContextProjectionMatchesFrozenPython(name: \"markdown\", input: \"# A：無誤\\n## K: 超長\\n字數\\n### REVIEW：複核\\n\", expected: \"# A：無誤\\n### REVIEW：複核\\n\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.RemarkContainsOnlySelectedOptionAndNoModelProbabilities(method: \"per-option\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.NewProtocolHasDifferentRunKeyAndOldRequestsAreNotSilentlyUpgraded",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.SameFrozenInputMakesSameRequestAndNeverAddsSourceIdentifiers(method: \"predicate\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.InvalidRemarkJobProducesNoRequest(method: \"per-option\", status: \"ok\", codes: \"D\", selected: \"A\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.SameFrozenInputMakesSameRequestAndNeverAddsSourceIdentifiers(method: \"choice\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.ContextProjectionMatchesFrozenPython(name: \"examples\", input: \"K：超長\\n字數\\n判斷範例\\n保留例子\\n\", expected: \"判斷範例\\n保留例子\\n\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.RemarkMatchesFrozenPayloadExceptApprovedTextPolicyAndModel",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.ContextProjectionMatchesFrozenPython(name: \"inline\", input: \"前言提到K：文字不是標題\\nD：規則\\n\", expected: \"前言提到K：文字不是標題\\nD：規則\\n\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.ContextProjectionMatchesFrozenPython(name: \"multiple\", input: \"K：第一段\\nD：保留D\\nK：第二段\\nＩ：保留標點\\n\", expected: \"D：保留D\\nＩ：保留標點\\n\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.InvalidRemarkJobProducesNoRequest(method: \"per-option\", status: \"ok\", codes: \"UNKNOWN\", selected: \"UNKNOWN\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.InvalidRemarkJobProducesNoRequest(method: \"per-option\", status: \"ok\", codes: \"K\", selected: \"K\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.SensitiveIdentityCannotEnterRequests(stage: \"choice\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.InvalidRemarkJobProducesNoRequest(method: \"single\", status: \"ok\", codes: \"D,K\", selected: \"D\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.ContextProjectionMatchesFrozenPython(name: \"end\", input: \"前言\\nK：超長\\n字數\\n\", expected: \"前言\\n\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.KOnlyAppearsInLocalRemarkEvidence",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.OldProtocolCannotPrepareThroughProductionEntryEvenWithoutDatabase",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.DecisionPayloadMatchesFrozenPython(method: \"choice\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.InvalidRemarkJobProducesNoRequest(method: \"per-option\", status: \"error\", codes: \"D\", selected: \"D\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.RemarkContainsOnlySelectedOptionAndNoModelProbabilities(method: \"single\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.TeacherKeyIsRedactedBeforeSnapshotHashAndQuotedEvidenceValidation",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.DecisionPayloadMatchesFrozenPython(method: \"predicate\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.ContextProjectionMatchesFrozenPython(name: \"plain\", input: \"A：無誤\\nK：超長\\n字數規則\\nD：錯字\\n\", expected: \"A：無誤\\nD：錯字\\n\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.SensitiveIdentityCannotEnterRequests(stage: \"remark\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.ReviewRequestBuilderTests.SensitiveIdentityCannotEnterRequests(stage: \"predicate\")",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "sql": {
+    "path": "/tmp/ulist-ai-w07b-final-sql-tests/run-store.trx",
+    "sha256": "24b7a643b230fefebe2bb1f863b5fb532011af4dfdbaa00dc615e05e37df40c7",
+    "counters": {
+      "total": "184",
+      "executed": "184",
+      "passed": "184",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "boundary_cases": [
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.LegacyProtocolSnapshotStillReadsAndNewProtocolHasSeparateRun",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "ddl": {
+    "suite": "expertise-review-database",
+    "image": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "status": "passed",
+    "checks": [
+      "mid_install_failure_rolls_back",
+      "conflicting_object_preserved",
+      "three_tables_created",
+      "same_version_reentry",
+      "legacy_rows_untouched",
+      "batch_delete_blocked",
+      "run_key_unique",
+      "run_case_unique_and_full_unicode_snapshot",
+      "json_and_case_fk",
+      "nullable_source_same_case_and_multi_result",
+      "attempt_unique_positive_and_unknown_cost_null",
+      "no_cascade_or_untrusted_fk",
+      "rowversion_concurrency_surface",
+      "schema_drift_and_disabled_fk_rejected",
+      "no_deferred_tables"
+    ],
+    "ddl_sha256": "ffd53f2e9d05d533102b71782dba88fb97efaea61819d4b1147485e4083e9da7",
+    "case_source_schema_sha256": "5c7ddb60d5909399fc722c0b70cf5e7aa88f30beb1ab06a35b0967c632cfb8eb",
+    "store_test_exit_code": 0,
+    "store_test_results": "/tmp/ulist-ai-w07b-final-sql-tests/run-store.trx",
+    "container_removed": true
+  },
+  "build": {
+    "path": "/tmp/ulist-ai-w07b-final-build.log",
+    "sha256": "588d50e79811f6a272dd017cea7cd38a351f77f455d8968bfc921a2aad514d7e",
+    "result": "passed; zero warnings/errors"
+  },
+  "source_files": {
+    "core/design/ulist-expertise-ai/contracts/request-building.md": "ab7ea5be7a365cce8a7b78e8dcf9c2a22de072a70765f68f83f84519cd9893da",
+    "core/design/ulist-expertise-ai/contracts/preparation.md": "c62e82847c52f44e5c84d3c50fecdf22905f5964903434cf7a788bd623285543",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/ReviewRequestBuilder.cs": "7654744fa8620191103b3fd315999f9185e0c45a186df68daadbd49dbad9e36a",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewPreparationService.cs": "19103d7cc9cf1f3e060062fa902e5f04e524139617b37045ba2d9ada707a6346",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewPreparation.cs": "3b65a88f9039029799120d9e93f10ef84719c62bc71be50e7a5c0a71241ce306",
+    "src/ulist-cli/src/IPWeb.Ulist.Domain/ExpertiseReview/Remarks.cs": "714d0483d39e40b3bc4e1fc954f349164050caffe8f3ccb150c9e6da68c97d0c",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ReviewRequestBuilderTests.cs": "e08c3ffb6c7e8102a6670f173363abdfbdf4dc11d20874ad8aa64100e308506e",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/IPWeb.Ulist.UnitTests.csproj": "bb362def9e22a4b74c0985e685ed336ffc118b850ed3501a8c1fb1404d57b728",
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewRunDatabaseTests.cs": "3a0d967dd68834a0e81a1d6456d720ee34be62cb02a2807d710e68386b265dde",
+    "src/ulist-cli/tests/ExpertiseReviewOracle/generate_context.py": "85133c4494ab822ab544dabee1aac918a106d8cc15d6a48be986694a76d70b4c",
+    "src/ulist-cli/tests/ExpertiseReviewOracle/context.json": "6f5a41b7bd2a2713bffa4c43845881b0c5fb05f8ff19d11ecd056814fafb5e27"
+  },
+  "baseline": {
+    "payload_fixture": "src/ulist-cli/tests/ExpertiseReviewOracle/replay.json",
+    "sha256": "98802091107b6a4518a45afa367b5a6625baa892b262513d0795f2ac4ea39243",
+    "context": {
+      "baseline_commit": "096546cfc6bd17f29f9f9f1825c03f3f88916daf",
+      "source_sha256": "dc70de7c60fec3aacb56e58652b979ff3b91816583125c26efa172fb57882dd6",
+      "cases": [
+        {
+          "name": "plain",
+          "input": "A：無誤\nK：超長\n字數規則\nD：錯字\n",
+          "expected": "A：無誤\nD：錯字\n"
+        },
+        {
+          "name": "markdown",
+          "input": "# A：無誤\n## K: 超長\n字數\n### REVIEW：複核\n",
+          "expected": "# A：無誤\n### REVIEW：複核\n"
+        },
+        {
+          "name": "examples",
+          "input": "K：超長\n字數\n判斷範例\n保留例子\n",
+          "expected": "判斷範例\n保留例子\n"
+        },
+        {
+          "name": "remarks",
+          "input": "K：超長\n字數\n備註撰寫原則\n保留備註\n",
+          "expected": "備註撰寫原則\n保留備註\n"
+        },
+        {
+          "name": "end",
+          "input": "前言\nK：超長\n字數\n",
+          "expected": "前言\n"
+        },
+        {
+          "name": "inline",
+          "input": "前言提到K：文字不是標題\nD：規則\n",
+          "expected": "前言提到K：文字不是標題\nD：規則\n"
+        },
+        {
+          "name": "multiple",
+          "input": "K：第一段\nD：保留D\nK：第二段\nＩ：保留標點\n",
+          "expected": "D：保留D\nＩ：保留標點\n"
+        },
+        {
+          "name": "crlf",
+          "input": "A：保留\r\n K：超長\r\n細節\r\nD：保留D\r\n",
+          "expected": "A：保留\r\nD：保留D\r\n"
+        }
+      ]
+    }
+  },
+  "official_references": [
+    "https://developers.openai.com/api/docs/guides/decisions",
+    "https://developers.openai.com/api/docs/guides/structured-outputs"
+  ],
+  "preserved_inventory": {
+    "entries": 41,
+    "verified_unchanged_hashes": 40,
+    "note": "首筆無hash沿用W05a更正，未修改該檔"
+  },
+  "limitations": [
+    "此層只產生UTF-8 JSON，沒有HTTP依賴；single多選拒絕建構，真正執行器的零HTTP證據尚待完成。",
+    "HTTP adapters、Retry-After／fatal／未知重試、原始回應與usage先保存及費用公式仍待接線。",
+    "協定1快照可讀但不派工；本次驗舊RUN快照，未宣稱B04舊AI成果承接完成。",
+    "正式模型相容／權限、Windows網站、B04正式manifest、切換與退役尚未驗收。"
+  ]
+}

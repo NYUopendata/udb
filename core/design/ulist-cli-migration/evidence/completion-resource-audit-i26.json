@@ -1,0 +1,57 @@
+{
+  "boundary": "I26 completion resource audit",
+  "base_commit": "ecac055825250c8eb988e7d9ce92b04f95efc943",
+  "previous_goal_turn_classification": "progress: I25 committed actual four-command DOCX acceptance",
+  "current_goal_turn_classification": "no new implementation or functional acceptance progress; external font prerequisite remains missing",
+  "goal_complete": false,
+  "blocked_audit_consecutive_confirmed_turns": 1,
+  "pending_cases": [
+    "B07",
+    "B09"
+  ],
+  "current_resource_check": {
+    "LibreOffice": "7.3.7.2 30(Build:2)",
+    "PMingLiU_present_in_fc_list": false,
+    "font_request_already_pending": true,
+    "font_request_repeated": false
+  },
+  "preserved_evidence_verified": {
+    "source_files": 46,
+    "source_mismatches": [],
+    "assemblies": 8,
+    "assembly_mismatches": [],
+    "private_evidence_files": 44,
+    "private_evidence_mismatches": [],
+    "four_command_report": "/tmp/ulist-acceptance-i2/sequence-i25-third.json",
+    "four_command_status": "Passed",
+    "container_removed_verified": true,
+    "visual_acceptance_pending": true
+  },
+  "tests_rerun": false,
+  "product_changed": false,
+  "database_accessed": false,
+  "completion_reason": "Actual PMingLiU font and rendered old/new page review remain unavailable; document declaration and OOXML checks cannot prove glyph coverage or pagination.",
+  "next_action": "Use the already-requested font location or an accessible rendering environment with that font, then complete B07/B09. Do not request a new GemBox license, substitute fonts, repeat passed database tests, or mark complete.",
+  "blocked_audit_policy": "No reliable prior consecutive-turn counter was recorded; this audit starts at one rather than treating historical commits as verified goal-turn boundaries.",
+  "document_validation": {
+    "scope": "planning_documents_only",
+    "status": "pass",
+    "checks": [
+      "JSON parsing",
+      "local Markdown link destinations",
+      "single-row standard workbook design and column projection",
+      "explicit first/second/third section and legacy mapping",
+      "OpenInfo format header coverage against canonical workbook",
+      "19 DataTable factories have EDMX counterparts (not live schema validation)",
+      "four command contracts and unique acceptance case IDs",
+      "source, SQL, legacy, knowledge and downloaded OpenInfo input hashes"
+    ],
+    "acceptance_cases_planned": 64,
+    "input_hashes_verified": 96,
+    "errors": [],
+    "format_columns_mapped": 180,
+    "product_implementation_tested": false,
+    "docker_acceptance_executed": false
+  },
+  "document_validation_log_sha256": "9211ead0a634331e4f1bc4048c8cd0415c2944a22898296dcaba29b94e30b815"
+}

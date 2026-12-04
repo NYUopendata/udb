@@ -1,0 +1,28 @@
+{
+  "source": "I25 synthetic BookPlan, unchanged I24 CreateDocument / CollegeNumber / ValidateLayout extraction",
+  "legacy_package": "GemBox.Document 25.3.30.1365",
+  "book_plan_sha256": "c501884098b24af603f7b491c7b3396e2aae75de98a7936c6091913c94a65c29",
+  "product_renderer_before_replacement_sha256": "5d89d8e4d6dcc6fb89e86c982428344693acbc6db7ad2790d5f766bfa0e36af1",
+  "synthetic_only": true,
+  "private_creation_source_sha256": "685f183450b5563cfd4421a382fc49fdea2727b503d808d615802f0273da4521",
+  "documents": {
+    "11-11.xml": "ced080b9bb2ebae2daa79e0314f806233652a03c975d0a29722db1001a88d950",
+    "1-10.xml": "4d68d6fbe02ccfc0ad151dff7fae72554f824f38525109f60b6b9aec964aa48f"
+  },
+  "styles": {
+    "fontTable.xml": "a2dae70ca98816f6e02f2d2eb0bb75404d5aba85e556c565dc7798cc7e9c2b8c",
+    "theme1.xml": "488a401645c6030b741d7e912aa55ad9ec6b219d36a3247332454c0de867b827",
+    "settings.xml": "12b33501feb5a75a5c1a6e9afab0f6b18d6edb920a1b08bb8ebd8dcdeac4e550",
+    "styles.xml": "7e2884e92f44389a41fcb6966812ee72d49f715452d622959786a5d8585a0a70",
+    "webSettings.xml": "2de8631b2a69ae54c962af917bb57a9ae06949e606da5088f256b866df8cdaba"
+  },
+  "fixed_boundaries": [
+    "11 schools / 2 files",
+    "two campuses",
+    "empty fields",
+    "newlines, tab, XML-special and supplementary characters",
+    "same-name colleges retained in input order",
+    "long school/college/department names",
+    "Chinese college ordinals through eleven"
+  ]
+}

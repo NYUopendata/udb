@@ -1,0 +1,5 @@
+expertise-output/
+.env
+*.local.json
+__pycache__/
+/.venv/

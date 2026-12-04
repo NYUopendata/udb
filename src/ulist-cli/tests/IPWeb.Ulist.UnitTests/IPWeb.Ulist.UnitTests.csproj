@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><IsPackable>false</IsPackable><IsTestProject>true</IsTestProject></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/QualityComparison.cs" Link="QualityComparison.cs" />
+    <Compile Include="../Shared/LoopbackHttpServer.cs" Link="LoopbackHttpServer.cs" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="NSubstitute" Version="6.2.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" PrivateAssets="all" />
+    <Using Include="Xunit" />
+    <None Include="../ExpertiseReviewOracle/context.json" Link="Fixtures/expertise-review-context.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../ExpertiseReviewOracle/replay.json" Link="Fixtures/expertise-review-oracle.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../ExpertiseReviewOracle/python-journal.json" Link="Fixtures/expertise-review-python-journal.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../ExpertiseReviewOracle/python-remarks.json" Link="Fixtures/expertise-review-python-remarks.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../ExpertiseReviewOracle/python-decisions.json" Link="Fixtures/expertise-review-python-decisions.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../ExpertiseReviewOracle/python-source.json" Link="Fixtures/expertise-review-python-source.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../ExpertiseReviewOracle/report.json" Link="Fixtures/expertise-review-report.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures/standard-package/**" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures/book-legacy-layout/**" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../IPWeb.Ulist.IntegrationTests/Fixtures/nonempty-fields-package/**" Link="Fixtures/nonempty-fields-package/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="../../src/IPWeb.Ulist.Domain/IPWeb.Ulist.Domain.csproj" />
+    <ProjectReference Include="../../src/IPWeb.Ulist.Infrastructure/IPWeb.Ulist.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/IPWeb.Ulist.Cli/IPWeb.Ulist.Cli.csproj" />
+    <ProjectReference Include="../IPWeb.Ulist.LegacyOracle/IPWeb.Ulist.LegacyOracle.csproj" />
+  </ItemGroup>
+</Project>

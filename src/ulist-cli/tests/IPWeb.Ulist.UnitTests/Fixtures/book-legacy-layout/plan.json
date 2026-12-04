@@ -1,0 +1,895 @@
+{
+  "Snapshot": {
+    "Request": {
+      "Scope": {
+        "Year": 114,
+        "Semester": 1,
+        "Section": "third",
+        "BatchId": "synthetic-book-layout"
+      },
+      "Source": "HEDB"
+    },
+    "ImportFingerprint": "synthetic",
+    "Collation": "Chinese_Taiwan_Stroke_CI_AS",
+    "Providers": [
+      "HEDB"
+    ],
+    "SourceSchools": [],
+    "Tables": {},
+    "ContentHash": "synthetic",
+    "QueryRulesHash": "synthetic"
+  },
+  "UniversitiesPerFile": 10,
+  "Files": [
+    {
+      "FileName": "1-10.docx",
+      "Schools": [
+        {
+          "RowId": 1,
+          "Key": "synthetic-0",
+          "SourceRowId": "source-0",
+          "Provider": "HEDB",
+          "Name": "合成長名稱文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+          "Website": "https://example.invalid/?a=1&b=2",
+          "HistoryDates": "001.01、002.02",
+          "Comment": "合成簡史首行\n第二行\t欄位\r\n第三行 <&> 😀",
+          "Campuses": [
+            {
+              "Name": "合成校區甲",
+              "Address": "(123456)合成地址",
+              "Phone": "(02)12345678#1",
+              "Fax": "無"
+            },
+            {
+              "Name": "合成校區乙",
+              "Address": "(654321)另一合成地址",
+              "Phone": "無",
+              "Fax": "(03)87654321"
+            }
+          ],
+          "Administrators": {
+            "Headers": [
+              "職稱",
+              "姓名",
+              "電話號碼",
+              "分機",
+              "傳真號碼",
+              "E-Mail"
+            ],
+            "Rows": [
+              [
+                {
+                  "Text": "校長",
+                  "Alignment": "Left"
+                },
+                {
+                  "Text": "合成人員甲",
+                  "Alignment": "Center"
+                },
+                {
+                  "Text": "02-12345678",
+                  "Alignment": "Center"
+                },
+                {
+                  "Text": "123",
+                  "Alignment": "Center"
+                },
+                {
+                  "Text": "無",
+                  "Alignment": "Center"
+                },
+                {
+                  "Text": "test@example.invalid",
+                  "Alignment": "Left"
+                }
+              ],
+              [
+                {
+                  "Text": "副校長",
+                  "Alignment": "Left"
+                },
+                {
+                  "Text": "合成人員乙",
+                  "Alignment": "Center"
+                },
+                {
+                  "Text": "無",
+                  "Alignment": "Center"
+                },
+                {
+                  "Text": "無",
+                  "Alignment": "Center"
+                },
+                {
+                  "Text": "02-12345678\n轉1",
+                  "Alignment": "Center"
+                },
+                {
+                  "Text": "line1\nline2",
+                  "Alignment": "Left"
+                }
+              ]
+            ]
+          },
+          "Colleges": [
+            {
+              "Key": "college-1",
+              "Name": "同名學院學學學學學學學學學學學學學學學學學學學學學學學學學學學學學學",
+              "Managers": {
+                "Headers": [
+                  "院系所名稱",
+                  "學制",
+                  "職稱",
+                  "姓名",
+                  "電話號碼",
+                  "分機",
+                  "傳真號碼",
+                  "E-Mail"
+                ],
+                "Rows": [
+                  [
+                    {
+                      "Text": "合成系所名稱系系系系系系系系系系系系系系系系系系系系系系系系系系系系系系",
+                      "Alignment": "Left"
+                    },
+                    {
+                      "Text": "學士\n碩士",
+                      "Alignment": "Center"
+                    },
+                    {
+                      "Text": "代理系主任",
+                      "Alignment": "Center"
+                    },
+                    {
+                      "Text": "合成人員丙",
+                      "Alignment": "Center"
+                    },
+                    {
+                      "Text": "02-87654321",
+                      "Alignment": "Center"
+                    },
+                    {
+                      "Text": "0",
+                      "Alignment": "Center"
+                    },
+                    {
+                      "Text": "無",
+                      "Alignment": "Center"
+                    },
+                    {
+                      "Text": "lab@example.invalid",
+                      "Alignment": "Left"
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "Key": "college-2",
+              "Name": "同名學院學學學學學學學學學學學學學學學學學學學學學學學學學學學學學學",
+              "Managers": {
+                "Headers": [
+                  "院系所名稱",
+                  "學制",
+                  "職稱",
+                  "姓名",
+                  "電話號碼",
+                  "分機",
+                  "傳真號碼",
+                  "E-Mail"
+                ],
+                "Rows": []
+              }
+            },
+            {
+              "Key": "college-3",
+              "Name": "合成學院3",
+              "Managers": {
+                "Headers": [
+                  "院系所名稱",
+                  "學制",
+                  "職稱",
+                  "姓名",
+                  "電話號碼",
+                  "分機",
+                  "傳真號碼",
+                  "E-Mail"
+                ],
+                "Rows": []
+              }
+            },
+            {
+              "Key": "college-4",
+              "Name": "合成學院4",
+              "Managers": {
+                "Headers": [
+                  "院系所名稱",
+                  "學制",
+                  "職稱",
+                  "姓名",
+                  "電話號碼",
+                  "分機",
+                  "傳真號碼",
+                  "E-Mail"
+                ],
+                "Rows": []
+              }
+            },
+            {
+              "Key": "college-5",
+              "Name": "合成學院5",
+              "Managers": {
+                "Headers": [
+                  "院系所名稱",
+                  "學制",
+                  "職稱",
+                  "姓名",
+                  "電話號碼",
+                  "分機",
+                  "傳真號碼",
+                  "E-Mail"
+                ],
+                "Rows": []
+              }
+            },
+            {
+              "Key": "college-6",
+              "Name": "合成學院6",
+              "Managers": {
+                "Headers": [
+                  "院系所名稱",
+                  "學制",
+                  "職稱",
+                  "姓名",
+                  "電話號碼",
+                  "分機",
+                  "傳真號碼",
+                  "E-Mail"
+                ],
+                "Rows": []
+              }
+            },
+            {
+              "Key": "college-7",
+              "Name": "合成學院7",
+              "Managers": {
+                "Headers": [
+                  "院系所名稱",
+                  "學制",
+                  "職稱",
+                  "姓名",
+                  "電話號碼",
+                  "分機",
+                  "傳真號碼",
+                  "E-Mail"
+                ],
+                "Rows": []
+              }
+            },
+            {
+              "Key": "college-8",
+              "Name": "合成學院8",
+              "Managers": {
+                "Headers": [
+                  "院系所名稱",
+                  "學制",
+                  "職稱",
+                  "姓名",
+                  "電話號碼",
+                  "分機",
+                  "傳真號碼",
+                  "E-Mail"
+                ],
+                "Rows": []
+              }
+            },
+            {
+              "Key": "college-9",
+              "Name": "合成學院9",
+              "Managers": {
+                "Headers": [
+                  "院系所名稱",
+                  "學制",
+                  "職稱",
+                  "姓名",
+                  "電話號碼",
+                  "分機",
+                  "傳真號碼",
+                  "E-Mail"
+                ],
+                "Rows": []
+              }
+            },
+            {
+              "Key": "college-10",
+              "Name": "合成學院10",
+              "Managers": {
+                "Headers": [
+                  "院系所名稱",
+                  "學制",
+                  "職稱",
+                  "姓名",
+                  "電話號碼",
+                  "分機",
+                  "傳真號碼",
+                  "E-Mail"
+                ],
+                "Rows": []
+              }
+            },
+            {
+              "Key": "college-11",
+              "Name": "合成學院11",
+              "Managers": {
+                "Headers": [
+                  "院系所名稱",
+                  "學制",
+                  "職稱",
+                  "姓名",
+                  "電話號碼",
+                  "分機",
+                  "傳真號碼",
+                  "E-Mail"
+                ],
+                "Rows": []
+              }
+            }
+          ],
+          "OtherUnits": {
+            "Headers": [
+              "單位名稱",
+              "職稱",
+              "姓名",
+              "電話號碼",
+              "分機",
+              "傳真號碼",
+              "E-Mail"
+            ],
+            "Rows": [
+              [
+                {
+                  "Text": "合成中心",
+                  "Alignment": "Left"
+                },
+                {
+                  "Text": "主任",
+                  "Alignment": "Center"
+                },
+                {
+                  "Text": "合成人員丁",
+                  "Alignment": "Center"
+                },
+                {
+                  "Text": "無",
+                  "Alignment": "Center"
+                },
+                {
+                  "Text": "無",
+                  "Alignment": "Center"
+                },
+                {
+                  "Text": "無",
+                  "Alignment": "Center"
+                },
+                {
+                  "Text": "center@example.invalid",
+                  "Alignment": "Left"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "RowId": 2,
+          "Key": "synthetic-1",
+          "SourceRowId": "source-1",
+          "Provider": "HEDB",
+          "Name": "合成學校1 <&> 😀",
+          "Website": "https://example.invalid/?a=1&b=2",
+          "HistoryDates": "001.01、002.02",
+          "Comment": "合成簡史",
+          "Campuses": [],
+          "Administrators": {
+            "Headers": [
+              "職稱",
+              "姓名",
+              "電話號碼",
+              "分機",
+              "傳真號碼",
+              "E-Mail"
+            ],
+            "Rows": []
+          },
+          "Colleges": [],
+          "OtherUnits": {
+            "Headers": [
+              "單位名稱",
+              "職稱",
+              "姓名",
+              "電話號碼",
+              "分機",
+              "傳真號碼",
+              "E-Mail"
+            ],
+            "Rows": []
+          }
+        },
+        {
+          "RowId": 3,
+          "Key": "synthetic-2",
+          "SourceRowId": "source-2",
+          "Provider": "HEDB",
+          "Name": "合成學校2 <&> 😀",
+          "Website": "https://example.invalid/?a=1&b=2",
+          "HistoryDates": "001.01、002.02",
+          "Comment": "合成簡史",
+          "Campuses": [],
+          "Administrators": {
+            "Headers": [
+              "職稱",
+              "姓名",
+              "電話號碼",
+              "分機",
+              "傳真號碼",
+              "E-Mail"
+            ],
+            "Rows": []
+          },
+          "Colleges": [],
+          "OtherUnits": {
+            "Headers": [
+              "單位名稱",
+              "職稱",
+              "姓名",
+              "電話號碼",
+              "分機",
+              "傳真號碼",
+              "E-Mail"
+            ],
+            "Rows": []
+          }
+        },
+        {
+          "RowId": 4,
+          "Key": "synthetic-3",
+          "SourceRowId": "source-3",
+          "Provider": "HEDB",
+          "Name": "合成學校3 <&> 😀",
+          "Website": "https://example.invalid/?a=1&b=2",
+          "HistoryDates": "001.01、002.02",
+          "Comment": "合成簡史",
+          "Campuses": [],
+          "Administrators": {
+            "Headers": [
+              "職稱",
+              "姓名",
+              "電話號碼",
+              "分機",
+              "傳真號碼",
+              "E-Mail"
+            ],
+            "Rows": []
+          },
+          "Colleges": [],
+          "OtherUnits": {
+            "Headers": [
+              "單位名稱",
+              "職稱",
+              "姓名",
+              "電話號碼",
+              "分機",
+              "傳真號碼",
+              "E-Mail"
+            ],
+            "Rows": []
+          }
+        },
+        {
+          "RowId": 5,
+          "Key": "synthetic-4",
+          "SourceRowId": "source-4",
+          "Provider": "HEDB",
+          "Name": "合成學校4 <&> 😀",
+          "Website": "https://example.invalid/?a=1&b=2",
+          "HistoryDates": "001.01、002.02",
+          "Comment": "合成簡史",
+          "Campuses": [],
+          "Administrators": {
+            "Headers": [
+              "職稱",
+              "姓名",
+              "電話號碼",
+              "分機",
+              "傳真號碼",
+              "E-Mail"
+            ],
+            "Rows": []
+          },
+          "Colleges": [],
+          "OtherUnits": {
+            "Headers": [
+              "單位名稱",
+              "職稱",
+              "姓名",
+              "電話號碼",
+              "分機",
+              "傳真號碼",
+              "E-Mail"
+            ],
+            "Rows": []
+          }
+        },
+        {
+          "RowId": 6,
+          "Key": "synthetic-5",
+          "SourceRowId": "source-5",
+          "Provider": "HEDB",
+          "Name": "合成學校5 <&> 😀",
+          "Website": "https://example.invalid/?a=1&b=2",
+          "HistoryDates": "001.01、002.02",
+          "Comment": "合成簡史",
+          "Campuses": [],
+          "Administrators": {
+            "Headers": [
+              "職稱",
+              "姓名",
+              "電話號碼",
+              "分機",
+              "傳真號碼",
+              "E-Mail"
+            ],
+            "Rows": []
+          },
+          "Colleges": [],
+          "OtherUnits": {
+            "Headers": [
+              "單位名稱",
+              "職稱",
+              "姓名",
+              "電話號碼",
+              "分機",
+              "傳真號碼",
+              "E-Mail"
+            ],
+            "Rows": []
+          }
+        },
+        {
+          "RowId": 7,
+          "Key": "synthetic-6",
+          "SourceRowId": "source-6",
+          "Provider": "HEDB",
+          "Name": "合成學校6 <&> 😀",
+          "Website": "https://example.invalid/?a=1&b=2",
+          "HistoryDates": "001.01、002.02",
+          "Comment": "合成簡史",
+          "Campuses": [],
+          "Administrators": {
+            "Headers": [
+              "職稱",
+              "姓名",
+              "電話號碼",
+              "分機",
+              "傳真號碼",
+              "E-Mail"
+            ],
+            "Rows": []
+          },
+          "Colleges": [],
+          "OtherUnits": {
+            "Headers": [
+              "單位名稱",
+              "職稱",
+              "姓名",
+              "電話號碼",
+              "分機",
+              "傳真號碼",
+              "E-Mail"
+            ],
+            "Rows": []
+          }
+        },
+        {
+          "RowId": 8,
+          "Key": "synthetic-7",
+          "SourceRowId": "source-7",
+          "Provider": "HEDB",
+          "Name": "合成學校7 <&> 😀",
+          "Website": "https://example.invalid/?a=1&b=2",
+          "HistoryDates": "001.01、002.02",
+          "Comment": "合成簡史",
+          "Campuses": [],
+          "Administrators": {
+            "Headers": [
+              "職稱",
+              "姓名",
+              "電話號碼",
+              "分機",
+              "傳真號碼",
+              "E-Mail"
+            ],
+            "Rows": []
+          },
+          "Colleges": [],
+          "OtherUnits": {
+            "Headers": [
+              "單位名稱",
+              "職稱",
+              "姓名",
+              "電話號碼",
+              "分機",
+              "傳真號碼",
+              "E-Mail"
+            ],
+            "Rows": []
+          }
+        },
+        {
+          "RowId": 9,
+          "Key": "synthetic-8",
+          "SourceRowId": "source-8",
+          "Provider": "HEDB",
+          "Name": "合成學校8 <&> 😀",
+          "Website": "https://example.invalid/?a=1&b=2",
+          "HistoryDates": "001.01、002.02",
+          "Comment": "合成簡史",
+          "Campuses": [],
+          "Administrators": {
+            "Headers": [
+              "職稱",
+              "姓名",
+              "電話號碼",
+              "分機",
+              "傳真號碼",
+              "E-Mail"
+            ],
+            "Rows": []
+          },
+          "Colleges": [],
+          "OtherUnits": {
+            "Headers": [
+              "單位名稱",
+              "職稱",
+              "姓名",
+              "電話號碼",
+              "分機",
+              "傳真號碼",
+              "E-Mail"
+            ],
+            "Rows": []
+          }
+        },
+        {
+          "RowId": 10,
+          "Key": "synthetic-9",
+          "SourceRowId": "source-9",
+          "Provider": "HEDB",
+          "Name": "合成學校9 <&> 😀",
+          "Website": "",
+          "HistoryDates": "",
+          "Comment": "",
+          "Campuses": [],
+          "Administrators": {
+            "Headers": [
+              "職稱",
+              "姓名",
+              "電話號碼",
+              "分機",
+              "傳真號碼",
+              "E-Mail"
+            ],
+            "Rows": []
+          },
+          "Colleges": [],
+          "OtherUnits": {
+            "Headers": [
+              "單位名稱",
+              "職稱",
+              "姓名",
+              "電話號碼",
+              "分機",
+              "傳真號碼",
+              "E-Mail"
+            ],
+            "Rows": []
+          }
+        }
+      ]
+    },
+    {
+      "FileName": "11-11.docx",
+      "Schools": [
+        {
+          "RowId": 11,
+          "Key": "synthetic-10",
+          "SourceRowId": "source-10",
+          "Provider": "HEDB",
+          "Name": "合成學校10 <&> 😀",
+          "Website": "https://example.invalid/?a=1&b=2",
+          "HistoryDates": "001.01、002.02",
+          "Comment": "合成簡史",
+          "Campuses": [],
+          "Administrators": {
+            "Headers": [
+              "職稱",
+              "姓名",
+              "電話號碼",
+              "分機",
+              "傳真號碼",
+              "E-Mail"
+            ],
+            "Rows": [
+              [
+                {
+                  "Text": "校長",
+                  "Alignment": "Left"
+                },
+                {
+                  "Text": "合成人員甲",
+                  "Alignment": "Center"
+                },
+                {
+                  "Text": "02-12345678",
+                  "Alignment": "Center"
+                },
+                {
+                  "Text": "123",
+                  "Alignment": "Center"
+                },
+                {
+                  "Text": "無",
+                  "Alignment": "Center"
+                },
+                {
+                  "Text": "test@example.invalid",
+                  "Alignment": "Left"
+                }
+              ],
+              [
+                {
+                  "Text": "副校長",
+                  "Alignment": "Left"
+                },
+                {
+                  "Text": "合成人員乙",
+                  "Alignment": "Center"
+                },
+                {
+                  "Text": "無",
+                  "Alignment": "Center"
+                },
+                {
+                  "Text": "無",
+                  "Alignment": "Center"
+                },
+                {
+                  "Text": "02-12345678\n轉1",
+                  "Alignment": "Center"
+                },
+                {
+                  "Text": "line1\nline2",
+                  "Alignment": "Left"
+                }
+              ]
+            ]
+          },
+          "Colleges": [
+            {
+              "Key": "college-1",
+              "Name": "合成學院甲",
+              "Managers": {
+                "Headers": [
+                  "院系所名稱",
+                  "學制",
+                  "職稱",
+                  "姓名",
+                  "電話號碼",
+                  "分機",
+                  "傳真號碼",
+                  "E-Mail"
+                ],
+                "Rows": [
+                  [
+                    {
+                      "Text": "合成學系甲",
+                      "Alignment": "Left"
+                    },
+                    {
+                      "Text": "學士\n碩士",
+                      "Alignment": "Center"
+                    },
+                    {
+                      "Text": "代理系主任",
+                      "Alignment": "Center"
+                    },
+                    {
+                      "Text": "合成人員丙",
+                      "Alignment": "Center"
+                    },
+                    {
+                      "Text": "02-87654321",
+                      "Alignment": "Center"
+                    },
+                    {
+                      "Text": "0",
+                      "Alignment": "Center"
+                    },
+                    {
+                      "Text": "無",
+                      "Alignment": "Center"
+                    },
+                    {
+                      "Text": "lab@example.invalid",
+                      "Alignment": "Left"
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "Key": "college-2",
+              "Name": "不分院",
+              "Managers": {
+                "Headers": [
+                  "院系所名稱",
+                  "學制",
+                  "職稱",
+                  "姓名",
+                  "電話號碼",
+                  "分機",
+                  "傳真號碼",
+                  "E-Mail"
+                ],
+                "Rows": []
+              }
+            }
+          ],
+          "OtherUnits": {
+            "Headers": [
+              "單位名稱",
+              "職稱",
+              "姓名",
+              "電話號碼",
+              "分機",
+              "傳真號碼",
+              "E-Mail"
+            ],
+            "Rows": [
+              [
+                {
+                  "Text": "合成中心",
+                  "Alignment": "Left"
+                },
+                {
+                  "Text": "主任",
+                  "Alignment": "Center"
+                },
+                {
+                  "Text": "合成人員丁",
+                  "Alignment": "Center"
+                },
+                {
+                  "Text": "無",
+                  "Alignment": "Center"
+                },
+                {
+                  "Text": "無",
+                  "Alignment": "Center"
+                },
+                {
+                  "Text": "無",
+                  "Alignment": "Center"
+                },
+                {
+                  "Text": "center@example.invalid",
+                  "Alignment": "Left"
+                }
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "Results": []
+}

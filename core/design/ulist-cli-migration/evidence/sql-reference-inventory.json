@@ -1,0 +1,495 @@
+{
+  "execution": "none; text inventory only; comments can match mutation detector",
+  "files": [
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/SQLQuery1.sql",
+      "bytes": 3067,
+      "sha256": "4df5fcfc2d73b5bdc797c6c3beacc3f2fee800591be7d43ddcc7864356fddc11",
+      "contains_mutation_keyword_including_comments": true,
+      "tables_referenced": [
+        "QCT_EXPERTISE_ERROR_LOG",
+        "QC_TEACHER_EXPERTISE",
+        "QC_TEACHER_EXPERTISE_LOG",
+        "SBR_IMPORT_ERROR",
+        "SBR_IMPORT_ERROR_LOG",
+        "SYS_B_COLLEGE",
+        "SYS_B_COLLEGE_GROUP",
+        "SYS_B_COLLEGE_GROUP_LOG",
+        "SYS_B_COLLEGE_LOG",
+        "SYS_B_COLLEGE_WRONG",
+        "SYS_B_COL_TEA",
+        "SYS_B_COL_TEA_LOG",
+        "SYS_B_DEPARTMENT",
+        "SYS_B_DEPARTMENT_LOG",
+        "SYS_B_DEPARTMENT_WRONG",
+        "SYS_B_DEP_DET",
+        "SYS_B_DEP_DET_LOG",
+        "SYS_B_DEP_DET_WRONG",
+        "SYS_B_DEP_TEA",
+        "SYS_B_DEP_TEA_LOG",
+        "SYS_B_TEACHER",
+        "SYS_B_TEACHER_LOG",
+        "SYS_B_TEACHER_WRONG",
+        "SYS_B_UNIT",
+        "SYS_B_UNIT_LOG",
+        "SYS_B_UNIVERSITY",
+        "SYS_B_UNIVERSITY_AREA",
+        "SYS_B_UNIVERSITY_AREA_LOG",
+        "SYS_B_UNIVERSITY_DETAIL",
+        "SYS_B_UNIVERSITY_DETAIL_LOG",
+        "SYS_B_UNIVERSITY_LOG",
+        "SYS_B_UNI_TEA",
+        "SYS_B_UNI_TEA_LOG",
+        "SYS_B_UNI_UNIT"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/一覽表學術專長填報系統檢核結果.sql",
+      "bytes": 4649,
+      "sha256": "8bc24a9de4d497979f1d6b36aa1ff8571b8645556f6cd36514624bfb43ca8217",
+      "contains_mutation_keyword_including_comments": false,
+      "tables_referenced": [
+        "QCT_EXPERTISE_ERROR",
+        "QC_TEACHER_EXPERTISE",
+        "SSYS_COMBOBOX_LIST",
+        "SYS_B_PERIOD",
+        "SYS_B_TEACHER",
+        "SYS_B_TEACHER_WRONG",
+        "SYS_B_UNIVERSITY",
+        "SYS_B_USER"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/主管無法匯入.sql",
+      "bytes": 4011,
+      "sha256": "5bfa1aeddd4cb670e12db4890c00ed35e46d8b1cc681cb2387f9c1a1269e0070",
+      "contains_mutation_keyword_including_comments": false,
+      "tables_referenced": [
+        "SYS_B_PERIOD",
+        "SYS_B_TEACHER_WRONG",
+        "SYS_B_UNIVERSITY"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/全國大學校院及校長名錄.sql",
+      "bytes": 2498,
+      "sha256": "9f37fa3a43c548542f4512356afa867e7559c73b53a673e91d6c308824fb4f8e",
+      "contains_mutation_keyword_including_comments": false,
+      "tables_referenced": [
+        "SSYS_COMBOBOX_LIST",
+        "SYS_B_PERIOD",
+        "SYS_B_TEACHER",
+        "SYS_B_UNIVERSITY",
+        "SYS_B_UNIVERSITY_AREA",
+        "SYS_B_UNI_TEA"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/大專校院教師學術專長彙整表.sql",
+      "bytes": 9552,
+      "sha256": "132c58602653f9fa2861444b79cbf9dd4bfb2135d100090836d5658380cf170e",
+      "contains_mutation_keyword_including_comments": true,
+      "tables_referenced": [
+        "SSYS_COMBOBOX_LIST",
+        "STAT_ISCED",
+        "SYS_B_COLLEGE",
+        "SYS_B_COLLEGE_GROUP",
+        "SYS_B_COL_TEA",
+        "SYS_B_DEPARTMENT",
+        "SYS_B_DEP_DET",
+        "SYS_B_DEP_TEA",
+        "SYS_B_PERIOD",
+        "SYS_B_TEACHER",
+        "SYS_B_UNIVERSITY",
+        "SYS_B_UNI_TEA",
+        "SYS_SYSTEM_DET",
+        "sys_b_dep_det",
+        "sys_b_period",
+        "sys_b_teacher"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/大專校院系所彙整表(以學門分類).sql",
+      "bytes": 3055,
+      "sha256": "a19a887ef9ac8eece2e5a1693d882cd587ac5b774cb40cd7e823ae8ba47cc4df",
+      "contains_mutation_keyword_including_comments": false,
+      "tables_referenced": [
+        "SSYS_COMBOBOX_LIST",
+        "STAT_ISCED",
+        "SYS_B_COLLEGE",
+        "SYS_B_COLLEGE_GROUP",
+        "SYS_B_DEPARTMENT",
+        "SYS_B_DEP_DET",
+        "SYS_B_PERIOD",
+        "SYS_B_UNIVERSITY"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/大專校院系所彙整表(以學院分類).sql",
+      "bytes": 2782,
+      "sha256": "163fd6bc29662e350295a0c50c48d742cc141222be8c9818acb1c2d77f107d7f",
+      "contains_mutation_keyword_including_comments": false,
+      "tables_referenced": [
+        "SSYS_COMBOBOX_LIST",
+        "STAT_ISCED",
+        "SYS_B_COLLEGE",
+        "SYS_B_COLLEGE_GROUP",
+        "SYS_B_DEPARTMENT",
+        "SYS_B_DEP_DET",
+        "SYS_B_PERIOD",
+        "SYS_B_UNIVERSITY"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/學制無法匯入.sql",
+      "bytes": 2009,
+      "sha256": "be29b15dca8273b541e2efd72902e4a5c362e61e2d5220d0717f0fc1487fb2aa",
+      "contains_mutation_keyword_including_comments": false,
+      "tables_referenced": [
+        "SYS_B_DEP_DET_WRONG",
+        "SYS_B_UNIVERSITY",
+        "SYS_SYSTEM_DET"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/學系無法匯入.sql",
+      "bytes": 2525,
+      "sha256": "561d72e4495656ffb1f69b226d0fb84f7c5da77b9210af45248f64df01306ca7",
+      "contains_mutation_keyword_including_comments": false,
+      "tables_referenced": [
+        "SYS_B_COLLEGE",
+        "SYS_B_DEPARTMENT",
+        "SYS_B_DEPARTMENT_WRONG",
+        "SYS_B_PERIOD",
+        "SYS_B_UNIVERSITY"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/學術專長數字無法對應.sql",
+      "bytes": 701,
+      "sha256": "c70f4ccc00608b04396f2ec63cd55430b0ab554c59bcc122b818d5bd17126993",
+      "contains_mutation_keyword_including_comments": false,
+      "tables_referenced": [
+        "QC_TEACHER_EXPERTISE",
+        "SQCM_UNIVERSITY",
+        "SWIP_ENTITY",
+        "SYS_B_PERIOD",
+        "SYS_B_TEACHER",
+        "SYS_B_UNIVERSITY"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/學院數/學制.sql",
+      "bytes": 2383,
+      "sha256": "7253187ae7e488738d756dbdeb22c2e0b6e377a092216fcd6294a880defe2d81",
+      "contains_mutation_keyword_including_comments": false,
+      "tables_referenced": [
+        "SYS_B_COLLEGE",
+        "SYS_B_COLLEGE_GROUP",
+        "SYS_B_DEPARTMENT",
+        "SYS_B_DEP_DET",
+        "SYS_B_PERIOD",
+        "SYS_B_UNIVERSITY",
+        "SYS_SYSTEM_DET"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/學院數/學系.sql",
+      "bytes": 3560,
+      "sha256": "1b45e1d5e5576737c5a45323f07882b716de130fd9e656fad0005face93df83d",
+      "contains_mutation_keyword_including_comments": false,
+      "tables_referenced": [
+        "SYS_B_COLLEGE",
+        "SYS_B_COLLEGE_GROUP",
+        "SYS_B_DEPARTMENT",
+        "SYS_B_DEP_DET",
+        "SYS_B_PERIOD",
+        "SYS_B_UNIVERSITY",
+        "SYS_SYSTEM_DET"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/學院數/學院.sql",
+      "bytes": 1045,
+      "sha256": "be872ddbbc1ebbcc3f34f4e2d624585da5f527b9f3c091d885d77f15306f1432",
+      "contains_mutation_keyword_including_comments": false,
+      "tables_referenced": [
+        "SYS_B_COLLEGE",
+        "SYS_B_PERIOD",
+        "SYS_B_UNIVERSITY"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/學院無法匯入.sql",
+      "bytes": 899,
+      "sha256": "96a49891ddbda1713ef6676d1016ce81d313bf6cc17ce24cd40b1564e2f3ec86",
+      "contains_mutation_keyword_including_comments": false,
+      "tables_referenced": [
+        "SYS_B_COLLEGE_WRONG",
+        "SYS_B_UNIVERSITY"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/教師無法匯入.sql",
+      "bytes": 5384,
+      "sha256": "4890240a08d1b40cafb6fc693b43fef02938b26360f5790fae72ad62d39f4a2e",
+      "contains_mutation_keyword_including_comments": true,
+      "tables_referenced": [
+        "SBR_IMPORT_ERROR",
+        "SYS_B_PERIOD",
+        "SYS_B_TEACHER_WRONG",
+        "SYS_B_UNIVERSITY"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/新版簡易查詢.sql",
+      "bytes": 1079,
+      "sha256": "b6ed807c65494769d6f12dd83e2f738dc87e9912076436cd4d3daea6c423c9b5",
+      "contains_mutation_keyword_including_comments": true,
+      "tables_referenced": [
+        "SSYS_COMBOBOX_LIST",
+        "SYS_B_PERIOD",
+        "SYS_B_UNIVERSITY",
+        "SYS_B_UNIVERSITY_AREA",
+        "ULIST_SEARCH_SIMPLE_RESULT"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/新版進階查詢.sql",
+      "bytes": 4819,
+      "sha256": "8457c7b338b8da452967cf679ba0d7dcb766adc2670c590fffaba1df176f9210",
+      "contains_mutation_keyword_including_comments": true,
+      "tables_referenced": [
+        "SSYS_COMBOBOX_LIST",
+        "STAT_ISCED",
+        "SYS_B_COLLEGE",
+        "SYS_B_COLLEGE_GROUP",
+        "SYS_B_DEPARTMENT",
+        "SYS_B_PERIOD",
+        "SYS_B_UNIVERSITY",
+        "SYS_B_UNIVERSITY_AREA",
+        "SYS_QUERY_EDU_SYSTEM",
+        "SYS_SYSTEM_DET",
+        "department",
+        "education_systems",
+        "sys_b_dep_det",
+        "university"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/網址連結無效.sql",
+      "bytes": 1320,
+      "sha256": "becfd2e84b8d2a584c0d79d202c880d3dd98e5598de6e2e98659611aa92b542c",
+      "contains_mutation_keyword_including_comments": false,
+      "tables_referenced": [
+        "DepartmentWebAddressError",
+        "SYS_B_PERIOD",
+        "SYS_B_UNIVERSITY",
+        "UnitWebAddressError",
+        "UniversityWebAddressError"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/表10、系所主管明細資料表.sql",
+      "bytes": 4952,
+      "sha256": "4d24688fbb99263f95b03bc86be2e09b94d199988d07bb98772cfa2f20bc8c11",
+      "contains_mutation_keyword_including_comments": false,
+      "tables_referenced": [
+        "SBR_IMPORT_ERROR",
+        "SSYS_COMBOBOX_LIST",
+        "SYS_B_COLLEGE",
+        "SYS_B_COLLEGE_GROUP",
+        "SYS_B_DEPARTMENT",
+        "SYS_B_DEP_TEA",
+        "SYS_B_PERIOD",
+        "SYS_B_TEACHER",
+        "SYS_B_UNIVERSITY"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/表11、一級行政單位、一級學術單位及各類中心聘任教師.sql",
+      "bytes": 2310,
+      "sha256": "0328ba32d257796ae1ec9e56ba591c899f0f260888a1df64d6b5f5ed4a9b3614",
+      "contains_mutation_keyword_including_comments": false,
+      "tables_referenced": [
+        "SBR_IMPORT_ERROR",
+        "SSYS_COMBOBOX_LIST",
+        "SYS_B_DEPARTMENT",
+        "SYS_B_PERIOD",
+        "SYS_B_TEACHER",
+        "SYS_B_UNIVERSITY",
+        "SYS_B_UNI_TEA"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/表12、學院所聘任教師.sql",
+      "bytes": 2293,
+      "sha256": "e5856d12b0f71abca85f4b6dedd1762864e62707509b8e78e535964d27c3d696",
+      "contains_mutation_keyword_including_comments": false,
+      "tables_referenced": [
+        "SBR_IMPORT_ERROR",
+        "SSYS_COMBOBOX_LIST",
+        "SYS_B_COLLEGE",
+        "SYS_B_COL_TEA",
+        "SYS_B_PERIOD",
+        "SYS_B_TEACHER",
+        "SYS_B_UNIVERSITY"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/表13、學系所聘任教師.sql",
+      "bytes": 2521,
+      "sha256": "5b85ae928926c86f1e65e37479545ff3840dcd6dbe86bb3ae3b1ea875123b284",
+      "contains_mutation_keyword_including_comments": false,
+      "tables_referenced": [
+        "SBR_IMPORT_ERROR",
+        "SSYS_COMBOBOX_LIST",
+        "SYS_B_DEPARTMENT",
+        "SYS_B_DEP_TEA",
+        "SYS_B_PERIOD",
+        "SYS_B_TEACHER",
+        "SYS_B_UNIVERSITY"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/表14、行政單位及各類中心基本資料表.sql",
+      "bytes": 2569,
+      "sha256": "bd0a975e81adbe92800d9adb051f72bf8974565c76e10fe462e019ca05dc5dc4",
+      "contains_mutation_keyword_including_comments": false,
+      "tables_referenced": [
+        "SBR_IMPORT_ERROR",
+        "SYS_B_PERIOD",
+        "SYS_B_UNIT",
+        "SYS_B_UNIVERSITY"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/表1、學校基本資料.sql",
+      "bytes": 2069,
+      "sha256": "3ea2aa13d708d93547e0ee034dea4f5db35cb9552b5351bdf7208cb2b9df060a",
+      "contains_mutation_keyword_including_comments": false,
+      "tables_referenced": [
+        "SBR_IMPORT_ERROR",
+        "SYS_B_PERIOD",
+        "SYS_B_UNIVERSITY"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/表2、學校基本資料(2).sql",
+      "bytes": 1071,
+      "sha256": "2634beb8900229421198ff178000503b63a849d77762e97cdb12bf6e6819a8b2",
+      "contains_mutation_keyword_including_comments": false,
+      "tables_referenced": [
+        "SBR_IMPORT_ERROR",
+        "SYS_B_PERIOD",
+        "SYS_B_UNIVERSITY"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/表3、校區資料.sql",
+      "bytes": 3310,
+      "sha256": "cdd62f972fe10c78af058d6c84b9bdae2a173271b77cdf21dd97a1b3fe1d46d6",
+      "contains_mutation_keyword_including_comments": false,
+      "tables_referenced": [
+        "SBR_IMPORT_ERROR",
+        "SSYS_COMBOBOX_LIST",
+        "SYS_B_PERIOD",
+        "SYS_B_UNIVERSITY",
+        "SYS_B_UNIVERSITY_AREA"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/表4、學院 學群資料.sql",
+      "bytes": 3848,
+      "sha256": "63347d0e0c1618b8f756fd3f35866e6741ac75ebed87f9665b4d7b6150c08513",
+      "contains_mutation_keyword_including_comments": false,
+      "tables_referenced": [
+        "SBR_IMPORT_ERROR",
+        "SYS_B_COLLEGE",
+        "SYS_B_PERIOD",
+        "SYS_B_UNIVERSITY"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/表5、學系資料.sql",
+      "bytes": 5092,
+      "sha256": "bf7ed060303ba5ac264291a38dc2e37411a3f17990a32bf9d89957842080f5ee",
+      "contains_mutation_keyword_including_comments": true,
+      "tables_referenced": [
+        "SBR_IMPORT_ERROR",
+        "SSYS_COMBOBOX_LIST",
+        "SYS_B_COLLEGE",
+        "SYS_B_COLLEGE_GROUP",
+        "SYS_B_DEPARTMENT",
+        "SYS_B_PERIOD",
+        "SYS_B_UNIVERSITY"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/表7、學制資料.sql",
+      "bytes": 4744,
+      "sha256": "fa6f675334ed82e137c0512836896e81860d257c8e784e6701210d445d8b5fa5",
+      "contains_mutation_keyword_including_comments": false,
+      "tables_referenced": [
+        "SBR_IMPORT_ERROR",
+        "SYS_B_COLLEGE",
+        "SYS_B_COLLEGE_GROUP",
+        "SYS_B_DEPARTMENT",
+        "SYS_B_DEP_DET",
+        "SYS_B_PERIOD",
+        "SYS_B_UNIVERSITY",
+        "SYS_SYSTEM_DET"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/表8、校長、一級行政主管及一級學術主管明細資料表.sql",
+      "bytes": 3641,
+      "sha256": "98356c6e93ce27dca3d9c0e986e7b5c3ec2f9539a409558d5936b7682f98383d",
+      "contains_mutation_keyword_including_comments": false,
+      "tables_referenced": [
+        "SBR_IMPORT_ERROR",
+        "SSYS_COMBOBOX_LIST",
+        "SYS_B_PERIOD",
+        "SYS_B_TEACHER",
+        "SYS_B_UNIVERSITY",
+        "SYS_B_UNI_TEA"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/表9、學院(學群)主管明細資料表.sql",
+      "bytes": 3863,
+      "sha256": "d091359f10fb857f4621b943cd64530631cec8794841680a91af2f0cc1c8809d",
+      "contains_mutation_keyword_including_comments": false,
+      "tables_referenced": [
+        "SBR_IMPORT_ERROR",
+        "SSYS_COMBOBOX_LIST",
+        "SYS_B_COLLEGE",
+        "SYS_B_COL_TEA",
+        "SYS_B_PERIOD",
+        "SYS_B_TEACHER",
+        "SYS_B_UNIVERSITY"
+      ]
+    },
+    {
+      "path": "/home/cys/external/plan-work/語法/一覽表/資料.sql",
+      "bytes": 5515,
+      "sha256": "d333685d7a91aaf9238341c67e14a79b5872da1ae1addf1004cabdbdda82b3d5",
+      "contains_mutation_keyword_including_comments": true,
+      "tables_referenced": [
+        "SYS_B_COLLEGE",
+        "SYS_B_COLLEGE_GROUP",
+        "SYS_B_COL_TEA",
+        "SYS_B_DEPARTMENT",
+        "SYS_B_DEP_DET",
+        "SYS_B_DEP_TEA",
+        "SYS_B_PERIOD",
+        "SYS_B_TEACHER",
+        "SYS_B_UNIT",
+        "SYS_B_UNIVERSITY",
+        "SYS_B_UNIVERSITY_AREA",
+        "SYS_B_UNIVERSITY_DETAIL",
+        "SYS_B_UNI_TEA"
+      ]
+    }
+  ]
+}

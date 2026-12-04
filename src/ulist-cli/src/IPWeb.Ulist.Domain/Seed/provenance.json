@@ -1,0 +1,7 @@
+{
+  "source_repository": "kernal",
+  "commit": "ce040564efdc0b05eceaaef8972cb7431c53a73a",
+  "source_path": "Infrastructure.Seed/Seed/ValueObject.cs",
+  "source_sha256": "17ab318850527e3dd2e11cb091ef55d2cce4aee3adbcbfb12f3d450d1cb7d1d9",
+  "adaptation": "Namespace only. Source snapshot keeps this CLI independent of workstation paths and unrelated Seed dependencies."
+}

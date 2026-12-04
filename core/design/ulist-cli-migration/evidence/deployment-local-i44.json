@@ -1,0 +1,39 @@
+{
+  "application": "ulist",
+  "source_commit": "c5339927c95ca787f07aff1e42d11fe811c73861",
+  "installed_at_utc": "2026-11-03T07:33:38.034843+00:00",
+  "deployment_type": "local-user-framework-dependent",
+  "runtime_required": ".NET 10",
+  "release_path": "/home/cys/.local/share/udb/ulist/releases/c5339927c95ca787f07aff1e42d11fe811c73861",
+  "command_path": "/home/cys/.local/bin/ulist",
+  "cli_sha256": "12821c2981738899e7a37622594a52a797f51860fd82c0c33deec381fbe9feb6",
+  "help_verified": [
+    "import",
+    "expertise-diff",
+    "create-material-view",
+    "creat-book",
+    "export-errors",
+    "remove",
+    "approve"
+  ],
+  "database_accessed": false,
+  "database_schema_applied": false,
+  "container_tested_cli_hash_matches": true,
+  "installed_entrypoint_verified": true,
+  "installed_missing_argument_checks": 7,
+  "installed_file_hashes_verified": 62,
+  "iteration": "I44",
+  "status": "local_installation_verified",
+  "installed_file_manifest": "/home/cys/.local/share/udb/ulist/current/deployment.json",
+  "previous_release": null,
+  "product_code_changed": false,
+  "previous_test_evidence": "implementation-batch-lifecycle-i43.json",
+  "full_unit_and_container_suites_rerun": false,
+  "notes": [
+    "使用者明確指定本機安裝為ulist命令。",
+    "framework-dependent部署使用本機.NET 10；不設定資料庫連線。",
+    "七命令help與缺參數拒絕於/tmp執行，所有62個產物hash核對。",
+    "既有font-resources保留；current以symlink指向版本化release。",
+    "正式DB未存取，schema未安裝；使用資料庫功能前仍須按SOP準備相依ledger。"
+  ]
+}

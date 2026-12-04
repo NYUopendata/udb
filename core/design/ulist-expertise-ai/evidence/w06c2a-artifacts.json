@@ -1,0 +1,488 @@
+{
+  "boundary": "W06c2a",
+  "base_commit": "4cba468b5ee2d10227ed17937befb610929fb3fd",
+  "scope": "AC07原始bytes保存、AC15 artifact hash與不覆寫之檔案層子集合",
+  "runs": [
+    {
+      "phase": "red",
+      "path": "/tmp/ulist-ai-w06c2a-red.trx",
+      "sha256": "4be72794b84fe21d6ca003c5ca7d79f735f93d94a95fce5de53befe539231a89",
+      "counters": {
+        "total": "24",
+        "executed": "24",
+        "passed": "20",
+        "failed": "4",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "artifact_cases": [
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.TamperedArtifactFailsHashVerification",
+          "duration": "00:00:00.0070225",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.NewFilesAndDirectoriesArePrivateOnUnix",
+          "duration": "00:00:00.0045053",
+          "outcome": "Failed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.ReceiptPreservesIdentityAndExplicitRetryEvidence",
+          "duration": "00:00:00.0338774",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.UnsafePathsAreRejected(path: \"a/./body\")",
+          "duration": "00:00:00.0001084",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.SymlinkAtAnyLevelIsRejected",
+          "duration": "00:00:00.0024213",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.UnsafePathsAreRejected(path: \"../outside\")",
+          "duration": "00:00:00.0075964",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.ConcurrentIdenticalPublishConvergesWithoutPendingFiles",
+          "duration": "00:00:00.0096378",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.UnsafePathsAreRejected(path: \"body:stream\")",
+          "duration": "00:00:00.0195040",
+          "outcome": "Failed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.RawInvalidJsonAndEncodingSurviveExactly",
+          "duration": "00:00:00.0024583",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.UnsafePathsAreRejected(path: \"/absolute\")",
+          "duration": "00:00:00.0001182",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.ConflictCannotOverwriteEvidence",
+          "duration": "00:00:00.0048690",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.UnsafePathsAreRejected(path: \"nested/../../outside\")",
+          "duration": "00:00:00.0001661",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.UnsafePathsAreRejected(path: \"./body\")",
+          "duration": "00:00:00.0001236",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.AmbiguousOrMalformedReceiptsAreRejected(json: \"{\\\"path\\\":\\\"a\\\",\\\"path\\\":\\\"b\\\",\\\"sha256\\\":\\\"b\\\"}\")",
+          "duration": "00:00:00.0251347",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.UnsafePathsAreRejected(path: \"C:body\")",
+          "duration": "00:00:00.0024656",
+          "outcome": "Failed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.UnsafePathsAreRejected(path: \"a\\\\b\")",
+          "duration": "00:00:00.0001042",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.CancellationDoesNotPublishOrLeavePendingFile",
+          "duration": "00:00:00.0025403",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.UnsafePathsAreRejected(path: \"body\\n\")",
+          "duration": "00:00:00.0004651",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.AmbiguousOrMalformedReceiptsAreRejected(json: \"{\\\"path\\\":\\\"a\\\",\\\"sha256\\\":\\\"b\\\",\\\"extra\\\":1}\")",
+          "duration": "00:00:00.0029656",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.AmbiguousOrMalformedReceiptsAreRejected(json: \"{\\\"path\\\":\")",
+          "duration": "00:00:00.0015897",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.RootMustBeExplicitExistingPrivateLocation",
+          "duration": "00:00:00.0011266",
+          "outcome": "Failed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.UnsafePathsAreRejected(path: \"a//b\")",
+          "duration": "00:00:00.0001953",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.AmbiguousOrMalformedReceiptsAreRejected(json: \"null\")",
+          "duration": "00:00:00.0018514",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.MissingFileAndInvalidHashNeverLookLikeValidEvidence",
+          "duration": "00:00:00.0012787",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "phase": "green",
+      "path": "/tmp/ulist-ai-w06c2a-green.trx",
+      "sha256": "dec7a216f667e0c594849ed1b6c7da683aae6158e11fb6d40a7f52b6d2c58f40",
+      "counters": {
+        "total": "24",
+        "executed": "24",
+        "passed": "24",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "artifact_cases": [
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.RawInvalidJsonAndEncodingSurviveExactly",
+          "duration": "00:00:00.0024637",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.AmbiguousOrMalformedReceiptsAreRejected(json: \"null\")",
+          "duration": "00:00:00.0016446",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.UnsafePathsAreRejected(path: \"/absolute\")",
+          "duration": "00:00:00.0000558",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.UnsafePathsAreRejected(path: \"a\\\\b\")",
+          "duration": "00:00:00.0000559",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.ConcurrentIdenticalPublishConvergesWithoutPendingFiles",
+          "duration": "00:00:00.0138901",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.NewFilesAndDirectoriesArePrivateOnUnix",
+          "duration": "00:00:00.0048039",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.AmbiguousOrMalformedReceiptsAreRejected(json: \"{\\\"path\\\":\")",
+          "duration": "00:00:00.0016430",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.TamperedArtifactFailsHashVerification",
+          "duration": "00:00:00.0194725",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.CancellationDoesNotPublishOrLeavePendingFile",
+          "duration": "00:00:00.0020651",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.UnsafePathsAreRejected(path: \"body\\n\")",
+          "duration": "00:00:00.0005023",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.AmbiguousOrMalformedReceiptsAreRejected(json: \"{\\\"path\\\":\\\"a\\\",\\\"sha256\\\":\\\"b\\\",\\\"extra\\\":1}\")",
+          "duration": "00:00:00.0031603",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.UnsafePathsAreRejected(path: \"C:body\")",
+          "duration": "00:00:00.0000646",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.UnsafePathsAreRejected(path: \"a/./body\")",
+          "duration": "00:00:00.0000573",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.MissingFileAndInvalidHashNeverLookLikeValidEvidence",
+          "duration": "00:00:00.0007852",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.UnsafePathsAreRejected(path: \"body:stream\")",
+          "duration": "00:00:00.0001134",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.SymlinkAtAnyLevelIsRejected",
+          "duration": "00:00:00.0024086",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.ConflictCannotOverwriteEvidence",
+          "duration": "00:00:00.0044450",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.UnsafePathsAreRejected(path: \"./body\")",
+          "duration": "00:00:00.0000577",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.UnsafePathsAreRejected(path: \"../outside\")",
+          "duration": "00:00:00.0086949",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.UnsafePathsAreRejected(path: \"a//b\")",
+          "duration": "00:00:00.0000614",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.RootMustBeExplicitExistingPrivateLocation",
+          "duration": "00:00:00.0013940",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.UnsafePathsAreRejected(path: \"nested/../../outside\")",
+          "duration": "00:00:00.0000772",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.ReceiptPreservesIdentityAndExplicitRetryEvidence",
+          "duration": "00:00:00.0268338",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.AmbiguousOrMalformedReceiptsAreRejected(json: \"{\\\"path\\\":\\\"a\\\",\\\"path\\\":\\\"b\\\",\\\"sha256\\\":\\\"b\\\"}\")",
+          "duration": "00:00:00.0238612",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "phase": "final",
+      "path": "/tmp/ulist-ai-w06c2a-final.trx",
+      "sha256": "7914806681848f8f6c09ab3748160f877f378e909e103f423cacca882a9cee1e",
+      "counters": {
+        "total": "846",
+        "executed": "846",
+        "passed": "846",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "artifact_cases": [
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.UnsafePathsAreRejected(path: \"../outside\")",
+          "duration": "00:00:00.0033245",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.ConcurrentConflictingPublishHasExactlyOneWinner",
+          "duration": "00:00:00.0150483",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.RootMustBeExplicitExistingPrivateLocation",
+          "duration": "00:00:00.0007775",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.PublicationFailureCleansOnlyItsOwnTemporaryFile",
+          "duration": "00:00:00.0043174",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.SymlinkAtAnyLevelIsRejected",
+          "duration": "00:00:00.0026362",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.UnsafePathsAreRejected(path: \"body:stream\")",
+          "duration": "00:00:00.0001162",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.ResponseReceiptKeepsRawBytesAndRequestBinding",
+          "duration": "00:00:00.8838908",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.AmbiguousOrMalformedReceiptsAreRejected(json: \"{\\\"path\\\":\")",
+          "duration": "00:00:00.0017031",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.RawInvalidJsonAndEncodingSurviveExactly",
+          "duration": "00:00:00.0031306",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.AmbiguousOrMalformedReceiptsAreRejected(json: \"{\\\"path\\\":\\\"a\\\",\\\"path\\\":\\\"b\\\",\\\"sha256\\\":\\\"b\\\"}\")",
+          "duration": "00:00:00.0043705",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.NewFilesAndDirectoriesArePrivateOnUnix",
+          "duration": "00:00:00.0050381",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.UnsafePathsAreRejected(path: \"C:body\")",
+          "duration": "00:00:00.0000958",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.UnsafePathsAreRejected(path: \"a\\\\b\")",
+          "duration": "00:00:00.0000816",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.UnsafePathsAreRejected(path: \"./body\")",
+          "duration": "00:00:00.0000859",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.AmbiguousOrMalformedReceiptsAreRejected(json: \"null\")",
+          "duration": "00:00:00.0015349",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.ConcurrentIdenticalPublishConvergesWithoutPendingFiles",
+          "duration": "00:00:00.0070461",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.UnsafePathsAreRejected(path: \"nested/../../outside\")",
+          "duration": "00:00:00.0001081",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.UnsafePathsAreRejected(path: \"/absolute\")",
+          "duration": "00:00:00.0000853",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.ReceiptPreservesIdentityAndExplicitRetryEvidence",
+          "duration": "00:00:00.0178106",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.MissingFileAndInvalidHashNeverLookLikeValidEvidence",
+          "duration": "00:00:00.0009838",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.UnsafePathsAreRejected(path: \"a//b\")",
+          "duration": "00:00:00.0000907",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.TamperedArtifactFailsHashVerification",
+          "duration": "00:00:00.0153415",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.CancellationDoesNotPublishOrLeavePendingFile",
+          "duration": "00:00:00.0008117",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.UnsafePathsAreRejected(path: \"body\\n\")",
+          "duration": "00:00:00.0003869",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.UnsafePathsAreRejected(path: \"a/./body\")",
+          "duration": "00:00:00.0000906",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.AmbiguousOrMalformedReceiptsAreRejected(json: \"{\\\"path\\\":\\\"a\\\",\\\"sha256\\\":\\\"b\\\",\\\"extra\\\":1}\")",
+          "duration": "00:00:00.0022897",
+          "outcome": "Passed"
+        },
+        {
+          "testName": "IPWeb.Ulist.UnitTests.ReviewArtifactStoreTests.ConflictCannotOverwriteEvidence",
+          "duration": "00:00:00.0034914",
+          "outcome": "Passed"
+        }
+      ]
+    }
+  ],
+  "build": {
+    "path": "/tmp/ulist-ai-w06c2a-build-final.log",
+    "sha256": "93ed17972ff8c70583e323fe075631251dbf215f34fbdf66f38d8940ecae9af6",
+    "result": "passed; zero warnings/errors"
+  },
+  "source_files": {
+    "core/design/ulist-expertise-ai/contracts/attempt-ledger.md": "ca7db2c214061e80e14b4d41a5d434392c4269cf540f09b2c1b5cce92bd54c2b",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewAttempts.cs": "1b8a02327ba4d3312c510791af3a47f113a8bc336758790300d6c145d07ea788",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/ReviewArtifactStore.cs": "8a00e0907632f360d5623fd943724bb06e9f459b1f7911a5a2be2a2e1d0ce770",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ReviewArtifactStoreTests.cs": "7c41a2709d9098c5c637f6574f39b97d3703ba13b0176310ac4b1779e6b1fe4c"
+  },
+  "iterations": [
+    "延續未提交草稿，新增24項測試得到20通過4個真實RED；並非宣稱整份實作都在測試之後撰寫。",
+    "修正冒號路徑、檔案系統root與中間目錄權限後24項通過。",
+    "增加3項並行衝突、發布失敗及response原bytes收據測試；build曾遇xUnit2031，依analyzer改用Assert.Single(predicate)後build與846項測試通過。"
+  ],
+  "initial_build_failure": {
+    "path": "/tmp/ulist-ai-w06c2a-build.log",
+    "sha256": "57e21cbdc186c2a13b18db9d125192cc1ed7a1da632a923c39c1d9cd7eb55920"
+  },
+  "preserved_inventory": {
+    "entries": 41,
+    "verified_unchanged_hashes": 40,
+    "note": "W01首筆路徑無hash，沿用W05a更正，未修改該檔"
+  },
+  "limitations": [
+    "僅收據檔案層；沒有SQL attempt狀態機、派工、usage計價或恢復對帳，AC06/07/15未完整通過。",
+    "未驗磁碟滿、斷電持久性、程序中斷及COMMIT斷線；發布失敗測試以既存同名目錄造成IOException。",
+    "僅Linux執行；Windows ACL與平台行為待驗。部署須保證root及既有祖先目錄受控，不修改既有ACL或抵禦同權限程序置換symlink。",
+    "收據形狀與hash驗證不代替RUN/job/owner語意驗證，該驗證由後續ledger完成。"
+  ]
+}

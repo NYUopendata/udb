@@ -1,0 +1,52 @@
+{
+  "feature": "validated URL inspection reuse",
+  "tests": {
+    "unit_passed": 514,
+    "integration_passed": 133,
+    "container_removed_verified": true
+  },
+  "cli_dll_sha256": "0140426b8532a5ec2dd0bb61eea36eb1c358519dd6d0dc1f8028a23300353021",
+  "deployment": "/home/cys/.local/share/udb/ulist/releases/url-reuse-0140426b8532a5ec/deployment.json",
+  "previous_release": "/home/cys/.local/share/udb/ulist/releases/period-create-7b75c7bd383d0588",
+  "production_database_modified": false,
+  "container_evidence": {
+    "status": "Passed",
+    "schema_round_trip": true,
+    "internal_column_id_gaps_excluded": true,
+    "target_tables": 19,
+    "reference_tables": 7,
+    "columns": 415,
+    "metadata_sha256": "7aa9de5ef6868765cbea18a3246b67916cedaed5739b281add081edacc605f8d",
+    "ddl_sha256": "19d0d087ec775b2de9e6546b1a6a795eb26d5c26fe5bb7b93a7fa69ba659ba61",
+    "image_id": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "database_acceptance_target": "isolated_container_only",
+    "dotnet_test_exit_code": 0,
+    "cli_publish_exit_code": 0,
+    "cli_sha256": "0140426b8532a5ec2dd0bb61eea36eb1c358519dd6d0dc1f8028a23300353021",
+    "synthetic_import_commit_tested": true,
+    "complete_import_tested": false,
+    "ledger_ddl_sha256": "a30775e749b1cd1e40d8103b9abd576f5d1ea07f447065dd607575000317b778",
+    "expertise_ledger_ddl_sha256": "461f8958d796b3bdfcefccae2a1612ff342c134d66ba0a5b34b835c153935d44",
+    "material_ledger_ddl_sha256": "a1b6eb98bb3af70f372223a9633462bdaf93143920b6bf823ab58014b189294b",
+    "error_report_schema_round_trip": true,
+    "error_report_extra_tables": 2,
+    "error_report_extra_columns": 33,
+    "core_ddl_sha256": "3663e5e405820b75c912c531d611312099f1de4ae97132a19f67cfe6faece627",
+    "core_installation_checks": {
+      "mid_install_failure_rolled_back": true,
+      "conflicting_object_preserved": true
+    },
+    "core_schema_inspection": {
+      "columns": 22,
+      "primary_key_columns": 8,
+      "foreign_keys": 2
+    },
+    "container_removed_verified": true
+  },
+  "new_unit_cases": 29,
+  "new_cli_container_cases": 4,
+  "limitations": [
+    "未重跑正式高教匯入或對外網址全量效能測試",
+    "舊版validate報告缺少UrlInspectionSha256時回到新檢查"
+  ]
+}

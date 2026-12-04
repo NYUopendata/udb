@@ -1,0 +1,323 @@
+{
+  "boundary": "I24 legacy library full-document compatibility research",
+  "status": "ResearchOnlyContentVerified_OverallIncomplete",
+  "base_commit": "27d8c2c32e057faac0c5e565ff15a35dd34476c4",
+  "product_code_changed": false,
+  "database_accessed": false,
+  "private_probe_path_pointer": "/tmp/ulist-i24-compat-path",
+  "product_test_evidence_retained": {
+    "container": {
+      "boundary": "I23",
+      "passed": 77,
+      "rerun": false
+    },
+    "general": {
+      "boundary": "I21",
+      "passed": 344,
+      "rerun": false
+    },
+    "python": {
+      "boundary": "I19",
+      "passed": 27,
+      "rerun": false
+    }
+  },
+  "case_audit": {
+    "total": 64,
+    "counts": {
+      "已證": 58,
+      "部分": 5,
+      "未證": 1
+    },
+    "newly_proved": [],
+    "not_fully_proved": [
+      "B02",
+      "B03",
+      "B04",
+      "B07",
+      "B08",
+      "B09"
+    ]
+  },
+  "compatibility": {
+    "legacy_package": "GemBox.Document 25.3.30.1365",
+    "packaging": "System.IO.Packaging 10.0.2",
+    "target": "net10.0",
+    "complete_current_adapter_compiles": false,
+    "compiler_error": "CS0246 FontFile missing",
+    "nuget_warning": "NU1701",
+    "warning_suppressed": false,
+    "creation_methods_extracted_unchanged": true,
+    "creation_only_compiles": true,
+    "creation_only_final_build_warnings": 1,
+    "creation_only_final_build_errors": 0,
+    "current_product_font_guard_executed": false,
+    "current_product_cli_executed": false
+  },
+  "verification": {
+    "status": "ResearchOnlyContentVerified",
+    "model_sha256": "8c3131b3d2099bc8ecc83b8bdad4ad94ef2c4187ca070013740845ec970605e4",
+    "files": 15,
+    "schools": 149,
+    "tables": 714,
+    "cells": 48076,
+    "text_characters_excluding_structural_CR_LF_TAB": 466300,
+    "failures": [],
+    "documents": [
+      {
+        "file": "1-10.docx",
+        "schools": 10,
+        "sha256": "cce8815bf35d5a74055c6621c823b1ec449e41e200ef3ea178d8704098f49bf0",
+        "bytes": 103180,
+        "tables": 132,
+        "cells": 10790,
+        "ordered_text_equal": true,
+        "ordered_tables_and_cells_equal": true,
+        "PMingLiU_declared": true,
+        "font_embedded": false
+      },
+      {
+        "file": "11-20.docx",
+        "schools": 10,
+        "sha256": "fef2ce63cc2ffaccf9efa0a5d518d2980acdba67e9a4e270b82006f448a65938",
+        "bytes": 63366,
+        "tables": 85,
+        "cells": 5542,
+        "ordered_text_equal": true,
+        "ordered_tables_and_cells_equal": true,
+        "PMingLiU_declared": true,
+        "font_embedded": false
+      },
+      {
+        "file": "21-30.docx",
+        "schools": 10,
+        "sha256": "88a1ba477979230dd95fe145fc4e505e85be839dbb6952875f75a5fd98c54377",
+        "bytes": 46875,
+        "tables": 59,
+        "cells": 3613,
+        "ordered_text_equal": true,
+        "ordered_tables_and_cells_equal": true,
+        "PMingLiU_declared": true,
+        "font_embedded": false
+      },
+      {
+        "file": "31-40.docx",
+        "schools": 10,
+        "sha256": "80ff155de6bf6b8ec52a57b67cbab652aa7831e9edd0ab0e9510dac05ed4ba27",
+        "bytes": 35652,
+        "tables": 30,
+        "cells": 2159,
+        "ordered_text_equal": true,
+        "ordered_tables_and_cells_equal": true,
+        "PMingLiU_declared": true,
+        "font_embedded": false
+      },
+      {
+        "file": "41-50.docx",
+        "schools": 10,
+        "sha256": "ca66876f72b4b76ef280c8fb5e92efe7648c8f9b47e9e86a53cd5c25a0a7463b",
+        "bytes": 42421,
+        "tables": 47,
+        "cells": 3119,
+        "ordered_text_equal": true,
+        "ordered_tables_and_cells_equal": true,
+        "PMingLiU_declared": true,
+        "font_embedded": false
+      },
+      {
+        "file": "51-60.docx",
+        "schools": 10,
+        "sha256": "0a9f9c1676b61f3b82ed584faaf96fab745297b08a8d55cfd36fa6dbf766a6ac",
+        "bytes": 65160,
+        "tables": 88,
+        "cells": 5888,
+        "ordered_text_equal": true,
+        "ordered_tables_and_cells_equal": true,
+        "PMingLiU_declared": true,
+        "font_embedded": false
+      },
+      {
+        "file": "61-70.docx",
+        "schools": 10,
+        "sha256": "59e8ab8c04d39d409011a0076207120b94c101be8114805092984da1cb0004e4",
+        "bytes": 60256,
+        "tables": 80,
+        "cells": 5215,
+        "ordered_text_equal": true,
+        "ordered_tables_and_cells_equal": true,
+        "PMingLiU_declared": true,
+        "font_embedded": false
+      },
+      {
+        "file": "71-80.docx",
+        "schools": 10,
+        "sha256": "214b20c814b85f58947a4be65fce923d60db3784fc6e0d17eb7d0160abbb1dcd",
+        "bytes": 48952,
+        "tables": 67,
+        "cells": 3790,
+        "ordered_text_equal": true,
+        "ordered_tables_and_cells_equal": true,
+        "PMingLiU_declared": true,
+        "font_embedded": false
+      },
+      {
+        "file": "81-90.docx",
+        "schools": 10,
+        "sha256": "7d47f55a6424bf3fa2dffa455363417096ff64eeff2be6513555f6c26454fe64",
+        "bytes": 23956,
+        "tables": 23,
+        "cells": 1002,
+        "ordered_text_equal": true,
+        "ordered_tables_and_cells_equal": true,
+        "PMingLiU_declared": true,
+        "font_embedded": false
+      },
+      {
+        "file": "91-100.docx",
+        "schools": 10,
+        "sha256": "cf66c82377fa1b261072f3108a548089d899f108747e0eb72866e87826e6a9ee",
+        "bytes": 30408,
+        "tables": 19,
+        "cells": 1410,
+        "ordered_text_equal": true,
+        "ordered_tables_and_cells_equal": true,
+        "PMingLiU_declared": true,
+        "font_embedded": false
+      },
+      {
+        "file": "101-110.docx",
+        "schools": 10,
+        "sha256": "08560bf1536926d8a715228ac989217f9faf67badcaa8c2f8951d6a64567ec2c",
+        "bytes": 27798,
+        "tables": 17,
+        "cells": 1287,
+        "ordered_text_equal": true,
+        "ordered_tables_and_cells_equal": true,
+        "PMingLiU_declared": true,
+        "font_embedded": false
+      },
+      {
+        "file": "111-120.docx",
+        "schools": 10,
+        "sha256": "d0b66698bdd02cad46c54ad88c588aa1f20cd9e6c354b6539f2f641fe58a40e4",
+        "bytes": 25966,
+        "tables": 18,
+        "cells": 1115,
+        "ordered_text_equal": true,
+        "ordered_tables_and_cells_equal": true,
+        "PMingLiU_declared": true,
+        "font_embedded": false
+      },
+      {
+        "file": "121-130.docx",
+        "schools": 10,
+        "sha256": "210a2bf731edff3b85d80c324ab8d2d4f0e22727715a16b87423426bd300914c",
+        "bytes": 26957,
+        "tables": 18,
+        "cells": 1248,
+        "ordered_text_equal": true,
+        "ordered_tables_and_cells_equal": true,
+        "PMingLiU_declared": true,
+        "font_embedded": false
+      },
+      {
+        "file": "131-140.docx",
+        "schools": 10,
+        "sha256": "650bd08473eb6af2399e0d480baa5b89441f0430ee31783d8d617afca9c5e71b",
+        "bytes": 22655,
+        "tables": 17,
+        "cells": 920,
+        "ordered_text_equal": true,
+        "ordered_tables_and_cells_equal": true,
+        "PMingLiU_declared": true,
+        "font_embedded": false
+      },
+      {
+        "file": "141-149.docx",
+        "schools": 9,
+        "sha256": "9eeabd4c99b48de2a9b16dbd9cd2e5233ddedbd01b988b71239a9289033bcb0d",
+        "bytes": 23808,
+        "tables": 14,
+        "cells": 978,
+        "ordered_text_equal": true,
+        "ordered_tables_and_cells_equal": true,
+        "PMingLiU_declared": true,
+        "font_embedded": false
+      }
+    ],
+    "current_product_renderer_executed": false,
+    "font_rendering_verified": false,
+    "document_creation_method_extracted_unchanged": true
+  },
+  "privacy": {
+    "private_directory_mode": "0700",
+    "document_mode": "0600",
+    "temporary_license_file_removed": true,
+    "license_printed_or_committed": false,
+    "real_documents_committed": false
+  },
+  "next_implementation_boundary": "Implement equivalent DOCX adapter with existing DocumentFormat.OpenXml dependency; preserve business model/layout and distinguish DOCX font declaration from actual rendering. Do not require a newly purchased GemBox license as an invented business prerequisite.",
+  "limitations": [
+    "Private program uses the old licensed library and excludes the modern FontFile-dependent constructor/Render guard.",
+    "Full text comparison excludes structural CR/LF/TAB; table cells independently compare normalized newlines.",
+    "No actual PMingLiU font, glyph coverage, pagination or visual inspection was verified.",
+    "All six outstanding book cases remain incomplete; no current product DOCX acceptance claimed."
+  ],
+  "source_hashes": {
+    "core/design/ulist-cli-migration/book.md": "ac6e727b3403787ec6b34b149550fc6387071f12e2555f79c260c252d3e9b103",
+    "core/design/ulist-cli-migration/handoff.md": "b9c40e2b6df267db4b2ed1f4e3494e4b3e3eaa6de6f7c2bd6bf5bfc4ce667259",
+    "core/design/ulist-cli-migration/implementation-progress.md": "8946e34b293d7f6d022a1cad609f63d2b3689d236f8d6d9b19cb5e81b726dba2",
+    "core/design/ulist-cli-migration/index.md": "01c63e239468192dc0528b555bdd12a6092017e562e2794cce3751cfa81fecd6",
+    "core/design/ulist-cli-migration/qa-case-evidence.md": "0b3b5ede6334b090ab59c48c6ed20af7e097dcb7e1b4ccffee1013aadf33c7eb",
+    "core/design/ulist-cli-migration/worklog.md": "742a4dbd1c9ff7715b51892bdc57ed36488e803efecccb72d576b275a2cadc91",
+    "core/design/ulist-cli-migration/book-renderer-compatibility.md": "296589c7dd0049e95b3fdf51ca43640aebcc2143bba00c4d03347c08782137f5",
+    "src/ulist-cli/src/IPWeb.Ulist.Documents/GemBoxBookRenderer.cs": "5d89d8e4d6dcc6fb89e86c982428344693acbc6db7ad2790d5f766bfa0e36af1",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/BookAssembly.cs": "0ce5ef1ca369b44a150a1f75a018767d893fbc7c3ae54ccd29c0355655902be4",
+    "src/ulist-cli/src/IPWeb.Ulist.Documents/IPWeb.Ulist.Documents.csproj": "ca083d933dac8b21b99311cc71daafe8b61d6e91f465e93542527413d733ab00",
+    "src/ulist-cli/src/IPWeb.Ulist.Documents/packages.lock.json": "b619cda75bcb4ee484fb344f9736d177781201bc679786d1f5555157e7198ac0",
+    "ImportExcel/Ulist/ExportDoc.cs": "97366735b2918bc2940abf1985f3e0d7e25f74e331ed4832b0d25041d5a9f33e"
+  },
+  "private_artifact_hashes": {
+    "/tmp/ulist-i24-compat-zsf545jn/Probe.csproj": "2e98926d20feb7dbc60d1dc4e48f3879bd95272eebdb7d417327ae80ecb7e46f",
+    "/tmp/ulist-i24-compat-zsf545jn/CreationOnly.cs": "685f183450b5563cfd4421a382fc49fdea2727b503d808d615802f0273da4521",
+    "/tmp/ulist-i24-compat-zsf545jn/Program.cs": "25335ed1fc875f8d8c3e5e11ac158e2fa589c8d6ab6b2021e4b95fccd416c49f",
+    "/tmp/ulist-i24-compat-zsf545jn/verify.py": "eaaf0f61cf67f166ce4155b52410f1dbddba2d8370a5b1b34fd64c4067240b47",
+    "/tmp/ulist-i24-compat-zsf545jn/verification.json": "0aefeabe78eba7f554bf5dea70713684fa24d428caf8f5ea531698a08c9748d8",
+    "/tmp/ulist-i24-compat-zsf545jn/bin/Release/net10.0/Probe.dll": "cadc75f1710db8ebf73af51163d10e6023608ecc6089df104bf9e63eb01208e0",
+    "/tmp/ulist-i24-original-adapter-build.log": "cc84c50f135e7b95e41a5a01eec5b80809b89c3b2192bbfbb7940038ecc1ce90",
+    "/tmp/ulist-i24-creation-only-build.log": "9c7ddc9b6c689fb4cd143f08e5fd6873b977a4c1a41d7664f59212aa4bddffb7",
+    "/tmp/ulist-i24-full-model-build.log": "2e3b538971e8546928d0c0255363cb0e982c271d1b91c82595c02d20470862f9",
+    "/tmp/ulist-i24-full-model-save.log": "91526d35ef79ebd88645389420ecba17013f4006167c0768a318ef8dec7f962d",
+    "/tmp/ulist-i24-content-verification.log": "216919d44c05adecec36f51202bbbed3699ea501050221067cca3c567d93e7e2",
+    "/tmp/ulist-i24-doc-validation.log": "9211ead0a634331e4f1bc4048c8cd0415c2944a22898296dcaba29b94e30b815"
+  },
+  "assembly_hashes": {
+    "/home/cys/.nuget/packages/gembox.document/25.3.30.1365/lib/net30/GemBox.Document.dll": "8de9d9be8237a809fa7f7c6bd9c5564a503e7965efdef5a9717d909b6a1ea485",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/bin/Release/net10.0/IPWeb.Ulist.Application.dll": "a8002c9e7c5f1edee53cb9472e7b29af65510a48deddebdf3b78371ae1f25d4e",
+    "src/ulist-cli/src/IPWeb.Ulist.Domain/bin/Release/net10.0/IPWeb.Ulist.Domain.dll": "39592406be95f62ddc5c3387d833e50b8ef5ec69964dba4d5aaec511526bfb25"
+  },
+  "document_validation": {
+    "case_count": 64,
+    "reference_links_checked": 40,
+    "planning_validation": {
+      "scope": "planning_documents_only",
+      "status": "pass",
+      "checks": [
+        "JSON parsing",
+        "local Markdown link destinations",
+        "single-row standard workbook design and column projection",
+        "explicit first/second/third section and legacy mapping",
+        "OpenInfo format header coverage against canonical workbook",
+        "19 DataTable factories have EDMX counterparts (not live schema validation)",
+        "four command contracts and unique acceptance case IDs",
+        "source, SQL, legacy, knowledge and downloaded OpenInfo input hashes"
+      ],
+      "acceptance_cases_planned": 64,
+      "input_hashes_verified": 96,
+      "errors": [],
+      "format_columns_mapped": 180,
+      "product_implementation_tested": false,
+      "docker_acceptance_executed": false
+    }
+  }
+}

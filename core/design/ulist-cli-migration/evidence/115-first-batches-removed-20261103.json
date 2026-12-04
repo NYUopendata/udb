@@ -1,0 +1,37 @@
+{
+  "database": "IP_114_PRODUCTION",
+  "year": 115,
+  "semester": 1,
+  "section": "FIRST",
+  "method": "deployed ulist remove CLI; preview then commit",
+  "verified": true,
+  "surviving_owned_business_rows": 0,
+  "remaining_selections": 0,
+  "prior_year_school_counts_unchanged": true,
+  "files_preserved": true,
+  "batches": [
+    {
+      "provider": "HEDB",
+      "batch": "hedb-115-1-first-20261103",
+      "operation": "721f7b8e-4827-40cd-bb45-800d221fe3db",
+      "removed_rows": 127990,
+      "school_count": 76,
+      "finished_at": "2026-11-03T20:09:47.217576+08:00",
+      "status": "Removed",
+      "reports_are_historical": true,
+      "reimport_requires_new_batch_id": true
+    },
+    {
+      "provider": "TVEDB",
+      "batch": "tvedb-115-1-first-20261103",
+      "operation": "7763ad8a-f95e-4274-9b49-07843b4c0619",
+      "removed_rows": 72759,
+      "school_count": 73,
+      "finished_at": "2026-11-03T20:10:18.236407+08:00",
+      "status": "Removed",
+      "reports_are_historical": true,
+      "reimport_requires_new_batch_id": true
+    }
+  ],
+  "removed_rows": 200749
+}

@@ -1,0 +1,503 @@
+{
+  "boundary": "W06b3",
+  "base_commit": "4908e4f6f",
+  "scope": "來源查詢與RUN保存共用Serializable交易；AC02/AC06/AC15的prepare子集合。",
+  "runs": [
+    {
+      "phase": "red",
+      "path": "/tmp/ulist-ai-w06b3-red-tests/run-store.trx",
+      "sha256": "bfc8aaaeeb2758faa025c4bd308186cf9153552356b5cf805c598e83bffd8750",
+      "counters": {
+        "total": "61",
+        "executed": "61",
+        "passed": "55",
+        "failed": "6",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "cases": [
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAtomicPrepareDatabaseTests.SourceLocksSurviveUntilRunIsSaved(variant: \"period\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAtomicPrepareDatabaseTests.SourceLocksSurviveUntilRunIsSaved(variant: \"human-status\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAtomicPrepareDatabaseTests.SourceLocksSurviveUntilRunIsSaved(variant: \"mapping\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAtomicPrepareDatabaseTests.CancellationBeforePersistenceReleasesSourceLocksAndCreatesNothing",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAtomicPrepareDatabaseTests.SourceLocksSurviveUntilRunIsSaved(variant: \"teacher\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAtomicPrepareDatabaseTests.SourceLocksSurviveUntilRunIsSaved(variant: \"university\")",
+          "outcome": "Failed"
+        }
+      ]
+    },
+    {
+      "phase": "green",
+      "path": "/tmp/ulist-ai-w06b3-green-tests/run-store.trx",
+      "sha256": "10118a3a09f9c4aeb0f6c7ef7f82cc2ea78d302396b23d6cced58640b273b0f0",
+      "counters": {
+        "total": "61",
+        "executed": "61",
+        "passed": "60",
+        "failed": "1",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "cases": [
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAtomicPrepareDatabaseTests.ConcurrentIdenticalAndDifferentPreparationsCompleteWithoutDeadlocks(different: True)",
+          "outcome": "Failed"
+        }
+      ]
+    },
+    {
+      "phase": "green2",
+      "path": "/tmp/ulist-ai-w06b3-green2-tests/run-store.trx",
+      "sha256": "92e75e4b29a8992d533c6e3709304a30a5f5a0644274a279b2eb516a72e64fbb",
+      "counters": {
+        "total": "61",
+        "executed": "61",
+        "passed": "61",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "cases": []
+    },
+    {
+      "phase": "final",
+      "path": "/tmp/ulist-ai-w06b3-final-tests/run-store.trx",
+      "sha256": "6001d03b50b74f84536cdf83159c9f106c6d4220598b2113c7c4c91e058f2691",
+      "counters": {
+        "total": "62",
+        "executed": "62",
+        "passed": "62",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "cases": []
+    },
+    {
+      "phase": "final2",
+      "path": "/tmp/ulist-ai-w06b3-final2-tests/run-store.trx",
+      "sha256": "4385525991bb8de25d68bccc5fff27d353becae67d7ff6ddf5482db559b2ec79",
+      "counters": {
+        "total": "63",
+        "executed": "63",
+        "passed": "63",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "cases": [
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAtomicPrepareDatabaseTests.SavedKeyRestoresOriginalSnapshotAfterSourceAndHumanStateChange",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.InvalidRequestedScopeRejectsWithoutRun(variant: \"section\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.ContendedPrepareStopsOnTimeoutOrCancellationWithoutPartialRun(cancel: False)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.AmbiguousOrBrokenSourcesCannotBeFilteredAway(variant: \"duplicate-period-key\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.AmbiguousOrBrokenSourcesCannotBeFilteredAway(variant: \"known-invalid-data-source\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.AmbiguousOrBrokenSourcesCannotBeFilteredAway(variant: \"duplicate-university\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.BatchTextRemainsDataAndCannotExecuteSql",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.AmbiguousOrBrokenSourcesCannotBeFilteredAway(variant: \"same-period-key-other-year\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.InactiveAndCheckedCasesAreExcludedButEmptyScopeStillHasResolvedPeriod",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.ForgedSnapshotAndOversizedActorNeverCreateRun",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.CorruptSavedSnapshotIsRejectedInsteadOfRepaired(variant: \"text\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.InvalidRequestedScopeRejectsWithoutRun(variant: \"year\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.CorruptSavedSnapshotIsRejectedInsteadOfRepaired(variant: \"version\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAtomicPrepareDatabaseTests.CancellationBeforePersistenceReleasesSourceLocksAndCreatesNothing",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.AmbiguousOrBrokenSourcesCannotBeFilteredAway(variant: \"unknown-legacy-source\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAtomicPrepareDatabaseTests.SourceLocksSurviveUntilRunIsSaved(variant: \"mapping\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.InvalidRequestedScopeRejectsWithoutRun(variant: \"missing-batch\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAtomicPrepareDatabaseTests.ConcurrentIdenticalAndDifferentPreparationsCompleteWithoutDeadlocks(different: True)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.RoundTripPreservesRawSourcesModelsAndUnicodeWithoutWritingHumanTables",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.ExplicitProviderCanSelectPartOfMixedBatch(provider: \"TVEDB\", count: 1)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.KnownSourceWithoutRequestedProviderIsRejected",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.AmbiguousOrBrokenSourcesCannotBeFilteredAway(variant: \"missing-teacher\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.InvalidRequestedScopeRejectsWithoutRun(variant: \"batch-case\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.AmbiguousOrBrokenSourcesCannotBeFilteredAway(variant: \"unknown-provider\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAtomicPrepareDatabaseTests.PersistenceGateTimeoutDoesNotCreateRunAndCanBeRetriedExplicitly",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAtomicPrepareDatabaseTests.ResultInsertionFailureRollsBackRunAndReleasesSourceLocks",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.EmptyRunAndChangedModelHaveDistinctDurableIdentity",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.CorruptSavedSnapshotIsRejectedInsteadOfRepaired(variant: \"missing-case\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.AmbiguousOrBrokenSourcesCannotBeFilteredAway(variant: \"qc-period\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAtomicPrepareDatabaseTests.ConcurrentIdenticalAndDifferentPreparationsCompleteWithoutDeadlocks(different: False)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.AmbiguousOrBrokenSourcesCannotBeFilteredAway(variant: \"teacher-section\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAtomicPrepareDatabaseTests.SourceLocksSurviveUntilRunIsSaved(variant: \"teacher\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.MissingCaseRollsBackEntireRun",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.MultipleWrongCasesAndResolvedSnapshotSurviveStoreRoundTrip",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.AmbiguousOrBrokenSourcesCannotBeFilteredAway(variant: \"different-semester-period\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAtomicPrepareDatabaseTests.SourceLocksSurviveUntilRunIsSaved(variant: \"new-case\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.InvalidRequestedScopeRejectsWithoutRun(variant: \"source\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.AmbiguousOrBrokenSourcesCannotBeFilteredAway(variant: \"missing-university\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAtomicPrepareDatabaseTests.SourceLocksSurviveUntilRunIsSaved(variant: \"period\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAtomicPrepareDatabaseTests.SourceLocksSurviveUntilRunIsSaved(variant: \"university\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.CorrectTableAndQcIdentityPreserveDistinctCasesAndRedactedProjection",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.InvalidRequestedScopeRejectsWithoutRun(variant: \"count\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.ConcurrentPrepareAndLostReceiptResolveOneRun",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.AmbiguousOrBrokenSourcesCannotBeFilteredAway(variant: \"provider-school-conflict\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.AmbiguousOrBrokenSourcesCannotBeFilteredAway(variant: \"no-period\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.AmbiguousOrBrokenSourcesCannotBeFilteredAway(variant: \"university-period\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.AmbiguousOrBrokenSourcesCannotBeFilteredAway(variant: \"ambiguous-legacy-batch\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.RepeatedPrepareDoesNotResetSuccessfulJobsOrAttempts",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewAtomicPrepareDatabaseTests.SourceLocksSurviveUntilRunIsSaved(variant: \"human-status\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.CorruptSavedSnapshotIsRejectedInsteadOfRepaired(variant: \"settings\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.ExplicitProviderCanSelectPartOfMixedBatch(provider: \"HEDB\", count: 2)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.AmbiguousOrBrokenSourcesCannotBeFilteredAway(variant: \"null-text\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.InternalBatchSemesterDoesNotOverrideUniqueYearPeriod",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.CorruptSavedSnapshotIsRejectedInsteadOfRepaired(variant: \"local-check\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.ContendedPrepareStopsOnTimeoutOrCancellationWithoutPartialRun(cancel: True)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.ExplicitBatchTakesPrecedenceOverOtherMappingAndExcludesOtherKnownQc",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.AmbiguousOrBrokenSourcesCannotBeFilteredAway(variant: \"multiple-periods\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.AmbiguousOrBrokenSourcesCannotBeFilteredAway(variant: \"teacher-period\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.BatchSourceMustBeProvenEvenWhenExpectedCountIsZero",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.AmbiguousOrBrokenSourcesCannotBeFilteredAway(variant: \"known-source-row-conflict\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.AmbiguousOrBrokenSourcesCannotBeFilteredAway(variant: \"wrong-key-column\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.AmbiguousOrBrokenSourcesCannotBeFilteredAway(variant: \"duplicate-teacher\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewCaseDatabaseTests.AmbiguousOrBrokenSourcesCannotBeFilteredAway(variant: \"known-batch-missing-map\")",
+          "outcome": "Passed"
+        }
+      ]
+    }
+  ],
+  "sql": {
+    "suite": "expertise-review-database",
+    "image": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "status": "passed",
+    "checks": [
+      "mid_install_failure_rolls_back",
+      "conflicting_object_preserved",
+      "three_tables_created",
+      "same_version_reentry",
+      "legacy_rows_untouched",
+      "batch_delete_blocked",
+      "run_key_unique",
+      "run_case_unique_and_full_unicode_snapshot",
+      "json_and_case_fk",
+      "nullable_source_same_case_and_multi_result",
+      "attempt_unique_positive_and_unknown_cost_null",
+      "no_cascade_or_untrusted_fk",
+      "rowversion_concurrency_surface",
+      "schema_drift_and_disabled_fk_rejected",
+      "no_deferred_tables"
+    ],
+    "ddl_sha256": "ffd53f2e9d05d533102b71782dba88fb97efaea61819d4b1147485e4083e9da7",
+    "case_source_schema_sha256": "5c7ddb60d5909399fc722c0b70cf5e7aa88f30beb1ab06a35b0967c632cfb8eb",
+    "store_test_exit_code": 0,
+    "store_test_results": "/tmp/ulist-ai-w06b3-final2-tests/run-store.trx",
+    "container_removed": true
+  },
+  "unit_regression": {
+    "counters": {
+      "total": "812",
+      "executed": "812",
+      "passed": "812",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "sha256": "c97d8487f54c44d3a1e3973078fda62fc28899f38f2bdce503d198e8ee218339"
+  },
+  "build": {
+    "result": "passed; 0 warnings/errors",
+    "sha256": "268b26b8d0fa0b350650bf62efc4f20856d3a1bedcd556807fd288a86dcb1e3f"
+  },
+  "source_files": {
+    "core/design/ulist-expertise-ai/contracts/atomic-prepare.md": "6a656a2cb8770c5565ce9323444ca1b1fb3ee499c7f85b22b8da26576f1e9c5c",
+    "core/design/ulist-expertise-ai/contracts/run-persistence.md": "c01876192b2c253ba8e4c28bae82214daf4856dbe97f6d5bd53a4421b89f484b",
+    "core/design/ulist-expertise-ai/contracts/case-query.md": "a2e9fc428cfef643d23b675c6d3afdfb9ca4cb45f54b4a5f68a2a84723ac7c9a",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewPreparationService.cs": "d5debb55d70a88518d76f297654bd32567e5c1b2f3826d7ba0718c23f0a2644e",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewPreparationService.cs": "e4e8e7a8aaa110eaab7b171375c0a768534b7d1046586f084312b40a49b6e21d",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewRunStore.cs": "c94ada9fd4aae88a0fe2c6e5fe87faa0fe293c25e4f88a2801020023d21e6df4",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewCaseQuery.cs": "95e899995fea405ea8a3468285bbc3732585435e3ed5ff7749f4a430c45c62f2",
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewAtomicPrepareDatabaseTests.cs": "0d40c6a47b1db05f650f5381083f403cb206ac5a8275a9ce4234b95ed3dcf2f7",
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewCaseDatabaseTests.cs": "af0253bc19bf237f22a8480f067ace29cbb032ec3b2a8077874aa7fe4a88ce2e",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ReviewQueryScopeTests.cs": "1dd65817c5f7626a166fce22b2413d07866ba9c6c6df42185b2f201777512ba6",
+    "docker/ulist-import-mssql/test-expertise-review-schema.py": "cd694f983af8750688cabe23d90cc064fd2e4b912e35734c9b481ca5696d9130"
+  },
+  "iterations": [
+    "RED使用可編譯但先查詢提交再保存的實作：五種來源更新未被擋住，加上取消例外分類，共6項失敗、55項通過；不是只有NotImplementedException。",
+    "合併同一Serializable交易後來源鎖與取消通過；不同key六個並行prepare重現SQL1205 deadlock，即使缺鍵讀已用UPDLOCK仍失敗。",
+    "保存階段改採每資料庫application lock序列化，保持來源Serializable鎖；並行案例通過，另驗每把鎖10秒timeout及新增案件範圍鎖。最終12項atomic＋51既有SQL測試全部通過。"
+  ],
+  "ac_evidence": {
+    "AC02_AC15_prepare": [
+      "SourceLocksSurviveUntilRunIsSaved: teacher/human-status/new-case/mapping/period/university",
+      "CancellationBeforePersistenceReleasesSourceLocksAndCreatesNothing",
+      "ResultInsertionFailureRollsBackRunAndReleasesSourceLocks"
+    ],
+    "AC06_prepare": [
+      "ConcurrentIdenticalAndDifferentPreparationsCompleteWithoutDeadlocks: same/different rules",
+      "PersistenceGateTimeoutDoesNotCreateRunAndCanBeRetriedExplicitly",
+      "SavedKeyRestoresOriginalSnapshotAfterSourceAndHumanStateChange"
+    ]
+  },
+  "preserved_inventory": {
+    "entries": 41,
+    "verified_unchanged_hashes": 40,
+    "note": "W01首筆路徑無有效hash，沿用W05a更正說明；本邊界未改該檔。"
+  },
+  "limitations": [
+    "執行協調鎖／lease、失鎖停派工、attempt、artifact對帳、HTTP及CLI接線仍待完成。",
+    "已驗保存前中斷與取消、DB結果寫入失敗及按key恢復；COMMIT期間真正斷線尚未注入，不能宣稱AC15全部通過。",
+    "保存階段以資料庫application lock序列化；效能最佳化暫緩，後續仍須驗16,720案例的完整流程資源及耗時。",
+    "Windows網站／EF／LOG、正式B04 manifest、正式模型／批次／預算／artifact與部署退役仍未驗收。"
+  ]
+}

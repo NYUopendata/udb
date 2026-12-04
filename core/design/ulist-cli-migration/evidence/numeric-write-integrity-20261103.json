@@ -1,0 +1,31 @@
+{
+  "scope": "HEDB 114 SECOND / 115 FIRST numeric audit",
+  "production_modified": false,
+  "red_failed": 8,
+  "red_passed": 4,
+  "unit_passed": 585,
+  "container_passed": 141,
+  "114_missing_to_zero": 29,
+  "114_fraction_loss": 6,
+  "115_fraction_loss": 8,
+  "115_missing": 60,
+  "115_missing_replay": {
+    "可保留SQL NULL": 26,
+    "父資料缺少": 18,
+    "同識別欄值衝突": 16
+  },
+  "offline_replay_program_candidates": 6149,
+  "source_rows": {
+    "114": 6624,
+    "115": 6746
+  },
+  "duplicate_groups_per_year": 16,
+  "source_hashes": {
+    "114": "3f9b0905233d77727d1df9077aa23ddf25cded400ca57469c019b2c681be92d8",
+    "115": "8f6541d1cdf1335bbfa5e07e0cdfa430f68232472d9565dda94d24eb48583799"
+  },
+  "artifact_cli_sha256": "501a3999cfc6e7ebfb7d229c0860f1b64bf429b3dc9e53e4ed2417aca235d946",
+  "formal_data_is_not_truth": true,
+  "null_vs_zero_export_verified": true,
+  "container_removed_verified": true
+}

@@ -1,0 +1,17 @@
+{
+  "boundary": "W02",
+  "oracle_cases": 160,
+  "groups": {
+    "length": 13,
+    "merge": 19,
+    "predicate": 86,
+    "threshold": 5,
+    "choice": 7,
+    "remark": 13,
+    "aggregate": 16,
+    "redact": 1
+  },
+  "oracle_sha256": "98802091107b6a4518a45afa367b5a6625baa892b262513d0795f2ac4ea39243",
+  "independent_repeat_identical": true,
+  "product_equivalence_status": "pending W05/W07; oracle generation is not .NET acceptance"
+}

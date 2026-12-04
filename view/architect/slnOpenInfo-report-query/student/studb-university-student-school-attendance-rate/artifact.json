@@ -1,0 +1,168 @@
+{
+  "artifact_template": {
+    "id": "student-studb-university-student-school-attendance-rate",
+    "name": "StudbUniversityStudentSchoolAttendanceRateController",
+    "description": "slnOpenInfo/Controllers/Report/Student/StudbUniversityStudentSchoolAttendanceRateController.cs 的 controller 分析 artifact。",
+    "artifact_type": "feature-analysis",
+    "output_mode": "multi",
+    "audience": [
+      "developer",
+      "architect",
+      "maintainer"
+    ],
+    "goal": "說明 StudbUniversityStudentSchoolAttendanceRateController 的基底、依賴、初始化與檔案鏈。",
+    "scope": "slnOpenInfo/Controllers/Report/Student/StudbUniversityStudentSchoolAttendanceRateController.cs",
+    "constraints": [
+      "僅基於目前可見 controller 與可解析檔案路徑",
+      "不展開不可見 binary 基底",
+      "多檔拆解避免單檔過長"
+    ],
+    "root_sections": [
+      {
+        "id": "index",
+        "title": "Index",
+        "description": "入口頁",
+        "required": true,
+        "repeatable": false,
+        "output_mode": "file",
+        "file_name": "index.md",
+        "content_contract": {
+          "summary": "controller overview",
+          "includes": [
+            "overview",
+            "file guide"
+          ],
+          "excludes": [
+            "deep code dump"
+          ],
+          "evidence_sources": [
+            "controller"
+          ]
+        },
+        "children": []
+      },
+      {
+        "id": "context",
+        "title": "Context",
+        "description": "定位與初始化",
+        "required": true,
+        "repeatable": false,
+        "output_mode": "file",
+        "file_name": "context.md",
+        "content_contract": {
+          "summary": "controller context",
+          "includes": [
+            "base",
+            "initial"
+          ],
+          "excludes": [
+            "speculation"
+          ],
+          "evidence_sources": [
+            "controller"
+          ]
+        },
+        "children": []
+      },
+      {
+        "id": "flows",
+        "title": "Flows",
+        "description": "共通流程與 action",
+        "required": true,
+        "repeatable": false,
+        "output_mode": "file",
+        "file_name": "flows.md",
+        "content_contract": {
+          "summary": "base flow + custom actions",
+          "includes": [
+            "actions",
+            "traits"
+          ],
+          "excludes": [
+            "full view markup"
+          ],
+          "evidence_sources": [
+            "controller-actions",
+            "base-controller"
+          ]
+        },
+        "children": []
+      },
+      {
+        "id": "structure",
+        "title": "Structure",
+        "description": "constructor 依賴與指派",
+        "required": true,
+        "repeatable": false,
+        "output_mode": "file",
+        "file_name": "structure.md",
+        "content_contract": {
+          "summary": "deps and assignments",
+          "includes": [
+            "services",
+            "viewbag",
+            "formmodel"
+          ],
+          "excludes": [
+            "full impl"
+          ],
+          "evidence_sources": [
+            "constructor",
+            "assignments"
+          ]
+        },
+        "children": []
+      },
+      {
+        "id": "dependencies",
+        "title": "Dependencies",
+        "description": "檔案路徑依賴鏈",
+        "required": true,
+        "repeatable": false,
+        "output_mode": "file",
+        "file_name": "dependencies.md",
+        "content_contract": {
+          "summary": "file path chain",
+          "includes": [
+            "service files",
+            "viewmodel file",
+            "definition file",
+            "project file"
+          ],
+          "excludes": [
+            "unknown hidden files"
+          ],
+          "evidence_sources": [
+            "filesystem",
+            "type names"
+          ]
+        },
+        "children": []
+      },
+      {
+        "id": "rules",
+        "title": "Rules",
+        "description": "限制與例外",
+        "required": true,
+        "repeatable": false,
+        "output_mode": "file",
+        "file_name": "rules.md",
+        "content_contract": {
+          "summary": "visible rules and limits",
+          "includes": [
+            "rules",
+            "exceptions"
+          ],
+          "excludes": [
+            "invented business logic"
+          ],
+          "evidence_sources": [
+            "controller",
+            "base conventions"
+          ]
+        },
+        "children": []
+      }
+    ]
+  }
+}

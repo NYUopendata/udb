@@ -1,0 +1,3 @@
+# Preserve the exact synthetic layout assets, including legacy whitespace, recorded by provenance SHA-256.
+# This exception applies only to the five generated XML assets, not C# or test source.
+*.xml -text -whitespace

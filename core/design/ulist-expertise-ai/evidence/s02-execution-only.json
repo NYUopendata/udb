@@ -1,0 +1,27 @@
+{
+  "boundary": "S02",
+  "decision": "依使用者指示僅保證CLI作業；報價、費用、用量管理、收據與額外演練延後，可由人工業務處理。",
+  "withdrawn": "未提交的ReviewPricingSettingsTests.cs；未修改報價產品程式",
+  "build": "/tmp/ulist-ai-s02-build.log",
+  "unit": {
+    "total": "1421",
+    "executed": "1421",
+    "passed": "1421",
+    "failed": "0",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  },
+  "unit_evidence": "/tmp/ulist-ai-s02-unit.trx",
+  "preserved_hashes": 40,
+  "sql": "文件範圍調整，未重跑SQL；既有W12a證據保留。"
+}

@@ -1,0 +1,1112 @@
+{
+  "database": "IP_114_PRODUCTION",
+  "inspected_at": "2026-11-04",
+  "columns": [
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE",
+      "COLUMN_NAME": "RPT_SEQ",
+      "DATA_TYPE": "int",
+      "CHARACTER_MAXIMUM_LENGTH": null,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE",
+      "COLUMN_NAME": "QC_TEACHER_KEY",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 12,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE",
+      "COLUMN_NAME": "QC_TEACHER_SERIAL_KEY",
+      "DATA_TYPE": "int",
+      "CHARACTER_MAXIMUM_LENGTH": null,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE",
+      "COLUMN_NAME": "PERIOD_KEY",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 12,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE",
+      "COLUMN_NAME": "UNIVERSITY_KEY",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 12,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE",
+      "COLUMN_NAME": "UNIT_NAME",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 100,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE",
+      "COLUMN_NAME": "TEACHER_KEY",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 12,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE",
+      "COLUMN_NAME": "HIS_EXPERTISE",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 250,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE",
+      "COLUMN_NAME": "CHECK_STATUS",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 1,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE",
+      "COLUMN_NAME": "ACTIVE",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 1,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE",
+      "COLUMN_NAME": "TRX_DATE",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 19,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE",
+      "COLUMN_NAME": "TRX_USER_KEY",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 12,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE",
+      "COLUMN_NAME": "TRX_USER_SERIAL_KEY",
+      "DATA_TYPE": "int",
+      "CHARACTER_MAXIMUM_LENGTH": null,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE",
+      "COLUMN_NAME": "DATA_SOURCE",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 30,
+      "IS_NULLABLE": "YES"
+    },
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+      "COLUMN_NAME": "RPT_SEQ",
+      "DATA_TYPE": "int",
+      "CHARACTER_MAXIMUM_LENGTH": null,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+      "COLUMN_NAME": "QC_TEACHER_KEY",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 12,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+      "COLUMN_NAME": "QC_TEACHER_SERIAL_KEY",
+      "DATA_TYPE": "int",
+      "CHARACTER_MAXIMUM_LENGTH": null,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+      "COLUMN_NAME": "PERIOD_KEY",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 12,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+      "COLUMN_NAME": "UNIVERSITY_KEY",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 12,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+      "COLUMN_NAME": "UNIT_NAME",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 100,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+      "COLUMN_NAME": "TEACHER_KEY",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 12,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+      "COLUMN_NAME": "HIS_EXPERTISE",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 250,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+      "COLUMN_NAME": "CHECK_STATUS",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 1,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+      "COLUMN_NAME": "ACTIVE",
+      "DATA_TYPE": "varchar",
+      "CHARACTER_MAXIMUM_LENGTH": 1,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+      "COLUMN_NAME": "TRX_MODE",
+      "DATA_TYPE": "varchar",
+      "CHARACTER_MAXIMUM_LENGTH": 10,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+      "COLUMN_NAME": "TRX_DATE",
+      "DATA_TYPE": "varchar",
+      "CHARACTER_MAXIMUM_LENGTH": 19,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+      "COLUMN_NAME": "TRX_USER_KEY",
+      "DATA_TYPE": "varchar",
+      "CHARACTER_MAXIMUM_LENGTH": 12,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+      "COLUMN_NAME": "TRX_USER_SERIAL_KEY",
+      "DATA_TYPE": "int",
+      "CHARACTER_MAXIMUM_LENGTH": null,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+      "COLUMN_NAME": "LOCAL_HOST_IP",
+      "DATA_TYPE": "varchar",
+      "CHARACTER_MAXIMUM_LENGTH": 15,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+      "COLUMN_NAME": "LOCAL_HOST_NAME",
+      "DATA_TYPE": "varchar",
+      "CHARACTER_MAXIMUM_LENGTH": 100,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+      "COLUMN_NAME": "DATA_SOURCE",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 30,
+      "IS_NULLABLE": "YES"
+    },
+    {
+      "TABLE_NAME": "QCT_EXPERTISE_ERROR",
+      "COLUMN_NAME": "RPT_SEQ",
+      "DATA_TYPE": "int",
+      "CHARACTER_MAXIMUM_LENGTH": null,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QCT_EXPERTISE_ERROR",
+      "COLUMN_NAME": "EXPERTISE_ERROR_KEY",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 12,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QCT_EXPERTISE_ERROR",
+      "COLUMN_NAME": "EXPERTISE_ERROR_SERIAL_KEY",
+      "DATA_TYPE": "int",
+      "CHARACTER_MAXIMUM_LENGTH": null,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QCT_EXPERTISE_ERROR",
+      "COLUMN_NAME": "TEACHER_KEY",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 50,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QCT_EXPERTISE_ERROR",
+      "COLUMN_NAME": "ERROR_COLUMN",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 15,
+      "IS_NULLABLE": "YES"
+    },
+    {
+      "TABLE_NAME": "QCT_EXPERTISE_ERROR",
+      "COLUMN_NAME": "ERROR_ID",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 12,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QCT_EXPERTISE_ERROR",
+      "COLUMN_NAME": "COMMENT",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 200,
+      "IS_NULLABLE": "YES"
+    },
+    {
+      "TABLE_NAME": "QCT_EXPERTISE_ERROR",
+      "COLUMN_NAME": "ACTIVE",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 1,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QCT_EXPERTISE_ERROR",
+      "COLUMN_NAME": "TRX_DATE",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 19,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QCT_EXPERTISE_ERROR",
+      "COLUMN_NAME": "TRX_USER_KEY",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 12,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QCT_EXPERTISE_ERROR",
+      "COLUMN_NAME": "TRX_USER_SERIAL_KEY",
+      "DATA_TYPE": "int",
+      "CHARACTER_MAXIMUM_LENGTH": null,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QCT_EXPERTISE_ERROR_LOG",
+      "COLUMN_NAME": "RPT_SEQ",
+      "DATA_TYPE": "int",
+      "CHARACTER_MAXIMUM_LENGTH": null,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QCT_EXPERTISE_ERROR_LOG",
+      "COLUMN_NAME": "EXPERTISE_ERROR_KEY",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 12,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QCT_EXPERTISE_ERROR_LOG",
+      "COLUMN_NAME": "EXPERTISE_ERROR_SERIAL_KEY",
+      "DATA_TYPE": "int",
+      "CHARACTER_MAXIMUM_LENGTH": null,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QCT_EXPERTISE_ERROR_LOG",
+      "COLUMN_NAME": "TEACHER_KEY",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 50,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QCT_EXPERTISE_ERROR_LOG",
+      "COLUMN_NAME": "ERROR_COLUMN",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 12,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QCT_EXPERTISE_ERROR_LOG",
+      "COLUMN_NAME": "ERROR_ID",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 12,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QCT_EXPERTISE_ERROR_LOG",
+      "COLUMN_NAME": "COMMENT",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 200,
+      "IS_NULLABLE": "YES"
+    },
+    {
+      "TABLE_NAME": "QCT_EXPERTISE_ERROR_LOG",
+      "COLUMN_NAME": "ACTIVE",
+      "DATA_TYPE": "varchar",
+      "CHARACTER_MAXIMUM_LENGTH": 1,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QCT_EXPERTISE_ERROR_LOG",
+      "COLUMN_NAME": "TRX_MODE",
+      "DATA_TYPE": "varchar",
+      "CHARACTER_MAXIMUM_LENGTH": 10,
+      "IS_NULLABLE": "YES"
+    },
+    {
+      "TABLE_NAME": "QCT_EXPERTISE_ERROR_LOG",
+      "COLUMN_NAME": "TRX_DATE",
+      "DATA_TYPE": "varchar",
+      "CHARACTER_MAXIMUM_LENGTH": 19,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QCT_EXPERTISE_ERROR_LOG",
+      "COLUMN_NAME": "TRX_USER_KEY",
+      "DATA_TYPE": "varchar",
+      "CHARACTER_MAXIMUM_LENGTH": 12,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QCT_EXPERTISE_ERROR_LOG",
+      "COLUMN_NAME": "TRX_USER_SERIAL_KEY",
+      "DATA_TYPE": "int",
+      "CHARACTER_MAXIMUM_LENGTH": null,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QCT_EXPERTISE_ERROR_LOG",
+      "COLUMN_NAME": "LOCAL_HOST_IP",
+      "DATA_TYPE": "varchar",
+      "CHARACTER_MAXIMUM_LENGTH": 15,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "QCT_EXPERTISE_ERROR_LOG",
+      "COLUMN_NAME": "LOCAL_HOST_NAME",
+      "DATA_TYPE": "varchar",
+      "CHARACTER_MAXIMUM_LENGTH": 100,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SQCM_UNIVERSITY",
+      "COLUMN_NAME": "RPT_SEQ",
+      "DATA_TYPE": "int",
+      "CHARACTER_MAXIMUM_LENGTH": null,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SQCM_UNIVERSITY",
+      "COLUMN_NAME": "QC_ENTITY_KEY",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 12,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SQCM_UNIVERSITY",
+      "COLUMN_NAME": "QC_ENTITY_SERIAL_KEY",
+      "DATA_TYPE": "int",
+      "CHARACTER_MAXIMUM_LENGTH": null,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SQCM_UNIVERSITY",
+      "COLUMN_NAME": "QC_TYPE",
+      "DATA_TYPE": "varchar",
+      "CHARACTER_MAXIMUM_LENGTH": 10,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SQCM_UNIVERSITY",
+      "COLUMN_NAME": "UNIVERSITY_DATA_TYPE",
+      "DATA_TYPE": "varchar",
+      "CHARACTER_MAXIMUM_LENGTH": 10,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SQCM_UNIVERSITY",
+      "COLUMN_NAME": "UNIVERSITY_KEY",
+      "DATA_TYPE": "varchar",
+      "CHARACTER_MAXIMUM_LENGTH": 12,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SQCM_UNIVERSITY",
+      "COLUMN_NAME": "UNIVERSITY_SERIAL_KEY",
+      "DATA_TYPE": "int",
+      "CHARACTER_MAXIMUM_LENGTH": null,
+      "IS_NULLABLE": "YES"
+    },
+    {
+      "TABLE_NAME": "SQCM_UNIVERSITY",
+      "COLUMN_NAME": "WORK_KEY",
+      "DATA_TYPE": "varchar",
+      "CHARACTER_MAXIMUM_LENGTH": 12,
+      "IS_NULLABLE": "YES"
+    },
+    {
+      "TABLE_NAME": "SQCM_UNIVERSITY",
+      "COLUMN_NAME": "WORK_SERIAL_KEY",
+      "DATA_TYPE": "int",
+      "CHARACTER_MAXIMUM_LENGTH": null,
+      "IS_NULLABLE": "YES"
+    },
+    {
+      "TABLE_NAME": "SQCM_UNIVERSITY",
+      "COLUMN_NAME": "STEP_KEY",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 12,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SQCM_UNIVERSITY",
+      "COLUMN_NAME": "STEP_SERIAL_KEY",
+      "DATA_TYPE": "int",
+      "CHARACTER_MAXIMUM_LENGTH": null,
+      "IS_NULLABLE": "YES"
+    },
+    {
+      "TABLE_NAME": "SQCM_UNIVERSITY",
+      "COLUMN_NAME": "QC_USER_KEY",
+      "DATA_TYPE": "varchar",
+      "CHARACTER_MAXIMUM_LENGTH": 12,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SQCM_UNIVERSITY",
+      "COLUMN_NAME": "QC_USER_SERIAL_KEY",
+      "DATA_TYPE": "int",
+      "CHARACTER_MAXIMUM_LENGTH": null,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SQCM_UNIVERSITY",
+      "COLUMN_NAME": "QC_DATE",
+      "DATA_TYPE": "varchar",
+      "CHARACTER_MAXIMUM_LENGTH": 19,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SQCM_UNIVERSITY",
+      "COLUMN_NAME": "ACTIVE",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 1,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SQCM_UNIVERSITY",
+      "COLUMN_NAME": "TRX_DATE",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 19,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SQCM_UNIVERSITY",
+      "COLUMN_NAME": "TRX_USER_KEY",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 12,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SQCM_UNIVERSITY",
+      "COLUMN_NAME": "TRX_USER_SERIAL_KEY",
+      "DATA_TYPE": "int",
+      "CHARACTER_MAXIMUM_LENGTH": null,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SSYS_COMBOBOX_LIST",
+      "COLUMN_NAME": "COMBOBOX_KEY",
+      "DATA_TYPE": "varchar",
+      "CHARACTER_MAXIMUM_LENGTH": 12,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SSYS_COMBOBOX_LIST",
+      "COLUMN_NAME": "COMBOBOX_SERIAL_KEY",
+      "DATA_TYPE": "int",
+      "CHARACTER_MAXIMUM_LENGTH": null,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SSYS_COMBOBOX_LIST",
+      "COLUMN_NAME": "DATA_TYPE",
+      "DATA_TYPE": "varchar",
+      "CHARACTER_MAXIMUM_LENGTH": 40,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SSYS_COMBOBOX_LIST",
+      "COLUMN_NAME": "DATA_ID",
+      "DATA_TYPE": "varchar",
+      "CHARACTER_MAXIMUM_LENGTH": 80,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SSYS_COMBOBOX_LIST",
+      "COLUMN_NAME": "DATA_NAME",
+      "DATA_TYPE": "varchar",
+      "CHARACTER_MAXIMUM_LENGTH": 800,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SSYS_COMBOBOX_LIST",
+      "COLUMN_NAME": "SORTING_CODE",
+      "DATA_TYPE": "int",
+      "CHARACTER_MAXIMUM_LENGTH": null,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SSYS_COMBOBOX_LIST",
+      "COLUMN_NAME": "DEFAULT_VALUE",
+      "DATA_TYPE": "varchar",
+      "CHARACTER_MAXIMUM_LENGTH": 1,
+      "IS_NULLABLE": "YES"
+    },
+    {
+      "TABLE_NAME": "SSYS_COMBOBOX_LIST",
+      "COLUMN_NAME": "RESERVE",
+      "DATA_TYPE": "varchar",
+      "CHARACTER_MAXIMUM_LENGTH": 80,
+      "IS_NULLABLE": "YES"
+    },
+    {
+      "TABLE_NAME": "SSYS_COMBOBOX_LIST",
+      "COLUMN_NAME": "ACTIVE",
+      "DATA_TYPE": "varchar",
+      "CHARACTER_MAXIMUM_LENGTH": 1,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SSYS_COMBOBOX_LIST",
+      "COLUMN_NAME": "TRX_DATE",
+      "DATA_TYPE": "varchar",
+      "CHARACTER_MAXIMUM_LENGTH": 19,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SSYS_COMBOBOX_LIST",
+      "COLUMN_NAME": "TRX_USER_KEY",
+      "DATA_TYPE": "varchar",
+      "CHARACTER_MAXIMUM_LENGTH": 12,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SSYS_COMBOBOX_LIST",
+      "COLUMN_NAME": "TRX_USER_SERIAL_KEY",
+      "DATA_TYPE": "int",
+      "CHARACTER_MAXIMUM_LENGTH": null,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SSYS_COMBOBOX_LIST",
+      "COLUMN_NAME": "RPT_SEQ",
+      "DATA_TYPE": "int",
+      "CHARACTER_MAXIMUM_LENGTH": null,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SWIP_ENTITY",
+      "COLUMN_NAME": "RPT_SEQ",
+      "DATA_TYPE": "int",
+      "CHARACTER_MAXIMUM_LENGTH": null,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SWIP_ENTITY",
+      "COLUMN_NAME": "ENTITY_KEY",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 12,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SWIP_ENTITY",
+      "COLUMN_NAME": "ENTITY_SERIAL_KEY",
+      "DATA_TYPE": "int",
+      "CHARACTER_MAXIMUM_LENGTH": null,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SWIP_ENTITY",
+      "COLUMN_NAME": "ENTITY_ID",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 40,
+      "IS_NULLABLE": "YES"
+    },
+    {
+      "TABLE_NAME": "SWIP_ENTITY",
+      "COLUMN_NAME": "ENTITY_NAME",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 50,
+      "IS_NULLABLE": "YES"
+    },
+    {
+      "TABLE_NAME": "SWIP_ENTITY",
+      "COLUMN_NAME": "ENTITY_STATUS",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 20,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SWIP_ENTITY",
+      "COLUMN_NAME": "ENTITY_TYPE",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 20,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SWIP_ENTITY",
+      "COLUMN_NAME": "FLOW_KEY",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 12,
+      "IS_NULLABLE": "YES"
+    },
+    {
+      "TABLE_NAME": "SWIP_ENTITY",
+      "COLUMN_NAME": "FLOW_SERIAL_KEY",
+      "DATA_TYPE": "int",
+      "CHARACTER_MAXIMUM_LENGTH": null,
+      "IS_NULLABLE": "YES"
+    },
+    {
+      "TABLE_NAME": "SWIP_ENTITY",
+      "COLUMN_NAME": "WORK_KEY",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 12,
+      "IS_NULLABLE": "YES"
+    },
+    {
+      "TABLE_NAME": "SWIP_ENTITY",
+      "COLUMN_NAME": "STEP_KEY",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 12,
+      "IS_NULLABLE": "YES"
+    },
+    {
+      "TABLE_NAME": "SWIP_ENTITY",
+      "COLUMN_NAME": "COMMENT",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 200,
+      "IS_NULLABLE": "YES"
+    },
+    {
+      "TABLE_NAME": "SWIP_ENTITY",
+      "COLUMN_NAME": "ACTIVE",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 1,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SWIP_ENTITY",
+      "COLUMN_NAME": "TRX_DATE",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 19,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SWIP_ENTITY",
+      "COLUMN_NAME": "TRX_USER_KEY",
+      "DATA_TYPE": "nvarchar",
+      "CHARACTER_MAXIMUM_LENGTH": 12,
+      "IS_NULLABLE": "NO"
+    },
+    {
+      "TABLE_NAME": "SWIP_ENTITY",
+      "COLUMN_NAME": "TRX_USER_SERIAL_KEY",
+      "DATA_TYPE": "int",
+      "CHARACTER_MAXIMUM_LENGTH": null,
+      "IS_NULLABLE": "NO"
+    }
+  ],
+  "indexes": [
+    {
+      "table_name": "QC_TEACHER_EXPERTISE",
+      "index_name": "PK_QC_TEACHER_EXPERTISE",
+      "is_unique": true,
+      "is_primary_key": true,
+      "column_name": "RPT_SEQ",
+      "key_ordinal": 1
+    },
+    {
+      "table_name": "QC_TEACHER_EXPERTISE",
+      "index_name": "UK_QC_TEACHER_EXPERTISE",
+      "is_unique": true,
+      "is_primary_key": false,
+      "column_name": "QC_TEACHER_KEY",
+      "key_ordinal": 1
+    },
+    {
+      "table_name": "QC_TEACHER_EXPERTISE",
+      "index_name": "UK_QC_TEACHER_EXPERTISE",
+      "is_unique": true,
+      "is_primary_key": false,
+      "column_name": "PERIOD_KEY",
+      "key_ordinal": 2
+    },
+    {
+      "table_name": "QC_TEACHER_EXPERTISE",
+      "index_name": "UK_QC_TEACHER_EXPERTISE",
+      "is_unique": true,
+      "is_primary_key": false,
+      "column_name": "UNIVERSITY_KEY",
+      "key_ordinal": 3
+    },
+    {
+      "table_name": "QC_TEACHER_EXPERTISE",
+      "index_name": "UK_QC_TEACHER_EXPERTISE",
+      "is_unique": true,
+      "is_primary_key": false,
+      "column_name": "UNIT_NAME",
+      "key_ordinal": 4
+    },
+    {
+      "table_name": "QC_TEACHER_EXPERTISE",
+      "index_name": "UK_QC_TEACHER_EXPERTISE",
+      "is_unique": true,
+      "is_primary_key": false,
+      "column_name": "TEACHER_KEY",
+      "key_ordinal": 5
+    },
+    {
+      "table_name": "QC_TEACHER_EXPERTISE",
+      "index_name": "UK_QC_TEACHER_EXPERTISE",
+      "is_unique": true,
+      "is_primary_key": false,
+      "column_name": "CHECK_STATUS",
+      "key_ordinal": 6
+    },
+    {
+      "table_name": "QC_TEACHER_EXPERTISE_LOG",
+      "index_name": "PK_QC_TEACHER_EXPERTISE_LOG",
+      "is_unique": true,
+      "is_primary_key": true,
+      "column_name": "RPT_SEQ",
+      "key_ordinal": 1
+    },
+    {
+      "table_name": "QC_TEACHER_EXPERTISE_LOG",
+      "index_name": "UK_QC_TEACHER_EXPERTISE_LOG",
+      "is_unique": true,
+      "is_primary_key": false,
+      "column_name": "QC_TEACHER_KEY",
+      "key_ordinal": 1
+    },
+    {
+      "table_name": "QC_TEACHER_EXPERTISE_LOG",
+      "index_name": "UK_QC_TEACHER_EXPERTISE_LOG",
+      "is_unique": true,
+      "is_primary_key": false,
+      "column_name": "QC_TEACHER_SERIAL_KEY",
+      "key_ordinal": 2
+    },
+    {
+      "table_name": "QCT_EXPERTISE_ERROR",
+      "index_name": "PK_QCT_EXPERTISE_ERROR",
+      "is_unique": true,
+      "is_primary_key": true,
+      "column_name": "RPT_SEQ",
+      "key_ordinal": 1
+    },
+    {
+      "table_name": "QCT_EXPERTISE_ERROR",
+      "index_name": "UK_QCT_EXPERTISE_ERROR",
+      "is_unique": true,
+      "is_primary_key": false,
+      "column_name": "EXPERTISE_ERROR_KEY",
+      "key_ordinal": 1
+    },
+    {
+      "table_name": "QCT_EXPERTISE_ERROR",
+      "index_name": "UK_QCT_EXPERTISE_ERROR",
+      "is_unique": true,
+      "is_primary_key": false,
+      "column_name": "TEACHER_KEY",
+      "key_ordinal": 2
+    },
+    {
+      "table_name": "QCT_EXPERTISE_ERROR_LOG",
+      "index_name": "PK_QCT_EXPERTISE_ERROR_LOG",
+      "is_unique": true,
+      "is_primary_key": true,
+      "column_name": "RPT_SEQ",
+      "key_ordinal": 1
+    },
+    {
+      "table_name": "QCT_EXPERTISE_ERROR_LOG",
+      "index_name": "UK_QCT_EXPERTISE_ERROR_LOG",
+      "is_unique": true,
+      "is_primary_key": false,
+      "column_name": "EXPERTISE_ERROR_KEY",
+      "key_ordinal": 1
+    },
+    {
+      "table_name": "QCT_EXPERTISE_ERROR_LOG",
+      "index_name": "UK_QCT_EXPERTISE_ERROR_LOG",
+      "is_unique": true,
+      "is_primary_key": false,
+      "column_name": "EXPERTISE_ERROR_SERIAL_KEY",
+      "key_ordinal": 2
+    },
+    {
+      "table_name": "QCT_EXPERTISE_ERROR_LOG",
+      "index_name": "UK_QCT_EXPERTISE_ERROR_LOG",
+      "is_unique": true,
+      "is_primary_key": false,
+      "column_name": "TEACHER_KEY",
+      "key_ordinal": 3
+    },
+    {
+      "table_name": "SQCM_UNIVERSITY",
+      "index_name": "PK_SQCM_UNIVERSITY",
+      "is_unique": true,
+      "is_primary_key": true,
+      "column_name": "RPT_SEQ",
+      "key_ordinal": 1
+    },
+    {
+      "table_name": "SQCM_UNIVERSITY",
+      "index_name": "UK_SQCM_UNIVERSITY",
+      "is_unique": true,
+      "is_primary_key": false,
+      "column_name": "QC_ENTITY_KEY",
+      "key_ordinal": 1
+    },
+    {
+      "table_name": "SSYS_COMBOBOX_LIST",
+      "index_name": "PK_SSYS_COMBOBOX_LIST",
+      "is_unique": true,
+      "is_primary_key": true,
+      "column_name": "RPT_SEQ",
+      "key_ordinal": 1
+    },
+    {
+      "table_name": "SSYS_COMBOBOX_LIST",
+      "index_name": "UK_SSYS_COMBOBOX_LIST",
+      "is_unique": true,
+      "is_primary_key": false,
+      "column_name": "COMBOBOX_KEY",
+      "key_ordinal": 1
+    },
+    {
+      "table_name": "SSYS_COMBOBOX_LIST",
+      "index_name": "UK_SSYS_COMBOBOX_LIST",
+      "is_unique": true,
+      "is_primary_key": false,
+      "column_name": "COMBOBOX_SERIAL_KEY",
+      "key_ordinal": 2
+    },
+    {
+      "table_name": "SSYS_COMBOBOX_LIST",
+      "index_name": "UK_SSYS_COMBOBOX_LIST",
+      "is_unique": true,
+      "is_primary_key": false,
+      "column_name": "DATA_TYPE",
+      "key_ordinal": 3
+    },
+    {
+      "table_name": "SSYS_COMBOBOX_LIST",
+      "index_name": "UK_SSYS_COMBOBOX_LIST",
+      "is_unique": true,
+      "is_primary_key": false,
+      "column_name": "DATA_ID",
+      "key_ordinal": 4
+    },
+    {
+      "table_name": "SWIP_ENTITY",
+      "index_name": "PK_SWIP_ENTITY",
+      "is_unique": true,
+      "is_primary_key": true,
+      "column_name": "RPT_SEQ",
+      "key_ordinal": 1
+    }
+  ],
+  "foreign_keys": [],
+  "error_links": [
+    {
+      "total": 197918,
+      "qc_only": 73906,
+      "teacher_only": 124011,
+      "both": 0,
+      "neither": 1
+    }
+  ],
+  "duplicate_qc_keys": [
+    {
+      "duplicate_keys": 0
+    }
+  ],
+  "options": [
+    {
+      "code": "CORRECT",
+      "name": "正確無誤",
+      "kind": "CHECK_COLUMN",
+      "active": "Y"
+    },
+    {
+      "code": "EXPERTISE",
+      "name": "學術專長",
+      "kind": "CHECK_COLUMN",
+      "active": "Y"
+    },
+    {
+      "code": "NAME&EXPERTISE",
+      "name": "教師姓名與學術專長",
+      "kind": "CHECK_COLUMN",
+      "active": "Y"
+    },
+    {
+      "code": "TEACHER_NAME",
+      "name": "教師姓名",
+      "kind": "CHECK_COLUMN",
+      "active": "Y"
+    },
+    {
+      "code": "WEB_ADDRESS",
+      "name": "網址",
+      "kind": "CHECK_COLUMN",
+      "active": "Y"
+    },
+    {
+      "code": "A",
+      "name": "填報資料無誤",
+      "kind": "SKILL_ERROR_CODE",
+      "active": "Y"
+    },
+    {
+      "code": "B",
+      "name": "填報資料闕漏(包含缺漏字)",
+      "kind": "SKILL_ERROR_CODE",
+      "active": "Y"
+    },
+    {
+      "code": "C",
+      "name": "填報資料亂碼",
+      "kind": "SKILL_ERROR_CODE",
+      "active": "Y"
+    },
+    {
+      "code": "D",
+      "name": "填報資料有錯字",
+      "kind": "SKILL_ERROR_CODE",
+      "active": "Y"
+    },
+    {
+      "code": "E",
+      "name": "填報資料有斷字",
+      "kind": "SKILL_ERROR_CODE",
+      "active": "Y"
+    },
+    {
+      "code": "F1",
+      "name": "其他-英文單字間無空格",
+      "kind": "SKILL_ERROR_CODE",
+      "active": "Y"
+    },
+    {
+      "code": "F2",
+      "name": "其他-無分隔符號",
+      "kind": "SKILL_ERROR_CODE",
+      "active": "Y"
+    },
+    {
+      "code": "F3",
+      "name": "其他-請填寫學術專長",
+      "kind": "SKILL_ERROR_CODE",
+      "active": "Y"
+    },
+    {
+      "code": "G",
+      "name": "教師姓名亂碼",
+      "kind": "SKILL_ERROR_CODE",
+      "active": "Y"
+    },
+    {
+      "code": "H",
+      "name": "填報資料重覆填寫",
+      "kind": "SKILL_ERROR_CODE",
+      "active": "Y"
+    },
+    {
+      "code": "Ｉ",
+      "name": "多餘標點符號",
+      "kind": "SKILL_ERROR_CODE",
+      "active": "Y"
+    },
+    {
+      "code": "J",
+      "name": "多餘字元",
+      "kind": "SKILL_ERROR_CODE",
+      "active": "Y"
+    },
+    {
+      "code": "K",
+      "name": "超過35個字",
+      "kind": "SKILL_ERROR_CODE",
+      "active": "Y"
+    }
+  ],
+  "workflow_counts": [
+    {
+      "CHECK_STATUS": "N",
+      "ACTIVE": "Y",
+      "DATA_SOURCE": "SYS_B_TEACHER",
+      "rows": 16549
+    },
+    {
+      "CHECK_STATUS": "N",
+      "ACTIVE": "Y",
+      "DATA_SOURCE": "SYS_B_TEACHER_WRONG",
+      "rows": 1944
+    },
+    {
+      "CHECK_STATUS": "Y",
+      "ACTIVE": "N",
+      "DATA_SOURCE": "SYS_B_TEACHER_WRONG",
+      "rows": 473
+    },
+    {
+      "CHECK_STATUS": "Y",
+      "ACTIVE": "Y",
+      "DATA_SOURCE": "SYS_B_TEACHER",
+      "rows": 192953
+    },
+    {
+      "CHECK_STATUS": "Y",
+      "ACTIVE": "Y",
+      "DATA_SOURCE": "SYS_B_TEACHER_WRONG",
+      "rows": 14769
+    }
+  ],
+  "legacy_link_candidate_counts": [
+    {
+      "matches": 0,
+      "error_rows": 1
+    },
+    {
+      "matches": 1,
+      "error_rows": 196357
+    },
+    {
+      "matches": 2,
+      "error_rows": 661
+    },
+    {
+      "matches": 3,
+      "error_rows": 406
+    },
+    {
+      "matches": 4,
+      "error_rows": 404
+    },
+    {
+      "matches": 5,
+      "error_rows": 89
+    }
+  ]
+}

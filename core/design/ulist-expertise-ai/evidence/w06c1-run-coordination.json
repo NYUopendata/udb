@@ -1,0 +1,399 @@
+{
+  "boundary": "W06c1",
+  "base_commit": "6a4e89c8b",
+  "scope": "單RUN SQL Session協調、有限查核有效期與永久失鎖；AC06/AC15協調子集合。",
+  "runs": [
+    {
+      "phase": "red",
+      "path": "/tmp/ulist-ai-w06c1-red-tests/run-store.trx",
+      "sha256": "47ffb713676c8c5ab4ddf9f3ef2893d9b708b421e6176a0b9981e76c0124619f",
+      "counters": {
+        "total": "71",
+        "executed": "71",
+        "passed": "63",
+        "failed": "8",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "lease_cases": [
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.CancelledAcquireDoesNotLeaveSessionOrTakeOwnership",
+          "outcome": "Failed",
+          "duration": "00:00:00.0175789"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.ExpiredMonotonicEligibilityCannotBeRenewed",
+          "outcome": "Failed",
+          "duration": "00:00:00.0177212"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.MissingOrUnsupportedRunCannotAcquireSessionLock",
+          "outcome": "Failed",
+          "duration": "00:00:00.0163803"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.LostTokenStopsFurtherDispatchChecks",
+          "outcome": "Failed",
+          "duration": "00:00:00.0139390"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.KilledSqlSessionCancelsEligibilityAndOldOwnerCannotRevive",
+          "outcome": "Failed",
+          "duration": "00:00:00.0142014"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.DifferentRunsCanBeOwnedWithoutSqlTransactions",
+          "outcome": "Failed",
+          "duration": "00:00:00.0256483"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.SameRunHasOneOwnerAndDisposeReleasesDedicatedConnection",
+          "outcome": "Failed",
+          "duration": "00:00:00.0142481"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.HeartbeatChecksServerWhileCallerDoesNoWork",
+          "outcome": "Failed",
+          "duration": "00:00:00.0128494"
+        }
+      ]
+    },
+    {
+      "phase": "green",
+      "path": "/tmp/ulist-ai-w06c1-green-tests/run-store.trx",
+      "sha256": "f789bd0ed9cfb7dda24cae7ff2b97aeae81e510e8e25ca1fb5881d02cb939f44",
+      "counters": {
+        "total": "71",
+        "executed": "71",
+        "passed": "71",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "lease_cases": [
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.KilledSqlSessionCancelsEligibilityAndOldOwnerCannotRevive",
+          "outcome": "Passed",
+          "duration": "00:00:00.1587440"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.LostTokenStopsFurtherDispatchChecks",
+          "outcome": "Passed",
+          "duration": "00:00:00.0415241"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.CancelledAcquireDoesNotLeaveSessionOrTakeOwnership",
+          "outcome": "Passed",
+          "duration": "00:00:00.0333744"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.SameRunHasOneOwnerAndDisposeReleasesDedicatedConnection",
+          "outcome": "Passed",
+          "duration": "00:00:00.0401185"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.DifferentRunsCanBeOwnedWithoutSqlTransactions",
+          "outcome": "Passed",
+          "duration": "00:00:00.0630559"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.HeartbeatChecksServerWhileCallerDoesNoWork",
+          "outcome": "Passed",
+          "duration": "00:00:00.1372465"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.ExpiredMonotonicEligibilityCannotBeRenewed",
+          "outcome": "Passed",
+          "duration": "00:00:00.0292874"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.MissingOrUnsupportedRunCannotAcquireSessionLock",
+          "outcome": "Passed",
+          "duration": "00:00:00.0439828"
+        }
+      ]
+    },
+    {
+      "phase": "extended",
+      "path": "/tmp/ulist-ai-w06c1-extended-tests/run-store.trx",
+      "sha256": "e125d3c693822e222aeeb5a2681f6ee787215f29f5682ffcb6d29476a55187bf",
+      "counters": {
+        "total": "75",
+        "executed": "75",
+        "passed": "75",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "lease_cases": [
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.RunVersionChangingWhileLockedInvalidatesOwner",
+          "outcome": "Passed",
+          "duration": "00:00:00.0252621"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.CancelledAcquireDoesNotLeaveSessionOrTakeOwnership",
+          "outcome": "Passed",
+          "duration": "00:00:00.0298252"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.MissingOrUnsupportedRunCannotAcquireSessionLock",
+          "outcome": "Passed",
+          "duration": "00:00:00.0436600"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.ExpiredMonotonicEligibilityCannotBeRenewed",
+          "outcome": "Passed",
+          "duration": "00:00:00.0402999"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.HeartbeatChecksServerWhileCallerDoesNoWork",
+          "outcome": "Passed",
+          "duration": "00:00:00.1383552"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.LateSuccessfulProbeCannotReviveExpiredEligibility",
+          "outcome": "Passed",
+          "duration": "00:00:00.0344472"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.ProbeTimeoutPermanentlyStopsOwnershipAndClosesSession",
+          "outcome": "Passed",
+          "duration": "00:00:00.3048120"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.KilledSqlSessionCancelsEligibilityAndOldOwnerCannotRevive",
+          "outcome": "Passed",
+          "duration": "00:00:00.1412501"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.DisposeAndConcurrentChecksDoNotReuseClosedConnection",
+          "outcome": "Passed",
+          "duration": "00:00:00.0484238"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.LostTokenStopsFurtherDispatchChecks",
+          "outcome": "Passed",
+          "duration": "00:00:00.0266823"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.DifferentRunsCanBeOwnedWithoutSqlTransactions",
+          "outcome": "Passed",
+          "duration": "00:00:00.0512977"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.SameRunHasOneOwnerAndDisposeReleasesDedicatedConnection",
+          "outcome": "Passed",
+          "duration": "00:00:00.0589015"
+        }
+      ]
+    },
+    {
+      "phase": "final",
+      "path": "/tmp/ulist-ai-w06c1-final-tests/run-store.trx",
+      "sha256": "77fbbbfbfdc84f87b61dc8144da1c5e7f74e565bb37601f515bbf844eef84134",
+      "counters": {
+        "total": "75",
+        "executed": "75",
+        "passed": "75",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "lease_cases": [
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.ProbeTimeoutPermanentlyStopsOwnershipAndClosesSession",
+          "outcome": "Passed",
+          "duration": "00:00:00.2921210"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.RunVersionChangingWhileLockedInvalidatesOwner",
+          "outcome": "Passed",
+          "duration": "00:00:00.0302819"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.DisposeAndConcurrentChecksDoNotReuseClosedConnection",
+          "outcome": "Passed",
+          "duration": "00:00:00.0304403"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.ExpiredMonotonicEligibilityCannotBeRenewed",
+          "outcome": "Passed",
+          "duration": "00:00:00.0266972"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.DifferentRunsCanBeOwnedWithoutSqlTransactions",
+          "outcome": "Passed",
+          "duration": "00:00:00.0567805"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.LateSuccessfulProbeCannotReviveExpiredEligibility",
+          "outcome": "Passed",
+          "duration": "00:00:00.0363263"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.SameRunHasOneOwnerAndDisposeReleasesDedicatedConnection",
+          "outcome": "Passed",
+          "duration": "00:00:00.0397258"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.MissingOrUnsupportedRunCannotAcquireSessionLock",
+          "outcome": "Passed",
+          "duration": "00:00:00.0414790"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.HeartbeatChecksServerWhileCallerDoesNoWork",
+          "outcome": "Passed",
+          "duration": "00:00:00.1358563"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.LostTokenStopsFurtherDispatchChecks",
+          "outcome": "Passed",
+          "duration": "00:00:00.0322577"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.KilledSqlSessionCancelsEligibilityAndOldOwnerCannotRevive",
+          "outcome": "Passed",
+          "duration": "00:00:00.1466575"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunLeaseDatabaseTests.CancelledAcquireDoesNotLeaveSessionOrTakeOwnership",
+          "outcome": "Passed",
+          "duration": "00:00:00.0255716"
+        }
+      ]
+    }
+  ],
+  "sql": {
+    "suite": "expertise-review-database",
+    "image": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "status": "passed",
+    "checks": [
+      "mid_install_failure_rolls_back",
+      "conflicting_object_preserved",
+      "three_tables_created",
+      "same_version_reentry",
+      "legacy_rows_untouched",
+      "batch_delete_blocked",
+      "run_key_unique",
+      "run_case_unique_and_full_unicode_snapshot",
+      "json_and_case_fk",
+      "nullable_source_same_case_and_multi_result",
+      "attempt_unique_positive_and_unknown_cost_null",
+      "no_cascade_or_untrusted_fk",
+      "rowversion_concurrency_surface",
+      "schema_drift_and_disabled_fk_rejected",
+      "no_deferred_tables"
+    ],
+    "ddl_sha256": "ffd53f2e9d05d533102b71782dba88fb97efaea61819d4b1147485e4083e9da7",
+    "case_source_schema_sha256": "5c7ddb60d5909399fc722c0b70cf5e7aa88f30beb1ab06a35b0967c632cfb8eb",
+    "store_test_exit_code": 0,
+    "store_test_results": "/tmp/ulist-ai-w06c1-final-tests/run-store.trx",
+    "container_removed": true
+  },
+  "unit_regression": {
+    "counters": {
+      "total": "819",
+      "executed": "819",
+      "passed": "819",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "sha256": "aa5a4a39ec1a742ace10e96d99ee2338c820d9f6e293bba48a8902021e7f1771"
+  },
+  "build": {
+    "result": "passed; 0 warnings/errors",
+    "sha256": "cddb7c3819736fdb0e945d53962a3372efcc530541f3021a75ccb18a13c454cd"
+  },
+  "source_files": {
+    "core/design/ulist-expertise-ai/contracts/run-coordination.md": "23a65f9812f900cb043a1cbcd0115e880b6c9242624925663fa3950743823eb6",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewRunLease.cs": "a694d1396e9ad034ce4cbc4f8cca88973d747f8b46fda324af0155b246f315c0",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewRunLeaseProvider.cs": "46bcd5f4b5016d8d0ef80c281fe6174c6e102eea26acaafbf3b7cf7fe529f251",
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewRunLeaseDatabaseTests.cs": "f8fc8cfe7201a7df18593bafffb7d9b2e148d2e9348f0879823ad66c9972f8b0",
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewRunDatabaseTests.cs": "400cfcd0230a24f950b79502070af2fecd053512cef0f200d34119cac3fe8703",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ReviewRunLeaseOptionsTests.cs": "aa423a740aefe95b67beb401b2e478538d9acda84b6816171f4f8b082699aa86"
+  },
+  "iterations": [
+    "8項新測試在可編譯stub上有效RED，既有63項通過；實作後71項通過。",
+    "增加真實查核timeout、並行釋放、RUN版本改變及晚到成功查核不可復活等4項後75項通過。",
+    "保留首次穩定失效原因；過期案例明確斷言Expired，避免因SQL timeout等不同原因失敗而誤判驗收。最終75項通過。"
+  ],
+  "ac_evidence": {
+    "AC06_coordination": [
+      "SameRunHasOneOwnerAndDisposeReleasesDedicatedConnection",
+      "DifferentRunsCanBeOwnedWithoutSqlTransactions",
+      "HeartbeatChecksServerWhileCallerDoesNoWork",
+      "KilledSqlSessionCancelsEligibilityAndOldOwnerCannotRevive",
+      "LostTokenStopsFurtherDispatchChecks"
+    ],
+    "AC15_coordination": [
+      "ExpiredMonotonicEligibilityCannotBeRenewed",
+      "ProbeTimeoutPermanentlyStopsOwnershipAndClosesSession",
+      "DisposeAndConcurrentChecksDoNotReuseClosedConnection",
+      "LateSuccessfulProbeCannotReviveExpiredEligibility",
+      "RunVersionChangingWhileLockedInvalidatesOwner"
+    ]
+  },
+  "preserved_inventory": {
+    "entries": 41,
+    "verified_unchanged_hashes": 40,
+    "note": "W01首筆路徑無hash，沿用W05a更正；本邊界未改該檔。"
+  },
+  "limitations": [
+    "目前只交付協調能力與派工前查核介面；實際執行器／HTTP派工尚未接線，不能宣稱AC06完整通過。",
+    "Session application lock不具資料庫TTL；有限時間是本地派工資格，程序停頓但session仍在時不允許新程序強奪。",
+    "逐次attempt必須在此所有權保護下保存Started及結果；尚未驗job成功續跑零HTTP、Unknown明示重試及artifact對帳。",
+    "COMMIT期間實際斷線、Windows網站、正式B04 manifest與模型／批次／預算／artifact及部署退役仍待驗收。"
+  ]
+}

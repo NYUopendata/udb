@@ -1,0 +1,36 @@
+{
+  "boundary": "W12b",
+  "scope": "CLI精簡作業說明與既有全流程證據有效性核對；無產品功能變更。",
+  "verification": {
+    "build": "/tmp/ulist-ai-w12b-build.log",
+    "unit": {
+      "total": "1421",
+      "executed": "1421",
+      "passed": "1421",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "unit_trx": "/tmp/ulist-ai-w12b-unit.trx",
+    "actual_help": "/tmp/ulist-ai-w12b-help.json",
+    "prior_full_replay": "evidence/w12a-scale-replay.json",
+    "prior_evidence_verified": "原始一般及SQL TRX SHA256符合；scale測試來源hash符合；b14c827e4至HEAD無CLI/SQL產品提交變更；40份既有dirty檔案hash符合。"
+  },
+  "source_files": {
+    "core/design/ulist-expertise-ai/operations.md": "24dc5669b372aa98d7101e92f45c5b17d4bb1574dc976f69e94fbf9e093f5bec"
+  },
+  "limits": [
+    "未執行正式API、正式資料或部署。",
+    "全案完成仍需依兩份文件逐項盤點；本邊界只完成操作說明。"
+  ]
+}

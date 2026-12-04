@@ -1,0 +1,215 @@
+{
+  "boundary": "I10",
+  "date": "2026-11-03",
+  "base_commit": "cde4f8f0f",
+  "scope": "creat-book batch query, BookModel, DOCX adapter and atomic output; full rendering remains unverified",
+  "source_hashes": {
+    "ImportExcel/Ulist/ExportDoc.cs": "97366735b2918bc2940abf1985f3e0d7e25f74e331ed4832b0d25041d5a9f33e",
+    "ImportExcel/Ulist/FrmQueryBookByGemBox.cs": "609b8b6490d1150aa6c17559a4b1a6ce2c134c7db694eef34e34c2ef29ab75c1",
+    "Infrastructure/Helper/Extension/IntExtension.cs": "04c0624054fd95598c8ec3e159115f52111ce41a0502557f288c48cfba6c524b",
+    "docker/ulist-import-mssql/book_reference_snapshot.py": "c633fdca28ccc6b95e6ed6ee38c14749532e193cdb975dc815136113624ec69c",
+    "docker/ulist-import-mssql/test-book-query.py": "244e876c94fe61ee5b1a4c88abde7080fc0ebb778709e0b51ad3059beb349c5d",
+    "src/ulist-cli/IPWeb.Ulist.slnx": "4a87837589b00cc69b27d88201d651fd0b7941bc1a9accf6fe0e948bf409cb7d",
+    "src/ulist-cli/config/book-layout-v1.json": "aa900e85f5fe2bfc4408fe79e3d22693a4d4249d0269f6c0871c8257b1386de0",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/BookAssembly.cs": "0ce5ef1ca369b44a150a1f75a018767d893fbc7c3ae54ccd29c0355655902be4",
+    "src/ulist-cli/src/IPWeb.Ulist.Cli/BookCommand.cs": "8496bdb0cd7eb1040649737729fc5eedcb54b1d811ee6032e77423ef309a146d",
+    "src/ulist-cli/src/IPWeb.Ulist.Cli/CliHost.cs": "41ad4a3990e0735bf4c0b674e9e1508eff8dff1ad0614325d8210a6162139215",
+    "src/ulist-cli/src/IPWeb.Ulist.Cli/IPWeb.Ulist.Cli.csproj": "9e2b1b6a7e39d2aa57f9b3a5ffd654dbd4d714698e02a95406a20425de44a02d",
+    "src/ulist-cli/src/IPWeb.Ulist.Cli/packages.lock.json": "1060b418622ec8c28fa74748dc0957c8fa90965421daf0cc33330b5ab5c81158",
+    "src/ulist-cli/src/IPWeb.Ulist.Documents/BookArtifactWriter.cs": "e84e9d5ff0f6cf172c56f3cb8d105cfcbfc331692bd763a27e4d95c5e65072c0",
+    "src/ulist-cli/src/IPWeb.Ulist.Documents/GemBoxBookRenderer.cs": "5d89d8e4d6dcc6fb89e86c982428344693acbc6db7ad2790d5f766bfa0e36af1",
+    "src/ulist-cli/src/IPWeb.Ulist.Documents/IPWeb.Ulist.Documents.csproj": "ca083d933dac8b21b99311cc71daafe8b61d6e91f465e93542527413d733ab00",
+    "src/ulist-cli/src/IPWeb.Ulist.Documents/packages.lock.json": "b619cda75bcb4ee484fb344f9736d177781201bc679786d1f5555157e7198ac0",
+    "src/ulist-cli/src/IPWeb.Ulist.Domain/Rules/BookDisplay.cs": "50753a2fb0ee142cc622b0279ab885aed6814591f8043f8bb9a40319fed45aad",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/IPWeb.Ulist.Infrastructure.csproj": "879ee61ccd561a9f7e170658ce1dfa9eaf07af5b7ddef4a35be2168ca0016809",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/Sql/Book/AcademicManagers.sql": "e6c4a37c2250e7e5198bfb6ab3e1dbb6aed0c3386183b342007c99a4efe9f99c",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/Sql/Book/Administrators.sql": "bf4e3e1eb81bb00c7417ac4f331c690d050e9ce60d9ca8d26f0767fd25fec767",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/Sql/Book/Campuses.sql": "a9bcb7d3acc820e45bbe3aefda3a62af99fb16d5ebac125527fb597ed86530b9",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/Sql/Book/Colleges.sql": "a3ed3032767d0805a4fe8e5fa8006842b69a191511d0cd303025e7ca3c8a7bab",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/Sql/Book/History.sql": "379ef91460a900a7f1a86c4e5eb727f261e01a5736a909654699ea5f46e1530f",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/Sql/Book/OtherUnits.sql": "a1bef466fa9be2d82da92f44b6611ec513165eac0f269026e8f7b57752f5e5a9",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/Sql/Book/Scope.sql": "30f1f5c80e25b7a3142ee5313c2a4e736ebbed265e3201659564ffd527b35f33",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/Sql/Book/Universities.sql": "5fcc8c8f9e8f871a3f675ca511a4dfec3f727a2940229b58c076fedab831a6e9",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/SqlBookQueryService.cs": "516cde273a81ae379d8bb44e2debddf9b8294d000b051622ffd0c639564a24da",
+    "src/ulist-cli/tests/IPWeb.Ulist.BookReplay/IPWeb.Ulist.BookReplay.csproj": "70d24048e4e5a774108c9a350a6076da04434d3d58b0ca3284ca6ce152e613c9",
+    "src/ulist-cli/tests/IPWeb.Ulist.BookReplay/Program.cs": "2118b434d8adb6db7d03ba8cef90da1e895ad8116a342ec695ca14c54904a2af",
+    "src/ulist-cli/tests/IPWeb.Ulist.BookReplay/packages.lock.json": "8cdcd1a5b5032ec0291ca63ca560bf67a302cf6a7af60c4207268f3f284d1895",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/BookDatabaseTests.cs": "b2174d391f40e5ecd43791792978c64df71c0847028f31f6da982ea6eedc2ef7",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/BookAssemblyTests.cs": "98c6e6e5e3902e709df72feea30886ee9d8ec77f568bac8ca4c7d0aa7a3471a2",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/BookDisplayTests.cs": "43f0973658dd80033ddedc2184468e9c0f0fabd0981f19366776b93260564eea",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/BookDocumentTests.cs": "3bea517191ca3e79a14d2e130f0e89c212a31cabc99e4096cf57d6097f748597",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/CliTests.cs": "6b297ed46753eff2871a9d1c87eb9430ff7c573ed116b6ba192f2753455b7805",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/packages.lock.json": "3887fd0698d459ec4d1e7278a1f9323977c3e3233f6f1ec1cfd5fe46a27fc564"
+  },
+  "private_evidence": [
+    {
+      "path": "/tmp/ulist-i10-accepted-verify.log",
+      "sha256": "17aa62f90818d7ed40c5ac5df358cab151ba66947ae072adc8c9d28c523816a2",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-i10-display-red.log",
+      "sha256": "6b7acc119e939b9fd1845cb8a8e6555fa70eef4acc93c401fbb763b2e548ca11",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-i10-synthetic-final.log",
+      "sha256": "28bbf7e67da1de8d31012bdd961f77da21baf577306ba106b8445f61e14917f4",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-i10-full-query-first.log",
+      "sha256": "716a9c0b2cd160c52f2daca8fc282c10759399c099c7eb85b03a39318050c1dc",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-i10-full-query-diagnostic.log",
+      "sha256": "84dea0f70ddd22402eff828d1c33637cbd2f23782201bd27244a05f39634505a",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-i10-restore.log",
+      "sha256": "8f74644a3e715e8f4c1a2df9edeb87d275f14f8ff25ff95fb6a762c7c42afdac",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-i10-modern-restore.log",
+      "sha256": "7b75f0a705f60d08b211b834d1995e38af8ec5f406b5421f75d99d28f4bd65fc",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-i10-legacy-runtime-probe.log",
+      "sha256": "699bb7234cc5c01b2467a27e29515c1c6db57816b67c589ddbb3de284298c9a4",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-i10-legacy-packaging-probe.log",
+      "sha256": "5fcaff66d568486e5b3854e58ecdbbbad8f0f796aae0b280b299f526e1a4b99d",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/book-full-query-i10-diagnostic.json",
+      "sha256": "87becc5b00ccf85f0aa0d7d21c64003874df7d6317d1a1b925aa4a40e5f08e3a",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/book-full-query-i10-diagnostic-book/verification.json",
+      "sha256": "1ba23f8aff9b34fd3f05accd960e015fc30dd516c524edeb80751bf385da6ba7",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/book-full-query-i10-diagnostic-book/expected.json",
+      "sha256": "d72cb865331489f6a80ae5ffd4b71b6752422f5b418cc26885c2fffdcf26cf5d",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/book-full-query-i10-diagnostic-book/expected-by-school.json",
+      "sha256": "fbcc10e6b6ac0eae8ad91b8cc57ed6fab1bbd4a0307be34224150d9f84039d87",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/book-full-query-i10-diagnostic-book/model/snapshot.json",
+      "sha256": "f5670c431c9e8b76b68be5f2eef2ee47512a6cc15778a522d11bb8acb21c37a7",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/book-full-query-i10-diagnostic-book/model/book-model.json",
+      "sha256": "8c3c5a445dfde3f24458df30d0ce88892e8fa386df344ae1f3180dca99ab9c05",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/book-synthetic-i10-final.json",
+      "sha256": "51c9ab75eb3b1ea96e8cd29c0dad1fb859a2dfa839208435760d90b7dfd1c137",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/book-synthetic-i10-final-trx/container.trx",
+      "sha256": "8b1e58dd013a2d8bd5265306ce17954c017079be87fa2bcc3bfb64894d9812d0",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/book-references-i10.json",
+      "sha256": "082a6a56dfeab01f2c31db8cd70c834483801a0c4154bdc104bb575340a1ab28",
+      "committed_to_git": false
+    }
+  ],
+  "unit_tests": {
+    "passed": 312,
+    "failed": 0,
+    "skipped": 0,
+    "build_warnings": 0,
+    "build_errors": 0
+  },
+  "container_tests": {
+    "passed": 43,
+    "failed": 0,
+    "skipped": 0,
+    "schema_round_trip": true,
+    "container_removed_verified": true
+  },
+  "full_query_acceptance": {
+    "status": "Passed",
+    "database_acceptance": "isolated_container_only",
+    "source_schools": 149,
+    "school_instances": 149,
+    "files_planned": 15,
+    "selected_table_rows": {
+      "Universities": 149,
+      "History": 469,
+      "Campuses": 223,
+      "Administrators": 2479,
+      "Colleges": 465,
+      "AcademicManagers": 3255,
+      "OtherUnits": 264
+    },
+    "original_sql_all_values_and_multiplicity_equal": true,
+    "book_model_all_display_values_verified": true,
+    "school_college_admin_order_verified": true,
+    "source_school_dispositions_conserved": true,
+    "read_only_verified": true,
+    "reference_round_trip_verified": true,
+    "references_sha256": "082a6a56dfeab01f2c31db8cd70c834483801a0c4154bdc104bb575340a1ab28",
+    "query_seconds": 50.453,
+    "document_rendered": false,
+    "full_book_command_acceptance": false,
+    "snapshot_sha256": "f5670c431c9e8b76b68be5f2eef2ee47512a6cc15778a522d11bb8acb21c37a7",
+    "model_sha256": "8c3c5a445dfde3f24458df30d0ce88892e8fa386df344ae1f3180dca99ab9c05"
+  },
+  "full_container_removed_verified": true,
+  "effective_red": {
+    "display_cases": 19,
+    "reason": "NotImplementedException before display-rule implementation"
+  },
+  "production_access": {
+    "select_only": true,
+    "tables": {
+      "SSYS_COMBOBOX_LIST": 7,
+      "ORAGAN_RELATION": 79,
+      "SYS_QUERY_EDU_SYSTEM": 35
+    },
+    "writes": false,
+    "functional_acceptance": false
+  },
+  "rendering": {
+    "small_synthetic_docx_structure_verified": true,
+    "free_limited_license_used_only_for_small_synthetic_tests": true,
+    "complete_docx_export_verified": false,
+    "visual_rendering_verified": false,
+    "requested_font": "PMingLiU",
+    "requested_font_available": false,
+    "product_package": "GemBox.Document 2026.10.123",
+    "legacy_license_rejected_by_product_package": true,
+    "legacy_net30_package_with_packaging_saved_301_synthetic_paragraphs": true,
+    "legacy_probe_is_not_product_compatibility_approval": true
+  },
+  "pending_user_resources": [
+    "Path to legally usable PMingLiU font files or Windows font directory",
+    "Current GemBox.Document license setting path or environment variable name; investigate legacy OOXML/template alternative if unavailable"
+  ],
+  "limitations": [
+    "Full DOCX and actual rendering remain unverified",
+    "Original WinForms UI was not executed",
+    "Other import business columns and COMMIT network-fault acceptance remain incomplete",
+    "Final four-command replay and QA closure remain incomplete"
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "boundary": "I21 acceptance target boundary, missing schema and material ordering",
+  "status": "PartialOverallAcceptance",
+  "base_commit": "0d68ec2cf0977ef9a7cfedbb9f782c30b7596c5e",
+  "product_business_code_changed": false,
+  "production_database_accessed": false,
+  "general_xunit": {
+    "passed": 344,
+    "failed": 0,
+    "skipped": 0
+  },
+  "python_tests": {
+    "rerun_this_boundary": false,
+    "previous_boundary": "I19",
+    "passed": 27
+  },
+  "container_xunit": {
+    "passed": 70,
+    "failed": 0,
+    "skipped": 0,
+    "new_cases": 6
+  },
+  "release_build_publish": {
+    "passed": true,
+    "warnings": 0,
+    "errors": 0
+  },
+  "integration_project_build": {
+    "passed": true,
+    "warnings": 0,
+    "errors": 0
+  },
+  "case_audit": {
+    "total": 64,
+    "counts": {
+      "已證": 56,
+      "部分": 7,
+      "未證": 1
+    },
+    "newly_proved": [
+      "D06",
+      "M02"
+    ],
+    "not_fully_proved": [
+      "D07",
+      "B02",
+      "B03",
+      "B04",
+      "B06",
+      "B07",
+      "B08",
+      "B09"
+    ]
+  },
+  "container_report": {
+    "status": "Passed",
+    "schema_round_trip": true,
+    "internal_column_id_gaps_excluded": true,
+    "target_tables": 19,
+    "reference_tables": 7,
+    "columns": 415,
+    "metadata_sha256": "7aa9de5ef6868765cbea18a3246b67916cedaed5739b281add081edacc605f8d",
+    "ddl_sha256": "19d0d087ec775b2de9e6546b1a6a795eb26d5c26fe5bb7b93a7fa69ba659ba61",
+    "image_id": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "database_acceptance_target": "isolated_container_only",
+    "dotnet_test_exit_code": 0,
+    "cli_publish_exit_code": 0,
+    "cli_sha256": "b98d005f33068017610a26b18f80eb6158ef713139024eadf42e2f19ef2165a0",
+    "synthetic_import_commit_tested": true,
+    "complete_import_tested": false,
+    "ledger_ddl_sha256": "a30775e749b1cd1e40d8103b9abd576f5d1ea07f447065dd607575000317b778",
+    "expertise_ledger_ddl_sha256": "461f8958d796b3bdfcefccae2a1612ff342c134d66ba0a5b34b835c153935d44",
+    "material_ledger_ddl_sha256": "a1b6eb98bb3af70f372223a9633462bdaf93143920b6bf823ab58014b189294b",
+    "container_removed_verified": true
+  },
+  "target_boundary": {
+    "nonallowlisted_server_database_cases": 3,
+    "rejected_before_connecting": true,
+    "missing_marker_rejected_and_restored": true,
+    "boundary_owner": "acceptance tooling; not a new product container-only restriction",
+    "product_missing_table_case": {
+      "temporary_schema_change": "SYS_B_TEACHER renamed within isolated container and restored in finally",
+      "driver_exception": "InvalidOperationException wrapping SqlException 208",
+      "cli_exit": 3,
+      "cli_status": "ImportRejected",
+      "committed": false,
+      "all_dbo_rows_and_sequence_unchanged": true,
+      "retry_after_schema_restoration_commits": true
+    }
+  },
+  "ordering": {
+    "oracle": "independent original FrmTeacherQuery SQL, parameter declaration adapted for SqlParameter",
+    "legacy_sort_columns": [
+      "UNIVERSITY_ID",
+      "UKIND DESC",
+      "UTYPE",
+      "DEPARTMENT_ID",
+      "DEPARTMENT_NAME",
+      "REGULAR DESC",
+      "TRANSFER",
+      "RANKNO",
+      "TEACHER_NAME"
+    ],
+    "full_text_columns_compared": 20,
+    "fixed_rank_order": [
+      "10",
+      "2"
+    ],
+    "chinese_names_compared_to_original": [
+      "林甲",
+      "陳甲"
+    ],
+    "equal_sort_key_rows": 2,
+    "equal_key_comparison": "full-row multiset within tied sort group; independent teacher keys retained",
+    "repeat_product_order_stable": true,
+    "legacy_tie_break_order_claimed": false
+  },
+  "iterations": [
+    "First run: 69 passed, missing-table CLI case expected technical failure 4 but actual rejection 3.",
+    "Read existing CLI InvalidOperationException classification and added independent driver assertion (InvalidOperationException wrapping SQL 208); fixed expected rejection 3, no product change. Second run all 70 passed and container removed."
+  ],
+  "limitations": [
+    "8 planned case outlines remain not fully proved.",
+    "Missing-table test does not claim the product preflights every schema mismatch before DML.",
+    "Acceptance target guards do not imply future product CLI can only connect to a container.",
+    "Legacy nine-column ties have no guaranteed relative order; no invented equivalence claim.",
+    "No Python rerun, full real-source replay or full DOCX rendering in I21."
+  ],
+  "source_hashes": {
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ContainerDatabaseTests.cs": "9e3436f9077e48fa2793a75229d836404788afedba70f55ed1383d911e6ee1e3",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ContainerTargetBoundaryTests.cs": "9be30375f2f515ae7266bb7cc30a9434d06cb307a809d1a35402f7b9a3d6fda7",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ImportCliProcessDatabaseTests.cs": "ff5c58395992419e16a663f4588ed2fc152782863f44ba1229600bdc0ef7bbfc",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/MaterialOrderingDatabaseTests.cs": "3c6a6da4e814bc036b0634dd86f4020cb6ecae5bb9556a8777929b2d60f3e7ac",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/IPWeb.Ulist.IntegrationTests.csproj": "6d711e44a4b78b89d2e84b6cc97b1f355ae624ed127df5bbdca8c526de0604e9",
+    "src/ulist-cli/src/IPWeb.Ulist.Cli/ImportValidationCommand.cs": "67a9bae96ec61a83fe3e595f036e72ef305ad65e4852c1734942cce7e4657573",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/Sql/ReadTeacherMaterial.sql": "fd2f0620495c32543268dc43d6e74d1d82cd1329b82a86e01e290467a6947f88",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/SqlMaterialQueryService.cs": "4fd45793a32260649e8ac529da027cd7aa5cc5ef76c7ee9592242f417e62bbca",
+    "docker/ulist-import-mssql/expected/teacher-material.sql": "9183954ee5a9499ebbbe4062dfaacc39ca3393580c708ddcf8b735198cf2e355",
+    "ImportExcel/Ulist/FrmTeacherQuery.cs": "c2925c14f4ea67d01ba96ba28a3f32040023a722bb53347a9568745a5af5a6cd",
+    "core/design/ulist-cli-migration/acceptance-plan.md": "bb18eccad3d23ea1d2a92e26d372b9dc003cc7ca677ec54fff01ec59abec7e64",
+    "core/design/ulist-cli-migration/teacher-material.md": "3c8b6ad9b87d50b8557a317ba37c467d07b500f6ca05bdb5438244ada847fdcc",
+    "core/design/ulist-cli-migration/qa-case-evidence.md": "485fc2f2d9966db3a52bc998d06324d7080c96bb91ca00c33335d03ed52eab56",
+    "docker/ulist-import-mssql/README.md": "45822c3afaf727e0dce1f27d90bc2a56e8ce6a79bacb3640ee1e7413fec59f9a"
+  },
+  "private_artifact_hashes": {
+    "/tmp/ulist-i21-integration-build.log": "cd3888d477e09ea9587c7695b7e84f87a1f0c69746da54525e51571926efacb6",
+    "/tmp/ulist-i21-verify.log": "3bb13a52ad2b2b4754f64bce25cc1120d1479d410510488cb227648b06faddd9",
+    "/tmp/ulist-i21-container-first.log": "2504aae21278a6599a3f495c9e9ae2c18633a74586b20bd85822a583b2a20575",
+    "/tmp/ulist-i21-container-second.log": "215f4977e13e725f0717b9f5aad256d83a709b9c02bc9fcec855a1d29d2443cf",
+    "/tmp/ulist-acceptance-i2/container-qa-i21-first-trx/container.trx": "3d616de671063a85904334bf1113094833257b85c26f7a8b990c0aa1c4db5cce",
+    "/tmp/ulist-acceptance-i2/container-qa-i21-second-trx/container.trx": "4dd082dd4f0b967c56597489297afe5d7950850d3058cbaa1419e87b886d6602",
+    "/tmp/ulist-acceptance-i2/container-qa-i21-second.json": "d79d655e42435f470a09ce9a70d5f1a5258145eab31465ff1eb1bbe100ed9ddd",
+    "/tmp/ulist-i21-doc-validation.log": "9211ead0a634331e4f1bc4048c8cd0415c2944a22898296dcaba29b94e30b815"
+  },
+  "document_checks": {
+    "case_ids_exactly_match_plan": true,
+    "case_count": 64,
+    "reference_links_checked": 39,
+    "planning_validation": {
+      "scope": "planning_documents_only",
+      "status": "pass",
+      "checks": [
+        "JSON parsing",
+        "local Markdown link destinations",
+        "single-row standard workbook design and column projection",
+        "explicit first/second/third section and legacy mapping",
+        "OpenInfo format header coverage against canonical workbook",
+        "19 DataTable factories have EDMX counterparts (not live schema validation)",
+        "four command contracts and unique acceptance case IDs",
+        "source, SQL, legacy, knowledge and downloaded OpenInfo input hashes"
+      ],
+      "acceptance_cases_planned": 64,
+      "input_hashes_verified": 96,
+      "errors": [],
+      "format_columns_mapped": 180,
+      "product_implementation_tested": false,
+      "docker_acceptance_executed": false
+    }
+  }
+}

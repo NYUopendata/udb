@@ -1,0 +1,9 @@
+{
+  "prior_release": "/home/cys/.local/share/udb/ulist/releases/url-reuse-0140426b8532a5ec",
+  "release": "/home/cys/.local/share/udb/ulist/releases/batch-remove-optional-ff40e31cd425596a",
+  "integration_passed": 146,
+  "unit_passed": 608,
+  "infrastructure_sha256": "ff40e31cd425596aa683c78d9828f2a718198a05129ed989230c22d3d8ab2563",
+  "source_uncommitted": true,
+  "purpose": "batch remove with optional modules absent"
+}

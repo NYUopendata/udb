@@ -1,0 +1,480 @@
+{
+  "id": "slnOpenInfo-backend",
+  "description": "slnOpenInfo Areas/Backend 架構文件大綱，保留功能入口、群組、文件模式與多檔子文件導引。",
+  "scope": "slnOpenInfo/Areas/Backend",
+  "item_definition": {
+    "id": "功能或文件節點的穩定識別碼，對應資料夾名稱或邏輯節點名稱。",
+    "description": "該節點的簡短用途說明。",
+    "entry": "對應 controller 或入口範圍；若不是單一 controller，可為邏輯範圍。",
+    "group": "功能分群，例如 account、home、system、verification、report-base-set、meta。",
+    "status": "目前文件狀態，例如 analyzed、created。",
+    "doc_mode": "文件組織模式，single 表示單檔，multi 表示 index 導引加多檔拆解。",
+    "doc_path": "此節點 index 文件或主文件的相對路徑。",
+    "children": [
+      {
+        "id": "子文件識別碼，例如 context、flows、structure、rules。",
+        "description": "子文件內容定位。",
+        "doc_path": "子文件相對路徑。"
+      }
+    ]
+  },
+  "node_card_definition": [
+    {
+      "id": "N1",
+      "description": "Entry，HTTP 入口、權限屬性、路由與使用情境。"
+    },
+    {
+      "id": "N2",
+      "description": "Request Validation，ModelState、主鍵、分頁、JSON 格式等前置檢查。"
+    },
+    {
+      "id": "N3",
+      "description": "Service Execution，service 查詢、狀態更新、寄信、登入簽章。"
+    },
+    {
+      "id": "N4",
+      "description": "Projection，View、PartialView、Json、Redirect、File。"
+    },
+    {
+      "id": "N5",
+      "description": "Follow-up，成功後下一步、失敗回退、人工作業。"
+    }
+  ],
+  "items": [
+    {
+      "id": "account-login",
+      "description": "登入、登出、變更密碼。",
+      "entry": "Controllers/Account/AccountController.cs",
+      "group": "account",
+      "status": "analyzed",
+      "doc_mode": "single",
+      "doc_path": "./account-login/index.md",
+      "children": []
+    },
+    {
+      "id": "home-dashboard",
+      "description": "後台首頁與操作手冊下載。",
+      "entry": "Controllers/HomeController.cs",
+      "group": "home",
+      "status": "analyzed",
+      "doc_mode": "single",
+      "doc_path": "./home-dashboard/index.md",
+      "children": []
+    },
+    {
+      "id": "system-user-group",
+      "description": "使用者群組主檔。",
+      "entry": "Controllers/System/UserGroupController.cs",
+      "group": "system",
+      "status": "analyzed",
+      "doc_mode": "single",
+      "doc_path": "./system-user-group/index.md",
+      "children": []
+    },
+    {
+      "id": "system-user-group-function",
+      "description": "群組與功能授權對應。",
+      "entry": "Controllers/System/UserGroupFunctionController.cs",
+      "group": "system",
+      "status": "analyzed",
+      "doc_mode": "single",
+      "doc_path": "./system-user-group-function/index.md",
+      "children": []
+    },
+    {
+      "id": "system-user-group-match",
+      "description": "群組與使用者對應 detail。",
+      "entry": "Controllers/System/UserGroupMatchController.cs",
+      "group": "system",
+      "status": "analyzed",
+      "doc_mode": "single",
+      "doc_path": "./system-user-group-match/index.md",
+      "children": []
+    },
+    {
+      "id": "system-sys-function",
+      "description": "功能節點與 menu 基礎資料。",
+      "entry": "Controllers/System/SysFunctionController.cs",
+      "group": "system",
+      "status": "analyzed",
+      "doc_mode": "single",
+      "doc_path": "./system-sys-function/index.md",
+      "children": []
+    },
+    {
+      "id": "system-combo-box-type",
+      "description": "下拉清單分類主檔。",
+      "entry": "Controllers/System/ComboBoxTypeController.cs",
+      "group": "system",
+      "status": "analyzed",
+      "doc_mode": "single",
+      "doc_path": "./system-combo-box-type/index.md",
+      "children": []
+    },
+    {
+      "id": "system-combo-box-list",
+      "description": "下拉清單分類項目 detail。",
+      "entry": "Controllers/System/ComboBoxListController.cs",
+      "group": "system",
+      "status": "analyzed",
+      "doc_mode": "single",
+      "doc_path": "./system-combo-box-list/index.md",
+      "children": []
+    },
+    {
+      "id": "system-period",
+      "description": "學年學期主檔。",
+      "entry": "Controllers/System/PeriodController.cs",
+      "group": "system",
+      "status": "analyzed",
+      "doc_mode": "single",
+      "doc_path": "./system-period/index.md",
+      "children": []
+    },
+    {
+      "id": "system-notice",
+      "description": "公告內容與站台篩選。",
+      "entry": "Controllers/System/NoticeController.cs",
+      "group": "system",
+      "status": "analyzed",
+      "doc_mode": "single",
+      "doc_path": "./system-notice/index.md",
+      "children": []
+    },
+    {
+      "id": "system-system-detail",
+      "description": "整合學制設定。",
+      "entry": "Controllers/System/SystemDetailController.cs",
+      "group": "system",
+      "status": "analyzed",
+      "doc_mode": "single",
+      "doc_path": "./system-system-detail/index.md",
+      "children": []
+    },
+    {
+      "id": "system-sys-step",
+      "description": "站點 / 步驟主檔。",
+      "entry": "Controllers/System/SysStepController.cs",
+      "group": "system",
+      "status": "analyzed",
+      "doc_mode": "single",
+      "doc_path": "./system-sys-step/index.md",
+      "children": []
+    },
+    {
+      "id": "system-sys-step-user",
+      "description": "步驟對應使用者 detail。",
+      "entry": "Controllers/System/SysStepUserController.cs",
+      "group": "system",
+      "status": "analyzed",
+      "doc_mode": "single",
+      "doc_path": "./system-sys-step-user/index.md",
+      "children": []
+    },
+    {
+      "id": "system-accounting-web",
+      "description": "會計處網址設定。",
+      "entry": "Controllers/System/AccountingWebController.cs",
+      "group": "system",
+      "status": "analyzed",
+      "doc_mode": "single",
+      "doc_path": "./system-accounting-web/index.md",
+      "children": []
+    },
+    {
+      "id": "system-sqcm-university",
+      "description": "學校檢測資料設定。",
+      "entry": "Controllers/System/SqcmUniversityController.cs",
+      "group": "system",
+      "status": "analyzed",
+      "doc_mode": "single",
+      "doc_path": "./system-sqcm-university/index.md",
+      "children": []
+    },
+    {
+      "id": "system-swip-entity",
+      "description": "學校 DIP / 檢核實體設定。",
+      "entry": "Controllers/System/SwipEntityController.cs",
+      "group": "system",
+      "status": "analyzed",
+      "doc_mode": "single",
+      "doc_path": "./system-swip-entity/index.md",
+      "children": []
+    },
+    {
+      "id": "system-sys-file",
+      "description": "檔案清單 detail。",
+      "entry": "Controllers/System/SysFileController.cs",
+      "group": "system",
+      "status": "analyzed",
+      "doc_mode": "single",
+      "doc_path": "./system-sys-file/index.md",
+      "children": []
+    },
+    {
+      "id": "system-university-mtl",
+      "description": "學校基本資料主檔。",
+      "entry": "Controllers/System/UniversityMtlController.cs",
+      "group": "system",
+      "status": "analyzed",
+      "doc_mode": "single",
+      "doc_path": "./system-university-mtl/index.md",
+      "children": []
+    },
+    {
+      "id": "system-user-management",
+      "description": "使用者清單、篩選、CRUD、權限重置、寄信。",
+      "entry": "Controllers/System/UserController.cs",
+      "group": "system",
+      "status": "analyzed",
+      "doc_mode": "multi",
+      "doc_path": "./system-user-management/index.md",
+      "children": [
+        {
+          "id": "context",
+          "description": "功能定位、責任、邊界、成果與約束。",
+          "doc_path": "./system-user-management/context.md"
+        },
+        {
+          "id": "flows",
+          "description": "清單、篩選、CRUD、特殊動作流程與節點卡。",
+          "doc_path": "./system-user-management/flows.md"
+        },
+        {
+          "id": "structure",
+          "description": "公開介面、資料結構、基底 controller 對外行為。",
+          "doc_path": "./system-user-management/structure.md"
+        },
+        {
+          "id": "rules",
+          "description": "業務邏輯、禁止、條件、已知例外。",
+          "doc_path": "./system-user-management/rules.md"
+        }
+      ]
+    },
+    {
+      "id": "verification-qa-open-data-current-status",
+      "description": "資訊公開檢核進度與提醒。",
+      "entry": "Controllers/Verification/QaOpenDataCurrentStatusController.cs",
+      "group": "verification",
+      "status": "analyzed",
+      "doc_mode": "single",
+      "doc_path": "./verification-qa-open-data-current-status/index.md",
+      "children": []
+    },
+    {
+      "id": "verification-qa-open-data-stat-audit-result",
+      "description": "檢核結果 detail。",
+      "entry": "Controllers/Verification/QaOpenDataStatAuditResultController.cs",
+      "group": "verification",
+      "status": "analyzed",
+      "doc_mode": "single",
+      "doc_path": "./verification-qa-open-data-stat-audit-result/index.md",
+      "children": []
+    },
+    {
+      "id": "verification-qa-open-data-stat-form",
+      "description": "資訊公開檢核主流程。",
+      "entry": "Controllers/Verification/QaOpenDataStatFormController.cs",
+      "group": "verification",
+      "status": "analyzed",
+      "doc_mode": "multi",
+      "doc_path": "./verification-qa-open-data-stat-form/index.md",
+      "children": [
+        {
+          "id": "context",
+          "description": "功能定位、責任、邊界、成果與約束。",
+          "doc_path": "./verification-qa-open-data-stat-form/context.md"
+        },
+        {
+          "id": "flows",
+          "description": "主清單、Preview、Commit、Close、Download 流程。",
+          "doc_path": "./verification-qa-open-data-stat-form/flows.md"
+        },
+        {
+          "id": "structure",
+          "description": "公開介面、資料結構、相依 service。",
+          "doc_path": "./verification-qa-open-data-stat-form/structure.md"
+        },
+        {
+          "id": "rules",
+          "description": "業務邏輯、禁止、條件、已知例外。",
+          "doc_path": "./verification-qa-open-data-stat-form/rules.md"
+        }
+      ]
+    },
+    {
+      "id": "verification-qa-opendata-stat-audit-signature",
+      "description": "核章簽名檔上傳。",
+      "entry": "Controllers/Verification/QaOpendataStatAuditSignatureController.cs",
+      "group": "verification",
+      "status": "analyzed",
+      "doc_mode": "multi",
+      "doc_path": "./verification-qa-opendata-stat-audit-signature/index.md",
+      "children": [
+        {
+          "id": "context",
+          "description": "功能定位、責任、邊界、成果與約束。",
+          "doc_path": "./verification-qa-opendata-stat-audit-signature/context.md"
+        },
+        {
+          "id": "flows",
+          "description": "主清單與 FileUpload / AddNewFile 流程。",
+          "doc_path": "./verification-qa-opendata-stat-audit-signature/flows.md"
+        },
+        {
+          "id": "structure",
+          "description": "公開介面、資料結構、路徑與相依。",
+          "doc_path": "./verification-qa-opendata-stat-audit-signature/structure.md"
+        },
+        {
+          "id": "rules",
+          "description": "業務邏輯、禁止、條件、已知例外。",
+          "doc_path": "./verification-qa-opendata-stat-audit-signature/rules.md"
+        }
+      ]
+    },
+    {
+      "id": "verification-qc-published",
+      "description": "出版品檢核。",
+      "entry": "Controllers/Verification/QcPublishedController.cs",
+      "group": "verification",
+      "status": "analyzed",
+      "doc_mode": "multi",
+      "doc_path": "./verification-qc-published/index.md",
+      "children": [
+        {
+          "id": "context",
+          "description": "功能定位、責任、邊界、成果與約束。",
+          "doc_path": "./verification-qc-published/context.md"
+        },
+        {
+          "id": "flows",
+          "description": "清單、明細、BEGIN / COMPLETE 檢核流程。",
+          "doc_path": "./verification-qc-published/flows.md"
+        },
+        {
+          "id": "structure",
+          "description": "公開介面、資料結構、查詢 helper。",
+          "doc_path": "./verification-qc-published/structure.md"
+        },
+        {
+          "id": "rules",
+          "description": "業務邏輯、禁止、條件、已知例外。",
+          "doc_path": "./verification-qc-published/rules.md"
+        }
+      ]
+    },
+    {
+      "id": "verification-qc-published-error",
+      "description": "出版品錯誤項目。",
+      "entry": "Controllers/Verification/QcPublishedErrorController.cs",
+      "group": "verification",
+      "status": "analyzed",
+      "doc_mode": "single",
+      "doc_path": "./verification-qc-published-error/index.md",
+      "children": []
+    },
+    {
+      "id": "verification-qc-t-expertise-error",
+      "description": "教師專長錯誤明細。",
+      "entry": "Controllers/Verification/QcTExpertiseErrorController.cs",
+      "group": "verification",
+      "status": "analyzed",
+      "doc_mode": "single",
+      "doc_path": "./verification-qc-t-expertise-error/index.md",
+      "children": []
+    },
+    {
+      "id": "verification-qc-teacher-expertise",
+      "description": "教師學術專長檢核。",
+      "entry": "Controllers/Verification/QcTeacherExpertiseController.cs",
+      "group": "verification",
+      "status": "analyzed",
+      "doc_mode": "single",
+      "doc_path": "./verification-qc-teacher-expertise/index.md",
+      "children": []
+    },
+    {
+      "id": "report-base-set-report-display",
+      "description": "表冊主檔與快取清除。",
+      "entry": "Controllers/ReportBaseSet/ReportDisplayController.cs",
+      "group": "report-base-set",
+      "status": "analyzed",
+      "doc_mode": "multi",
+      "doc_path": "./report-base-set-report-display/index.md",
+      "children": [
+        {
+          "id": "context",
+          "description": "功能定位、責任、邊界、成果與約束。",
+          "doc_path": "./report-base-set-report-display/context.md"
+        },
+        {
+          "id": "flows",
+          "description": "清單、filter、CRUD、RemoveCache、ClearCache 流程。",
+          "doc_path": "./report-base-set-report-display/flows.md"
+        },
+        {
+          "id": "structure",
+          "description": "公開介面、資料結構、相關 detail 關聯。",
+          "doc_path": "./report-base-set-report-display/structure.md"
+        },
+        {
+          "id": "rules",
+          "description": "業務邏輯、禁止、條件、已知例外。",
+          "doc_path": "./report-base-set-report-display/rules.md"
+        }
+      ]
+    },
+    {
+      "id": "report-base-set-report-display-contact",
+      "description": "表冊聯絡窗口 detail。",
+      "entry": "Controllers/ReportBaseSet/ReportDisplayContactController.cs",
+      "group": "report-base-set",
+      "status": "analyzed",
+      "doc_mode": "single",
+      "doc_path": "./report-base-set-report-display-contact/index.md",
+      "children": []
+    },
+    {
+      "id": "report-base-set-report-group",
+      "description": "表冊群組主檔。",
+      "entry": "Controllers/ReportBaseSet/ReportGroupController.cs",
+      "group": "report-base-set",
+      "status": "analyzed",
+      "doc_mode": "single",
+      "doc_path": "./report-base-set-report-group/index.md",
+      "children": []
+    },
+    {
+      "id": "report-base-set-report-import",
+      "description": "匯入格式主檔。",
+      "entry": "Controllers/ReportBaseSet/ReportImportController.cs",
+      "group": "report-base-set",
+      "status": "analyzed",
+      "doc_mode": "single",
+      "doc_path": "./report-base-set-report-import/index.md",
+      "children": []
+    },
+    {
+      "id": "report-base-set-report-operator",
+      "description": "表冊操作者 detail。",
+      "entry": "Controllers/ReportBaseSet/ReportOperatorController.cs",
+      "group": "report-base-set",
+      "status": "analyzed",
+      "doc_mode": "single",
+      "doc_path": "./report-base-set-report-operator/index.md",
+      "children": []
+    },
+    {
+      "id": "inventory",
+      "description": "controller 與目標資料夾命名對照。",
+      "entry": "Controllers/*",
+      "group": "meta",
+      "status": "created",
+      "doc_mode": "single",
+      "doc_path": "./inventory.md",
+      "children": []
+    }
+  ]
+}

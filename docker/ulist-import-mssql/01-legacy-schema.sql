@@ -1,0 +1,542 @@
+-- Container-only schema; generated from full-schema-source.json.
+
+-- Does not reproduce physical filegroups, statistics, compression or server settings.
+
+CREATE TABLE [dbo].[SYS_B_UNIVERSITY] (
+    [UNIVERSITY_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [UNIVERSITY_SERIAL_KEY] int NOT NULL,
+    [RPT_MST_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [CUSTOMIEZ_UNIVERSITY_ID] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [UNIVERSITY_ID] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [UNIVERSITY_TYPE] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [UNIVERSITY_KIND] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [UNIVERSITY_SORT] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [IMPORT_TYPE] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [UNIVERSITY_NAME] nvarchar(80) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [SHORT_NAME] nvarchar(40) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [ENGLISH_NAME] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [WEB_ADDRESS] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [COMMENT] nvarchar(1800) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [ACTIVE] nvarchar(1) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_DATE] nvarchar(19) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_SERIAL_KEY] int NOT NULL,
+    [RPT_SEQ] int IDENTITY(1,1) NOT NULL,
+    CONSTRAINT [PK_SYS_B_UNIVERSITY] PRIMARY KEY CLUSTERED ([RPT_SEQ] ASC) WITH (IGNORE_DUP_KEY = OFF),
+    CONSTRAINT [UK_SYS_B_UNIVERSITY] UNIQUE NONCLUSTERED ([UNIVERSITY_KEY] ASC, [UNIVERSITY_SERIAL_KEY] ASC, [RPT_MST_KEY] ASC, [CUSTOMIEZ_UNIVERSITY_ID] ASC, [UNIVERSITY_ID] ASC, [UNIVERSITY_TYPE] ASC, [UNIVERSITY_KIND] ASC, [UNIVERSITY_SORT] ASC, [IMPORT_TYPE] ASC) WITH (IGNORE_DUP_KEY = OFF)
+);
+
+CREATE TABLE [dbo].[SYS_B_UNIVERSITY_DETAIL] (
+    [DETAIL_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [DETAIL_SERIAL_KEY] int NOT NULL,
+    [UNIVERSITY_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [MODFIY_TYPE] nvarchar(20) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [DATE] nvarchar(19) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [COMMENT] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [ACTIVE] nvarchar(1) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_DATE] nvarchar(19) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_SERIAL_KEY] int NOT NULL,
+    [RPT_SEQ] int IDENTITY(1,1) NOT NULL,
+    CONSTRAINT [PK_SYS_B_UNIVERSITY_DETAIL] PRIMARY KEY CLUSTERED ([RPT_SEQ] ASC) WITH (IGNORE_DUP_KEY = OFF),
+    CONSTRAINT [UK_SYS_B_UNIVERSITY_DETAIL] UNIQUE NONCLUSTERED ([DETAIL_KEY] ASC, [DETAIL_SERIAL_KEY] ASC, [UNIVERSITY_KEY] ASC, [MODFIY_TYPE] ASC, [DATE] ASC, [COMMENT] ASC) WITH (IGNORE_DUP_KEY = OFF)
+);
+
+CREATE TABLE [dbo].[SYS_B_UNIVERSITY_AREA] (
+    [UNIVERSITY_AREA_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [UNIVERSITY_AREA_SERIAL_KEY] int NOT NULL,
+    [UNIVERSITY_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [AREA_NAME] nvarchar(80) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [UNIVERSITY_TYPE] nvarchar(1) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [ADDRESS_NUMBER] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [ADDRESS] nvarchar(200) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [AREA_PHONE_NUMBER] nvarchar(6) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [PHONE] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [WEB_ADDRESS] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [AREA_FAX_NUMBER] nvarchar(6) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [FAX] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [EXTENSION] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [COUNTY_ID] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [COL_OF_LEETER] nvarchar(1) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [ACTIVE] nvarchar(1) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_DATE] nvarchar(19) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_SERIAL_KEY] int NOT NULL,
+    [RPT_SEQ] int IDENTITY(1,1) NOT NULL,
+    [THIRD_DISTRICT] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    CONSTRAINT [PK_SYS_B_UNIVERSITY_AREA] PRIMARY KEY CLUSTERED ([RPT_SEQ] ASC) WITH (IGNORE_DUP_KEY = OFF),
+    CONSTRAINT [UK_SYS_B_UNIVERSITY_AREA] UNIQUE NONCLUSTERED ([UNIVERSITY_AREA_KEY] ASC, [UNIVERSITY_AREA_SERIAL_KEY] ASC) WITH (IGNORE_DUP_KEY = OFF)
+);
+
+CREATE TABLE [dbo].[SYS_B_UNI_TEA] (
+    [UNI_TEA_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [UNI_TEA_SERIAL_KEY] int NOT NULL,
+    [UNIVERSITY_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TEACHER_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [REGULAR] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [ACTIVE] nvarchar(1) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_DATE] nvarchar(19) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_SERIAL_KEY] int NOT NULL,
+    [RPT_SEQ] int IDENTITY(1,1) NOT NULL,
+    CONSTRAINT [PK_SYS_B_UNI_TEA] PRIMARY KEY CLUSTERED ([RPT_SEQ] ASC) WITH (IGNORE_DUP_KEY = OFF),
+    CONSTRAINT [UK_SYS_B_UNI_TEA] UNIQUE NONCLUSTERED ([UNI_TEA_KEY] ASC, [UNI_TEA_SERIAL_KEY] ASC, [UNIVERSITY_KEY] ASC, [TEACHER_KEY] ASC, [REGULAR] ASC) WITH (IGNORE_DUP_KEY = OFF)
+);
+
+CREATE TABLE [dbo].[SYS_B_UNIT] (
+    [RPT_SEQ] int IDENTITY(1,1) NOT NULL,
+    [UNIT_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [UNIT_SERIAL_KEY] int NOT NULL,
+    [UNIVERSITY_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [CUSTOMIEZ_UNIT_ID] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [UNIT_NAME] nvarchar(80) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [UNIT_TYPE] nvarchar(10) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [E_MAIL] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [AREA_FAX_NUMBER] nvarchar(6) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [FAX] nvarchar(20) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [AREA_PHONE_NUMBER] nvarchar(6) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [PHONE] nvarchar(20) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [EXTENSION] nvarchar(10) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [WEB_ADDRESS] nvarchar(250) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [INDEPENDENT_ENGAGE] nvarchar(1) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [INDEPENDENT_RESEARCH] nvarchar(1) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [ACTIVE] nvarchar(1) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_DATE] nvarchar(19) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_SERIAL_KEY] int NOT NULL,
+    CONSTRAINT [PK_SYS_B_UNIT] PRIMARY KEY CLUSTERED ([RPT_SEQ] ASC) WITH (IGNORE_DUP_KEY = OFF),
+    CONSTRAINT [UK_SYS_B_UNIT] UNIQUE NONCLUSTERED ([UNIT_KEY] ASC, [UNIT_SERIAL_KEY] ASC, [UNIVERSITY_KEY] ASC, [CUSTOMIEZ_UNIT_ID] ASC, [UNIT_NAME] ASC, [UNIT_TYPE] ASC) WITH (IGNORE_DUP_KEY = OFF)
+);
+
+CREATE TABLE [dbo].[SYS_B_COLLEGE] (
+    [COLLEGE_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [COLLEGE_SERIAL_KEY] int NOT NULL,
+    [UNIVERSITY_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [CUSTOMIEZ_COLLEGE_ID] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [COLLEGE_NAME] nvarchar(40) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [ACTIVE] nvarchar(1) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_DATE] nvarchar(19) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_SERIAL_KEY] int NOT NULL,
+    [RPT_SEQ] int IDENTITY(1,1) NOT NULL,
+    CONSTRAINT [PK_SYS_B_COLLEGE] PRIMARY KEY CLUSTERED ([RPT_SEQ] ASC) WITH (IGNORE_DUP_KEY = OFF),
+    CONSTRAINT [UK_SYS_B_COLLEGE] UNIQUE NONCLUSTERED ([COLLEGE_KEY] ASC, [COLLEGE_SERIAL_KEY] ASC, [UNIVERSITY_KEY] ASC, [CUSTOMIEZ_COLLEGE_ID] ASC, [COLLEGE_NAME] ASC) WITH (IGNORE_DUP_KEY = OFF)
+);
+
+CREATE TABLE [dbo].[SYS_B_COLLEGE_WRONG] (
+    [COLLEGE_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [COLLEGE_SERIAL_KEY] int NOT NULL,
+    [DATA_SOURCE] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [CUSTOMIEZ_UNIVERSITY_ID] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [CUSTOMIEZ_COLLEGE_ID] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [COLLEGE_NAME] nvarchar(40) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [ACTIVE] nvarchar(1) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_DATE] nvarchar(19) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_SERIAL_KEY] int NOT NULL,
+    [RPT_SEQ] int IDENTITY(1,1) NOT NULL,
+    CONSTRAINT [PK_SYS_B_COLLEGE_WRONG] PRIMARY KEY CLUSTERED ([RPT_SEQ] ASC, [COLLEGE_KEY] ASC, [COLLEGE_SERIAL_KEY] ASC) WITH (IGNORE_DUP_KEY = OFF)
+);
+
+CREATE TABLE [dbo].[SYS_B_COL_TEA] (
+    [COL_TEA_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [COL_TEA_SERIAL_KEY] int NOT NULL,
+    [COLLEGE_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TEACHER_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [REGULAR] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [ACTIVE] nvarchar(1) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_DATE] nvarchar(19) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_SERIAL_KEY] int NOT NULL,
+    [RPT_SEQ] int IDENTITY(1,1) NOT NULL,
+    CONSTRAINT [PK_SYS_B_COL_TEA] PRIMARY KEY CLUSTERED ([RPT_SEQ] ASC) WITH (IGNORE_DUP_KEY = OFF),
+    CONSTRAINT [UK_SYS_B_COL_TEA] UNIQUE NONCLUSTERED ([COL_TEA_KEY] ASC, [COL_TEA_SERIAL_KEY] ASC, [COLLEGE_KEY] ASC, [TEACHER_KEY] ASC, [REGULAR] ASC) WITH (IGNORE_DUP_KEY = OFF)
+);
+
+CREATE TABLE [dbo].[SYS_B_COLLEGE_GROUP] (
+    [COLLEGE_GROUP_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [COLLEGE_GROUP_SERIAL_KEY] int NOT NULL,
+    [COLLEGE_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [DEPARTMENT_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [ACTIVE] nvarchar(1) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_DATE] nvarchar(19) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_SERIAL_KEY] int NOT NULL,
+    [RPT_SEQ] int IDENTITY(1,1) NOT NULL,
+    CONSTRAINT [PK_SYS_B_COLLEGE_GROUP] PRIMARY KEY CLUSTERED ([RPT_SEQ] ASC) WITH (IGNORE_DUP_KEY = OFF),
+    CONSTRAINT [UK_SYS_B_COLLEGE_GROUP] UNIQUE NONCLUSTERED ([COLLEGE_GROUP_KEY] ASC, [COLLEGE_GROUP_SERIAL_KEY] ASC, [COLLEGE_KEY] ASC, [DEPARTMENT_KEY] ASC) WITH (IGNORE_DUP_KEY = OFF)
+);
+
+CREATE TABLE [dbo].[SYS_B_DEPARTMENT] (
+    [DEPARTMENT_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [DEPARTMENT_SERIAL_KEY] int NOT NULL,
+    [RPT_MST_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [CUSTOMIEZ_DEPARTMENT_ID] nvarchar(50) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [DEPARTMENT_ID] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [DEPARTMENT_NAME] nvarchar(50) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [E_MAIL] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [AREA_FAX_NUMBER] nvarchar(6) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [FAX] nvarchar(20) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [AREA_PHONE_NUMBER] nvarchar(6) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [PHONE] nvarchar(20) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [EXTENSION] nvarchar(20) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [WEB_ADDRESS] nvarchar(250) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [IMPORT_TYPE] nvarchar(10) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [ACTIVE] nvarchar(1) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_DATE] nvarchar(19) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_SERIAL_KEY] int NOT NULL,
+    [RPT_SEQ] int IDENTITY(1,1) NOT NULL,
+    [ISCED_ID] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    CONSTRAINT [PK_SYS_B_DEPARTMENT] PRIMARY KEY CLUSTERED ([RPT_SEQ] ASC) WITH (IGNORE_DUP_KEY = OFF),
+    CONSTRAINT [UK_SYS_B_DEPARTMENT] UNIQUE NONCLUSTERED ([DEPARTMENT_KEY] ASC, [DEPARTMENT_SERIAL_KEY] ASC, [RPT_MST_KEY] ASC, [CUSTOMIEZ_DEPARTMENT_ID] ASC, [DEPARTMENT_ID] ASC, [DEPARTMENT_NAME] ASC, [E_MAIL] ASC, [WEB_ADDRESS] ASC, [IMPORT_TYPE] ASC) WITH (IGNORE_DUP_KEY = OFF)
+);
+
+CREATE TABLE [dbo].[SYS_B_DEPARTMENT_WRONG] (
+    [DEPARTMENT_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [DEPARTMENT_SERIAL_KEY] int NOT NULL,
+    [DATA_SOURCE] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [CUSTOMIEZ_UNIVERSITY_ID] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [CUSTOMIEZ_COLLEGE_ID] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [CUSTOMIEZ_DEPARTMENT_ID] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [DEPARTMENT_ID] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [DEPARTMENT_NAME] nvarchar(200) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [E_MAIL] nvarchar(250) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [AREA_FAX_NUMBER] nvarchar(6) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [FAX] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [AREA_PHONE_NUMBER] nvarchar(6) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [PHONE] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [EXTENSION] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [WEB_ADDRESS] nvarchar(250) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [ACTIVE] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_DATE] nvarchar(19) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_SERIAL_KEY] int NOT NULL,
+    [RPT_SEQ] int IDENTITY(1,1) NOT NULL,
+    CONSTRAINT [PK_SYS_B_DEPARTMENT_WRONG] PRIMARY KEY CLUSTERED ([RPT_SEQ] ASC, [DEPARTMENT_KEY] ASC, [DEPARTMENT_SERIAL_KEY] ASC) WITH (IGNORE_DUP_KEY = OFF)
+);
+
+CREATE TABLE [dbo].[SYS_B_DEP_DET_WRONG] (
+    [DET_WRONG_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [DET_WRONG_SERIAL_KEY] int NOT NULL,
+    [DATA_SOURCE] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [CUSTOMIEZ_UNIVERSITY_ID] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [CUSTOMIEZ_COLLEGE_ID] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [CUSTOMIEZ_DEPARTMENT_ID] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [DEP_DET_ID] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [DEP_CLASS_NAME] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [DEP_DET_NAME] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [STATUS] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [DEGREE] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [TOTAL_CLASS] int NULL,
+    [MAX_REQUIRED_CREDIT] numeric(18,0) NULL,
+    [REQUIRED_CREDIT] numeric(18,0) NULL,
+    [MAX_REQUIRED_YEAR] numeric(18,0) NULL,
+    [REQUIRED_YEAR] numeric(18,0) NULL,
+    [COMMENT] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [ACTIVE] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_DATE] nvarchar(19) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_SERIAL_KEY] int NOT NULL,
+    [RPT_SEQ] int IDENTITY(1,1) NOT NULL,
+    [UniversityName] nvarchar(150) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [CollegeName] nvarchar(150) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [DepartmentName] nvarchar(150) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    CONSTRAINT [PK_SYS_B_DEP_DET_WRONG] PRIMARY KEY CLUSTERED ([RPT_SEQ] ASC, [DET_WRONG_KEY] ASC, [DET_WRONG_SERIAL_KEY] ASC) WITH (IGNORE_DUP_KEY = OFF)
+);
+
+CREATE TABLE [dbo].[SYS_B_DEP_DET] (
+    [DEP_DET_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [DEP_DET_SERIAL_KEY] int NOT NULL,
+    [CUSTOMIEZ_SYSTEM_ID] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [DEPARTMENT_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [DEP_DET_ID] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [DEP_CLASS_NAME] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [DEP_DET_NAME] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [STATUS] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [DEGREE] int NULL,
+    [TOTAL_CLASS] int NULL,
+    [MAX_REQUIRED_CREDIT] numeric(18,0) NULL,
+    [REQUIRED_CREDIT] numeric(18,0) NULL,
+    [MAX_REQUIRED_YEAR] numeric(18,0) NULL,
+    [REQUIRED_YEAR] numeric(18,0) NULL,
+    [COMMENT] nvarchar(800) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [ACTIVE] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_DATE] nvarchar(19) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_SERIAL_KEY] int NOT NULL,
+    [RPT_SEQ] int IDENTITY(1,1) NOT NULL,
+    [Additional] nvarchar(150) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [SchoolSystemType] nvarchar(20) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    CONSTRAINT [PK_SYS_B_DEP_DET] PRIMARY KEY CLUSTERED ([RPT_SEQ] ASC) WITH (IGNORE_DUP_KEY = OFF),
+    CONSTRAINT [UK_SYS_B_DEP_DET] UNIQUE NONCLUSTERED ([DEP_DET_KEY] ASC, [DEP_DET_SERIAL_KEY] ASC, [CUSTOMIEZ_SYSTEM_ID] ASC, [DEPARTMENT_KEY] ASC, [DEP_DET_ID] ASC, [DEP_CLASS_NAME] ASC) WITH (IGNORE_DUP_KEY = OFF)
+);
+
+CREATE TABLE [dbo].[SYS_B_DEP_TEA] (
+    [DEP_TEA_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [DEP_TEA_SERIAL_KEY] int NOT NULL,
+    [DEPARTMENT_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TEACHER_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [REGULAR] nvarchar(40) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [ACTIVE] nvarchar(1) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_DATE] nvarchar(19) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_SERIAL_KEY] int NOT NULL,
+    [RPT_SEQ] int IDENTITY(1,1) NOT NULL,
+    CONSTRAINT [PK_SYS_B_DEP_TEA] PRIMARY KEY CLUSTERED ([RPT_SEQ] ASC) WITH (IGNORE_DUP_KEY = OFF),
+    CONSTRAINT [UK_SYS_B_DEP_TEA] UNIQUE NONCLUSTERED ([DEP_TEA_KEY] ASC, [DEP_TEA_SERIAL_KEY] ASC, [DEPARTMENT_KEY] ASC, [TEACHER_KEY] ASC) WITH (IGNORE_DUP_KEY = OFF)
+);
+
+CREATE TABLE [dbo].[SYS_B_TEACHER] (
+    [TEACHER_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TEACHER_SERIAL_KEY] int NOT NULL,
+    [RPT_MST_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [CUSTOMIEZ_TEACHER_ID] nvarchar(200) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [TEACHER_TYPE] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TEACHER_NAME] nvarchar(80) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [JOB_TITLE] nvarchar(40) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [RANK] nvarchar(40) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [ORGAN] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [EXPERTISE] nvarchar(450) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [EDUCATION_SCHOOL] nvarchar(200) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [EDUCATION_DEPARTMENT] nvarchar(200) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [EDUCATION_RANK] nvarchar(250) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [OFFICE] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [AREA_PHONE_NUMBER] nvarchar(6) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [PHONE] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [EXTENSION] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [AREA_FAX_NUMBER] nvarchar(6) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [FAX] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [EMAIL] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [TRANSFER] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [IMPORT_TYPE] nvarchar(10) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [ACTIVE] nvarchar(1) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_DATE] nvarchar(19) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_SERIAL_KEY] int NOT NULL,
+    [RPT_SEQ] int IDENTITY(1,1) NOT NULL,
+    [GENDER] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [EMPLOYED_STATE] nvarchar(20) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [IS_AGENT] nvarchar(1) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [AGENT_NAME] nvarchar(80) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    CONSTRAINT [PK_SYS_B_TEACHER] PRIMARY KEY CLUSTERED ([RPT_SEQ] ASC) WITH (IGNORE_DUP_KEY = OFF),
+    CONSTRAINT [UK_SYS_B_TEACHER] UNIQUE NONCLUSTERED ([TEACHER_KEY] ASC, [TEACHER_SERIAL_KEY] ASC, [RPT_MST_KEY] ASC, [CUSTOMIEZ_TEACHER_ID] ASC, [TEACHER_TYPE] ASC, [TEACHER_NAME] ASC, [JOB_TITLE] ASC, [IMPORT_TYPE] ASC) WITH (IGNORE_DUP_KEY = OFF)
+);
+
+CREATE TABLE [dbo].[SYS_B_TEACHER_WRONG] (
+    [TEACHER_WRONG_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TEACHER_WRONG_SERIAL_KEY] int NOT NULL,
+    [RPT_MST_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [DATA_SOURCE] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [CUSTOMIEZ_UNIVERSITY_ID] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [CUSTOMIEZ_COLLEGE_ID] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [CUSTOMIEZ_DEPARTMENT_ID] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [CUSTOMIEZ_TEACHER_ID] nvarchar(200) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [TEACHER_TYPE] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TEACHER_NAME] nvarchar(80) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [JOB_TITLE] nvarchar(40) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [RANK] nvarchar(40) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [ORGAN] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [EXPERTISE] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [EDUCATION_SCHOOL] nvarchar(200) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [EDUCATION_DEPARTMENT] nvarchar(200) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [EDUCATION_RANK] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [OFFICE] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [AREA_PHONE_NUMBER] nvarchar(6) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [PHONE] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [EXTENSION] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [AREA_FAX_NUMBER] nvarchar(6) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [FAX] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [EMAIL] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [TRANSFER] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [COMMENT] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [ACTIVE] nvarchar(1) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_DATE] nvarchar(19) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_SERIAL_KEY] int NOT NULL,
+    [GENDER] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [EMPLOYED_STATE] nvarchar(20) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [RPT_SEQ] int IDENTITY(1,1) NOT NULL,
+    [CUSTOMIEZ_COLLEGE_NAME] nvarchar(40) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [CUSTOMIEZ_DEPARTMENT_NAME] nvarchar(40) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [CUSTOMIEZ_UNIT_ID] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [CUSTOMIEZ_UNIT_NAME] nvarchar(40) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    CONSTRAINT [PK_SYS_B_TEACHER_WRONG] PRIMARY KEY CLUSTERED ([RPT_SEQ] ASC, [TEACHER_WRONG_KEY] ASC, [TEACHER_WRONG_SERIAL_KEY] ASC) WITH (IGNORE_DUP_KEY = OFF)
+);
+
+CREATE TABLE [dbo].[SBR_IMPORT_ERROR] (
+    [RPT_SEQ] int IDENTITY(1,1) NOT NULL,
+    [IMPORT_ERROR_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [IMPORT_ERROR_SERIAL_KEY] int NOT NULL,
+    [UNIVERSITY_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TABLE_NAME] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [DATA_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [ERROR_DATA_FORM] nvarchar(20) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [ERROR_DATA_KIND] nvarchar(20) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [COMMENT] nvarchar(800) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [ACTIVE] nvarchar(1) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_DATE] nvarchar(19) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_SERIAL_KEY] int NOT NULL,
+    CONSTRAINT [PK_SBR_IMPORT_ERROR] PRIMARY KEY CLUSTERED ([RPT_SEQ] ASC) WITH (IGNORE_DUP_KEY = OFF),
+    CONSTRAINT [UK_SBR_IMPORT_ERROR] UNIQUE NONCLUSTERED ([IMPORT_ERROR_KEY] ASC, [IMPORT_ERROR_SERIAL_KEY] ASC, [UNIVERSITY_KEY] ASC, [TABLE_NAME] ASC, [DATA_KEY] ASC, [ERROR_DATA_FORM] ASC, [ERROR_DATA_KIND] ASC) WITH (IGNORE_DUP_KEY = OFF)
+);
+
+CREATE TABLE [dbo].[QC_TEACHER_EXPERTISE] (
+    [RPT_SEQ] int IDENTITY(1,1) NOT NULL,
+    [QC_TEACHER_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [QC_TEACHER_SERIAL_KEY] int NOT NULL,
+    [PERIOD_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [UNIVERSITY_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [UNIT_NAME] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TEACHER_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [HIS_EXPERTISE] nvarchar(250) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [CHECK_STATUS] nvarchar(1) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [ACTIVE] nvarchar(1) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_DATE] nvarchar(19) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_SERIAL_KEY] int NOT NULL,
+    [DATA_SOURCE] nvarchar(30) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    CONSTRAINT [PK_QC_TEACHER_EXPERTISE] PRIMARY KEY CLUSTERED ([RPT_SEQ] ASC) WITH (IGNORE_DUP_KEY = OFF),
+    CONSTRAINT [UK_QC_TEACHER_EXPERTISE] UNIQUE NONCLUSTERED ([QC_TEACHER_KEY] ASC, [PERIOD_KEY] ASC, [UNIVERSITY_KEY] ASC, [UNIT_NAME] ASC, [TEACHER_KEY] ASC, [CHECK_STATUS] ASC) WITH (IGNORE_DUP_KEY = OFF)
+);
+
+CREATE TABLE [dbo].[SYS_RPT_TEACHER_QUERY] (
+    [TEACHER_QUERY_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TEACHER_QUERY_SERIAL_KEY] int NOT NULL,
+    [YEAR] int NULL,
+    [UKIND] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [UTYPE] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [UNIVERSITY_ID] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [UNIVERSITY_KIND] nvarchar(20) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [UNIVERSITY_TYPE] nvarchar(20) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [UNIVERSITY_NAME] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [DEPARTMENT_ID] nvarchar(6) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [DEPARTMENT_NAME] nvarchar(200) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [TEACHER_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [TEACHER_NAME] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [REGULAR] nvarchar(8) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [POSITION] nvarchar(8) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [TRANSFER] nvarchar(20) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [RANKNO] nvarchar(8) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [RANK] nvarchar(20) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [EXPERTISE] nvarchar(250) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [WEB_ADDRESS] nvarchar(200) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [IMPORT_TYPE] nvarchar(20) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [CHECK_STATUS] nvarchar(1) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [ACTIVE] nvarchar(1) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_DATE] nvarchar(19) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_SERIAL_KEY] int NOT NULL,
+    [isced_id] varchar(10) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [university_key] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    CONSTRAINT [PK_SYS_RPT_TEACHER_QUERY] PRIMARY KEY CLUSTERED ([TEACHER_QUERY_KEY] ASC, [TEACHER_QUERY_SERIAL_KEY] ASC) WITH (IGNORE_DUP_KEY = OFF),
+    CONSTRAINT [UK_SYS_RPT_TEACHER_QUERY] UNIQUE NONCLUSTERED ([TEACHER_QUERY_KEY] ASC, [YEAR] ASC, [UKIND] ASC, [UTYPE] ASC, [UNIVERSITY_ID] ASC, [DEPARTMENT_ID] ASC, [TEACHER_KEY] ASC, [TEACHER_NAME] ASC) WITH (IGNORE_DUP_KEY = OFF)
+);
+
+CREATE TABLE [dbo].[SYS_B_PERIOD] (
+    [PERIOD_KEY] varchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [PERIOD_SERIAL_KEY] int NOT NULL,
+    [YEAR] int NOT NULL,
+    [SEMESTER] int NOT NULL,
+    [ACTIVE] varchar(1) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_DATE] varchar(19) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_KEY] varchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_SERIAL_KEY] int NOT NULL,
+    [RPT_SEQ] int IDENTITY(1,1) NOT NULL,
+    CONSTRAINT [PK_SYS_B_PERIOD] PRIMARY KEY CLUSTERED ([RPT_SEQ] ASC) WITH (IGNORE_DUP_KEY = OFF),
+    CONSTRAINT [UK_SYS_B_PERIOD] UNIQUE NONCLUSTERED ([PERIOD_KEY] ASC, [PERIOD_SERIAL_KEY] ASC, [YEAR] ASC, [SEMESTER] ASC) WITH (IGNORE_DUP_KEY = OFF)
+);
+
+CREATE TABLE [dbo].[SYS_RPT_MST] (
+    [RPT_MST_KEY] varchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [RPT_MST_SERIAL_KEY] int NOT NULL,
+    [YEAR] int NOT NULL,
+    [SEMESTER] int NOT NULL,
+    [ACTIVE] varchar(1) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_DATE] varchar(19) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_KEY] varchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_SERIAL_KEY] int NOT NULL,
+    CONSTRAINT [PK_SYS_RPT_MST] PRIMARY KEY CLUSTERED ([RPT_MST_KEY] ASC, [RPT_MST_SERIAL_KEY] ASC) WITH (IGNORE_DUP_KEY = OFF),
+    CONSTRAINT [UK_SYS_RPT_MST] UNIQUE NONCLUSTERED ([YEAR] ASC, [SEMESTER] ASC) WITH (IGNORE_DUP_KEY = OFF)
+);
+
+CREATE TABLE [dbo].[SYS_SYSTEM_DET] (
+    [SYSTEM_DET_KEY] varchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [SYSTEM_DET_SERIAL_KEY] int NOT NULL,
+    [UNIVERSITY_TYPE] varchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [SCHOOL_SYSTEM] varchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [SYSTEM_NAME] varchar(40) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [SYSTEM_TYPE] varchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [DATA_ID] varchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [STATIC_DNS] varchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [STATIC_LEVEL] varchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [DATABASE_DATA_CODE] varchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [SORTING] int NOT NULL,
+    [ACTIVE] varchar(1) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_DATE] varchar(19) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_KEY] varchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_SERIAL_KEY] int NOT NULL,
+    CONSTRAINT [PK_SYS_SYSTEM_DET] PRIMARY KEY CLUSTERED ([SYSTEM_DET_KEY] ASC) WITH (IGNORE_DUP_KEY = OFF),
+    CONSTRAINT [UK_SYS_SYSTEM_DET] UNIQUE NONCLUSTERED ([SCHOOL_SYSTEM] ASC, [SYSTEM_NAME] ASC, [SYSTEM_TYPE] ASC, [DATA_ID] ASC) WITH (IGNORE_DUP_KEY = OFF)
+);
+
+CREATE TABLE [dbo].[SSYS_COMBOBOX_LIST] (
+    [COMBOBOX_KEY] varchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [COMBOBOX_SERIAL_KEY] int NOT NULL,
+    [DATA_TYPE] varchar(40) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [DATA_ID] varchar(80) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [DATA_NAME] varchar(800) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [SORTING_CODE] int NOT NULL,
+    [DEFAULT_VALUE] varchar(1) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [RESERVE] varchar(80) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [ACTIVE] varchar(1) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_DATE] varchar(19) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_KEY] varchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_SERIAL_KEY] int NOT NULL,
+    [RPT_SEQ] int IDENTITY(1,1) NOT NULL,
+    CONSTRAINT [PK_SSYS_COMBOBOX_LIST] PRIMARY KEY CLUSTERED ([RPT_SEQ] ASC) WITH (IGNORE_DUP_KEY = OFF),
+    CONSTRAINT [UK_SSYS_COMBOBOX_LIST] UNIQUE NONCLUSTERED ([COMBOBOX_KEY] ASC, [COMBOBOX_SERIAL_KEY] ASC, [DATA_TYPE] ASC, [DATA_ID] ASC) WITH (IGNORE_DUP_KEY = OFF)
+);
+
+CREATE TABLE [dbo].[ORAGAN_RELATION] (
+    [RELATION_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [RELATION_SERIAL_KEY] int NOT NULL,
+    [JOB_TITLE] nvarchar(150) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [ORGANE] nvarchar(150) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [R_JOB_TITLE] nvarchar(150) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [R_ORGAN] nvarchar(150) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [SEQ] int NULL,
+    [ORGAN_SEQ] int NULL,
+    [ACTIVE] nvarchar(1) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_DATE] nvarchar(19) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_SERIAL_KEY] int NOT NULL,
+    CONSTRAINT [PK_ORAGAN_RELATION] PRIMARY KEY CLUSTERED ([RELATION_KEY] ASC, [RELATION_SERIAL_KEY] ASC) WITH (IGNORE_DUP_KEY = OFF)
+);
+
+CREATE TABLE [dbo].[SYS_QUERY_EDU_SYSTEM] (
+    [EDU_SYSTEM_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [EDU_SYSTEM_SERIAL_KEY] int NOT NULL,
+    [QUERY_EDU_SYSTEM] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [QUERY_EDU_SYSTEM_NAME] nvarchar(100) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [BASIC_EDU_SYSTEM] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [SORING_CODE] int NOT NULL,
+    [LEVEL] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [ACTIVE] nvarchar(1) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_DATE] nvarchar(19) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_KEY] nvarchar(12) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [TRX_USER_SERIAL_KEY] int NOT NULL,
+    CONSTRAINT [PK_SYS_QUERY_EDU_SYSTEM] PRIMARY KEY CLUSTERED ([EDU_SYSTEM_KEY] ASC, [EDU_SYSTEM_SERIAL_KEY] ASC) WITH (IGNORE_DUP_KEY = OFF),
+    CONSTRAINT [UK_SYS_QUERY_EDU_SYSTEM] UNIQUE NONCLUSTERED ([QUERY_EDU_SYSTEM] ASC, [BASIC_EDU_SYSTEM] ASC) WITH (IGNORE_DUP_KEY = OFF)
+);
+
+CREATE TABLE [dbo].[SYS_SEQ] (
+    [ID] varchar(20) COLLATE Chinese_Taiwan_Stroke_CI_AS NOT NULL,
+    [DESCRIPTION] varchar(50) COLLATE Chinese_Taiwan_Stroke_CI_AS NULL,
+    [NOW_VALUE] bigint NULL,
+    [START_VAL] int NULL,
+    [MAX_VAL] bigint NULL,
+    [ID_LEN] int NULL,
+    CONSTRAINT [PK_SYS_SEQ] PRIMARY KEY CLUSTERED ([ID] ASC) WITH (IGNORE_DUP_KEY = OFF)
+);

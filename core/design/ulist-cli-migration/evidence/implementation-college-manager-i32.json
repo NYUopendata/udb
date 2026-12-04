@@ -1,0 +1,78 @@
+{
+  "boundary": "I32",
+  "status": "CollegeManagerRecruitingConditionCorrectedAndVerified",
+  "base_commit": "1fecac2e3615c5a6022eadc8424da5da2068814c",
+  "user_authorization": "院內仍有未停招學系、非不分院且無學院主管時回報錯誤；使用者指示修正",
+  "rule": {
+    "id": "UL-R06",
+    "recruiting_condition": "Any accepted department in this college has an accepted program with STATUS=Y",
+    "requires_missing_department_manager": false,
+    "restricts_program_category": false,
+    "excludes_undivided_college": true,
+    "disposition": "Quality",
+    "extra_database_queries": 0
+  },
+  "verification": {
+    "unit_passed": 394,
+    "unit_failed": 0,
+    "container_passed": 85,
+    "container_failed": 0,
+    "new_unit_cases": 12,
+    "new_container_cases": 4,
+    "focused_passed": 24,
+    "release_build_warnings": 0,
+    "release_build_errors": 0,
+    "publish_passed": true,
+    "red_failed": 5,
+    "red_passed": 7,
+    "red_fixture_correction": "Initial other-college ID exceeded storage capacity; shortened before corrected RED"
+  },
+  "approved_difference": "ApprovedCollegeManagerRecruitingDepartment",
+  "legacy_original_modified": false,
+  "production_database_accessed": false,
+  "container": {
+    "status": "Passed",
+    "schema_round_trip": true,
+    "internal_column_id_gaps_excluded": true,
+    "target_tables": 19,
+    "reference_tables": 7,
+    "columns": 415,
+    "metadata_sha256": "7aa9de5ef6868765cbea18a3246b67916cedaed5739b281add081edacc605f8d",
+    "ddl_sha256": "19d0d087ec775b2de9e6546b1a6a795eb26d5c26fe5bb7b93a7fa69ba659ba61",
+    "image_id": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "database_acceptance_target": "isolated_container_only",
+    "dotnet_test_exit_code": 0,
+    "cli_publish_exit_code": 0,
+    "cli_sha256": "0d63a6fc6fd1cb7e442fe5e3d2faa255a217055e075a26f4f04e6f97042ac017",
+    "synthetic_import_commit_tested": true,
+    "complete_import_tested": false,
+    "ledger_ddl_sha256": "a30775e749b1cd1e40d8103b9abd576f5d1ea07f447065dd607575000317b778",
+    "expertise_ledger_ddl_sha256": "461f8958d796b3bdfcefccae2a1612ff342c134d66ba0a5b34b835c153935d44",
+    "material_ledger_ddl_sha256": "a1b6eb98bb3af70f372223a9633462bdaf93143920b6bf823ab58014b189294b",
+    "container_removed_verified": true
+  },
+  "source_hashes": {
+    "src/ulist-cli/src/IPWeb.Ulist.Domain/Rules/CollegeManagerCanNotBeEmpty.cs": "76d501e772b430c2981322adfdbc7447d33228a7f7eceed18d7e7f7efe8996e8",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/ImportCandidateQuality.cs": "d6daa171cbd426bee6007defd53025d9166a9427994de22d20f01dd7e8e1c9b5",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/CollegeManagerQualityTests.cs": "c186f1d499e02725ab8b93809df99bf5e5738b58f03c65d9d7768cffc5991985",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/RuleBoundaryTests.cs": "7dc4bd205be4715e92087b11b52bc8c10a8dbb2bc88b5e354450ec9b7be4a0a7",
+    "src/ulist-cli/tests/IPWeb.Ulist.LegacyOracle/LegacyQuality.Adapter.cs": "b34b6caccc611b305e09d66cd84bbcc32c70e907e150e786d5a91b14fca78c16",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/CollegeManagerDatabaseTests.cs": "40d4668acb0379bd6ebbbc3300415f8675a5cb6f7c2dcf83582410cf2b2b5fa7"
+  },
+  "private_artifact_hashes": {
+    "/tmp/ulist-i32-red.log": "e87fe2bc3f96c318ae1505bae0ac271c4855ebca63b1e28e7416336e4fbcddc2",
+    "/tmp/ulist-i32-red-corrected.log": "52f469a9af358701c0a94c71491017599cb123e543b9346a4e8fb7ba176d3807",
+    "/tmp/ulist-i32-focused.log": "79382b7a3f4ea2b92f67518a99357654d1e55b8418810b2947b5413d45307e55",
+    "/tmp/ulist-i32-verify.log": "b8cf5a2375fdd754a3c4bf74314075af21266637957d34fa0125f56f4af413a9",
+    "/tmp/ulist-i32-container.log": "a0aa9080fc6f3ef49a4df45ee17a03b5340a5afb8f7bce4143f937369e590694",
+    "/tmp/ulist-i32-container.json": "1d9c229ed18a4b0c260753822bf68633215d08ebc9ace013d5aac2cc4bddd387",
+    "/tmp/ulist-i32-container-trx/container.trx": "1c13c6aa434732b788b64d9e7dc3698b8d66d275fef86e6f9104b69daafc1dac"
+  },
+  "limitations": [
+    "Full 13-source / 149-school four-command acceptance was not rerun.",
+    "Real website sweep was not executed.",
+    "Eligibility uses accepted departments/programs; rejected or missing programs are diagnosed separately.",
+    "Existing committed receipts keep their archived results.",
+    "QA-01 source eligibility and B07/B09 visual acceptance remain open."
+  ]
+}

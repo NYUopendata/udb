@@ -1,0 +1,166 @@
+{
+  "boundary": "I23 real creat-book CLI dependency failures",
+  "status": "PartialOverallAcceptance",
+  "base_commit": "842155ea88b95df44dfabaa3fff3781850de3d8c",
+  "product_code_changed": false,
+  "production_database_accessed": false,
+  "general_xunit": {
+    "rerun_this_boundary": false,
+    "previous_boundary": "I21",
+    "passed": 344
+  },
+  "python_tests": {
+    "rerun_this_boundary": false,
+    "previous_boundary": "I19",
+    "passed": 27
+  },
+  "container_xunit": {
+    "passed": 77,
+    "failed": 0,
+    "skipped": 0,
+    "new_cases": 6
+  },
+  "integration_project_build": {
+    "passed": true,
+    "warnings": 0,
+    "errors": 0
+  },
+  "case_audit": {
+    "total": 64,
+    "counts": {
+      "已證": 58,
+      "部分": 5,
+      "未證": 1
+    },
+    "newly_proved": [
+      "B06"
+    ],
+    "not_fully_proved": [
+      "B02",
+      "B03",
+      "B04",
+      "B07",
+      "B08",
+      "B09"
+    ]
+  },
+  "container_report": {
+    "status": "Passed",
+    "schema_round_trip": true,
+    "internal_column_id_gaps_excluded": true,
+    "target_tables": 19,
+    "reference_tables": 7,
+    "columns": 415,
+    "metadata_sha256": "7aa9de5ef6868765cbea18a3246b67916cedaed5739b281add081edacc605f8d",
+    "ddl_sha256": "19d0d087ec775b2de9e6546b1a6a795eb26d5c26fe5bb7b93a7fa69ba659ba61",
+    "image_id": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "database_acceptance_target": "isolated_container_only",
+    "dotnet_test_exit_code": 0,
+    "cli_publish_exit_code": 0,
+    "cli_sha256": "febc66c01c6669dfbda29a5b2919e6a461308b07988e7751a9ac03b7fb1656c3",
+    "synthetic_import_commit_tested": true,
+    "complete_import_tested": false,
+    "ledger_ddl_sha256": "a30775e749b1cd1e40d8103b9abd576f5d1ea07f447065dd607575000317b778",
+    "expertise_ledger_ddl_sha256": "461f8958d796b3bdfcefccae2a1612ff342c134d66ba0a5b34b835c153935d44",
+    "material_ledger_ddl_sha256": "a1b6eb98bb3af70f372223a9633462bdaf93143920b6bf823ab58014b189294b",
+    "container_removed_verified": true
+  },
+  "book_dependency_failures": {
+    "missing_selection_dictionaries": {
+      "cases": [
+        "UNIVERSITY_TYPE",
+        "BUILD_TYPE"
+      ],
+      "exit": 3,
+      "status": "EmptyScope",
+      "source_schools": 1,
+      "basis": "original INNER JOIN selection semantics"
+    },
+    "missing_table": {
+      "table": "SYS_B_UNIVERSITY_AREA",
+      "exit": 4,
+      "status": "BookDatabaseFailed",
+      "sql_error": 208
+    },
+    "missing_column": {
+      "column": "ORAGAN_RELATION.SEQ",
+      "exit": 4,
+      "status": "BookDatabaseFailed",
+      "sql_error": 207
+    },
+    "missing_license": {
+      "exit": 3,
+      "status": "BookLicenseMissing"
+    },
+    "missing_font": {
+      "exit": 3,
+      "status": "BookFontUnavailable"
+    },
+    "committed_in_all_cases": false,
+    "all_dbo_rows_and_sequence_unchanged": true,
+    "docx_output_or_temporary_directories_created": false,
+    "schema_renames_restored_before_comparing_all_rows": true,
+    "fixed_legacy_view_required": false
+  },
+  "test_font": {
+    "family": "DejaVu Sans",
+    "file": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "sha256": "690243adfefe0ce154b547db6205794bd30ac4277275179517a90994f4980648",
+    "purpose": "explicit test layout permits SQL dependency failure paths to run; all cases stop before Render",
+    "product_default_font_changed": false,
+    "free_test_key_used": true,
+    "documents_split_to_avoid_license_limits": false
+  },
+  "iterations": [
+    "First fresh-container run: all 77 passed and container removal verified."
+  ],
+  "limitations": [
+    "6 book case outlines involving real DOCX or rendering remain not fully proved.",
+    "Does not prove valid production PMingLiU, full-document license or any visual output.",
+    "No Python/general test rerun or full real-source replay in I23.",
+    "Missing dictionary case covers the two necessary selection dictionaries; original behavior of other dictionaries is not replaced with a new global preflight rule."
+  ],
+  "source_hashes": {
+    "core/design/ulist-cli-migration/acceptance-plan.md": "8d84d7fe2c2ee678aab16c755d05e147b4f3d6bac4b77ef55e6e54db416a5899",
+    "core/design/ulist-cli-migration/book.md": "4469d00fa4d5e7477b3ebe0e57140bcf41e53465ba19a8c7ab87effb08721e81",
+    "core/design/ulist-cli-migration/handoff.md": "a1597b53a3db760e6a10685c457dd1f4d8c56f8c497c84aa85aa10d996babb38",
+    "core/design/ulist-cli-migration/implementation-progress.md": "b0b5fec5b9b77f3f02dd78fa78d86ef0b2566496b49d16d32cc93ffbe5a7ed76",
+    "core/design/ulist-cli-migration/index.md": "e1b7d83e97a540e6ea7562b42145e39044c5b84f3cd72c4d44b296288bbbcfb7",
+    "core/design/ulist-cli-migration/qa-case-evidence.md": "d236a9418c9f59b741bb308443d3b22ee56a1ab60e8db60b912bef78f756a129",
+    "core/design/ulist-cli-migration/worklog.md": "70a68100d333b1ee9af6da18078d9c5ebdc985f3ed109dc2bca9288a91221954",
+    "docker/ulist-import-mssql/README.md": "f6ee41238e655f60090628e17867ba0d55e23e806398ddfeb9d5c187561d2b4d",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ImportCliProcessDatabaseTests.cs": "dae0bbde918e3c0e4e1fc23ba1a269457f09181003cb67b1747def2ea4ebea37",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/BookCliDependencyDatabaseTests.cs": "429995568e73043b7468262e755b2590a686e14d7a65e1c40f6ab3c6071cd991"
+  },
+  "private_artifact_hashes": {
+    "/tmp/ulist-acceptance-i2/container-qa-i23-first.json": "40168d1837661b219bc2f73beee0a50b903f34a8c7dbb393068255582031811e",
+    "/tmp/ulist-acceptance-i2/container-qa-i23-first-trx/container.trx": "5360bcb661085ba1a9ca9823f36aa698036d52d46993608a9fbd867abafa49cc",
+    "/tmp/ulist-i23-container-first.log": "f01a9899b1e05d123910c0f3ea5d03b23a0ce41baeb5fde1cf534ff0ba26f2eb",
+    "/tmp/ulist-i23-integration-build.log": "6795a8c6edf4c943faa8ba2c2acc1926f9f80759126f29fa02a45d108388dec2",
+    "/tmp/ulist-i23-doc-validation.log": "9211ead0a634331e4f1bc4048c8cd0415c2944a22898296dcaba29b94e30b815"
+  },
+  "document_validation": {
+    "case_count": 64,
+    "reference_links_checked": 40,
+    "planning_validation": {
+      "scope": "planning_documents_only",
+      "status": "pass",
+      "checks": [
+        "JSON parsing",
+        "local Markdown link destinations",
+        "single-row standard workbook design and column projection",
+        "explicit first/second/third section and legacy mapping",
+        "OpenInfo format header coverage against canonical workbook",
+        "19 DataTable factories have EDMX counterparts (not live schema validation)",
+        "four command contracts and unique acceptance case IDs",
+        "source, SQL, legacy, knowledge and downloaded OpenInfo input hashes"
+      ],
+      "acceptance_cases_planned": 64,
+      "input_hashes_verified": 96,
+      "errors": [],
+      "format_columns_mapped": 180,
+      "product_implementation_tested": false,
+      "docker_acceptance_executed": false
+    }
+  }
+}

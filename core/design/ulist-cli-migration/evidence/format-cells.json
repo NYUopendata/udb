@@ -1,0 +1,6665 @@
+{
+  "path": "core/design/ulist-cli-migration/references/openinfo/115學年度大專校院一覽表匯入格式.xls",
+  "sha256": "99494ccf420300b457db81f4dd4b3f1a4735b8beb899f80a28360c3530fd7d29",
+  "modified": "2025-10-15T11:30:41.418438",
+  "sheets": [
+    {
+      "name": "大專校院一覽表目錄",
+      "rows": [
+        {
+          "row": 1,
+          "cells": [
+            {
+              "column": 1,
+              "value": "114學年度大專校院一覽表匯入格式目錄"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "cells": [
+            {
+              "column": 1,
+              "value": "製表日期：114.09.24"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "cells": [
+            {
+              "column": 1,
+              "value": "編號"
+            },
+            {
+              "column": 2,
+              "value": "大專校院一覽表表冊名稱"
+            },
+            {
+              "column": 3,
+              "value": "校庫表冊"
+            },
+            {
+              "column": 4,
+              "value": "技專表冊"
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "cells": [
+            {
+              "column": 1,
+              "value": "【對內招生】及【停招系所】不呈現(110.11.18補充)"
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "cells": [
+            {
+              "column": 1,
+              "value": "★"
+            },
+            {
+              "column": 2,
+              "value": "本期收集學校明細"
+            }
+          ]
+        },
+        {
+          "row": 6,
+          "cells": [
+            {
+              "column": 1,
+              "value": "★"
+            },
+            {
+              "column": 2,
+              "value": "主要業務邏輯"
+            }
+          ]
+        },
+        {
+          "row": 7,
+          "cells": [
+            {
+              "column": 1,
+              "value": 1.0
+            },
+            {
+              "column": 2,
+              "value": "學校基本資料(1)"
+            },
+            {
+              "column": 3,
+              "value": "基本資料1.學校基本資料表"
+            },
+            {
+              "column": 4,
+              "value": "表13-1.學校基本資料表"
+            }
+          ]
+        },
+        {
+          "row": 8,
+          "cells": [
+            {
+              "column": 1,
+              "value": 2.0
+            },
+            {
+              "column": 2,
+              "value": "學校基本資料(2)"
+            },
+            {
+              "column": 3,
+              "value": "基本資料1.學校基本資料表"
+            },
+            {
+              "column": 4,
+              "value": "表13-2.學校改名改制資料表"
+            }
+          ]
+        },
+        {
+          "row": 9,
+          "cells": [
+            {
+              "column": 1,
+              "value": 3.0
+            },
+            {
+              "column": 2,
+              "value": "學校校區資料"
+            },
+            {
+              "column": 3,
+              "value": "基本資料2.學校「校區」基本資料表"
+            },
+            {
+              "column": 4,
+              "value": "表13-3.學校「校區」資料表"
+            }
+          ]
+        },
+        {
+          "row": 10,
+          "cells": [
+            {
+              "column": 1,
+              "value": 4.0
+            },
+            {
+              "column": 2,
+              "value": "學系所資料"
+            },
+            {
+              "column": 3,
+              "value": "職6.學校「系、所、學位學程、特殊專班、境外專班行政單位及各類中心」聯絡資料表"
+            },
+            {
+              "column": 4,
+              "value": "表13-6.學校系所資料"
+            }
+          ]
+        },
+        {
+          "row": 11,
+          "cells": [
+            {
+              "column": 1,
+              "value": 5.0
+            },
+            {
+              "column": 2,
+              "value": "學制資料"
+            },
+            {
+              "column": 3,
+              "value": "基本資料6.學校系、所、學位學程、特殊專班、境外專班等基本資料表\n校15.畢業學分結構"
+            },
+            {
+              "column": 4,
+              "value": "表13-8.學校學制資料表"
+            }
+          ]
+        },
+        {
+          "row": 12,
+          "cells": [
+            {
+              "column": 1,
+              "value": 6.0
+            },
+            {
+              "column": 2,
+              "value": "校長、一級行政主管、一級學術主管及各類中心主管明細資料表"
+            },
+            {
+              "column": 3,
+              "value": "職2.校長、一級行政主管及學術主管明細資料表"
+            },
+            {
+              "column": 4,
+              "value": "表13-9校長、一級行政主管、學術主管及各類中心主管明細資料表"
+            }
+          ]
+        },
+        {
+          "row": 13,
+          "cells": [
+            {
+              "column": 1,
+              "value": 7.0
+            },
+            {
+              "column": 2,
+              "value": "學院主管明細資料表"
+            },
+            {
+              "column": 3,
+              "value": "職2.校長、一級行政主管及學術主管明細資料表"
+            },
+            {
+              "column": 4,
+              "value": "表13-9校長、一級行政主管、學術主管及各類中心主管明細資料表"
+            }
+          ]
+        },
+        {
+          "row": 14,
+          "cells": [
+            {
+              "column": 1,
+              "value": 8.0
+            },
+            {
+              "column": 2,
+              "value": "系所主管明細資料表"
+            },
+            {
+              "column": 3,
+              "value": "職2.校長、一級行政主管及學術主管明細資料表"
+            },
+            {
+              "column": 4,
+              "value": "表13-9校長、一級行政主管、學術主管及各類中心主管明細資料表"
+            }
+          ]
+        },
+        {
+          "row": 15,
+          "cells": [
+            {
+              "column": 1,
+              "value": 9.0
+            },
+            {
+              "column": 2,
+              "value": "一級行政單位、一級學術單位及各類中心聘任教師"
+            },
+            {
+              "column": 3,
+              "value": "教1.專兼任教師明細表"
+            },
+            {
+              "column": 4,
+              "value": "表1-1教師基本資料表"
+            }
+          ]
+        },
+        {
+          "row": 16,
+          "cells": [
+            {
+              "column": 1,
+              "value": 10.0
+            },
+            {
+              "column": 2,
+              "value": "學院聘任教師"
+            },
+            {
+              "column": 3,
+              "value": "教1.專兼任教師明細表"
+            },
+            {
+              "column": 4,
+              "value": "表1-1教師基本資料表"
+            }
+          ]
+        },
+        {
+          "row": 17,
+          "cells": [
+            {
+              "column": 1,
+              "value": 11.0
+            },
+            {
+              "column": 2,
+              "value": "學系所聘任教師"
+            },
+            {
+              "column": 3,
+              "value": "教1.專兼任教師明細表"
+            },
+            {
+              "column": 4,
+              "value": "表1-1教師基本資料表"
+            }
+          ]
+        },
+        {
+          "row": 18,
+          "cells": [
+            {
+              "column": 1,
+              "value": 12.0
+            },
+            {
+              "column": 2,
+              "value": "一級行政單位、一級學術單位及各類中心基本資料表"
+            },
+            {
+              "column": 3,
+              "value": "基本資料7.行政單位及各類中心基本資料表\n職6.學校「系、所、學位學程、特殊專班、境外專班行政單位及各類中心」聯絡資料表"
+            },
+            {
+              "column": 4,
+              "value": "表13-4.學校行政單位及各類中心基本資料表"
+            }
+          ]
+        },
+        {
+          "row": 19,
+          "cells": [
+            {
+              "column": 1,
+              "value": "附錄一"
+            },
+            {
+              "column": 2,
+              "value": "縣市別"
+            }
+          ]
+        },
+        {
+          "row": 20,
+          "cells": [
+            {
+              "column": 1,
+              "value": "附錄二"
+            },
+            {
+              "column": 2,
+              "value": "聘書職級表"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "本期收集學校明細",
+      "rows": [
+        {
+          "row": 1,
+          "cells": [
+            {
+              "column": 1,
+              "value": "本期收集學校明細"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "cells": [
+            {
+              "column": 1,
+              "value": "序號"
+            },
+            {
+              "column": 2,
+              "value": "設立別"
+            },
+            {
+              "column": 3,
+              "value": "學校類別"
+            },
+            {
+              "column": 4,
+              "value": "學校統計處代碼"
+            },
+            {
+              "column": 5,
+              "value": "學校名稱"
+            }
+          ]
+        }
+      ],
+      "declared_school_rows": 149,
+      "omission": "Roster remains in downloaded source workbook; not duplicated in extracted specification."
+    },
+    {
+      "name": "主要業務邏輯",
+      "rows": [
+        {
+          "row": 1,
+          "cells": [
+            {
+              "column": 1,
+              "value": "一覽表主要業務邏輯"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "cells": [
+            {
+              "column": 1,
+              "value": "序號"
+            },
+            {
+              "column": 2,
+              "value": "內容"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "cells": [
+            {
+              "column": 1,
+              "value": 1.0
+            },
+            {
+              "column": 2,
+              "value": "符合本期學校收集範圍。"
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "cells": [
+            {
+              "column": 1,
+              "value": 2.0
+            },
+            {
+              "column": 2,
+              "value": "每校至少一個校本部(對外之主要校址)。 "
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "cells": [
+            {
+              "column": 1,
+              "value": 3.0
+            },
+            {
+              "column": 2,
+              "value": "每校至少一個學校沿革，並且該欄位值為創校。"
+            }
+          ]
+        },
+        {
+          "row": 6,
+          "cells": [
+            {
+              "column": 1,
+              "value": 4.0
+            },
+            {
+              "column": 2,
+              "value": "每校至少一個學院，若學校本身為xxxx學院，則表5的【校庫學院唯一識別碼】及【學院名稱】欄位填「無」。 "
+            }
+          ]
+        },
+        {
+          "row": 7,
+          "cells": [
+            {
+              "column": 1,
+              "value": 5.0
+            },
+            {
+              "column": 2,
+              "value": "每校需具備至少一筆無停招的學系資訊，不可「所有學系」皆為「停招」。"
+            }
+          ]
+        },
+        {
+          "row": 8,
+          "cells": [
+            {
+              "column": 1,
+              "value": 6.0
+            },
+            {
+              "column": 2,
+              "value": "每校提供之學系需具備至少一筆學制資料。"
+            }
+          ]
+        },
+        {
+          "row": 9,
+          "cells": [
+            {
+              "column": 1,
+              "value": 7.0
+            },
+            {
+              "column": 2,
+              "value": "每校需含12位一級行政主管(校長、副校長、主任秘書、教務長、學務長、總務長、研發長、館長、處長、院長、所長、主任)，若少於12位，則不可少於去年填報之資料。"
+            }
+          ]
+        },
+        {
+          "row": 10,
+          "cells": [
+            {
+              "column": 1,
+              "value": 8.0
+            },
+            {
+              "column": 2,
+              "value": "每學院需有一名主管，若為不分院仍建議填報。"
+            }
+          ]
+        },
+        {
+          "row": 11,
+          "cells": [
+            {
+              "column": 1,
+              "value": 9.0
+            },
+            {
+              "column": 2,
+              "value": "每學系需有一名主管，若為不分系仍建議填報。"
+            }
+          ]
+        },
+        {
+          "row": 12,
+          "cells": [
+            {
+              "column": 1,
+              "value": 10.0
+            },
+            {
+              "column": 2,
+              "value": "每校至少一名師資。"
+            }
+          ]
+        },
+        {
+          "row": 13,
+          "cells": [
+            {
+              "column": 1,
+              "value": 11.0
+            },
+            {
+              "column": 2,
+              "value": "學術專長比對，與前一期比較，取出不同者，提供行政進行檢核，無法匯入教師資料視同新資料，一律檢核。"
+            }
+          ]
+        },
+        {
+          "row": 14,
+          "cells": [
+            {
+              "column": 1,
+              "value": 12.0
+            },
+            {
+              "column": 2,
+              "value": "所有欄位拒絕Html編碼。regular expression：(?<!&)(?:\\b(?:[a-z]{2,8}\\d{0,2})|#[0-9a-f]+);"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "表1、基本資料(1)",
+      "rows": [
+        {
+          "row": 1,
+          "cells": [
+            {
+              "column": 1,
+              "value": "表1、學校基本資料(1)"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學校\n唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "學校代碼\n(統計處代碼)"
+            },
+            {
+              "column": 3,
+              "value": "學校中文名稱"
+            },
+            {
+              "column": 4,
+              "value": "學校英文名稱"
+            },
+            {
+              "column": 5,
+              "value": "設立別"
+            },
+            {
+              "column": 6,
+              "value": "學校類別"
+            },
+            {
+              "column": 7,
+              "value": "學校網址"
+            },
+            {
+              "column": 8,
+              "value": "學校簡史"
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "cells": [
+            {
+              "column": 1,
+              "value": "欄位名稱"
+            },
+            {
+              "column": 2,
+              "value": "資料型態"
+            },
+            {
+              "column": 3,
+              "value": "Null"
+            },
+            {
+              "column": 4,
+              "value": "驗證規則"
+            },
+            {
+              "column": 5,
+              "value": "說明"
+            }
+          ]
+        },
+        {
+          "row": 6,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學校唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "無"
+            },
+            {
+              "column": 5,
+              "value": "校庫學校唯一識別碼。"
+            }
+          ]
+        },
+        {
+          "row": 7,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學校代碼\n(統計處代碼)"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "本期最新代碼\nregular expression：^[0-9][AR][0-9]{2}+$|^[0-9]{4}+$"
+            },
+            {
+              "column": 5,
+              "value": "請參照【教育部統計處】提供之代碼。"
+            }
+          ]
+        },
+        {
+          "row": 8,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學校中文名稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[\\u4E00-\\u9FFF]+$"
+            },
+            {
+              "column": 5,
+              "value": "係指學校經教育部核定之中文名稱。"
+            }
+          ]
+        },
+        {
+          "row": 9,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學校英文名稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^\\w+[\\w\\s&()（）,，’'\\-.;\\/、]*$"
+            },
+            {
+              "column": 5,
+              "value": "係指學校經教育部核定之英文名稱。"
+            }
+          ]
+        },
+        {
+          "row": 10,
+          "cells": [
+            {
+              "column": 1,
+              "value": "設立別"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(公立|私立)$"
+            },
+            {
+              "column": 5,
+              "value": "係指「公立；私立」。"
+            }
+          ]
+        },
+        {
+          "row": 11,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學校類別"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(一般大學|技專校院|宗教研修學院|空中大學)$"
+            },
+            {
+              "column": 5,
+              "value": "係指「一般大學；技專校院；宗教研修學院；空中大學」。\n技專無須提供「軍警」校院資料"
+            }
+          ]
+        },
+        {
+          "row": 12,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學校網址"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^https?:\\/\\/(www\\.)?[\\w]+([\\.-]\\w+)+([\\/\\?]\\S*)*$"
+            },
+            {
+              "column": 5,
+              "value": "係指校本部入口網站之網址。 \n請填寫學校完整網址，例如：http://www.yuntech.edu.tw\n【註：請勿將學校網址全部改為英文大寫】[103學年度修改]"
+            }
+          ]
+        },
+        {
+          "row": 13,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學校簡史"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "所有中文欄位的造字規則，統一根據UTF-8字元編碼格式。"
+            },
+            {
+              "column": 5,
+              "value": "係指學校發展歷史或簡介。"
+            }
+          ]
+        },
+        {
+          "row": 14,
+          "cells": [
+            {
+              "column": 1,
+              "value": "備註：\n1.所有欄位拒絕Html編碼。regular expression：&([a-zA-Z]+|#[0-9]+|#x[0-9A-F]+);\n2.配合【大學校院校務資料庫】之「基本資料1.學校基本資料表」及【技專校院校務資料庫】之「表13-1.學校基本資料表」。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "表2、基本資料(2)",
+      "rows": [
+        {
+          "row": 1,
+          "cells": [
+            {
+              "column": 1,
+              "value": "表2、學校基本資料(2)"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學校\n唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "學校代碼\n(統計處代碼)"
+            },
+            {
+              "column": 3,
+              "value": "學校名稱"
+            },
+            {
+              "column": 4,
+              "value": "學校沿革"
+            },
+            {
+              "column": 5,
+              "value": "年月"
+            },
+            {
+              "column": 6,
+              "value": "備註"
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "cells": [
+            {
+              "column": 1,
+              "value": "欄位名稱"
+            },
+            {
+              "column": 2,
+              "value": "資料型態"
+            },
+            {
+              "column": 3,
+              "value": "Null"
+            },
+            {
+              "column": 4,
+              "value": "驗證規則"
+            },
+            {
+              "column": 5,
+              "value": "說明"
+            }
+          ]
+        },
+        {
+          "row": 6,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學校唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "依照學校單位唯一識別碼"
+            },
+            {
+              "column": 5,
+              "value": "校庫學校唯一識別碼。"
+            }
+          ]
+        },
+        {
+          "row": 7,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學校代碼\n(統計處代碼)"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "本期最新代碼\nregular expression：^[0-9][AR][0-9]{2}+$|^[0-9]{4}+$"
+            },
+            {
+              "column": 5,
+              "value": "請參照【教育部統計處】提供之代碼。"
+            }
+          ]
+        },
+        {
+          "row": 8,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學校名稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[\\u4E00-\\u9FFF]+$"
+            },
+            {
+              "column": 5,
+              "value": "係指學校經教育部核定之中文名稱。"
+            }
+          ]
+        },
+        {
+          "row": 9,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學校沿革"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "至少一個沿革，且其狀態為「創校」。\nregular expression：^(創校|改制|更名|合併|重新編碼)$"
+            },
+            {
+              "column": 5,
+              "value": "係指「創校；改制；更名；合併；重新編碼」。"
+            }
+          ]
+        },
+        {
+          "row": 10,
+          "cells": [
+            {
+              "column": 1,
+              "value": "年月"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^([12]\\d{3}[-\\/](0[1-9]|1[0-2])([-\\/](0[1-9]|[12]\\d|3[01]))?)$"
+            },
+            {
+              "column": 5,
+              "value": "係指年/月。(格式：西元YYYY/MM 或 YYYY/MM/DD )\n【註：請務必填寫月份資料】"
+            }
+          ]
+        },
+        {
+          "row": 11,
+          "cells": [
+            {
+              "column": 1,
+              "value": "備註：\n1.所有欄位拒絕Html編碼。regular expression：&([a-zA-Z]+|#[0-9]+|#x[0-9A-F]+);\n2.配合【大學校院校務資料庫】之「基本資料1.學校基本資料表」及【技專校院校務資料庫】之「表13-2.學校改名改制資料表」。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "表3、校區資料",
+      "rows": [
+        {
+          "row": 1,
+          "cells": [
+            {
+              "column": 1,
+              "value": "表3、學校校區資料"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學校\n唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "學校名稱"
+            },
+            {
+              "column": 3,
+              "value": "校庫校區\n唯一識別碼"
+            },
+            {
+              "column": 4,
+              "value": "校區分類"
+            },
+            {
+              "column": 5,
+              "value": "校區名稱"
+            },
+            {
+              "column": 6,
+              "value": "縣市別"
+            },
+            {
+              "column": 7,
+              "value": "郵遞\n區號"
+            },
+            {
+              "column": 8,
+              "value": "鄉、鎮、市、區"
+            },
+            {
+              "column": 9,
+              "value": "地址"
+            },
+            {
+              "column": 10,
+              "value": "電話區碼"
+            },
+            {
+              "column": 11,
+              "value": "電話號碼"
+            },
+            {
+              "column": 12,
+              "value": "電話分機"
+            },
+            {
+              "column": 13,
+              "value": "傳真區碼"
+            },
+            {
+              "column": 14,
+              "value": "傳真號碼"
+            },
+            {
+              "column": 15,
+              "value": "傳真分機"
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "cells": [
+            {
+              "column": 1,
+              "value": "★【技專】「表13-3.學校「校區」資料表」之「校區分類」欄位請剔除「2.【校外教學】」選項。"
+            }
+          ]
+        },
+        {
+          "row": 7,
+          "cells": [
+            {
+              "column": 1,
+              "value": "欄位名稱"
+            },
+            {
+              "column": 2,
+              "value": "資料型態"
+            },
+            {
+              "column": 3,
+              "value": "Null"
+            },
+            {
+              "column": 4,
+              "value": "驗證規則"
+            },
+            {
+              "column": 5,
+              "value": "說明"
+            }
+          ]
+        },
+        {
+          "row": 8,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學校唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "依照學校單位唯一識別碼"
+            },
+            {
+              "column": 5,
+              "value": "校庫學校唯一識別碼。"
+            }
+          ]
+        },
+        {
+          "row": 9,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學校名稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "拒絕Html編碼"
+            },
+            {
+              "column": 5,
+              "value": "係指學校經教育部核定之中文名稱。"
+            }
+          ]
+        },
+        {
+          "row": 10,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫校區唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "無"
+            },
+            {
+              "column": 5,
+              "value": "校庫校區唯一識別碼。"
+            }
+          ]
+        },
+        {
+          "row": 11,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校區分類"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(校本部|分部\\/分校)$"
+            },
+            {
+              "column": 5,
+              "value": "●   【分部/分校】：係指學校依「專科以上學校及其分校分部專科部高職部設立變更停辦辦法」申請設立，並報部通過之分部/分校。\n● 【校本部】；【分部/分校】(P.S.校本部為唯一。)"
+            }
+          ]
+        },
+        {
+          "row": 12,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校區名稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "拒絕Html編碼"
+            },
+            {
+              "column": 5,
+              "value": "係指學校經教育部核定之校區名稱。\n【註:若學校只有單一校區，則校區名稱請填寫「校本部」】"
+            }
+          ]
+        },
+        {
+          "row": 13,
+          "cells": [
+            {
+              "column": 1,
+              "value": "縣市別"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(臺北市|基隆市|新北市|桃園市|新竹縣|新竹市|苗栗縣|臺中市|彰化縣|南投縣|雲林縣|嘉義縣|嘉義市|臺南市|高雄市|屏東縣|宜蘭縣|花蓮縣|臺東縣|連江縣|金門縣|澎湖縣)$"
+            },
+            {
+              "column": 5,
+              "value": "係指依各校區填報所屬縣市別。"
+            }
+          ]
+        },
+        {
+          "row": 14,
+          "cells": [
+            {
+              "column": 1,
+              "value": "郵遞區號"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "依據中華郵政提供資料"
+            },
+            {
+              "column": 5,
+              "value": "係指依據學校校區地名、路街名填報【中華郵政3+2碼郵遞區號】。\n【範例說明：雲林縣斗六市大學路三段123號，郵遞區號則為640301】"
+            }
+          ]
+        },
+        {
+          "row": 15,
+          "cells": [
+            {
+              "column": 1,
+              "value": "鄉、鎮、市、區"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "依據中華郵政提供資料"
+            },
+            {
+              "column": 5,
+              "value": "係指依據【中華郵政3碼郵遞區號】填報。\n【範例說明：640 為斗六市】\n【註：皆為中文字】"
+            }
+          ]
+        },
+        {
+          "row": 16,
+          "cells": [
+            {
+              "column": 1,
+              "value": "地址"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：([縣市區鎮里鄉村道路街段巷弄樓Ff室號]+)"
+            },
+            {
+              "column": 5,
+              "value": "係指依據學校校區地名、路街名，填報完整詳細地址。\n【範例說明：雲林縣斗六市大學路三段123號】"
+            }
+          ]
+        },
+        {
+          "row": 17,
+          "cells": [
+            {
+              "column": 1,
+              "value": "電話區碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^((02[235-8]|04[23])\\d{7}|(03[2-689]|04[78]|05[2-7]|06[235-79]|(049|07)[2-9]|08[478])\\d{6}|(082[2-57-9]|(037|089)[2-9])\\d{5}|(0826[6]|0836[2-9])\\d{4})$"
+            },
+            {
+              "column": 5,
+              "value": "係指各縣市所屬電話區碼，如02、037、04。\n【註：請依交通部提供之「電信網路編碼計畫說明書」核對區碼為正確格式，且電話區碼僅能填寫校本部、分部/分校或校外教學之縣市別區碼，惟校本部電話區碼只能填校本部地址所屬之縣市別區碼】　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+            }
+          ]
+        },
+        {
+          "row": 18,
+          "cells": [
+            {
+              "column": 1,
+              "value": "電話號碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 5,
+              "value": "係指校區電話號碼，如格式一：7736-5678(4碼-4碼)；\n格式二：273-4567(3碼-4碼)；格式三：373-124(3碼-3碼)。\n【註：請依交通部提供之「電信網路編碼計畫說明書」核對號碼為正確格式】"
+            }
+          ]
+        },
+        {
+          "row": 19,
+          "cells": [
+            {
+              "column": 1,
+              "value": "電話分機"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[0-9]+$"
+            },
+            {
+              "column": 5,
+              "value": "係指校區電話分機號碼。"
+            }
+          ]
+        },
+        {
+          "row": 20,
+          "cells": [
+            {
+              "column": 1,
+              "value": "傳真區碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^((02[235-8]|04[23])\\d{7}|(03[2-689]|04[78]|05[2-7]|06[235-79]|(049|07)[2-9]|08[478])\\d{6}|(082[2-57-9]|(037|089)[2-9])\\d{5}|(0826[6]|0836[2-9])\\d{4})$|^無$"
+            },
+            {
+              "column": 5,
+              "value": "係指各縣市所屬電話區碼，如02、037、04。\n【填列原則：若學校首頁無傳真號碼，請填寫「無」】\n【註：請依交通部提供之「電信網路編碼計畫說明書」核對區碼為正確格式，且傳真區碼僅能填寫校本部、分部/分校或校外教學之縣市別區碼，惟校本部電話區碼只能填校本部地址所屬之縣市別區碼】"
+            }
+          ]
+        },
+        {
+          "row": 21,
+          "cells": [
+            {
+              "column": 1,
+              "value": "傳真號碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 5,
+              "value": "係指校區傳真號碼，如格式一：7736-5678(4碼-4碼)；\n格式二：273-4567(3碼-4碼) ；格式三：373-124(3碼-3碼)。\n【填列原則：若學校首頁無傳真號碼，請填寫「無」；若有分機，填寫格式為7736-5678「轉」1234。(請勿用#或其他符號呈現)】\n【註：請依交通部提供之「電信網路編碼計畫說明書」核對號碼為正確格式】"
+            }
+          ]
+        },
+        {
+          "row": 22,
+          "cells": [
+            {
+              "column": 1,
+              "value": "傳真分機"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[0-9]+$"
+            },
+            {
+              "column": 5,
+              "value": "係指傳真分機號碼。"
+            }
+          ]
+        },
+        {
+          "row": 23,
+          "cells": [
+            {
+              "column": 1,
+              "value": "備註：\n1.所有欄位拒絕Html編碼。regular expression：&([a-zA-Z]+|#[0-9]+|#x[0-9A-F]+);\n2.配合【大學校院校務資料庫】之「基本資料2.學校「校區」基本資料表」及【技專校院校務資料庫】之「表13-3.學校「校區」資料表」。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "表4、學系資料",
+      "rows": [
+        {
+          "row": 1,
+          "cells": [
+            {
+              "column": 1,
+              "value": "表4、學系所資料\n(為避免資料遺漏，資料全收，但僅呈現「一般系所」及「學位學程」)"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學校唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "學校名稱"
+            },
+            {
+              "column": 3,
+              "value": "校庫學院\n唯一識別碼"
+            },
+            {
+              "column": 4,
+              "value": "學院名稱"
+            },
+            {
+              "column": 5,
+              "value": "校庫學系唯一識別碼"
+            },
+            {
+              "column": 6,
+              "value": "學系代碼\n(統計處代碼)"
+            },
+            {
+              "column": 7,
+              "value": "單位名稱"
+            },
+            {
+              "column": 8,
+              "value": "電子郵件"
+            },
+            {
+              "column": 9,
+              "value": "電話區碼"
+            },
+            {
+              "column": 10,
+              "value": "電話號碼"
+            },
+            {
+              "column": 11,
+              "value": "電話分機"
+            },
+            {
+              "column": 12,
+              "value": "傳真區碼"
+            },
+            {
+              "column": 13,
+              "value": "傳真號碼"
+            },
+            {
+              "column": 14,
+              "value": "傳真分機"
+            },
+            {
+              "column": 15,
+              "value": "學系所網址"
+            },
+            {
+              "column": 16,
+              "value": "系統補充"
+            },
+            {
+              "column": 17,
+              "value": "單位類別"
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "cells": [
+            {
+              "column": 1,
+              "value": "★【技專】表13-6與表13-8，相互對應，提醒學校是否有遺漏資料。"
+            }
+          ]
+        },
+        {
+          "row": 6,
+          "cells": [
+            {
+              "column": 1,
+              "value": "★【技專】表13-6之學院名稱請由表13-5帶入，避免學校漏填學院資料。"
+            }
+          ]
+        },
+        {
+          "row": 7,
+          "cells": [
+            {
+              "column": 1,
+              "value": "★【技專】「表13-6.學校系所資料」之「系所類別」欄位請剔除「春秋二、科系所-分組、特殊專班」選項。"
+            }
+          ]
+        },
+        {
+          "row": 8,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學系代碼請提供統計處(中華民國學科標準分類第5次修正 (106年9月))版本-8碼之學系代碼。"
+            }
+          ]
+        },
+        {
+          "row": 9,
+          "cells": [
+            {
+              "column": 1,
+              "value": "★【高教】系統補充(111學年度起提供)：不分系、對內招生等類別。"
+            }
+          ]
+        },
+        {
+          "row": 10,
+          "cells": [
+            {
+              "column": 1,
+              "value": "★【高教】單位類別(111學年度起提供)：一般系所、特殊專班、院設班別/學位學程、境外專班、營區專班等類別。"
+            }
+          ]
+        },
+        {
+          "row": 12,
+          "cells": [
+            {
+              "column": 1,
+              "value": "欄位名稱"
+            },
+            {
+              "column": 2,
+              "value": "資料型態"
+            },
+            {
+              "column": 3,
+              "value": "Null"
+            },
+            {
+              "column": 4,
+              "value": "驗證規則"
+            },
+            {
+              "column": 6,
+              "value": "說明"
+            }
+          ]
+        },
+        {
+          "row": 13,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學校唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "依照學校單位唯一識別碼"
+            },
+            {
+              "column": 6,
+              "value": "校庫學校唯一識別碼。"
+            }
+          ]
+        },
+        {
+          "row": 14,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學校名稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[\\u4E00-\\u9FFF]+$"
+            },
+            {
+              "column": 6,
+              "value": "係指學校經教育部核定之中文名稱。　"
+            }
+          ]
+        },
+        {
+          "row": 15,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學院唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "無"
+            },
+            {
+              "column": 6,
+              "value": "校庫學院唯一識別碼。"
+            }
+          ]
+        },
+        {
+          "row": 16,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學院名稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[\\u4E00-\\u9FFF]+$"
+            },
+            {
+              "column": 6,
+              "value": "係指學校填報之學院名稱。　"
+            }
+          ]
+        },
+        {
+          "row": 17,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學系唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "無"
+            },
+            {
+              "column": 6,
+              "value": "校庫學系唯一識別碼。"
+            }
+          ]
+        },
+        {
+          "row": 18,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學系代碼\n(統計處代碼)"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[0-9]{8}+$"
+            },
+            {
+              "column": 6,
+              "value": "請參照【教育部統計處】提供之代碼。"
+            }
+          ]
+        },
+        {
+          "row": 19,
+          "cells": [
+            {
+              "column": 1,
+              "value": "單位名稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[\\u4E00-\\u9FFF]+$"
+            },
+            {
+              "column": 6,
+              "value": "係指學校填報之「學系」、「學位學程」名稱。　\n需與表13之【單位名稱】欄位一致。"
+            }
+          ]
+        },
+        {
+          "row": 20,
+          "cells": [
+            {
+              "column": 1,
+              "value": "電子郵件"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[a-zA-Z0-9\"]+[\\w\\$\\*\\+\\-\\?\\/\\^\\|!#%&'=`{}~ \"]*(\\.[\\w\\$\\*\\+\\-\\?\\/\\^\\|!#%&'=`{}~ \"]+)*@[a-zA-Z0-9]+[a-zA-Z0-9-]*(\\.[a-zA-Z0-9]+)*$"
+            },
+            {
+              "column": 6,
+              "value": "係指學校填報之電子郵件。　"
+            }
+          ]
+        },
+        {
+          "row": 21,
+          "cells": [
+            {
+              "column": 1,
+              "value": "電話區碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^((02[235-8]|04[23])\\d{7}|(03[2-689]|04[78]|05[2-7]|06[235-79]|(049|07)[2-9]|08[478])\\d{6}|(082[2-57-9]|(037|089)[2-9])\\d{5}|(0826[6]|0836[2-9])\\d{4})$"
+            },
+            {
+              "column": 6,
+              "value": "係指各縣市所屬電話區碼，如02、037、04。\n【註：請依交通部提供之「電信網路編碼計畫說明書」核對區碼為正確格式，且電話區碼僅能填寫校本部、分部/分校或校外教學之縣市別區碼，惟校本部電話區碼只能填校本部地址所屬之縣市別區碼】　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
+            }
+          ]
+        },
+        {
+          "row": 22,
+          "cells": [
+            {
+              "column": 1,
+              "value": "電話號碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 6,
+              "value": "係指校區電話號碼，如格式一：7736-5678(4碼-4碼)；\n格式二：273-4567(3碼-4碼)；格式三：373-124(3碼-3碼)。\n【註：請依交通部提供之「電信網路編碼計畫說明書」核對號碼為正確格式】"
+            }
+          ]
+        },
+        {
+          "row": 23,
+          "cells": [
+            {
+              "column": 1,
+              "value": "電話分機"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[0-9]+$"
+            },
+            {
+              "column": 6,
+              "value": "係指校區電話分機號碼。"
+            }
+          ]
+        },
+        {
+          "row": 24,
+          "cells": [
+            {
+              "column": 1,
+              "value": "傳真區碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^((02[235-8]|04[23])\\d{7}|(03[2-689]|04[78]|05[2-7]|06[235-79]|(049|07)[2-9]|08[478])\\d{6}|(082[2-57-9]|(037|089)[2-9])\\d{5}|(0826[6]|0836[2-9])\\d{4})$|^無$"
+            },
+            {
+              "column": 6,
+              "value": "係指各縣市所屬電話區碼，如02、037、04。\n【填列原則：若學校首頁無傳真號碼，請填寫「無」】\n【註：請依交通部提供之「電信網路編碼計畫說明書」核對區碼為正確格式，且傳真區碼僅能填寫校本部、分部/分校或校外教學之縣市別區碼，惟校本部電話區碼只能填校本部地址所屬之縣市別區碼】"
+            }
+          ]
+        },
+        {
+          "row": 25,
+          "cells": [
+            {
+              "column": 1,
+              "value": "傳真號碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 6,
+              "value": "係指校區傳真號碼，如格式一：7736-5678(4碼-4碼)；\n格式二：273-4567(3碼-4碼) ；格式三：373-124(3碼-3碼)。\n【填列原則：若學校首頁無傳真號碼，請填寫「無」；若有分機，填寫格式為7736-5678「轉」1234。(請勿用#或其他符號呈現)】\n【註：請依交通部提供之「電信網路編碼計畫說明書」核對號碼為正確格式】"
+            }
+          ]
+        },
+        {
+          "row": 26,
+          "cells": [
+            {
+              "column": 1,
+              "value": "傳真分機"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[0-9]+$"
+            },
+            {
+              "column": 6,
+              "value": "係指傳真分機號碼。"
+            }
+          ]
+        },
+        {
+          "row": 27,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學系所網址"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^https?:\\/\\/(www\\.)?[\\w]+([\\.-]\\w+)+([\\/\\?]\\S*)*$"
+            }
+          ]
+        },
+        {
+          "row": 28,
+          "cells": [
+            {
+              "column": 1,
+              "value": "備註：\n1.所有欄位拒絕Html編碼。regular expression：&([a-zA-Z]+|#[0-9]+|#x[0-9A-F]+);\n2.配合【大學校院校務資料庫】之「職6.學校「系、所、學位學程、特殊專班、境外專班、行政單位及各類中心」聯絡資料表」及【技專校院校務資料庫】之「表13-6.學校系所資料」。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "表5、學制資料",
+      "rows": [
+        {
+          "row": 1,
+          "cells": [
+            {
+              "column": 1,
+              "value": "表5、學制資料"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學校\n唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "學校名稱"
+            },
+            {
+              "column": 3,
+              "value": "校庫學院\n唯一識別碼"
+            },
+            {
+              "column": 4,
+              "value": "學院名稱"
+            },
+            {
+              "column": 5,
+              "value": "校庫學系\n唯一識別碼"
+            },
+            {
+              "column": 6,
+              "value": "學系代碼\n(統計處代碼)"
+            },
+            {
+              "column": 7,
+              "value": "學系名稱"
+            },
+            {
+              "column": 8,
+              "value": "學制代碼"
+            },
+            {
+              "column": 9,
+              "value": "學制名稱"
+            },
+            {
+              "column": 10,
+              "value": "畢業學分"
+            },
+            {
+              "column": 11,
+              "value": "一般修業年限"
+            },
+            {
+              "column": 12,
+              "value": "最高修業年限"
+            },
+            {
+              "column": 13,
+              "value": "學制狀態"
+            },
+            {
+              "column": 14,
+              "value": "備註"
+            },
+            {
+              "column": 15,
+              "value": "系統補充"
+            },
+            {
+              "column": 16,
+              "value": "單位類別"
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "cells": [
+            {
+              "column": 1,
+              "value": "★【技專】表13-6與表13-8，相互對應，提醒學校是否有遺漏資料。"
+            }
+          ]
+        },
+        {
+          "row": 6,
+          "cells": [
+            {
+              "column": 1,
+              "value": "★【高教】請協助過濾校區，帶入學校最新學年度的畢業學分及正確的修業年限。"
+            }
+          ]
+        },
+        {
+          "row": 7,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學系代碼請提供統計處(中華民國學科標準分類第5次修正 (106年9月))版本-8碼之學系代碼。"
+            }
+          ]
+        },
+        {
+          "row": 8,
+          "cells": [
+            {
+              "column": 1,
+              "value": "★【高教】系統補充(110學年度起提供)：不分系、對內招生等類別。"
+            }
+          ]
+        },
+        {
+          "row": 9,
+          "cells": [
+            {
+              "column": 1,
+              "value": "★【高教】單位類別(110學年度起提供)：一般系所、特殊專班、院設班別/學位學程、境外專班、營區專班等類別。"
+            }
+          ]
+        },
+        {
+          "row": 11,
+          "cells": [
+            {
+              "column": 1,
+              "value": "欄位名稱"
+            },
+            {
+              "column": 2,
+              "value": "資料型態"
+            },
+            {
+              "column": 3,
+              "value": "Null"
+            },
+            {
+              "column": 4,
+              "value": "驗證規則"
+            },
+            {
+              "column": 6,
+              "value": "說明"
+            }
+          ]
+        },
+        {
+          "row": 12,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學校唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "依照學校單位唯一識別碼"
+            },
+            {
+              "column": 6,
+              "value": "校庫學校唯一識別碼。"
+            }
+          ]
+        },
+        {
+          "row": 13,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學校名稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression： ^[\\u4E00-\\u9FFF]+$"
+            },
+            {
+              "column": 6,
+              "value": "係指學校經教育部核定之中文名稱。　　　　　　　　　　　　　　　　　　　　　　"
+            }
+          ]
+        },
+        {
+          "row": 14,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學院唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "依照學院唯一識別碼"
+            },
+            {
+              "column": 6,
+              "value": "校庫學院唯一識別碼。"
+            }
+          ]
+        },
+        {
+          "row": 15,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學院名稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[\\u4E00-\\u9FFF]+$"
+            },
+            {
+              "column": 6,
+              "value": "係指學校填報之學院名稱。　　　　　　　　　　　　　　　　　　　　　　"
+            }
+          ]
+        },
+        {
+          "row": 16,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學系唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "依照學系唯一識別碼"
+            },
+            {
+              "column": 6,
+              "value": "校庫學系唯一識別碼。"
+            }
+          ]
+        },
+        {
+          "row": 17,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學系代碼\n(統計處代碼)"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[0-9]{8}+$"
+            },
+            {
+              "column": 6,
+              "value": "請參照【教育部統計處】提供之代碼。"
+            }
+          ]
+        },
+        {
+          "row": 18,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學系名稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[\\u4E00-\\u9FFF]+$"
+            },
+            {
+              "column": 6,
+              "value": "係指學校填報之學系名稱。　　　　　　　　　　　　　　　　　　　　　　"
+            }
+          ]
+        },
+        {
+          "row": 19,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學制代碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "依照校庫學制代碼"
+            },
+            {
+              "column": 6,
+              "value": "使用校庫學制代碼。"
+            }
+          ]
+        },
+        {
+          "row": 20,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學制名稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "依照校庫學制名稱"
+            },
+            {
+              "column": 6,
+              "value": "係指學校填報之學制名稱。　　　　　　　　　　　　　　　　　　　　　　"
+            }
+          ]
+        },
+        {
+          "row": 21,
+          "cells": [
+            {
+              "column": 1,
+              "value": "畢業學分"
+            },
+            {
+              "column": 2,
+              "value": "decimal"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：\\d+(\\.\\d{1,2})?"
+            },
+            {
+              "column": 6,
+              "value": "係指該學制當學年度新生規劃之畢業學分。\n【註：若該學制已停招，請以最後招生年度所規劃之畢業學分為準】"
+            }
+          ]
+        },
+        {
+          "row": 22,
+          "cells": [
+            {
+              "column": 1,
+              "value": "一般修業年限"
+            },
+            {
+              "column": 2,
+              "value": "decimal"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：\\d+(\\.\\d{1,2})?"
+            },
+            {
+              "column": 6,
+              "value": "依據大學法第26條及各校學則之規定。　　　　　　　　　　　　　　　　"
+            }
+          ]
+        },
+        {
+          "row": 23,
+          "cells": [
+            {
+              "column": 1,
+              "value": "最高修業年限"
+            },
+            {
+              "column": 2,
+              "value": "decimal"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：\\d+(\\.\\d{1,2})?"
+            },
+            {
+              "column": 6,
+              "value": "依據大學法第26條及各校學則之規定。"
+            }
+          ]
+        },
+        {
+          "row": 24,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學制狀態"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(正常|停招)$"
+            },
+            {
+              "column": 6,
+              "value": "係指該學系所當學年度學制狀態為「正常；停招」。　　　　　　　　　　　　　　　　　　　　"
+            }
+          ]
+        },
+        {
+          "row": 25,
+          "cells": [
+            {
+              "column": 1,
+              "value": "備註"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "Y"
+            },
+            {
+              "column": 4,
+              "value": "拒絕Html編碼"
+            },
+            {
+              "column": 6,
+              "value": "若為當學年度核定新系所尚未招生，請先填報該系所核定規劃之畢業學分數。若為不分系招生，請於畢業學分填報「0」，並於此欄填寫為「不分系招生系所」。"
+            }
+          ]
+        },
+        {
+          "row": 26,
+          "cells": [
+            {
+              "column": 1,
+              "value": "備註：\n1.所有欄位拒絕Html編碼。regular expression：&([a-zA-Z]+|#[0-9]+|#x[0-9A-F]+);\n2.配合【大學校院校務資料庫】之「基本資料6.學校系、所、學位學程、特殊專班、境外專班等基本資料表」、「校15.畢業學分結構表」及【技專校院校務資料庫】之「表13-8.學校學制資料表」。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "表6、校長、一級主管明細",
+      "rows": [
+        {
+          "row": 1,
+          "cells": [
+            {
+              "column": 1,
+              "value": "表6、校長、一級行政主管、一級學術主管及各類中心主管明細資料表"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學校\n唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "學校名稱"
+            },
+            {
+              "column": 3,
+              "value": "校庫行政主管唯一識別碼"
+            },
+            {
+              "column": 4,
+              "value": "姓名"
+            },
+            {
+              "column": 5,
+              "value": "性別"
+            },
+            {
+              "column": 6,
+              "value": "校庫單位唯一識別碼"
+            },
+            {
+              "column": 7,
+              "value": "單位名稱"
+            },
+            {
+              "column": 8,
+              "value": "職稱"
+            },
+            {
+              "column": 9,
+              "value": "聘書職級"
+            },
+            {
+              "column": 10,
+              "value": "電話區碼"
+            },
+            {
+              "column": 11,
+              "value": "電話號碼"
+            },
+            {
+              "column": 12,
+              "value": "電話分機"
+            },
+            {
+              "column": 13,
+              "value": "傳真區碼"
+            },
+            {
+              "column": 14,
+              "value": "傳真號碼"
+            },
+            {
+              "column": 15,
+              "value": "傳真分機"
+            },
+            {
+              "column": 16,
+              "value": "電子郵件"
+            },
+            {
+              "column": 17,
+              "value": "是否代理"
+            },
+            {
+              "column": 18,
+              "value": "代理人姓名"
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "cells": [
+            {
+              "column": 1,
+              "value": "★【技專】「職稱」文字方塊輸入，非下拉選單，請設定為下拉式選單。下拉式選單請更新為【校長、副校長、主任秘書、教務長、學務長、總務長、研發長、館長、處長、院長、所長、主任】職稱"
+            }
+          ]
+        },
+        {
+          "row": 7,
+          "cells": [
+            {
+              "column": 1,
+              "value": "欄位名稱"
+            },
+            {
+              "column": 2,
+              "value": "資料型態"
+            },
+            {
+              "column": 3,
+              "value": "Null"
+            },
+            {
+              "column": 4,
+              "value": "驗證規則"
+            },
+            {
+              "column": 7,
+              "value": "說明"
+            }
+          ]
+        },
+        {
+          "row": 8,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學校唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "依照學校單位唯一識別碼"
+            },
+            {
+              "column": 7,
+              "value": "校庫學校唯一識別碼。"
+            }
+          ]
+        },
+        {
+          "row": 9,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學校名稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[\\u4E00-\\u9FFF]+$"
+            },
+            {
+              "column": 7,
+              "value": "係指學校經教育部核定之中文名稱。"
+            }
+          ]
+        },
+        {
+          "row": 10,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫行政主管唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "無"
+            },
+            {
+              "column": 7,
+              "value": "校庫行政主管唯一識別碼。"
+            }
+          ]
+        },
+        {
+          "row": 11,
+          "cells": [
+            {
+              "column": 1,
+              "value": "姓名"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "拒絕Html編碼"
+            },
+            {
+              "column": 7,
+              "value": "請填報一級行政及一級學術主管姓名。"
+            }
+          ]
+        },
+        {
+          "row": 12,
+          "cells": [
+            {
+              "column": 1,
+              "value": "性別"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(男|女)$"
+            },
+            {
+              "column": 7,
+              "value": "請填報該主管之性別「男」、「女」。\n【註：各單位之副主管(副校長除外)，請勿填報。】[103學年度修改]　　　　　　　　　　　"
+            }
+          ]
+        },
+        {
+          "row": 13,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫單位唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "依照校庫單位唯一識別碼"
+            },
+            {
+              "column": 7,
+              "value": "需與表14之「校庫單位唯一識別碼」一致。"
+            }
+          ]
+        },
+        {
+          "row": 14,
+          "cells": [
+            {
+              "column": 1,
+              "value": "單位名稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[\\u4E00-\\u9FFF]+$"
+            },
+            {
+              "column": 7,
+              "value": "請填報學校「一級行政單位」、「一級學術單位」及「各類中心」名稱。\n【註：若身分類別為「校長」及「副校長」，則單位名稱請選填教育部核定之「學校名稱(全名)」】\n需與表14之「單位名稱」欄位一致。"
+            }
+          ]
+        },
+        {
+          "row": 15,
+          "cells": [
+            {
+              "column": 1,
+              "value": "職稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(校長|副校長|主任秘書|教務長|學務長|總務長|研發長|處長|主任|中心主任|館長|院長|所長)$"
+            },
+            {
+              "column": 7,
+              "value": "係指學校各級主管之職稱。\n【註：各單位之副主管(副校長除外)，請勿填報。】　　　　　　　　　　　"
+            }
+          ]
+        },
+        {
+          "row": 16,
+          "cells": [
+            {
+              "column": 1,
+              "value": "聘書職級"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(教授|副教授|助理教授|講師|86年03月21日前之助教|軍護教師|運動教練)$"
+            },
+            {
+              "column": 7,
+              "value": "如『附錄二、聘書職級表』。"
+            }
+          ]
+        },
+        {
+          "row": 17,
+          "cells": [
+            {
+              "column": 1,
+              "value": "電話區碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^((02[235-8]|04[23])\\d{7}|(03[2-689]|04[78]|05[2-7]|06[235-79]|(049|07)[2-9]|08[478])\\d{6}|(082[2-57-9]|(037|089)[2-9])\\d{5}|(0826[6]|0836[2-9])\\d{4})$"
+            },
+            {
+              "column": 7,
+              "value": "係指各縣市所屬電話區碼，例如：02、037、04。\n【註:請依交通部提供之「電信網路編碼計畫說明書」核對區碼為正確格式，且公務電話區碼僅能填寫校本部、分部/分校或校外教學之縣市別區碼。】　　　　　　　　　　　　　　　　　　"
+            }
+          ]
+        },
+        {
+          "row": 18,
+          "cells": [
+            {
+              "column": 1,
+              "value": "電話號碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 7,
+              "value": "係指主管電話號碼。\n格式一：7736-5678(4碼-4碼)；格式二：273-4567(3碼-4碼) ；格式三：373-124(3碼-3碼)。\n【註】請依交通部提供之「電信網路編碼計畫說明書」核對號碼為正確格式。　　　　　　　"
+            }
+          ]
+        },
+        {
+          "row": 19,
+          "cells": [
+            {
+              "column": 1,
+              "value": "電話分機"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[0-9]+$"
+            },
+            {
+              "column": 7,
+              "value": "係指主管電話分機號碼。"
+            }
+          ]
+        },
+        {
+          "row": 20,
+          "cells": [
+            {
+              "column": 1,
+              "value": "傳真區碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^((02[235-8]|04[23])\\d{7}|(03[2-689]|04[78]|05[2-7]|06[235-79]|(049|07)[2-9]|08[478])\\d{6}|(082[2-57-9]|(037|089)[2-9])\\d{5}|(0826[6]|0836[2-9])\\d{4})$|^無$"
+            },
+            {
+              "column": 7,
+              "value": "係指各縣市所屬電話區碼，例如：02、037、04。\n若主管無公務傳真號碼，請填寫「無」。\n【註】請依交通部提供之「電信網路編碼計畫說明書」核對區碼為正確格式，且公務傳真區碼僅能填寫校本部、分部/分校或校外教學之縣市別區碼。"
+            }
+          ]
+        },
+        {
+          "row": 21,
+          "cells": [
+            {
+              "column": 1,
+              "value": "傳真號碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 7,
+              "value": "係指主管傳真號碼。格式一：7736-5678(4碼-4碼)；\n格式二：273-4567(3碼-4碼) ；格式三：373-124(3碼-3碼)。\n【填列原則：若主管無傳真號碼，請填寫「無」；若有分機，填寫格式為7736-5678「轉」1234。(請勿用#或其他符號呈現)】\n【註：請依交通部提供之「電信網路編碼計畫說明書」核對號碼為正確格式】"
+            }
+          ]
+        },
+        {
+          "row": 22,
+          "cells": [
+            {
+              "column": 1,
+              "value": "傳真分機"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[0-9]+$"
+            },
+            {
+              "column": 7,
+              "value": "係指主管傳真分機號碼。"
+            }
+          ]
+        },
+        {
+          "row": 23,
+          "cells": [
+            {
+              "column": 1,
+              "value": "電子郵件"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[a-zA-Z0-9\"]+[\\w\\$\\*\\+\\-\\?\\/\\^\\|!#%&'=`{}~ \"]*(\\.[\\w\\$\\*\\+\\-\\?\\/\\^\\|!#%&'=`{}~ \"]+)*@[a-zA-Z0-9]+[a-zA-Z0-9-]*(\\.[a-zA-Z0-9]+)*$"
+            },
+            {
+              "column": 7,
+              "value": "係指主管電子郵件信箱。"
+            }
+          ]
+        },
+        {
+          "row": 24,
+          "cells": [
+            {
+              "column": 1,
+              "value": "是否代理"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(是|否)$"
+            },
+            {
+              "column": 7,
+              "value": "係指現職是否由代理人擔任。"
+            }
+          ]
+        },
+        {
+          "row": 25,
+          "cells": [
+            {
+              "column": 1,
+              "value": "代理人姓名"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "拒絕Html編碼"
+            },
+            {
+              "column": 7,
+              "value": "係指現職為代理人擔任，例如代理校長，若「是否代理」勾選【是】，請於此欄位填報代理人姓名。\n【註：若學校主管因故待聘中，暫由其他人員擔任「代理」一職，則請於「姓名」及「代理人姓名」皆填報代理人姓名，並於「是否代理」勾選【是】。】"
+            }
+          ]
+        },
+        {
+          "row": 26,
+          "cells": [
+            {
+              "column": 1,
+              "value": "備註：\n1. 一級行政單位主管：包括校長、副校長、教務長、學務長、總務長、研發長、主任秘書，圖書館館長、資訊中心主任、人事室主任、主計室主任等主管人員。\n2. 一級學術單位：學校非對外招生之院、系、所、學位學程、特殊專班、境外專班之其他教學單位主管公務聯絡基本資訊，例如通識教育中心、師資培育中心…等。\n3. 「職稱」欄位若為「教務處處長」請更改為「教務長」；「學務處處長」請更改為「學務長」；「總務處處長」請更改為「總務長」；「研究與發展處處長」請更改為「研發長」。\n4. 請勿將「代理校長」資料排除。\n5. 配合【大學校院校務資料庫】之「職2.校長、一級行政主管及學術主管明細資料表」及【技專校院校務資料庫】之「表13-9校長、一級行政主管、學術主管及各類中心主管明細資料表」。\n6.所有欄位拒絕Html編碼。regular expression：&([a-zA-Z]+|#[0-9]+|#x[0-9A-F]+);\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "表7、學院主管明細",
+      "rows": [
+        {
+          "row": 1,
+          "cells": [
+            {
+              "column": 1,
+              "value": "表7、學院主管明細資料表"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學校\n唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "學校名稱"
+            },
+            {
+              "column": 3,
+              "value": "校庫學院\n唯一識別碼"
+            },
+            {
+              "column": 4,
+              "value": "單位名稱"
+            },
+            {
+              "column": 5,
+              "value": "校庫學術主管唯一識別碼"
+            },
+            {
+              "column": 6,
+              "value": "姓名"
+            },
+            {
+              "column": 7,
+              "value": "性別"
+            },
+            {
+              "column": 8,
+              "value": "職稱"
+            },
+            {
+              "column": 9,
+              "value": "聘書職級"
+            },
+            {
+              "column": 10,
+              "value": "電話區碼"
+            },
+            {
+              "column": 11,
+              "value": "電話號碼"
+            },
+            {
+              "column": 12,
+              "value": "電話分機"
+            },
+            {
+              "column": 13,
+              "value": "傳真區碼"
+            },
+            {
+              "column": 14,
+              "value": "傳真號碼"
+            },
+            {
+              "column": 15,
+              "value": "傳真分機"
+            },
+            {
+              "column": 16,
+              "value": "電子郵件"
+            },
+            {
+              "column": 17,
+              "value": "是否代理"
+            },
+            {
+              "column": 18,
+              "value": "代理人姓名"
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "cells": [
+            {
+              "column": 1,
+              "value": "★【技專】「職稱」文字方塊輸入，非下拉選單，請設定為下拉式選單。下拉式選單請更新為【校長、副校長、主任秘書、教務長、學務長、總務長、研發長、館長、處長、院長、所長、主任】職稱"
+            }
+          ]
+        },
+        {
+          "row": 7,
+          "cells": [
+            {
+              "column": 1,
+              "value": "欄位名稱"
+            },
+            {
+              "column": 2,
+              "value": "資料型態"
+            },
+            {
+              "column": 3,
+              "value": "Null"
+            },
+            {
+              "column": 4,
+              "value": "驗證規則"
+            },
+            {
+              "column": 7,
+              "value": "說明"
+            }
+          ]
+        },
+        {
+          "row": 8,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學校唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "依照學校單位唯一識別碼"
+            },
+            {
+              "column": 7,
+              "value": "校庫學校唯一識別碼。"
+            }
+          ]
+        },
+        {
+          "row": 9,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學校名稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[\\u4E00-\\u9FFF]+$"
+            },
+            {
+              "column": 7,
+              "value": "係指學校經教育部核定之中文名稱。"
+            }
+          ]
+        },
+        {
+          "row": 10,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學院唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "依照學院唯一識別碼"
+            },
+            {
+              "column": 7,
+              "value": "校庫學院唯一識別碼。"
+            }
+          ]
+        },
+        {
+          "row": 11,
+          "cells": [
+            {
+              "column": 1,
+              "value": "單位名稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[\\u4E00-\\u9FFF]+$"
+            },
+            {
+              "column": 7,
+              "value": "請填報學校之學院名稱。"
+            }
+          ]
+        },
+        {
+          "row": 12,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學術主管唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "無"
+            },
+            {
+              "column": 7,
+              "value": "校庫學術主管唯一識別碼。"
+            }
+          ]
+        },
+        {
+          "row": 13,
+          "cells": [
+            {
+              "column": 1,
+              "value": "姓名"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "拒絕Html編碼"
+            },
+            {
+              "column": 7,
+              "value": "請填報主管姓名，若為不分院仍建議填報。"
+            }
+          ]
+        },
+        {
+          "row": 14,
+          "cells": [
+            {
+              "column": 1,
+              "value": "性別"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(男|女)$"
+            },
+            {
+              "column": 7,
+              "value": "請填報該主管之性別「男」、「女」。\n【註：各單位之副主管(副校長除外)，請勿填報。】[103學年度修改]　　　　　　　　　　　"
+            }
+          ]
+        },
+        {
+          "row": 15,
+          "cells": [
+            {
+              "column": 1,
+              "value": "職稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(院長)$"
+            },
+            {
+              "column": 7,
+              "value": "係指主管之職稱，例如：院長。\n【註：各單位之副院長，請勿填報。】　　　　　　　　　　　　　　"
+            }
+          ]
+        },
+        {
+          "row": 16,
+          "cells": [
+            {
+              "column": 1,
+              "value": "聘書職級"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(教授|副教授|助理教授|講師|86年03月21日前之助教|軍護教師|運動教練)$"
+            },
+            {
+              "column": 7,
+              "value": "如『附錄二、聘書職級表』。"
+            }
+          ]
+        },
+        {
+          "row": 17,
+          "cells": [
+            {
+              "column": 1,
+              "value": "電話區碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^((02[235-8]|04[23])\\d{7}|(03[2-689]|04[78]|05[2-7]|06[235-79]|(049|07)[2-9]|08[478])\\d{6}|(082[2-57-9]|(037|089)[2-9])\\d{5}|(0826[6]|0836[2-9])\\d{4})$"
+            },
+            {
+              "column": 7,
+              "value": "係指各縣市所屬電話區碼，例如：02、037、04。\n【註：請依交通部提供之「電信網路編碼計畫說明書」核對區碼為正確格式，且公務電話區碼僅能填寫校本部、分部/分校或校外教學之縣市別區碼】"
+            }
+          ]
+        },
+        {
+          "row": 18,
+          "cells": [
+            {
+              "column": 1,
+              "value": "電話號碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 7,
+              "value": "係指主管電話號碼。\n格式一：7736-5678(4碼-4碼)；格式二：273-4567(3碼-4碼) ；格式三：373-124(3碼-3碼)。\n【註:請依交通部提供之「電信網路編碼計畫說明書」核對號碼為正確格式】　　　　　　　　"
+            }
+          ]
+        },
+        {
+          "row": 19,
+          "cells": [
+            {
+              "column": 1,
+              "value": "電話分機"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[0-9]+$"
+            },
+            {
+              "column": 7,
+              "value": "係指主管電話分機號碼。"
+            }
+          ]
+        },
+        {
+          "row": 20,
+          "cells": [
+            {
+              "column": 1,
+              "value": "傳真區碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^((02[235-8]|04[23])\\d{7}|(03[2-689]|04[78]|05[2-7]|06[235-79]|(049|07)[2-9]|08[478])\\d{6}|(082[2-57-9]|(037|089)[2-9])\\d{5}|(0826[6]|0836[2-9])\\d{4})$|^無$"
+            },
+            {
+              "column": 7,
+              "value": "係指各縣市所屬電話區碼，例如：02、037、04。\n【填寫原則:若主管無公務傳真號碼，請填寫「無」】\n【註】請依交通部提供之「電信網路編碼計畫說明書」核對區碼為正確格式，且公務傳真區碼僅能填寫校本部、分部/分校或校外教學之縣市別區碼。"
+            }
+          ]
+        },
+        {
+          "row": 21,
+          "cells": [
+            {
+              "column": 1,
+              "value": "傳真號碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 7,
+              "value": "係指主管傳真號碼。格式一：7736-5678(4碼-4碼)；格式二：273-4567(3碼-4碼) ；格式三：373-124(3碼-3碼)。\n【填寫原則若主管無公務傳真號碼，請填寫「無」；若有分機，填寫格式為7736-5678「轉」1234。(請勿用#或其他符號呈現)】\n【註:請依交通部提供之「電信網路編碼計畫說明書」核對號碼為正確格式】"
+            }
+          ]
+        },
+        {
+          "row": 22,
+          "cells": [
+            {
+              "column": 1,
+              "value": "傳真分機"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[0-9]+$"
+            },
+            {
+              "column": 7,
+              "value": "係指主管傳真分機號碼。"
+            }
+          ]
+        },
+        {
+          "row": 23,
+          "cells": [
+            {
+              "column": 1,
+              "value": "電子郵件"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[a-zA-Z0-9\"]+[\\w\\$\\*\\+\\-\\?\\/\\^\\|!#%&'=`{}~ \"]*(\\.[\\w\\$\\*\\+\\-\\?\\/\\^\\|!#%&'=`{}~ \"]+)*@[a-zA-Z0-9]+[a-zA-Z0-9-]*(\\.[a-zA-Z0-9]+)*$"
+            },
+            {
+              "column": 7,
+              "value": "係指主管電子郵件信箱。"
+            }
+          ]
+        },
+        {
+          "row": 24,
+          "cells": [
+            {
+              "column": 1,
+              "value": "是否代理"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(是|否)$"
+            },
+            {
+              "column": 7,
+              "value": "係指現職是否由代理人擔任。"
+            }
+          ]
+        },
+        {
+          "row": 25,
+          "cells": [
+            {
+              "column": 1,
+              "value": "代理人姓名"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "拒絕Html編碼"
+            },
+            {
+              "column": 7,
+              "value": "係指現職為代理人擔任，例如代理校長，若「是否代理」勾選【是】，請於此欄位填報代理人姓名。\n【註：若學校主管因故待聘中，暫由其他人員擔任「代理」一職，則請於「姓名」及「代理人姓名」皆填報代理人姓名，並於「是否代理」勾選【是】。】"
+            }
+          ]
+        },
+        {
+          "row": 26,
+          "cells": [
+            {
+              "column": 1,
+              "value": "備註：\n1.配合【大學校院校務資料庫】之「職2.校長、一級行政主管及學術主管明細資料表」及【技專校院校務資料庫】之「表13-9校長、一級行政主管、學術主管及各類中心主管明細資料表」。\n2.所有欄位拒絕Html編碼。regular expression：&([a-zA-Z]+|#[0-9]+|#x[0-9A-F]+);"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "表8、系所主管明細",
+      "rows": [
+        {
+          "row": 1,
+          "cells": [
+            {
+              "column": 1,
+              "value": "表8、系所主管明細資料表\n(僅收「一般系所」及「學位學程」)"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學校\n唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "學校名稱"
+            },
+            {
+              "column": 3,
+              "value": "校庫學院\n唯一識別碼"
+            },
+            {
+              "column": 4,
+              "value": "學院名稱"
+            },
+            {
+              "column": 5,
+              "value": "校庫學系\n唯一識別碼"
+            },
+            {
+              "column": 6,
+              "value": "單位名稱"
+            },
+            {
+              "column": 7,
+              "value": "校庫學術主管唯一識別碼"
+            },
+            {
+              "column": 8,
+              "value": "姓名"
+            },
+            {
+              "column": 9,
+              "value": "性別"
+            },
+            {
+              "column": 10,
+              "value": "職稱"
+            },
+            {
+              "column": 11,
+              "value": "聘書職級"
+            },
+            {
+              "column": 12,
+              "value": "電話區碼"
+            },
+            {
+              "column": 13,
+              "value": "電話號碼"
+            },
+            {
+              "column": 14,
+              "value": "電話分機"
+            },
+            {
+              "column": 15,
+              "value": "傳真區碼"
+            },
+            {
+              "column": 16,
+              "value": "傳真號碼"
+            },
+            {
+              "column": 17,
+              "value": "傳真分機"
+            },
+            {
+              "column": 18,
+              "value": "電子郵件"
+            },
+            {
+              "column": 19,
+              "value": "是否代理"
+            },
+            {
+              "column": 20,
+              "value": "代理人姓名"
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "cells": [
+            {
+              "column": 1,
+              "value": "★【技專】「職稱」文字方塊輸入，非下拉選單，請設定為下拉式選單。下拉式選單請更新為【校長、副校長、主任秘書、教務長、學務長、總務長、研發長、館長、處長、院長、所長、主任】職稱"
+            }
+          ]
+        },
+        {
+          "row": 7,
+          "cells": [
+            {
+              "column": 1,
+              "value": "欄位名稱"
+            },
+            {
+              "column": 2,
+              "value": "資料型態"
+            },
+            {
+              "column": 3,
+              "value": "Null"
+            },
+            {
+              "column": 4,
+              "value": "驗證規則"
+            },
+            {
+              "column": 7,
+              "value": "說明"
+            }
+          ]
+        },
+        {
+          "row": 8,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學校唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "依照學校單位唯一識別碼"
+            },
+            {
+              "column": 7,
+              "value": "校庫學校唯一識別碼。"
+            }
+          ]
+        },
+        {
+          "row": 9,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學校名稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[\\u4E00-\\u9FFF]+$"
+            },
+            {
+              "column": 7,
+              "value": "係指學校經教育部核定之中文名稱。"
+            }
+          ]
+        },
+        {
+          "row": 10,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學院唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "依照學院唯一識別碼"
+            },
+            {
+              "column": 7,
+              "value": "校庫學院唯一識別碼。"
+            }
+          ]
+        },
+        {
+          "row": 11,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學院名稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[\\u4E00-\\u9FFF]+$"
+            },
+            {
+              "column": 7,
+              "value": "係指學校填報之學院名稱。　"
+            }
+          ]
+        },
+        {
+          "row": 12,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學系唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "依照學系唯一識別碼"
+            },
+            {
+              "column": 7,
+              "value": "校庫學系唯一識別碼。"
+            }
+          ]
+        },
+        {
+          "row": 13,
+          "cells": [
+            {
+              "column": 1,
+              "value": "單位名稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[\\u4E00-\\u9FFF]+$"
+            },
+            {
+              "column": 7,
+              "value": "請填報學校「系所」及「學位學程」名稱。\n【註：如一人擔任二個以上之職務，請分開填寫二筆資料。例如：資訊管理系系主任，此欄填寫資訊管理系；資訊管理研究所所長，此欄填寫資訊管理研究所，依此類推。】"
+            }
+          ]
+        },
+        {
+          "row": 14,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學術主管唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "無"
+            },
+            {
+              "column": 7,
+              "value": "校庫學術主管唯一識別碼。"
+            }
+          ]
+        },
+        {
+          "row": 15,
+          "cells": [
+            {
+              "column": 1,
+              "value": "姓名"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "拒絕Html編碼"
+            },
+            {
+              "column": 7,
+              "value": "請填報主管姓名，若為不分系仍建議填報。"
+            }
+          ]
+        },
+        {
+          "row": 16,
+          "cells": [
+            {
+              "column": 1,
+              "value": "性別"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(男|女)$"
+            },
+            {
+              "column": 7,
+              "value": "請填報該主管之性別「男」、「女」。"
+            }
+          ]
+        },
+        {
+          "row": 17,
+          "cells": [
+            {
+              "column": 1,
+              "value": "職稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(主任|所長)$"
+            },
+            {
+              "column": 7,
+              "value": "係指主管之職稱，例如：主任、所長。　　　　　　　　　　　　　　　　　　　　　　　　"
+            }
+          ]
+        },
+        {
+          "row": 18,
+          "cells": [
+            {
+              "column": 1,
+              "value": "聘書職級"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(教授|副教授|助理教授|講師|86年03月21日前之助教|軍護教師|運動教練)$"
+            },
+            {
+              "column": 7,
+              "value": "如『附錄二、聘書職級表』。"
+            }
+          ]
+        },
+        {
+          "row": 19,
+          "cells": [
+            {
+              "column": 1,
+              "value": "電話區碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^((02[235-8]|04[23])\\d{7}|(03[2-689]|04[78]|05[2-7]|06[235-79]|(049|07)[2-9]|08[478])\\d{6}|(082[2-57-9]|(037|089)[2-9])\\d{5}|(0826[6]|0836[2-9])\\d{4})$"
+            },
+            {
+              "column": 7,
+              "value": "係指各縣市所屬電話區碼，例如：02、037、04。\n【註:請依交通部提供之「電信網路編碼計畫說明書」核對區碼為正確格式，且公務電話區碼僅能填寫校本部、分部/分校或校外教學之縣市別區碼】"
+            }
+          ]
+        },
+        {
+          "row": 20,
+          "cells": [
+            {
+              "column": 1,
+              "value": "電話號碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 7,
+              "value": "係指主管電話號碼。\n格式一：7736-5678(4碼-4碼)；格式二：273-4567(3碼-4碼) ；格式三：373-124(3碼-3碼)。\n【註:請依交通部提供之「電信網路編碼計畫說明書」核對號碼為正確格式】　　　　　　　　　"
+            }
+          ]
+        },
+        {
+          "row": 21,
+          "cells": [
+            {
+              "column": 1,
+              "value": "電話分機"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[0-9]+$"
+            },
+            {
+              "column": 7,
+              "value": "係指主管電話分機號碼"
+            }
+          ]
+        },
+        {
+          "row": 22,
+          "cells": [
+            {
+              "column": 1,
+              "value": "傳真區碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^((02[235-8]|04[23])\\d{7}|(03[2-689]|04[78]|05[2-7]|06[235-79]|(049|07)[2-9]|08[478])\\d{6}|(082[2-57-9]|(037|089)[2-9])\\d{5}|(0826[6]|0836[2-9])\\d{4})$|^無$"
+            },
+            {
+              "column": 7,
+              "value": "係指各縣市所屬電話區碼，例如：02、037、04。\n若主管無公務傳真號碼，請填寫「無」。\n【註:請依交通部提供之「電信網路編碼計畫說明書」核對區碼為正確格式，且公務傳真區碼僅能填寫校本部、分部/分校或校外教學之縣市別區碼】"
+            }
+          ]
+        },
+        {
+          "row": 23,
+          "cells": [
+            {
+              "column": 1,
+              "value": "傳真號碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 7,
+              "value": "係指主管傳真號碼。格式一：7736-5678(4碼-4碼)；\n格式二：273-4567(3碼-4碼) ；格式三：373-124(3碼-3碼)。\n【填列原則：若主管無傳真號碼，請填寫「無」；若有分機，填寫格式為7736-5678「轉」1234。(請勿用#或其他符號呈現)】\n【註：請依交通部提供之「電信網路編碼計畫說明書」核對號碼為正確格式】"
+            }
+          ]
+        },
+        {
+          "row": 24,
+          "cells": [
+            {
+              "column": 1,
+              "value": "傳真分機"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[0-9]+$"
+            },
+            {
+              "column": 7,
+              "value": "係指主管傳真分機號碼"
+            }
+          ]
+        },
+        {
+          "row": 25,
+          "cells": [
+            {
+              "column": 1,
+              "value": "電子郵件"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[a-zA-Z0-9\"]+[\\w\\$\\*\\+\\-\\?\\/\\^\\|!#%&'=`{}~ \"]*(\\.[\\w\\$\\*\\+\\-\\?\\/\\^\\|!#%&'=`{}~ \"]+)*@[a-zA-Z0-9]+[a-zA-Z0-9-]*(\\.[a-zA-Z0-9]+)*$"
+            },
+            {
+              "column": 7,
+              "value": "係指主管電子郵件信箱。"
+            }
+          ]
+        },
+        {
+          "row": 26,
+          "cells": [
+            {
+              "column": 1,
+              "value": "是否代理"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：(是|否)"
+            },
+            {
+              "column": 7,
+              "value": "係指現職是否由代理人擔任。"
+            }
+          ]
+        },
+        {
+          "row": 27,
+          "cells": [
+            {
+              "column": 1,
+              "value": "代理人姓名"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "拒絕Html編碼"
+            },
+            {
+              "column": 7,
+              "value": "係指現職為代理人擔任，例如代理校長，若「是否代理」勾選【是】，請於此欄位填報代理人姓名。\n【註：若學校主管因故待聘中，暫由其他人員擔任「代理」一職，則請於「姓名」及「代理人姓名」皆填報代理人姓名，並於「是否代理」勾選【是】。】"
+            }
+          ]
+        },
+        {
+          "row": 28,
+          "cells": [
+            {
+              "column": 1,
+              "value": "備註：\n1.配合【大學校院校務資料庫】之「職2.校長、一級行政主管及學術主管明細資料表」及【技專校院校務資料庫】之「表13-9校長、一級行政主管、學術主管及各類中心主管明細資料表」。\n2.所有欄位拒絕Html編碼。regular expression：&([a-zA-Z]+|#[0-9]+|#x[0-9A-F]+);"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "表9、一級單位教師",
+      "rows": [
+        {
+          "row": 1,
+          "cells": [
+            {
+              "column": 1,
+              "value": "表9、一級行政單位、一級學術單位及各類中心聘任教師"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學校\n唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "學校名稱"
+            },
+            {
+              "column": 3,
+              "value": "校庫單位\n唯一識別碼"
+            },
+            {
+              "column": 4,
+              "value": "單位名稱"
+            },
+            {
+              "column": 5,
+              "value": "校庫教師\n唯一識別碼"
+            },
+            {
+              "column": 6,
+              "value": "姓名"
+            },
+            {
+              "column": 7,
+              "value": "性別"
+            },
+            {
+              "column": 8,
+              "value": "聘書職級"
+            },
+            {
+              "column": 9,
+              "value": "專兼任"
+            },
+            {
+              "column": 10,
+              "value": "借調"
+            },
+            {
+              "column": 11,
+              "value": "任職狀態"
+            },
+            {
+              "column": 12,
+              "value": "最高學歷(學校)"
+            },
+            {
+              "column": 13,
+              "value": "最高學歷(系所)"
+            },
+            {
+              "column": 14,
+              "value": "最高學歷(學位)"
+            },
+            {
+              "column": 15,
+              "value": "學術專長及研究"
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "cells": [
+            {
+              "column": 1,
+              "value": "★【技專】表1-1請剔除已離職名單。"
+            }
+          ]
+        },
+        {
+          "row": 6,
+          "cells": [
+            {
+              "column": 1,
+              "value": "欄位名稱"
+            },
+            {
+              "column": 2,
+              "value": "資料型態"
+            },
+            {
+              "column": 3,
+              "value": "Null"
+            },
+            {
+              "column": 4,
+              "value": "驗證規則"
+            },
+            {
+              "column": 7,
+              "value": "說明"
+            }
+          ]
+        },
+        {
+          "row": 7,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學校唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "依照學校單位唯一識別碼"
+            },
+            {
+              "column": 7,
+              "value": "校庫學校唯一識別碼。"
+            }
+          ]
+        },
+        {
+          "row": 8,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學校名稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[\\u4E00-\\u9FFF]+$"
+            },
+            {
+              "column": 7,
+              "value": "係指學校經教育部核定之中文名稱。"
+            }
+          ]
+        },
+        {
+          "row": 9,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫單位唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "依照校庫單位唯一識別碼"
+            },
+            {
+              "column": 7,
+              "value": "需與表14之「校庫單位唯一識別碼」一致。"
+            }
+          ]
+        },
+        {
+          "row": 10,
+          "cells": [
+            {
+              "column": 1,
+              "value": "單位名稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[\\u4E00-\\u9FFF]+$"
+            },
+            {
+              "column": 7,
+              "value": "請填報學校「一級行政單位」及「一級學術單位」名稱。\n【註：若身分類別為「校長」及「副校長」，則單位名稱請選填教育部核定之「學校名稱(全名)」】\n需與表14之「單位名稱」欄位一致。"
+            }
+          ]
+        },
+        {
+          "row": 11,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫教師唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "無"
+            },
+            {
+              "column": 7,
+              "value": "校庫教師唯一識別碼。"
+            }
+          ]
+        },
+        {
+          "row": 12,
+          "cells": [
+            {
+              "column": 1,
+              "value": "姓名"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "拒絕Html編碼"
+            },
+            {
+              "column": 7,
+              "value": "請填報教師姓名。"
+            }
+          ]
+        },
+        {
+          "row": 13,
+          "cells": [
+            {
+              "column": 1,
+              "value": "性別"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(男|女)$"
+            },
+            {
+              "column": 7,
+              "value": "請填報該主管之性別「男」、「女」。"
+            }
+          ]
+        },
+        {
+          "row": 14,
+          "cells": [
+            {
+              "column": 1,
+              "value": "聘書職級"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(教授|副教授|助理教授|講師|86年03月21日前之助教|軍護教師|運動教練)$"
+            },
+            {
+              "column": 7,
+              "value": "如『附錄二、聘書職級表』。"
+            }
+          ]
+        },
+        {
+          "row": 15,
+          "cells": [
+            {
+              "column": 1,
+              "value": "專兼任"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(專任|兼任)$"
+            },
+            {
+              "column": 7,
+              "value": "係指該教師類別為「專任；兼任」。        \n★【技專】表1-1請剔除已離職名單。"
+            }
+          ]
+        },
+        {
+          "row": 16,
+          "cells": [
+            {
+              "column": 1,
+              "value": "借調"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(無|本校借調至他校|本校借調至民間|本校借調至政府|他校借調入本校|民間借調入本校|政府借調入本校)$"
+            },
+            {
+              "column": 7,
+              "value": "係指該教師借調「無；本校借調至他校；本校借調至民間；本校借調至政府；他校借調入本校；民間借調入本校；政府借調入本校」之情形。"
+            }
+          ]
+        },
+        {
+          "row": 17,
+          "cells": [
+            {
+              "column": 1,
+              "value": "任職狀態"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(任教|帶職帶薪|留職停薪|續聘|新任|離職|其他)$"
+            },
+            {
+              "column": 7,
+              "value": "係指該教師之任職狀態為「任教；帶職帶薪；留職停薪；續聘；新任；離職；其他」。\n★【技專】表1-1請剔除已離職名單。"
+            }
+          ]
+        },
+        {
+          "row": 18,
+          "cells": [
+            {
+              "column": 1,
+              "value": "最高學歷(學校)"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "拒絕Html編碼"
+            },
+            {
+              "column": 7,
+              "value": "係指教師最高學歷之學校名稱。"
+            }
+          ]
+        },
+        {
+          "row": 19,
+          "cells": [
+            {
+              "column": 1,
+              "value": "最高學歷(系所)"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "拒絕Html編碼"
+            },
+            {
+              "column": 7,
+              "value": "係指教師最高學歷之系所名稱。"
+            }
+          ]
+        },
+        {
+          "row": 20,
+          "cells": [
+            {
+              "column": 1,
+              "value": "最高學歷(學位)"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "拒絕Html編碼"
+            },
+            {
+              "column": 7,
+              "value": "係指教師最高學歷之學位名稱"
+            }
+          ]
+        },
+        {
+          "row": 21,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學術專長及研究"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "拒絕Html編碼"
+            },
+            {
+              "column": 7,
+              "value": "係指教師學術專長及研究領域。\n請填寫完整學術專長字句，勿呈現斷字之情形。　　　　　　　　　　　　　　　　\n【註：學術專長字句調整為35個中文字。】"
+            }
+          ]
+        },
+        {
+          "row": 22,
+          "cells": [
+            {
+              "column": 1,
+              "value": "備註：\n1. 凡填報「表11、一級行政單位及一級學術單位聘任教師」，請與【大學校院校務資料庫】之「教1.專兼任教師明細表」及【技專校院校務基本資料庫】之「表1-1教師基本資料表」(需排除專科校院教師數)進行教師總數比對，避免資訊落差。\n2. 配合【大學校院校務資料庫】之「教1.專兼任教師明細表」及【技專校院校務資料庫】之「表1-1教師基本資料表」。\n3.所有欄位拒絕Html編碼。regular expression：&([a-zA-Z]+|#[0-9]+|#x[0-9A-F]+);"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "表10、學院教師",
+      "rows": [
+        {
+          "row": 1,
+          "cells": [
+            {
+              "column": 1,
+              "value": "表10、學院聘任教師"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學校\n唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "學校名稱"
+            },
+            {
+              "column": 3,
+              "value": "校庫學院\n唯一識別碼"
+            },
+            {
+              "column": 4,
+              "value": "單位名稱"
+            },
+            {
+              "column": 5,
+              "value": "校庫教師唯一識別碼"
+            },
+            {
+              "column": 6,
+              "value": "姓名"
+            },
+            {
+              "column": 7,
+              "value": "性別"
+            },
+            {
+              "column": 8,
+              "value": "聘書職級"
+            },
+            {
+              "column": 9,
+              "value": "專兼任"
+            },
+            {
+              "column": 10,
+              "value": "借調"
+            },
+            {
+              "column": 11,
+              "value": "任職狀態"
+            },
+            {
+              "column": 12,
+              "value": "最高學歷(學校)"
+            },
+            {
+              "column": 13,
+              "value": "最高學歷(系所)"
+            },
+            {
+              "column": 14,
+              "value": "最高學歷(學位)"
+            },
+            {
+              "column": 15,
+              "value": "學術專長及研究"
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "cells": [
+            {
+              "column": 1,
+              "value": "★【技專】表1-1請剔除已離職名單。"
+            }
+          ]
+        },
+        {
+          "row": 6,
+          "cells": [
+            {
+              "column": 1,
+              "value": "欄位名稱"
+            },
+            {
+              "column": 2,
+              "value": "資料型態"
+            },
+            {
+              "column": 3,
+              "value": "Null"
+            },
+            {
+              "column": 4,
+              "value": "驗證規則"
+            },
+            {
+              "column": 6,
+              "value": "說明"
+            }
+          ]
+        },
+        {
+          "row": 7,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學校唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "依照學校單位唯一識別碼"
+            },
+            {
+              "column": 6,
+              "value": "校庫學校唯一識別碼。"
+            }
+          ]
+        },
+        {
+          "row": 8,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學校名稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression:^[\\u4E00-\\u9FFF]$"
+            },
+            {
+              "column": 6,
+              "value": "係指學校經教育部核定之中文名稱。"
+            }
+          ]
+        },
+        {
+          "row": 9,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學院唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "依照學院唯一識別碼"
+            },
+            {
+              "column": 6,
+              "value": "校庫學院唯一識別碼。"
+            }
+          ]
+        },
+        {
+          "row": 10,
+          "cells": [
+            {
+              "column": 1,
+              "value": "單位名稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression:^[\\u4E00-\\u9FFF]$"
+            },
+            {
+              "column": 6,
+              "value": "請填報學校之學院名稱。"
+            }
+          ]
+        },
+        {
+          "row": 11,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫教師唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "無"
+            },
+            {
+              "column": 6,
+              "value": "校庫教師唯一識別碼。"
+            }
+          ]
+        },
+        {
+          "row": 12,
+          "cells": [
+            {
+              "column": 1,
+              "value": "姓名"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "拒絕Html編碼"
+            },
+            {
+              "column": 6,
+              "value": "請填報教師姓名。"
+            }
+          ]
+        },
+        {
+          "row": 13,
+          "cells": [
+            {
+              "column": 1,
+              "value": "性別"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(男|女)$"
+            },
+            {
+              "column": 6,
+              "value": "請填報該主管之性別「男」、「女」。"
+            }
+          ]
+        },
+        {
+          "row": 14,
+          "cells": [
+            {
+              "column": 1,
+              "value": "聘書職級"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(教授|副教授|助理教授|講師|86年03月21日前之助教|軍護教師|運動教練)$"
+            },
+            {
+              "column": 6,
+              "value": "如『附錄二、聘書職級表』。"
+            }
+          ]
+        },
+        {
+          "row": 15,
+          "cells": [
+            {
+              "column": 1,
+              "value": "專兼任"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(專任|兼任)$"
+            },
+            {
+              "column": 6,
+              "value": "係指該教師類別為「專任；兼任」。                                                                  \n★【技專】表1-1請剔除已離職名單。"
+            }
+          ]
+        },
+        {
+          "row": 16,
+          "cells": [
+            {
+              "column": 1,
+              "value": "借調"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(無|本校借調至他校|本校借調至民間|本校借調至政府|他校借調入本校|民間借調入本校|政府借調入本校)$"
+            },
+            {
+              "column": 6,
+              "value": "係指該教師借調「無；本校借調至他校；本校借調至民間；本校借調至政府；他校借調入本校；民間借調入本校；政府借調入本校」之情形。"
+            }
+          ]
+        },
+        {
+          "row": 17,
+          "cells": [
+            {
+              "column": 1,
+              "value": "任職狀態"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(任教|帶職帶薪|留職停薪|續聘|新任|離職|其他)$"
+            },
+            {
+              "column": 6,
+              "value": "係指該教師之任職狀態為「任教；帶職帶薪；留職停薪；續聘；新任；離職；其他」。\n★【技專】表1-1請剔除已離職名單。"
+            }
+          ]
+        },
+        {
+          "row": 18,
+          "cells": [
+            {
+              "column": 1,
+              "value": "最高學歷(學校)"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "拒絕Html編碼"
+            },
+            {
+              "column": 6,
+              "value": "係指教師最高學歷之學校名稱。"
+            }
+          ]
+        },
+        {
+          "row": 19,
+          "cells": [
+            {
+              "column": 1,
+              "value": "最高學歷(系所)"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "拒絕Html編碼"
+            },
+            {
+              "column": 6,
+              "value": "係指教師最高學歷之系所名稱。"
+            }
+          ]
+        },
+        {
+          "row": 20,
+          "cells": [
+            {
+              "column": 1,
+              "value": "最高學歷(學位)"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "拒絕Html編碼"
+            },
+            {
+              "column": 6,
+              "value": "係指教師最高學歷之學位名稱"
+            }
+          ]
+        },
+        {
+          "row": 21,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學術專長及研究"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "拒絕Html編碼"
+            },
+            {
+              "column": 6,
+              "value": "係指教師學術專長及研究領域。\n請填寫完整學術專長字句，勿呈現斷字之情形。\n【註：學術專長字句調整為35個中文字。】"
+            }
+          ]
+        },
+        {
+          "row": 22,
+          "cells": [
+            {
+              "column": 1,
+              "value": "備註：\n1. 凡填報「表12、學院/學群聘任教師」，請與【大學校院校務資料庫】之「教1.專兼任教師明細表」及【技專校院校務基本資料庫】之「表1-1教師基本資料表」進行教師總數比對，避免資訊落差。\n2. 配合【大學校院校務資料庫】之「教1.專兼任教師明細表」及【技專校院校務資料庫】之「表1-1教師基本資料表」。\n3.所有欄位拒絕Html編碼。regular expression：&([a-zA-Z]+|#[0-9]+|#x[0-9A-F]+);"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "表11、系所教師",
+      "rows": [
+        {
+          "row": 1,
+          "cells": [
+            {
+              "column": 1,
+              "value": "表11、學系所聘任教師\n(僅收「一般系所」及「學位學程」)"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學校\n唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "學校名稱"
+            },
+            {
+              "column": 3,
+              "value": "校庫學院\n唯一識別碼"
+            },
+            {
+              "column": 4,
+              "value": "學院名稱"
+            },
+            {
+              "column": 5,
+              "value": "校庫學系唯一識別碼"
+            },
+            {
+              "column": 6,
+              "value": "單位名稱"
+            },
+            {
+              "column": 7,
+              "value": "校庫教師\n唯一識別碼"
+            },
+            {
+              "column": 8,
+              "value": "姓名"
+            },
+            {
+              "column": 9,
+              "value": "性別"
+            },
+            {
+              "column": 10,
+              "value": "聘書職級"
+            },
+            {
+              "column": 11,
+              "value": "專兼任"
+            },
+            {
+              "column": 12,
+              "value": "借調"
+            },
+            {
+              "column": 13,
+              "value": "任職狀態"
+            },
+            {
+              "column": 14,
+              "value": "最高學歷(學校)"
+            },
+            {
+              "column": 15,
+              "value": "最高學歷(系所)"
+            },
+            {
+              "column": 16,
+              "value": "最高學歷(學位)"
+            },
+            {
+              "column": 17,
+              "value": "學術專長及研究"
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "cells": [
+            {
+              "column": 1,
+              "value": "★【技專】表1-1請剔除已離職名單。"
+            }
+          ]
+        },
+        {
+          "row": 6,
+          "cells": [
+            {
+              "column": 1,
+              "value": "欄位名稱"
+            },
+            {
+              "column": 2,
+              "value": "資料型態(Oracle)"
+            },
+            {
+              "column": 3,
+              "value": "Null"
+            },
+            {
+              "column": 4,
+              "value": "驗證規則"
+            },
+            {
+              "column": 7,
+              "value": "說明"
+            }
+          ]
+        },
+        {
+          "row": 7,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學校唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "依照學校單位唯一識別碼"
+            },
+            {
+              "column": 7,
+              "value": "校庫學校唯一識別碼。"
+            }
+          ]
+        },
+        {
+          "row": 8,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學校名稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[\\u4E00-\\u9FFF]+$"
+            },
+            {
+              "column": 7,
+              "value": "係指學校經教育部核定之中文名稱。"
+            }
+          ]
+        },
+        {
+          "row": 9,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學院唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "依照學院唯一識別碼"
+            },
+            {
+              "column": 7,
+              "value": "校庫學院唯一識別碼。"
+            }
+          ]
+        },
+        {
+          "row": 10,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學院名稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[\\u4E00-\\u9FFF]+$"
+            },
+            {
+              "column": 7,
+              "value": "係指學校填報之學院名稱。　"
+            }
+          ]
+        },
+        {
+          "row": 11,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學系唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "依照學系唯一識別碼"
+            },
+            {
+              "column": 7,
+              "value": "校庫學系唯一識別碼。"
+            }
+          ]
+        },
+        {
+          "row": 12,
+          "cells": [
+            {
+              "column": 1,
+              "value": "單位名稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[\\u4E00-\\u9FFF]+$"
+            },
+            {
+              "column": 7,
+              "value": "請填報學校「系所」及「學位學程」名稱。\n需與表5之【單位名稱】欄位一致。"
+            }
+          ]
+        },
+        {
+          "row": 13,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫教師唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "無"
+            },
+            {
+              "column": 7,
+              "value": "校庫教師唯一識別碼。"
+            }
+          ]
+        },
+        {
+          "row": 14,
+          "cells": [
+            {
+              "column": 1,
+              "value": "姓名"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "拒絕Html編碼"
+            },
+            {
+              "column": 7,
+              "value": "請填報教師姓名。"
+            }
+          ]
+        },
+        {
+          "row": 15,
+          "cells": [
+            {
+              "column": 1,
+              "value": "性別"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(男|女)$"
+            },
+            {
+              "column": 7,
+              "value": "請填報該主管之性別「男」、「女」。"
+            }
+          ]
+        },
+        {
+          "row": 16,
+          "cells": [
+            {
+              "column": 1,
+              "value": "聘書職級"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(教授|副教授|助理教授|講師|86年03月21日前之助教|軍護教師|運動教練)$"
+            },
+            {
+              "column": 7,
+              "value": "如『附錄二、聘書職級表』。"
+            }
+          ]
+        },
+        {
+          "row": 17,
+          "cells": [
+            {
+              "column": 1,
+              "value": "專兼任"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(專任|兼任)$"
+            },
+            {
+              "column": 7,
+              "value": "係指該教師類別為「專任；兼任」。                                                                         \n★【技專】表1-1請剔除已離職名單。"
+            }
+          ]
+        },
+        {
+          "row": 18,
+          "cells": [
+            {
+              "column": 1,
+              "value": "借調"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(無|本校借調至他校|本校借調至民間|本校借調至政府|他校借調入本校|民間借調入本校|政府借調入本校)$"
+            },
+            {
+              "column": 7,
+              "value": "係指該教師借調「無；本校借調至他校；本校借調至民間；本校借調至政府；他校借調入本校；民間借調入本校；政府借調入本校」之情形。"
+            }
+          ]
+        },
+        {
+          "row": 19,
+          "cells": [
+            {
+              "column": 1,
+              "value": "任職狀態"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(任教|帶職帶薪|留職停薪|續聘|新任|離職|其他)$"
+            },
+            {
+              "column": 7,
+              "value": "係指該教師之任職狀態為「任教；帶職帶薪；留職停薪；續聘；新任；離職；其他」。\n★【技專】表1-1請剔除已離職名單。"
+            }
+          ]
+        },
+        {
+          "row": 20,
+          "cells": [
+            {
+              "column": 1,
+              "value": "最高學歷(學校)"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "拒絕Html編碼"
+            },
+            {
+              "column": 7,
+              "value": "係指教師最高學歷之學校名稱。"
+            }
+          ]
+        },
+        {
+          "row": 21,
+          "cells": [
+            {
+              "column": 1,
+              "value": "最高學歷(系所)"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "拒絕Html編碼"
+            },
+            {
+              "column": 7,
+              "value": "係指教師最高學歷之系所名稱。"
+            }
+          ]
+        },
+        {
+          "row": 22,
+          "cells": [
+            {
+              "column": 1,
+              "value": "最高學歷(學位)"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "拒絕Html編碼"
+            },
+            {
+              "column": 7,
+              "value": "係指教師最高學歷之學位名稱"
+            }
+          ]
+        },
+        {
+          "row": 23,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學術專長及研究"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "拒絕Html編碼"
+            },
+            {
+              "column": 7,
+              "value": "係指教師學術專長及研究領域。\n請填寫完整學術專長字句，勿呈現斷字之情形。\n【註：學術專長字句調整為35個中文字。】"
+            }
+          ]
+        },
+        {
+          "row": 24,
+          "cells": [
+            {
+              "column": 1,
+              "value": "備註：\n1. 凡填報「表13、學系所聘任教師」，請與【大學校院校務資料庫】之「教1.專兼任教師明細表」及【技專校院校務基本資料庫】之「表1-1教師基本資料表」進行教師總數比對，避免資訊落差。\n2. 配合【大學校院校務資料庫】之「教1.專兼任教師明細表」及【技專校院校務資料庫】之「表1-1教師基本資料表」。\n3.所有欄位拒絕Html編碼。regular expression：&([a-zA-Z]+|#[0-9]+|#x[0-9A-F]+);"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "表12、一級單位",
+      "rows": [
+        {
+          "row": 1,
+          "cells": [
+            {
+              "column": 1,
+              "value": "表12、一級行政單位、一級學術單位及各類中心基本資料表"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學校\n唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "學校名稱"
+            },
+            {
+              "column": 3,
+              "value": "校庫單位\n唯一識別碼"
+            },
+            {
+              "column": 4,
+              "value": "單位名稱"
+            },
+            {
+              "column": 5,
+              "value": "單位類型"
+            },
+            {
+              "column": 6,
+              "value": "電話區碼"
+            },
+            {
+              "column": 7,
+              "value": "電話號碼"
+            },
+            {
+              "column": 8,
+              "value": "電話分機"
+            },
+            {
+              "column": 9,
+              "value": "傳真區碼"
+            },
+            {
+              "column": 10,
+              "value": "傳真號碼"
+            },
+            {
+              "column": 11,
+              "value": "傳真分機"
+            },
+            {
+              "column": 12,
+              "value": "電子郵件"
+            },
+            {
+              "column": 13,
+              "value": "單位網址"
+            },
+            {
+              "column": 14,
+              "value": "是否獨立聘任教師"
+            },
+            {
+              "column": 15,
+              "value": "是否有獨立研究成效者"
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "cells": [
+            {
+              "column": 1,
+              "value": "欄位名稱"
+            },
+            {
+              "column": 2,
+              "value": "資料型態"
+            },
+            {
+              "column": 3,
+              "value": "Null"
+            },
+            {
+              "column": 4,
+              "value": "驗證規則"
+            },
+            {
+              "column": 6,
+              "value": "說明"
+            }
+          ]
+        },
+        {
+          "row": 6,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫學校唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "依照學校單位唯一識別碼"
+            },
+            {
+              "column": 6,
+              "value": "校庫學校唯一識別碼。"
+            }
+          ]
+        },
+        {
+          "row": 7,
+          "cells": [
+            {
+              "column": 1,
+              "value": "學校名稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[\\u4E00-\\u9FFF]+$"
+            },
+            {
+              "column": 6,
+              "value": "係指學校經教育部核定之中文名稱。"
+            }
+          ]
+        },
+        {
+          "row": 8,
+          "cells": [
+            {
+              "column": 1,
+              "value": "校庫單位唯一識別碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "無"
+            },
+            {
+              "column": 6,
+              "value": "需與表8或表11之「校庫單位唯一識別碼」一致。"
+            }
+          ]
+        },
+        {
+          "row": 9,
+          "cells": [
+            {
+              "column": 1,
+              "value": "單位名稱"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[\\u4E00-\\u9FFF]+$"
+            },
+            {
+              "column": 6,
+              "value": "請填報學校「一級行政單位部門、「一級學術單位」及「各類中心」，例如教務處、秘書室、人事室、通識中心…。\n需與表8或表11之「校庫單位唯一識別碼」一致。"
+            }
+          ]
+        },
+        {
+          "row": 10,
+          "cells": [
+            {
+              "column": 1,
+              "value": "單位類型"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(一級行政單位|一級學術單位|其他單位)$"
+            },
+            {
+              "column": 6,
+              "value": "係指「一級行政單位；一級學術單位；其他單位」。\n【註：「一級學術單位」不包括學院、學系所、學位學程及特殊專班等。】"
+            }
+          ]
+        },
+        {
+          "row": 11,
+          "cells": [
+            {
+              "column": 1,
+              "value": "電話區碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^((02[235-8]|04[23])\\d{7}|(03[2-689]|04[78]|05[2-7]|06[235-79]|(049|07)[2-9]|08[478])\\d{6}|(082[2-57-9]|(037|089)[2-9])\\d{5}|(0826[6]|0836[2-9])\\d{4})$"
+            },
+            {
+              "column": 6,
+              "value": "係指各縣市所屬電話區碼，如02、037、04。\n【註：請依交通部提供之「電信網路編碼計畫說明書」核對區碼為正確格式，且電話區碼僅能填寫校本部、分部/分校或校外教學之縣市別區碼】"
+            }
+          ]
+        },
+        {
+          "row": 12,
+          "cells": [
+            {
+              "column": 1,
+              "value": "電話號碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 6,
+              "value": "係指行政單位及各類中心電話號碼。\n如格式一：7736-5678(4碼-4碼)；\n格式二：273-4567(3碼-4碼)；格式三：373-124(3碼-3碼)。\n【註：請依交通部提供之「電信網路編碼計畫說明書」核對號碼為正確格式】"
+            }
+          ]
+        },
+        {
+          "row": 13,
+          "cells": [
+            {
+              "column": 1,
+              "value": "電話分機"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[0-9]+$"
+            },
+            {
+              "column": 6,
+              "value": "係指行政單位及各類中心電話分機號碼。"
+            }
+          ]
+        },
+        {
+          "row": 14,
+          "cells": [
+            {
+              "column": 1,
+              "value": "傳真區碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^((02[235-8]|04[23])\\d{7}|(03[2-689]|04[78]|05[2-7]|06[235-79]|(049|07)[2-9]|08[478])\\d{6}|(082[2-57-9]|(037|089)[2-9])\\d{5}|(0826[6]|0836[2-9])\\d{4})$|^無$"
+            },
+            {
+              "column": 6,
+              "value": "係指各縣市所屬電話區碼，如02、037、04。\n【填列原則：若行政單位及各類中心無公務傳真號碼，請填寫「無」】\n【註：請依交通部提供之「電信網路編碼計畫說明書」核對區碼為正確格式，且傳真區碼僅能填寫校本部、分部/分校或校外教學之縣市別區碼】"
+            }
+          ]
+        },
+        {
+          "row": 15,
+          "cells": [
+            {
+              "column": 1,
+              "value": "傳真號碼"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 6,
+              "value": "係指行政單位及各類中心傳真號碼。\n如格式一：7736-5678(2碼-4碼-4碼)；\n格式二：273-4567(2碼-3碼-4碼)；格式三：373-124(3碼-3碼-3碼)。\n【填列原則：若行政單位及各類中心無公務傳真號碼，請填寫「無」；若有分機，填寫格式為7736-5678「轉」1234。(請勿用#或其他符號呈現)】\n【註：請依交通部提供之「電信網路編碼計畫說明書」核對號碼為正確格式】"
+            }
+          ]
+        },
+        {
+          "row": 16,
+          "cells": [
+            {
+              "column": 1,
+              "value": "傳真分機"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[0-9]+$"
+            },
+            {
+              "column": 6,
+              "value": "係指行政單位及各類中心傳真分機號碼。"
+            }
+          ]
+        },
+        {
+          "row": 17,
+          "cells": [
+            {
+              "column": 1,
+              "value": "電子郵件"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^[a-zA-Z0-9\"]+[\\w\\$\\*\\+\\-\\?\\/\\^\\|!#%&'=`{}~ \"]*(\\.[\\w\\$\\*\\+\\-\\?\\/\\^\\|!#%&'=`{}~ \"]+)*@[a-zA-Z0-9]+[a-zA-Z0-9-]*(\\.[a-zA-Z0-9]+)*$"
+            },
+            {
+              "column": 6,
+              "value": "係指行政單位及各類中心聯絡電子郵件。"
+            }
+          ]
+        },
+        {
+          "row": 18,
+          "cells": [
+            {
+              "column": 1,
+              "value": "單位網址"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^https?:\\/\\/(www\\.)?[\\w]+([\\.-]\\w+)+([\\/\\?]\\S*)*$"
+            },
+            {
+              "column": 6,
+              "value": "係指行政單位及各類中心入口網址，如http://tcx.yuntech.edu.tw/\n【填列原則：請填寫行政單位及各類中心完整網址，勿填學校首頁。若行政單位及各類中心無入口網址，請填寫「本單位無專門網址」】"
+            }
+          ]
+        },
+        {
+          "row": 19,
+          "cells": [
+            {
+              "column": 1,
+              "value": "是否獨立聘任教師"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(是|否)$"
+            },
+            {
+              "column": 6,
+              "value": "有聘任86/3/21前之助教或教師從事教學事項者，請填報「是」。"
+            }
+          ]
+        },
+        {
+          "row": 20,
+          "cells": [
+            {
+              "column": 1,
+              "value": "是否有獨立研究成效者"
+            },
+            {
+              "column": 2,
+              "value": "string"
+            },
+            {
+              "column": 3,
+              "value": "N"
+            },
+            {
+              "column": 4,
+              "value": "regular expression：^(是|否)$"
+            },
+            {
+              "column": 6,
+              "value": "有研究成效之情事者，請填報「是」。"
+            }
+          ]
+        },
+        {
+          "row": 21,
+          "cells": [
+            {
+              "column": 1,
+              "value": "備註：\n1.配合【大學校院校務資料庫】之「基本資料7.行政單位及各類中心基本資料表」、「職6.學校「系、所、學位學程、特殊專班、境外專班行政單位及各類中心」聯絡資料表」及【技專校院校務資料庫】之「表13-4.學校行政單位及各類中心基本資料表」。\n2.所有欄位拒絕Html編碼。regular expression：&([a-zA-Z]+|#[0-9]+|#x[0-9A-F]+);"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "附錄一、縣市別",
+      "rows": [
+        {
+          "row": 1,
+          "cells": [
+            {
+              "column": 1,
+              "value": "縣市別"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "cells": [
+            {
+              "column": 1,
+              "value": "北"
+            },
+            {
+              "column": 2,
+              "value": "中"
+            },
+            {
+              "column": 3,
+              "value": "南"
+            },
+            {
+              "column": 4,
+              "value": "東"
+            },
+            {
+              "column": 5,
+              "value": "外島"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "cells": [
+            {
+              "column": 1,
+              "value": "臺北市"
+            },
+            {
+              "column": 2,
+              "value": "臺中市"
+            },
+            {
+              "column": 3,
+              "value": "嘉義縣"
+            },
+            {
+              "column": 4,
+              "value": "宜蘭縣"
+            },
+            {
+              "column": 5,
+              "value": "澎湖縣"
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "cells": [
+            {
+              "column": 1,
+              "value": "基隆市"
+            },
+            {
+              "column": 2,
+              "value": "彰化縣"
+            },
+            {
+              "column": 3,
+              "value": "嘉義市"
+            },
+            {
+              "column": 4,
+              "value": "花蓮縣"
+            },
+            {
+              "column": 5,
+              "value": "金門縣"
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "cells": [
+            {
+              "column": 1,
+              "value": "新北市"
+            },
+            {
+              "column": 2,
+              "value": "南投縣"
+            },
+            {
+              "column": 3,
+              "value": "臺南市"
+            },
+            {
+              "column": 4,
+              "value": "臺東縣"
+            },
+            {
+              "column": 5,
+              "value": "連江縣"
+            }
+          ]
+        },
+        {
+          "row": 6,
+          "cells": [
+            {
+              "column": 1,
+              "value": "桃園市"
+            },
+            {
+              "column": 2,
+              "value": "雲林縣"
+            },
+            {
+              "column": 3,
+              "value": "高雄市"
+            }
+          ]
+        },
+        {
+          "row": 7,
+          "cells": [
+            {
+              "column": 1,
+              "value": "新竹縣"
+            },
+            {
+              "column": 3,
+              "value": "屏東縣"
+            }
+          ]
+        },
+        {
+          "row": 8,
+          "cells": [
+            {
+              "column": 1,
+              "value": "新竹市"
+            }
+          ]
+        },
+        {
+          "row": 9,
+          "cells": [
+            {
+              "column": 1,
+              "value": "苗栗縣"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "附錄二、聘書職級表",
+      "rows": [
+        {
+          "row": 1,
+          "cells": [
+            {
+              "column": 1,
+              "value": "聘書職級表"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "cells": [
+            {
+              "column": 1,
+              "value": "教授"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "cells": [
+            {
+              "column": 1,
+              "value": "副教授"
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "cells": [
+            {
+              "column": 1,
+              "value": "助理教授"
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "cells": [
+            {
+              "column": 1,
+              "value": "講師"
+            }
+          ]
+        },
+        {
+          "row": 6,
+          "cells": [
+            {
+              "column": 1,
+              "value": "86年03月21日前之助教"
+            }
+          ]
+        },
+        {
+          "row": 7,
+          "cells": [
+            {
+              "column": 1,
+              "value": "軍護教師\n(技職部份：教官、部派護理教師、實習指導教師歸為軍護教師)"
+            }
+          ]
+        },
+        {
+          "row": 8,
+          "cells": [
+            {
+              "column": 1,
+              "value": "運動教練"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "source_path": "/home/cys/mnt/openinfo/整合平台暨一覽表/★整合平台行政相關資料/一覽表/115年度/匯入格式/115學年度大專校院一覽表匯入格式.xls"
+}

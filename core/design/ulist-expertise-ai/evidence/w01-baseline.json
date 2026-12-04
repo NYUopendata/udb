@@ -1,0 +1,970 @@
+{
+  "recorded_at": "2026-11-04T03:30:21.977117+00:00",
+  "cli": {
+    "branch": "docs/ulist-cli-migration-plan",
+    "base_commit": "b63273b452a9a59e1d9080456c9c764125d34339",
+    "pre_existing_changes": [
+      {
+        "status": "M ",
+        "path": "ore/design/ulist-cli-migration/batch-lifecycle.md",
+        "sha256": null,
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": " M",
+        "path": "core/design/ulist-cli-migration/expertise-diff.md",
+        "sha256": "7caaab5eadaac1468719556d4955d2d80cde4efceee9a33f101aed7ce5435b61",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": " M",
+        "path": "docker/ulist-import-mssql/expected/expertise-diff.sql",
+        "sha256": "2f86cf79c973b401168cf1cd17689187ec0d8a90812066861238be460ac5e7d4",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": " M",
+        "path": "docker/ulist-import-mssql/test-command-sequence.py",
+        "sha256": "a1269425e9c73767bed95a3f53f226016a12bca61f184aaf87c5f34ae80fc076",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": " M",
+        "path": "docker/ulist-import-mssql/test-expertise-diff.py",
+        "sha256": "86f460f59a67d81f2b45f79ee2538b9887dba41c1d7cc9a7d9c93352d8bf7947",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": " M",
+        "path": "src/ulist-cli/README.md",
+        "sha256": "a8cb0303cb6f8bd17573d656c4b4a9a2ab851200c7a68350de58a9643d5fcb67",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": " M",
+        "path": "src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseComparison.cs",
+        "sha256": "0281e28c765f8b296a15a487d28058895f5d871e5da63bbf28ace2fc33a7874e",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": " M",
+        "path": "src/ulist-cli/src/IPWeb.Ulist.Application/ImportCandidatePlanner.cs",
+        "sha256": "f0488a4b19d32f683a0ed77c5e841d14b2561615037b82f8eb44c3e389475051",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": " M",
+        "path": "src/ulist-cli/src/IPWeb.Ulist.Application/ImportCandidateQuality.cs",
+        "sha256": "1ed1da3d17de4f113e47942d3e043c44267c4bb6189f3eb5f70ce7ce2960fd5f",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": " M",
+        "path": "src/ulist-cli/src/IPWeb.Ulist.Application/ImportRowProjector.cs",
+        "sha256": "8f974c7b7e99b4db2c56773ad2494c7f15298344b3740a5136b9254bfca75160",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": " M",
+        "path": "src/ulist-cli/src/IPWeb.Ulist.Cli/CliHost.cs",
+        "sha256": "47f262e94af8101a10b17733afecc03e43d919e8eb0e11c77572bd8c9b2badc5",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": " M",
+        "path": "src/ulist-cli/src/IPWeb.Ulist.Cli/ExpertiseCommand.cs",
+        "sha256": "e3b72061379d920de2599895a85005f3cc3609a046d6a7215420a8e234ac55d1",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": " M",
+        "path": "src/ulist-cli/src/IPWeb.Ulist.Domain/Rules/ImportDurationValidation.cs",
+        "sha256": "3acd1a675ff7b96e47e37acdabf6dfd001b40524541a0a0a0057a8a1d9dc24a7",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": " M",
+        "path": "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ImportStorageContract.cs",
+        "sha256": "b63922d1cf674660ad7f11ffa8e9bd3363a70c17f8fb66a93adefb4f97ce02c9",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": " M",
+        "path": "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/Sql/ErrorReports/EduSystemInfoError.sql",
+        "sha256": "454206cb93d3e80f1be56df63fa2587613f6bf52a0fc410a944b99a8a2b1d7af",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": " M",
+        "path": "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/Sql/ReadExpertiseComparison.sql",
+        "sha256": "91506c23acde43e5d6f0e73500c56025b7d2a041269be79bdf15c9f82a0f18b6",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": " M",
+        "path": "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/SqlBatchLifecycleStore.cs",
+        "sha256": "781cc8a90fbaa7b13ff54e151099b4ec738e273aacab620897d710eab2751aff",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": " M",
+        "path": "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/SqlExpertiseQueryService.cs",
+        "sha256": "30757c63c578a3de7008d3bdd67be02005cd8d1fd8ce9987f466a5a59061888c",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": " M",
+        "path": "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/SqlMaterialQueryService.cs",
+        "sha256": "bf4db23d6b1b0c26485a0c06b3c47a67edc17980adc3f8f0bab1b790425fd572",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": " M",
+        "path": "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/BatchLifecycleDatabaseTests.cs",
+        "sha256": "ef9f35a7f921c781a4a3ce2cc39c2178b2921d63eb30743e713c47dba2875114",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": " M",
+        "path": "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ExpertiseDatabaseTests.cs",
+        "sha256": "5048a2ac2ebf456e8bfb940d9b3d5162ab98eaf16d2e748a61f96fe7459813cb",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": " M",
+        "path": "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ImportCommitDatabaseTests.cs",
+        "sha256": "ba0b25d1c0b5386405412df30be06cc69b16d9d45d5fd8541496a7b51dfe77c0",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": " M",
+        "path": "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/MaterialDatabaseTests.cs",
+        "sha256": "1d1c10ee846432db1be8f0b866462f80e1bcbf9b25237a664745eed9d72e24ee",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": " M",
+        "path": "src/ulist-cli/tests/IPWeb.Ulist.LegacyOracle/ProjectionCompatibility.cs",
+        "sha256": "225c55142aacd5b4055ee0eb026e928cf360be2b7aeb7b7c4232108c497dc46f",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": " M",
+        "path": "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/CollegeManagerQualityTests.cs",
+        "sha256": "dd25769fa25519022f47c69ae583c284b3fcda2e7f1969d3fb3b90831bad5502",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": " M",
+        "path": "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ExpertisePlannerTests.cs",
+        "sha256": "c3f5420b2659c016c3d8fe86d0c9e700f3d38ac8f4557478aff70c2ba93045bb",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": " M",
+        "path": "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ImportAcceptanceBoundaryTests.cs",
+        "sha256": "f4ec609c93a126ae8a99368da30da6e6d36e0335942bbf7584c8db5757f74d6c",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": " M",
+        "path": "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ImportCandidateTests.cs",
+        "sha256": "0c9f50b10ff6477e02db3a1b3c98027ac21e64ab60dfefecc36da4cd56a8c13f",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": " M",
+        "path": "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ImportProjectionTests.cs",
+        "sha256": "4812ba5503758df7c694d0916ccfd7c5c10ebd276befaff30d6b58024c461843",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": " M",
+        "path": "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/LegacyProjectionTests.cs",
+        "sha256": "b04a2b9183f3aae5986239fb8e10fc92e5d856faf6732787a6a6e0e6e0fee7ff",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": "??",
+        "path": "core/design/ulist-cli-migration/conversion-write-integrity.md",
+        "sha256": "c94167dcf55b350e89ea24b2d271626be96728a7312f15ac507295c81933b121",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": "??",
+        "path": "core/design/ulist-cli-migration/evidence/115-first-batches-removed-20261103.json",
+        "sha256": "e33a6e307b479e351def593938282db748406186098302c26d7d2edae89f5cd8",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": "??",
+        "path": "core/design/ulist-cli-migration/evidence/batch-remove-optional-20261103.json",
+        "sha256": "d41e6c08ab89fea572f15afaf975ea29b9c02dc7f431323afd2f2985e2bebd98",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": "??",
+        "path": "core/design/ulist-cli-migration/evidence/conversion-write-integrity-20261103.json",
+        "sha256": "71bca62c060d1fc712e1312ac1425d8066e7ba94dc0c061bb78d948ea41a9b00",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": "??",
+        "path": "core/design/ulist-cli-migration/evidence/numeric-write-integrity-20261103.json",
+        "sha256": "cb6e1a6aba2564ce5bf4feedf0bb5a10ca9cc9b0cc6baa98edad22ddc3f1aa46",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": "??",
+        "path": "core/design/ulist-cli-migration/evidence/rank-null-president-20261103.json",
+        "sha256": "49abbc30472a88d21587b296d9440c364e9d0f84a39b94dac7a4dcfa2b5e3407",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": "??",
+        "path": "core/design/ulist-cli-migration/numeric-write-integrity.md",
+        "sha256": "31576630938a64567aa84ea31a6a2f9093b887290fd85d5891c7d3e29f9074ba",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": "??",
+        "path": "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/NumericWriteIntegrityDatabaseTests.cs",
+        "sha256": "b51804733d6a0927294d699066e35f01994e4d449afeaff50e82511e2e51e809",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": "??",
+        "path": "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/TeacherRankNullDatabaseTests.cs",
+        "sha256": "426e4ac087c781553fe6c4c98c7cd8271a6f681c759fb03e32b2693a0f7737bc",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": "??",
+        "path": "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/NumericWriteIntegrityTests.cs",
+        "sha256": "da930be9fa34431ced940733c14ba8c5843e73c0c0702715d77df8bca9e2e297",
+        "classification": "pre-existing: exclude from AI migration commits"
+      },
+      {
+        "status": "??",
+        "path": "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/TeacherStorageVocabularyTests.cs",
+        "sha256": "39a17312dac732ab08fd8597e44d91f519877d61037a2bb6ade674b5bf9f8892",
+        "classification": "pre-existing: exclude from AI migration commits"
+      }
+    ]
+  },
+  "python": {
+    "commit": "096546cfc6bd17f29f9f9f1825c03f3f88916daf",
+    "working_tree_clean": true,
+    "files": {
+      "Scripts/ExpertiseCheck/expertise/README.md": "9fcfa83e380b3dee7cbf04516249e140a2c34a73139e6f541298778b1a93fbc4",
+      "Scripts/ExpertiseCheck/expertise/__init__.py": "8e284433fbf562055475f2df2d7f7521e5425a4960c22c56d4a2f2a9934722c1",
+      "Scripts/ExpertiseCheck/expertise/classification.py": "dc70de7c60fec3aacb56e58652b979ff3b91816583125c26efa172fb57882dd6",
+      "Scripts/ExpertiseCheck/expertise/corpus.py": "830514094a4bdc06e631dccad6e4979d7a615eca20124d0e4bce9786b5223359",
+      "Scripts/ExpertiseCheck/expertise/database.py": "31f3a9aa553c0d71f18566b73fc65501cd74b1966c6b5c9046aa0ea1d8eb2410",
+      "Scripts/ExpertiseCheck/expertise/dataset.py": "144114a41d139a915f69e68b46c08a2e33c5f2c59f85dab4ea7f2002524aa39b",
+      "Scripts/ExpertiseCheck/expertise/decision.py": "b1001782d34daa0678436ceb3d2e8fe37b5ed19a37e4b8b833a7cc5fc333d495",
+      "Scripts/ExpertiseCheck/expertise/length_check.py": "19c717f6139a6124efe73c0bc8d361cb429ce6e11ccf57f904ea1e5eb5d14a4d",
+      "Scripts/ExpertiseCheck/expertise/methods.py": "4bf8e36c5634bb5386fa401d343ba15a2387045d2efc66f8e8296ab7ced699b4",
+      "Scripts/ExpertiseCheck/expertise/predicate.py": "31555d6b32f740f2951f4236c66dadad01f90636ee9186764ab21fbf7832d48f",
+      "Scripts/ExpertiseCheck/expertise/remark_methods.py": "457f605bb24e20ad00a88138ed95e470df7779aa6964db7b7bd3d2d105b5f157",
+      "Scripts/ExpertiseCheck/expertise/remarks.py": "5b2f60034c056695ea279d05741daba069de09bdeb4f2130be16c41f753de78e",
+      "Scripts/ExpertiseCheck/expertise/report.py": "b81025f7ddd13bcf10420dbc43d8bfde62e28614be4579a62f8f67e4e774f90e",
+      "Scripts/ExpertiseCheck/expertise/requirements.txt": "207aa275c1897117a0d7df5ff5ea9a373b8dac507c7c69b2ac5b0167ad943a38",
+      "Scripts/ExpertiseCheck/expertise/test_experiment.py": "a3c3f69025a66b98ee0007c89ab173a8db3fbccf1a925a5dfa4d1de71949bcea",
+      "Scripts/ExpertiseCheck/expertise/test_length_check.py": "1b1c1b932757a83a85cf256aee94e0aea326bb6dea718d2979e324f62ee14e1b",
+      "Scripts/ExpertiseCheck/expertise/test_methods.py": "c65700a7a3dd216f75be0270b1f90985cbe56b5c639fe4277104789b58364035",
+      "Scripts/ExpertiseCheck/expertise/test_multilabel.py": "fecbd987dc365bbed4c8511217825d8b45267c8722e0912099b339c0742b6bf9",
+      "Scripts/ExpertiseCheck/expertise/test_production.py": "0ed66b0f778b2ee1a9cb6d56bc07e6971241a1bd19b6dd3dc53d9fec2e568e87",
+      "Scripts/ExpertiseCheck/expertise/test_remarks.py": "8c94cb9e47f603b0e239fb56c29f146068799307b85f885f300096f57ac73305",
+      "Scripts/ExpertiseCheck/expertise/test_report.py": "743135a6039467e28c3bc4db66d4a4f0f3d8a14c4adf0c9ef73d96f1528479fd",
+      "Scripts/ExpertiseCheck/expertise/test_timing.py": "496e8146be984806618f3298d4f5126d7bd118513d73437534546dcb34ad3cde",
+      "Scripts/ExpertiseCheck/expertise_check.py": "80cafc8682c040b293c82fa2d1c2342e2e2a1b58122e8e60d2811ae5c20988bb"
+    },
+    "dependencies": {
+      "openpyxl": "3.1.5",
+      "pymssql": "2.3.13"
+    }
+  },
+  "local_deployment": {
+    "resolved_path": "/home/cys/.local/share/udb/ulist/releases/annual-expertise-043f711d9fbc7df4",
+    "files": {
+      "DocumentFormat.OpenXml.Framework.dll": "ff3ed8318388d84fa5bbc5736df6144ecfa3165c0b95f6b45b5330f463edf7ae",
+      "DocumentFormat.OpenXml.dll": "ee2a31ff79db570e2eb98ec7513b222f2b8c6bfcb638d66c2cec8255b0bbe499",
+      "IPWeb.Ulist.Application.dll": "a7fce9c2406ea07811b2c93f1c25919455d85b00417e970107d0c42e6af63b67",
+      "IPWeb.Ulist.Application.pdb": "b6fe8d187d27e15cee7a352df0df36527cd44c9f1f172b25594a5338e9a9b18e",
+      "IPWeb.Ulist.Contracts.dll": "9eb260fae8e4f247936eac5eb2845a88f97b17b544f3d915a479f4edb19d87e1",
+      "IPWeb.Ulist.Contracts.pdb": "3151c6ed99309fbdf947792160cc8c5bca74a27cd1e1f0e3fad67ea88c211600",
+      "IPWeb.Ulist.Documents.dll": "4509c82efcc8219bd4107fe84b06b5939a399564f6ac76a2ad277dfaada51892",
+      "IPWeb.Ulist.Documents.pdb": "f3d57f89e12d08ad8af91d626218f3e13b8f5fc4ce0da845cd94028f3e3cd4bf",
+      "IPWeb.Ulist.Domain.dll": "cad664ab64214b627b537cb5c8a60ddd84888a0155eeec8ab46d6910e05bf042",
+      "IPWeb.Ulist.Domain.pdb": "00f3240173a852aa0acc148b1a7b4602363b2f417d4b099f5fc71e57dcd8feb3",
+      "IPWeb.Ulist.Infrastructure.dll": "538647d2588d9c82e4afce95e239f2d5b6b78e3a34c34f8c7930b563501a8d25",
+      "IPWeb.Ulist.Infrastructure.pdb": "a04c5e250193eaa5addfb4b73708eb925ec723034ada4b6ad202c9f9df94aef3",
+      "Microsoft.Bcl.Cryptography.dll": "deb31442bbf2091efa5ebe919b7598d56708593df04143d8aefc27f5ecd622d6",
+      "Microsoft.Data.SqlClient.Extensions.Abstractions.dll": "7fa21b488a3569731b0230feb0e8f8779d22aa4f451c1e6264af51264af82510",
+      "Microsoft.Data.SqlClient.Internal.Logging.dll": "3a0d800c1ccbc41a427df0e84186488bfc1b5936bae6b5f6a732cb54877ac18f",
+      "Microsoft.Data.SqlClient.dll": "8aa7713382ca7cb7e1b6bfee57752af3ee9ed20859029b78647ff580259fe7c6",
+      "Microsoft.Extensions.Caching.Abstractions.dll": "40ce08ebef5e9cc067cc990606326e08e51e5629fde34b73c32d228454e15aec",
+      "Microsoft.Extensions.Caching.Memory.dll": "3f25405786e58b6f06e39bf65fbb33f29004b1cc6d9b32deca000053950f6fb0",
+      "Microsoft.Extensions.DependencyInjection.Abstractions.dll": "7c97c4463fe0fc11d1f22f4d160b2bd2288981adf1de2717a6ff3fb993ddf294",
+      "Microsoft.Extensions.Logging.Abstractions.dll": "a76a735b63e6ef3b0bf41ff92423cbd16103b8952e8306140a9bd650346034dc",
+      "Microsoft.Extensions.Options.dll": "235e20ce146da867eebf0cec31a7760fb87cd4e21cd2cac6149df04a2f296a40",
+      "Microsoft.Extensions.Primitives.dll": "a80c5ad78ada8ad98ad48b5a746d14796c55979b0f00f0bf2a14781adecc9b01",
+      "Microsoft.IdentityModel.Abstractions.dll": "613fd94ff39ce6ff90666e062e93d5d5ea7fdeae93aaab2bf2cb6f5c87cea39d",
+      "Microsoft.IdentityModel.JsonWebTokens.dll": "d1af130b42eaa6e8b5b45b0a48d286e7a282f2b67f5809aeb828aaa909d94891",
+      "Microsoft.IdentityModel.Logging.dll": "b2b89896da6f307fe4c7fba033f4f629ce43b92cc6d28c7daa024a4e5cd68dbd",
+      "Microsoft.IdentityModel.Protocols.OpenIdConnect.dll": "f19f659e8533ad2b0d4650779231efd0e25247df72c127b57cfdbf186be8d256",
+      "Microsoft.IdentityModel.Protocols.dll": "647f131d0fd0a66802a80adc9cc38fe02aa2caf78d6f58796e758829541b16de",
+      "Microsoft.IdentityModel.Tokens.dll": "21c943ec715d8771c3a711ad78fc109adceac0e002f67a76f3bca33d195d0f5f",
+      "Microsoft.SqlServer.Server.dll": "a9dca1b42bc875f966b78b2c0880e62b838f0ed6567166d7f1f07ae4b76ec4bf",
+      "System.Configuration.ConfigurationManager.dll": "bdaebf0af97a5d49ea1f4b3e21a1f09a16c44322ac1f0ad2f9160990f237ce3c",
+      "System.Diagnostics.EventLog.dll": "2a7134494478037c4e6eecaf92ab6f9bc3339cdfb864f8e2300427f150efcda1",
+      "System.IO.Packaging.dll": "1f27c2b1f02a185b370ef9d801597074b0ee09e338c6cf89193e403f7808821c",
+      "System.IdentityModel.Tokens.Jwt.dll": "d6026966eb5304c2e3bdb3bc091a94d204dcb27696a61cdc89d1abf5259e24ca",
+      "System.Security.Cryptography.Pkcs.dll": "fee526bc764c85a873764022d61247a0d68f87dc9efcb7ef0de1b5136d8fc6cc",
+      "System.Security.Cryptography.ProtectedData.dll": "2a5552fd7b26739c5bf8c1d4aa94987c4977700b24d3176f95da9d2ad0ce2f50",
+      "System.Threading.RateLimiting.dll": "193c65680fa3e88ccaba562f55755263b3cf2d26ad851f7e7e4fe72d08e53358",
+      "cs/Microsoft.Data.SqlClient.resources.dll": "cb935f56eb0d1805a425e4c2a9be413f6a1f1be59214fe2c08729ced252330d3",
+      "de/Microsoft.Data.SqlClient.resources.dll": "5f910f31b46ecc3d2e5e0366697e9b1e3ad644f0a384832c4c614dc59b54bbd8",
+      "deployment.json": "9e2900f5e6625d683bd645a9809e81406cfebe4d9103ccbc654352a0c3e6c56b",
+      "es/Microsoft.Data.SqlClient.resources.dll": "658c32c4aeb68412fd90e11eb7be15116f215d2d6d431d61285bbc879dce932b",
+      "fr/Microsoft.Data.SqlClient.resources.dll": "6775c1b9dd9c95ffd253d44b6a4a69a240c15c254003a2fbf06049f518f59c50",
+      "it/Microsoft.Data.SqlClient.resources.dll": "fe2f3ce03dcf423bc438628d88152f00de18c70dff0655347e8b1befcabcf245",
+      "ja/Microsoft.Data.SqlClient.resources.dll": "f003b0acf02b1bf5a36618f2297c448684010c449ef88d48ab2623a08bb08766",
+      "ko/Microsoft.Data.SqlClient.resources.dll": "be33c662090e894ef902e038d09f1fed496ef2a2898a5c3fcc33d812c39aa85e",
+      "pl/Microsoft.Data.SqlClient.resources.dll": "117e33bf4cf004f181bbf43087973ee51d92e71bb4a1062859ae79601045c4d5",
+      "pt-BR/Microsoft.Data.SqlClient.resources.dll": "1141c235fdedd54f2b1bd4b4abc4572e84308bf80efe88de63a6816ce7f09ef5",
+      "ru/Microsoft.Data.SqlClient.resources.dll": "a78663649206ff49aac4ecc8380a68004582ea769c7dfd2fcff5eedff887f869",
+      "runtimes/unix/lib/net9.0/Microsoft.Data.SqlClient.dll": "f4c6a8822a5d078ed9d3466d05a0936eba301135aa75014d02c8d53f11cd9f0f",
+      "runtimes/win/lib/net10.0/System.Security.Cryptography.Pkcs.dll": "af14ca7e101cfbfb47f977aca1515f0e70e0b1e2f8b0e8d93c485e414ba9cd8c",
+      "runtimes/win/lib/net9.0/Microsoft.Data.SqlClient.dll": "f4c6a8822a5d078ed9d3466d05a0936eba301135aa75014d02c8d53f11cd9f0f",
+      "runtimes/win/lib/net9.0/System.Diagnostics.EventLog.Messages.dll": "bb600b226a6d90db05dd0cc8993b0961a6286c8e2cd65917dd4a901f38a991f4",
+      "runtimes/win/lib/net9.0/System.Diagnostics.EventLog.dll": "dd772295a5fb589ed8121f48ddad4e3de5648681e073a11705865a61fc3d020d",
+      "runtimes/win-arm64/native/Microsoft.Data.SqlClient.SNI.dll": "1e2f4c85f28a788328d26e3d435518ab3e0f8cc75abac91ecae2661af60630fc",
+      "runtimes/win-x64/native/Microsoft.Data.SqlClient.SNI.dll": "e61ee1f20bb345147f85820b0d03c2b154bf9cd6b4971708114bb4782fd35b26",
+      "runtimes/win-x86/native/Microsoft.Data.SqlClient.SNI.dll": "072bdfc67e18cf3349581551e1853658be9c1c2dcb5694ebcc3f539e9dab38d5",
+      "tr/Microsoft.Data.SqlClient.resources.dll": "648dd91a4478e4f949eb35fdb7b6499ac54d6d1a1300cb260004d518ab7d9915",
+      "ulist": "043f711d9fbc7df488f677adab598c4efe8e256f1980c5ab1a6cee7608f00ab1",
+      "ulist.deps.json": "8f35a49beda5768dfb15ea522a19db55e82bd516865f74ee6275604c24932e47",
+      "ulist.dll": "e1a40b10e0a60be28e5f2374947d57fec63a5f91ed6908e5c91da3ac04b9681d",
+      "ulist.pdb": "345b06c9c8b54fd80f3a1df1cf88d4a08802fc08a2345aecbb46f49a3e1b3185",
+      "ulist.runtimeconfig.json": "9950d4583cfc9a106857c0d5b8a75b53e8774852b57b80bc3823a74d44a4d87f",
+      "zh-Hans/Microsoft.Data.SqlClient.resources.dll": "574dd9654fe53aa1ecb1e0f72bdccd03365abd74f03ae75da20c01f9f28221e2",
+      "zh-Hant/Microsoft.Data.SqlClient.resources.dll": "5e549a4db9987d8d1a48e70b785833de4c8da92cc284ec1b8653b8c1f8c0a4b3"
+    }
+  },
+  "verification": {
+    "python_unittest": {
+      "passed": 40,
+      "log_sha256": "921a4242bf2a7292027282c59c5a6130049bb651a6f463df106501c49529618b",
+      "command": "python3 -m unittest discover -s Scripts/ExpertiseCheck/expertise -p 'test_*.py' -v"
+    },
+    "cli_build": {
+      "warnings": 0,
+      "errors": 0,
+      "log_sha256": "1cf124fe3445c26f8f08f63da1951c9f2907cfcf4ee851223dd399065c6c2d03"
+    },
+    "cli_unit_tests": {
+      "passed": 608,
+      "failed": 0,
+      "skipped": 0,
+      "trx_sha256": "71de823290d7957ed068c1babae6ee63179cc47abdf6fa783b3febb5fbcdf3a8"
+    }
+  },
+  "limitations": [
+    "No production writes or paid API calls.",
+    "Formal Python 16720-case manifest not yet located; research backtests are not B04 source.",
+    "Windows website build and API deployment settings not yet established."
+  ],
+  "schema": {
+    "status": "read-only metadata refreshed",
+    "database": "IP_114_PRODUCTION",
+    "collation": "Chinese_Taiwan_Stroke_CI_AS",
+    "columns": [
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE",
+        "COLUMN_NAME": "RPT_SEQ",
+        "DATA_TYPE": "int",
+        "CHARACTER_MAXIMUM_LENGTH": null,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": null
+      },
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE",
+        "COLUMN_NAME": "QC_TEACHER_KEY",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 12,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE",
+        "COLUMN_NAME": "QC_TEACHER_SERIAL_KEY",
+        "DATA_TYPE": "int",
+        "CHARACTER_MAXIMUM_LENGTH": null,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": null
+      },
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE",
+        "COLUMN_NAME": "PERIOD_KEY",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 12,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE",
+        "COLUMN_NAME": "UNIVERSITY_KEY",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 12,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE",
+        "COLUMN_NAME": "UNIT_NAME",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 100,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE",
+        "COLUMN_NAME": "TEACHER_KEY",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 12,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE",
+        "COLUMN_NAME": "HIS_EXPERTISE",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 250,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE",
+        "COLUMN_NAME": "CHECK_STATUS",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 1,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE",
+        "COLUMN_NAME": "ACTIVE",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 1,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE",
+        "COLUMN_NAME": "TRX_DATE",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 19,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE",
+        "COLUMN_NAME": "TRX_USER_KEY",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 12,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE",
+        "COLUMN_NAME": "TRX_USER_SERIAL_KEY",
+        "DATA_TYPE": "int",
+        "CHARACTER_MAXIMUM_LENGTH": null,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": null
+      },
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE",
+        "COLUMN_NAME": "DATA_SOURCE",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 30,
+        "IS_NULLABLE": "YES",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+        "COLUMN_NAME": "RPT_SEQ",
+        "DATA_TYPE": "int",
+        "CHARACTER_MAXIMUM_LENGTH": null,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": null
+      },
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+        "COLUMN_NAME": "QC_TEACHER_KEY",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 12,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+        "COLUMN_NAME": "QC_TEACHER_SERIAL_KEY",
+        "DATA_TYPE": "int",
+        "CHARACTER_MAXIMUM_LENGTH": null,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": null
+      },
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+        "COLUMN_NAME": "PERIOD_KEY",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 12,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+        "COLUMN_NAME": "UNIVERSITY_KEY",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 12,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+        "COLUMN_NAME": "UNIT_NAME",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 100,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+        "COLUMN_NAME": "TEACHER_KEY",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 12,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+        "COLUMN_NAME": "HIS_EXPERTISE",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 250,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+        "COLUMN_NAME": "CHECK_STATUS",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 1,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+        "COLUMN_NAME": "ACTIVE",
+        "DATA_TYPE": "varchar",
+        "CHARACTER_MAXIMUM_LENGTH": 1,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+        "COLUMN_NAME": "TRX_MODE",
+        "DATA_TYPE": "varchar",
+        "CHARACTER_MAXIMUM_LENGTH": 10,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+        "COLUMN_NAME": "TRX_DATE",
+        "DATA_TYPE": "varchar",
+        "CHARACTER_MAXIMUM_LENGTH": 19,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+        "COLUMN_NAME": "TRX_USER_KEY",
+        "DATA_TYPE": "varchar",
+        "CHARACTER_MAXIMUM_LENGTH": 12,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+        "COLUMN_NAME": "TRX_USER_SERIAL_KEY",
+        "DATA_TYPE": "int",
+        "CHARACTER_MAXIMUM_LENGTH": null,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": null
+      },
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+        "COLUMN_NAME": "LOCAL_HOST_IP",
+        "DATA_TYPE": "varchar",
+        "CHARACTER_MAXIMUM_LENGTH": 15,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+        "COLUMN_NAME": "LOCAL_HOST_NAME",
+        "DATA_TYPE": "varchar",
+        "CHARACTER_MAXIMUM_LENGTH": 100,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QC_TEACHER_EXPERTISE_LOG",
+        "COLUMN_NAME": "DATA_SOURCE",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 30,
+        "IS_NULLABLE": "YES",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QCT_EXPERTISE_ERROR",
+        "COLUMN_NAME": "RPT_SEQ",
+        "DATA_TYPE": "int",
+        "CHARACTER_MAXIMUM_LENGTH": null,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": null
+      },
+      {
+        "TABLE_NAME": "QCT_EXPERTISE_ERROR",
+        "COLUMN_NAME": "EXPERTISE_ERROR_KEY",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 12,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QCT_EXPERTISE_ERROR",
+        "COLUMN_NAME": "EXPERTISE_ERROR_SERIAL_KEY",
+        "DATA_TYPE": "int",
+        "CHARACTER_MAXIMUM_LENGTH": null,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": null
+      },
+      {
+        "TABLE_NAME": "QCT_EXPERTISE_ERROR",
+        "COLUMN_NAME": "TEACHER_KEY",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 50,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QCT_EXPERTISE_ERROR",
+        "COLUMN_NAME": "ERROR_COLUMN",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 15,
+        "IS_NULLABLE": "YES",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QCT_EXPERTISE_ERROR",
+        "COLUMN_NAME": "ERROR_ID",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 12,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QCT_EXPERTISE_ERROR",
+        "COLUMN_NAME": "COMMENT",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 200,
+        "IS_NULLABLE": "YES",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QCT_EXPERTISE_ERROR",
+        "COLUMN_NAME": "ACTIVE",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 1,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QCT_EXPERTISE_ERROR",
+        "COLUMN_NAME": "TRX_DATE",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 19,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QCT_EXPERTISE_ERROR",
+        "COLUMN_NAME": "TRX_USER_KEY",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 12,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QCT_EXPERTISE_ERROR",
+        "COLUMN_NAME": "TRX_USER_SERIAL_KEY",
+        "DATA_TYPE": "int",
+        "CHARACTER_MAXIMUM_LENGTH": null,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": null
+      },
+      {
+        "TABLE_NAME": "QCT_EXPERTISE_ERROR_LOG",
+        "COLUMN_NAME": "RPT_SEQ",
+        "DATA_TYPE": "int",
+        "CHARACTER_MAXIMUM_LENGTH": null,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": null
+      },
+      {
+        "TABLE_NAME": "QCT_EXPERTISE_ERROR_LOG",
+        "COLUMN_NAME": "EXPERTISE_ERROR_KEY",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 12,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QCT_EXPERTISE_ERROR_LOG",
+        "COLUMN_NAME": "EXPERTISE_ERROR_SERIAL_KEY",
+        "DATA_TYPE": "int",
+        "CHARACTER_MAXIMUM_LENGTH": null,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": null
+      },
+      {
+        "TABLE_NAME": "QCT_EXPERTISE_ERROR_LOG",
+        "COLUMN_NAME": "TEACHER_KEY",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 50,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QCT_EXPERTISE_ERROR_LOG",
+        "COLUMN_NAME": "ERROR_COLUMN",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 12,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QCT_EXPERTISE_ERROR_LOG",
+        "COLUMN_NAME": "ERROR_ID",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 12,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QCT_EXPERTISE_ERROR_LOG",
+        "COLUMN_NAME": "COMMENT",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 200,
+        "IS_NULLABLE": "YES",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QCT_EXPERTISE_ERROR_LOG",
+        "COLUMN_NAME": "ACTIVE",
+        "DATA_TYPE": "varchar",
+        "CHARACTER_MAXIMUM_LENGTH": 1,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QCT_EXPERTISE_ERROR_LOG",
+        "COLUMN_NAME": "TRX_MODE",
+        "DATA_TYPE": "varchar",
+        "CHARACTER_MAXIMUM_LENGTH": 10,
+        "IS_NULLABLE": "YES",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QCT_EXPERTISE_ERROR_LOG",
+        "COLUMN_NAME": "TRX_DATE",
+        "DATA_TYPE": "varchar",
+        "CHARACTER_MAXIMUM_LENGTH": 19,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QCT_EXPERTISE_ERROR_LOG",
+        "COLUMN_NAME": "TRX_USER_KEY",
+        "DATA_TYPE": "varchar",
+        "CHARACTER_MAXIMUM_LENGTH": 12,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QCT_EXPERTISE_ERROR_LOG",
+        "COLUMN_NAME": "TRX_USER_SERIAL_KEY",
+        "DATA_TYPE": "int",
+        "CHARACTER_MAXIMUM_LENGTH": null,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": null
+      },
+      {
+        "TABLE_NAME": "QCT_EXPERTISE_ERROR_LOG",
+        "COLUMN_NAME": "LOCAL_HOST_IP",
+        "DATA_TYPE": "varchar",
+        "CHARACTER_MAXIMUM_LENGTH": 15,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "QCT_EXPERTISE_ERROR_LOG",
+        "COLUMN_NAME": "LOCAL_HOST_NAME",
+        "DATA_TYPE": "varchar",
+        "CHARACTER_MAXIMUM_LENGTH": 100,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "ULIST_IMPORT_BATCH",
+        "COLUMN_NAME": "BATCH_ID",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 128,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Latin1_General_100_BIN2"
+      },
+      {
+        "TABLE_NAME": "ULIST_IMPORT_BATCH",
+        "COLUMN_NAME": "YEAR",
+        "DATA_TYPE": "int",
+        "CHARACTER_MAXIMUM_LENGTH": null,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": null
+      },
+      {
+        "TABLE_NAME": "ULIST_IMPORT_BATCH",
+        "COLUMN_NAME": "SEMESTER",
+        "DATA_TYPE": "int",
+        "CHARACTER_MAXIMUM_LENGTH": null,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": null
+      },
+      {
+        "TABLE_NAME": "ULIST_IMPORT_BATCH",
+        "COLUMN_NAME": "SECTION",
+        "DATA_TYPE": "varchar",
+        "CHARACTER_MAXIMUM_LENGTH": 6,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "ULIST_IMPORT_BATCH",
+        "COLUMN_NAME": "INPUT_FINGERPRINT",
+        "DATA_TYPE": "char",
+        "CHARACTER_MAXIMUM_LENGTH": 64,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "ULIST_IMPORT_BATCH",
+        "COLUMN_NAME": "REQUEST_FINGERPRINT",
+        "DATA_TYPE": "char",
+        "CHARACTER_MAXIMUM_LENGTH": 64,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "ULIST_IMPORT_BATCH",
+        "COLUMN_NAME": "RECEIPT_JSON",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": -1,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "ULIST_IMPORT_BATCH",
+        "COLUMN_NAME": "REPORT_ARCHIVE",
+        "DATA_TYPE": "varbinary",
+        "CHARACTER_MAXIMUM_LENGTH": -1,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": null
+      },
+      {
+        "TABLE_NAME": "ULIST_IMPORT_BATCH",
+        "COLUMN_NAME": "ARCHIVE_SHA256",
+        "DATA_TYPE": "char",
+        "CHARACTER_MAXIMUM_LENGTH": 64,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "ULIST_IMPORT_BATCH",
+        "COLUMN_NAME": "COMMITTED_AT_UTC",
+        "DATA_TYPE": "datetimeoffset",
+        "CHARACTER_MAXIMUM_LENGTH": null,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": null
+      },
+      {
+        "TABLE_NAME": "ULIST_IMPORT_ROW_MAP",
+        "COLUMN_NAME": "BATCH_ID",
+        "DATA_TYPE": "nvarchar",
+        "CHARACTER_MAXIMUM_LENGTH": 128,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Latin1_General_100_BIN2"
+      },
+      {
+        "TABLE_NAME": "ULIST_IMPORT_ROW_MAP",
+        "COLUMN_NAME": "SOURCE_ROW_ID",
+        "DATA_TYPE": "varchar",
+        "CHARACTER_MAXIMUM_LENGTH": 64,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "ULIST_IMPORT_ROW_MAP",
+        "COLUMN_NAME": "PROVIDER",
+        "DATA_TYPE": "varchar",
+        "CHARACTER_MAXIMUM_LENGTH": 8,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "ULIST_IMPORT_ROW_MAP",
+        "COLUMN_NAME": "TARGET_TABLE",
+        "DATA_TYPE": "varchar",
+        "CHARACTER_MAXIMUM_LENGTH": 128,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "ULIST_IMPORT_ROW_MAP",
+        "COLUMN_NAME": "KEY_COLUMN",
+        "DATA_TYPE": "varchar",
+        "CHARACTER_MAXIMUM_LENGTH": 128,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "ULIST_IMPORT_ROW_MAP",
+        "COLUMN_NAME": "TARGET_KEY",
+        "DATA_TYPE": "varchar",
+        "CHARACTER_MAXIMUM_LENGTH": 12,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      },
+      {
+        "TABLE_NAME": "ULIST_IMPORT_ROW_MAP",
+        "COLUMN_NAME": "TOKEN",
+        "DATA_TYPE": "varchar",
+        "CHARACTER_MAXIMUM_LENGTH": 192,
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "Chinese_Taiwan_Stroke_CI_AS"
+      }
+    ]
+  }
+}

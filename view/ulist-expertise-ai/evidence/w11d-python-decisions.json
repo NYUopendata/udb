@@ -1,0 +1,463 @@
+{
+  "boundary": "W11d",
+  "base_commit": "11efe43595d7c9ff68d2625b205e48d8855a6ac6",
+  "scope": "B04分類請求重建、原始回應判讀、Python結果與K合併逐欄核對",
+  "red": {
+    "path": "/tmp/ulist-ai-w11d-red.trx",
+    "sha256": "aa92a8006f25b35d2edbbe91280b644e5cdf3a6e39e47b7c2fccf1ea94b12dea",
+    "counters": {
+      "total": "36",
+      "executed": "36",
+      "passed": "0",
+      "failed": "36",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.IncorrectMetadataDoesNotMasqueradeAsNativeResult(variant: \"case\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.FrozenPythonRequestsAndResultsMatchPerCase(index: 3)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.AlteredPythonProjectionCannotBeAccepted(variant: \"source\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.FrozenPythonRequestsAndResultsMatchPerCase(index: 4)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.AlteredPythonProjectionCannotBeAccepted(variant: \"probability\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.FrozenPythonRequestsAndResultsMatchPerCase(index: 6)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.FrozenPythonRequestsAndResultsMatchPerCase(index: 1)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.RequestMustMatchFrozenInputsAndOldRedaction(variant: \"choice\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.RequestMustMatchFrozenInputsAndOldRedaction(variant: \"model\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.FrozenPythonRequestsAndResultsMatchPerCase(index: 11)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.FrozenPythonRequestsAndResultsMatchPerCase(index: 12)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.FrozenPythonRequestsAndResultsMatchPerCase(index: 10)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.IncorrectMetadataDoesNotMasqueradeAsNativeResult(variant: \"mode\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.AlteredPythonProjectionCannotBeAccepted(variant: \"model-result\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.IncorrectMetadataDoesNotMasqueradeAsNativeResult(variant: \"elapsed\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.FrozenPythonRequestsAndResultsMatchPerCase(index: 5)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.AlteredPythonProjectionCannotBeAccepted(variant: \"length\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.AlteredPythonProjectionCannotBeAccepted(variant: \"usage\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.AlteredPythonProjectionCannotBeAccepted(variant: \"response-id\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.IncorrectMetadataDoesNotMasqueradeAsNativeResult(variant: \"executor\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.RequestMustMatchFrozenInputsAndOldRedaction(variant: \"evidence\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.AlteredPythonProjectionCannotBeAccepted(variant: \"extra\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.AlteredPythonProjectionCannotBeAccepted(variant: \"note\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.FrozenPythonRequestsAndResultsMatchPerCase(index: 9)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.IncorrectMetadataDoesNotMasqueradeAsNativeResult(variant: \"method\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.FrozenPythonRequestsAndResultsMatchPerCase(index: 0)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.FrozenPythonRequestsAndResultsMatchPerCase(index: 8)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.RequestMustMatchFrozenInputsAndOldRedaction(variant: \"extra\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.AlteredPythonProjectionCannotBeAccepted(variant: \"code\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.MissingRawResponseDoesNotInventAttemptOrSuccessfulEvidence",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.FrozenPythonRequestsAndResultsMatchPerCase(index: 2)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.InvalidModelAnswerStillPreservesRawUsage",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.RequestMustMatchFrozenInputsAndOldRedaction(variant: \"case\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.RequestMustMatchFrozenInputsAndOldRedaction(variant: \"input\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.FrozenPythonRequestsAndResultsMatchPerCase(index: 7)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.IncorrectMetadataDoesNotMasqueradeAsNativeResult(variant: \"timestamp\")",
+        "outcome": "Failed"
+      }
+    ]
+  },
+  "negative_control": {
+    "report": {
+      "path": "/tmp/ulist-ai-w11d-result-red.trx",
+      "sha256": "b6a296c494a67dbc7283133dfd64d84d44b2e91e0ad6aca06f3412cf30155f4c",
+      "counters": {
+        "total": "9",
+        "executed": "9",
+        "passed": "0",
+        "failed": "9",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "cases": [
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.AlteredPythonProjectionCannotBeAccepted(variant: \"extra\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.AlteredPythonProjectionCannotBeAccepted(variant: \"code\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.AlteredPythonProjectionCannotBeAccepted(variant: \"response-id\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.AlteredPythonProjectionCannotBeAccepted(variant: \"note\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.AlteredPythonProjectionCannotBeAccepted(variant: \"length\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.AlteredPythonProjectionCannotBeAccepted(variant: \"source\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.AlteredPythonProjectionCannotBeAccepted(variant: \"probability\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.AlteredPythonProjectionCannotBeAccepted(variant: \"model-result\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.AlteredPythonProjectionCannotBeAccepted(variant: \"usage\")",
+          "outcome": "Failed"
+        }
+      ]
+    },
+    "mutation": "略過nativeResult逐欄比對，九個偽造結果變體均未被拒絕；9項失敗，實作已逐byte還原。"
+  },
+  "unit": {
+    "path": "/tmp/ulist-ai-w11d-unit.trx",
+    "sha256": "b936cd658af58153181f272fbe9c568e33fc461ce6bf9109f7b5f89b015fc0a1",
+    "counters": {
+      "total": "1302",
+      "executed": "1302",
+      "passed": "1302",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.FrozenPythonRequestsAndResultsMatchPerCase(index: 7)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.InvalidModelAnswerStillPreservesRawUsage",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.FrozenPythonRequestsAndResultsMatchPerCase(index: 10)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.AlteredPythonProjectionCannotBeAccepted(variant: \"usage\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.AlteredPythonProjectionCannotBeAccepted(variant: \"note\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.IncorrectMetadataDoesNotMasqueradeAsNativeResult(variant: \"case\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.FrozenPythonRequestsAndResultsMatchPerCase(index: 0)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.FrozenPythonRequestsAndResultsMatchPerCase(index: 8)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.AlteredPythonProjectionCannotBeAccepted(variant: \"source\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.AlteredPythonProjectionCannotBeAccepted(variant: \"length\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.AlteredPythonProjectionCannotBeAccepted(variant: \"probability\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.FrozenPythonRequestsAndResultsMatchPerCase(index: 1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.AlteredPythonProjectionCannotBeAccepted(variant: \"extra\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.FrozenPythonRequestsAndResultsMatchPerCase(index: 12)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.AlteredPythonProjectionCannotBeAccepted(variant: \"model-result\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.IncorrectMetadataDoesNotMasqueradeAsNativeResult(variant: \"mode\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.IncorrectMetadataDoesNotMasqueradeAsNativeResult(variant: \"method\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.RequestMustMatchFrozenInputsAndOldRedaction(variant: \"model\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.FrozenPythonRequestsAndResultsMatchPerCase(index: 11)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.DuplicateRawUsageDoesNotAcquireVerifiedStatus",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.RequestMustMatchFrozenInputsAndOldRedaction(variant: \"input\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.AlteredPythonProjectionCannotBeAccepted(variant: \"response-id\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.FrozenPythonRequestsAndResultsMatchPerCase(index: 9)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.RequestMustMatchFrozenInputsAndOldRedaction(variant: \"evidence\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.IncorrectMetadataDoesNotMasqueradeAsNativeResult(variant: \"timestamp\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.FrozenPythonRequestsAndResultsMatchPerCase(index: 4)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.RequestMustMatchFrozenInputsAndOldRedaction(variant: \"case\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.AlteredPythonProjectionCannotBeAccepted(variant: \"code\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.FrozenPythonRequestsAndResultsMatchPerCase(index: 2)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.IncorrectMetadataDoesNotMasqueradeAsNativeResult(variant: \"elapsed\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.IncorrectMetadataDoesNotMasqueradeAsNativeResult(variant: \"executor\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.FrozenPythonRequestsAndResultsMatchPerCase(index: 6)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.RequestMustMatchFrozenInputsAndOldRedaction(variant: \"choice\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.RequestMustMatchFrozenInputsAndOldRedaction(variant: \"extra\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.FrozenPythonRequestsAndResultsMatchPerCase(index: 5)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.UsageComparisonDoesNotRoundAdjacentLargeIntegersTogether",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.MissingRawResponseDoesNotInventAttemptOrSuccessfulEvidence",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonDecisionVerifierTests.FrozenPythonRequestsAndResultsMatchPerCase(index: 3)",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "build": {
+    "path": "/tmp/ulist-ai-w11d-build.log",
+    "sha256": "8482b810da6347eae676dddb5aef882cb996fcaba1b5f4439980b04b04a71feb",
+    "result": "passed; zero warnings/errors"
+  },
+  "oracle": {
+    "fixture": "src/ulist-cli/tests/ExpertiseReviewOracle/python-decisions.json",
+    "sha256": "c77c083e0bf5d8f0c727554ae9f7c271644fb61dfd7604ac0d2e9031ed77f660",
+    "baseline_commit": "096546cfc6bd17f29f9f9f1825c03f3f88916daf",
+    "source_hashes": {
+      "expertise/decision.py": "b1001782d34daa0678436ceb3d2e8fe37b5ed19a37e4b8b833a7cc5fc333d495",
+      "expertise/predicate.py": "31555d6b32f740f2951f4236c66dadad01f90636ee9186764ab21fbf7832d48f",
+      "expertise/length_check.py": "19c717f6139a6124efe73c0bc8d361cb429ce6e11ccf57f904ea1e5eb5d14a4d",
+      "expertise/methods.py": "4bf8e36c5634bb5386fa401d343ba15a2387045d2efc66f8e8296ab7ced699b4"
+    },
+    "sources_sha256": "76189f99c092319a640d79e8d07eb39c69aab334ce990ef4880f65eb7b408b5c",
+    "variants": [
+      "choice-0-A",
+      "choice-0-D",
+      "choice-1-A",
+      "choice-1-D",
+      "choice-0-refusal",
+      "choice-1-refusal",
+      "choice-0-invalid",
+      "choice-1-invalid",
+      "predicate-0-A",
+      "predicate-1-D",
+      "predicate-0-uncertain",
+      "predicate-0-refusal",
+      "choice-0-missing-usage"
+    ],
+    "method": "凍結make_request、parse_response、check_length與merge_length_result獨立產13組固定回應成果；不呼叫API或DB。"
+  },
+  "sql": "本輪未改SQL或執行器，未重跑SQL；最近W08c 254 SQL與15 DDL不構成B04 SQL證據。",
+  "source_files": {
+    "core/design/ulist-expertise-ai/contracts/python-import.md": "656dadd4215475a2ef7db3403c94e82e710ee15044e8239700060aa8b8b625f6",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/LegacyPythonDecisionVerifier.cs": "6376a65313697e4aa6efec34c8fc79515cef8b1ec04317b71345716c3633f43d",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/LegacyPythonDecisionVerifierTests.cs": "bbd95ad4baecba3baf7335def1cac133a6b2bc5e1f1a3cf70366a0a9ac1ed95d",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/IPWeb.Ulist.UnitTests.csproj": "4b28e03eea5c265b9f2f3b964d29eb7ede416d5a0d1f1841b9b13d6ad4f33fca",
+    "src/ulist-cli/tests/ExpertiseReviewOracle/generate_python_decisions.py": "8b9fd1d0018bd68e5f3de79edf731c94220456607bab27540b150e16d4187098",
+    "src/ulist-cli/tests/ExpertiseReviewOracle/python-decisions.json": "c77c083e0bf5d8f0c727554ae9f7c271644fb61dfd7604ac0d2e9031ed77f660"
+  },
+  "preserved_inventory": {
+    "entries": 41,
+    "verified_unchanged_hashes": 40
+  },
+  "limitations": [
+    "W11d只完成分類request/response/result語意；逐檔結果陣列及manifest逐案接線、備註results/journal、SQL report/commit及CLI尚未完成。",
+    "Verified表示證據一致而非模型成功；LegacyPython/Incomplete不可當完整費用，未建立任何ATTEMPT。",
+    "正式manifest、Windows環境、費率來源與全量／正式切換／退役仍待完成。"
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "status": "imported_and_verified",
+  "source_workbook": "external/download/自動化學術專長審查結果-行政1104.xlsx",
+  "source_workbook_sha256": "d451480787cd9ddaed0d7d87566d3478757acaeda17e5dd3fdc1d51eaa793253",
+  "actor": "SYSTEM",
+  "ai_report": {
+    "ManifestHash": "a6451d61fa833515412a7cf4f9a3dd209ec6db25e2c416e16a42f11fbe0794fd",
+    "EvidenceHash": "ebf406c81ed2dbcb19f45d04edb34ab30682f1e88be381367be126cdc11fbc8f",
+    "TargetHash": "ab760c1ef9aa2f5fd4a37caa8b5910959dd3b681e5ce455ed0942a159b992330",
+    "ReportHash": "b2502bb16bbf3a224aaed368de18744e8d97d7a177484ceee568709ad8418183",
+    "Total": 16720,
+    "Eligible": 16720,
+    "Stale": 0,
+    "Exceptions": 0,
+    "CompletedCases": 16718,
+    "IncompleteCostCases": 16720,
+    "MissingFiles": 0,
+    "HashMismatchFiles": 0,
+    "SkippedJournalLines": 0,
+    "CostSource": "LegacyPython",
+    "CostStatus": "Incomplete"
+  },
+  "manual_rows": 243,
+  "manual_identity_mismatches": 0,
+  "workbook_other_source_text_differences": 2,
+  "workbook_ai_classification_mismatches": 0,
+  "workbook_ai_remark_mismatches": 0,
+  "unit_tests": {
+    "passed": 1423,
+    "failed": 0
+  },
+  "attempt_history_not_synthesized": true,
+  "api_called": false,
+  "source_compatibility": "Historical source label accepted only with valid native hashes and complete batch source identity.",
+  "database": "IP_114_PRODUCTION",
+  "ai_receipt": {
+    "RunId": "b52218d4-9a4f-4ed5-af74-3404791e0c37",
+    "RunKey": "e81bfcec68be6bdc96648a3db12fdf1fdd3f79fd7c18792840da0c1b217f5dc7",
+    "ManifestHash": "a6451d61fa833515412a7cf4f9a3dd209ec6db25e2c416e16a42f11fbe0794fd",
+    "ReportHash": "b2502bb16bbf3a224aaed368de18744e8d97d7a177484ceee568709ad8418183",
+    "Total": 16720,
+    "Imported": 16720,
+    "Added": 16720,
+    "Exceptions": 0,
+    "AlreadyImported": false
+  },
+  "verification": {
+    "status": "verified",
+    "ai_runs": 1,
+    "ai_results": 16720,
+    "ai_attempts": 0,
+    "run_status": "Partial",
+    "ai_states": [
+      {
+        "DECISION_STATUS": "ok",
+        "REMARK_STATUS": "error",
+        "n": 2
+      },
+      {
+        "DECISION_STATUS": "ok",
+        "REMARK_STATUS": "ok",
+        "n": 16718
+      }
+    ],
+    "original_ai_texts_verified": 16720,
+    "human_rows_verified": {
+      "QCT_EXPERTISE_ERROR": 243,
+      "QCT_EXPERTISE_ERROR_LOG": 243
+    },
+    "human_qc_status": [
+      {
+        "CHECK_STATUS": "N",
+        "n": 243
+      }
+    ],
+    "actor": "SYSTEM",
+    "run_key": "e81bfcec68be6bdc96648a3db12fdf1fdd3f79fd7c18792840da0c1b217f5dc7"
+  },
+  "private_evidence_directory": "/home/cys/.local/share/udb/ulist/expertise-ai/imports/20261105-administrative1104",
+  "private_artifact_hashes": {
+    "manual-preview.json": "7ba176a3919d9a8e22838b3bde9189a7a271d514141121955ef41436d97906a4",
+    "human-preview-receipt.json": "6de0dab5d6eb90a2c0e02c77ba1d52678d999b6983c03c08c49f556b2cf4685c",
+    "human-commit-receipt.json": "09f6223ddda5aff07dc61359a2a0015cb01aa44151499e3f46bf82f9d3c5a8c8",
+    "ai-commit-receipt.json": "24418844051815c3b664960c42dcd95141524256ca6b3573517c7ceba94989f6",
+    "result-verification.json": "15c34e7229abecec555bff39d742a05b1462fbd860c1d7d26d407c5bd696e199",
+    "excel-ai-comparison.json": "6a17c95bef3e20fca9d8f6da35efb62fbb8e1a55be776ec0bd36bc99d381b8f4",
+    "import-report-compatible.json": "a18a37fb1c5d7808a924c7532622a5951828fe8e0e3f2790c0f0bb76fa023416",
+    "import-human.py": "652eb3c684f3d8b21f1d3d6eedf3d3b4ea430a7a387d30e9aa6f968f3d93dcaf",
+    "verify-results.py": "f8dfbc4d22dd7c14fc46e4b598b9456b74c4af61de056e412413757a671806af",
+    "w12f-unit.trx": "a952503c56335ecb71ab6a397e028d15317b5c1ca4bfe82416a771689d13a0ac",
+    "source-label-red.log": "223d444b6e84362db46932c8688cc7698dfff30a5130228ac3d0a31fecec8b0c",
+    "source-label-green.log": "e1edba1b188d941e604d709d121b499a243b1abe5fe64e3920d61ffcebe5b207"
+  },
+  "installed_release": "releases/expertise-ai-sourcecompat-2709100289d5",
+  "completed_at_utc": "2026-11-05T02:32:12.538448+00:00",
+  "human_import_method": "專用參數化交易匯入腳本；不是新增CLI產品命令。",
+  "qc_check_status_changed": false
+}

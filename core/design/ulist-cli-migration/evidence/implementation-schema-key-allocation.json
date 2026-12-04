@@ -1,0 +1,175 @@
+{
+  "scope": "I4_schema_and_transactional_key_allocator_not_complete_import",
+  "recorded_at_utc": "2026-11-02T13:52:27.138018+00:00",
+  "parent_commit": "3b7202f0f",
+  "production_access": {
+    "mode": "SELECT_only_metadata",
+    "config_reference": "slnOpenInfo/Web.config:IP_Conn",
+    "business_rows_exported": false,
+    "production_sequence_value_read": false,
+    "writes": false,
+    "acceptance_executed": false
+  },
+  "schema": {
+    "target_tables": 19,
+    "reference_tables": 7,
+    "columns": 415,
+    "identity_columns": 20,
+    "primary_and_unique_indexes": 46,
+    "checks": 0,
+    "foreign_keys": 0,
+    "triggers": 0,
+    "book_view_definition_captured": true,
+    "book_view_deployed_or_tested": false,
+    "comparison_excludes": [
+      "internal column_id gaps from historical dropped columns"
+    ],
+    "not_reproduced": [
+      "filegroups",
+      "physical statistics",
+      "compression",
+      "server settings",
+      "permissions"
+    ]
+  },
+  "allocator": {
+    "legacy_source": "IP_Web.DataAccess.IP/IPEntities.cs:37-83",
+    "backing_table": "dbo.SYS_SEQ",
+    "row_id": "SEQ_RPT",
+    "counter_capacity": "Int32 nonnegative range",
+    "key_format": "uppercase hexadecimal padded to 12",
+    "transaction": "caller-owned same SqlConnection",
+    "locking": [
+      "UPDLOCK",
+      "HOLDLOCK"
+    ],
+    "production_counter_used": false
+  },
+  "verification": {
+    "red": {
+      "failed": 5,
+      "passed": 3,
+      "reason": "allocator NotImplementedException before implementation"
+    },
+    "container": {
+      "status": "Passed",
+      "schema_round_trip": true,
+      "internal_column_id_gaps_excluded": true,
+      "target_tables": 19,
+      "reference_tables": 7,
+      "columns": 415,
+      "metadata_sha256": "7aa9de5ef6868765cbea18a3246b67916cedaed5739b281add081edacc605f8d",
+      "ddl_sha256": "19d0d087ec775b2de9e6546b1a6a795eb26d5c26fe5bb7b93a7fa69ba659ba61",
+      "image_id": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+      "database_acceptance_target": "isolated_container_only",
+      "dotnet_test_exit_code": 0,
+      "complete_import_tested": false
+    },
+    "trx_counters": {
+      "total": "11",
+      "executed": "11",
+      "passed": "11",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "dotnet_unit_tests": {
+      "passed": 179,
+      "failed": 0,
+      "skipped": 0
+    },
+    "release_build_and_publish": true,
+    "concurrency": {
+      "transactions": 8,
+      "keys": 800,
+      "duplicate_keys": 0
+    },
+    "rollback": "business row and sequence counter verified from a new connection",
+    "numeric18_0_bulkcopy": [
+      {
+        "source": "1.25",
+        "stored": "1"
+      },
+      {
+        "source": "1.50",
+        "stored": "2"
+      },
+      {
+        "source": "-1.50",
+        "stored": "-2"
+      }
+    ],
+    "expertise_boundaries": {
+      "teacher": 450,
+      "material_query": 250,
+      "overflow": "SQL 2628 or 8152, no truncation"
+    },
+    "container_removed": true
+  },
+  "remaining": [
+    "dictionary/reference snapshot and seeds",
+    "batch ledger and row map",
+    "whole workbook reader",
+    "complete import transaction and result Excel",
+    "expertise-diff",
+    "create-material-view",
+    "creat-book",
+    "full source end-to-end acceptance"
+  ],
+  "files": [
+    {
+      "path": "docker/ulist-import-mssql/generate_schema.py",
+      "sha256": "bbdb0ccdddcab716e8b492769aadd00c8b54f4d1789357d0e4ad76407681763a"
+    },
+    {
+      "path": "docker/ulist-import-mssql/schema_metadata.py",
+      "sha256": "4a813c0dca2ce6342f6fb0c6ea2e36472aadbe3b25b78c5ab919f6697f216f82"
+    },
+    {
+      "path": "docker/ulist-import-mssql/test-full-schema.py",
+      "sha256": "4c4248708287b5636d7ee36e256d712ccb3cad1fd75ada6ce7a6307b59929708"
+    },
+    {
+      "path": "docker/ulist-import-mssql/full-schema-source.json",
+      "sha256": "7aa9de5ef6868765cbea18a3246b67916cedaed5739b281add081edacc605f8d"
+    },
+    {
+      "path": "docker/ulist-import-mssql/01-legacy-schema.sql",
+      "sha256": "19d0d087ec775b2de9e6546b1a6a795eb26d5c26fe5bb7b93a7fa69ba659ba61"
+    },
+    {
+      "path": "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/SqlReportKeyAllocator.cs",
+      "sha256": "cce2bdd0fbca98cf016b7515ff7e3841402a0eb8fda588fe2fd7b3ac72b26550"
+    },
+    {
+      "path": "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ContainerDatabaseTests.cs",
+      "sha256": "fdbfd31b0ca8abbbd9c21014199080e782ed664a3b25e5c43970a250a2ec64c7"
+    },
+    {
+      "path": "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/IPWeb.Ulist.IntegrationTests.csproj",
+      "sha256": "192837d5c69068d6ddb68c20757c78787a0cb4fcccf072fa2b810465046cd2a9"
+    },
+    {
+      "path": "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/packages.lock.json",
+      "sha256": "5da9d3e7e208798bc4e8600ab4c4a6d2b95fa442b00dcbf20a8e9c880e1d2f5f"
+    },
+    {
+      "path": "IP_Web.DataAccess.IP/IPEntities.cs",
+      "sha256": "7e3bd6b60f5adbe04a455d6db7f0ba867520a4af4a08bc219c38149c8a174604"
+    },
+    {
+      "path": "ImportExcel/Public.cs",
+      "sha256": "ffa4c058ef27cda23a7ee142e7a0d2657b2380d8049822ab220648d7ff753d9c"
+    }
+  ]
+}

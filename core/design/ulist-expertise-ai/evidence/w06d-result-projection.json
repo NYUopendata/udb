@@ -1,0 +1,490 @@
+{
+  "boundary": "W06d",
+  "base_commit": "2d41e396345da3578c082b59fd4ae38af534546d",
+  "scope": "AC15 RESULT rowversion與來源綁定、D04/05 Domain衍生結果及D12人工資料不變之儲存子集合",
+  "runs": [
+    {
+      "phase": "red",
+      "path": "/tmp/ulist-ai-w06d-red-tests/run-store.trx",
+      "sha256": "6815be599fec1d32074862cc935989b6928aef6b38450f4aae8e89525116435c",
+      "counters": {
+        "total": "154",
+        "executed": "154",
+        "passed": "144",
+        "failed": "10",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "projection_cases": [
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidProjectionCannotWrite(variant: \"input-k\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0248447"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.SuccessfulRemarksAggregateAndPreventOverwriteOrRemoval",
+          "outcome": "Failed",
+          "duration": "00:00:00.0305803"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidProjectionCannotWrite(variant: \"duplicate-source\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0299152"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidProjectionCannotWrite(variant: \"wrong-result\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0283145"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.StaleVersionCannotOverwriteAndFailedAttemptCannotProveSuccess",
+          "outcome": "Failed",
+          "duration": "00:00:00.0283665"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.LostLeaseCannotProjectAndOtherRunCannotReadResult",
+          "outcome": "Failed",
+          "duration": "00:00:00.0189077"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.DecisionRecomputesLengthAndExactReplayKeepsVersionAndHumanTables",
+          "outcome": "Failed",
+          "duration": "00:00:00.0371164"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.SingleWithMultipleFinalCodesRequiresReviewWithoutRemarkJobs",
+          "outcome": "Failed",
+          "duration": "00:00:00.0285671"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidProjectionCannotWrite(variant: \"version\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0279506"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidProjectionCannotWrite(variant: \"missing-source\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0359607"
+        }
+      ]
+    },
+    {
+      "phase": "green",
+      "path": "/tmp/ulist-ai-w06d-green-tests/run-store.trx",
+      "sha256": "9c8bc36c70413b9137f314e88f9e628ebdabf400b6fd89111f6ff4aa4dc95a66",
+      "counters": {
+        "total": "154",
+        "executed": "154",
+        "passed": "154",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "projection_cases": [
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.SuccessfulRemarksAggregateAndPreventOverwriteOrRemoval",
+          "outcome": "Passed",
+          "duration": "00:00:00.0657860"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidProjectionCannotWrite(variant: \"input-k\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0521782"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidProjectionCannotWrite(variant: \"missing-source\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0674782"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidProjectionCannotWrite(variant: \"duplicate-source\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0403470"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.StaleVersionCannotOverwriteAndFailedAttemptCannotProveSuccess",
+          "outcome": "Passed",
+          "duration": "00:00:00.0407253"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.SingleWithMultipleFinalCodesRequiresReviewWithoutRemarkJobs",
+          "outcome": "Passed",
+          "duration": "00:00:00.0347958"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidProjectionCannotWrite(variant: \"wrong-result\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0329040"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidProjectionCannotWrite(variant: \"version\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0402796"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.LostLeaseCannotProjectAndOtherRunCannotReadResult",
+          "outcome": "Passed",
+          "duration": "00:00:00.0487924"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.DecisionRecomputesLengthAndExactReplayKeepsVersionAndHumanTables",
+          "outcome": "Passed",
+          "duration": "00:00:00.0751227"
+        }
+      ]
+    },
+    {
+      "phase": "snapshot-red",
+      "path": "/tmp/ulist-ai-w06d-snapshot-red-tests/run-store.trx",
+      "sha256": "6d263fd7c17f544c9425ae500559f27ab140188a7d4ec955e955cf08830be731",
+      "counters": {
+        "total": "163",
+        "executed": "163",
+        "passed": "159",
+        "failed": "4",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "projection_cases": [
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidProjectionCannotWrite(variant: \"version\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0360910"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidRemarkCannotBecomeSuccessfulProjection(variant: \"capacity\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0601557"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidProjectionCannotWrite(variant: \"missing-source\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0943616"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidProjectionCannotWrite(variant: \"input-k\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0488674"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.CorruptFrozenInputIsRejectedWithoutRepair(variant: \"text\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0582512"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.MultiOptionRemarksPreserveSuccessAndAggregateRefusal",
+          "outcome": "Failed",
+          "duration": "00:00:00.0696059"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.ConcurrentDifferentSnapshotsWithSameVersionHaveOneWinner",
+          "outcome": "Passed",
+          "duration": "00:00:00.0406527"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidProjectionCannotWrite(variant: \"wrong-result\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0288274"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidRemarkCannotBecomeSuccessfulProjection(variant: \"quote\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0605872"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.SingleWithMultipleFinalCodesRequiresReviewWithoutRemarkJobs",
+          "outcome": "Passed",
+          "duration": "00:00:00.0313039"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.DecisionRecomputesLengthAndExactReplayKeepsVersionAndHumanTables",
+          "outcome": "Passed",
+          "duration": "00:00:00.0532853"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.SuccessfulRemarksAggregateAndPreventOverwriteOrRemoval",
+          "outcome": "Passed",
+          "duration": "00:00:00.0544532"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidRemarkCannotBecomeSuccessfulProjection(variant: \"supported\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0529683"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.ResponseHashAndStoredAttemptReferenceMustMatch",
+          "outcome": "Passed",
+          "duration": "00:00:00.0343243"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.CorruptFrozenInputIsRejectedWithoutRepair(variant: \"local-check\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0312992"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.CorruptFrozenInputIsRejectedWithoutRepair(variant: \"hash\")",
+          "outcome": "Failed",
+          "duration": "00:00:00.0274667"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.StaleVersionCannotOverwriteAndFailedAttemptCannotProveSuccess",
+          "outcome": "Passed",
+          "duration": "00:00:00.0467836"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.LostLeaseCannotProjectAndOtherRunCannotReadResult",
+          "outcome": "Passed",
+          "duration": "00:00:00.0492751"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidProjectionCannotWrite(variant: \"duplicate-source\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0283013"
+        }
+      ]
+    },
+    {
+      "phase": "final",
+      "path": "/tmp/ulist-ai-w06d-final-tests/run-store.trx",
+      "sha256": "a70de36ae843c537bd5e6976fa41d96befc1b6b2e3b7e22f783ea579c4750452",
+      "counters": {
+        "total": "166",
+        "executed": "166",
+        "passed": "166",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "projection_cases": [
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidProjectionCannotWrite(variant: \"wrong-result\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0258098"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.MultiOptionRemarksPreserveSuccessAndAggregateRefusal",
+          "outcome": "Passed",
+          "duration": "00:00:00.0824917"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.CorruptFrozenInputIsRejectedWithoutRepair(variant: \"rules\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0379102"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidProjectionCannotWrite(variant: \"input-k\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0493266"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.ConcurrentDifferentSnapshotsWithSameVersionHaveOneWinner",
+          "outcome": "Passed",
+          "duration": "00:00:00.0387393"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.StaleVersionCannotOverwriteAndFailedAttemptCannotProveSuccess",
+          "outcome": "Passed",
+          "duration": "00:00:00.0483938"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.CorruptFrozenInputIsRejectedWithoutRepair(variant: \"settings\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0350395"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.ResponseHashAndStoredAttemptReferenceMustMatch",
+          "outcome": "Passed",
+          "duration": "00:00:00.0389981"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.SuccessfulRemarksAggregateAndPreventOverwriteOrRemoval",
+          "outcome": "Passed",
+          "duration": "00:00:00.0455614"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.LostLeaseCannotProjectAndOtherRunCannotReadResult",
+          "outcome": "Passed",
+          "duration": "00:00:00.0517014"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidProjectionCannotWrite(variant: \"version\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0298113"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.FailedResultUpdateRollsBackAndNewOwnerReplaysSavedEvidence",
+          "outcome": "Passed",
+          "duration": "00:00:00.0599287"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.CorruptFrozenInputIsRejectedWithoutRepair(variant: \"local-check\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0375609"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidProjectionCannotWrite(variant: \"missing-source\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0935745"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidProjectionCannotWrite(variant: \"duplicate-source\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0376718"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.CorruptFrozenInputIsRejectedWithoutRepair(variant: \"text\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0510720"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.SingleWithMultipleFinalCodesRequiresReviewWithoutRemarkJobs",
+          "outcome": "Passed",
+          "duration": "00:00:00.0337152"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.CorruptFrozenInputIsRejectedWithoutRepair(variant: \"hash\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0354785"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidRemarkCannotBecomeSuccessfulProjection(variant: \"capacity\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0412328"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidRemarkCannotBecomeSuccessfulProjection(variant: \"quote\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0486187"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.DecisionRecomputesLengthAndExactReplayKeepsVersionAndHumanTables",
+          "outcome": "Passed",
+          "duration": "00:00:00.0510844"
+        },
+        {
+          "testName": "IPWeb.Ulist.ReviewDatabaseTests.ReviewResultProjectionDatabaseTests.InvalidRemarkCannotBecomeSuccessfulProjection(variant: \"supported\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0503173"
+        }
+      ]
+    }
+  ],
+  "sql": {
+    "suite": "expertise-review-database",
+    "image": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "status": "passed",
+    "checks": [
+      "mid_install_failure_rolls_back",
+      "conflicting_object_preserved",
+      "three_tables_created",
+      "same_version_reentry",
+      "legacy_rows_untouched",
+      "batch_delete_blocked",
+      "run_key_unique",
+      "run_case_unique_and_full_unicode_snapshot",
+      "json_and_case_fk",
+      "nullable_source_same_case_and_multi_result",
+      "attempt_unique_positive_and_unknown_cost_null",
+      "no_cascade_or_untrusted_fk",
+      "rowversion_concurrency_surface",
+      "schema_drift_and_disabled_fk_rejected",
+      "no_deferred_tables"
+    ],
+    "ddl_sha256": "ffd53f2e9d05d533102b71782dba88fb97efaea61819d4b1147485e4083e9da7",
+    "case_source_schema_sha256": "5c7ddb60d5909399fc722c0b70cf5e7aa88f30beb1ab06a35b0967c632cfb8eb",
+    "store_test_exit_code": 0,
+    "store_test_results": "/tmp/ulist-ai-w06d-final-tests/run-store.trx",
+    "container_removed": true
+  },
+  "unit_regression": {
+    "phase": "unit",
+    "path": "/tmp/ulist-ai-w06d-unit.trx",
+    "sha256": "30dcba6dcfc0d56b52ab7790244060884a2e70ec22bd795042c4f6d4e8578549",
+    "counters": {
+      "total": "846",
+      "executed": "846",
+      "passed": "846",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "projection_cases": []
+  },
+  "build": {
+    "path": "/tmp/ulist-ai-w06d-build.log",
+    "sha256": "fcf22080c15d75ba8a7a1382aba79342ba2685aeec722fc699d404cc1c003035",
+    "result": "passed; zero warnings/errors"
+  },
+  "source_files": {
+    "core/design/ulist-expertise-ai/contracts/result-projection.md": "6d352a6075d306b063a3afb48a9254ba2d6f2d1845588a1b0ad282693d6ef839",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewResultProjection.cs": "70ed8d13a3a70c1093058f108032fc9522a90d2219fc0becbd7248447e3b7673",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewResultStore.cs": "9ca3d733b4dfb0ee8f2cc00c9d93a76ab697f4ddefd843c3779f93ec4ec606c3",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewRunLeaseProvider.cs": "5eb3ae1b81448ec438d9e5aa05efae77fc6490beafac165b40fa3c140c4413c7",
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewResultProjectionDatabaseTests.cs": "218af20bc4db1c42b3a185123aa2d76726915e2de6a0bad7fce97b521cd3dc40"
+  },
+  "iterations": [
+    "10項有效RED後154項SQL通過。",
+    "擴充案例抓到原文／input hash／LOCAL_CHECK漂移未拒絕的3個RED；另1個測試把內含集合的record作參考相等比較，改為完整canonical內容比較，未放寬產品判準。",
+    "加上RUN_KEY對rules/settings凍結核對、UPDATE回滾與失鎖Project；22項projection及144項既有SQL共166項通過。"
+  ],
+  "preserved_inventory": {
+    "entries": 41,
+    "verified_unchanged_hashes": 40,
+    "note": "首筆無hash沿用W05a更正，未修改該檔"
+  },
+  "limitations": [
+    "使用合成已解析projection測儲存，response body不代表其解析產物；W07固定Python封包解析與response→projection等價尚未驗證。",
+    "同owner並行、失鎖、UPDATE失敗回滾與新owner重投既知projection已驗；COMMIT期間實際斷線與跨程序從raw response重建仍待驗收。",
+    "實際執行器、CLI/Excel、費率公式、Windows網站、B04正式manifest及切換退役尚未完成，W06及整體AC不可標完成。"
+  ]
+}

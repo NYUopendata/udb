@@ -1,0 +1,373 @@
+{
+  "boundary": "W06b1",
+  "base_commit": "419a4b3ce",
+  "scope": "Atomic prepared RUN persistence/readback; AC06 prepare identity and AC15 snapshot corruption/receipt reconciliation subsets only",
+  "schema_run": {
+    "boundary": "W06b1",
+    "image": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "status": "passed",
+    "checks": [
+      "mid_install_failure_rolls_back",
+      "conflicting_object_preserved",
+      "three_tables_created",
+      "same_version_reentry",
+      "legacy_rows_untouched",
+      "batch_delete_blocked",
+      "run_key_unique",
+      "run_case_unique_and_full_unicode_snapshot",
+      "json_and_case_fk",
+      "nullable_source_same_case_and_multi_result",
+      "attempt_unique_positive_and_unknown_cost_null",
+      "no_cascade_or_untrusted_fk",
+      "rowversion_concurrency_surface",
+      "schema_drift_and_disabled_fk_rejected",
+      "no_deferred_tables"
+    ],
+    "ddl_sha256": "ffd53f2e9d05d533102b71782dba88fb97efaea61819d4b1147485e4083e9da7",
+    "store_test_exit_code": 0,
+    "store_test_results": "/tmp/ulist-ai-w06b1-green3-tests/run-store.trx",
+    "container_removed": true
+  },
+  "runs": [
+    {
+      "phase": "effective-red",
+      "path": "/tmp/ulist-ai-w06b1-red3-tests/run-store.trx",
+      "sha256": "3154a67172818d042486132905b8c1ab088bd19eda3ef668703cb316ba44c639",
+      "counters": {
+        "total": "11",
+        "executed": "11",
+        "passed": "0",
+        "failed": "11",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "cases": [
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.RoundTripPreservesRawSourcesModelsAndUnicodeWithoutWritingHumanTables",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.RepeatedPrepareDoesNotResetSuccessfulJobsOrAttempts",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.CorruptSavedSnapshotIsRejectedInsteadOfRepaired(variant: \"settings\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.ConcurrentPrepareAndLostReceiptResolveOneRun",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.CorruptSavedSnapshotIsRejectedInsteadOfRepaired(variant: \"local-check\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.CorruptSavedSnapshotIsRejectedInsteadOfRepaired(variant: \"missing-case\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.MissingCaseRollsBackEntireRun",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.ForgedSnapshotAndOversizedActorNeverCreateRun",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.CorruptSavedSnapshotIsRejectedInsteadOfRepaired(variant: \"version\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.CorruptSavedSnapshotIsRejectedInsteadOfRepaired(variant: \"text\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.EmptyRunAndChangedModelHaveDistinctDurableIdentity",
+          "outcome": "Failed"
+        }
+      ]
+    },
+    {
+      "phase": "first-green",
+      "path": "/tmp/ulist-ai-w06b1-green-tests/run-store.trx",
+      "sha256": "979711ac575793e287c34fea8eebda2cf73bb58d1a9a6758ed92486b5ed0f915",
+      "counters": {
+        "total": "11",
+        "executed": "11",
+        "passed": "11",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "cases": [
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.CorruptSavedSnapshotIsRejectedInsteadOfRepaired(variant: \"text\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.CorruptSavedSnapshotIsRejectedInsteadOfRepaired(variant: \"version\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.ForgedSnapshotAndOversizedActorNeverCreateRun",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.CorruptSavedSnapshotIsRejectedInsteadOfRepaired(variant: \"local-check\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.RoundTripPreservesRawSourcesModelsAndUnicodeWithoutWritingHumanTables",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.ConcurrentPrepareAndLostReceiptResolveOneRun",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.CorruptSavedSnapshotIsRejectedInsteadOfRepaired(variant: \"missing-case\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.MissingCaseRollsBackEntireRun",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.RepeatedPrepareDoesNotResetSuccessfulJobsOrAttempts",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.EmptyRunAndChangedModelHaveDistinctDurableIdentity",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.CorruptSavedSnapshotIsRejectedInsteadOfRepaired(variant: \"settings\")",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "phase": "cancellation-regression-red",
+      "path": "/tmp/ulist-ai-w06b1-green2-tests/run-store.trx",
+      "sha256": "8fb4923424253636098d34f6dc0ae71ae7064288f12c154b35b12f7dc8e9ab1e",
+      "counters": {
+        "total": "13",
+        "executed": "13",
+        "passed": "12",
+        "failed": "1",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "cases": [
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.CorruptSavedSnapshotIsRejectedInsteadOfRepaired(variant: \"text\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.MissingCaseRollsBackEntireRun",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.ContendedPrepareStopsOnTimeoutOrCancellationWithoutPartialRun(cancel: False)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.EmptyRunAndChangedModelHaveDistinctDurableIdentity",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.ConcurrentPrepareAndLostReceiptResolveOneRun",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.RoundTripPreservesRawSourcesModelsAndUnicodeWithoutWritingHumanTables",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.CorruptSavedSnapshotIsRejectedInsteadOfRepaired(variant: \"version\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.RepeatedPrepareDoesNotResetSuccessfulJobsOrAttempts",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.ContendedPrepareStopsOnTimeoutOrCancellationWithoutPartialRun(cancel: True)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.CorruptSavedSnapshotIsRejectedInsteadOfRepaired(variant: \"local-check\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.CorruptSavedSnapshotIsRejectedInsteadOfRepaired(variant: \"missing-case\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.ForgedSnapshotAndOversizedActorNeverCreateRun",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.CorruptSavedSnapshotIsRejectedInsteadOfRepaired(variant: \"settings\")",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "phase": "final-green",
+      "path": "/tmp/ulist-ai-w06b1-green3-tests/run-store.trx",
+      "sha256": "77528dbb48ca042bee09b89aeb5929593b896ce58a90c136c50ca6421196e226",
+      "counters": {
+        "total": "13",
+        "executed": "13",
+        "passed": "13",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "cases": [
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.CorruptSavedSnapshotIsRejectedInsteadOfRepaired(variant: \"local-check\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.EmptyRunAndChangedModelHaveDistinctDurableIdentity",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.CorruptSavedSnapshotIsRejectedInsteadOfRepaired(variant: \"settings\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.MissingCaseRollsBackEntireRun",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.ContendedPrepareStopsOnTimeoutOrCancellationWithoutPartialRun(cancel: False)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.RepeatedPrepareDoesNotResetSuccessfulJobsOrAttempts",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.CorruptSavedSnapshotIsRejectedInsteadOfRepaired(variant: \"missing-case\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.ForgedSnapshotAndOversizedActorNeverCreateRun",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.RoundTripPreservesRawSourcesModelsAndUnicodeWithoutWritingHumanTables",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.CorruptSavedSnapshotIsRejectedInsteadOfRepaired(variant: \"version\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.CorruptSavedSnapshotIsRejectedInsteadOfRepaired(variant: \"text\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.ContendedPrepareStopsOnTimeoutOrCancellationWithoutPartialRun(cancel: True)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.ReviewDatabaseTests.ReviewRunDatabaseTests.ConcurrentPrepareAndLostReceiptResolveOneRun",
+          "outcome": "Passed"
+        }
+      ]
+    }
+  ],
+  "unit_regression": {
+    "total": "803",
+    "executed": "803",
+    "passed": "803",
+    "failed": "0",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  },
+  "build": {
+    "result": "passed, 0 warnings/errors",
+    "log_sha256": "aac4c3a22ec8d9ea5d8a5e960283fc28247127f3d3e07b4575a5ba46abb01ee0"
+  },
+  "files": {
+    "core/design/ulist-expertise-ai/contracts/run-persistence.md": "17cd6609fa208daf3dda22e9f059a9dad8ff6b7cef83bb574e6eee79efe80b04",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/ExpertiseReview/ReviewRunStore.cs": "777b016502be43caaecd57c1e1bcc819105c9ea069cb03b0533a94fa1828be38",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewRunStore.cs": "40c11f6263fab1469460a174160f8a7888ecb428e378e70b7e573e5df709e9a7",
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/ReviewRunDatabaseTests.cs": "32c7e34c0edbbd7209a2355dd00309d140625d5537f067592a9746c9dadbd9b6",
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/IPWeb.Ulist.ReviewDatabaseTests.csproj": "192837d5c69068d6ddb68c20757c78787a0cb4fcccf072fa2b810465046cd2a9",
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/packages.lock.json": "5da9d3e7e208798bc4e8600ab4c4a6d2b95fa442b00dcbf20a8e9c880e1d2f5f",
+    "docker/ulist-import-mssql/test-expertise-review-schema.py": "3086c6223baa03638d65c3497c65a93737682c1ab8f93476603f3932f9770720"
+  },
+  "iterations": [
+    "Initial stub had unread primary constructor compiler error; fixed stub before effective RED.",
+    "Existing integration project has unrelated ExpertiseRequest constructor mismatch. Preserved existing files and created separately executable ReviewDatabaseTests project, as existing database tests are not in the general solution.",
+    "11 compiled tests fail with NotImplementedException, then 11 pass. Added lock timeout/cancellation variants: cancellation returned SqlException. Normalize cancellation before any writes, preserve commit exceptions as uncertain. Final 13 pass."
+  ],
+  "preserved_inventory": {
+    "entries": 41,
+    "unchanged_baseline_hashes": 40,
+    "note": "W01 first entry path typo had no hash; see W05a correction. No edits to that file in this boundary."
+  },
+  "limitations": [
+    "Case reader and batch/period/provider validation against SQL remain pending.",
+    "Lost caller receipt followed by key lookup is verified; TCP loss during COMMIT and CommitOutcomeUnknown exception recovery have not been fault-injected.",
+    "Prepare transaction lock is not the execution coordinator lease. Runner, attempts, HTTP and CLI wiring remain pending.",
+    "SQL fixtures preserve measured types/collations but do not prove real legacy triggers/EF/Windows website compatibility.",
+    "Production B04 manifest, Windows verification and formal execution settings remain unresolved."
+  ]
+}

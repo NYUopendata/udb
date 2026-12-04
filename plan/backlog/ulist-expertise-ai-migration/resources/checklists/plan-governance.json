@@ -1,0 +1,30 @@
+{
+  "schema_version": "plan.checklist.v1",
+  "scope": "plan",
+  "items": [
+    {
+      "id": "PLAN-CTX-LOCK",
+      "type": "governance",
+      "statement": "Context 已與 foundation / pilot prompt authority 對齊。",
+      "status": "pending",
+      "required": true,
+      "verification": "對照 foundation-authority-map 與 pilot-prompt-authority-map",
+      "done_definition": "artifact 與 actor boundary 已收斂",
+      "evidence_refs": [],
+      "owner": "agent",
+      "updated_at": ""
+    },
+    {
+      "id": "PLAN-CHECKLIST-CLOSURE",
+      "type": "verification",
+      "statement": "subplan / workitem checklist 與 evidence contract 已落盤。",
+      "status": "pending",
+      "required": true,
+      "verification": "檢查 resources/checklists 與 evidence refs",
+      "done_definition": "後續 status / closeout 可依 checklist summary 運作",
+      "evidence_refs": [],
+      "owner": "agent",
+      "updated_at": ""
+    }
+  ]
+}

@@ -1,0 +1,341 @@
+{
+  "scope": "I6_complete_import_validate_and_candidate_projection_not_commit",
+  "recorded_at_utc": "2026-11-02T15:18:43.185184+00:00",
+  "parent_commit": "01d2b5cb8",
+  "outcome": {
+    "product_command": "import --mode validate",
+    "result_workbook_sheets": [
+      "Summary",
+      "Accepted",
+      "Excluded",
+      "Rejected",
+      "Issues"
+    ],
+    "input_sheets": 12,
+    "supported_import_tables": 17,
+    "writes_or_key_allocation": false
+  },
+  "production_access": {
+    "mode": "fixed_SELECT_only_period_and_reference_data",
+    "config_reference": "slnOpenInfo/Web.config:IP_Conn",
+    "periods": 1,
+    "school_system_rows": 39,
+    "city_rows": 22,
+    "teacher_rows_read": false,
+    "sequence_values_read": false,
+    "writes": false,
+    "acceptance_executed": false
+  },
+  "verification": {
+    "dotnet_unit_tests": {
+      "passed": 240,
+      "failed": 0,
+      "skipped": 0,
+      "added": 32
+    },
+    "release_build_warnings": 0,
+    "release_build_errors": 0,
+    "locked_restore_and_publish": true,
+    "effective_red": [
+      {
+        "scenario": "candidate_rows_repeated_teachers_duration_missing_and_acting_manager",
+        "failed": 3,
+        "passed": 0,
+        "cause": "NotImplementedException before planner implementation"
+      },
+      {
+        "scenario": "empty_campus_ID_identity_projection_single_Y_and_skip_reason_for_reused_rows",
+        "failed": 3,
+        "passed": 0,
+        "cause": "assertion failures after initial projection implementation"
+      }
+    ],
+    "container": {
+      "status": "Passed",
+      "mode": "validate",
+      "container_only": true,
+      "production_used_for_acceptance": false,
+      "database_unchanged": true,
+      "read_only_account_write_denial_verified": true,
+      "input_hashes_unchanged": true,
+      "source_ids_independently_conserved": true,
+      "source_rows": 107074,
+      "elapsed_seconds": 14.272,
+      "exit_code": 2,
+      "image_id": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+      "result": {
+        "SchemaVersion": "ulist.import-result.v1",
+        "Status": "ValidatedWithIssues",
+        "Committed": false,
+        "Mode": "validate",
+        "Scope": {
+          "Year": 114,
+          "Semester": 1,
+          "Section": "first",
+          "BatchId": "114-first-acceptance-001"
+        },
+        "ManifestSha256": "89a212b1afff0e1ef2536d328ae8716b08bd3fbfffb839d35d0e277c1baa473e",
+        "ContentFingerprint": "b7ddea282c10d3d74729394311709cd653b90e07a12c66a1eca110b6144868f0",
+        "SemanticSha256": "41bf9c4d23e89523a45e8b1fadeae8aee9b2f6a7e880d3216978a635e986ac6f",
+        "ProgramSha256": "09569d8e0c38349a1cb4eefa736c256a7b303edf9e4bf433c22dba95e4ab2025",
+        "RulesSha256": "8fdedc244a263d11ec5c7c98dca087bd80f06d4006120aa61a437e53e97fc4c7",
+        "ApplicationSha256": "9a322dab4a5e69d96e8ca1629ced8fa31913f18249022951baa9946a2c39bdbd",
+        "ReferenceSnapshotSha256": "981f2f7aef0a69ed2871d67df4c3e7e457c546cb2c0be26eb6525b1949e9ae5a",
+        "CampusComparisonSha256": "fa4636a81fc108b7b22625a4017346b5a67452aec426b1cfed4a16d414429a8f",
+        "Dispositions": {
+          "declared_header_or_note": 39,
+          "Accepted": 106248,
+          "AcceptedExistingParent": 15,
+          "Rejected": 769,
+          "RejectedNormalization": 3
+        },
+        "CandidateTables": {
+          "SYS_B_COLLEGE": 706,
+          "SYS_B_UNIVERSITY": 149,
+          "SYS_B_UNIVERSITY_DETAIL": 470,
+          "SYS_B_UNIVERSITY_AREA": 223,
+          "SYS_B_DEPARTMENT": 4063,
+          "SYS_B_COLLEGE_GROUP": 4063,
+          "SYS_B_DEP_DET": 9256,
+          "SYS_B_UNIT": 3028,
+          "SYS_B_TEACHER": 89059,
+          "SYS_B_UNI_TEA": 13452,
+          "SYS_B_COL_TEA": 1684,
+          "SYS_B_DEP_TEA": 73923,
+          "SYS_B_DEP_DET_WRONG": 491,
+          "SYS_B_TEACHER_WRONG": 215,
+          "SBR_IMPORT_ERROR": 181
+        },
+        "SourceRows": 107074,
+        "Issues": 1253,
+        "CampusBaseline": {
+          "Year": 114,
+          "Semester": 1,
+          "Section": "second"
+        },
+        "SkippedSchools": [
+          {
+            "Provider": "TVEDB",
+            "SchoolId": "5009"
+          }
+        ],
+        "OriginalValues": "原始值、清洗步驟及拒絕原文請依來源列識別碼查閱輸入套件provenance.jsonl；本報告不截斷原文。"
+      },
+      "reference_sha256": "6f935befc66cb940f07fab35298271b0d35723a3495bc91288b2b5623c2da773",
+      "campus_sha256": "458c0538edc26df6a671c7aabdff7d10660f44429a3d4d89f99d0acdd00d83f6",
+      "complete_import_commit_tested": false
+    },
+    "query_calls_per_prepare": {
+      "reference_service": 1,
+      "campus_service": 1,
+      "verified_with": "NSubstitute"
+    },
+    "legacy_pure_code_comparison": "organization code primitives execute linked unmodified legacy classes",
+    "full_legacy_form_executed": false,
+    "all_field_equivalence_proven": false
+  },
+  "campus_projection": {
+    "empty_external_id": "independent identity as Location.Create",
+    "nonempty_external_id": "legacy first parent; every source disposition retained",
+    "approved_skip_school": "TVEDB:5009",
+    "approved_skip_source_rows": 4,
+    "additional_unapproved_skip": false,
+    "delivery_invariant_failure_school": "TVEDB:5065",
+    "delivery_invariant_failure_rows": 2,
+    "failure_reason": "both external IDs are 0; retaining first would discard the sole Y; reject both campus source rows pending correction"
+  },
+  "reference_behavior": {
+    "multiple_match_source_rows": 279,
+    "selection": "first key in captured query result, consistent with original Public first-row behavior",
+    "cross_environment_unordered_query_stability_proven": false,
+    "snapshot_and_selected_key_diagnostics_saved": true
+  },
+  "limitations": [
+    "Validate candidates are not committed records.",
+    "No ledger, same-batch replay, replacement, commit transaction or report recovery yet.",
+    "Full-source validation proves identity conservation and exercises current field/rule paths, not full legacy WinForms equivalence.",
+    "No post-write database field comparison in this batch.",
+    "Expertise-diff, create-material-view and creat-book remain incomplete.",
+    "SQL collation comparison beyond observed codes is not exhaustively equivalent to OrdinalIgnoreCase indexing."
+  ],
+  "files": [
+    {
+      "path": "ImportExcel/OpenDataInputModel/Shared/BuildType.cs",
+      "sha256": "8931b27a3d3a56fdff9dbe50f06f740f9f5ebf28329ac1fa666e1e61474e0a2a"
+    },
+    {
+      "path": "ImportExcel/Public.cs",
+      "sha256": "ffa4c058ef27cda23a7ee142e7a0d2657b2380d8049822ab220648d7ff753d9c"
+    },
+    {
+      "path": "ImportExcel/Ulist/FrmRptQueryImport.cs",
+      "sha256": "e3bf37899b2e5f3bd927c6a2fa4214d8e3f85dbf4fefa3ffe92aa1a45ecbd1ac"
+    },
+    {
+      "path": "ImportExcel/Ulist/UlistDataTable.cs",
+      "sha256": "6842ee85039527f7ddf8eb79a04b3158a0117795babd31a279235dc4697daadb"
+    },
+    {
+      "path": "ImportExcel/UlistInputModel/AppService/UlistAppService.cs",
+      "sha256": "c220d4fee5a33ef8166068f4d9dc58d0c94084a19fcd8dd2e15d9da8835b2ea3"
+    },
+    {
+      "path": "ImportExcel/UlistInputModel/Domain/AreaType.cs",
+      "sha256": "e39d0f59b2a5659559b7a3436e2db62d0763b44244bb7bb7596a8982d5bfd0f0"
+    },
+    {
+      "path": "ImportExcel/UlistInputModel/Domain/Entities/Location.cs",
+      "sha256": "1fe4ed756fd2fe6969a61546522fa56b52709883aa301d3c7a9fd8a9ad84d8ad"
+    },
+    {
+      "path": "ImportExcel/UlistInputModel/Domain/Entities/Organization.cs",
+      "sha256": "54f078195fab078d762e340128eda4cd6b5230e5acc817d8c7cf6d3de646113a"
+    },
+    {
+      "path": "ImportExcel/UlistInputModel/Domain/Entities/Teacher.cs",
+      "sha256": "297bf508af23b7908d22fc9ad7b07aab0a6a60c1653f849d3c4f84d5223fe5e4"
+    },
+    {
+      "path": "ImportExcel/UlistInputModel/Domain/History.cs",
+      "sha256": "f57018a45337e8f0e6e18d8153c6bdbe4f53760126621ccf5bff1411507e41e9"
+    },
+    {
+      "path": "ImportExcel/UlistInputModel/Domain/MileStone.cs",
+      "sha256": "53dce49aae776d4ccc85b410a6a6fb2b55ff070d3c2dc5eebd83da7136b23258"
+    },
+    {
+      "path": "ImportExcel/UlistInputModel/Domain/UnitType.cs",
+      "sha256": "8771771107aa9b21bbd94d4d5634fd0e03d0df442e1f3cb5025d820048a45ff1"
+    },
+    {
+      "path": "Infrastructure/Helper/Extension/StringExtension.cs",
+      "sha256": "af2a29bf86a38cd38b9d6856b2050666d5679d8002907a95d58f1a26c5a91820"
+    },
+    {
+      "path": "docker/ulist-import-mssql/full-schema-source.json",
+      "sha256": "7aa9de5ef6868765cbea18a3246b67916cedaed5739b281add081edacc605f8d"
+    },
+    {
+      "path": "docker/ulist-import-mssql/reference_snapshot.py",
+      "sha256": "b8710a06f002452393a161b1fdbd6b73b12f55bec5735e7a6921f6c9b7f8bc7f"
+    },
+    {
+      "path": "docker/ulist-import-mssql/test-import-validation.py",
+      "sha256": "c1fb59378036c3fe7abd2327f19a67ad9293b9baba8af0451532b9f42164514c"
+    },
+    {
+      "path": "src/ulist-cli/src/IPWeb.Ulist.Application/ImportCandidatePlanner.cs",
+      "sha256": "8a28b631bad1c2268ecdc8b78c6cb7e1d6f53bc5818dc265fd3a6e08b8609aa9"
+    },
+    {
+      "path": "src/ulist-cli/src/IPWeb.Ulist.Application/ImportCandidateQuality.cs",
+      "sha256": "20fe92e058e8016618c82e09d8abcb213dccc61e01a45c3523b931029d3efd3a"
+    },
+    {
+      "path": "src/ulist-cli/src/IPWeb.Ulist.Application/ImportCandidates.cs",
+      "sha256": "8c2136cf04fb783ac2f75e668a2e02251b660a44612d041407b362906a13c242"
+    },
+    {
+      "path": "src/ulist-cli/src/IPWeb.Ulist.Application/ImportRowProjector.cs",
+      "sha256": "c571f7e1230ea9965137dcc6b7954953a63d051ae7bd6b438cd1fc08fc32678e"
+    },
+    {
+      "path": "src/ulist-cli/src/IPWeb.Ulist.Application/PrepareImportService.cs",
+      "sha256": "e450d2fc0144f001e7dadc2edb6a310802bb9637a7ae3f13382953375c00c403"
+    },
+    {
+      "path": "src/ulist-cli/src/IPWeb.Ulist.Cli/CliHost.cs",
+      "sha256": "8dcb617ffb93a1683948e477f0c77df6620420456dc97239296015820a3b9736"
+    },
+    {
+      "path": "src/ulist-cli/src/IPWeb.Ulist.Cli/ImportValidationCommand.cs",
+      "sha256": "993b7d38bb130245d4b3c8e4eeb851003c47ef780dfd47b84059b1e9bd6ad00d"
+    },
+    {
+      "path": "src/ulist-cli/src/IPWeb.Ulist.Domain/Primitives/OrganizationCodes.cs",
+      "sha256": "3b132b74aba8d319304d36358ff762f2dd11db0cbfa24e6bc208976dd0c70acf"
+    },
+    {
+      "path": "src/ulist-cli/src/IPWeb.Ulist.Domain/Rules/LegacyImportText.cs",
+      "sha256": "3ca7bd7ef45653a824d4776447998a0ce2cd1d671fd93c192ab207e22fd537e7"
+    },
+    {
+      "path": "src/ulist-cli/src/IPWeb.Ulist.Domain/Rules/OrganizationImportQuality.cs",
+      "sha256": "24f1a778701226ce0d6fdfa54fb6f72a2841a9c64ed4c2c76f54c86055510488"
+    },
+    {
+      "path": "src/ulist-cli/src/IPWeb.Ulist.Domain/Rules/TeacherImportQuality.cs",
+      "sha256": "87e73acab4a7040d7c6182f9e3b1e090f9286dd9264576560bed9ffaf6d7b02d"
+    },
+    {
+      "path": "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/IPWeb.Ulist.Infrastructure.csproj",
+      "sha256": "58092bf2d4952d14678941b613d3aa46a1cc693b2f950b443c482389c33b39cc"
+    },
+    {
+      "path": "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ImportResultWriter.cs",
+      "sha256": "bb125a39f718084513d50173f972748cda2b76488339ec695062ba6c1787d20d"
+    },
+    {
+      "path": "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ImportStorageContract.cs",
+      "sha256": "475d28d49c13b17c81d38fb4aefbbcf20f786a8b53d2c42980ed4515a24f1821"
+    },
+    {
+      "path": "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/SqlImportReferenceQueryService.cs",
+      "sha256": "b65f71fc14a02bfe356e454b3d6e16fc60d1abfdbc46c1234a722313ab011808"
+    },
+    {
+      "path": "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ImportCandidateTests.cs",
+      "sha256": "40d66f5f142ed6fef5ae992b62e754ebe857c496770649135d79f242965198cc"
+    },
+    {
+      "path": "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ImportProjectionTests.cs",
+      "sha256": "b10f9fa69978ce846af282857b6c7c603dbf557190b423c1fd16613ed10ba2d7"
+    },
+    {
+      "path": "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ImportValidationWorkflowTests.cs",
+      "sha256": "b6a7c06f44b1d7b1b19bd717477b92312e049baa37c57a9620d95605a82c7c7f"
+    }
+  ],
+  "private_evidence": [
+    {
+      "path": "/tmp/ulist-acceptance-i2/import-validation-i6-rules.json",
+      "sha256": "e5169908c5fdb661a5098642e8d12eb68c7375c962a8c148c28d69579adf54f2"
+    },
+    {
+      "path": "/tmp/ulist-i6-verify.log",
+      "sha256": "46935a8ce5582323064a85c7012725ca60155a265bc40e829bd9ea80f17ca0db"
+    },
+    {
+      "path": "/tmp/ulist-i6-red.log",
+      "sha256": "eeb5da4d6e4cdd4969b4401d0bc5381463fd3085665e137d19410a1dff4af09d"
+    },
+    {
+      "path": "/tmp/ulist-i6-campus-red.log",
+      "sha256": "f11dd7cad9da02f2ce9936a06a8e1b82bbf32fa1f3882e7712fe13f59fee900a"
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/import-references-114.json",
+      "sha256": "6f935befc66cb940f07fab35298271b0d35723a3495bc91288b2b5623c2da773"
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/import-validation-i6-rules-results/reference-snapshot.json",
+      "sha256": "981f2f7aef0a69ed2871d67df4c3e7e457c546cb2c0be26eb6525b1949e9ae5a"
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/import-validation-i6-rules-results/campus-comparison.json",
+      "sha256": "fa4636a81fc108b7b22625a4017346b5a67452aec426b1cfed4a16d414429a8f"
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/import-validation-i6-rules-results/import-result.xlsx.sha256",
+      "sha256": "5133d6263626521f70c212160cabcdd61d1469088a444af0b782ff6179d0985d"
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/import-validation-i6-rules-results/import-result.json",
+      "sha256": "889d74fef3f1c7afce29476a8a7b11d2493cf0bbc4fb9d55570f99de4fdbbd74"
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/import-validation-i6-rules-results/import-result.xlsx",
+      "sha256": "bff0f897f7201f817a0b7d2ff17255c35fa3ca8dae778f5e773cfc93b1bf1b46"
+    }
+  ]
+}

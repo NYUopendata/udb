@@ -1,0 +1,127 @@
+{
+  "boundary": "I13 original reader/AppService/DataTable business projection",
+  "status": "Passed",
+  "base_commit": "6c5bd7aa6a7fc139adc0aeaf71f267467ed7724e",
+  "product_business_code_changed": false,
+  "production_database_accessed": false,
+  "general_tests": {
+    "passed": 314,
+    "failed": 0,
+    "skipped": 0
+  },
+  "release_build_publish": {
+    "passed": true,
+    "warnings": 0,
+    "errors": 0
+  },
+  "full_projection": {
+    "SourceRows": 107074,
+    "CheckedRows": 200782,
+    "CheckedBusinessCells": 3471921,
+    "Tables": {
+      "SYS_B_COLLEGE": 706,
+      "SYS_B_UNIVERSITY": 149,
+      "SYS_B_UNIVERSITY_DETAIL": 470,
+      "SYS_B_UNIVERSITY_AREA": 223,
+      "SYS_B_DEPARTMENT": 4063,
+      "SYS_B_COLLEGE_GROUP": 4063,
+      "SYS_B_DEP_DET": 9256,
+      "SYS_B_UNIT": 3028,
+      "SYS_B_TEACHER": 89059,
+      "SYS_B_UNI_TEA": 13452,
+      "SYS_B_COL_TEA": 1684,
+      "SYS_B_DEP_TEA": 73923,
+      "SYS_B_DEP_DET_WRONG": 491,
+      "SYS_B_TEACHER_WRONG": 215
+    },
+    "MismatchCount": 0,
+    "OracleErrors": 0,
+    "CompatibilityDifferences": {
+      "SqlLiteralEscapingRemoved:ENGLISH_NAME": 2,
+      "SqlLiteralEscapingRemoved:COMMENT": 1,
+      "ApprovedCampusSkipKeepsNull:COL_OF_LEETER": 1,
+      "ExternalIdNotInvented:CUSTOMIEZ_TEACHER_ID": 211,
+      "SqlLiteralEscapingRemoved:EDUCATION_SCHOOL": 27,
+      "SqlLiteralEscapingRemoved:EDUCATION_DEPARTMENT": 5,
+      "SqlLiteralEscapingRemoved:EXPERTISE": 4
+    },
+    "ExcludedIssueRows": 181
+  },
+  "container_projection": {
+    "verified_rows": 200782,
+    "verified_cells": 3271139,
+    "tables": {
+      "SYS_B_COLLEGE": 706,
+      "SYS_B_UNIVERSITY": 149,
+      "SYS_B_UNIVERSITY_DETAIL": 470,
+      "SYS_B_UNIVERSITY_AREA": 223,
+      "SYS_B_DEPARTMENT": 4063,
+      "SYS_B_COLLEGE_GROUP": 4063,
+      "SYS_B_DEP_DET": 9256,
+      "SYS_B_UNIT": 3028,
+      "SYS_B_TEACHER": 89059,
+      "SYS_B_UNI_TEA": 13452,
+      "SYS_B_COL_TEA": 1684,
+      "SYS_B_DEP_TEA": 73923,
+      "SYS_B_DEP_DET_WRONG": 491,
+      "SYS_B_TEACHER_WRONG": 215
+    },
+    "numeric_storage_adjustments": 16,
+    "timestamp_format_and_single_batch_value_verified": true,
+    "reference_and_campus_snapshot_hashes_matched": true
+  },
+  "full_import_commit": {
+    "source_rows": 107074,
+    "exit_code": 2,
+    "replay_does_not_allocate_or_write": true,
+    "source_ids_independently_conserved": true,
+    "container_removed_verified": true
+  },
+  "comparison_boundaries": [
+    "full data covers 14 populated tables; synthetic fixtures cover all 12 normal and 4 WRONG tables",
+    "generated/relational keys and candidate eligibility are not independently proved by this field oracle",
+    "181 SBR_IMPORT_ERROR rows compare report versus DB in parent runner, not original Form quality decisions",
+    "clock infrastructure is fixed for candidate comparison; DB timestamp format and single batch value are separately checked",
+    "existing 52 container xUnit cases were not rerun in I13",
+    "full DOCX rendering and complete four-command replay remain unfinished"
+  ],
+  "source_hashes": {
+    "src/ulist-cli/tests/IPWeb.Ulist.LegacyOracle/IValidate.cs": "f4ab01af0a7c77ea89a13c1b5b52727668d382417859448ccc12ec2e93c88be1",
+    "src/ulist-cli/tests/IPWeb.Ulist.LegacyOracle/LegacyProjection.Adapter.cs": "bd734a0cc366fa0acc8bc3f46363b9ae35e777185a349b22be12bcc817a6956c",
+    "src/ulist-cli/tests/IPWeb.Ulist.LegacyOracle/LegacyProjection.Generated.cs": "f296fcefea1fad7357fdb964a5c952dc2590d947fd6917a7565ca91e51193a83",
+    "src/ulist-cli/tests/IPWeb.Ulist.LegacyOracle/ProjectionCompatibility.cs": "db8bc3ea21ca0487bf3f93aac4a28930b341f5dc6fd55ea9d9ae387ce353a2e6",
+    "src/ulist-cli/tests/IPWeb.Ulist.LegacyOracle/generate_projection_oracle.py": "a040cb46deebc20d9baadc25ba94f70f53edd7a806208a8485e94c3ac2d28266",
+    "src/ulist-cli/tests/IPWeb.Ulist.LegacyOracle/IPWeb.Ulist.LegacyOracle.csproj": "29009dd53e50d42be95ff1d55e5c5ebae5c564833f2ea791a2e58fd93eff2536",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/LegacyProjectionTests.cs": "a318938b966d35891542e864e71ffcc52cd2caa586cc261cab397472354cfbe6",
+    "src/ulist-cli/tests/IPWeb.Ulist.ProjectionReplay/Program.cs": "5a8a6618fd54e25128cb6537f64dc102265c3697ed3f3e4163f400511c8ed173",
+    "src/ulist-cli/tests/IPWeb.Ulist.ProjectionReplay/IPWeb.Ulist.ProjectionReplay.csproj": "e3748d69e30bb474a651c7465ac938db905bb3b434c08cbb4a9574517ae9082e",
+    "src/ulist-cli/tests/IPWeb.Ulist.ProjectionReplay/packages.lock.json": "7dbf432af8b61cfae1772d6d772aef49abb8fa1601cc86f5337248b48a93ae9a",
+    "src/ulist-cli/scripts/verify.sh": "256997796211c1cd3092d6d3e4f683ad49fa875ec1f396ab79820ce9eb91c93d",
+    "docker/ulist-import-mssql/test-import-projection.py": "c7fa0397edfea9ff95f36c7c6561a926cfc19d9de763e4cf194a178f7e95c626",
+    "docker/ulist-import-mssql/test-import-commit.py": "6faee2bc0d2e12849876c169ca8d5761419651c4e1b73bda40c3744acae9ddbf",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/ImportRowProjector.cs": "c571f7e1230ea9965137dcc6b7954953a63d051ae7bd6b438cd1fc08fc32678e",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/ImportCandidatePlanner.cs": "8a28b631bad1c2268ecdc8b78c6cb7e1d6f53bc5818dc265fd3a6e08b8609aa9",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/SqlImportBatchStore.cs": "cac05c5f895f6aafe4dbf7f234cccfda2bdbbae53c1b01a8424a74be33ba0976",
+    "ImportExcel/Ulist/FrmRptQueryImport.cs": "e3bf37899b2e5f3bd927c6a2fa4214d8e3f85dbf4fefa3ffe92aa1a45ecbd1ac",
+    "ImportExcel/Ulist/UlistDataTable.cs": "6842ee85039527f7ddf8eb79a04b3158a0117795babd31a279235dc4697daadb",
+    "ImportExcel/UlistInputModel/AppService/UlistAppService.cs": "c220d4fee5a33ef8166068f4d9dc58d0c94084a19fcd8dd2e15d9da8835b2ea3",
+    "Infrastructure/Helper/Extension/StringExtension.cs": "af2a29bf86a38cd38b9d6856b2050666d5679d8002907a95d58f1a26c5a91820"
+  },
+  "private_artifact_hashes": {
+    "/tmp/ulist-acceptance-i2/import-projection-i13-final.json": "7941db93c7a9a90fe27493354510c0424fe3d3ccbaa42318569079e98c6f75d6",
+    "/tmp/ulist-acceptance-i2/projection-i13-final/verification.json": "a07a5bdc412d8c930f7f62247df93a58ca3de1d6569d803765c30ef9edcbae4d",
+    "/tmp/ulist-acceptance-i2/projection-i13-final/expected-business-rows.jsonl": "cc013779d507851b6964b870451eafb6b15cf086498f7b83197d21e4c96063e9",
+    "/tmp/ulist-acceptance-i2/projection-i13-final/mismatches.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/ulist-i13-verify-final.log": "36bcd391d9adead98fccae2a4184bb9ccc480de6b04843f7540050454b0275c6",
+    "/tmp/ulist-i13-container-final.log": "fa7187b595249f39651dda4a1d425ef089a83d4fd0c41a5b0e2eab8c5fff3f1a",
+    "/tmp/ulist-i13-replay-final.log": "e78b65ae776203e249048f4355f90fb28d0bc69b5d9a3b116ad670e63d8997c4"
+  },
+  "iteration_evidence": [
+    "first build missed unused command namespace; linked original IEventHandler to compile unchanged commands",
+    "reference JSON read changed to explicit constructor arguments after deserialization shape mismatch",
+    "initial synthetic comparisons exposed predeclared N09/external-ID differences, not product regressions",
+    "missing history fixture added so normal synthetic projection covers 12 tables",
+    "first full projection had one NULL/empty mismatch at approved skipped campus; explicit compatibility exception added using independent campus snapshot",
+    "first full container passed; final removes duplicate null stdout and confirms unchanged verification with final runner"
+  ]
+}

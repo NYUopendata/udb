@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><Nullable>disable</Nullable><ImplicitUsings>disable</ImplicitUsings></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../../ImportExcel/Queries/ErrorExport/*.cs"
+             Exclude="../../../../ImportExcel/Queries/ErrorExport/UlistErrorQueries.cs;../../../../ImportExcel/Queries/ErrorExport/ErrorUniversityViewModel.cs;../../../../ImportExcel/Queries/ErrorExport/CanNotImportDepartment.cs"
+             Link="Legacy/ErrorExport/%(Filename)%(Extension)" />
+    <Compile Include="../../../../ImportExcel/Ulist/UlistDataTable.cs" Link="Legacy/Ulist/UlistDataTable.cs" />
+    <Compile Include="../../../../ImportExcel/Kernal/Command/IEventHandler.cs" Link="Legacy/Kernal/Command/IEventHandler.cs" />
+    <Compile Include="../../../../ImportExcel/Ulist/Contracts/Add*Command.cs" Link="Legacy/Ulist/Contracts/%(Filename)%(Extension)" />
+    <Compile Include="../../../../ImportExcel/Kernal/Seed/ValueObject.cs" Link="Legacy/Kernal/Seed/ValueObject.cs" />
+    <Compile Include="../../../../ImportExcel/Kernal/Error/ErrorResult.cs" Link="Legacy/Kernal/Error/ErrorResult.cs" />
+    <Compile Include="../../../../ImportExcel/OpenDataInputModel/Shared/AcademicYear.cs" Link="Legacy/OpenDataInputModel/Shared/AcademicYear.cs" />
+    <Compile Include="../../../../ImportExcel/OpenDataInputModel/Shared/StatId.cs" Link="Legacy/OpenDataInputModel/Shared/StatId.cs" />
+    <Compile Include="../../../../ImportExcel/OpenDataInputModel/Shared/YesOrNo.cs" Link="Legacy/OpenDataInputModel/Shared/YesOrNo.cs" />
+    <Compile Include="../../../../ImportExcel/OpenDataInputModel/Shared/Gender.cs" Link="Legacy/OpenDataInputModel/Shared/Gender.cs" />
+    <Compile Include="../../../../ImportExcel/OpenDataInputModel/Shared/ContractRank.cs" Link="Legacy/OpenDataInputModel/Shared/ContractRank.cs" />
+    <Compile Include="../../../../ImportExcel/OpenDataInputModel/Shared/EmploymentType.cs" Link="Legacy/OpenDataInputModel/Shared/EmploymentType.cs" />
+    <Compile Include="../../../../ImportExcel/UlistInputModel/Domain/Telecom.cs" Link="Legacy/UlistInputModel/Domain/Telecom.cs" />
+    <Compile Include="../../../../ImportExcel/UlistInputModel/Domain/Contact.cs" Link="Legacy/UlistInputModel/Domain/Contact.cs" />
+    <Compile Include="../../../../ImportExcel/UlistInputModel/Domain/Expertise.cs" Link="Legacy/UlistInputModel/Domain/Expertise.cs" />
+    <Compile Include="../../../../ImportExcel/UlistInputModel/Domain/PersonalInformation.cs" Link="Legacy/UlistInputModel/Domain/PersonalInformation.cs" />
+    <Compile Include="../../../../ImportExcel/UlistInputModel/Domain/Agent.cs" Link="Legacy/UlistInputModel/Domain/Agent.cs" />
+    <Compile Include="../../../../ImportExcel/Univerty.cs" Link="Legacy/Univerty.cs" />
+    <Compile Include="../../../../ImportExcel/OpenDataInputModel/Shared/BuildType.cs" Link="Legacy/OpenDataInputModel/Shared/BuildType.cs" />
+    <Compile Include="../../../../ImportExcel/OpenDataInputModel/Shared/ErrorRow.cs" Link="Legacy/OpenDataInputModel/Shared/ErrorRow.cs" />
+    <Compile Include="../../../../ImportExcel/UlistInputModel/Domain/Entities/Organization.cs" Link="Legacy/UlistInputModel/Domain/Entities/Organization.cs" />
+    <Compile Include="../../../../ImportExcel/UlistInputModel/Domain/Entities/Teacher.cs" Link="Legacy/UlistInputModel/Domain/Entities/Teacher.cs" />
+    <Compile Include="../../../../ImportExcel/UlistInputModel/Domain/Entities/Location.cs" Link="Legacy/UlistInputModel/Domain/Entities/Location.cs" />
+    <Compile Include="../../../../ImportExcel/UlistInputModel/Domain/Address.cs" Link="Legacy/UlistInputModel/Domain/Address.cs" />
+    <Compile Include="../../../../ImportExcel/UlistInputModel/Domain/AreaType.cs" Link="Legacy/UlistInputModel/Domain/AreaType.cs" />
+    <Compile Include="../../../../ImportExcel/UlistInputModel/Domain/HighestEducation.cs" Link="Legacy/UlistInputModel/Domain/HighestEducation.cs" />
+    <Compile Include="../../../../ImportExcel/UlistInputModel/Domain/History.cs" Link="Legacy/UlistInputModel/Domain/History.cs" />
+    <Compile Include="../../../../ImportExcel/UlistInputModel/Domain/MileStone.cs" Link="Legacy/UlistInputModel/Domain/MileStone.cs" />
+    <Compile Include="../../../../ImportExcel/UlistInputModel/Domain/SchoolSystem.cs" Link="Legacy/UlistInputModel/Domain/SchoolSystem.cs" />
+    <Compile Include="../../../../ImportExcel/UlistInputModel/Domain/UnitType.cs" Link="Legacy/UlistInputModel/Domain/UnitType.cs" />
+  </ItemGroup>
+</Project>

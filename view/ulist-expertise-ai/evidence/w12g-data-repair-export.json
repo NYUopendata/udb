@@ -1,0 +1,72 @@
+{
+  "repair": {
+    "status": "Committed",
+    "ai_cases": 16720,
+    "ai_items": 16724,
+    "manual_cases": 243,
+    "error_rows": [
+      {
+        "RESULT_SOURCE": "AI",
+        "n": 733
+      },
+      {
+        "RESULT_SOURCE": "Manual",
+        "n": 243
+      }
+    ],
+    "attempts": 0,
+    "qc_unchanged": true,
+    "snapshot_sha256": "6605e693848d99794e47b48ab67df57baa71b417a503905b125be4e9241d1a07",
+    "native_review_deferred": true
+  },
+  "post_commit": {
+    "verified": true,
+    "manual_original_columns_unchanged": 243,
+    "artifact_hash_verified": true,
+    "error_rows": [
+      {
+        "RESULT_SOURCE": "AI",
+        "n": 733
+      },
+      {
+        "RESULT_SOURCE": "Manual",
+        "n": 243
+      }
+    ],
+    "pending_review": 0,
+    "superseded_pending_review_interpretation": 555,
+    "correction_ref": "core/design/ulist-expertise-ai/evidence/w12h-human-review-completion.json"
+  },
+  "exports": [
+    {
+      "source": "HEDB",
+      "files": 75,
+      "expertise_rows": 588,
+      "manual": 157,
+      "ai": 431,
+      "all_comments_match_database": true,
+      "school_files_match_total": true,
+      "all_file_hashes_verified": true
+    },
+    {
+      "source": "TVEDB",
+      "files": 76,
+      "expertise_rows": 388,
+      "manual": 86,
+      "ai": 302,
+      "all_comments_match_database": true,
+      "school_files_match_total": true,
+      "all_file_hashes_verified": true
+    }
+  ],
+  "date": "2026-11-05",
+  "scope": "單批資料修正與既有export-errors輸出；通用審查及人工功能延後",
+  "verification": {
+    "unit_tests_passed": 1423,
+    "projection_tests_passed": 5,
+    "release_publish": "passed",
+    "new_v2_runtime_integration_suite": "not_implemented"
+  },
+  "installed_cli_switched": false,
+  "private_artifact_directory": "/home/cys/.local/share/udb/ulist/expertise-ai/exports/20261105-corrected"
+}

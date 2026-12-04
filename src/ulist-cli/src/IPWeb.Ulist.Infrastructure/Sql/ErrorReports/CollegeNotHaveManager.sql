@@ -1,0 +1,19 @@
+-- Legacy GetCollegeNotHaveManager; scope limited by row map, never by import timestamp.
+SELECT U.UNIVERSITY_KEY AS __SchoolKey,U.__PROVIDER AS __Provider,
+ U.CUSTOMIEZ_UNIVERSITY_ID AS 校庫學校唯一識別碼
+, U.UNIVERSITY_ID AS 學校統計處代碼
+,U.UNIVERSITY_NAME AS 學校名稱
+,CUSTOMIEZ_COLLEGE_ID AS 校庫學院唯一識別碼
+,COLLEGE_NAME AS 學院名稱
+,IE.COMMENT AS 錯誤原因
+,IE.TRX_DATE
+from SBR_IMPORT_ERROR IE
+JOIN SYS_B_UNIVERSITY U ON U.UNIVERSITY_KEY = IE.UNIVERSITY_KEY
+JOIN SYS_B_PERIOD RM ON U.RPT_MST_KEY = RM.period_key
+JOIN SYS_B_COLLEGE ON IE.DATA_KEY = SYS_B_COLLEGE.COLLEGE_KEY
+WHERE TABLE_NAME = 'SYS_B_COL_TEA'
+AND U.IMPORT_TYPE = @section
+AND RM.YEAR = @year
+AND U.UNIVERSITY_TYPE IN ('reg','air','rel','Tech')
+
+and ie.comment = '學院無任何學院主管' AND U.UNIVERSITY_SORT='Uni';

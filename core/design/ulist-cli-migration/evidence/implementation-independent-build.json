@@ -1,0 +1,126 @@
+{
+  "boundary": "I12 independent build and CLI argument dispatch",
+  "base_commit": "bce8d1a77b3595e8db409e42c96a7527b3ccfa4e",
+  "status": "Passed",
+  "product_change": "import without required arguments routes to validation and returns exit3, Committed=false",
+  "valid_red": {
+    "expected_exit": 3,
+    "actual_exit": 4,
+    "log": "/tmp/ulist-i12-import-dispatch-red.log"
+  },
+  "ulist_general_tests": {
+    "passed": 312,
+    "failed": 0,
+    "skipped": 0,
+    "release_build_warnings": 0,
+    "release_build_errors": 0,
+    "publish": true
+  },
+  "existing_cli": {
+    "tracked_snapshot_only": true,
+    "other_untracked_tests_excluded": true,
+    "build_errors": 0,
+    "build_warnings": 203,
+    "publish": true,
+    "selected_tests": {
+      "AnalyzerTests": {
+        "total": "9",
+        "executed": "9",
+        "passed": "9",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "UnitTests": {
+        "total": "2666",
+        "executed": "2666",
+        "passed": "2666",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "ArchitectureTests": {
+        "total": "152",
+        "executed": "152",
+        "passed": "152",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      }
+    },
+    "all_test_projects_executed": false,
+    "database_tests_executed": false
+  },
+  "isolation": {
+    "existing_cli_snapshot": "/tmp/ulist-existing-cli-isolation-bmeys4bo",
+    "ulist_snapshot": "/tmp/ulist-product-isolation-nfugz0tm",
+    "neither_contains_sibling_source": true,
+    "publish_no_sibling_assemblies": true,
+    "ulist_snapshot_overlay": [
+      "src/ulist-cli/src/IPWeb.Ulist.Cli/CliHost.cs"
+    ],
+    "ulist_external_build_assets": [
+      "core/design/ulist-cli-migration/contracts/standard-workbook.v1.json",
+      "docker/ulist-import-mssql/full-schema-source.json"
+    ]
+  },
+  "failure_retained": "first standalone publish used unsupported --locked-mode switch; corrected to separate locked restore and no-restore publish",
+  "source_hashes": {
+    "src/ulist-cli/src/IPWeb.Ulist.Cli/CliHost.cs": "5a8f341278feca3e551410993d6b71103c7ba496f459c44b99e8afc826cfa318",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/CliTests.cs": "700ddde027060f3184d007b9a2d1d21225d9cf9f08d6b5e1ca505126f3dcef50",
+    "src/ulist-cli/src/IPWeb.Ulist.Documents/IPWeb.Ulist.Documents.csproj": "ca083d933dac8b21b99311cc71daafe8b61d6e91f465e93542527413d733ab00",
+    "src/ulist-cli/src/IPWeb.Ulist.Domain/IPWeb.Ulist.Domain.csproj": "8d654c44b7bebb6b31a9f2f606927f45b5072193adc4eef8cce3f3cf3b278df3",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/IPWeb.Ulist.Application.csproj": "7a69e8d276126e379037c104cd84b51b0561a8177851a3000d7368f0caf7697d",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/IPWeb.Ulist.Infrastructure.csproj": "879ee61ccd561a9f7e170658ce1dfa9eaf07af5b7ddef4a35be2168ca0016809",
+    "src/ulist-cli/src/IPWeb.Ulist.Cli/IPWeb.Ulist.Cli.csproj": "9e2b1b6a7e39d2aa57f9b3a5ffd654dbd4d714698e02a95406a20425de44a02d",
+    "src/ulist-cli/src/IPWeb.Ulist.Contracts/IPWeb.Ulist.Contracts.csproj": "8d654c44b7bebb6b31a9f2f606927f45b5072193adc4eef8cce3f3cf3b278df3",
+    "src/cli/src/IPWeb.AccountingImport.Analyzers/IPWeb.AccountingImport.Analyzers.csproj": "a46130c6cc69ebba857bdc71d0ae528daeb94b69551b01ea66a59f8222e77be3",
+    "src/cli/src/IPWeb.AccountingImport.Contracts/IPWeb.AccountingImport.Contracts.csproj": "ef9a78deb99383cfb6b9c4fb8b279d514ef3724dd20173a4e1ad6a3046e145bf",
+    "src/cli/src/IP.Report.Domain/IP.Report.Domain.csproj": "11c0c110e19c9eaeaef66a0382f7a3e4ff6ab395d99ca6664e1ba378371cc47c",
+    "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj": "11aaaaae7110a34d23e1260e7af72d72c4fc6a2ffa279b6f610d243aaa518838"
+  },
+  "private_artifact_hashes": {
+    "/tmp/ulist-i12-verify.log": "c6a125f75b28b8c4b3022c5822f02926aa0488656ca56f83654a399eeea31339",
+    "/tmp/ulist-i12-import-dispatch-red.log": "a20266fd066c0451fc8bf8b64f39a1ebc1cf0f6b504fe0d4ec444a2e195bde95",
+    "/tmp/ulist-i12-existing-cli-build.log": "f0710ee9ff43f30c00f4ab32e5e9d0931d55a92b829d40231bf5f556b0bcfefc",
+    "/tmp/ulist-i12-existing-cli-publish.log": "eb20b3965fe46805aea22641847c3349a49e8031a0a017e5e5efe641aa067f08",
+    "/tmp/ulist-i12-product-isolation.log": "cfe06a0e8fe12d880960fc0dd3c71aab2c6ef810e1633ef22389479454304622",
+    "/tmp/ulist-i12-product-isolation-v2.log": "f7bd2db100b661fde404c9fef1e954e2013c29aaea7c4c9b79dddd305b62cc1e",
+    "/tmp/ulist-i12-existing-cli-trx/AnalyzerTests.trx": "b199e2313c26cba839a14809eee7da3e53a3804c447ec8887037c87b3da47895",
+    "/tmp/ulist-i12-existing-cli-trx/UnitTests.trx": "89d200bf9abfe0838c9d149540bc129466136e0d5383d80ac18a59fdd5a78e36",
+    "/tmp/ulist-i12-existing-cli-trx/ArchitectureTests.trx": "e4d72e8769d184597657315cd6790f2ef328d914a89e2c8e4140fc39c1d73a2f"
+  },
+  "database_accessed": false,
+  "full_book_render_verified": false,
+  "goal_complete": false
+}

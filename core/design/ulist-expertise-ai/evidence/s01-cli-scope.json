@@ -1,0 +1,63 @@
+{
+  "boundary": "S01",
+  "base_commit": "b14c827e4f5e08853aa13006b853c25a52b0cc28",
+  "authorization": "2026-11-05使用者明示：不需要，延後，保證CLI可以完成作業就好。",
+  "decision": "本輪交付CLI作業能力；網站整合與Windows網站驗收延後，正式切換與退役另列實際作業，不隨CLI就緒標完成。",
+  "preserved_requirements": [
+    "CLI五個命令、續跑及失敗恢復、用量與費用追溯、原文完整性、75字AI備註純文字、歷史成果完整承接、全量Excel。",
+    "既有SQL可空/同案FK、人工資料不被AI改寫、來源未知不猜補。"
+  ],
+  "deferred": [
+    "W09網站新案/人工關聯與EF/LOG整合",
+    "W10網站人工派工/完成數",
+    "Windows網站建置與驗收"
+  ],
+  "cli_audit_findings": [
+    {
+      "finding": "費用公式與收據保存已有實作，但CLI呼叫coordinator未傳decisionPrice/remarkPrice，尚需設定接線與驗收。",
+      "source": "src/ulist-cli/src/IPWeb.Ulist.Cli/ExpertiseReviewCommand.cs",
+      "sha256": "86d52a6631df7262bebde3b299c3ce19863732e1b463a1bb0f5165904241192a"
+    },
+    {
+      "finding": "37/16720案全流程已驗，不代替CLI部署/恢復演練與其餘適用AC盤點。",
+      "evidence": "core/design/ulist-expertise-ai/evidence/w12a-scale-replay.json"
+    }
+  ],
+  "build": {
+    "path": "/tmp/ulist-ai-s01-build.log",
+    "sha256": "7057fc36c102112a31d6e731a0b3685dbfdb212372894067f84bf846f68e6fe1",
+    "result": "passed; zero warnings/errors"
+  },
+  "unit": {
+    "path": "/tmp/ulist-ai-s01-unit.trx",
+    "sha256": "71344d5f52fc656438c87cc569912af8e333df1707996a1d8daea66dfee262d4",
+    "counters": {
+      "total": "1421",
+      "executed": "1421",
+      "passed": "1421",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    }
+  },
+  "validation": "逐項核對兩份文件與執行入口：W12不再依賴W09/W10；Windows不列CLI前置；延期未標驗收成功。僅文件變更，未重跑無變更的20分鐘SQL全量套件。",
+  "source_files": {
+    "core/design/ulist-expertise-ai/migration-plan.md": "08ef2fc7f446be9a8d7fa62d192c98eae2d4dafd1ac4cfa9b634b8ec7c528aed",
+    "core/design/ulist-expertise-ai/acceptance-spec.md": "fbabd4a886bebeb763028575438c8e5a6f818d0fc2cd6725e8300b6258bf75da",
+    "plan/backlog/ulist-expertise-ai-migration/resources/execution-plan.md": "7fb81dce0bb89434a2ccb1e541f902b634aad2d270be66ec6bfb4fe78989ec51"
+  },
+  "preserved_inventory": {
+    "entries": 41,
+    "verified_unchanged_hashes": 40
+  }
+}

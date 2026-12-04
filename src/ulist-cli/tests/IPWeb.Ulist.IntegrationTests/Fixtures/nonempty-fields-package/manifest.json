@@ -1,0 +1,105 @@
+{
+  "schema_version": "ulist.standard-manifest.v1",
+  "contract_sha256": "36ed529643ec5835923318a5a1797fc94f05dafec27e233dd0c1ba8a03078351",
+  "year": 114,
+  "semester": 1,
+  "section": "third",
+  "batch_id": "synthetic-nonempty-fields",
+  "semantic_sha256": "bc9675cd22b98dacd44365972e28c82f273d48163e61802ab8edd9694e02e97c",
+  "content_fingerprint": "bbadc0fd3060fa838b5582936a606e650f370bde4bf2a8c0fc1392faea39bf32",
+  "decimal_encoding": "invariant_text",
+  "cleaning_policy": "trim-whitespace-null-to-dash-v2",
+  "missing_value_marker": "-",
+  "sources": [
+    {
+      "id": "hedb",
+      "provider": "HEDB",
+      "path": "synthetic/hedb.xls",
+      "sha256": "744d81357c64aa965d6de3c80fb9bbe69f29c7548f199ff2fea185afe965009c",
+      "profile": "hedb-114-v1",
+      "profile_sha256": "df7ada1ae47e3bb015bb14fdfbf428ccbac0227587bbbd01bbd97fde952dd09c",
+      "tables": [
+        "學校",
+        "沿革",
+        "校區",
+        "學系",
+        "學制",
+        "行政單位",
+        "行政主管",
+        "學院主管",
+        "系所主管",
+        "行政教師",
+        "院聘教師",
+        "系聘教師"
+      ]
+    }
+  ],
+  "sheets": [
+    {
+      "name": "學校",
+      "rows": 1,
+      "declared_empty": false
+    },
+    {
+      "name": "沿革",
+      "rows": 0,
+      "declared_empty": true
+    },
+    {
+      "name": "校區",
+      "rows": 0,
+      "declared_empty": true
+    },
+    {
+      "name": "學系",
+      "rows": 1,
+      "declared_empty": false
+    },
+    {
+      "name": "學制",
+      "rows": 1,
+      "declared_empty": false
+    },
+    {
+      "name": "行政單位",
+      "rows": 1,
+      "declared_empty": false
+    },
+    {
+      "name": "行政主管",
+      "rows": 0,
+      "declared_empty": true
+    },
+    {
+      "name": "學院主管",
+      "rows": 0,
+      "declared_empty": true
+    },
+    {
+      "name": "系所主管",
+      "rows": 0,
+      "declared_empty": true
+    },
+    {
+      "name": "行政教師",
+      "rows": 0,
+      "declared_empty": true
+    },
+    {
+      "name": "院聘教師",
+      "rows": 0,
+      "declared_empty": true
+    },
+    {
+      "name": "系聘教師",
+      "rows": 0,
+      "declared_empty": true
+    }
+  ],
+  "artifacts": {
+    "standard.xlsx": "91e83ab34bce8590a08629ebb647fe7ba74de362c9c684e0d31d15d979548683",
+    "provenance.jsonl": "8d4e530329f8d71cb935145f6c4c595338442a12ce17a34d147a899683088aec",
+    "normalization-errors.xlsx": "c45d4da5160a71a384b4a315c25d47cbb13aa473702f5b57a29fba7da3f45909",
+    "normalization-result.json": "558852b8308ce7d33e3c6a84cbe3faea743220170e1a641c64cf19ceb1b5346c"
+  }
+}

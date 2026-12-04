@@ -1,0 +1,88 @@
+{
+  "boundary": "W05a",
+  "scope": "D03/D04：字數、K合併、predicate判定；不代表整個W05或AC01完成",
+  "runs": [
+    {
+      "phase": "red",
+      "counters": {
+        "total": "118",
+        "executed": "118",
+        "passed": "0",
+        "failed": "118",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "sha256": "535fe94e526556887a1d32160c94152642efeb25de15de3475d46e182f57c563"
+    },
+    {
+      "phase": "green",
+      "counters": {
+        "total": "118",
+        "executed": "118",
+        "passed": "118",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "sha256": "d30316c9b9274d0f97426ac06bd86b79c01c4af1c9decafac06275c2a2709932"
+    },
+    {
+      "phase": "full",
+      "counters": {
+        "total": "726",
+        "executed": "726",
+        "passed": "726",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "sha256": "f3fce3107ae2d94c6f1eb42212f8be2b643670c0d53b17208ed0d23536ffd633"
+    }
+  ],
+  "build_log_sha256": "5a10bb2823593863abffc5a6879b370deb043b6947534a475d8904b3ba8d9fde",
+  "red_failure": "118 compiled tests failed on NotImplementedException before implementation",
+  "pending": [
+    "choice/Responses wire parsing (W07)",
+    "remark validation/aggregation (W05b)",
+    "HTTP/SQL/website and production acceptance"
+  ],
+  "pre_existing_change_audit": {
+    "unchanged_hashes": 40,
+    "w01_inventory_correction": {
+      "original_path": "ore/design/ulist-cli-migration/batch-lifecycle.md",
+      "correct_path": "core/design/ulist-cli-migration/batch-lifecycle.md",
+      "reason": "W01 collector stripped first status leading whitespace; original hash absent. No product edits to this file in this task.",
+      "current_sha256": "1af798d15989d739c594394749a71462ae5e6dec28436b20e4c7fc489e1adf11"
+    }
+  }
+}

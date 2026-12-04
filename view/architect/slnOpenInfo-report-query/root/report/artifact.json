@@ -1,0 +1,21 @@
+{
+  "artifact_template": {
+    "id": "root-report",
+    "name": "ReportController",
+    "description": "slnOpenInfo/Controllers/Report/ReportController.cs 的 root controller artifact。",
+    "artifact_type": "feature-analysis",
+    "output_mode": "multi",
+    "audience": [
+      "developer",
+      "architect",
+      "maintainer"
+    ],
+    "goal": "補足 ReportController 在 Report 子系統中的入口角色。",
+    "scope": "slnOpenInfo/Controllers/Report/ReportController.cs",
+    "constraints": [
+      "根層 controller 可能混合 legacy 與分類入口角色",
+      "不推測不可見基底"
+    ],
+    "root_sections": []
+  }
+}

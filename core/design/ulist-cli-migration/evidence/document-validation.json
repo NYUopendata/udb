@@ -1,0 +1,20 @@
+{
+  "scope": "planning_documents_only",
+  "status": "pass",
+  "checks": [
+    "JSON parsing",
+    "local Markdown link destinations",
+    "single-row standard workbook design and column projection",
+    "explicit first/second/third section and legacy mapping",
+    "OpenInfo format header coverage against canonical workbook",
+    "19 DataTable factories have EDMX counterparts (not live schema validation)",
+    "four command contracts and unique acceptance case IDs",
+    "source, SQL, legacy, knowledge and downloaded OpenInfo input hashes"
+  ],
+  "acceptance_cases_planned": 64,
+  "input_hashes_verified": 96,
+  "errors": [],
+  "format_columns_mapped": 180,
+  "product_implementation_tested": false,
+  "docker_acceptance_executed": false
+}

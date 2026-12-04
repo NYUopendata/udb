@@ -1,0 +1,26 @@
+{
+  "sample": "header-provider",
+  "purpose": "示範如何把舊 ExportSheetHeader / ReportDisplayForm / 畫面表頭規則封裝成 IReportHeaderProvider。",
+  "references": [
+    {
+      "type": "architecture-artifact",
+      "path": "/home/cys/core/projects/程式碼/udb/view/architect/migration-candidate/composition-based-report-architecture.md",
+      "description": "composition-based 草案，定義 IReportHeaderProvider。"
+    },
+    {
+      "type": "source-code",
+      "path": "/home/cys/core/projects/程式碼/udb/IP_Web.Service.Report/ReadOnlyAppReportService.cs",
+      "description": "舊 facade 提供 ExportSheetHeader 與 ExportSheetColumn。"
+    },
+    {
+      "type": "source-code",
+      "path": "/home/cys/core/projects/程式碼/report.web/web/Report.Frontend/Infrastructure/Helper/HeaderHelper.cs",
+      "description": "新 report.web 雛型已具備多層 header span 計算能力。"
+    },
+    {
+      "type": "source-code",
+      "path": "/home/cys/core/projects/程式碼/report.web/web/Report.Frontend/Applications/Services/ReportService.cs",
+      "description": "新 report.web 目前已呼叫 headers API。"
+    }
+  ]
+}

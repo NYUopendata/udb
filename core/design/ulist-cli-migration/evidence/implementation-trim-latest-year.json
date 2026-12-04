@@ -1,0 +1,262 @@
+{
+  "scope": "trim_and_latest_year_second_with_approved_campus_skip",
+  "full_migration_complete": false,
+  "base_commit": "1d889e774",
+  "python_tests": {
+    "passed": 20,
+    "failed": 0
+  },
+  "dotnet_tests": {
+    "passed": 179,
+    "failed": 0,
+    "skipped": 0
+  },
+  "red_evidence": {
+    "trim_behavior_failures": 6,
+    "latest_year_without_second_container_assertion_failed_before_fix": true
+  },
+  "normalization": {
+    "schema_version": "ulist.normalization-result.v1",
+    "status": "completed_with_rejections",
+    "cleaning": {
+      "policy": "trim-whitespace-null-to-dash-v2",
+      "replacements": 909,
+      "by_rule": {
+        "TrimWhitespace": 375,
+        "NullTokenToDash": 534
+      }
+    },
+    "counts": {
+      "學校": {
+        "scanned": 152,
+        "declared_header_or_note": 3,
+        "blank": 0,
+        "explicitly_excluded": 0,
+        "emitted": 149,
+        "rejected": 0
+      },
+      "沿革": {
+        "scanned": 473,
+        "declared_header_or_note": 3,
+        "blank": 0,
+        "explicitly_excluded": 0,
+        "emitted": 470,
+        "rejected": 0
+      },
+      "校區": {
+        "scanned": 238,
+        "declared_header_or_note": 3,
+        "blank": 0,
+        "explicitly_excluded": 0,
+        "emitted": 235,
+        "rejected": 0
+      },
+      "學系": {
+        "scanned": 4071,
+        "declared_header_or_note": 3,
+        "blank": 0,
+        "explicitly_excluded": 0,
+        "emitted": 4068,
+        "rejected": 0
+      },
+      "學制": {
+        "scanned": 9811,
+        "declared_header_or_note": 3,
+        "blank": 0,
+        "explicitly_excluded": 0,
+        "emitted": 9808,
+        "rejected": 0
+      },
+      "行政單位": {
+        "scanned": 3031,
+        "declared_header_or_note": 3,
+        "blank": 0,
+        "explicitly_excluded": 0,
+        "emitted": 3028,
+        "rejected": 0
+      },
+      "行政主管": {
+        "scanned": 2744,
+        "declared_header_or_note": 3,
+        "blank": 0,
+        "explicitly_excluded": 0,
+        "emitted": 2741,
+        "rejected": 0
+      },
+      "學院主管": {
+        "scanned": 672,
+        "declared_header_or_note": 4,
+        "blank": 0,
+        "explicitly_excluded": 0,
+        "emitted": 668,
+        "rejected": 0
+      },
+      "系所主管": {
+        "scanned": 4090,
+        "declared_header_or_note": 4,
+        "blank": 0,
+        "explicitly_excluded": 0,
+        "emitted": 4086,
+        "rejected": 0
+      },
+      "行政教師": {
+        "scanned": 10714,
+        "declared_header_or_note": 3,
+        "blank": 0,
+        "explicitly_excluded": 0,
+        "emitted": 10711,
+        "rejected": 0
+      },
+      "院聘教師": {
+        "scanned": 1165,
+        "declared_header_or_note": 4,
+        "blank": 0,
+        "explicitly_excluded": 0,
+        "emitted": 1161,
+        "rejected": 0
+      },
+      "系聘教師": {
+        "scanned": 69913,
+        "declared_header_or_note": 3,
+        "blank": 0,
+        "explicitly_excluded": 0,
+        "emitted": 69907,
+        "rejected": 3
+      }
+    },
+    "semantic_sha256": "41bf9c4d23e89523a45e8b1fadeae8aee9b2f6a7e880d3216978a635e986ac6f"
+  },
+  "raw_replay": {
+    "scope": "raw_to_standard_values_and_provenance_only",
+    "status": "pass",
+    "source_hashes_verified_before_and_after": 13,
+    "source_rows_accounted": 107074,
+    "standard_cells_compared": 2441092,
+    "null_tokens_replaced": 534,
+    "outer_whitespace_trimmed": 375,
+    "counts": {
+      "學校": {
+        "scanned": 152,
+        "declared_header_or_note": 3,
+        "emitted": 149
+      },
+      "沿革": {
+        "scanned": 473,
+        "declared_header_or_note": 3,
+        "emitted": 470
+      },
+      "校區": {
+        "scanned": 238,
+        "declared_header_or_note": 3,
+        "emitted": 235
+      },
+      "學系": {
+        "scanned": 4071,
+        "declared_header_or_note": 3,
+        "emitted": 4068
+      },
+      "學制": {
+        "scanned": 9811,
+        "declared_header_or_note": 3,
+        "emitted": 9808
+      },
+      "行政單位": {
+        "scanned": 3031,
+        "declared_header_or_note": 3,
+        "emitted": 3028
+      },
+      "行政主管": {
+        "scanned": 2744,
+        "declared_header_or_note": 3,
+        "emitted": 2741
+      },
+      "學院主管": {
+        "scanned": 672,
+        "declared_header_or_note": 4,
+        "emitted": 668
+      },
+      "系所主管": {
+        "scanned": 4090,
+        "declared_header_or_note": 4,
+        "emitted": 4086
+      },
+      "行政教師": {
+        "scanned": 10714,
+        "declared_header_or_note": 3,
+        "emitted": 10711
+      },
+      "院聘教師": {
+        "scanned": 1165,
+        "declared_header_or_note": 4,
+        "emitted": 1161
+      },
+      "系聘教師": {
+        "scanned": 69913,
+        "declared_header_or_note": 3,
+        "emitted": 69907,
+        "rejected": 3
+      }
+    },
+    "converter_imported_as_oracle": false,
+    "db_acceptance_executed": false
+  },
+  "container": {
+    "status": "pass",
+    "environment": "isolated_container_only",
+    "image": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "query_account": "db_datareader_with_explicit_write_denial",
+    "schema_sha256": "809d3e91624040822132aae53eb90fac650dfbeac122dfc79c845af0ed438c79",
+    "latest_published_second_verified": true,
+    "latest_year_without_second_rejected": true,
+    "older_explicit_period_verified": true,
+    "rows_checked": 7,
+    "source_workbook_unchanged": true,
+    "write_denial_verified": true,
+    "production_used_for_acceptance": false,
+    "single_y_per_school_verified": true,
+    "explicit_school_skip_preserves_rows": true,
+    "real_source_comparison": {
+      "year": 114,
+      "semester": 1,
+      "section": "second",
+      "baseline_rows": 231,
+      "baseline_sha256": "458c0538edc26df6a671c7aabdff7d10660f44429a3d4d89f99d0acdd00d83f6",
+      "standard_sha256": "1a9e1ebde330dc18326d2a9c6c90a4138db45454aa60cee99e81fcdad7357235",
+      "rows": 235,
+      "filled": 231,
+      "derived_non_delivery": 0,
+      "unresolved": 0,
+      "schools": 149,
+      "valid_single_y_schools": 148,
+      "all_results_independently_compared": true,
+      "skipped": 4,
+      "skipped_schools": [
+        {
+          "Provider": "TVEDB",
+          "SchoolId": "5009"
+        }
+      ],
+      "other_legacy_columns_seeded_with_synthetic_values": true
+    }
+  },
+  "nou_campus_match": {
+    "status": "Filled",
+    "delivery_flag": "Y"
+  },
+  "approved_skip": {
+    "provider": "TVEDB",
+    "school_id": "5009",
+    "scope": "campus_delivery_enrichment_only",
+    "rows": 4,
+    "raw_rows_preserved": true
+  },
+  "implementation_sha256": {
+    "tools/ulist-normalize/normalize_ulist.py": "5029216a472e7b8c8d203de896097b3df24bcbc9de3ee2b4e4b9a4043dd426d3",
+    "tools/ulist-normalize/tests/test_normalize.py": "075d54c029822d3cd18217c9626b803340bb04700c903a679210c85650ac4713",
+    "tools/ulist-normalize/tests/verify_source_replay.py": "ad061a6389bf1a595f0f0a6c4439f5a2d8d3a48502530ceaa1f086024e3664bd",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/Sql/ReadCampusBaseline.sql": "301fe2c5e0608863d59f0069b485029916955bcff30e5db7a672ca2e45f1c078",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/CampusQueryService.cs": "e0c16820dd45f3311ff50183206e7266f4d7543359e33fd698bddd36b95a2ec9",
+    "src/ulist-cli/src/IPWeb.Ulist.Cli/CampusComparisonCommand.cs": "fb8ad6f13318a3ae12275c0b46f3735d7411faa73065cd26bd876ca84ec61614",
+    "docker/ulist-import-mssql/test-campus-query.py": "a5babd570b28ee95e5d6273864e1c1848538cdaae0c081a3883d9e7ab6e0eecf"
+  }
+}

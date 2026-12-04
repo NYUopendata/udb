@@ -1,0 +1,26 @@
+{
+  "sample": "report-registry",
+  "purpose": "示範 category + reportId 到 IComposableReport 的集中映射方式。",
+  "references": [
+    {
+      "type": "architecture-artifact",
+      "path": "/home/cys/core/projects/程式碼/udb/view/architect/migration-candidate/composition-based-report-architecture.md",
+      "description": "composition-based 架構草案，定義 IComposableReport 與 IReportRegistry 角色。"
+    },
+    {
+      "type": "source-code",
+      "path": "/home/cys/core/projects/程式碼/udb/slnOpenInfo/App_Start/RouteConfig.cs",
+      "description": "舊架構以 route 與 controller name 隱含映射報表入口。"
+    },
+    {
+      "type": "source-code",
+      "path": "/home/cys/core/projects/程式碼/udb/slnOpenInfo/Controllers/Report/Student/StatStudentController.cs",
+      "description": "舊架構單張報表 controller 入口。"
+    },
+    {
+      "type": "source-code",
+      "path": "/home/cys/core/projects/程式碼/report.web/web/Report.Frontend/Applications/Services/ReportService.cs",
+      "description": "新雛型已使用 categories + report 來組出 headers API 路徑。"
+    }
+  ]
+}

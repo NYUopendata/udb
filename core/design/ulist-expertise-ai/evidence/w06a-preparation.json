@@ -1,0 +1,122 @@
+{
+  "boundary": "W06a",
+  "scope": "Deployment settings parser/loader and immutable preparation; no SQL or CLI dispatch wiring yet",
+  "runs": [
+    {
+      "phase": "red",
+      "counters": {
+        "total": "34",
+        "executed": "34",
+        "passed": "0",
+        "failed": "34",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "sha256": "37bd5a8e24a2268a4079857fe6dc359fd088afae4ba6a25c5da4367eae5551ec"
+    },
+    {
+      "phase": "green",
+      "counters": {
+        "total": "34",
+        "executed": "34",
+        "passed": "34",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "sha256": "f7ab87eaad3775c22fa03eaa9666c71363dc5624c467cf59f0665add1f470ec5"
+    },
+    {
+      "phase": "snapshot-red",
+      "counters": {
+        "total": "1",
+        "executed": "1",
+        "passed": "0",
+        "failed": "1",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "sha256": "126f00ee9234fca29c200ed39db63d2dcaa0cf024e349510a282fbec5889cf69"
+    },
+    {
+      "phase": "final-green",
+      "counters": {
+        "total": "41",
+        "executed": "41",
+        "passed": "41",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "sha256": "4299ae54818ce4481ce31a86ed8600878836893e59f0276e05b66d605e7af44c"
+    },
+    {
+      "phase": "full",
+      "counters": {
+        "total": "803",
+        "executed": "803",
+        "passed": "803",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "sha256": "68bac26417f0fd0f54c377a9474279bf3dd604762334442710efd6f20e97a8ba"
+    }
+  ],
+  "correction": "Canonical snapshot omits absent nullable threshold so choice snapshots parse with the same strict deployment contract. Round-trip regression went RED then GREEN.",
+  "build_log_sha256": "bca8ec19dac6f5d00a7187287c4f365919a5983bad33f3be5b12f541e4fe7160",
+  "limitations": [
+    "SQL batch existence/scope read and atomic RUN persistence are W06b; in-memory snapshot checks alone do not prove them.",
+    "Four removed CLI parameters rejection remains W08; no expertise-review command is exposed yet."
+  ]
+}

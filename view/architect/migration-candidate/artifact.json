@@ -1,0 +1,127 @@
+{
+  "id": "report-web-to-report-api-migration-overview",
+  "name": "Report Web To Report API Migration Architecture Overview",
+  "description": "說明新的報表遷移架構，將 report.web 定位為通用報表容器，將 report.api 定位為報表資源中心，並以 openapi.yaml 作為 target contract 雛型。",
+  "artifact_type": "feature-analysis",
+  "output_mode": "multi",
+  "audience": [
+    "architect",
+    "developer",
+    "maintainer",
+    "api-designer",
+    "frontend-developer"
+  ],
+  "goal": "讓讀者快速理解新報表系統應如何以容器模式運作，並清楚區分 report.web 與 report.api 的責任、資源邊界與遷移順序。",
+  "scope": {
+    "target_repositories": [
+      "/home/cys/core/projects/程式碼/report.web",
+      "/home/cys/core/projects/程式碼/Report.API"
+    ],
+    "target_architecture": "report.web -> report.api",
+    "focus_areas": [
+      "container bootstrap by external parameters",
+      "report metadata and catalog resources",
+      "filters, headers, definitions, paged data, download resources",
+      "migration phases from prototype to full report platform"
+    ],
+    "non_goals": [
+      "直接實作 report.api",
+      "重建舊系統全部報表 SQL 或 service",
+      "定稿每一張報表的最終 schema"
+    ]
+  },
+  "facts": {
+    "report_web_solution": "/home/cys/core/projects/程式碼/report.web/report.web.sln",
+    "report_web_projects": [
+      "web/Report.Frontend",
+      "accountingurl.api",
+      "tests/Report.UnitTests"
+    ],
+    "report_frontend_state": {
+      "framework": "ASP.NET Core MVC net9.0",
+      "implemented_api_call": "GetReportHeadersAsync(categories, report)",
+      "hard_coded_entry": true,
+      "dynamic_header_rendering": true
+    },
+    "report_api_repository_detected": true,
+    "report_api_materialized_implementation_detected": false
+  },
+  "target_assumptions": {
+    "one_report_one_container_instance": true,
+    "all_report_knowledge_lives_in_api": true,
+    "container_bootstrap_is_externalized": true,
+    "openapi_yaml_is_report_api_prototype": true
+  },
+  "deliverables": [
+    {
+      "id": "index",
+      "file": "index.md",
+      "description": "入口頁與閱讀順序。"
+    },
+    {
+      "id": "overview",
+      "file": "overview.md",
+      "description": "整體遷移架構與責任切分。"
+    },
+    {
+      "id": "current-state",
+      "file": "current-state.md",
+      "description": "真實 repo 掃描事實與現況限制。"
+    },
+    {
+      "id": "runtime-model",
+      "file": "runtime-model.md",
+      "description": "一個報表就是一組容器的 runtime 模型。"
+    },
+    {
+      "id": "api-resource-model",
+      "file": "api-resource-model.md",
+      "description": "report.api 應管理的資源與 OpenAPI 對位。"
+    },
+    {
+      "id": "interaction-flows",
+      "file": "interaction-flows.md",
+      "description": "啟動、查詢、分頁、下載、標題與定義互動流程。"
+    },
+    {
+      "id": "suitability-analysis",
+      "file": "suitability-analysis.md",
+      "description": "評估新架構是否能降低 adapter、深度繼承與實作門檻。"
+    },
+    {
+      "id": "adoption-decision-table",
+      "file": "adoption-decision-table.md",
+      "description": "一頁式採用判斷表與採用/不採用條件。"
+    },
+    {
+      "id": "composition-based-report-architecture",
+      "file": "composition-based-report-architecture.md",
+      "description": "以組合方式合成單一報表的具體架構草案，包含介面切分與物件關係。"
+    },
+    {
+      "id": "sample-index",
+      "file": "smaple/index.md",
+      "description": "sample 目錄入口，包含具體報表組合示範與 metadata 引用來源。"
+    },
+    {
+      "id": "implementation-order",
+      "file": "implementation-order.md",
+      "description": "composition-based report architecture 的建議落地順序、依賴與完成條件。"
+    },
+    {
+      "id": "migration-phases",
+      "file": "migration-phases.md",
+      "description": "遷移分期與實作先後順序。"
+    },
+    {
+      "id": "constraints-and-risks",
+      "file": "constraints-and-risks.md",
+      "description": "設計約束、現況限制與主要風險。"
+    },
+    {
+      "id": "openapi",
+      "file": "openapi.yaml",
+      "description": "report.api 雛型契約。"
+    }
+  ]
+}

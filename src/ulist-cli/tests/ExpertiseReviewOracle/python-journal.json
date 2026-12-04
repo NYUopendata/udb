@@ -1,0 +1,1105 @@
+{
+  "baseline_commit": "096546cfc6bd17f29f9f9f1825c03f3f88916daf",
+  "source_sha256": "80cafc8682c040b293c82fa2d1c2342e2e2a1b58122e8e60d2811ae5c20988bb",
+  "fixture_hashes": {
+    "python-source.json": "76189f99c092319a640d79e8d07eb39c69aab334ce990ef4880f65eb7b408b5c",
+    "python-decisions.json": "c77c083e0bf5d8f0c727554ae9f7c271644fb61dfd7604ac0d2e9031ed77f660",
+    "python-remarks.json": "6429a0fa352817a0284d03426d8e41e27c13598acc2bc1547091a86ee1518d23"
+  },
+  "scenarios": [
+    {
+      "name": "none",
+      "remarks": [
+        {
+          "status": "ok",
+          "note": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+          "category_supported": true,
+          "needs_review": false,
+          "evidence": [
+            {
+              "field": "current_expertise",
+              "quote": "量子𠀀研究"
+            }
+          ],
+          "response_id": "synthetic-remark-response",
+          "usage": {
+            "input_tokens": 10,
+            "output_tokens": 5
+          },
+          "case_id": "case_00001",
+          "job_id": "case_00001__A",
+          "code": "A",
+          "method": "per-option",
+          "method_version": 1,
+          "request_signature": "c52e03e378abc042075183164efd4cfc956a7272f2151c12563b8db1800c4d5b",
+          "mode": "openai",
+          "executor": "OpenAI/Responses/synthetic-remark-model",
+          "elapsed_seconds": 0.125,
+          "timestamp": "2026-11-04T00:02:00+00:00"
+        },
+        {
+          "status": "ok",
+          "note": "內容可辨識",
+          "category_supported": true,
+          "needs_review": false,
+          "evidence": [
+            {
+              "field": "current_expertise",
+              "quote": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文"
+            }
+          ],
+          "response_id": "synthetic-remark-response",
+          "usage": {
+            "input_tokens": 10,
+            "output_tokens": 5
+          },
+          "case_id": "case_00002",
+          "job_id": "case_00002__D",
+          "code": "D",
+          "method": "per-option",
+          "method_version": 1,
+          "request_signature": "de8838ae5dd023b1f5af238896ca503b5c9f25d055cb59245990d5fdf188b139",
+          "mode": "openai",
+          "executor": "OpenAI/Responses/synthetic-remark-model",
+          "elapsed_seconds": 0.125,
+          "timestamp": "2026-11-04T00:02:00+00:00"
+        },
+        {
+          "status": "ok",
+          "note": "內容可辨識",
+          "category_supported": true,
+          "needs_review": false,
+          "evidence": [
+            {
+              "field": "current_expertise",
+              "quote": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文"
+            }
+          ],
+          "response_id": "synthetic-remark-response",
+          "usage": {
+            "input_tokens": 10,
+            "output_tokens": 5
+          },
+          "case_id": "case_00002",
+          "job_id": "case_00002__K",
+          "code": "K",
+          "method": "per-option",
+          "method_version": 1,
+          "request_signature": "e9aefda08b4e1955324064649ed4d4d7c8e51b7f44322b3c7e042b19d9ddd9a8",
+          "mode": "openai",
+          "executor": "OpenAI/Responses/synthetic-remark-model",
+          "elapsed_seconds": 0.125,
+          "timestamp": "2026-11-04T00:02:00+00:00"
+        }
+      ],
+      "journal": null,
+      "expected": [
+        {
+          "case_id": "case_00001",
+          "status": "ok",
+          "items": [
+            {
+              "status": "ok",
+              "note": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+              "category_supported": true,
+              "needs_review": false,
+              "evidence": [
+                {
+                  "field": "current_expertise",
+                  "quote": "量子𠀀研究"
+                }
+              ],
+              "response_id": "synthetic-remark-response",
+              "usage": {
+                "input_tokens": 10,
+                "output_tokens": 5
+              },
+              "case_id": "case_00001",
+              "job_id": "case_00001__A",
+              "code": "A",
+              "method": "per-option",
+              "method_version": 1,
+              "request_signature": "c52e03e378abc042075183164efd4cfc956a7272f2151c12563b8db1800c4d5b",
+              "mode": "openai",
+              "executor": "OpenAI/Responses/synthetic-remark-model",
+              "elapsed_seconds": 0.125,
+              "timestamp": "2026-11-04T00:02:00+00:00"
+            }
+          ],
+          "note": "A：文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+          "category_supported": true,
+          "needs_review": false,
+          "evidence": [
+            {
+              "field": "current_expertise",
+              "quote": "量子𠀀研究",
+              "code": "A"
+            }
+          ],
+          "executor": "OpenAI/Responses/synthetic-remark-model",
+          "response_id": "synthetic-remark-response",
+          "elapsed_seconds": 0.125,
+          "timestamp": "2026-11-04T00:02:00+00:00"
+        },
+        {
+          "case_id": "case_00002",
+          "status": "ok",
+          "items": [
+            {
+              "status": "ok",
+              "note": "內容可辨識",
+              "category_supported": true,
+              "needs_review": false,
+              "evidence": [
+                {
+                  "field": "current_expertise",
+                  "quote": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文"
+                }
+              ],
+              "response_id": "synthetic-remark-response",
+              "usage": {
+                "input_tokens": 10,
+                "output_tokens": 5
+              },
+              "case_id": "case_00002",
+              "job_id": "case_00002__D",
+              "code": "D",
+              "method": "per-option",
+              "method_version": 1,
+              "request_signature": "de8838ae5dd023b1f5af238896ca503b5c9f25d055cb59245990d5fdf188b139",
+              "mode": "openai",
+              "executor": "OpenAI/Responses/synthetic-remark-model",
+              "elapsed_seconds": 0.125,
+              "timestamp": "2026-11-04T00:02:00+00:00"
+            },
+            {
+              "status": "ok",
+              "note": "內容可辨識",
+              "category_supported": true,
+              "needs_review": false,
+              "evidence": [
+                {
+                  "field": "current_expertise",
+                  "quote": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文"
+                }
+              ],
+              "response_id": "synthetic-remark-response",
+              "usage": {
+                "input_tokens": 10,
+                "output_tokens": 5
+              },
+              "case_id": "case_00002",
+              "job_id": "case_00002__K",
+              "code": "K",
+              "method": "per-option",
+              "method_version": 1,
+              "request_signature": "e9aefda08b4e1955324064649ed4d4d7c8e51b7f44322b3c7e042b19d9ddd9a8",
+              "mode": "openai",
+              "executor": "OpenAI/Responses/synthetic-remark-model",
+              "elapsed_seconds": 0.125,
+              "timestamp": "2026-11-04T00:02:00+00:00"
+            }
+          ],
+          "note": "D：內容可辨識\nK：內容可辨識",
+          "category_supported": true,
+          "needs_review": false,
+          "evidence": [
+            {
+              "field": "current_expertise",
+              "quote": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+              "code": "D"
+            },
+            {
+              "field": "current_expertise",
+              "quote": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+              "code": "K"
+            }
+          ],
+          "executor": "OpenAI/Responses/synthetic-remark-model",
+          "response_id": "synthetic-remark-response；synthetic-remark-response",
+          "elapsed_seconds": 0.25,
+          "timestamp": "2026-11-04T00:02:00+00:00"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "journal-wins",
+      "remarks": [
+        {
+          "status": "ok",
+          "note": "較舊結果",
+          "category_supported": true,
+          "needs_review": false,
+          "evidence": [
+            {
+              "field": "current_expertise",
+              "quote": "量子𠀀研究"
+            }
+          ],
+          "response_id": "synthetic-remark-response",
+          "usage": {
+            "input_tokens": 10,
+            "output_tokens": 5
+          },
+          "case_id": "case_00001",
+          "job_id": "case_00001__A",
+          "code": "A",
+          "method": "per-option",
+          "method_version": 1,
+          "request_signature": "c52e03e378abc042075183164efd4cfc956a7272f2151c12563b8db1800c4d5b",
+          "mode": "openai",
+          "executor": "OpenAI/Responses/synthetic-remark-model",
+          "elapsed_seconds": 0.125,
+          "timestamp": "2026-11-04T00:02:00+00:00"
+        },
+        {
+          "status": "ok",
+          "note": "內容可辨識",
+          "category_supported": true,
+          "needs_review": false,
+          "evidence": [
+            {
+              "field": "current_expertise",
+              "quote": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文"
+            }
+          ],
+          "response_id": "synthetic-remark-response",
+          "usage": {
+            "input_tokens": 10,
+            "output_tokens": 5
+          },
+          "case_id": "case_00002",
+          "job_id": "case_00002__D",
+          "code": "D",
+          "method": "per-option",
+          "method_version": 1,
+          "request_signature": "de8838ae5dd023b1f5af238896ca503b5c9f25d055cb59245990d5fdf188b139",
+          "mode": "openai",
+          "executor": "OpenAI/Responses/synthetic-remark-model",
+          "elapsed_seconds": 0.125,
+          "timestamp": "2026-11-04T00:02:00+00:00"
+        },
+        {
+          "status": "ok",
+          "note": "內容可辨識",
+          "category_supported": true,
+          "needs_review": false,
+          "evidence": [
+            {
+              "field": "current_expertise",
+              "quote": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文"
+            }
+          ],
+          "response_id": "synthetic-remark-response",
+          "usage": {
+            "input_tokens": 10,
+            "output_tokens": 5
+          },
+          "case_id": "case_00002",
+          "job_id": "case_00002__K",
+          "code": "K",
+          "method": "per-option",
+          "method_version": 1,
+          "request_signature": "e9aefda08b4e1955324064649ed4d4d7c8e51b7f44322b3c7e042b19d9ddd9a8",
+          "mode": "openai",
+          "executor": "OpenAI/Responses/synthetic-remark-model",
+          "elapsed_seconds": 0.125,
+          "timestamp": "2026-11-04T00:02:00+00:00"
+        }
+      ],
+      "journal": "{\"status\": \"ok\", \"note\": \"文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文\", \"category_supported\": true, \"needs_review\": false, \"evidence\": [{\"field\": \"current_expertise\", \"quote\": \"量子𠀀研究\"}], \"response_id\": \"synthetic-remark-response\", \"usage\": {\"input_tokens\": 10, \"output_tokens\": 5}, \"case_id\": \"case_00001\", \"job_id\": \"case_00001__A\", \"code\": \"A\", \"method\": \"per-option\", \"method_version\": 1, \"request_signature\": \"c52e03e378abc042075183164efd4cfc956a7272f2151c12563b8db1800c4d5b\", \"mode\": \"openai\", \"executor\": \"OpenAI/Responses/synthetic-remark-model\", \"elapsed_seconds\": 0.125, \"timestamp\": \"2026-11-04T00:02:00+00:00\"}\n",
+      "expected": [
+        {
+          "case_id": "case_00001",
+          "status": "ok",
+          "items": [
+            {
+              "status": "ok",
+              "note": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+              "category_supported": true,
+              "needs_review": false,
+              "evidence": [
+                {
+                  "field": "current_expertise",
+                  "quote": "量子𠀀研究"
+                }
+              ],
+              "response_id": "synthetic-remark-response",
+              "usage": {
+                "input_tokens": 10,
+                "output_tokens": 5
+              },
+              "case_id": "case_00001",
+              "job_id": "case_00001__A",
+              "code": "A",
+              "method": "per-option",
+              "method_version": 1,
+              "request_signature": "c52e03e378abc042075183164efd4cfc956a7272f2151c12563b8db1800c4d5b",
+              "mode": "openai",
+              "executor": "OpenAI/Responses/synthetic-remark-model",
+              "elapsed_seconds": 0.125,
+              "timestamp": "2026-11-04T00:02:00+00:00"
+            }
+          ],
+          "note": "A：文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+          "category_supported": true,
+          "needs_review": false,
+          "evidence": [
+            {
+              "field": "current_expertise",
+              "quote": "量子𠀀研究",
+              "code": "A"
+            }
+          ],
+          "executor": "OpenAI/Responses/synthetic-remark-model",
+          "response_id": "synthetic-remark-response",
+          "elapsed_seconds": 0.125,
+          "timestamp": "2026-11-04T00:02:00+00:00"
+        },
+        {
+          "case_id": "case_00002",
+          "status": "ok",
+          "items": [
+            {
+              "status": "ok",
+              "note": "內容可辨識",
+              "category_supported": true,
+              "needs_review": false,
+              "evidence": [
+                {
+                  "field": "current_expertise",
+                  "quote": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文"
+                }
+              ],
+              "response_id": "synthetic-remark-response",
+              "usage": {
+                "input_tokens": 10,
+                "output_tokens": 5
+              },
+              "case_id": "case_00002",
+              "job_id": "case_00002__D",
+              "code": "D",
+              "method": "per-option",
+              "method_version": 1,
+              "request_signature": "de8838ae5dd023b1f5af238896ca503b5c9f25d055cb59245990d5fdf188b139",
+              "mode": "openai",
+              "executor": "OpenAI/Responses/synthetic-remark-model",
+              "elapsed_seconds": 0.125,
+              "timestamp": "2026-11-04T00:02:00+00:00"
+            },
+            {
+              "status": "ok",
+              "note": "內容可辨識",
+              "category_supported": true,
+              "needs_review": false,
+              "evidence": [
+                {
+                  "field": "current_expertise",
+                  "quote": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文"
+                }
+              ],
+              "response_id": "synthetic-remark-response",
+              "usage": {
+                "input_tokens": 10,
+                "output_tokens": 5
+              },
+              "case_id": "case_00002",
+              "job_id": "case_00002__K",
+              "code": "K",
+              "method": "per-option",
+              "method_version": 1,
+              "request_signature": "e9aefda08b4e1955324064649ed4d4d7c8e51b7f44322b3c7e042b19d9ddd9a8",
+              "mode": "openai",
+              "executor": "OpenAI/Responses/synthetic-remark-model",
+              "elapsed_seconds": 0.125,
+              "timestamp": "2026-11-04T00:02:00+00:00"
+            }
+          ],
+          "note": "D：內容可辨識\nK：內容可辨識",
+          "category_supported": true,
+          "needs_review": false,
+          "evidence": [
+            {
+              "field": "current_expertise",
+              "quote": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+              "code": "D"
+            },
+            {
+              "field": "current_expertise",
+              "quote": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+              "code": "K"
+            }
+          ],
+          "executor": "OpenAI/Responses/synthetic-remark-model",
+          "response_id": "synthetic-remark-response；synthetic-remark-response",
+          "elapsed_seconds": 0.25,
+          "timestamp": "2026-11-04T00:02:00+00:00"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "line-order",
+      "remarks": [
+        {
+          "status": "ok",
+          "note": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+          "category_supported": true,
+          "needs_review": false,
+          "evidence": [
+            {
+              "field": "current_expertise",
+              "quote": "量子𠀀研究"
+            }
+          ],
+          "response_id": "synthetic-remark-response",
+          "usage": {
+            "input_tokens": 10,
+            "output_tokens": 5
+          },
+          "case_id": "case_00001",
+          "job_id": "case_00001__A",
+          "code": "A",
+          "method": "per-option",
+          "method_version": 1,
+          "request_signature": "c52e03e378abc042075183164efd4cfc956a7272f2151c12563b8db1800c4d5b",
+          "mode": "openai",
+          "executor": "OpenAI/Responses/synthetic-remark-model",
+          "elapsed_seconds": 0.125,
+          "timestamp": "2026-11-04T00:02:00+00:00"
+        },
+        {
+          "status": "ok",
+          "note": "內容可辨識",
+          "category_supported": true,
+          "needs_review": false,
+          "evidence": [
+            {
+              "field": "current_expertise",
+              "quote": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文"
+            }
+          ],
+          "response_id": "synthetic-remark-response",
+          "usage": {
+            "input_tokens": 10,
+            "output_tokens": 5
+          },
+          "case_id": "case_00002",
+          "job_id": "case_00002__D",
+          "code": "D",
+          "method": "per-option",
+          "method_version": 1,
+          "request_signature": "de8838ae5dd023b1f5af238896ca503b5c9f25d055cb59245990d5fdf188b139",
+          "mode": "openai",
+          "executor": "OpenAI/Responses/synthetic-remark-model",
+          "elapsed_seconds": 0.125,
+          "timestamp": "2026-11-04T00:02:00+00:00"
+        },
+        {
+          "status": "ok",
+          "note": "內容可辨識",
+          "category_supported": true,
+          "needs_review": false,
+          "evidence": [
+            {
+              "field": "current_expertise",
+              "quote": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文"
+            }
+          ],
+          "response_id": "synthetic-remark-response",
+          "usage": {
+            "input_tokens": 10,
+            "output_tokens": 5
+          },
+          "case_id": "case_00002",
+          "job_id": "case_00002__K",
+          "code": "K",
+          "method": "per-option",
+          "method_version": 1,
+          "request_signature": "e9aefda08b4e1955324064649ed4d4d7c8e51b7f44322b3c7e042b19d9ddd9a8",
+          "mode": "openai",
+          "executor": "OpenAI/Responses/synthetic-remark-model",
+          "elapsed_seconds": 0.125,
+          "timestamp": "2026-11-04T00:02:00+00:00"
+        }
+      ],
+      "journal": "{\"status\": \"ok\", \"note\": \"時間較晚但行序較早\", \"category_supported\": true, \"needs_review\": false, \"evidence\": [{\"field\": \"current_expertise\", \"quote\": \"量子𠀀研究\"}], \"response_id\": \"synthetic-remark-response\", \"usage\": {\"input_tokens\": 10, \"output_tokens\": 5}, \"case_id\": \"case_00001\", \"job_id\": \"case_00001__A\", \"code\": \"A\", \"method\": \"per-option\", \"method_version\": 1, \"request_signature\": \"c52e03e378abc042075183164efd4cfc956a7272f2151c12563b8db1800c4d5b\", \"mode\": \"openai\", \"executor\": \"OpenAI/Responses/synthetic-remark-model\", \"elapsed_seconds\": 0.125, \"timestamp\": \"2026-11-04T00:03:00+00:00\"}\n{\"status\": \"ok\", \"note\": \"文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文\", \"category_supported\": true, \"needs_review\": false, \"evidence\": [{\"field\": \"current_expertise\", \"quote\": \"量子𠀀研究\"}], \"response_id\": \"synthetic-remark-response\", \"usage\": {\"input_tokens\": 10, \"output_tokens\": 5}, \"case_id\": \"case_00001\", \"job_id\": \"case_00001__A\", \"code\": \"A\", \"method\": \"per-option\", \"method_version\": 1, \"request_signature\": \"c52e03e378abc042075183164efd4cfc956a7272f2151c12563b8db1800c4d5b\", \"mode\": \"openai\", \"executor\": \"OpenAI/Responses/synthetic-remark-model\", \"elapsed_seconds\": 0.125, \"timestamp\": \"2026-11-04T00:02:00+00:00\"}\n",
+      "expected": [
+        {
+          "case_id": "case_00001",
+          "status": "ok",
+          "items": [
+            {
+              "status": "ok",
+              "note": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+              "category_supported": true,
+              "needs_review": false,
+              "evidence": [
+                {
+                  "field": "current_expertise",
+                  "quote": "量子𠀀研究"
+                }
+              ],
+              "response_id": "synthetic-remark-response",
+              "usage": {
+                "input_tokens": 10,
+                "output_tokens": 5
+              },
+              "case_id": "case_00001",
+              "job_id": "case_00001__A",
+              "code": "A",
+              "method": "per-option",
+              "method_version": 1,
+              "request_signature": "c52e03e378abc042075183164efd4cfc956a7272f2151c12563b8db1800c4d5b",
+              "mode": "openai",
+              "executor": "OpenAI/Responses/synthetic-remark-model",
+              "elapsed_seconds": 0.125,
+              "timestamp": "2026-11-04T00:02:00+00:00"
+            }
+          ],
+          "note": "A：文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+          "category_supported": true,
+          "needs_review": false,
+          "evidence": [
+            {
+              "field": "current_expertise",
+              "quote": "量子𠀀研究",
+              "code": "A"
+            }
+          ],
+          "executor": "OpenAI/Responses/synthetic-remark-model",
+          "response_id": "synthetic-remark-response",
+          "elapsed_seconds": 0.125,
+          "timestamp": "2026-11-04T00:02:00+00:00"
+        },
+        {
+          "case_id": "case_00002",
+          "status": "ok",
+          "items": [
+            {
+              "status": "ok",
+              "note": "內容可辨識",
+              "category_supported": true,
+              "needs_review": false,
+              "evidence": [
+                {
+                  "field": "current_expertise",
+                  "quote": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文"
+                }
+              ],
+              "response_id": "synthetic-remark-response",
+              "usage": {
+                "input_tokens": 10,
+                "output_tokens": 5
+              },
+              "case_id": "case_00002",
+              "job_id": "case_00002__D",
+              "code": "D",
+              "method": "per-option",
+              "method_version": 1,
+              "request_signature": "de8838ae5dd023b1f5af238896ca503b5c9f25d055cb59245990d5fdf188b139",
+              "mode": "openai",
+              "executor": "OpenAI/Responses/synthetic-remark-model",
+              "elapsed_seconds": 0.125,
+              "timestamp": "2026-11-04T00:02:00+00:00"
+            },
+            {
+              "status": "ok",
+              "note": "內容可辨識",
+              "category_supported": true,
+              "needs_review": false,
+              "evidence": [
+                {
+                  "field": "current_expertise",
+                  "quote": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文"
+                }
+              ],
+              "response_id": "synthetic-remark-response",
+              "usage": {
+                "input_tokens": 10,
+                "output_tokens": 5
+              },
+              "case_id": "case_00002",
+              "job_id": "case_00002__K",
+              "code": "K",
+              "method": "per-option",
+              "method_version": 1,
+              "request_signature": "e9aefda08b4e1955324064649ed4d4d7c8e51b7f44322b3c7e042b19d9ddd9a8",
+              "mode": "openai",
+              "executor": "OpenAI/Responses/synthetic-remark-model",
+              "elapsed_seconds": 0.125,
+              "timestamp": "2026-11-04T00:02:00+00:00"
+            }
+          ],
+          "note": "D：內容可辨識\nK：內容可辨識",
+          "category_supported": true,
+          "needs_review": false,
+          "evidence": [
+            {
+              "field": "current_expertise",
+              "quote": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+              "code": "D"
+            },
+            {
+              "field": "current_expertise",
+              "quote": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+              "code": "K"
+            }
+          ],
+          "executor": "OpenAI/Responses/synthetic-remark-model",
+          "response_id": "synthetic-remark-response；synthetic-remark-response",
+          "elapsed_seconds": 0.25,
+          "timestamp": "2026-11-04T00:02:00+00:00"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "truncated-tail",
+      "remarks": [
+        {
+          "status": "ok",
+          "note": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+          "category_supported": true,
+          "needs_review": false,
+          "evidence": [
+            {
+              "field": "current_expertise",
+              "quote": "量子𠀀研究"
+            }
+          ],
+          "response_id": "synthetic-remark-response",
+          "usage": {
+            "input_tokens": 10,
+            "output_tokens": 5
+          },
+          "case_id": "case_00001",
+          "job_id": "case_00001__A",
+          "code": "A",
+          "method": "per-option",
+          "method_version": 1,
+          "request_signature": "c52e03e378abc042075183164efd4cfc956a7272f2151c12563b8db1800c4d5b",
+          "mode": "openai",
+          "executor": "OpenAI/Responses/synthetic-remark-model",
+          "elapsed_seconds": 0.125,
+          "timestamp": "2026-11-04T00:02:00+00:00"
+        },
+        {
+          "status": "ok",
+          "note": "內容可辨識",
+          "category_supported": true,
+          "needs_review": false,
+          "evidence": [
+            {
+              "field": "current_expertise",
+              "quote": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文"
+            }
+          ],
+          "response_id": "synthetic-remark-response",
+          "usage": {
+            "input_tokens": 10,
+            "output_tokens": 5
+          },
+          "case_id": "case_00002",
+          "job_id": "case_00002__D",
+          "code": "D",
+          "method": "per-option",
+          "method_version": 1,
+          "request_signature": "de8838ae5dd023b1f5af238896ca503b5c9f25d055cb59245990d5fdf188b139",
+          "mode": "openai",
+          "executor": "OpenAI/Responses/synthetic-remark-model",
+          "elapsed_seconds": 0.125,
+          "timestamp": "2026-11-04T00:02:00+00:00"
+        },
+        {
+          "status": "ok",
+          "note": "內容可辨識",
+          "category_supported": true,
+          "needs_review": false,
+          "evidence": [
+            {
+              "field": "current_expertise",
+              "quote": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文"
+            }
+          ],
+          "response_id": "synthetic-remark-response",
+          "usage": {
+            "input_tokens": 10,
+            "output_tokens": 5
+          },
+          "case_id": "case_00002",
+          "job_id": "case_00002__K",
+          "code": "K",
+          "method": "per-option",
+          "method_version": 1,
+          "request_signature": "e9aefda08b4e1955324064649ed4d4d7c8e51b7f44322b3c7e042b19d9ddd9a8",
+          "mode": "openai",
+          "executor": "OpenAI/Responses/synthetic-remark-model",
+          "elapsed_seconds": 0.125,
+          "timestamp": "2026-11-04T00:02:00+00:00"
+        }
+      ],
+      "journal": "{\"status\": \"ok\", \"note\": \"文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文\", \"category_supported\": true, \"needs_review\": false, \"evidence\": [{\"field\": \"current_expertise\", \"quote\": \"量子𠀀研究\"}], \"response_id\": \"synthetic-remark-response\", \"usage\": {\"input_tokens\": 10, \"output_tokens\": 5}, \"case_id\": \"case_00001\", \"job_id\": \"case_00001__A\", \"code\": \"A\", \"method\": \"per-option\", \"method_version\": 1, \"request_signature\": \"c52e03e378abc042075183164efd4cfc956a7272f2151c12563b8db1800c4d5b\", \"mode\": \"openai\", \"executor\": \"OpenAI/Responses/synthetic-remark-model\", \"elapsed_seconds\": 0.125, \"timestamp\": \"2026-11-04T00:02:00+00:00\"}\n{\"job_id\":",
+      "expected": [
+        {
+          "case_id": "case_00001",
+          "status": "ok",
+          "items": [
+            {
+              "status": "ok",
+              "note": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+              "category_supported": true,
+              "needs_review": false,
+              "evidence": [
+                {
+                  "field": "current_expertise",
+                  "quote": "量子𠀀研究"
+                }
+              ],
+              "response_id": "synthetic-remark-response",
+              "usage": {
+                "input_tokens": 10,
+                "output_tokens": 5
+              },
+              "case_id": "case_00001",
+              "job_id": "case_00001__A",
+              "code": "A",
+              "method": "per-option",
+              "method_version": 1,
+              "request_signature": "c52e03e378abc042075183164efd4cfc956a7272f2151c12563b8db1800c4d5b",
+              "mode": "openai",
+              "executor": "OpenAI/Responses/synthetic-remark-model",
+              "elapsed_seconds": 0.125,
+              "timestamp": "2026-11-04T00:02:00+00:00"
+            }
+          ],
+          "note": "A：文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+          "category_supported": true,
+          "needs_review": false,
+          "evidence": [
+            {
+              "field": "current_expertise",
+              "quote": "量子𠀀研究",
+              "code": "A"
+            }
+          ],
+          "executor": "OpenAI/Responses/synthetic-remark-model",
+          "response_id": "synthetic-remark-response",
+          "elapsed_seconds": 0.125,
+          "timestamp": "2026-11-04T00:02:00+00:00"
+        },
+        {
+          "case_id": "case_00002",
+          "status": "ok",
+          "items": [
+            {
+              "status": "ok",
+              "note": "內容可辨識",
+              "category_supported": true,
+              "needs_review": false,
+              "evidence": [
+                {
+                  "field": "current_expertise",
+                  "quote": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文"
+                }
+              ],
+              "response_id": "synthetic-remark-response",
+              "usage": {
+                "input_tokens": 10,
+                "output_tokens": 5
+              },
+              "case_id": "case_00002",
+              "job_id": "case_00002__D",
+              "code": "D",
+              "method": "per-option",
+              "method_version": 1,
+              "request_signature": "de8838ae5dd023b1f5af238896ca503b5c9f25d055cb59245990d5fdf188b139",
+              "mode": "openai",
+              "executor": "OpenAI/Responses/synthetic-remark-model",
+              "elapsed_seconds": 0.125,
+              "timestamp": "2026-11-04T00:02:00+00:00"
+            },
+            {
+              "status": "ok",
+              "note": "內容可辨識",
+              "category_supported": true,
+              "needs_review": false,
+              "evidence": [
+                {
+                  "field": "current_expertise",
+                  "quote": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文"
+                }
+              ],
+              "response_id": "synthetic-remark-response",
+              "usage": {
+                "input_tokens": 10,
+                "output_tokens": 5
+              },
+              "case_id": "case_00002",
+              "job_id": "case_00002__K",
+              "code": "K",
+              "method": "per-option",
+              "method_version": 1,
+              "request_signature": "e9aefda08b4e1955324064649ed4d4d7c8e51b7f44322b3c7e042b19d9ddd9a8",
+              "mode": "openai",
+              "executor": "OpenAI/Responses/synthetic-remark-model",
+              "elapsed_seconds": 0.125,
+              "timestamp": "2026-11-04T00:02:00+00:00"
+            }
+          ],
+          "note": "D：內容可辨識\nK：內容可辨識",
+          "category_supported": true,
+          "needs_review": false,
+          "evidence": [
+            {
+              "field": "current_expertise",
+              "quote": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+              "code": "D"
+            },
+            {
+              "field": "current_expertise",
+              "quote": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+              "code": "K"
+            }
+          ],
+          "executor": "OpenAI/Responses/synthetic-remark-model",
+          "response_id": "synthetic-remark-response；synthetic-remark-response",
+          "elapsed_seconds": 0.25,
+          "timestamp": "2026-11-04T00:02:00+00:00"
+        }
+      ],
+      "skipped": [
+        {
+          "line": 2,
+          "sha256": "69f93b9d5c3accaac49d885ae529e29884cb2767f50635aea6b43ec4dda1454f"
+        }
+      ]
+    },
+    {
+      "name": "unicode-line-break",
+      "remarks": [
+        {
+          "status": "ok",
+          "note": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+          "category_supported": true,
+          "needs_review": false,
+          "evidence": [
+            {
+              "field": "current_expertise",
+              "quote": "量子𠀀研究"
+            }
+          ],
+          "response_id": "synthetic-remark-response",
+          "usage": {
+            "input_tokens": 10,
+            "output_tokens": 5
+          },
+          "case_id": "case_00001",
+          "job_id": "case_00001__A",
+          "code": "A",
+          "method": "per-option",
+          "method_version": 1,
+          "request_signature": "c52e03e378abc042075183164efd4cfc956a7272f2151c12563b8db1800c4d5b",
+          "mode": "openai",
+          "executor": "OpenAI/Responses/synthetic-remark-model",
+          "elapsed_seconds": 0.125,
+          "timestamp": "2026-11-04T00:02:00+00:00"
+        },
+        {
+          "status": "ok",
+          "note": "內容可辨識",
+          "category_supported": true,
+          "needs_review": false,
+          "evidence": [
+            {
+              "field": "current_expertise",
+              "quote": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文"
+            }
+          ],
+          "response_id": "synthetic-remark-response",
+          "usage": {
+            "input_tokens": 10,
+            "output_tokens": 5
+          },
+          "case_id": "case_00002",
+          "job_id": "case_00002__D",
+          "code": "D",
+          "method": "per-option",
+          "method_version": 1,
+          "request_signature": "de8838ae5dd023b1f5af238896ca503b5c9f25d055cb59245990d5fdf188b139",
+          "mode": "openai",
+          "executor": "OpenAI/Responses/synthetic-remark-model",
+          "elapsed_seconds": 0.125,
+          "timestamp": "2026-11-04T00:02:00+00:00"
+        },
+        {
+          "status": "ok",
+          "note": "內容可辨識",
+          "category_supported": true,
+          "needs_review": false,
+          "evidence": [
+            {
+              "field": "current_expertise",
+              "quote": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文"
+            }
+          ],
+          "response_id": "synthetic-remark-response",
+          "usage": {
+            "input_tokens": 10,
+            "output_tokens": 5
+          },
+          "case_id": "case_00002",
+          "job_id": "case_00002__K",
+          "code": "K",
+          "method": "per-option",
+          "method_version": 1,
+          "request_signature": "e9aefda08b4e1955324064649ed4d4d7c8e51b7f44322b3c7e042b19d9ddd9a8",
+          "mode": "openai",
+          "executor": "OpenAI/Responses/synthetic-remark-model",
+          "elapsed_seconds": 0.125,
+          "timestamp": "2026-11-04T00:02:00+00:00"
+        }
+      ],
+      "journal": "{\"status\": \"ok\", \"note\": \"分隔 字元\", \"category_supported\": true, \"needs_review\": false, \"evidence\": [{\"field\": \"current_expertise\", \"quote\": \"量子𠀀研究\"}], \"response_id\": \"synthetic-remark-response\", \"usage\": {\"input_tokens\": 10, \"output_tokens\": 5}, \"case_id\": \"case_00001\", \"job_id\": \"case_00001__A\", \"code\": \"A\", \"method\": \"per-option\", \"method_version\": 1, \"request_signature\": \"c52e03e378abc042075183164efd4cfc956a7272f2151c12563b8db1800c4d5b\", \"mode\": \"openai\", \"executor\": \"OpenAI/Responses/synthetic-remark-model\", \"elapsed_seconds\": 0.125, \"timestamp\": \"2026-11-04T00:02:00+00:00\"}\n",
+      "expected": [
+        {
+          "case_id": "case_00001",
+          "status": "ok",
+          "items": [
+            {
+              "status": "ok",
+              "note": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+              "category_supported": true,
+              "needs_review": false,
+              "evidence": [
+                {
+                  "field": "current_expertise",
+                  "quote": "量子𠀀研究"
+                }
+              ],
+              "response_id": "synthetic-remark-response",
+              "usage": {
+                "input_tokens": 10,
+                "output_tokens": 5
+              },
+              "case_id": "case_00001",
+              "job_id": "case_00001__A",
+              "code": "A",
+              "method": "per-option",
+              "method_version": 1,
+              "request_signature": "c52e03e378abc042075183164efd4cfc956a7272f2151c12563b8db1800c4d5b",
+              "mode": "openai",
+              "executor": "OpenAI/Responses/synthetic-remark-model",
+              "elapsed_seconds": 0.125,
+              "timestamp": "2026-11-04T00:02:00+00:00"
+            }
+          ],
+          "note": "A：文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+          "category_supported": true,
+          "needs_review": false,
+          "evidence": [
+            {
+              "field": "current_expertise",
+              "quote": "量子𠀀研究",
+              "code": "A"
+            }
+          ],
+          "executor": "OpenAI/Responses/synthetic-remark-model",
+          "response_id": "synthetic-remark-response",
+          "elapsed_seconds": 0.125,
+          "timestamp": "2026-11-04T00:02:00+00:00"
+        },
+        {
+          "case_id": "case_00002",
+          "status": "ok",
+          "items": [
+            {
+              "status": "ok",
+              "note": "內容可辨識",
+              "category_supported": true,
+              "needs_review": false,
+              "evidence": [
+                {
+                  "field": "current_expertise",
+                  "quote": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文"
+                }
+              ],
+              "response_id": "synthetic-remark-response",
+              "usage": {
+                "input_tokens": 10,
+                "output_tokens": 5
+              },
+              "case_id": "case_00002",
+              "job_id": "case_00002__D",
+              "code": "D",
+              "method": "per-option",
+              "method_version": 1,
+              "request_signature": "de8838ae5dd023b1f5af238896ca503b5c9f25d055cb59245990d5fdf188b139",
+              "mode": "openai",
+              "executor": "OpenAI/Responses/synthetic-remark-model",
+              "elapsed_seconds": 0.125,
+              "timestamp": "2026-11-04T00:02:00+00:00"
+            },
+            {
+              "status": "ok",
+              "note": "內容可辨識",
+              "category_supported": true,
+              "needs_review": false,
+              "evidence": [
+                {
+                  "field": "current_expertise",
+                  "quote": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文"
+                }
+              ],
+              "response_id": "synthetic-remark-response",
+              "usage": {
+                "input_tokens": 10,
+                "output_tokens": 5
+              },
+              "case_id": "case_00002",
+              "job_id": "case_00002__K",
+              "code": "K",
+              "method": "per-option",
+              "method_version": 1,
+              "request_signature": "e9aefda08b4e1955324064649ed4d4d7c8e51b7f44322b3c7e042b19d9ddd9a8",
+              "mode": "openai",
+              "executor": "OpenAI/Responses/synthetic-remark-model",
+              "elapsed_seconds": 0.125,
+              "timestamp": "2026-11-04T00:02:00+00:00"
+            }
+          ],
+          "note": "D：內容可辨識\nK：內容可辨識",
+          "category_supported": true,
+          "needs_review": false,
+          "evidence": [
+            {
+              "field": "current_expertise",
+              "quote": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+              "code": "D"
+            },
+            {
+              "field": "current_expertise",
+              "quote": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+              "code": "K"
+            }
+          ],
+          "executor": "OpenAI/Responses/synthetic-remark-model",
+          "response_id": "synthetic-remark-response；synthetic-remark-response",
+          "elapsed_seconds": 0.25,
+          "timestamp": "2026-11-04T00:02:00+00:00"
+        }
+      ],
+      "skipped": [
+        {
+          "line": 1,
+          "sha256": "2de8ebb82e7a0518d41b9c2ab000725171657b44cb0c77103292d9bebce1b5f7"
+        },
+        {
+          "line": 2,
+          "sha256": "6d3ebcf9d20b84e87fa36c7c1790e7c448e9e90283127dfb2e335f010c782af5"
+        }
+      ]
+    }
+  ]
+}

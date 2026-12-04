@@ -1,0 +1,441 @@
+{
+  "boundary": "W11i",
+  "base_commit": "33546ad64e752713145d949def4c8b4961e6ce35",
+  "scope": "Python歷史承接快照、SQL讀回及禁止派工",
+  "red": {
+    "path": "/tmp/ulist-ai-w11i-red.trx",
+    "sha256": "d654217bf815959ae29139dfe69bcf7f0a8a0d63338b76052cfda92e68ca4ee7",
+    "counters": {
+      "total": "24",
+      "executed": "24",
+      "passed": "0",
+      "failed": "24",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"run-key\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"status\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"model\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"remark-status\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"text\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"qc\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.OnlyEligibleCasesAreFrozenAndExceptionsRemainInScope",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"scope\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"decision-status\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"case-id\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"needs-review\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"codes\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"local\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.NoEligibleCaseDoesNotCreateEmptyRun",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"rules\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"remarks\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ReportMismatchCannotProduceACommitSnapshot",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.DecisionsOnlyRetainsNullRemarkSettingsAndPendingState",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ManifestIdentityIsIndependentOfCurrentTargetState",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"settings\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"input\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"case-input\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.RoundTripPreservesNativeEvidenceAndHistoricalRemarkWithoutFakeAttempts",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.StaleStoresOldTextSeparatelyFromCurrentTargetAndRequiresReview",
+        "outcome": "Failed"
+      }
+    ]
+  },
+  "sql_red": {
+    "path": "/tmp/ulist-ai-w11i-red-sql-tests/run-store.trx",
+    "sha256": "b042ac85861ad7aff192d2d239aaed3f491e228af1eb28acefa6e4e744e3c469",
+    "counters": {
+      "total": "300",
+      "executed": "300",
+      "passed": "289",
+      "failed": "11",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonSnapshotDatabaseTests.CorruptDatabaseProjectionCannotBeReadAsValidHistory(field: \"scope\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonSnapshotDatabaseTests.CorruptDatabaseProjectionCannotBeReadAsValidHistory(field: \"projection\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonSnapshotDatabaseTests.CorruptDatabaseProjectionCannotBeReadAsValidHistory(field: \"rules\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonSnapshotDatabaseTests.StoredColumnsReconstructHistoricalSnapshotWithoutAttempts",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonSnapshotDatabaseTests.OrdinaryRunIsNotMisclassifiedAsHistoricalImport",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonTargetDatabaseTests.BothSourcesAndHistoricalCasesRemainVisibleWithoutWrites",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonSnapshotDatabaseTests.CorruptDatabaseProjectionCannotBeReadAsValidHistory(field: \"text\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonSnapshotDatabaseTests.NormalRunReaderExplicitlyRejectsHistoricalExecution",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonSnapshotDatabaseTests.CorruptDatabaseProjectionCannotBeReadAsValidHistory(field: \"status\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonSnapshotDatabaseTests.LeaseCannotBypassHistoricalRunGuard",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonSnapshotDatabaseTests.CorruptDatabaseProjectionCannotBeReadAsValidHistory(field: \"input\")",
+        "outcome": "Failed"
+      }
+    ]
+  },
+  "observed_gaps": [
+    "一般RunStore無歷史快照讀回；lease原本允許取得歷史RUN。",
+    "SQL RED共11失敗：10個新案例與1個既有來源測試。既有ROW_MAP變異範圍跨批次，導致遺留fixture被改為相同教師鍵而產生歧義。"
+  ],
+  "corrections": [
+    "獨立歷史snapshot/reader，維持原生prepared/run/結果、舊備註與未知費用；一般reader與lease明確拒絕。",
+    "ROW_MAP變異限case-batch，承接fixture清理自己的QC/rowmap/batch；新origin變更案例驗既有lease失效。",
+    "補明確SQL斷言驗讀回未產生ATTEMPT，最終完整SQL套件再跑通過。"
+  ],
+  "unit": {
+    "path": "/tmp/ulist-ai-w11i-unit.trx",
+    "sha256": "0d0c536c00b879cec7b0c45080b5013f9f539ba78a79a87b56dd641a605b1835",
+    "counters": {
+      "total": "1407",
+      "executed": "1407",
+      "passed": "1407",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.OnlyEligibleCasesAreFrozenAndExceptionsRemainInScope",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"qc\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"needs-review\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"status\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"run-key\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"case-input\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"settings\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"input\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"local\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"remarks\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ManifestIdentityIsIndependentOfCurrentTargetState",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.StaleStoresOldTextSeparatelyFromCurrentTargetAndRequiresReview",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.NoEligibleCaseDoesNotCreateEmptyRun",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.RoundTripPreservesNativeEvidenceAndHistoricalRemarkWithoutFakeAttempts",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"codes\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"rules\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"model\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.DecisionsOnlyRetainsNullRemarkSettingsAndPendingState",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"case-id\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"text\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ReportMismatchCannotProduceACommitSnapshot",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"decision-status\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"scope\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonImportSnapshotTests.ChangedPersistedFieldRejectsReadback(field: \"remark-status\")",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "sql": {
+    "path": "/tmp/ulist-ai-w11i-final-sql-tests/run-store.trx",
+    "sha256": "16fff61e1b3956110d0fe784d442aaea975ed6294c52d9a2464de82af61843ed",
+    "counters": {
+      "total": "301",
+      "executed": "301",
+      "passed": "301",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonSnapshotDatabaseTests.StoredColumnsReconstructHistoricalSnapshotWithoutAttempts",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonSnapshotDatabaseTests.CorruptDatabaseProjectionCannotBeReadAsValidHistory(field: \"input\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonSnapshotDatabaseTests.CorruptDatabaseProjectionCannotBeReadAsValidHistory(field: \"projection\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonSnapshotDatabaseTests.NormalRunReaderExplicitlyRejectsHistoricalExecution",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonSnapshotDatabaseTests.CorruptDatabaseProjectionCannotBeReadAsValidHistory(field: \"status\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonSnapshotDatabaseTests.CorruptDatabaseProjectionCannotBeReadAsValidHistory(field: \"rules\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonSnapshotDatabaseTests.LeaseCannotBypassHistoricalRunGuard",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonSnapshotDatabaseTests.CorruptDatabaseProjectionCannotBeReadAsValidHistory(field: \"text\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonSnapshotDatabaseTests.ExistingLeaseLosesEligibilityWhenOriginChanges",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonSnapshotDatabaseTests.OrdinaryRunIsNotMisclassifiedAsHistoricalImport",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.ReviewDatabaseTests.LegacyPythonSnapshotDatabaseTests.CorruptDatabaseProjectionCannotBeReadAsValidHistory(field: \"scope\")",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "ddl": {
+    "suite": "expertise-review-database",
+    "image": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "status": "passed",
+    "checks": [
+      "mid_install_failure_rolls_back",
+      "conflicting_object_preserved",
+      "three_tables_created",
+      "same_version_reentry",
+      "legacy_rows_untouched",
+      "batch_delete_blocked",
+      "run_key_unique",
+      "run_case_unique_and_full_unicode_snapshot",
+      "json_and_case_fk",
+      "nullable_source_same_case_and_multi_result",
+      "attempt_unique_positive_and_unknown_cost_null",
+      "no_cascade_or_untrusted_fk",
+      "rowversion_concurrency_surface",
+      "schema_drift_and_disabled_fk_rejected",
+      "no_deferred_tables"
+    ],
+    "ddl_sha256": "ffd53f2e9d05d533102b71782dba88fb97efaea61819d4b1147485e4083e9da7",
+    "case_source_schema_sha256": "5c7ddb60d5909399fc722c0b70cf5e7aa88f30beb1ab06a35b0967c632cfb8eb",
+    "store_test_exit_code": 0,
+    "store_test_results": "/tmp/ulist-ai-w11i-final-sql-tests/run-store.trx",
+    "container_removed": true
+  },
+  "build": {
+    "path": "/tmp/ulist-ai-w11i-build.log",
+    "sha256": "c80d98e5023c2b4f995998905d4ea8ba15b1ee64e642ef58fa1154a1473c4287",
+    "result": "passed; zero warnings/errors"
+  },
+  "source_files": {
+    "core/design/ulist-expertise-ai/contracts/python-import.md": "133677cca25b951d7708ab4e5ae16a1f41238d3be0e97557b8dd564c151d17c6",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/LegacyPythonImportSnapshot.cs": "88ef02f5597bb845e8352bfceb80bd7029dc64670813187f21c4231c0fbbe05a",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlLegacyPythonImportStore.cs": "b93d7b900b545e0c0eb57600cd71ed9a962f4ea59b257cd27b4ff3c3475aafbe",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewRunStore.cs": "47688297810801186ea32526781be102d3c1ad57680d300de4134d561e5d286c",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/SqlReviewRunLeaseProvider.cs": "ea06c9df58db46f87282362abcdfbafad566bf47c267c75a4e634518c2203cdd",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/LegacyPythonImportSnapshotTests.cs": "1747d707b64b9283403d6ee84b82e3a96320cdf0d42ee130eba80e41b683a519",
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/LegacyPythonSnapshotDatabaseTests.cs": "59b7123086c34a5acbb6c392dd1c55f255750b0bdf3cf9995a154f027c3e85af",
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/LegacyPythonImportReportDatabaseTests.cs": "7d022813375671d7e3bef67b46fc6c5832a55665704a34de56220314065f5257",
+    "src/ulist-cli/tests/IPWeb.Ulist.ReviewDatabaseTests/LegacyPythonTargetDatabaseTests.cs": "161fe847516181912809629729980330f4fddf8f41dc944f412d4f83b28b01a0"
+  },
+  "preserved_inventory": {
+    "entries": 41,
+    "verified_unchanged_hashes": 40
+  },
+  "limitations": [
+    "W11i完成承接快照、SQL讀回與禁止派工；產品commit、重入/修復/中斷及CLI status/export歷史分支仍待完成，SQL寫入僅為測試fixture。",
+    "正式manifest、Windows環境、費率來源、全量驗證、正式切換及Python退役仍待完成。"
+  ]
+}

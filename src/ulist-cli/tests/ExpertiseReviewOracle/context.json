@@ -1,0 +1,46 @@
+{
+  "baseline_commit": "096546cfc6bd17f29f9f9f1825c03f3f88916daf",
+  "source_sha256": "dc70de7c60fec3aacb56e58652b979ff3b91816583125c26efa172fb57882dd6",
+  "cases": [
+    {
+      "name": "plain",
+      "input": "A：無誤\nK：超長\n字數規則\nD：錯字\n",
+      "expected": "A：無誤\nD：錯字\n"
+    },
+    {
+      "name": "markdown",
+      "input": "# A：無誤\n## K: 超長\n字數\n### REVIEW：複核\n",
+      "expected": "# A：無誤\n### REVIEW：複核\n"
+    },
+    {
+      "name": "examples",
+      "input": "K：超長\n字數\n判斷範例\n保留例子\n",
+      "expected": "判斷範例\n保留例子\n"
+    },
+    {
+      "name": "remarks",
+      "input": "K：超長\n字數\n備註撰寫原則\n保留備註\n",
+      "expected": "備註撰寫原則\n保留備註\n"
+    },
+    {
+      "name": "end",
+      "input": "前言\nK：超長\n字數\n",
+      "expected": "前言\n"
+    },
+    {
+      "name": "inline",
+      "input": "前言提到K：文字不是標題\nD：規則\n",
+      "expected": "前言提到K：文字不是標題\nD：規則\n"
+    },
+    {
+      "name": "multiple",
+      "input": "K：第一段\nD：保留D\nK：第二段\nＩ：保留標點\n",
+      "expected": "D：保留D\nＩ：保留標點\n"
+    },
+    {
+      "name": "crlf",
+      "input": "A：保留\r\n K：超長\r\n細節\r\nD：保留D\r\n",
+      "expected": "A：保留\r\nD：保留D\r\n"
+    }
+  ]
+}

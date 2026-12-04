@@ -1,0 +1,136 @@
+{
+  "boundary": "I30",
+  "status": "MainCampusCorrectionVerified",
+  "base_commit": "39f2d881a4e83a239ffa120b1e20b3b681d8c0a6",
+  "user_authorization": "新版的新增校本部有效檢查，驗證可用則移除舊流程使用的方式",
+  "rule": {
+    "id": "UL-R04",
+    "name": "MainCampusCanNotBeEmpty.Apply",
+    "predicate": "Each accepted school has at least one accepted campus with UNIVERSITY_TYPE = 0",
+    "disposition": "Quality",
+    "message": "無校本部",
+    "error_table": "SBR_IMPORT_ERROR",
+    "legacy_table": "SYS_B_UNIVERSITY_AREA",
+    "legacy_form": "U_AREA",
+    "legacy_kind": "ERROR_ADDRESS",
+    "data_key": "",
+    "multiple_main_campuses_allowed": true,
+    "delivery_flag_independent": true,
+    "extra_database_queries": 0
+  },
+  "tests": {
+    "unit_passed": 360,
+    "unit_failed": 0,
+    "build_warnings": 0,
+    "build_errors": 0,
+    "publish_passed": true,
+    "container_passed": 79,
+    "container_failed": 0,
+    "new_unit_cases": 12,
+    "new_container_cases": 2,
+    "legacy_extraction_check_passed": true
+  },
+  "coverage": [
+    "main-campus and alias",
+    "branch-only, off-campus and other category",
+    "no campuses",
+    "rejected campus",
+    "school isolation",
+    "multiple main campuses",
+    "main campus N with branch Y",
+    "independent original-object oracle plus approved correction",
+    "persisted school quality issue",
+    "Excel Issues school source and rule",
+    "idempotent replay with identical report archive"
+  ],
+  "iterations": [
+    {
+      "log": "/tmp/ulist-i30-red.log",
+      "failed": 8,
+      "passed": 2,
+      "effective_missing_rule_failures": 6,
+      "fixture_assertion_failures": 2,
+      "note": "Unknown/empty categories were already rejected by storage, so asserting an accepted campus was incorrect; corrected the test fixture expectations separately."
+    },
+    {
+      "log": "/tmp/ulist-i30-green.log",
+      "failed": 2,
+      "passed": 14,
+      "reason": "Same two fixture assertions; product rule cases otherwise passed."
+    },
+    {
+      "log": "/tmp/ulist-i30-verify.log",
+      "failed": 1,
+      "passed": 358,
+      "reason": "Existing unresolved-campus test expected two address issues; approved main-campus correction adds a third, explicitly asserted."
+    },
+    {
+      "log": "/tmp/ulist-i30-container.log",
+      "reason": "New Excel test failed nullable compilation; fixed explicit missing-root guards before retry."
+    },
+    {
+      "log": "/tmp/ulist-i30-container-final.log",
+      "failed": 1,
+      "passed": 78,
+      "new_main_campus_cases_passed": 2,
+      "reason": "Existing MaterialDatabaseTests case SQL initialization timeout during observed high host load; no timeout settings or test assertions weakened."
+    },
+    {
+      "log": "/tmp/ulist-i30-container-retry.log",
+      "failed": 0,
+      "passed": 79,
+      "reason": "Fresh container rerun passed all cases."
+    }
+  ],
+  "container": {
+    "status": "Passed",
+    "schema_round_trip": true,
+    "internal_column_id_gaps_excluded": true,
+    "target_tables": 19,
+    "reference_tables": 7,
+    "columns": 415,
+    "metadata_sha256": "7aa9de5ef6868765cbea18a3246b67916cedaed5739b281add081edacc605f8d",
+    "ddl_sha256": "19d0d087ec775b2de9e6546b1a6a795eb26d5c26fe5bb7b93a7fa69ba659ba61",
+    "image_id": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "database_acceptance_target": "isolated_container_only",
+    "dotnet_test_exit_code": 0,
+    "cli_publish_exit_code": 0,
+    "cli_sha256": "7e6f7660e1af15cccc57c0870e5de53ad8fc92cbc7c4964ae04a9b80e254f63a",
+    "synthetic_import_commit_tested": true,
+    "complete_import_tested": false,
+    "ledger_ddl_sha256": "a30775e749b1cd1e40d8103b9abd576f5d1ea07f447065dd607575000317b778",
+    "expertise_ledger_ddl_sha256": "461f8958d796b3bdfcefccae2a1612ff342c134d66ba0a5b34b835c153935d44",
+    "material_ledger_ddl_sha256": "a1b6eb98bb3af70f372223a9633462bdaf93143920b6bf823ab58014b189294b",
+    "container_removed_verified": true
+  },
+  "production_database_accessed": false,
+  "legacy_source_modified": false,
+  "source_hashes": {
+    "src/ulist-cli/src/IPWeb.Ulist.Domain/Rules/MainCampusCanNotBeEmpty.cs": "504640160ddcba90bf0cc724525f00e2147c6902dbf611d6a85c26b68f92e264",
+    "src/ulist-cli/src/IPWeb.Ulist.Domain/Rules/OrganizationImportQuality.cs": "cade66ff70586a4cb100c9b3d14919c35d51e56dc1f8f413c92f6e8d250e96df",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/ImportCandidateQuality.cs": "5c2715a56bb8f30d387f4116582da0af06114fc5b5d3cf9328bb6ba1db4b2183",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/MainCampusQualityTests.cs": "68b2aedab3a7f8a0076020ae34b7fde4fe10d7f5a43abb17ad9335bfe483e13a",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/LegacyQualityTests.cs": "0094239e4a450519894121939a57b05295052a409e9553059e0b6b931da7953c",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/ImportProjectionTests.cs": "30268c25d4e8f8c41e29c5bfebe4d2647b557e97038ddc71c5119deb97e2451d",
+    "src/ulist-cli/tests/IPWeb.Ulist.LegacyOracle/LegacyQuality.Adapter.cs": "f7a3b65a869b2d175ac9e8f177d5591dd8e90120d77b82f884d213d4e2af5d41",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ImportCommitDatabaseTests.cs": "d04475d6d028651d225c953f939798f81961ab0f3c6096e12428315c48302792"
+  },
+  "private_artifact_hashes": {
+    "/tmp/ulist-i30-red.log": "562b01a7381d6c4faee6d7cc0769e2e48602fdda15ace4e9519d28553029726a",
+    "/tmp/ulist-i30-green.log": "fba0e52263331e3d9eebd2ad6ee348e4788f27c07d40232a1ec8ce2449cda6d3",
+    "/tmp/ulist-i30-verify.log": "b85a854fcf5be0846767a501c25dad75642b08cc0775aea0a093688272894384",
+    "/tmp/ulist-i30-container.log": "f18c8b340c37d365efde86e7acd0d022969a2ed649610c64dba8432b343892ac",
+    "/tmp/ulist-i30-verify-complete.log": "ff9e1f8b73ae800e874f612b80a74018a3d08af66d3a761707a5b725e8c1db9d",
+    "/tmp/ulist-i30-container-final.log": "1ec9045ce6e34c2dbf2cf67c25c132f576840e74e25aebe17d5c8a92ba82d8d3",
+    "/tmp/ulist-i30-container-final-trx/container.trx": "8a83892b72c9749d98b04843959c8d8a14a8f13a838a954f08052e49a5beaa11",
+    "/tmp/ulist-i30-container-retry.json": "bb12b5a4358c2c58fd4d3a921a27f82de3409b57ad0fce46e7a81462227200f8",
+    "/tmp/ulist-i30-container-retry.log": "a29bf5b6a1016e658f31619583b9d00d553f8acf1365755d0c4e121541882fe0",
+    "/tmp/ulist-i30-container-retry-trx/container.trx": "1b68696bd1bdf47df434cd69a847702eaa55052b7a178212839062f59ccb531b"
+  },
+  "limitations": [
+    "No full 13-source/149-school replay in I30; previous 181 quality issues are historical, not a new-version total.",
+    "Original quality oracle membership still comes from accepted candidates; QA-01 full source eligibility remains open.",
+    "B07/B09 visual book acceptance remains open.",
+    "Existing receipts are not rewritten; replay retains original archived results."
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "iteration": "I43",
+  "date": "2026-11-03",
+  "status": "verified_synthetic_container",
+  "previous_commit": "29b3641eb38e037f05ab2143fb30f26365974264",
+  "commands": [
+    "remove",
+    "approve"
+  ],
+  "database_target": "isolated_container_only",
+  "production_database_accessed": false,
+  "production_database_written": false,
+  "schema_change": "new ULIST_BATCH_OPERATION audit ledger; three core table definitions unchanged",
+  "ddl_sha256": "727b55051ea9657eb3b152d5a1e376132d6120459d17ef31500e8afb9bfef6e3",
+  "verification": {
+    "general_dotnet_tests": {
+      "passed": 472,
+      "failed": 0,
+      "skipped": 0
+    },
+    "container_dotnet_tests": {
+      "total": 119,
+      "passed": 119,
+      "failed": 0,
+      "notExecuted": 0
+    },
+    "build": "Release zero warnings/errors",
+    "publish": true,
+    "container_removed_verified": true,
+    "container_report_sha256": "27071bc948b88e926cc708718d4d6e96ecb28ddd436241fd60ae96732990a3ab"
+  },
+  "private_artifacts": [
+    "/tmp/ulist-i43-verify-final.log",
+    "/tmp/ulist-i43-container-v3.json",
+    "/tmp/ulist-i43-container-v3.log",
+    "/tmp/ulist-i43-container-v3-trx/container.trx"
+  ],
+  "verified_boundaries": [
+    "preview preserves all persistent table content hashes",
+    "approve normal business and selected material ACTIVE N to Y only",
+    "old material, errors, QC status and other batches unchanged",
+    "remove owned business and derived rows; retain audit and historical maps",
+    "remove clears only matching selections; no implicit fallback",
+    "missing/case-distinct batch and operation conflict rejected",
+    "invalid table/key and missing target refused",
+    "manual dependent QCT row blocks deletion",
+    "mid-transaction failure rolls back all persistent state",
+    "concurrent removal and approval leaves no survivors",
+    "commit network faults before request, after response and unavailable recovery tested for both actions",
+    "removed batch cannot be reimported, approved or recovered through downstream stores",
+    "real published CLI preview, approve, remove and replay tested"
+  ],
+  "iteration_notes": [
+    "First container run exposed parameterized temporary-table scope; fixed by creating the temporary table on session scope.",
+    "Second run exposed BIN2 versus legacy Chinese collation comparison; explicit identifier collation added.",
+    "v3 is the authoritative successful run; earlier logs are diagnostic only."
+  ],
+  "not_verified": [
+    "Latest 13-source/149-school full data replay not rerun",
+    "No production schema migration or batch operation performed",
+    "External systems undeclared logical references outside known Ulist tables are not inventoried",
+    "Existing QA-01 and B07/B09 remain open; three deferred rules remain deferred"
+  ]
+}

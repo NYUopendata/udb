@@ -1,0 +1,188 @@
+{
+  "artifact_template": {
+    "id": "feature-analysis-artifact",
+    "name": "Feature Analysis Artifact Template",
+    "description": "用於規範單一功能或單一 bounded context 的分析產物大綱，支援單檔與多檔輸出。",
+    "artifact_type": "feature-analysis",
+    "output_mode": "single | multi",
+    "audience": [
+      "developer",
+      "architect",
+      "maintainer",
+      "reviewer"
+    ],
+    "goal": "讓讀者快速理解功能入口、責任、流程、公開結構與業務規則，並能沿著固定章節導航。",
+    "scope": "以功能入口為中心，分析 controller、service、view model、相關基底控制器與直接相依元件。",
+    "constraints": [
+      "內容必須來自已讀取原始碼或已驗證來源",
+      "不得把未驗證推論寫成事實",
+      "複雜功能應允許拆成多檔",
+      "章節內容需保持 implementation-aware 但不虛構不存在的需求"
+    ],
+    "section_template": {
+      "id": "string",
+      "title": "string",
+      "description": "string",
+      "required": true,
+      "repeatable": false,
+      "output_mode": "inline | file | either",
+      "file_name": "string",
+      "content_contract": {
+        "summary": "string",
+        "includes": [
+          "string"
+        ],
+        "excludes": [
+          "string"
+        ],
+        "evidence_sources": [
+          "string"
+        ]
+      },
+      "children": []
+    },
+    "root_sections": [
+      {
+        "id": "index",
+        "title": "Index",
+        "description": "整份分析產物的入口頁，負責定位、檔案導引與閱讀順序。",
+        "required": true,
+        "repeatable": false,
+        "output_mode": "file",
+        "file_name": "index.md",
+        "content_contract": {
+          "summary": "作為整份 artifact 的總覽入口。",
+          "includes": [
+            "功能入口",
+            "模式說明",
+            "檔案導引",
+            "閱讀順序"
+          ],
+          "excludes": [
+            "過度細節的流程展開",
+            "與本功能無關的背景資料"
+          ],
+          "evidence_sources": [
+            "controller",
+            "folder-structure",
+            "document-layout"
+          ]
+        },
+        "children": []
+      },
+      {
+        "id": "context",
+        "title": "Context",
+        "description": "功能定位、責任、邊界、成果與約束。",
+        "required": true,
+        "repeatable": false,
+        "output_mode": "either",
+        "file_name": "context.md",
+        "content_contract": {
+          "summary": "回答這個功能是什麼、做什麼、不做什麼。",
+          "includes": [
+            "context",
+            "responsibility",
+            "boundary",
+            "outcome",
+            "constraints"
+          ],
+          "excludes": [
+            "與功能定位無關的細部欄位展開"
+          ],
+          "evidence_sources": [
+            "controller",
+            "service",
+            "comments",
+            "base-controller"
+          ]
+        },
+        "children": []
+      },
+      {
+        "id": "flows",
+        "title": "Flows",
+        "description": "主要行為、分支路徑、mermaid 流程與節點卡對照。",
+        "required": true,
+        "repeatable": false,
+        "output_mode": "either",
+        "file_name": "flows.md",
+        "content_contract": {
+          "summary": "描述主要操作流程與成功/失敗分支。",
+          "includes": [
+            "功能表",
+            "主要操作路徑",
+            "mermaid",
+            "node mapping"
+          ],
+          "excludes": [
+            "純資料結構欄位表"
+          ],
+          "evidence_sources": [
+            "controller-actions",
+            "base-controller",
+            "service-calls"
+          ]
+        },
+        "children": []
+      },
+      {
+        "id": "structure",
+        "title": "Structure",
+        "description": "公開介面、資料結構、相依元件與對外契約。",
+        "required": true,
+        "repeatable": false,
+        "output_mode": "either",
+        "file_name": "structure.md",
+        "content_contract": {
+          "summary": "說明外部可見契約與主要結構。",
+          "includes": [
+            "public actions",
+            "view models",
+            "service interfaces",
+            "related components"
+          ],
+          "excludes": [
+            "純區域變數或暫時性細節"
+          ],
+          "evidence_sources": [
+            "controller",
+            "service-interface",
+            "viewmodel",
+            "domain-model"
+          ]
+        },
+        "children": []
+      },
+      {
+        "id": "rules",
+        "title": "Rules",
+        "description": "業務邏輯、前置條件、禁止事項與例外情況。",
+        "required": true,
+        "repeatable": false,
+        "output_mode": "either",
+        "file_name": "rules.md",
+        "content_contract": {
+          "summary": "整理真正影響行為判斷的規則。",
+          "includes": [
+            "business rules",
+            "preconditions",
+            "forbidden actions",
+            "notable exceptions"
+          ],
+          "excludes": [
+            "單純 UI 文案",
+            "未被原始碼或文件支持的推測"
+          ],
+          "evidence_sources": [
+            "controller-logic",
+            "service-logic",
+            "validation",
+            "authorization"
+          ]
+        },
+        "children": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "sample": "filter-provider",
+  "purpose": "示範如何把舊 Initial() / ViewBag / DropDownList 模式封裝成 IReportFilterProvider。",
+  "references": [
+    {
+      "type": "architecture-artifact",
+      "path": "/home/cys/core/projects/程式碼/udb/view/architect/migration-candidate/composition-based-report-architecture.md",
+      "description": "composition-based 草案，定義 IReportFilterProvider。"
+    },
+    {
+      "type": "source-code",
+      "path": "/home/cys/core/projects/程式碼/udb/slnOpenInfo/Controllers/Report/Student/StatStudentController.cs",
+      "description": "舊 StatStudent controller，Initial() 內組裝 filter source。"
+    },
+    {
+      "type": "source-code",
+      "path": "/home/cys/core/projects/程式碼/report.web/web/Report.Frontend/Views/Home/_FilterForm.cshtml",
+      "description": "新雛型目前仍以靜態 HTML 呈現 filter，尚未 API 化。"
+    },
+    {
+      "type": "architecture-artifact",
+      "path": "/home/cys/core/projects/程式碼/udb/view/architect/slnOpenInfo-report-query/student/stat-student/index.md",
+      "description": "既有 StatStudent artifact，可交叉對照單張報表責任。"
+    }
+  ]
+}

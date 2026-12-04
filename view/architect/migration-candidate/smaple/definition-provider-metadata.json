@@ -1,0 +1,26 @@
+{
+  "sample": "definition-provider",
+  "purpose": "示範如何把舊 DefinitionCollection / static json fallback / export statistical definition 封裝成 IReportDefinitionProvider。",
+  "references": [
+    {
+      "type": "architecture-artifact",
+      "path": "/home/cys/core/projects/程式碼/udb/view/architect/migration-candidate/composition-based-report-architecture.md",
+      "description": "composition-based 草案，定義 IReportDefinitionProvider。"
+    },
+    {
+      "type": "source-code",
+      "path": "/home/cys/core/projects/程式碼/udb/slnOpenInfo/Controllers/Report/Student/StatStudentController.cs",
+      "description": "舊 StatStudent controller 會注入 StatStudentDefinitionCollection。"
+    },
+    {
+      "type": "source-code",
+      "path": "/home/cys/core/projects/程式碼/udb/IP_Web.Service.Report/ReadOnlyAppReportService.cs",
+      "description": "舊 facade 提供 ExportStatisticalDefinition。"
+    },
+    {
+      "type": "source-code",
+      "path": "/home/cys/core/projects/程式碼/report.web/web/Report.Frontend/Views/Home/_DefinitionForm.cshtml",
+      "description": "新 report.web 雛型目前仍以靜態 HTML 呈現統計說明。"
+    }
+  ]
+}

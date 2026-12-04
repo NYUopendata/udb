@@ -1,0 +1,211 @@
+{
+  "boundary": "I9",
+  "date": "2026-11-03",
+  "base_commit": "b3bfc8681",
+  "scope": "create-material-view preview/commit/recovery and Unicode dictionary fixture correction",
+  "source_hashes": {
+    "ImportExcel/Ulist/FrmTeacherQuery.cs": "c2925c14f4ea67d01ba96ba28a3f32040023a722bb53347a9568745a5af5a6cd",
+    "docker/ulist-import-mssql/04-material-ledger.sql": "a1b6eb98bb3af70f372223a9633462bdaf93143920b6bf823ab58014b189294b",
+    "docker/ulist-import-mssql/expected/teacher-material.sql": "9183954ee5a9499ebbbe4062dfaacc39ca3393580c708ddcf8b735198cf2e355",
+    "docker/ulist-import-mssql/material_reference_snapshot.py": "a90e162a1bb705660d6acbe5ca4ed6695ff48ca7f95f0e9f18081141a975ef82",
+    "docker/ulist-import-mssql/reference_snapshot.py": "c87810fc16a1dfd102147266548a96d941bf25999613d8cac07a1dcb5c06b010",
+    "docker/ulist-import-mssql/test-full-schema.py": "315e153c0264d0c939f308b2723b2d4512481f16814cba15fb1fb149e3ed0d16",
+    "docker/ulist-import-mssql/test-import-commit.py": "6faee2bc0d2e12849876c169ca8d5761419651c4e1b73bda40c3744acae9ddbf",
+    "docker/ulist-import-mssql/test-teacher-material.py": "761a105ef45005f87d24f8a27170d07eadc1813684ffc3c27a3f6e547cf44f29",
+    "src/ulist-cli/src/IPWeb.Ulist.Application/TeacherMaterial.cs": "e424cec1a50aa7a1850a06e3fc53c1158a03c0a4751101128668b4072cec79ac",
+    "src/ulist-cli/src/IPWeb.Ulist.Cli/CliHost.cs": "ac1f9c4447ff49388548f0ddd4b3b72d47fed2e7d8b4bf390f6d8702d0a9b254",
+    "src/ulist-cli/src/IPWeb.Ulist.Cli/MaterialCommand.cs": "9c12b545a2137c241932ce57050bc552cc1a0a0640011990d81e6272cc522dd0",
+    "src/ulist-cli/src/IPWeb.Ulist.Domain/Rules/TeacherMaterialEligibility.cs": "c3d0161c5cfa0b88de8b41977b3fdc8e36c6ec7799579056be7c1a9c8b84fa31",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/IPWeb.Ulist.Infrastructure.csproj": "a025fcd068b8f486e9d36e7ad0b3403be02bb0ddf5740304d6d6bfee22a2c54f",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ImportStorageContract.cs": "ea04d00e8e4817853802993abc20c7064819fa30a2a324393bf66b27ed8c909c",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/MaterialReport.cs": "e7ecd2ed9fa78d5221fb76099a45b2e6b57a1ad72ed96da3da5303aebd44e573",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/Sql/ReadTeacherMaterial.sql": "fd2f0620495c32543268dc43d6e74d1d82cd1329b82a86e01e290467a6947f88",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/SqlMaterialQueryService.cs": "4fd45793a32260649e8ac529da027cd7aa5cc5ef76c7ee9592242f417e62bbca",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/SqlMaterialStore.cs": "0c933fd7b0c7ebf1a9f237a63935f6fd866feab3a2c648796c658c863f914d6d",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/ImportCommitDatabaseTests.cs": "0cb7102b7032182cf0f1e4fac729f5c0d97cd4b94601fe6c07955bb723ce2412",
+    "src/ulist-cli/tests/IPWeb.Ulist.IntegrationTests/MaterialDatabaseTests.cs": "f0c0b8a5c7b73f6d3d9fb3bc168b1e80b8b3f453d6c66fabcc017692cf82042f",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/CliTests.cs": "0653b9685ed4346728b93ab8ff09153ea4381f6189f43cd373cdd8dc66dff898",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/MaterialReportTests.cs": "2d3721000fa604dd0e68855d4dd3f7be97b682281b8f62efeb3629ca7a59e094",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/TeacherMaterialEligibilityTests.cs": "9dbc28bf162b0a1cc8dde5fb0f38afd4db8d5d24d5377f4626120b75dfd391de",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/TeacherMaterialPlannerTests.cs": "ed5286ca679d648f6648db36bd2824eaf5bef3bc7d1cb9657d35dc3868ddffd0"
+  },
+  "private_evidence": [
+    {
+      "path": "/tmp/ulist-i9-verify-scoped.log",
+      "sha256": "c80afa8105bc59b798d0e440fe592b19e48cddab9de966a721503132cd24ec75",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-i9-rule-red.log",
+      "sha256": "1e3347f8416dab69b5fa0c385caa78b7a339a07198124224da32826236261842",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-i9-scope-red.log",
+      "sha256": "6e7c3340d522dfc19221f0307750d4cb52a1330d20e2f518ccf87a94eb331f22",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-i9-full-final.log",
+      "sha256": "dc8997b81346cdbe1c052b9236464ef8c9c2a136a654be66ce3fd02027d4a77f",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-i9-synthetic-accepted.log",
+      "sha256": "37bec5f617c3975a67bbd64c9658fe4ee88c5a0dcc1674b8073c4094e3a3adc9",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/material-full-i9-final.json",
+      "sha256": "5b2c2de3f4bb03a7cdf5cf722fc02d021622acf54cdb59a7231fe3f12c7a0ae1",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/material-full-i9-final-material/verification.json",
+      "sha256": "717ce32f344e16d7aa7d548314acb4cb257617b951ac1078fe53f8894fb82ce1",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/material-synthetic-i9-accepted.json",
+      "sha256": "51c9ab75eb3b1ea96e8cd29c0dad1fb859a2dfa839208435760d90b7dfd1c137",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/material-synthetic-i9-accepted-trx/container.trx",
+      "sha256": "ca7e6d74c17a5317a2c486be9de478be65ffd45a193f0eb21c4138da14e3d94b",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/import-references-unicode-114.json",
+      "sha256": "d12865131ace3299796f42059f5dfec8cf4dd230ba19df1705ec5276881f2477",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/material-references-unicode-i9.json",
+      "sha256": "ed9d00a6b9895cc1de5456da2796477fc5ba67fded0783f67f1ce47bf272aa78",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/material-full-i9-final-material/committed/material-receipt.json",
+      "sha256": "66d97bf46e605ec0e8b6405471a03a13f1bddc532644786601c1524d17eff6d2",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/material-full-i9-final-material/committed/material-row-map.jsonl",
+      "sha256": "1ef4894e8c58d4af0dab5dee9b73b6bb1357c630e0634c8ddbd831fe84659459",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/material-full-i9-final-material/committed/run-result.json",
+      "sha256": "3979f7765747aed79acfca93eada1cce69ea3e4f38563d2838e33a51be516c33",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/material-full-i9-final-material/committed/snapshot.json",
+      "sha256": "1200fddf6366df28d1dc6021c0a4b7aacf70558fc27b7590638c93332fe519de",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/material-full-i9-final-material/committed/teacher-material.xlsx",
+      "sha256": "98743d015f4dc6e3c4cf440670986ee1153c870b562c776b32b5debb00f1d7c0",
+      "committed_to_git": false
+    },
+    {
+      "path": "/tmp/ulist-acceptance-i2/material-full-i9-final-material/committed/teacher-material.xlsx.sha256",
+      "sha256": "7c3cf672760591047fe9bd447bfc80a4eb5583ce1ee1b017205340ee0fa6b2d7",
+      "committed_to_git": false
+    }
+  ],
+  "unit_tests": {
+    "passed": 284,
+    "failed": 0,
+    "skipped": 0,
+    "build_warnings": 0,
+    "build_errors": 0
+  },
+  "container_tests": {
+    "passed": 37,
+    "failed": 0,
+    "skipped": 0,
+    "schema_round_trip": true,
+    "container_removed_verified": true
+  },
+  "full_material_acceptance": {
+    "status": "Passed",
+    "source_rows": 89274,
+    "projections": 89274,
+    "query_rows": 69778,
+    "storage_rejected": 81,
+    "dispositions": {
+      "Excluded": 19415,
+      "Selected": 69778,
+      "Rejected": 81
+    },
+    "business_columns_compared": [
+      "YEAR",
+      "UKIND",
+      "UTYPE",
+      "UNIVERSITY_ID",
+      "UNIVERSITY_KIND",
+      "UNIVERSITY_TYPE",
+      "UNIVERSITY_NAME",
+      "DEPARTMENT_ID",
+      "DEPARTMENT_NAME",
+      "TEACHER_KEY",
+      "TEACHER_NAME",
+      "REGULAR",
+      "POSITION",
+      "TRANSFER",
+      "RANKNO",
+      "RANK",
+      "EXPERTISE",
+      "WEB_ADDRESS",
+      "IMPORT_TYPE",
+      "isced_id",
+      "university_key"
+    ],
+    "reference_round_trip_verified": true,
+    "original_query_sql_multiset_equal": true,
+    "legacy_business_order_verified": true,
+    "original_winforms_executed": false,
+    "source_ids_independently_conserved": true,
+    "preview_read_only_verified": true,
+    "committed_report_pending_recovered": true,
+    "replay_no_additional_write": true,
+    "manual_other_section_preserved": true,
+    "elapsed_seconds": 105.219
+  },
+  "full_import_acceptance": {
+    "source_rows": 107074,
+    "campus_county_fields_verified": 223,
+    "city_reference_round_trip_verified": true,
+    "teacher_source_fields_verified": 89059,
+    "program_decimals_verified": 9256,
+    "source_ids_independently_conserved": true,
+    "input_hashes_unchanged": true,
+    "container_removed_verified": true
+  },
+  "effective_red": [
+    "15 pure eligibility cases before implementation",
+    "2 scope cases before restoring school section and period year filters"
+  ],
+  "production_access": {
+    "select_only": true,
+    "schema_or_baseline_only": true,
+    "writes": false,
+    "functional_acceptance": false
+  },
+  "approved_exception": {
+    "provider": "TVEDB",
+    "school_code": "5009",
+    "campus_rows": 4,
+    "scope": "skip delivery-place enrichment only; retain source and reason"
+  },
+  "historical_correction": "reference-unicode-correction.md",
+  "limitations": [
+    "Original WinForms UI was not executed",
+    "All import business columns equivalence is not yet complete",
+    "COMMIT acknowledgment network-fault injection is not yet complete",
+    "creat-book and final QA remain incomplete"
+  ]
+}

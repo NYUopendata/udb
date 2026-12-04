@@ -1,0 +1,82 @@
+{
+  "boundary": "I27/I28 external-resource blocked closeout",
+  "audits": [
+    {
+      "audit": "I27",
+      "checked_at_utc": "2026-11-02T23:55:21.131410+00:00",
+      "previous_goal_turn_classification": "no progress",
+      "head": "e0c288d5593b69077c16dce9f391f0132fc7c827",
+      "PMingLiU_installed": false,
+      "new_font_location_received": false,
+      "pending_cases": [
+        "B07",
+        "B09"
+      ],
+      "consecutive_blocked_goal_turns": 2,
+      "goal_complete": false,
+      "functional_tests_rerun": false,
+      "database_accessed": false,
+      "tracked_worktree_changes": false
+    },
+    {
+      "audit": "I28",
+      "checked_at_utc": "2026-11-02T23:55:36.376136+00:00",
+      "previous_goal_turn_classification": "no progress",
+      "head": "e0c288d5593b69077c16dce9f391f0132fc7c827",
+      "PMingLiU_installed": false,
+      "new_font_location_received": false,
+      "consecutive_blocked_goal_turns": 3,
+      "pending_cases": [
+        "B07",
+        "B09"
+      ],
+      "tracked_worktree_changes": false,
+      "product_changed": false,
+      "database_accessed": false,
+      "functional_tests_rerun": false,
+      "blocking_condition": "Missing actual PMingLiU font / accessible rendering environment; old/new page acceptance cannot proceed.",
+      "completion": false,
+      "resume_condition": "Receive the already-requested usable font location or accessible environment, then perform B07/B09 actual rendering and page comparison."
+    }
+  ],
+  "prior_audit": "completion-resource-audit-i26.json",
+  "blocked_threshold_satisfied": true,
+  "goal_complete": false,
+  "remaining_cases": [
+    "B07",
+    "B09"
+  ],
+  "existing_results_preserved": {
+    "general_tests": 348,
+    "container_tests": 77,
+    "case_counts": {
+      "已證": 62,
+      "部分": 1,
+      "未證": 1
+    },
+    "docx_files": 15,
+    "schools": 149
+  },
+  "next_action": "After the already-requested font or rendering environment becomes available, resume actual PMingLiU rendering and old/new page comparison. Do not replace fonts or treat DOCX content checks as visual acceptance.",
+  "document_validation": {
+    "scope": "planning_documents_only",
+    "status": "pass",
+    "checks": [
+      "JSON parsing",
+      "local Markdown link destinations",
+      "single-row standard workbook design and column projection",
+      "explicit first/second/third section and legacy mapping",
+      "OpenInfo format header coverage against canonical workbook",
+      "19 DataTable factories have EDMX counterparts (not live schema validation)",
+      "four command contracts and unique acceptance case IDs",
+      "source, SQL, legacy, knowledge and downloaded OpenInfo input hashes"
+    ],
+    "acceptance_cases_planned": 64,
+    "input_hashes_verified": 96,
+    "errors": [],
+    "format_columns_mapped": 180,
+    "product_implementation_tested": false,
+    "docker_acceptance_executed": false
+  },
+  "document_validation_log_sha256": "9211ead0a634331e4f1bc4048c8cd0415c2944a22898296dcaba29b94e30b815"
+}

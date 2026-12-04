@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><IsPackable>false</IsPackable><IsTestProject>true</IsTestProject></PropertyGroup>
+  <ItemGroup>
+    <None Include="../../../../core/operations/database/ulist/001-create-import-batch-core.sql" Link="Fixtures/create-import-batch-core.sql" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Include="../Shared/LoopbackHttpServer.cs" Link="LoopbackHttpServer.cs" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" PrivateAssets="all" />
+    <Using Include="Xunit" />
+    <None Include="../IPWeb.Ulist.UnitTests/Fixtures/standard-package/**" Link="Fixtures/standard-package/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures/special-text-package/**" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures/html-encoding-package/**" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures/nonempty-fields-package/**" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../../../docker/ulist-import-mssql/expected/teacher-material.sql" Link="Fixtures/teacher-material.sql" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="../../src/IPWeb.Ulist.Infrastructure/IPWeb.Ulist.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

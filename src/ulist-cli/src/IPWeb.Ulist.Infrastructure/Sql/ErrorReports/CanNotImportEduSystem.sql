@@ -1,0 +1,22 @@
+-- Legacy GetCanNotImportEduSystem; scope limited by row map, never by import timestamp.
+SELECT U.UNIVERSITY_KEY AS __SchoolKey,U.__PROVIDER AS __Provider,
+TW.CUSTOMIEZ_UNIVERSITY_ID AS  校庫學校唯一識別碼,
+tw.UniversityName as 學校名稱,
+TW.CUSTOMIEZ_COLLEGE_ID AS 校庫學院唯一識別碼
+,tw.CollegeName as 學院名稱
+,TW.CUSTOMIEZ_DEPARTMENT_ID AS 校庫學系唯一識別碼
+,tw.DepartmentName as 學系名稱
+,tw.DEP_CLASS_NAME
+,sd.SCHOOL_SYSTEM
+,TW.DEP_DET_NAME AS 學制名稱
+,sd.DATA_ID
+,TW.REQUIRED_CREDIT AS 畢業學分
+,TW.REQUIRED_YEAR AS 一般修業年限
+,TW.MAX_REQUIRED_YEAR AS 最高修業年限
+,tw.STATUS as 學制狀態
+,TW.COMMENT as 錯誤原因
+FROM SYS_B_DEP_DET_WRONG TW
+join SYS_SYSTEM_DET sd on sd.SYSTEM_DET_KEY=tw.DEP_DET_ID
+JOIN SYS_B_UNIVERSITY U ON TW.CUSTOMIEZ_UNIVERSITY_ID = U.CUSTOMIEZ_UNIVERSITY_ID AND TW.__PROVIDER=U.__PROVIDER
+WHERE
+TW.DATA_SOURCE = CASE WHEN U.__PROVIDER='TVEDB' THEN 'tvedb' ELSE 'hedb' END   AND  STATUS = 'Y';

@@ -1,0 +1,75 @@
+{
+  "boundary": "W03a",
+  "scope": "SQL三表、指定nullable欄與ERD；Windows網站相容仍待W09/W12",
+  "red": {
+    "boundary": "W03a",
+    "image": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "status": "failed",
+    "checks": [],
+    "ddl_sha256": "91f01ce306db082bab9670fa13d1a4546ef6c403cc41daa61197b6f2cc5a86fe",
+    "failure_type": "AssertionError",
+    "assertion": "MissingThreeAiTables",
+    "container_removed": true
+  },
+  "first_implementation_failure": {
+    "boundary": "W03a",
+    "image": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "status": "failed",
+    "checks": [
+      "mid_install_failure_rolls_back",
+      "conflicting_object_preserved"
+    ],
+    "ddl_sha256": "8180eb7cf7b6121b588f52815b4cc8949a4a5386b472a4d4771772f327084d35",
+    "failure_type": "IntegrityError",
+    "container_removed": true
+  },
+  "correction": "Installer metadata table sysname collation column explicitly nullable; no business schema relaxation.",
+  "green": {
+    "boundary": "W03a",
+    "image": "sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+    "status": "passed",
+    "checks": [
+      "mid_install_failure_rolls_back",
+      "conflicting_object_preserved",
+      "three_tables_created",
+      "same_version_reentry",
+      "legacy_rows_untouched",
+      "batch_delete_blocked",
+      "run_key_unique",
+      "run_case_unique_and_full_unicode_snapshot",
+      "json_and_case_fk",
+      "nullable_source_same_case_and_multi_result",
+      "attempt_unique_positive_and_unknown_cost_null",
+      "no_cascade_or_untrusted_fk",
+      "rowversion_concurrency_surface",
+      "schema_drift_and_disabled_fk_rejected",
+      "no_deferred_tables"
+    ],
+    "ddl_sha256": "ffd53f2e9d05d533102b71782dba88fb97efaea61819d4b1147485e4083e9da7",
+    "container_removed": true
+  },
+  "unit_tests": {
+    "total": "762",
+    "executed": "762",
+    "passed": "762",
+    "failed": "0",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  },
+  "build_log_sha256": "95ffc774b9ebd8a9646470284cf1c4f9299ec132c4c192a0d9f64b40eb560ddd",
+  "limitations": [
+    "Legacy fixture matches recorded column types/length/nullability/collation; it does not reproduce all production indexes, identity or triggers.",
+    "No Windows EF/service build or functional website acceptance yet.",
+    "No production schema or data changes."
+  ]
+}

@@ -1,0 +1,4314 @@
+{
+  "scope": "static C# DataTable and EDMX SSDL; not live database schema",
+  "edmx": {
+    "path": "IP_Web.DataAccess.IP/IP.edmx",
+    "bytes": 602800,
+    "sha256": "36a579a8e2a6cd3e873f461d50f3d6564635e05b5347e4c8e4a7b372f071783f"
+  },
+  "tables": [
+    {
+      "factory": "University",
+      "source": "ImportExcel/Ulist/UlistDataTable.cs",
+      "line": 12,
+      "table": "SYS_B_UNIVERSITY",
+      "columns": [
+        {
+          "name": "UNIVERSITY_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "UNIVERSITY_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "RPT_MST_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "CUSTOMIEZ_UNIVERSITY_ID",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "UNIVERSITY_ID",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "UNIVERSITY_TYPE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "UNIVERSITY_KIND",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "UNIVERSITY_SORT",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "IMPORT_TYPE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "UNIVERSITY_NAME",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "SHORT_NAME",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "ENGLISH_NAME",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "WEB_ADDRESS",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "COMMENT",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "ACTIVE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_DATE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        }
+      ],
+      "edmx_present": true,
+      "edmx_columns": [
+        {
+          "Name": "UNIVERSITY_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "RPT_MST_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12"
+        },
+        {
+          "Name": "CUSTOMIEZ_UNIVERSITY_ID",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_ID",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_TYPE",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_KIND",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_SORT",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "IMPORT_TYPE",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_NAME",
+          "Type": "nvarchar",
+          "MaxLength": "80",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SHORT_NAME",
+          "Type": "nvarchar",
+          "MaxLength": "40"
+        },
+        {
+          "Name": "ENGLISH_NAME",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "WEB_ADDRESS",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "COMMENT",
+          "Type": "nvarchar",
+          "MaxLength": "1800"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "nvarchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        }
+      ],
+      "edmx_key": [
+        "RPT_SEQ"
+      ],
+      "datatable_only_columns": [],
+      "edmx_only_columns": [
+        "rpt_seq"
+      ]
+    },
+    {
+      "factory": "UniversityDetial",
+      "source": "ImportExcel/Ulist/UlistDataTable.cs",
+      "line": 37,
+      "table": "SYS_B_UNIVERSITY_DETAIL",
+      "columns": [
+        {
+          "name": "DETAIL_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "DETAIL_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "UNIVERSITY_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "MODFIY_TYPE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "DATE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "COMMENT",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "ACTIVE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_DATE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "RPT_SEQ",
+          "clr_type": "int",
+          "max_length": null
+        }
+      ],
+      "edmx_present": true,
+      "edmx_columns": [
+        {
+          "Name": "DETAIL_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DETAIL_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "MODFIY_TYPE",
+          "Type": "nvarchar",
+          "MaxLength": "20",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DATE",
+          "Type": "nvarchar",
+          "MaxLength": "19"
+        },
+        {
+          "Name": "COMMENT",
+          "Type": "nvarchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "nvarchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        }
+      ],
+      "edmx_key": [
+        "RPT_SEQ"
+      ],
+      "datatable_only_columns": [],
+      "edmx_only_columns": []
+    },
+    {
+      "factory": "UniversityArea",
+      "source": "ImportExcel/Ulist/UlistDataTable.cs",
+      "line": 56,
+      "table": "SYS_B_UNIVERSITY_AREA",
+      "columns": [
+        {
+          "name": "UNIVERSITY_AREA_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "UNIVERSITY_AREA_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "UNIVERSITY_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "AREA_NAME",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "UNIVERSITY_TYPE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "ADDRESS_NUMBER",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "ADDRESS",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "AREA_PHONE_NUMBER",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "PHONE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "WEB_ADDRESS",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "AREA_FAX_NUMBER",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "FAX",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "EXTENSION",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "COUNTY_ID",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "COL_OF_LEETER",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "ACTIVE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_DATE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "RPT_SEQ",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "THIRD_DISTRICT",
+          "clr_type": "string",
+          "max_length": null
+        }
+      ],
+      "edmx_present": true,
+      "edmx_columns": [
+        {
+          "Name": "UNIVERSITY_AREA_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_AREA_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "AREA_NAME",
+          "Type": "nvarchar",
+          "MaxLength": "80"
+        },
+        {
+          "Name": "UNIVERSITY_TYPE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ADDRESS_NUMBER",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ADDRESS",
+          "Type": "nvarchar",
+          "MaxLength": "200"
+        },
+        {
+          "Name": "AREA_PHONE_NUMBER",
+          "Type": "nvarchar",
+          "MaxLength": "6"
+        },
+        {
+          "Name": "PHONE",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "WEB_ADDRESS",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "AREA_FAX_NUMBER",
+          "Type": "nvarchar",
+          "MaxLength": "6"
+        },
+        {
+          "Name": "FAX",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "EXTENSION",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "COUNTY_ID",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "COL_OF_LEETER",
+          "Type": "nvarchar",
+          "MaxLength": "1"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "nvarchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "THIRD_DISTRICT",
+          "Type": "nvarchar",
+          "MaxLength": "12"
+        }
+      ],
+      "edmx_key": [
+        "RPT_SEQ"
+      ],
+      "datatable_only_columns": [],
+      "edmx_only_columns": []
+    },
+    {
+      "factory": "UniversityTeacher",
+      "source": "ImportExcel/Ulist/UlistDataTable.cs",
+      "line": 85,
+      "table": "SYS_B_UNI_TEA",
+      "columns": [
+        {
+          "name": "UNI_TEA_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "UNI_TEA_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "UNIVERSITY_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TEACHER_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "REGULAR",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "ACTIVE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_DATE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "RPT_SEQ",
+          "clr_type": "int",
+          "max_length": null
+        }
+      ],
+      "edmx_present": true,
+      "edmx_columns": [
+        {
+          "Name": "UNI_TEA_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNI_TEA_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TEACHER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12"
+        },
+        {
+          "Name": "REGULAR",
+          "Type": "nvarchar",
+          "MaxLength": "12"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "nvarchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        }
+      ],
+      "edmx_key": [
+        "RPT_SEQ"
+      ],
+      "datatable_only_columns": [],
+      "edmx_only_columns": []
+    },
+    {
+      "factory": "Unit",
+      "source": "ImportExcel/Ulist/UlistDataTable.cs",
+      "line": 103,
+      "table": "SYS_B_UNIT",
+      "columns": [
+        {
+          "name": "RPT_SEQ",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "UNIT_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "UNIT_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "UNIVERSITY_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "CUSTOMIEZ_UNIT_ID",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "UNIT_NAME",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "UNIT_TYPE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "E_MAIL",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "AREA_FAX_NUMBER",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "FAX",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "AREA_PHONE_NUMBER",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "PHONE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "EXTENSION",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "WEB_ADDRESS",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "INDEPENDENT_ENGAGE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "INDEPENDENT_RESEARCH",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "ACTIVE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_DATE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        }
+      ],
+      "edmx_present": true,
+      "edmx_columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIT_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIT_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CUSTOMIEZ_UNIT_ID",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIT_NAME",
+          "Type": "nvarchar",
+          "MaxLength": "80",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIT_TYPE",
+          "Type": "nvarchar",
+          "MaxLength": "10",
+          "Nullable": "false"
+        },
+        {
+          "Name": "E_MAIL",
+          "Type": "nvarchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "AREA_FAX_NUMBER",
+          "Type": "nvarchar",
+          "MaxLength": "6",
+          "Nullable": "false"
+        },
+        {
+          "Name": "FAX",
+          "Type": "nvarchar",
+          "MaxLength": "20",
+          "Nullable": "false"
+        },
+        {
+          "Name": "AREA_PHONE_NUMBER",
+          "Type": "nvarchar",
+          "MaxLength": "6",
+          "Nullable": "false"
+        },
+        {
+          "Name": "PHONE",
+          "Type": "nvarchar",
+          "MaxLength": "20",
+          "Nullable": "false"
+        },
+        {
+          "Name": "EXTENSION",
+          "Type": "nvarchar",
+          "MaxLength": "10",
+          "Nullable": "false"
+        },
+        {
+          "Name": "WEB_ADDRESS",
+          "Type": "nvarchar",
+          "MaxLength": "250"
+        },
+        {
+          "Name": "INDEPENDENT_ENGAGE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "INDEPENDENT_RESEARCH",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "nvarchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        }
+      ],
+      "edmx_key": [
+        "RPT_SEQ"
+      ],
+      "datatable_only_columns": [],
+      "edmx_only_columns": []
+    },
+    {
+      "factory": "College",
+      "source": "ImportExcel/Ulist/UlistDataTable.cs",
+      "line": 132,
+      "table": "SYS_B_COLLEGE",
+      "columns": [
+        {
+          "name": "COLLEGE_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "COLLEGE_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "UNIVERSITY_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "CUSTOMIEZ_COLLEGE_ID",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "COLLEGE_NAME",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "ACTIVE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_DATE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "RPT_SEQ",
+          "clr_type": "int",
+          "max_length": null
+        }
+      ],
+      "edmx_present": true,
+      "edmx_columns": [
+        {
+          "Name": "COLLEGE_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "COLLEGE_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CUSTOMIEZ_COLLEGE_ID",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "COLLEGE_NAME",
+          "Type": "nvarchar",
+          "MaxLength": "40"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "nvarchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        }
+      ],
+      "edmx_key": [
+        "RPT_SEQ"
+      ],
+      "datatable_only_columns": [],
+      "edmx_only_columns": []
+    },
+    {
+      "factory": "ErrorCollege",
+      "source": "ImportExcel/Ulist/UlistDataTable.cs",
+      "line": 150,
+      "table": "SYS_B_COLLEGE_WRONG",
+      "columns": [
+        {
+          "name": "COLLEGE_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "COLLEGE_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "DATA_SOURCE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "CUSTOMIEZ_UNIVERSITY_ID",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "CUSTOMIEZ_COLLEGE_ID",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "COLLEGE_NAME",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "ACTIVE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_DATE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "RPT_SEQ",
+          "clr_type": "int",
+          "max_length": null
+        }
+      ],
+      "edmx_present": true,
+      "edmx_columns": [
+        {
+          "Name": "COLLEGE_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "COLLEGE_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DATA_SOURCE",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CUSTOMIEZ_UNIVERSITY_ID",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CUSTOMIEZ_COLLEGE_ID",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "COLLEGE_NAME",
+          "Type": "nvarchar",
+          "MaxLength": "40"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "nvarchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        }
+      ],
+      "edmx_key": [
+        "COLLEGE_KEY",
+        "COLLEGE_SERIAL_KEY",
+        "RPT_SEQ"
+      ],
+      "datatable_only_columns": [],
+      "edmx_only_columns": []
+    },
+    {
+      "factory": "CollegeTeacher",
+      "source": "ImportExcel/Ulist/UlistDataTable.cs",
+      "line": 169,
+      "table": "SYS_B_COL_TEA",
+      "columns": [
+        {
+          "name": "COL_TEA_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "COL_TEA_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "COLLEGE_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TEACHER_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "REGULAR",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "ACTIVE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_DATE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "RPT_SEQ",
+          "clr_type": "int",
+          "max_length": null
+        }
+      ],
+      "edmx_present": true,
+      "edmx_columns": [
+        {
+          "Name": "COL_TEA_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "COL_TEA_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "COLLEGE_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TEACHER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12"
+        },
+        {
+          "Name": "REGULAR",
+          "Type": "nvarchar",
+          "MaxLength": "12"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "nvarchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        }
+      ],
+      "edmx_key": [
+        "RPT_SEQ"
+      ],
+      "datatable_only_columns": [],
+      "edmx_only_columns": []
+    },
+    {
+      "factory": "CollegeGroup",
+      "source": "ImportExcel/Ulist/UlistDataTable.cs",
+      "line": 187,
+      "table": "SYS_B_COLLEGE_GROUP",
+      "columns": [
+        {
+          "name": "COLLEGE_GROUP_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "COLLEGE_GROUP_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "COLLEGE_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "DEPARTMENT_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "ACTIVE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_DATE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "RPT_SEQ",
+          "clr_type": "int",
+          "max_length": null
+        }
+      ],
+      "edmx_present": true,
+      "edmx_columns": [
+        {
+          "Name": "COLLEGE_GROUP_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "COLLEGE_GROUP_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "COLLEGE_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DEPARTMENT_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "nvarchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        }
+      ],
+      "edmx_key": [
+        "RPT_SEQ"
+      ],
+      "datatable_only_columns": [],
+      "edmx_only_columns": []
+    },
+    {
+      "factory": "Department",
+      "source": "ImportExcel/Ulist/UlistDataTable.cs",
+      "line": 204,
+      "table": "SYS_B_DEPARTMENT",
+      "columns": [
+        {
+          "name": "DEPARTMENT_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "DEPARTMENT_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "RPT_MST_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "CUSTOMIEZ_DEPARTMENT_ID",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "DEPARTMENT_ID",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "DEPARTMENT_NAME",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "E_MAIL",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "AREA_FAX_NUMBER",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "FAX",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "AREA_PHONE_NUMBER",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "PHONE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "EXTENSION",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "WEB_ADDRESS",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "IMPORT_TYPE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "ACTIVE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_DATE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "RPT_SEQ",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "ISCED_ID",
+          "clr_type": "string",
+          "max_length": null
+        }
+      ],
+      "edmx_present": true,
+      "edmx_columns": [
+        {
+          "Name": "DEPARTMENT_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DEPARTMENT_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "RPT_MST_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CUSTOMIEZ_DEPARTMENT_ID",
+          "Type": "nvarchar",
+          "MaxLength": "50",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DEPARTMENT_ID",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DEPARTMENT_NAME",
+          "Type": "nvarchar",
+          "MaxLength": "50"
+        },
+        {
+          "Name": "E_MAIL",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "AREA_FAX_NUMBER",
+          "Type": "nvarchar",
+          "MaxLength": "6"
+        },
+        {
+          "Name": "FAX",
+          "Type": "nvarchar",
+          "MaxLength": "20"
+        },
+        {
+          "Name": "AREA_PHONE_NUMBER",
+          "Type": "nvarchar",
+          "MaxLength": "6"
+        },
+        {
+          "Name": "PHONE",
+          "Type": "nvarchar",
+          "MaxLength": "20"
+        },
+        {
+          "Name": "EXTENSION",
+          "Type": "nvarchar",
+          "MaxLength": "20"
+        },
+        {
+          "Name": "WEB_ADDRESS",
+          "Type": "nvarchar",
+          "MaxLength": "250"
+        },
+        {
+          "Name": "IMPORT_TYPE",
+          "Type": "nvarchar",
+          "MaxLength": "10"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "nvarchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ISCED_ID",
+          "Type": "nvarchar",
+          "MaxLength": "12"
+        }
+      ],
+      "edmx_key": [
+        "RPT_SEQ"
+      ],
+      "datatable_only_columns": [],
+      "edmx_only_columns": []
+    },
+    {
+      "factory": "ErrorDepartment",
+      "source": "ImportExcel/Ulist/UlistDataTable.cs",
+      "line": 232,
+      "table": "SYS_B_DEPARTMENT_WRONG",
+      "columns": [
+        {
+          "name": "DEPARTMENT_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "DEPARTMENT_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "DATA_SOURCE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "CUSTOMIEZ_UNIVERSITY_ID",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "CUSTOMIEZ_COLLEGE_ID",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "CUSTOMIEZ_DEPARTMENT_ID",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "DEPARTMENT_ID",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "DEPARTMENT_NAME",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "E_MAIL",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "AREA_FAX_NUMBER",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "FAX",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "AREA_PHONE_NUMBER",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "PHONE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "EXTENSION",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "WEB_ADDRESS",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "ACTIVE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_DATE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "RPT_SEQ",
+          "clr_type": "int",
+          "max_length": null
+        }
+      ],
+      "edmx_present": true,
+      "edmx_columns": [
+        {
+          "Name": "DEPARTMENT_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DEPARTMENT_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DATA_SOURCE",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CUSTOMIEZ_UNIVERSITY_ID",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CUSTOMIEZ_COLLEGE_ID",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CUSTOMIEZ_DEPARTMENT_ID",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DEPARTMENT_ID",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DEPARTMENT_NAME",
+          "Type": "nvarchar",
+          "MaxLength": "200"
+        },
+        {
+          "Name": "E_MAIL",
+          "Type": "nvarchar",
+          "MaxLength": "250"
+        },
+        {
+          "Name": "AREA_FAX_NUMBER",
+          "Type": "nvarchar",
+          "MaxLength": "6"
+        },
+        {
+          "Name": "FAX",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "AREA_PHONE_NUMBER",
+          "Type": "nvarchar",
+          "MaxLength": "6"
+        },
+        {
+          "Name": "PHONE",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "EXTENSION",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "WEB_ADDRESS",
+          "Type": "nvarchar",
+          "MaxLength": "250"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "nvarchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "nvarchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        }
+      ],
+      "edmx_key": [
+        "DEPARTMENT_KEY",
+        "DEPARTMENT_SERIAL_KEY",
+        "RPT_SEQ"
+      ],
+      "datatable_only_columns": [],
+      "edmx_only_columns": []
+    },
+    {
+      "factory": "ErrorSchoolSystem",
+      "source": "ImportExcel/Ulist/UlistDataTable.cs",
+      "line": 260,
+      "table": "SYS_B_DEP_DET_WRONG",
+      "columns": [
+        {
+          "name": "DET_WRONG_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "DET_WRONG_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "DATA_SOURCE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "CUSTOMIEZ_UNIVERSITY_ID",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "CUSTOMIEZ_COLLEGE_ID",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "CUSTOMIEZ_DEPARTMENT_ID",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "DEP_DET_ID",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "DEP_CLASS_NAME",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "DEP_DET_NAME",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "STATUS",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "DEGREE",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "TOTAL_CLASS",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "MAX_REQUIRED_CREDIT",
+          "clr_type": "decimal",
+          "max_length": null
+        },
+        {
+          "name": "REQUIRED_CREDIT",
+          "clr_type": "decimal",
+          "max_length": null
+        },
+        {
+          "name": "MAX_REQUIRED_YEAR",
+          "clr_type": "decimal",
+          "max_length": null
+        },
+        {
+          "name": "REQUIRED_YEAR",
+          "clr_type": "decimal",
+          "max_length": null
+        },
+        {
+          "name": "COMMENT",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "ACTIVE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_DATE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "RPT_SEQ",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "UniversityName",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "CollegeName",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "DepartmentName",
+          "clr_type": "string",
+          "max_length": null
+        }
+      ],
+      "edmx_present": true,
+      "edmx_columns": [
+        {
+          "Name": "DET_WRONG_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DET_WRONG_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DATA_SOURCE",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CUSTOMIEZ_UNIVERSITY_ID",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CUSTOMIEZ_COLLEGE_ID",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CUSTOMIEZ_DEPARTMENT_ID",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DEP_DET_ID",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DEP_CLASS_NAME",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "DEP_DET_NAME",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "STATUS",
+          "Type": "nvarchar",
+          "MaxLength": "12"
+        },
+        {
+          "Name": "DEGREE",
+          "Type": "nvarchar",
+          "MaxLength": "12"
+        },
+        {
+          "Name": "TOTAL_CLASS",
+          "Type": "int"
+        },
+        {
+          "Name": "MAX_REQUIRED_CREDIT",
+          "Type": "numeric",
+          "Precision": "18",
+          "Scale": "0"
+        },
+        {
+          "Name": "REQUIRED_CREDIT",
+          "Type": "numeric",
+          "Precision": "18",
+          "Scale": "0"
+        },
+        {
+          "Name": "MAX_REQUIRED_YEAR",
+          "Type": "numeric",
+          "Precision": "18",
+          "Scale": "0"
+        },
+        {
+          "Name": "REQUIRED_YEAR",
+          "Type": "numeric",
+          "Precision": "18",
+          "Scale": "0"
+        },
+        {
+          "Name": "COMMENT",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "nvarchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "nvarchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UniversityName",
+          "Type": "nvarchar",
+          "MaxLength": "150"
+        },
+        {
+          "Name": "CollegeName",
+          "Type": "nvarchar",
+          "MaxLength": "150"
+        },
+        {
+          "Name": "DepartmentName",
+          "Type": "nvarchar",
+          "MaxLength": "150"
+        }
+      ],
+      "edmx_key": [
+        "DET_WRONG_KEY",
+        "DET_WRONG_SERIAL_KEY",
+        "RPT_SEQ"
+      ],
+      "datatable_only_columns": [],
+      "edmx_only_columns": []
+    },
+    {
+      "factory": "SchoolSystem",
+      "source": "ImportExcel/Ulist/UlistDataTable.cs",
+      "line": 294,
+      "table": "SYS_B_DEP_DET",
+      "columns": [
+        {
+          "name": "DEP_DET_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "DEP_DET_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "CUSTOMIEZ_SYSTEM_ID",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "DEPARTMENT_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "DEP_DET_ID",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "DEP_CLASS_NAME",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "DEP_DET_NAME",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "STATUS",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "DEGREE",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "TOTAL_CLASS",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "MAX_REQUIRED_CREDIT",
+          "clr_type": "decimal",
+          "max_length": null
+        },
+        {
+          "name": "REQUIRED_CREDIT",
+          "clr_type": "decimal",
+          "max_length": null
+        },
+        {
+          "name": "MAX_REQUIRED_YEAR",
+          "clr_type": "decimal",
+          "max_length": null
+        },
+        {
+          "name": "REQUIRED_YEAR",
+          "clr_type": "decimal",
+          "max_length": null
+        },
+        {
+          "name": "COMMENT",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "ACTIVE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_DATE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "RPT_SEQ",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "Additional",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "SchoolSystemType",
+          "clr_type": "string",
+          "max_length": null
+        }
+      ],
+      "edmx_present": true,
+      "edmx_columns": [
+        {
+          "Name": "DEP_DET_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DEP_DET_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CUSTOMIEZ_SYSTEM_ID",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DEPARTMENT_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DEP_DET_ID",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DEP_CLASS_NAME",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "DEP_DET_NAME",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "STATUS",
+          "Type": "nvarchar",
+          "MaxLength": "12"
+        },
+        {
+          "Name": "DEGREE",
+          "Type": "int"
+        },
+        {
+          "Name": "TOTAL_CLASS",
+          "Type": "int"
+        },
+        {
+          "Name": "MAX_REQUIRED_CREDIT",
+          "Type": "numeric",
+          "Precision": "18",
+          "Scale": "0"
+        },
+        {
+          "Name": "REQUIRED_CREDIT",
+          "Type": "numeric",
+          "Precision": "18",
+          "Scale": "0"
+        },
+        {
+          "Name": "MAX_REQUIRED_YEAR",
+          "Type": "numeric",
+          "Precision": "18",
+          "Scale": "0"
+        },
+        {
+          "Name": "REQUIRED_YEAR",
+          "Type": "numeric",
+          "Precision": "18",
+          "Scale": "0"
+        },
+        {
+          "Name": "COMMENT",
+          "Type": "nvarchar",
+          "MaxLength": "800"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "nvarchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "nvarchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "Additional",
+          "Type": "nvarchar",
+          "MaxLength": "150"
+        },
+        {
+          "Name": "SchoolSystemType",
+          "Type": "nvarchar",
+          "MaxLength": "20"
+        }
+      ],
+      "edmx_key": [
+        "RPT_SEQ"
+      ],
+      "datatable_only_columns": [],
+      "edmx_only_columns": []
+    },
+    {
+      "factory": "DepartmentTeacher",
+      "source": "ImportExcel/Ulist/UlistDataTable.cs",
+      "line": 324,
+      "table": "SYS_B_DEP_TEA",
+      "columns": [
+        {
+          "name": "DEP_TEA_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "DEP_TEA_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "DEPARTMENT_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TEACHER_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "REGULAR",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "ACTIVE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_DATE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "RPT_SEQ",
+          "clr_type": "int",
+          "max_length": null
+        }
+      ],
+      "edmx_present": true,
+      "edmx_columns": [
+        {
+          "Name": "DEP_TEA_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DEP_TEA_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DEPARTMENT_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TEACHER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "REGULAR",
+          "Type": "nvarchar",
+          "MaxLength": "40"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "nvarchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        }
+      ],
+      "edmx_key": [
+        "RPT_SEQ"
+      ],
+      "datatable_only_columns": [],
+      "edmx_only_columns": []
+    },
+    {
+      "factory": "Teacher",
+      "source": "ImportExcel/Ulist/UlistDataTable.cs",
+      "line": 342,
+      "table": "SYS_B_TEACHER",
+      "columns": [
+        {
+          "name": "TEACHER_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TEACHER_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "RPT_MST_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "CUSTOMIEZ_TEACHER_ID",
+          "clr_type": "string",
+          "max_length": 200
+        },
+        {
+          "name": "TEACHER_TYPE",
+          "clr_type": "string",
+          "max_length": 12
+        },
+        {
+          "name": "TEACHER_NAME",
+          "clr_type": "string",
+          "max_length": 80
+        },
+        {
+          "name": "JOB_TITLE",
+          "clr_type": "string",
+          "max_length": 40
+        },
+        {
+          "name": "RANK",
+          "clr_type": "string",
+          "max_length": 40
+        },
+        {
+          "name": "ORGAN",
+          "clr_type": "string",
+          "max_length": 100
+        },
+        {
+          "name": "EXPERTISE",
+          "clr_type": "string",
+          "max_length": 450
+        },
+        {
+          "name": "EDUCATION_SCHOOL",
+          "clr_type": "string",
+          "max_length": 200
+        },
+        {
+          "name": "EDUCATION_DEPARTMENT",
+          "clr_type": "string",
+          "max_length": 200
+        },
+        {
+          "name": "EDUCATION_RANK",
+          "clr_type": "string",
+          "max_length": 25
+        },
+        {
+          "name": "OFFICE",
+          "clr_type": "string",
+          "max_length": 100
+        },
+        {
+          "name": "AREA_PHONE_NUMBER",
+          "clr_type": "string",
+          "max_length": 6
+        },
+        {
+          "name": "PHONE",
+          "clr_type": "string",
+          "max_length": 100
+        },
+        {
+          "name": "EXTENSION",
+          "clr_type": "string",
+          "max_length": 100
+        },
+        {
+          "name": "AREA_FAX_NUMBER",
+          "clr_type": "string",
+          "max_length": 6
+        },
+        {
+          "name": "FAX",
+          "clr_type": "string",
+          "max_length": 100
+        },
+        {
+          "name": "EMAIL",
+          "clr_type": "string",
+          "max_length": 100
+        },
+        {
+          "name": "TRANSFER",
+          "clr_type": "string",
+          "max_length": 100
+        },
+        {
+          "name": "IMPORT_TYPE",
+          "clr_type": "string",
+          "max_length": 10
+        },
+        {
+          "name": "ACTIVE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_DATE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "RPT_SEQ",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "GENDER",
+          "clr_type": "string",
+          "max_length": 12
+        },
+        {
+          "name": "EMPLOYED_STATE",
+          "clr_type": "string",
+          "max_length": 20
+        },
+        {
+          "name": "IS_AGENT",
+          "clr_type": "string",
+          "max_length": 1
+        },
+        {
+          "name": "AGENT_NAME",
+          "clr_type": "string",
+          "max_length": 80
+        }
+      ],
+      "edmx_present": true,
+      "edmx_columns": [
+        {
+          "Name": "TEACHER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TEACHER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "RPT_MST_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CUSTOMIEZ_TEACHER_ID",
+          "Type": "nvarchar",
+          "MaxLength": "200"
+        },
+        {
+          "Name": "TEACHER_TYPE",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TEACHER_NAME",
+          "Type": "nvarchar",
+          "MaxLength": "80",
+          "Nullable": "false"
+        },
+        {
+          "Name": "JOB_TITLE",
+          "Type": "nvarchar",
+          "MaxLength": "40"
+        },
+        {
+          "Name": "RANK",
+          "Type": "nvarchar",
+          "MaxLength": "40"
+        },
+        {
+          "Name": "ORGAN",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "EXPERTISE",
+          "Type": "nvarchar",
+          "MaxLength": "450"
+        },
+        {
+          "Name": "EDUCATION_SCHOOL",
+          "Type": "nvarchar",
+          "MaxLength": "200"
+        },
+        {
+          "Name": "EDUCATION_DEPARTMENT",
+          "Type": "nvarchar",
+          "MaxLength": "200"
+        },
+        {
+          "Name": "EDUCATION_RANK",
+          "Type": "nvarchar",
+          "MaxLength": "250"
+        },
+        {
+          "Name": "OFFICE",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "AREA_PHONE_NUMBER",
+          "Type": "nvarchar",
+          "MaxLength": "6"
+        },
+        {
+          "Name": "PHONE",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "EXTENSION",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "AREA_FAX_NUMBER",
+          "Type": "nvarchar",
+          "MaxLength": "6"
+        },
+        {
+          "Name": "FAX",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "EMAIL",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "TRANSFER",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "IMPORT_TYPE",
+          "Type": "nvarchar",
+          "MaxLength": "10"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "nvarchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "GENDER",
+          "Type": "nvarchar",
+          "MaxLength": "12"
+        },
+        {
+          "Name": "EMPLOYED_STATE",
+          "Type": "nvarchar",
+          "MaxLength": "20"
+        },
+        {
+          "Name": "IS_AGENT",
+          "Type": "nvarchar",
+          "MaxLength": "1"
+        },
+        {
+          "Name": "AGENT_NAME",
+          "Type": "nvarchar",
+          "MaxLength": "80"
+        }
+      ],
+      "edmx_key": [
+        "RPT_SEQ"
+      ],
+      "datatable_only_columns": [],
+      "edmx_only_columns": []
+    },
+    {
+      "factory": "ErrorTeacher",
+      "source": "ImportExcel/Ulist/UlistDataTable.cs",
+      "line": 381,
+      "table": "SYS_B_TEACHER_WRONG",
+      "columns": [
+        {
+          "name": "TEACHER_WRONG_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TEACHER_WRONG_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "RPT_MST_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "DATA_SOURCE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "CUSTOMIEZ_UNIVERSITY_ID",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "CUSTOMIEZ_COLLEGE_ID",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "CUSTOMIEZ_DEPARTMENT_ID",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "CUSTOMIEZ_TEACHER_ID",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TEACHER_TYPE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TEACHER_NAME",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "JOB_TITLE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "RANK",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "ORGAN",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "EXPERTISE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "EDUCATION_SCHOOL",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "EDUCATION_DEPARTMENT",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "EDUCATION_RANK",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "OFFICE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "AREA_PHONE_NUMBER",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "PHONE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "EXTENSION",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "AREA_FAX_NUMBER",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "FAX",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "EMAIL",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRANSFER",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "COMMENT",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "ACTIVE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_DATE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "GENDER",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "EMPLOYED_STATE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "RPT_SEQ",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "CUSTOMIEZ_COLLEGE_NAME",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "CUSTOMIEZ_DEPARTMENT_NAME",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "CUSTOMIEZ_UNIT_ID",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "CUSTOMIEZ_UNIT_NAME",
+          "clr_type": "string",
+          "max_length": null
+        }
+      ],
+      "edmx_present": true,
+      "edmx_columns": [
+        {
+          "Name": "TEACHER_WRONG_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TEACHER_WRONG_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "RPT_MST_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DATA_SOURCE",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CUSTOMIEZ_UNIVERSITY_ID",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CUSTOMIEZ_COLLEGE_ID",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CUSTOMIEZ_DEPARTMENT_ID",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CUSTOMIEZ_TEACHER_ID",
+          "Type": "nvarchar",
+          "MaxLength": "200"
+        },
+        {
+          "Name": "TEACHER_TYPE",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TEACHER_NAME",
+          "Type": "nvarchar",
+          "MaxLength": "80",
+          "Nullable": "false"
+        },
+        {
+          "Name": "JOB_TITLE",
+          "Type": "nvarchar",
+          "MaxLength": "40"
+        },
+        {
+          "Name": "RANK",
+          "Type": "nvarchar",
+          "MaxLength": "40"
+        },
+        {
+          "Name": "ORGAN",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "EXPERTISE",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "EDUCATION_SCHOOL",
+          "Type": "nvarchar",
+          "MaxLength": "200"
+        },
+        {
+          "Name": "EDUCATION_DEPARTMENT",
+          "Type": "nvarchar",
+          "MaxLength": "200"
+        },
+        {
+          "Name": "EDUCATION_RANK",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "OFFICE",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "AREA_PHONE_NUMBER",
+          "Type": "nvarchar",
+          "MaxLength": "6"
+        },
+        {
+          "Name": "PHONE",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "EXTENSION",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "AREA_FAX_NUMBER",
+          "Type": "nvarchar",
+          "MaxLength": "6"
+        },
+        {
+          "Name": "FAX",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "EMAIL",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "TRANSFER",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "COMMENT",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "nvarchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "GENDER",
+          "Type": "nvarchar",
+          "MaxLength": "12"
+        },
+        {
+          "Name": "EMPLOYED_STATE",
+          "Type": "nvarchar",
+          "MaxLength": "20"
+        },
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CUSTOMIEZ_COLLEGE_NAME",
+          "Type": "nvarchar",
+          "MaxLength": "40"
+        },
+        {
+          "Name": "CUSTOMIEZ_DEPARTMENT_NAME",
+          "Type": "nvarchar",
+          "MaxLength": "40"
+        },
+        {
+          "Name": "CUSTOMIEZ_UNIT_ID",
+          "Type": "nvarchar",
+          "MaxLength": "12"
+        },
+        {
+          "Name": "CUSTOMIEZ_UNIT_NAME",
+          "Type": "nvarchar",
+          "MaxLength": "40"
+        }
+      ],
+      "edmx_key": [
+        "TEACHER_WRONG_KEY",
+        "TEACHER_WRONG_SERIAL_KEY",
+        "RPT_SEQ"
+      ],
+      "datatable_only_columns": [],
+      "edmx_only_columns": []
+    },
+    {
+      "factory": "ErrorMessage",
+      "source": "ImportExcel/Ulist/UlistDataTable.cs",
+      "line": 426,
+      "table": "SBR_IMPORT_ERROR",
+      "columns": [
+        {
+          "name": "RPT_SEQ",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "IMPORT_ERROR_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "IMPORT_ERROR_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "UNIVERSITY_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TABLE_NAME",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "DATA_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "ERROR_DATA_FORM",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "ERROR_DATA_KIND",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "COMMENT",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "ACTIVE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_DATE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        }
+      ],
+      "edmx_present": true,
+      "edmx_columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "IMPORT_ERROR_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "IMPORT_ERROR_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TABLE_NAME",
+          "Type": "nvarchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DATA_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ERROR_DATA_FORM",
+          "Type": "nvarchar",
+          "MaxLength": "20",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ERROR_DATA_KIND",
+          "Type": "nvarchar",
+          "MaxLength": "20",
+          "Nullable": "false"
+        },
+        {
+          "Name": "COMMENT",
+          "Type": "nvarchar",
+          "MaxLength": "800"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "nvarchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        }
+      ],
+      "edmx_key": [
+        "RPT_SEQ"
+      ],
+      "datatable_only_columns": [],
+      "edmx_only_columns": []
+    },
+    {
+      "factory": "Data",
+      "source": "ImportExcel/Ulist/FrmRptUlistTeacherExpertiseDifferent.cs",
+      "line": 234,
+      "table": "QC_TEACHER_EXPERTISE",
+      "columns": [
+        {
+          "name": "RPT_SEQ",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "QC_TEACHER_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "QC_TEACHER_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "PERIOD_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "UNIVERSITY_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "UNIT_NAME",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TEACHER_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "HIS_EXPERTISE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "CHECK_STATUS",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "ACTIVE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_DATE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "DATA_SOURCE",
+          "clr_type": "string",
+          "max_length": null
+        }
+      ],
+      "edmx_present": true,
+      "edmx_columns": [
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        },
+        {
+          "Name": "QC_TEACHER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "QC_TEACHER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "PERIOD_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIT_NAME",
+          "Type": "nvarchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TEACHER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "HIS_EXPERTISE",
+          "Type": "nvarchar",
+          "MaxLength": "250",
+          "Nullable": "false"
+        },
+        {
+          "Name": "CHECK_STATUS",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "nvarchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DATA_SOURCE",
+          "Type": "nvarchar",
+          "MaxLength": "30"
+        }
+      ],
+      "edmx_key": [
+        "RPT_SEQ"
+      ],
+      "datatable_only_columns": [],
+      "edmx_only_columns": []
+    },
+    {
+      "factory": "Data",
+      "source": "ImportExcel/Ulist/FrmTeacherQuery.cs",
+      "line": 277,
+      "table": "SYS_RPT_TEACHER_QUERY",
+      "columns": [
+        {
+          "name": "TEACHER_QUERY_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TEACHER_QUERY_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "YEAR",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "UKIND",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "UTYPE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "UNIVERSITY_ID",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "UNIVERSITY_KIND",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "UNIVERSITY_TYPE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "UNIVERSITY_NAME",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "DEPARTMENT_ID",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "DEPARTMENT_NAME",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TEACHER_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TEACHER_NAME",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "REGULAR",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "POSITION",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRANSFER",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "RANKNO",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "RANK",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "EXPERTISE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "WEB_ADDRESS",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "IMPORT_TYPE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "CHECK_STATUS",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "ACTIVE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_DATE",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "clr_type": "int",
+          "max_length": null
+        },
+        {
+          "name": "isced_id",
+          "clr_type": "string",
+          "max_length": null
+        },
+        {
+          "name": "university_key",
+          "clr_type": "string",
+          "max_length": null
+        }
+      ],
+      "edmx_present": true,
+      "edmx_columns": [
+        {
+          "Name": "TEACHER_QUERY_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TEACHER_QUERY_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "YEAR",
+          "Type": "int"
+        },
+        {
+          "Name": "UKIND",
+          "Type": "nvarchar",
+          "MaxLength": "12"
+        },
+        {
+          "Name": "UTYPE",
+          "Type": "nvarchar",
+          "MaxLength": "12"
+        },
+        {
+          "Name": "UNIVERSITY_ID",
+          "Type": "nvarchar",
+          "MaxLength": "12"
+        },
+        {
+          "Name": "UNIVERSITY_KIND",
+          "Type": "nvarchar",
+          "MaxLength": "20"
+        },
+        {
+          "Name": "UNIVERSITY_TYPE",
+          "Type": "nvarchar",
+          "MaxLength": "20"
+        },
+        {
+          "Name": "UNIVERSITY_NAME",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "DEPARTMENT_ID",
+          "Type": "nvarchar",
+          "MaxLength": "6"
+        },
+        {
+          "Name": "DEPARTMENT_NAME",
+          "Type": "nvarchar",
+          "MaxLength": "200"
+        },
+        {
+          "Name": "TEACHER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12"
+        },
+        {
+          "Name": "TEACHER_NAME",
+          "Type": "nvarchar",
+          "MaxLength": "100"
+        },
+        {
+          "Name": "REGULAR",
+          "Type": "nvarchar",
+          "MaxLength": "8"
+        },
+        {
+          "Name": "POSITION",
+          "Type": "nvarchar",
+          "MaxLength": "8"
+        },
+        {
+          "Name": "TRANSFER",
+          "Type": "nvarchar",
+          "MaxLength": "20"
+        },
+        {
+          "Name": "RANKNO",
+          "Type": "nvarchar",
+          "MaxLength": "8"
+        },
+        {
+          "Name": "RANK",
+          "Type": "nvarchar",
+          "MaxLength": "20"
+        },
+        {
+          "Name": "EXPERTISE",
+          "Type": "nvarchar",
+          "MaxLength": "250"
+        },
+        {
+          "Name": "WEB_ADDRESS",
+          "Type": "nvarchar",
+          "MaxLength": "200"
+        },
+        {
+          "Name": "IMPORT_TYPE",
+          "Type": "nvarchar",
+          "MaxLength": "20"
+        },
+        {
+          "Name": "CHECK_STATUS",
+          "Type": "nvarchar",
+          "MaxLength": "1"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "nvarchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "isced_id",
+          "Type": "varchar",
+          "MaxLength": "10"
+        },
+        {
+          "Name": "university_key",
+          "Type": "nvarchar",
+          "MaxLength": "12"
+        }
+      ],
+      "edmx_key": [
+        "TEACHER_QUERY_KEY",
+        "TEACHER_QUERY_SERIAL_KEY"
+      ],
+      "datatable_only_columns": [],
+      "edmx_only_columns": []
+    }
+  ],
+  "references": {
+    "SYS_B_PERIOD": {
+      "present": true,
+      "columns": [
+        {
+          "Name": "PERIOD_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "PERIOD_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "YEAR",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SEMESTER",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        }
+      ]
+    },
+    "SYS_RPT_MST": {
+      "present": true,
+      "columns": [
+        {
+          "Name": "RPT_MST_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "RPT_MST_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "YEAR",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SEMESTER",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        }
+      ]
+    },
+    "SSYS_COMBOBOX_LIST": {
+      "present": true,
+      "columns": [
+        {
+          "Name": "COMBOBOX_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "COMBOBOX_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DATA_TYPE",
+          "Type": "varchar",
+          "MaxLength": "40",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DATA_ID",
+          "Type": "varchar",
+          "MaxLength": "80",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DATA_NAME",
+          "Type": "varchar",
+          "MaxLength": "800",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SORTING_CODE",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DEFAULT_VALUE",
+          "Type": "varchar",
+          "MaxLength": "1"
+        },
+        {
+          "Name": "RESERVE",
+          "Type": "varchar",
+          "MaxLength": "80"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "RPT_SEQ",
+          "Type": "int",
+          "StoreGeneratedPattern": "Identity",
+          "Nullable": "false"
+        }
+      ]
+    },
+    "SYS_SYSTEM_DET": {
+      "present": true,
+      "columns": [
+        {
+          "Name": "SYSTEM_DET_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SYSTEM_DET_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "UNIVERSITY_TYPE",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SCHOOL_SYSTEM",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SYSTEM_NAME",
+          "Type": "varchar",
+          "MaxLength": "40",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SYSTEM_TYPE",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "DATA_ID",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "STATIC_DNS",
+          "Type": "varchar",
+          "MaxLength": "12"
+        },
+        {
+          "Name": "STATIC_LEVEL",
+          "Type": "varchar",
+          "MaxLength": "12"
+        },
+        {
+          "Name": "DATABASE_DATA_CODE",
+          "Type": "varchar",
+          "MaxLength": "12"
+        },
+        {
+          "Name": "SORTING",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "varchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "varchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "varchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        }
+      ]
+    },
+    "ORAGAN_RELATION": {
+      "present": true,
+      "columns": [
+        {
+          "Name": "RELATION_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "RELATION_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "JOB_TITLE",
+          "Type": "nvarchar",
+          "MaxLength": "150"
+        },
+        {
+          "Name": "ORGANE",
+          "Type": "nvarchar",
+          "MaxLength": "150"
+        },
+        {
+          "Name": "R_JOB_TITLE",
+          "Type": "nvarchar",
+          "MaxLength": "150"
+        },
+        {
+          "Name": "R_ORGAN",
+          "Type": "nvarchar",
+          "MaxLength": "150"
+        },
+        {
+          "Name": "SEQ",
+          "Type": "int"
+        },
+        {
+          "Name": "ORGAN_SEQ",
+          "Type": "int"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "nvarchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        }
+      ]
+    },
+    "ULISTBOOK_UNIVERSITY_LIST": {
+      "present": false,
+      "columns": []
+    },
+    "SYS_QUERY_EDU_SYSTEM": {
+      "present": true,
+      "columns": [
+        {
+          "Name": "EDU_SYSTEM_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "EDU_SYSTEM_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "QUERY_EDU_SYSTEM",
+          "Type": "nvarchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "QUERY_EDU_SYSTEM_NAME",
+          "Type": "nvarchar",
+          "MaxLength": "100",
+          "Nullable": "false"
+        },
+        {
+          "Name": "BASIC_EDU_SYSTEM",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "SORING_CODE",
+          "Type": "int",
+          "Nullable": "false"
+        },
+        {
+          "Name": "LEVEL",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "ACTIVE",
+          "Type": "nvarchar",
+          "MaxLength": "1",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_DATE",
+          "Type": "nvarchar",
+          "MaxLength": "19",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_KEY",
+          "Type": "nvarchar",
+          "MaxLength": "12",
+          "Nullable": "false"
+        },
+        {
+          "Name": "TRX_USER_SERIAL_KEY",
+          "Type": "int",
+          "Nullable": "false"
+        }
+      ]
+    }
+  }
+}

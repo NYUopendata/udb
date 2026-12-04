@@ -1,0 +1,504 @@
+{
+  "boundary": "W11c",
+  "base_commit": "2eaa42e8603bc945fadc76b3518b8260fa119ea8",
+  "scope": "B04原生prepared/run、source_hash與run.signature、案例全集及來源原文",
+  "red": {
+    "path": "/tmp/ulist-ai-w11c-red.trx",
+    "sha256": "03a8075525c7a01ea45dccaed7cf6e2154292aae803e78b931447cfa8299d7fe",
+    "counters": {
+      "total": "24",
+      "executed": "24",
+      "passed": "0",
+      "failed": "24",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.DuplicateJsonMembersCannotAcquireACanonicalHash(json: \"{\\\"x\\\":{\\\"nested\\\":1,\\\"nested\\\":2}}\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.NativePreparedAndRunVerifyWithoutChangingSource(index: 3)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"method-version\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.CanonicalBytesMatchIndependentPythonOracle(index: 0)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"source-hash\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"profile\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"method\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"duplicate-case\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.NativePreparedAndRunVerifyWithoutChangingSource(index: 2)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"threshold\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"text\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"case-id\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"rules\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"mode\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"count\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"model\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.NativePreparedAndRunVerifyWithoutChangingSource(index: 1)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.FileChangedAfterPackageCheckIsNotParsed",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.CanonicalBytesMatchIndependentPythonOracle(index: 2)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.ManifestCaseSetMustExactlyEqualPrepared",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"signature\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.NativePreparedAndRunVerifyWithoutChangingSource(index: 0)",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.DuplicateJsonMembersCannotAcquireACanonicalHash(json: \"{\\\"x\\\":1,\\\"x\\\":2}\")",
+        "outcome": "Failed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.CanonicalBytesMatchIndependentPythonOracle(index: 1)",
+        "outcome": "Failed"
+      }
+    ]
+  },
+  "first_implementation_failure": {
+    "report": {
+      "path": "/tmp/ulist-ai-w11c-green.trx",
+      "sha256": "f904362fcf770fc11d6086a4b9dda8f409ddcc804c12f51e75b252feef8d927d",
+      "counters": {
+        "total": "24",
+        "executed": "24",
+        "passed": "20",
+        "failed": "4",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "cases": [
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"method\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.DuplicateJsonMembersCannotAcquireACanonicalHash(json: \"{\\\"x\\\":1,\\\"x\\\":2}\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"threshold\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"mode\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.CanonicalBytesMatchIndependentPythonOracle(index: 0)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.ManifestCaseSetMustExactlyEqualPrepared",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"signature\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.NativePreparedAndRunVerifyWithoutChangingSource(index: 3)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"profile\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.NativePreparedAndRunVerifyWithoutChangingSource(index: 2)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.NativePreparedAndRunVerifyWithoutChangingSource(index: 1)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.CanonicalBytesMatchIndependentPythonOracle(index: 1)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"method-version\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"count\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.DuplicateJsonMembersCannotAcquireACanonicalHash(json: \"{\\\"x\\\":{\\\"nested\\\":1,\\\"nested\\\":2}}\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.NativePreparedAndRunVerifyWithoutChangingSource(index: 0)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"text\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.FileChangedAfterPackageCheckIsNotParsed",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.CanonicalBytesMatchIndependentPythonOracle(index: 2)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"duplicate-case\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"case-id\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"model\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"rules\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"source-hash\")",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    "cause": "將單行Token檢查用於多行context，四個合法原生案例被拒絕。",
+    "correction": "準則文本只檢查非空白，保留換行與尾端文字，未改Python基準或預期。"
+  },
+  "negative_control": {
+    "report": {
+      "path": "/tmp/ulist-ai-w11c-signature-red.trx",
+      "sha256": "87da8daf8fbac8fdf476c9f2fb1ac0f2fdf17935edc78935bb7915f54c9a4448",
+      "counters": {
+        "total": "13",
+        "executed": "13",
+        "passed": "9",
+        "failed": "4",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "cases": [
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"text\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"rules\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"count\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"case-id\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"duplicate-case\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"mode\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"signature\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"source-hash\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"method\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"threshold\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"model\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"profile\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"method-version\")",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    "mutation": "略過run.signature內容比對，準則、模型、簽章與threshold四變體未被拒絕；4失敗9通過，實作已逐byte還原。"
+  },
+  "unit": {
+    "path": "/tmp/ulist-ai-w11c-unit.trx",
+    "sha256": "e87621fba9d3504e2eab770d81fde25278b52f37b83e6c6c8c6792a1a491214c",
+    "counters": {
+      "total": "1264",
+      "executed": "1264",
+      "passed": "1264",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.NativePreparedAndRunVerifyWithoutChangingSource(index: 3)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.FileChangedAfterPackageCheckIsNotParsed",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.DuplicateJsonMembersCannotAcquireACanonicalHash(json: \"{\\\"x\\\":1,\\\"x\\\":2}\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"text\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.CanonicalBytesMatchIndependentPythonOracle(index: 0)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.LegacyOriginalTextIsPreservedBeyondTwoHundredCharacters",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"profile\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"case-id\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"rules\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"mode\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"duplicate-case\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.DuplicateJsonMembersCannotAcquireACanonicalHash(json: \"{\\\"x\\\":{\\\"nested\\\":1,\\\"nested\\\":2}}\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"signature\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"method\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"count\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"source-hash\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.ManifestCaseSetMustExactlyEqualPrepared",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.CanonicalBytesMatchIndependentPythonOracle(index: 3)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"method-version\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.CanonicalBytesMatchIndependentPythonOracle(index: 2)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.NativePreparedAndRunVerifyWithoutChangingSource(index: 1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MissingSourceTextIsAPerCaseExceptionAndOriginalNullSurvives",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.NativePreparedAndRunVerifyWithoutChangingSource(index: 2)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.NativePreparedAndRunVerifyWithoutChangingSource(index: 0)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.CanonicalBytesMatchIndependentPythonOracle(index: 1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"model\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "IPWeb.Ulist.UnitTests.LegacyPythonSourceReaderTests.MismatchedSourceOrRunCannotBeAcceptedEvenWithFreshFileHashes(variant: \"threshold\")",
+        "outcome": "Passed"
+      }
+    ]
+  },
+  "build": {
+    "path": "/tmp/ulist-ai-w11c-build.log",
+    "sha256": "6a69d6dce9a619a9f8c20460799fa047df6dbe8e2bbcb393f9af9e5714f0aac8",
+    "result": "passed; zero warnings/errors"
+  },
+  "oracle": {
+    "fixture": "src/ulist-cli/tests/ExpertiseReviewOracle/python-source.json",
+    "sha256": "76189f99c092319a640d79e8d07eb39c69aab334ce990ef4880f65eb7b408b5c",
+    "baseline_commit": "096546cfc6bd17f29f9f9f1825c03f3f88916daf",
+    "source_hashes": {
+      "expertise_check.py": "80cafc8682c040b293c82fa2d1c2342e2e2a1b58122e8e60d2811ae5c20988bb",
+      "expertise/methods.py": "4bf8e36c5634bb5386fa401d343ba15a2387045d2efc66f8e8296ab7ced699b4",
+      "expertise/dataset.py": "144114a41d139a915f69e68b46c08a2e33c5f2c59f85dab4ea7f2002524aa39b"
+    },
+    "variants": [
+      "batch-choice-None-0",
+      "batch-predicate-0.8-1",
+      "batch-predicate-1.0-2",
+      "operation-choice-None-3",
+      "batch-choice-None-4",
+      "batch-choice-None-5"
+    ],
+    "canonical_vectors": 4,
+    "method": "凍結prepare_production_command以合成extract輸入產prepared；凍結run_configuration與dataset.digest產獨立簽章；未連DB或HTTP。Unicode排序／跳脫、整數、負零、邊界浮點與128個固定種子有限浮點另由Python dumps產出預期。"
+  },
+  "sql": "未修改或重跑SQL；最近W08c 254 SQL及15 DDL不構成B04 SQL證據。",
+  "source_files": {
+    "core/design/ulist-expertise-ai/contracts/python-import.md": "5bc8eba4751b3cf3bdaaae9ab8c267f8d34458710ccae2d1e2e3975df761b449",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/LegacyPythonJson.cs": "48d54f2f4515b348e8244395060c4f62ed2b84a8823bc39c08cb9153e072d819",
+    "src/ulist-cli/src/IPWeb.Ulist.Infrastructure/ExpertiseReview/LegacyPythonSourceReader.cs": "e7ae4592a42564259e260c6989427743f3a7ddd174e062dc8efc46aeb4726253",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/LegacyPythonSourceReaderTests.cs": "8550bbae6bb3795773cf00c8896c39a4f01a69718722990b43359aa1a8fdd0ee",
+    "src/ulist-cli/tests/IPWeb.Ulist.UnitTests/IPWeb.Ulist.UnitTests.csproj": "a14dc325c994285b86035988081967bde5be425352b9164a3d79caba4b2207cc",
+    "src/ulist-cli/tests/ExpertiseReviewOracle/generate_python_source.py": "7a68fa50a1c68509a269d35bd98c1bb4969f82218c59132e0b624906a53a3137",
+    "src/ulist-cli/tests/ExpertiseReviewOracle/python-source.json": "76189f99c092319a640d79e8d07eb39c69aab334ce990ef4880f65eb7b408b5c"
+  },
+  "preserved_inventory": {
+    "entries": 41,
+    "verified_unchanged_hashes": 40
+  },
+  "limitations": [
+    "W11c只完成prepared/run及Python正規JSON；尚未解析分類／備註results、journal、usage及來源request/response。",
+    "SourceIncomplete為單案例外；通過來源簽章不等於成果成功或可提交，SQL report/commit及CLI仍未接入。",
+    "正式manifest、Windows環境、費率來源與全量／正式切換／退役仍待完成。"
+  ]
+}
