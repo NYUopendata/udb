@@ -74,7 +74,8 @@ public sealed class LegacyConsolidatedCreationRepository : IReportConfigCreation
         var existing = await Existing(connection, transaction, period, resource.Config, report, stage, request.Parent, cancellationToken);
         if (existing is not null) return new(ConfigCreateStatus.AlreadyExists, existing);
         var userSerial = await new LegacyAuditUserReader().ReadAsync(connection, transaction, actor.LegacyUserKey, cancellationToken);
-        await new LegacyFormCreationWriter().CreateAsync(connection, transaction, actor, userSerial, request, sequence, cancellationToken);
+        await new LegacyFormCreationWriter().CreateAsync(connection, transaction, actor, userSerial, request, catalog.Revision,
+            sequence, cancellationToken);
         var result = await new LegacyFormResourceReader().ReadAsync(connection, transaction, request.Name, cancellationToken)
             ?? throw new InvalidOperationException("Created FORM snapshot is missing.");
         await transaction.CommitAsync(cancellationToken);

@@ -16,14 +16,15 @@ public sealed class LegacyConsolidatedCreationWriterTests
         var request = Request(resource, Guid.NewGuid());
         await using var connection = await Database().OpenAsync();
         await using var transaction = (SqlTransaction)await connection.BeginTransactionAsync(IsolationLevel.Serializable);
-        var key = await new LegacyFormCreationWriter().CreateAsync(connection, transaction, actor, 7, request, Sequence());
+        var key = await new LegacyFormCreationWriter().CreateAsync(connection, transaction, actor, 7, request, "catalog-revision-fixture", Sequence());
         await transaction.CommitAsync();
         await using var reopened = await Database().OpenAsync();
         using var query = new SqlCommand("""
             SELECT f.QA_OPENDATA_STAT_SERIAL_KEY,f.RESOURCE_ID,f.DISPLAY_ORDER,f.CHECK_STATUS,f.ROW_VERSION,
                 f.CREATED_AT_UTC,f.UPDATED_AT_UTC,l.TRX_MODE,l.ACTOR_ISSUER,l.ACTOR_SUBJECT,l.REQUEST_ID,
                 l.BEFORE_VERSION,l.AFTER_VERSION,l.CLOSE_REASON,l.RESOURCE_ID,l.DISPLAY_ORDER,
-                l.CREATED_AT_UTC,l.UPDATED_AT_UTC,l.OCCURRED_AT_UTC,l.TRX_USER_SERIAL_KEY,l.QA_OPENDATA_STAT_SERIAL_KEY
+                l.CREATED_AT_UTC,l.UPDATED_AT_UTC,l.OCCURRED_AT_UTC,l.TRX_USER_SERIAL_KEY,l.QA_OPENDATA_STAT_SERIAL_KEY,
+                l.CATALOG_REVISION
             FROM dbo.QA_OPENDATA_STAT_AUDIT_FORM f
             JOIN dbo.QA_OPENDATA_STAT_AUDIT_FORM_LOG l ON l.QA_OPENDATA_STAT_KEY=f.QA_OPENDATA_STAT_KEY
             WHERE f.QA_OPENDATA_STAT_KEY=@key
@@ -40,6 +41,7 @@ public sealed class LegacyConsolidatedCreationWriterTests
         Assert.Equal(reader.GetDateTime(5), reader.GetDateTime(6));
         Assert.Equal("Add", reader.GetString(7));
         Assert.Equal(actor.Issuer, reader.GetString(8));
+        Assert.Equal("catalog-revision-fixture", reader.GetString(21));
         Assert.Equal(actor.Subject, reader.GetGuid(9));
         Assert.Equal(request.RequestId, reader.GetGuid(10));
         Assert.True(reader.IsDBNull(11));
@@ -62,7 +64,7 @@ public sealed class LegacyConsolidatedCreationWriterTests
         var before = await SequenceValue(connection);
         await using var transaction = (SqlTransaction)await connection.BeginTransactionAsync(IsolationLevel.Serializable);
         var error = await Record.ExceptionAsync(() => new LegacyFormCreationWriter().CreateAsync(
-            connection, transaction, Actor(), 7, Request(resource, null), Sequence()));
+            connection, transaction, Actor(), 7, Request(resource, null), "catalog-revision-fixture", Sequence()));
         // XACT_ABORT may have already rolled back the transaction after the audit trigger's THROW.
         if (transaction.Connection is not null) await transaction.RollbackAsync();
         var after = await SequenceValue(connection);

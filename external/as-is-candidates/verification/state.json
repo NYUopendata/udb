@@ -1,8 +1,8 @@
 {
   "schema_version": "verification.goal-state.v1",
-  "state_revision": 224,
+  "state_revision": 225,
   "path_base": "repository-root",
-  "updated_at": "2026-11-24T03:40:12.093118+00:00",
+  "updated_at": "2026-12-04T00:24:37.337067+00:00",
   "project": "資訊公開表冊檢核遷移",
   "branch": "feature/openinfo-report-verification-migration",
   "baseline_commit": "0f18d89434d6f2b41a03d74019a42dbd677f5e8d",
@@ -1229,7 +1229,7 @@
     "next_action": {
       "kind": "CONTINUE_INFRASTRUCTURE_CSR_AND_WI06_WIRING",
       "target": "WI-06",
-      "description": "開WI-06-0080：回填WI-06-0079 SHA；實作D1（SYS_B_FILE/FILE_LOG增設nvarchar檔名欄、FILE_NAME存cp950轉換版、移除NamesFit並還原應用層InvalidRequest）、D3（DATA_REVISION放寬nvarchar(max)）、D4（FORM_LOG保存目錄版本），各附先封存再降級與演練並更新等價對照；之後WI-06-0081解鎖。"
+      "description": "開WI-06-0081：回填WI-06-0080 SHA；D3 DATA_REVISION放寬nvarchar(max)（先試直接ALTER COLUMN；降級遇超過128的值拒絕並先決定演練處理）；之後WI-06-0082 D1、WI-06-0083解鎖。"
     },
     "progress_reporting_policy": {
       "primary": [
@@ -58216,7 +58216,8 @@
           "src/verification/tests/IP.Verification.Api.Tests/SchoolApplicabilityChangeServiceTests.cs",
           "src/verification/tests/IP.Verification.Api.Tests/UnlockGrantReasonTests.cs"
         ],
-        "resolved_commit": null
+        "resolved_commit": "eb7f4bf6537e4fb3601bad12086f93fbe82e8137",
+        "reconciliation_status": "VERIFIED"
       },
       "artifact_hashes": [
         {
@@ -58335,9 +58336,293 @@
           "正式資料或IdentityServer接合"
         ]
       }
+    },
+    {
+      "round_id": "WI-06-0080",
+      "kind": "LEGACY_FORM_CATALOG_REVISION",
+      "work_item_id": "WI-06",
+      "started_at": "2026-12-04T00:24:37.337067+00:00",
+      "finished_at": "2026-12-04T00:24:37.337067+00:00",
+      "start_head": "e4d06e07ec3652c1682fce2eb97739f132c3ec40",
+      "work_outcome": "COMPLETED",
+      "summary": "依裁定D4，FORM_LOG增設CATALOG_REVISION，表冊建立時寫入實際比對過的目錄版本；先封存再降級並納入演練（9筆封存還原）",
+      "dependency_consumption": {
+        "upstream_items": [
+          "WI-06-0059"
+        ],
+        "evidence_refs": [
+          "external/as-is-candidates/verification/review/aggregate-design/responsibility-map.md"
+        ],
+        "allowed_actions": [
+          "已確認一期聚合的領域搬移與既有入口接線"
+        ],
+        "blocked_actions": [
+          "正式資料寫入",
+          "完整生命週期或全專案analyzer通過宣稱"
+        ]
+      },
+      "verification": [
+        {
+          "scope": "LegacyConsolidated SQL/HTTP 112例",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/consolidated-sql.log"
+        },
+        {
+          "scope": "帶資料降級與還原演練（含form-catalog-revision）",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/downgrade-rehearsal.json"
+        },
+        {
+          "scope": "form-catalog-revision升版/重複套用/指紋",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/migration-after.log"
+        },
+        {
+          "scope": "Verification.slnx build and API tests 1916例",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/unit-tests.log"
+        },
+        {
+          "scope": "原型直接SQL測試642例",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/prototype-sql.log"
+        },
+        {
+          "scope": "Infrastructure CSR",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/infra-analyzers.log"
+        },
+        {
+          "scope": "觸及測試檔CTR",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/sql-test-analyzers.log"
+        },
+        {
+          "scope": "emoji掃描含未進版控檔案",
+          "status": "PASS",
+          "evidence": "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/emoji-scan.log"
+        }
+      ],
+      "blocker_ids": [
+        "WI06-LEGACY-TABLE-REUSE-01"
+      ],
+      "deliverable_paths": [
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/README.md",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/consolidated-sql.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/downgrade-rehearsal.json",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/emoji-scan.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/infra-analyzers.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/migration-after.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/migration-apply.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/migration-reapply.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/original-tests/LegacyConsolidatedCreationReceiptTests.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/original-tests/LegacyConsolidatedCreationRepositoryTests.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/original-tests/LegacyConsolidatedCreationWriterTests.cs.txt",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/original-tests/SHA256SUMS",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/prototype-sql-runner.py",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/prototype-sql.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/sql-test-analyzers.log",
+        "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/unit-tests.log",
+        "external/as-is-candidates/verification/local-db/README.md",
+        "external/as-is-candidates/verification/local-db/legacy-consolidated.py",
+        "external/as-is-candidates/verification/local-db/legacy-form-catalog-revision-archive.py",
+        "external/as-is-candidates/verification/local-db/legacy-form-catalog-revision-downgrade.py",
+        "external/as-is-candidates/verification/local-db/legacy-form-catalog-revision-upgrade.py",
+        "external/as-is-candidates/verification/local-db/legacy-form-catalog-revision.sql",
+        "src/verification/contracts/legacy-equivalence-matrix.md",
+        "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedCreationRepository.cs",
+        "src/verification/src/IP.Verification.Infrastructure/LegacyFormCreationWriter.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCreationReceiptTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCreationRepositoryTests.cs",
+        "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCreationWriterTests.cs",
+        "src/verification/tools/result_response_rehearsal.py"
+      ],
+      "commit_checkpoint": {
+        "phase": "PREPARED",
+        "trailer": "Verification-Round: WI-06-0080",
+        "expected_parent": "e4d06e07ec3652c1682fce2eb97739f132c3ec40",
+        "allowed_paths": [
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/README.md",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/consolidated-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/downgrade-rehearsal.json",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/emoji-scan.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/infra-analyzers.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/migration-after.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/migration-apply.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/migration-reapply.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/original-tests/LegacyConsolidatedCreationReceiptTests.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/original-tests/LegacyConsolidatedCreationRepositoryTests.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/original-tests/LegacyConsolidatedCreationWriterTests.cs.txt",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/original-tests/SHA256SUMS",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/prototype-sql-runner.py",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/prototype-sql.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/sql-test-analyzers.log",
+          "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/unit-tests.log",
+          "external/as-is-candidates/verification/local-db/README.md",
+          "external/as-is-candidates/verification/local-db/legacy-consolidated.py",
+          "external/as-is-candidates/verification/local-db/legacy-form-catalog-revision-archive.py",
+          "external/as-is-candidates/verification/local-db/legacy-form-catalog-revision-downgrade.py",
+          "external/as-is-candidates/verification/local-db/legacy-form-catalog-revision-upgrade.py",
+          "external/as-is-candidates/verification/local-db/legacy-form-catalog-revision.sql",
+          "external/as-is-candidates/verification/state.json",
+          "src/verification/contracts/legacy-equivalence-matrix.md",
+          "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedCreationRepository.cs",
+          "src/verification/src/IP.Verification.Infrastructure/LegacyFormCreationWriter.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCreationReceiptTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCreationRepositoryTests.cs",
+          "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCreationWriterTests.cs",
+          "src/verification/tools/result_response_rehearsal.py"
+        ],
+        "resolved_commit": null
+      },
+      "artifact_hashes": [
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/README.md",
+          "sha256": "5512dd6d51dfd130129bc73bc94c8c2c769971b43404e873babf7bea92fd7dcd"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/consolidated-sql.log",
+          "sha256": "f038e58a1c2ac4fd907ccf54ab2e663843469dbaeb733c052404bf14349181e6"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/downgrade-rehearsal.json",
+          "sha256": "94e26473fd2ad100ad3628ab0451470c67e193109bc2426b35e1b0bd28199b8a"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/emoji-scan.log",
+          "sha256": "2426eb1528fe6961a54fd5dae0e570f6a8dcc90516f2961bd3b022c0818bc312"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/infra-analyzers.log",
+          "sha256": "73ac4bc14523b97abcc2b7683f0eb0c86fce505504a91f926b7a0f60740c06a3"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/migration-after.log",
+          "sha256": "37950035f8fe6ad36c3ad694d5838a6831f49d02dbaf5eefcb5e475efec834a3"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/migration-apply.log",
+          "sha256": "a06ce4c62ead26bcfe295c40b48bfa8ad90907c8bc97150af38faf8b4c572a2c"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/migration-reapply.log",
+          "sha256": "04b232d60047970a32a00ba7117a590ab4f360cda38f963b4aa4c9eb1ada0d97"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/original-tests/LegacyConsolidatedCreationReceiptTests.cs.txt",
+          "sha256": "d395f280205a36582ee663d66ee78e2cbcfa2128ea77e19647dab29dceb3566a"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/original-tests/LegacyConsolidatedCreationRepositoryTests.cs.txt",
+          "sha256": "339259a1be08e7f01545bc402cb82d9af1caf7c2163e480c4e245ee7655bfea8"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/original-tests/LegacyConsolidatedCreationWriterTests.cs.txt",
+          "sha256": "57e24e907e6c1a17ba4216363079da9b414e945ca1ae0fe69330bb4858020632"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/original-tests/SHA256SUMS",
+          "sha256": "ad26323e8692f961f443dde947f6f7cfac5574800b16bfe6201ee8d5c10fab1c"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/prototype-sql-runner.py",
+          "sha256": "7ec267daa0ead75a23aa515c59db8eea03813fa50742de0397002c9136790d57"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/prototype-sql.log",
+          "sha256": "0530caee192f64f562a151b390976032890e750a96ea305b9ed5536fbe7ab9e7"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/sql-test-analyzers.log",
+          "sha256": "4562028cadc2dd5a11008c5f045f70a443da801c56f5a92e42b87488e46c3ead"
+        },
+        {
+          "path": "external/as-is-candidates/verification/implementation-evidence/WI-06-0080/unit-tests.log",
+          "sha256": "7c1e6a2640df3ed3a611ea48e90d5a80fa1f227f7c4320996b5257fe0e6670e1"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/README.md",
+          "sha256": "58049b362bdc2129d907b1e0a9151a5406efc85bbb2bf10a234f13d3688fffd7"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-consolidated.py",
+          "sha256": "eab920d3ec64eb97a89ae02236264be13149fff08df6ca7d989a0b49ac37ea4a"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-form-catalog-revision-archive.py",
+          "sha256": "a8dd5d15931b0ae4350ddd79e13e220061044c0548644c28734daec58020a1e9"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-form-catalog-revision-downgrade.py",
+          "sha256": "beaf5a654039debb77f5fc8aa61d3c2e859658f5d1106796facead64c1f22a41"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-form-catalog-revision-upgrade.py",
+          "sha256": "1adb85eb3cc71a09885c5970eaa48a62fd6268071864bf518b3627bee5ca04a8"
+        },
+        {
+          "path": "external/as-is-candidates/verification/local-db/legacy-form-catalog-revision.sql",
+          "sha256": "86a892506225080a5b279bd2c2f25d39fd350bdcfa88ade0a705adb8e8d2ce09"
+        },
+        {
+          "path": "src/verification/contracts/legacy-equivalence-matrix.md",
+          "sha256": "f231f0787bbc689b12be913eb55ca4486b4c464a872da9f87e06ccf9c7e6de76"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/LegacyConsolidatedCreationRepository.cs",
+          "sha256": "6385a5f82fdff345a8d78a4f5066befa3a801c2d5c5dd53c97dbe3cc0e25abd3"
+        },
+        {
+          "path": "src/verification/src/IP.Verification.Infrastructure/LegacyFormCreationWriter.cs",
+          "sha256": "8ecb8731e41cf1891d2a4b9c9c0d6b0f0f0f20dbd65692e242f364ad2b987a0f"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCreationReceiptTests.cs",
+          "sha256": "66fc70b59c74654097a9f1da82973216eea3d52a67ac0dcbc980bb1a17603f45"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCreationRepositoryTests.cs",
+          "sha256": "be2b66458efa254dbeca84d4af70184d29f09f08e64cb53c39d6cc5fcab93a6c"
+        },
+        {
+          "path": "src/verification/tests/IP.Verification.Sql.Tests/LegacyConsolidatedCreationWriterTests.cs",
+          "sha256": "83156df3b8f60c6e668aba5f968679f9507fb3d4c9b04dc67a1dcb2395ac60ff"
+        },
+        {
+          "path": "src/verification/tools/result_response_rehearsal.py",
+          "sha256": "ede31ed561fa33d24c4cd1163cc083a8bc6c1dadbbe644694cdbe3e50e8d00a3"
+        }
+      ],
+      "previous_goal_turn_classification": "PROGRESS",
+      "previous_round_reconciliation": {
+        "round_id": "WI-06-0079",
+        "commit": "eb7f4bf6537e4fb3601bad12086f93fbe82e8137",
+        "status": "VERIFIED",
+        "basis": "唯一trailer提交eb7f4bf65；變更路徑與allowed_paths一致；其後非輪次提交：e4d06e07e"
+      },
+      "remaining_work": [
+        "WI-06-0081實作D3、WI-06-0082實作D1",
+        "原型簽章上傳/提交/總表/刪檔/manifest/native verifier仍被原型解鎖、適用性、來源變更、重新核章、批次使用；隨各功能搬移逐步刪除",
+        "舊表總表尚未移植的原型情境：原子更新等候、等候後重新驗權、逾時連線池、已知不存在vs未知分派、已知空集合與關閉、名稱與防護、鎖定持有、撤回後重新完成（原碼於test-problem-sources/WI-06-0070）",
+        "核章失效（已核章學校修改檢核）、核章上傳/提交/刪檔、適用表冊與名冊、解鎖、批次、資料來源補正、催辦依序搬到舊表並同輪刪原型；最後刪除verification schema、SchemaMigrator、原型庫與空庫機制",
+        "其他舊表增強功能（FORM稽核/設定/建立回執/更新、school-scope、v1候選）補先封存再降級與帶資料演練",
+        "方向B：正式部署連線由環境變數/容器注入，隔離模式維持寫死防護（另排一輪）",
+        "正式FORM有效業務鍵重複待資料單位補正",
+        "SQL測試CTR：觸及檔案時保存原碼後按業務目的拆分"
+      ],
+      "next_action": "開WI-06-0081：回填WI-06-0080 SHA；D3 DATA_REVISION放寬nvarchar(max)（先試直接ALTER COLUMN；降級遇超過128的值拒絕並先決定演練處理）；之後WI-06-0082 D1、WI-06-0083解鎖。",
+      "commit_gate": {
+        "decision": "沿用WI-06-0061：使用者要求每完成一組、驗證通過即提交，不整輪累積",
+        "applied_gate": "建置PASS、相關隔離SQL與Verification.slnx測試PASS、本輪修改檔CSR診斷清零且無新增；WI-18-0022 analyzer opt-in",
+        "not_claimed": [
+          "完整SQL測試CTR通過",
+          "WI-06驗收",
+          "正式資料或IdentityServer接合"
+        ]
+      }
     }
   ],
-  "last_verified_commit": "41fc28cc4a74ba943ac785e17136f361ce6bd53c",
+  "last_verified_commit": "eb7f4bf6537e4fb3601bad12086f93fbe82e8137",
   "completion": {
     "goal_complete": false,
     "all_work_items_accepted": false,

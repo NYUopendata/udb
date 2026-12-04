@@ -11,7 +11,7 @@ namespace IP.Verification.Infrastructure;
 internal sealed class LegacyFormCreationWriter
 {
     public async Task<string> CreateAsync(SqlConnection connection, SqlTransaction transaction,
-        VerificationActor actor, int legacyUserSerial, ReportConfigCreationWrite request,
+        VerificationActor actor, int legacyUserSerial, ReportConfigCreationWrite request, string catalogRevision,
         string sequenceId = "SEQ_RPT", CancellationToken token = default)
     {
         ArgumentNullException.ThrowIfNull(actor);
@@ -21,7 +21,8 @@ internal sealed class LegacyFormCreationWriter
             !identifiers.TryDecode(resource!.Period, out var period) ||
             !identifiers.TryDecode(request.ReportId, out var report) ||
             string.IsNullOrWhiteSpace(actor.LegacyUserKey) || actor.LegacyUserKey.Length > 12 || legacyUserSerial < 1 ||
-            string.IsNullOrWhiteSpace(actor.Issuer) || actor.Issuer.Length > 512 || actor.Subject == Guid.Empty)
+            string.IsNullOrWhiteSpace(actor.Issuer) || actor.Issuer.Length > 512 || actor.Subject == Guid.Empty ||
+            string.IsNullOrWhiteSpace(catalogRevision))
             throw new ArgumentException("Canonical legacy references and a complete audit identity are required.");
         var key = await new LegacySequenceAllocator().AllocateAsync(connection, transaction, sequenceId, token);
         using var command = new SqlCommand("""
@@ -37,10 +38,10 @@ internal sealed class LegacyFormCreationWriter
                 (QA_OPENDATA_STAT_KEY,QA_OPENDATA_STAT_SERIAL_KEY,PERIOD_KEY,SECTION,FORM_KEY,
                  CHECK_STATUS,COMMENT,ACTIVE,TRX_MODE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY,
                  LOCAL_HOST_IP,LOCAL_HOST_NAME,ACTOR_ISSUER,ACTOR_SUBJECT,REQUEST_ID,
-                 BEFORE_VERSION,AFTER_VERSION,OCCURRED_AT_UTC,RESOURCE_ID,DISPLAY_ORDER,CREATED_AT_UTC,UPDATED_AT_UTC)
+                 BEFORE_VERSION,AFTER_VERSION,OCCURRED_AT_UTC,RESOURCE_ID,DISPLAY_ORDER,CREATED_AT_UTC,UPDATED_AT_UTC,CATALOG_REVISION)
             SELECT QA_OPENDATA_STAT_KEY,QA_OPENDATA_STAT_SERIAL_KEY,PERIOD_KEY,SECTION,FORM_KEY,
                 CHECK_STATUS,COMMENT,ACTIVE,N'Add',TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY,N'',N'',
-                @issuer,@subject,@request,NULL,ROW_VERSION,@now,RESOURCE_ID,DISPLAY_ORDER,CREATED_AT_UTC,UPDATED_AT_UTC
+                @issuer,@subject,@request,NULL,ROW_VERSION,@now,RESOURCE_ID,DISPLAY_ORDER,CREATED_AT_UTC,UPDATED_AT_UTC,@catalog
             FROM dbo.QA_OPENDATA_STAT_AUDIT_FORM WHERE QA_OPENDATA_STAT_KEY=@key;
             """, connection, transaction);
         command.Parameters.Add("@key", SqlDbType.NVarChar, 12).Value = key;
@@ -54,6 +55,8 @@ internal sealed class LegacyFormCreationWriter
         command.Parameters.Add("@issuer", SqlDbType.NVarChar, 512).Value = actor.Issuer;
         command.Parameters.Add("@subject", SqlDbType.UniqueIdentifier).Value = actor.Subject;
         command.Parameters.Add("@request", SqlDbType.UniqueIdentifier).Value = (object?)request.RequestId ?? DBNull.Value;
+        // Internal audit (user ruling D4): the catalog revision this creation was checked against.
+        command.Parameters.Add("@catalog", SqlDbType.NVarChar, -1).Value = catalogRevision;
         await command.ExecuteNonQueryAsync(token);
         return key;
     }

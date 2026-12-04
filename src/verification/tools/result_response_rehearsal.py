@@ -22,6 +22,12 @@ FILE_LOG_LEGACY = ("RPT_SEQ,FILE_KEY,FILE_SERIAL_KEY,DATA_KEY,FILE_ID,FILE_NAME,
                    "CONTENT_STORAGE_KEY,DELETE_REQUESTED_AT_UTC,CONTENT_DELETED_AT_UTC,DELETE_ACTOR_ISSUER,DELETE_ACTOR_SUBJECT")
 
 
+def _form_log_legacy(cursor):
+    cursor.execute("SELECT STRING_AGG(QUOTENAME(name),',') WITHIN GROUP (ORDER BY column_id) FROM sys.columns "
+                   "WHERE object_id=OBJECT_ID('dbo.QA_OPENDATA_STAT_AUDIT_FORM_LOG') AND name<>'CATALOG_REVISION'")
+    return cursor.fetchone()[0]
+
+
 def _json(cursor, sql, params):
     cursor.execute("SELECT (" + sql + " FOR JSON PATH,INCLUDE_NULL_VALUES)", params)
     return cursor.fetchone()[0] or "[]"
@@ -47,6 +53,10 @@ def snapshot(cursor, cases, legacy_only=False, attempts=True):
     extra["files"] = _json(cursor, f"SELECT * FROM dbo.SYS_B_FILE WHERE DATA_KEY IN ({marks}) ORDER BY RPT_SEQ", forms)
     file_log = FILE_LOG_LEGACY if legacy_only else "*"
     extra["file_log"] = _json(cursor, f"SELECT {file_log} FROM dbo.SYS_B_FILE_LOG WHERE DATA_KEY IN ({marks}) ORDER BY RPT_SEQ", forms)
+    # The form-catalog-revision feature only adds CATALOG_REVISION; legacy comparisons exclude it. Whole table:
+    # creation rows come from the configuration fixtures, not the school-check cases.
+    form_log = _form_log_legacy(cursor) if legacy_only else "*"
+    extra["form_log"] = _json(cursor, f"SELECT {form_log} FROM dbo.QA_OPENDATA_STAT_AUDIT_FORM_LOG ORDER BY RPT_SEQ", ())
     return {**extra,
         "result": _json(cursor, f"SELECT * FROM dbo.QA_OPENDATA_STAT_AUDIT_RESULT WHERE QA_OPENDATA_STAT_KEY IN ({marks}) ORDER BY RPT_SEQ", forms),
         "result_log": _json(cursor, f"SELECT {log_columns} FROM dbo.QA_OPENDATA_STAT_AUDIT_RESULT_LOG WHERE QA_OPENDATA_STAT_KEY IN ({marks}) ORDER BY RPT_SEQ", forms),
@@ -63,6 +73,8 @@ def rehearse(database, cases):
     submission_up = importlib.import_module("legacy-signature-submission-upgrade")
     deletion_down = importlib.import_module("legacy-signature-deletion-downgrade")
     deletion_up = importlib.import_module("legacy-signature-deletion-upgrade")
+    catalog_down = importlib.import_module("legacy-form-catalog-revision-downgrade")
+    catalog_up = importlib.import_module("legacy-form-catalog-revision-upgrade")
     upload_up = importlib.import_module("legacy-signature-upload-upgrade")
     forms, marks = _scope(cases)
     with database.connect() as c:
@@ -75,9 +87,12 @@ def rehearse(database, cases):
         withdrawn = cur.fetchone()[0]
         cur.execute("SELECT COUNT(*) FROM dbo.QA_OPENDATA_STAT_AUDIT_SIGNATURE_ATTEMPT")
         attempts = cur.fetchone()[0]
-    if owned == 0 or withdrawn == 0 or attempts == 0:
-        raise RuntimeError("Rehearsal needs API-written responses, withdrawals and upload attempts")
-    # Dependent features first: deletion -> submission -> upload -> result-response.
+        cur.execute("SELECT COUNT(*) FROM dbo.QA_OPENDATA_STAT_AUDIT_FORM_LOG WHERE CATALOG_REVISION IS NOT NULL")
+        catalog_rows = cur.fetchone()[0]
+    if owned == 0 or withdrawn == 0 or attempts == 0 or catalog_rows == 0:
+        raise RuntimeError("Rehearsal needs API-written responses, withdrawals, upload attempts and catalog revisions")
+    # Dependent features first: deletion -> submission -> upload -> result-response; catalog revision is independent.
+    catalog_downgrade = catalog_down.downgrade()
     deletion_downgrade = deletion_down.downgrade()
     submission_downgrade = submission_down.downgrade()
     upload_downgrade = upload_down.downgrade()
@@ -89,6 +104,8 @@ def rehearse(database, cases):
         live_attempt, archived_attempt = cur.fetchone()
         cur.execute("SELECT COUNT(*) FROM sys.columns WHERE object_id=OBJECT_ID('dbo.QA_OPENDATA_STAT_AUDIT_RESULT_LOG') AND name IN ('REQUEST_ID','BEFORE_VERSION','AFTER_VERSION','REQUIREMENT_REVISION')")
         feature_columns = cur.fetchone()[0]
+        cur.execute("SELECT COL_LENGTH('dbo.QA_OPENDATA_STAT_AUDIT_FORM_LOG','CATALOG_REVISION')")
+        catalog_column = cur.fetchone()[0]
         cur.execute("SELECT INDEXPROPERTY(OBJECT_ID('dbo.QA_OPENDATA_STAT_AUDIT_RESULT_LOG'),'UK_QA_OPENDATA_STAT_AUDIT_RESULT_LOG_RESPONSE','IsUnique')")
         base_key = cur.fetchone()[0]
         cur.execute(f"SELECT COUNT(*) FROM dbo.QA_OPENDATA_STAT_AUDIT_RESULT_LOG WHERE QA_OPENDATA_STAT_KEY IN ({marks}) AND EVENT_TYPE='WITHDRAWN'", forms)
@@ -99,7 +116,7 @@ def rehearse(database, cases):
     checks = {
         "attempt_tables_archived_not_live": live_attempt is None and archived_attempt is not None,
         "legacy_columns_unchanged_by_downgrade": legacy_after_down == legacy_before,
-        "feature_columns_removed": feature_columns == 0,
+        "feature_columns_removed": feature_columns == 0 and catalog_column is None,
         "pre_feature_unique_key_restored": base_key == 1,
         "withdrawal_events_moved_to_archive": withdrawn_after_down == 0 and archived >= owned,
     }
@@ -107,15 +124,16 @@ def rehearse(database, cases):
     upload_upgrade = upload_up.apply()
     submission_upgrade = submission_up.apply()
     deletion_upgrade = deletion_up.apply()
+    catalog_upgrade = catalog_up.apply()
     with database.connect() as c:
         after = snapshot(c.cursor(), cases)
         cur = c.cursor()
-        cur.execute("SELECT OBJECT_ID('dbo.UDB_ARCHIVE_RESULT_LOG_RESPONSE')")
-        archive_left = cur.fetchone()[0]
+        cur.execute("SELECT OBJECT_ID('dbo.UDB_ARCHIVE_RESULT_LOG_RESPONSE'),OBJECT_ID('dbo.UDB_ARCHIVE_FORM_LOG_CATALOG')")
+        archive_left, catalog_archive_left = cur.fetchone()
     checks["all_rows_identical_after_restore"] = after == before
-    checks["archive_removed_after_verified_restore"] = archive_left is None
+    checks["archive_removed_after_verified_restore"] = archive_left is None and catalog_archive_left is None
     result = {"status": "PASS" if all(checks.values()) else "FAIL", "owned_rows": owned, "withdrawn_rows": withdrawn,
-              "attempts": attempts, "downgrade": [deletion_downgrade, submission_downgrade, upload_downgrade, down], "upgrade": [up, upload_upgrade, submission_upgrade, deletion_upgrade], "checks": checks}
+              "attempts": attempts, "catalog_rows": catalog_rows, "downgrade": [catalog_downgrade, deletion_downgrade, submission_downgrade, upload_downgrade, down], "upgrade": [up, upload_upgrade, submission_upgrade, deletion_upgrade, catalog_upgrade], "checks": checks}
     if result["status"] != "PASS":
         raise RuntimeError("Downgrade rehearsal failed: " + json.dumps(checks))
     return result

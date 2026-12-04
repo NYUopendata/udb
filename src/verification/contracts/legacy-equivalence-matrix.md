@@ -57,7 +57,7 @@
 | 〃 | 是否曾經提交核章（HasSubmittedSignature，終身事實） | 由 SIGNATURE_LOG 是否有新系統提交列推得 | 等價 | `Signed_school_edit_invalidates_managed_submission_and_keeps_its_history` |
 | 〃 | 目前適用性版本（CurrentApplicabilityRevision） | SIGNATURE.`APPLICABILITY_REVISION`、`EXPECTED_REPORT_COUNT`、`APPLICABILITY_SOURCE_REVISION`、`APPLICABILITY_ESTABLISHED_AT_UTC` | 部分：只有讀取，初始化與變更未搬 | `Http_summary_fails_closed_when_assignment_evidence_expects_more_reports` |
 | ReportCheck | 每校每表冊一列、對應的表冊 | FORM_UNIVERSITY（新表）＋FORM | 等價 | `Configured_school_check_get_reads_completed_result_from_legacy_tables` |
-| 〃 | 資料版本（DataRevision） | FORM_UNIVERSITY.`DATA_REVISION`，目前為 nvarchar(128) | **差異 D3**：已裁定放寬，WI-06-0079 實作 | 見第 5 節 |
+| 〃 | 資料版本（DataRevision） | FORM_UNIVERSITY.`DATA_REVISION`，目前為 nvarchar(128) | **差異 D3**：已裁定放寬，WI-06-0081 實作 | 見第 5 節 |
 | 〃 | 資料版本的來源 | 原型也沒有接上來源（`IInitialSchoolAssignmentSource` 註冊為 Unconfigured）。裁定（2026-11-24）：整期初始化時先填固定的初始版本；資料版本的產生方式（統計處批號或內容雜湊）留到 Q02「誰認定資料實際異動」決定時，和精準再檢核（C07）一起處理 | 未搬（隨初始化） | — |
 | 〃 | 回覆版本、目前回覆、PENDING/COMPLETED 狀態、列版本 | `RESPONSE_REVISION`、`CURRENT_RESULT_KEY`、`CHECK_STATUS`、`ROW_VERSION` | 等價 | `Stale_etag_after_committed_response_is_version_conflict_and_keeps_first_result`、`Withdraw_deactivates_result_with_serial_and_records_delete_history` |
 | CheckResponseHistory | 每個回覆版本一列，不再更動：資料版本、意見、操作者、時間 | RESULT_LOG＋`RESPONSE_REVISION`、`DATA_REVISION`、`EVENT_TYPE`、`ACTOR_*`、`RECORDED_AT_UTC` | 寫入：等價；查詢 API：**未搬** | `History_write_failure_rolls_back_result_check_requirement_and_sequence`、`Service_login_cannot_overwrite_response_history` |
@@ -68,12 +68,12 @@
 | 〃 | 建立時間與目錄版本（004） | — | **未搬** | — |
 | ReportConfig | 表冊設定、同期同階段同報表唯一、OPEN/CLOSED、關閉時間 | FORM＋`RESOURCE_ID`、`CLOSED_AT_UTC`、`ROW_VERSION`；`FORM_KEY` 唯一 | 等價 | `Different_requests_for_the_same_business_form_create_only_one_configuration`、`Closed_form_reads_updated_serial_version_and_utc_close_time` |
 | 〃 | 顯示順序、建立時間、更新時間 | FORM.`DISPLAY_ORDER`、`CREATED_AT_UTC`、`UPDATED_AT_UTC` | 等價 | `Configured_patch_updates_legacy_form_serial_and_matching_audit` |
-| 〃 | 建立時的目錄版本（CatalogRevision，內部稽核用） | 目前只在建立當下比對，不保存 | **差異 D4**：已裁定在 FORM_LOG 保存，WI-06-0079 實作 | `Catalog_revision_mismatch_rejects_creation_before_any_sequence_allocation` |
+| 〃 | 建立時的目錄版本（CatalogRevision，內部稽核用） | FORM_LOG 建立紀錄的 `CATALOG_REVISION`（WI-06-0080，裁定 D4） | 等價 | `Concurrent_identical_creates_commit_once_and_return_the_same_snapshot`、`Committed_creation_has_matching_form_and_immutable_audit_snapshot`、`Catalog_revision_mismatch_rejects_creation_before_any_sequence_allocation` |
 | ReportConfig 清單 | 分頁清單 | — | **未搬** | — |
 | SignatureUploadAttempt | 上傳前預先寫入、之後不再更動的檔案清單（manifest），以及上限檢查 | ATTEMPT（新表）；產品帳號只能新增 | 等價 | `Prepared_attempt_reserves_file_ids_without_changing_legacy_signature_facts`、`Product_account_cannot_rewrite_or_delete_reserved_attempts` |
 | 〃 | 檔案儲存觀測 | ATTEMPT_LOG（新表） | 等價 | `Storage_observation_is_recorded_once_per_run`、`Second_file_storage_failure_records_attempt_without_any_submission` |
 | SignatureSubmission | 整組提交：attempt 唯一、需求版本、總表版本、manifest 雜湊、操作者、學校版本 | SIGNATURE_LOG＋`SIGNATURE_SUBMISSION_KEY`、`SIGNATURE_ATTEMPT_KEY`（唯一）、`REQUIREMENT_REVISION`、`SUMMARY_SHA256`、`EXPECTED_FILE_COUNT`、`SIGNATURE_AFTER_VERSION`；檔案放 SYS_B_FILE | 等價 | `Http_upload_commits_group_to_legacy_signature_file_and_log_tables`、`Retry_after_second_file_failure_commits_exactly_one_group` |
-| 〃 | 檔名 | SYS_B_FILE.`FILE_NAME` varchar(150)，cp950 編碼；manifest 保存完整檔名 | **差異 D1**：已裁定增設 nvarchar 檔名欄，WI-06-0079 實作 | `File_name_the_legacy_column_cannot_hold_is_rejected_not_altered` |
+| 〃 | 檔名 | SYS_B_FILE.`FILE_NAME` varchar(150)，cp950 編碼；manifest 保存完整檔名 | **差異 D1**：已裁定增設 nvarchar 檔名欄，WI-06-0082 實作 | `File_name_the_legacy_column_cannot_hold_is_rejected_not_altered` |
 | SchoolSignatureEvidence | 核章證據：觀測到的需求版本與已提交的需求版本 | SIGNATURE_LOG 提交列加上 SIGNATURE 的目前指標；失效規則：需求版本提高，或這組缺檔 | 等價（新系統提交） | `Editing_a_check_after_upload_invalidates_the_committed_group`、`Withdrawal_after_upload_commits_and_invalidates_the_group` |
 | 〃 | 從舊系統匯入的核章證據 | 期初切換裁定：本期不會出現；出現就 fail closed | 已裁定 | `Old_system_signature_in_current_period_is_data_anomaly_and_fails_closed`、`Current_period_have_file_without_a_managed_submission_is_an_anomaly` |
 | SignatureAttachmentDeletion | 刪除意圖、requestId 唯一、每個檔只能刪一次、待清理與重試 | SYS_B_FILE（成員改為 ACTIVE=N）＋SYS_B_FILE_LOG 墓碑與增強欄位 | 等價 | `Deleting_one_file_removes_content_keeps_tombstone_and_leaves_group_incomplete`、`Content_store_outage_keeps_invalidation_and_a_pending_tombstone`、`Pending_clean_up_is_completed_by_reconciliation` |
@@ -96,10 +96,10 @@
 
 | 代號 | 裁定（2026-11-24） | 實作 |
 |---|---|---|
-| D1 | (b) SYS_B_FILE 與 SYS_B_FILE_LOG 增設 nvarchar 檔名欄保存完整檔名；`FILE_NAME` 改存資料庫轉換後的 cp950 版本（無法表示的字變成 `?`，超長在完整字元處截斷） | WI-06-0079 |
+| D1 | (b) SYS_B_FILE 與 SYS_B_FILE_LOG 增設 nvarchar 檔名欄保存完整檔名；`FILE_NAME` 改存資料庫轉換後的 cp950 版本（無法表示的字變成 `?`，超長在完整字元處截斷） | WI-06-0082 |
 | D2 | (a) 接受舊表以 UTF-16 計算 200 的限制 | 已生效，不需改動 |
-| D3 | (a) FORM_UNIVERSITY 與 RESULT_LOG 的 `DATA_REVISION` 放寬為 nvarchar(max) | WI-06-0079 |
-| D4 | (b) FORM_LOG 建立紀錄保存目錄版本 | WI-06-0079 |
+| D3 | (a) FORM_UNIVERSITY 與 RESULT_LOG 的 `DATA_REVISION` 放寬為 nvarchar(max) | WI-06-0081 |
+| D4 | (b) FORM_LOG 建立紀錄保存目錄版本 | 已完成（WI-06-0080） |
 
 裁定前的原始比較：
 
@@ -132,6 +132,7 @@
 
 已經有腳本的：
 
+- form-catalog-revision（WI-06-0080）
 - result-response
 - signature-upload
 - signature-submission

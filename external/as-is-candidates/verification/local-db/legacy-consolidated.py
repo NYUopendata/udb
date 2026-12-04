@@ -90,6 +90,9 @@ def verify_cursor(cursor,digest):
     deletion_hash=property_value(cursor,MARKER+'.signature-deletion')
     if deletion_hash is not None and deletion_hash != hashlib.sha256(Path(__file__).with_name('legacy-signature-deletion.sql').read_bytes()).hexdigest():
         raise RuntimeError('Signature deletion migration input drift')
+    catalog_hash=property_value(cursor,MARKER+'.form-catalog-revision')
+    if catalog_hash is not None and catalog_hash != hashlib.sha256(Path(__file__).with_name('legacy-form-catalog-revision.sql').read_bytes()).hexdigest():
+        raise RuntimeError('FORM creation catalog revision migration input drift')
     actual=fingerprint(cursor)
     if property_value(cursor,MARKER+'.schema') != actual:
         raise RuntimeError('Schema drift; refusing automatic repair')

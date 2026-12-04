@@ -109,7 +109,7 @@ public sealed class LegacyConsolidatedCreationReceiptTests
             var period = new LegacyResourceIdentifier().Encode(Guid.NewGuid().ToString("N")[..12]);
             var request = new ReportConfigCreationWrite("verificationPeriods/" + period + "/reportConfigs/example", period, "first", 7, Guid.NewGuid());
             var actor = new VerificationActor("fixture-issuer", Guid.NewGuid(), "WI06");
-            var key = await new LegacyFormCreationWriter().CreateAsync(connection, transaction, actor, 1, request, Required("VERIFICATION_CONSOLIDATED_SEQUENCE"));
+            var key = await new LegacyFormCreationWriter().CreateAsync(connection, transaction, actor, 1, request, "catalog-revision-fixture", Required("VERIFICATION_CONSOLIDATED_SEQUENCE"));
             return new(connection, transaction, actor, request, key);
         }
         catch

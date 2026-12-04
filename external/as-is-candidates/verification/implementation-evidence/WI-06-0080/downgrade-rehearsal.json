@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "owned_rows": 15,
+  "withdrawn_rows": 3,
+  "attempts": 40,
+  "catalog_rows": 9,
+  "downgrade": [
+    {
+      "status": "DOWNGRADED",
+      "feature": "form-catalog-revision-1",
+      "archived_rows": 9,
+      "archive_sha256": "19ca90d2e4bdc83cbbfd0dafc3091f412ee69e88dbce7fc8bde602d9923ac23d",
+      "live_database": "NOT_ACCESSED"
+    },
+    {
+      "status": "DOWNGRADED",
+      "feature": "signature-deletion-1",
+      "archived_rows": 10,
+      "archive_sha256": "3d9a1f44efb2438fdecffcb0c994f898a79b322d9a74cc757c4f080d42823800",
+      "live_database": "NOT_ACCESSED"
+    },
+    {
+      "status": "DOWNGRADED",
+      "feature": "signature-submission-1",
+      "archived_rows": 25,
+      "archive_sha256": "8464e9cfe5346ecb68c45f67b7fc9a3b867961736f57de4ae424b477197f552d",
+      "live_database": "NOT_ACCESSED"
+    },
+    {
+      "status": "DOWNGRADED",
+      "feature": "signature-upload-1",
+      "archived_attempts": 40,
+      "archive_sha256": "3ece368e21bc99478c91a6324a4aefb60e6563542c6ea356fd861ac833a5bbe2",
+      "live_database": "NOT_ACCESSED"
+    },
+    {
+      "status": "DOWNGRADED",
+      "feature": "result-response-1",
+      "archived_rows": 15,
+      "archive_sha256": "7528f7ee45d224f6b11ac7f346f83826dfeabb98a1fe57c710aae0a3eeb3905d",
+      "live_database": "NOT_ACCESSED"
+    }
+  ],
+  "upgrade": [
+    {
+      "status": "APPLIED",
+      "feature": "result-response-1",
+      "restored_rows": 15,
+      "archive_sha256": "7528f7ee45d224f6b11ac7f346f83826dfeabb98a1fe57c710aae0a3eeb3905d",
+      "live_database": "NOT_ACCESSED"
+    },
+    {
+      "status": "APPLIED",
+      "feature": "signature-upload-1",
+      "restored_attempts": 40,
+      "archive_sha256": "3ece368e21bc99478c91a6324a4aefb60e6563542c6ea356fd861ac833a5bbe2",
+      "live_database": "NOT_ACCESSED"
+    },
+    {
+      "status": "APPLIED",
+      "feature": "signature-submission-1",
+      "restored_rows": 25,
+      "archive_sha256": "8464e9cfe5346ecb68c45f67b7fc9a3b867961736f57de4ae424b477197f552d",
+      "live_database": "NOT_ACCESSED"
+    },
+    {
+      "status": "APPLIED",
+      "feature": "signature-deletion-1",
+      "restored_rows": 10,
+      "archive_sha256": "3d9a1f44efb2438fdecffcb0c994f898a79b322d9a74cc757c4f080d42823800",
+      "live_database": "NOT_ACCESSED"
+    },
+    {
+      "status": "APPLIED",
+      "feature": "form-catalog-revision-1",
+      "restored_rows": 9,
+      "archive_sha256": "19ca90d2e4bdc83cbbfd0dafc3091f412ee69e88dbce7fc8bde602d9923ac23d",
+      "live_database": "NOT_ACCESSED"
+    }
+  ],
+  "checks": {
+    "attempt_tables_archived_not_live": true,
+    "legacy_columns_unchanged_by_downgrade": true,
+    "feature_columns_removed": true,
+    "pre_feature_unique_key_restored": true,
+    "withdrawal_events_moved_to_archive": true,
+    "all_rows_identical_after_restore": true,
+    "archive_removed_after_verified_restore": true
+  }
+}

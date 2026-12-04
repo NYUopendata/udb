@@ -24,7 +24,7 @@ public sealed partial class LegacyConsolidatedCreationRepositoryTests
         var replay = await Repository(database).FindReplayAsync(actor, request, default);
         await using var connection = await database.OpenAsync();
         using var query = new SqlCommand("""
-            SELECT COUNT(*),MIN(f.QA_OPENDATA_STAT_SERIAL_KEY),MIN(l.QA_OPENDATA_STAT_SERIAL_KEY)
+            SELECT COUNT(*),MIN(f.QA_OPENDATA_STAT_SERIAL_KEY),MIN(l.QA_OPENDATA_STAT_SERIAL_KEY),MIN(l.CATALOG_REVISION),MAX(l.CATALOG_REVISION)
             FROM dbo.QA_OPENDATA_STAT_AUDIT_FORM f JOIN dbo.QA_OPENDATA_STAT_AUDIT_FORM_LOG l
                 ON l.QA_OPENDATA_STAT_KEY=f.QA_OPENDATA_STAT_KEY
             WHERE f.PERIOD_KEY=@period AND f.FORM_KEY=@report AND l.TRX_MODE=N'Add'
@@ -43,6 +43,8 @@ public sealed partial class LegacyConsolidatedCreationRepositoryTests
         Assert.Equal(1, reader.GetInt32(0));
         Assert.Equal(1, reader.GetInt32(1));
         Assert.Equal(1, reader.GetInt32(2));
+        // User ruling D4: the creation keeps the catalog revision it was checked against.
+        Assert.Equal((entry.Revision, entry.Revision), (reader.GetString(3), reader.GetString(4)));
     }
 
     [Fact]
