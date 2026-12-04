@@ -126,6 +126,9 @@ namespace ExportExcel.Report
                     case "SirdEmplotmentCounselor":
                         teacher.SirdEmplotmentCounselor();
                         break;
+                    case "SirdProfessionalCounselor":
+                        teacher.SirdProfessionalCounselor();
+                        break;
                     case "SirdUniversityFullTeacherLvUpAndRate":
                         teacher.SirdUniversityFullTeacherLvUpAndRate();
                         break;
@@ -460,6 +463,31 @@ namespace ExportExcel.Report
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 if (!isExportAll)
                     FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey) );
+                DataExportToExcel(FilterData, isExportAll);
+            }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
+        }
+
+        public void SirdProfessionalCounselor()
+        {
+            ReportID = "SirdProfessionalCounselor";
+            ISirdProfessionalCounselor IServcie = new SirdProfessionalCounselor();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
+            SirdProfessionalCounselorDefinitionCollection DefinitionCollection = new SirdProfessionalCounselorDefinitionCollection();
+
+            var DataService = new SirdProfessionalCounselorService(IServcie, reportDisplayFormService, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
+
+            if (isData)
+            {
+                int CurrentYear = FilterData.Max(x => x.YEAR);
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey));
                 DataExportToExcel(FilterData, isExportAll);
             }
             else

@@ -167,24 +167,30 @@
                     }
                     else
                     {
-                        if (item.AuditResult != null)
+                        if (item.AuditResult != null && item.AuditResult.Count > 0 && item.AuditResult.FirstOrDefault() != null)
                         {
-                @Html.DisplayFor(modelItem => item.AuditResult.FirstOrDefault().Comment)
+                        @Html.DisplayFor(modelItem => item.AuditResult.FirstOrDefault().Comment)
                         }
                     }
             </td>
             <td>
-                @foreach (var itemList in item.ReportContact.Select(x => x.REPORT_SOURCE).Distinct())
+                @if (item.ReportContact != null)
+                {
+                    foreach (var itemList in item.ReportContact.Select(x => x.REPORT_SOURCE).Distinct())
                     {
                 <p>@Html.DisplayFor(modelItem => itemList)</p>
                     }
+                }
             </td>
             <td>
-                @foreach (var itemList in item.ReportContact)
+                @if (item.ReportContact != null)
+                {
+                    foreach (var itemList in item.ReportContact)
                     {
                 <p>聯絡人:@Html.DisplayFor(modelItem => itemList.CONTACT)</p>
                 <p>聯絡電話：@Html.DisplayFor(modelItem => itemList.CONTACT_PHONE)</p>
                     }
+                }
                 @Html.DisplayFor(modelItem => item.REPORT_CONTACT)
             </td>
 

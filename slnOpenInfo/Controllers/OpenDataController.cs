@@ -175,6 +175,7 @@ namespace OpenData.Controllers
                 new StatCard("Second","All","Teacher","StatUniversityTeacherStudentRatio",new string[]{"University", "EduSystem" }),
                 new StatCard("Second","All","Teacher","SirdUniversityFullTeacherLvUpAndRate",new string[]{"University" }),
                 new StatCard("First","All","Teacher","SirdEmplotmentCounselor",new string[]{"University" }),
+                new StatCard("First","All","Teacher","SirdProfessionalCounselor",new string[]{"University" }),
                 new StatCard("First","Private","Teacher","MoePrivateUniversityInsideRegularTeacherPayAndRate",new string[]{"University" }),
                 new StatCard("First","All","Teacher","MoeUniversityOutsideRegularTeacherPayAndRate",new string[]{"University" }),
                 new StatCard("First","All","Teacher","SirdUniversityOutsideTeacherAndRate_New",new string[]{"University" }),
